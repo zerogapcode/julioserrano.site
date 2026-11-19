@@ -1,0 +1,50 @@
+---
+/** Anterior / siguiente (lecciones públicas en orden del curso, o prácticas públicas). */
+import Icono from '../site/Icono.astro';
+import { t } from '../../i18n/ui.ts';
+import type { Enlace } from './datos.ts';
+
+interface Props {
+  prev?: Enlace | undefined;
+  next?: Enlace | undefined;
+  etiqueta?: string;
+}
+const { prev, next, etiqueta = t('curso.paginacion') } = Astro.props;
+---
+{(prev?.url || next?.url) && (
+  <nav class="paginacion" aria-label={etiqueta} data-pagefind-ignore>
+    {prev?.url ? (
+      <a class="pag pag-prev" href={prev.url} rel="prev">
+        <span class="pag-dir"><Icono nombre="flecha-izq" tam={16} /> {t('curso.anterior')}</span>
+        <span class="pag-tit">{prev.codigo && <span class="pag-cod">{prev.codigo}</span>}{prev.titulo}</span>
+      </a>
+    ) : <span class="pag-vacio"></span>}
+    {next?.url ? (
+      <a class="pag pag-next" href={next.url} rel="next">
+        <span class="pag-dir">{t('curso.siguiente')} <Icono nombre="flecha-der" tam={16} /></span>
+        <span class="pag-tit">{next.codigo && <span class="pag-cod">{next.codigo}</span>}{next.titulo}</span>
+      </a>
+    ) : <span class="pag-vacio"></span>}
+  </nav>
+)}
+
+<style>
+  .paginacion { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 40px 0 0; }
+  .pag {
+    display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; min-height: 48px;
+    background: var(--card); border: 1px solid var(--line-2); color: var(--fg); text-decoration: none;
+  }
+  .pag:hover { border-color: var(--accent); background: var(--card-open); color: var(--fg); }
+  .pag-next { text-align: right; align-items: flex-end; }
+  .pag-dir {
+    display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
+  }
+  .pag-tit { font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1.15; text-transform: uppercase; letter-spacing: .01em; }
+  .pag-cod { display: block; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted-2); letter-spacing: .04em; margin-bottom: 2px; }
+  .pag-vacio { display: none; }
+  @media (min-width: 720px) {
+    .paginacion { grid-template-columns: 1fr 1fr; }
+    .pag-vacio { display: block; }
+  }
+</style>

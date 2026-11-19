@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 200" role="img" font-family="JetBrains Mono, monospace">
+  <title>Rueda de la ley de Ohm</title>
+  <circle cx="230" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="230" y="105" font-size="14" fill="var(--fg)" text-anchor="middle">V = I · R</text>
+</svg>

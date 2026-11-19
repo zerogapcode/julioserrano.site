@@ -1,0 +1,69 @@
+{
+  "id": "cen-430-52",
+  "titulo": "Valor nominal o ajuste máximo de los dispositivos de protección contra cortocircuito y falla a tierra del circuito ramal de motores (% de la corriente a plena carga)",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "Tabla 430.52",
+  "edicionTranscrita": "NEC 2008 (NFPA 70-2008), Table 430.52 «Maximum Rating or Setting of Motor Branch-Circuit Short-Circuit and Ground-Fault Protective Devices», pág. 70–310. Se leyó del texto del PDF y de la imagen renderizada de la página. Se cotejó celda por celda con cinco fuentes. (1) El NEC 2005, Table 430.52, pág. 70-296, en la imagen de la página en archive.org. (2) El NEC 2002, en el OCR de archive.org. (3) El CEN FONDONORMA 200:2004, «Tabla 430.52 Régimen Máximo o Ajuste de los Dispositivos de Protección de Cortocircuito y Falla a Tierra de los Circuitos Ramales de Motores», pág. 313 (página 338 del PDF), leída del texto y de la imagen. (4) El proyecto de NOM-001-SEDE-2012, Tabla 430-52, publicado en el DOF. (5) La reproducción del NEC 2008 en solar365.com. Los 28 valores numéricos coinciden en todas las fuentes en que aparecen. No se tuvo acceso al texto del CEN FONDONORMA 200:2009: el PDF público de CODELECTRA es un resumen de 2 páginas sin tablas, según el cual el CEN 2009 se basa en el NEC 2005/2008. Los rótulos en español son una reconstrucción con la terminología del CEN y no una copia literal del CEN 2009.",
+  "fuentes": [
+    "https://www.powerandcables.com/wp-content/uploads/2020/01/2008-National-Electrical-Code-NFPA-70.pdf",
+    "https://solar365.com/green-homes/national-electric-code-2008/motors--motor-circuits--and-controllers/page/0/15",
+    "https://solar365.com/green-homes/national-electric-code-2008/motors--motor-circuits--and-controllers/page/0/16",
+    "https://archive.org/details/gov.law.nfpa.nec.2005",
+    "https://archive.org/download/gov.law.nfpa.nec.2005/page/n301.jpg",
+    "https://archive.org/download/gov.law.nfpa.nec.2002/nfpa.nec.2002_djvu.txt",
+    "https://mitigarconsultores.wordpress.com/wp-content/uploads/2011/08/200-2004.pdf",
+    "https://codelectra.org/wp-content/uploads/2020/11/NTF-200-2009.pdf",
+    "https://dof.gob.mx/nota_detalle.php?codigo=5261463&fecha=27%2F07%2F2012",
+    "https://eepower.com/technical-articles/protecting-motor-branch-circuits-from-short-circuits-and-ground-faults/",
+    "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/solution-center/bus-ele-tech-lib-motor-circuit-notes.pdf"
+  ],
+  "descripcion": "Porcentaje máximo de la corriente a plena carga del motor al que puede llegar el valor nominal o el ajuste del dispositivo de protección contra cortocircuito y falla a tierra del circuito ramal. Depende del tipo de motor y del dispositivo: fusible sin retardo, fusible de elemento dual, interruptor automático de disparo instantáneo o interruptor automático de tiempo inverso. La corriente a plena carga se toma de las Tablas 430.247 a 430.250 y no de la placa del motor.",
+  "columnas": [
+    { "id": "tipo_motor", "titulo": "Tipo de motor" },
+    { "id": "fusible_sin_retardo", "titulo": "Fusible sin retardo de tiempo", "unidad": "% de la corriente a plena carga" },
+    { "id": "fusible_elemento_dual", "titulo": "Fusible de elemento dual (con retardo de tiempo)", "unidad": "% de la corriente a plena carga" },
+    { "id": "interruptor_disparo_instantaneo", "titulo": "Interruptor automático de disparo instantáneo", "unidad": "% de la corriente a plena carga" },
+    { "id": "interruptor_tiempo_inverso", "titulo": "Interruptor automático de tiempo inverso", "unidad": "% de la corriente a plena carga" }
+  ],
+  "filas": [
+    { "tipo_motor": "Motores monofásicos", "fusible_sin_retardo": 300, "fusible_elemento_dual": 175, "interruptor_disparo_instantaneo": 800, "interruptor_tiempo_inverso": 250 },
+    { "tipo_motor": "Motores polifásicos de CA distintos de los de rotor devanado", "fusible_sin_retardo": 300, "fusible_elemento_dual": 175, "interruptor_disparo_instantaneo": 800, "interruptor_tiempo_inverso": 250 },
+    { "tipo_motor": "Jaula de ardilla: distintos de los de Diseño B de alta eficiencia", "fusible_sin_retardo": 300, "fusible_elemento_dual": 175, "interruptor_disparo_instantaneo": 800, "interruptor_tiempo_inverso": 250 },
+    { "tipo_motor": "Diseño B de alta eficiencia", "fusible_sin_retardo": 300, "fusible_elemento_dual": 175, "interruptor_disparo_instantaneo": 1100, "interruptor_tiempo_inverso": 250 },
+    { "tipo_motor": "Síncronos", "fusible_sin_retardo": 300, "fusible_elemento_dual": 175, "interruptor_disparo_instantaneo": 800, "interruptor_tiempo_inverso": 250 },
+    { "tipo_motor": "Rotor devanado", "fusible_sin_retardo": 150, "fusible_elemento_dual": 150, "interruptor_disparo_instantaneo": 800, "interruptor_tiempo_inverso": 150 },
+    { "tipo_motor": "Corriente continua (tensión constante)", "fusible_sin_retardo": 150, "fusible_elemento_dual": 150, "interruptor_disparo_instantaneo": 250, "interruptor_tiempo_inverso": 150 }
+  ],
+  "notas": [
+    "Nota general de la tabla: para ciertas excepciones a los valores especificados, véase 430.54.",
+    "Nota 1 (columnas de fusibles): los valores de la columna «Fusible sin retardo de tiempo» se aplican también a los fusibles Clase CC con retardo de tiempo. El CEN 2004 dice: «Los valores de la columna Fusibles no Retardados se aplican también a los fusibles con retardo Clase CC».",
+    "Nota 2 (columna de tiempo inverso): los valores de la última columna cubren también los valores nominales de los interruptores automáticos de tiempo inverso no ajustables. Esos valores pueden modificarse según 430.52(C)(1), Excepciones 1 y 2. El CEN 2004, basado en el NEC 2002, remite a «430.52(C), Excepción No.1 y No.2».",
+    "Nota 3 (fila «Síncronos»): los motores síncronos de bajo par y baja velocidad (normalmente de 450 rpm o menos) que arrancan sin carga, como los que accionan compresores reciprocantes o bombas, no requieren un fusible ni un ajuste de interruptor mayor que el 200 % de la corriente a plena carga.",
+    "Cómo se usa, según 430.52(C)(1) del NEC 2008: el valor nominal o el ajuste del dispositivo no debe superar el resultado de multiplicar la corriente a plena carga del motor por el porcentaje de la tabla. La corriente a plena carga sale de las Tablas 430.247 a 430.250, según 430.6(A)(1). Ejemplo: un motor trifásico de jaula de ardilla de 10 hp a 460 V tiene 14 A según la Tabla 430.250. Con fusible de elemento dual da 14 A × 1,75 = 24,5 A. Con interruptor de tiempo inverso da 14 A × 2,5 = 35 A.",
+    "Excepción 1 de 430.52(C)(1): si el valor calculado no coincide con un valor normalizado de fusible o de interruptor automático (240.6(A)), se permite el valor normalizado inmediato superior. En el ejemplo anterior, 24,5 A pasa a un fusible de 25 A.",
+    "Excepción 2 de 430.52(C)(1) (no forma parte de la tabla): cuando el valor de la tabla, aun corregido por la Excepción 1, no basta para la corriente de arranque del motor, se permite aumentarlo hasta estos límites. Fusible sin retardo de 600 A o menos, o fusible Clase CC con retardo: 400 %. Fusible de elemento dual: 225 %. Interruptor de tiempo inverso: 400 % si la corriente a plena carga es de 100 A o menos, y 300 % si es mayor. Fusible de 601 a 6000 A: 300 %. El CEN 2004 trae los mismos límites.",
+    "430.52(C)(3) (no forma parte de la tabla): el interruptor automático de disparo instantáneo solo se permite si es ajustable y forma parte de un controlador combinado listado con protección coordinada contra sobrecarga, cortocircuito y falla a tierra. Según su Excepción 1, si el ajuste de la tabla no basta para el arranque, puede subirse hasta un 1300 % de la corriente a plena carga, o un 1700 % en motores de Diseño B de alta eficiencia. Los ajustes por encima de 800 % o de 1100 % requieren que una evaluación de ingeniería demuestre la necesidad.",
+    "Estructura de las filas: «Jaula de ardilla», «Diseño B de alta eficiencia» y «Síncronos» son subdivisiones de «Motores polifásicos de CA distintos de los de rotor devanado». El NEC 2008 imprime esa fila con valores propios (300/175/800/250). En el NEC 2002, el NEC 2005 y el CEN 2004 es solo un encabezado de grupo, sin valores. Los porcentajes de todas sus subdivisiones son los mismos salvo el disparo instantáneo del Diseño B, así que en la práctica no hay diferencia.",
+    "Diseño E: en el NEC 2002 y en el CEN 2004 las filas de jaula de ardilla decían «que no sea de Diseño E o B eficiente de energía» y «Diseños E o B eficiente de energía», con los mismos valores. El NEC 2005 eliminó el Diseño E y el NEC 2008 tampoco lo trae. Como el CEN 2009 se basa en el NEC 2005/2008, aquí se da sin el Diseño E.",
+    "Rótulos del CEN 2004 (pág. 313), copiados del original como referencia. Columnas: «Fusible No Retardado», «Fusible de Dos Elementos (Tiempo Retardado)» y, bajo «Interruptor Automático», «Disparo Instantáneo» y «Tiempo Inverso». Filas: «Motores monofásicos»; «Polifásicos ca., distintos de rotor bobinado:»; «Jaula de Ardilla — que no sea de Diseño E o B eficiente de energía»; «Diseños E o B eficiente de energía»; «Síncronos»; «Rotor bobinado»; «Corriente continua (tensión constante)». En el PDF del CEN 2004 la fila «Motores monofásicos» aparece sin valores. Parece una omisión de esa edición, porque el NEC 2002 en que se basa le da 300/175/800/250.",
+    "Los rótulos de esta transcripción no copian el CEN 2009, al que no se tuvo acceso. «Rotor devanado» y «alta eficiencia» siguen la terminología de las demás tablas del sitio. El CEN 2004 dice «rotor bobinado» y «eficiente de energía», y la NOM-001-SEDE-2012 dice «rotor devanado» y «energéticamente eficientes».",
+    "Numeración: Tabla 430-152 en el NEC 1999 y Tabla 430.52 desde el NEC 2002 y el CEN 2004."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Fila 2, columna tipo_motor: la transcripción 1 escribió «Motores polifásicos de CA distintos a los de rotor devanado» y la 2 «… distintos de los de rotor devanado». Se adoptó «distintos de» por dos razones. Primero, es la construcción del CEN 2004, el único texto venezolano consultado («Polifásicos ca., distintos de rotor bobinado»). Segundo, es la que prefiere el Diccionario panhispánico de dudas, que admite también «distinto a». La NOM-001-SEDE-2012 usa «distintos a los de rotor devanado», pero no es una edición de la cadena de prioridad. La diferencia es solo de redacción: los valores son idénticos.",
+      "Fila 3, columna tipo_motor: la transcripción 1 escribió «Jaula de ardilla: distintos a los de Diseño B de alta eficiencia» y la 2 «… distintos de los de Diseño B de alta eficiencia». Se adoptó «distintos de» por coherencia con la fila 2 y con el mismo criterio. El CEN 2004 dice «que no sea de Diseño E o B eficiente de energía» y la NOM-001-SEDE-2012 «diferentes de los de diseño B energéticamente eficientes». Los valores son idénticos.",
+      "Títulos de columna (no detectado automáticamente): la transcripción 1 añadía las llamadas de nota «(1)» y «(2)» y la 2 no. Se quitaron de los títulos, porque el componente ValorTabla muestra el título de la columna y la llamada quedaría sin su nota. Cada nota al pie se recogió en «notas» indicando a qué columna o fila se refiere. La transcripción 1 daba además la unidad «texto» a la columna tipo_motor. Se dejó sin unidad, como en las demás tablas del sitio.",
+      "Valores de la fila 2: las dos transcripciones le daban 300/175/800/250 y las dos dudaban de si es solo un encabezado de grupo. El resolvedor lo comprobó en la imagen renderizada de la pág. 70–310 del PDF del NEC 2008: la fila tiene valores propios. En el NEC 2005 (imagen de la pág. 70-296 en archive.org), en el NEC 2002 (OCR) y en el CEN 2004 (pág. 313) es un encabezado sin valores. Se mantuvieron los valores porque el NEC 2008 tiene prioridad sobre el NEC 2005 y el CEN 2004. La diferencia por edición se explica en «notas».",
+      "Valores numéricos: no hubo diferencias entre las dos transcripciones. Las 28 celdas (7 filas × 4 columnas) se confirmaron contra el texto y la imagen del NEC 2008 y contra la NOM-001-SEDE-2012. Las 20 celdas que el CEN 2004 trae impresas también coinciden: las cinco filas desde jaula de ardilla hasta corriente continua. Lo mismo pasa con las 24 celdas del NEC 2005 y del NEC 2002: todas las filas salvo el encabezado de polifásicos. Eso incluye el 1100 % del disparo instantáneo en Diseño B de alta eficiencia, que la transcripción 1 no había podido ver en una fuente del CEN: está en el CEN 2004.",
+      "Diseño E: las dos transcripciones dudaban de si el CEN 2009 conserva la mención «Diseño E o Diseño B». El NEC 2005 (imagen de la página) y el NEC 2008 ya no la traen. Según el resumen de CODELECTRA, el CEN 2009 toma como referencia el NEC 2005/2008. Por eso se dejó solo «Diseño B de alta eficiencia» y la versión del CEN 2004 quedó en «notas». No se pudo confirmar en el texto del CEN 2009.",
+      "Notas: la transcripción 2 incluía los límites de 430.52(C)(1), Excepción 2, y de 430.52(C)(3), Excepción 1. La transcripción 1 solo mencionaba los de disparo instantáneo. Se comprobaron todos en el texto del NEC 2008 y en el CEN 2004, que trae los mismos límites, y se incluyeron como notas aclarando que no forman parte de la tabla. Se quitó la nota de la transcripción 1 sobre su presupuesto de búsquedas, porque no trata del contenido de la tabla.",
+      "Edición transcrita: las dos transcripciones partieron de la reproducción del NEC 2008 en solar365.com. La 1 la cotejó además con la NOM-001-SEDE-2012. El resolvedor registra como fuente principal el PDF del NEC 2008 (texto e imagen de la pág. 70–310) y añadió el cotejo con el NEC 2005, el NEC 2002 y el CEN 2004. No se consiguió el CEN 2009."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

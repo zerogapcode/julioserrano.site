@@ -1,5 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { existsSync } from 'node:fs';
 import {
   moduloSchema, leccionSchema, practicaSchema, quizSchema, glosarioSchema, fichaSchema,
   serieEjerciciosSchema, casoSchema, simuladorSchema, calculadoraSchema, enlacesSchema, paginaSchema, tablaSchema,
@@ -64,8 +65,10 @@ const calculadoras = defineCollection({
   schema: calculadoraSchema,
 });
 
+/** Mientras no exista src/content/enlaces/ la colección queda vacía (sin aviso del cargador). */
+const ENLACES = './src/content/enlaces';
 const enlaces = defineCollection({
-  loader: glob({ base: './src/content/enlaces', pattern: '*.yaml' }),
+  loader: existsSync(ENLACES) ? glob({ base: ENLACES, pattern: '*.yaml' }) : { name: 'enlaces-sin-archivos', load: async () => {} },
   schema: enlacesSchema,
 });
 

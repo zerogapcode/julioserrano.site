@@ -1,0 +1,48 @@
+---
+/**
+ * Estado de revisión de una página:
+ *  - insignia «En revisión técnica» si estado = generado (aún no aprobado por el dueño);
+ *  - aviso discreto «Contiene pasajes en revisión técnica» si hay marcas <Revision> sin aprobar;
+ *  - en modo revisión, aviso «Retenida» con los motivos (motivoRetencion).
+ * `modo="insignias"` pinta solo las insignias (para la fila de metadatos); `modo="avisos"`, solo los avisos.
+ */
+import Icono from '../site/Icono.astro';
+import { t } from '../../i18n/ui.ts';
+
+interface Props {
+  estado: string;
+  pendientes?: number;
+  retencion?: string[];
+  modo?: 'insignias' | 'avisos' | 'todo';
+}
+const { estado, pendientes = 0, retencion = [], modo = 'todo' } = Astro.props;
+const verInsignias = modo !== 'avisos';
+const verAvisos = modo !== 'insignias';
+---
+{verInsignias && estado === 'generado' && <span class="insignia insignia-revision">{t('estado.enRevision')}</span>}
+{verInsignias && retencion.length > 0 && <span class="insignia insignia-retenida">{t('estado.retenida')}</span>}
+{verAvisos && retencion.length > 0 && (
+  <div class="aviso aviso-falla estado-aviso" role="note" data-pagefind-ignore>
+    <Icono nombre="alerta" tam={20} />
+    <p>
+      <strong>{t('estado.retenida')}.</strong> {t('estado.retenidaDetalle')}
+      <span class="mono-num"> {retencion.join(' · ')}</span>
+    </p>
+  </div>
+)}
+{verAvisos && pendientes > 0 && (
+  <p class="estado-pasajes" data-pagefind-ignore>
+    <Icono nombre="alerta" tam={16} />
+    <span><strong>{t('estado.pasajesRevision')}.</strong> {t('estado.pasajesRevisionDetalle')}</span>
+  </p>
+)}
+
+<style>
+  .estado-pasajes {
+    display: flex; gap: 10px; align-items: flex-start; margin: 0;
+    font-size: 15px; line-height: 1.5; color: var(--muted);
+  }
+  .estado-pasajes :global(svg) { flex-shrink: 0; margin-top: 3px; color: var(--accent); }
+  .estado-pasajes strong { color: var(--fg-2); font-weight: 600; }
+  .estado-aviso .mono-num { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+</style>

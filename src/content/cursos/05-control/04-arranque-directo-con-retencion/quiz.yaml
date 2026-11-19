@@ -1,0 +1,100 @@
+# Autoevaluación de M5-L04 · Arranque directo con retención y mando desde varios puntos
+# 7 preguntas: una de cada tipo; p06 y p07 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: ordenar
+    enunciado: "Ordena lo que ocurre en el arranque directo con retención, desde que pulsas la marcha hasta que pulsas el paro."
+    elementos:
+      - "Pulsas -S2 y se cierra su contacto 13-14."
+      - "La bobina de -K1 (A1-A2) recibe tensión."
+      - "-K1 cierra sus contactos principales y su auxiliar 13-14; el motor arranca."
+      - "Sueltas -S2 y la corriente sigue por -K1 (13-14): el motor sigue en marcha."
+      - "Pulsas -S1: se abre su 11-12, la bobina pierde tensión y -K1 abre su 13-14."
+    explicacion: "Primero se cierra el camino por -S2; la bobina cierra a la vez los contactos principales y el 13-14, que queda en paralelo con -S2. Al soltar la marcha, la bobina se mantiene por la retención. El paro abre la vía, -K1 suelta y su 13-14 se abre: al soltar -S1 ya no hay camino y el motor queda parado."
+    dificultad: 1
+
+  - id: p02
+    tipo: relacionar
+    enunciado: "Relaciona cada contacto o borne del arranque directo con su función."
+    pares:
+      - { izquierda: "-K1 (A1-A2)", derecha: "Bobina: cierra el contactor al recibir tensión" }
+      - { izquierda: "-K1 (13-14)", derecha: "Retención en paralelo con la marcha -S2" }
+      - { izquierda: "-K1 (43-44)", derecha: "Enciende la lámpara de marcha -H1" }
+      - { izquierda: "-F2 (95-96)", derecha: "Abre el mando cuando hay sobrecarga" }
+      - { izquierda: "-F2 (97-98)", derecha: "Enciende la lámpara de falla -H2" }
+      - { izquierda: "-S1 (11-12)", derecha: "Paro: NC en serie, antes de la marcha" }
+    explicacion: "A1-A2 son los bornes de la bobina. El 13-14 de -K1 es la retención y el 43-44, otro NA del mismo contactor, alimenta -H1: cada contacto se usa una sola vez. El relé térmico -F2 abre su NC 95-96 y cierra su NA 97-98 al disparar. El paro -S1 es un NC en serie y antes del paralelo, por eso tiene prioridad."
+    dificultad: 1
+
+  - id: p03
+    tipo: verdadero-falso
+    enunciado: "Con mando de dos hilos, si la energía se va y regresa mientras el selector sigue en «Marcha», el motor arranca solo."
+    respuesta: true
+    retroVerdadero: "Correcto: no hay retención que se pierda; el selector mantiene cerrado el camino y la bobina vuelve a recibir tensión con la red."
+    retroFalso: "Es verdadero: en el mando de dos hilos el contacto que alimenta la bobina se queda cerrado, así que el motor arranca en cuanto vuelve la tensión."
+    explicacion: "El mando de dos hilos usa un contacto que se queda en su posición (selector, flotador, presostato). Al volver la energía con ese contacto cerrado, el motor arranca solo. El mando de tres hilos, en cambio, pierde la retención con el corte y queda parado hasta que alguien pulse «Marcha»."
+    dificultad: 1
+
+  - id: p04
+    tipo: encontrar-falla
+    enunciado: "Revisa el esquema y el síntoma. ¿Cuál es el elemento defectuoso más probable?"
+    esquema: |
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F2 = rele-termico
+      S1 = pulsador "Paro"
+      S2 = pulsador "Marcha"
+      K1 = contactor
+      H1 = lampara verde "Marcha"
+      H2 = lampara ambar "Falla"
+      via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+      via: K1[43-44] H1
+      via: F2[97-98] H2
+    sintoma: "El motor marcha y -H1 enciende solo mientras mantienes pulsado -S2. Al soltarlo, el motor se para. -H2 está apagada."
+    candidatos:
+      - { id: "S1:11-12", etiqueta: "-S1 (11-12)", retro: "Si el NC de -S1 estuviera abierto, la vía estaría cortada antes de -S2: el motor no arrancaría ni pulsando la marcha." }
+      - { id: "K1:13-14", etiqueta: "-K1 (13-14) y su cableado", correcta: true, retro: "Correcto: la bobina recibe tensión por -S2, pero el camino de retención no conduce. Al soltar -S2 no queda otro camino y -K1 suelta." }
+      - { id: "K1", etiqueta: "Bobina de -K1", retro: "Con la bobina abierta, -K1 no cerraría nunca, ni siquiera con -S2 pulsado, y -H1 no encendería." }
+      - { id: "F2:95-96", etiqueta: "-F2 (95-96)", retro: "Si -F2 hubiera disparado, su 95-96 cortaría la vía y el motor no arrancaría; además -H2 estaría encendida." }
+      - { id: "{3}", etiqueta: "Conductor 3", retro: "El conductor 3 alimenta tanto a -S2 como al 13-14 de -K1: si estuviera cortado, el motor no arrancaría con ningún pulsador." }
+    explicacion: "Si el motor arranca con -S2, todo lo que está en serie (fusible -F3, -F2 95-96, -S1, conductor 3, bobina) funciona. Lo único que falla es lo que debía sostener la bobina al soltar -S2: el contacto de retención -K1 (13-14) o los cables que llegan a sus bornes 13 y 14. Con el tablero sin tensión y bloqueado, se comprueba con el óhmetro la continuidad del 13-14 con -K1 accionado a mano."
+    dificultad: 2
+
+  - id: p05
+    tipo: numerica
+    enunciado: "La placa de un motor dice: corriente de placa 13,6 A y FS 1,15. Según el CEN, Sección 430.32(A)(1), ¿cuál es el ajuste máximo del relé térmico -F2?"
+    respuesta: { valor: 17.0, unidad: "A", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "13.6*1.25" }
+    erroresComunes:
+      - { valor: 15.64, tolerancia: { abs: 0.1 }, retro: "Usaste 115 %. Con FS de 1,15 o más, el tope es 125 % de la corriente de placa." }
+      - { valor: 13.6, tolerancia: { abs: 0.1 }, retro: "13,6 A es la corriente de placa: el valor habitual del dial, pero no el tope que pide la pregunta. El tope es 125 % de ese valor." }
+      - { valor: 19.04, tolerancia: { abs: 0.1 }, retro: "Usaste 140 %. Ese porcentaje mayor solo se admite en casos concretos, cuando el ajuste normal no deja arrancar el motor (Sección 430.32(C))." }
+    explicacion: "Con FS de 1,15 o más, el CEN fija un tope de 125 % de la corriente de placa: 1,25 × 13,6 A = 17,0 A. Es un máximo: el dial se suele poner en la corriente de placa, según las instrucciones del fabricante. Este porcentaje está en revisión técnica contra el texto del CEN 2009."
+    dificultad: 2
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M1-L04
+    enunciado: "El motor está parado, el mando de 120 V tiene tensión y nadie pulsa nada. ¿Qué marca un voltímetro entre los bornes 13 y 14 de -S2?"
+    opciones:
+      - { texto: "Unos 120 V.", correcta: true, retro: "Correcto: el borne 13 está al potencial de L1 y el 14 llega a N a través de la bobina; el contacto abierto tiene toda la tensión entre sus bornes." }
+      - { texto: "0 V, porque no circula corriente.", retro: "Que no circule corriente no quiere decir que no haya tensión: entre los bornes de un contacto abierto aparece toda la tensión de la vía." }
+      - { texto: "Unos 60 V, porque la tensión se reparte entre -S2 y la bobina.", retro: "La tensión solo se reparte cuando circula corriente. Con -S2 abierto, la bobina no tiene caída y toda la tensión queda en el contacto abierto." }
+      - { texto: "Unos 208 V, la tensión entre fases.", retro: "El mando trabaja entre L1 y N, a 120 V: ningún punto de la vía puede marcar más que eso." }
+    explicacion: "Por la ley de tensiones de Kirchhoff, las tensiones de la vía suman 120 V. Sin corriente, la bobina no tiene caída, así que los 120 V aparecen entre los bornes del único contacto abierto, -S2 (13-14). Es una medición en tensión: la hace solo personal calificado, con EPP y procedimiento; en el simulador puedes verla en modo «potencial»."
+    dificultad: 2
+
+  - id: p07
+    tipo: opcion-multiple
+    repasoDe: M5-L02
+    enunciado: "¿Cuáles de estos contactos de -K1 son auxiliares NA que puedes usar para la retención o para la lámpara de marcha? Marca todos los correctos."
+    opciones:
+      - { texto: "13-14", correcta: true, retro: "Sí: cifras de función 3-4, NA auxiliar. Es el que se usa normalmente para la retención." }
+      - { texto: "43-44", correcta: true, retro: "Sí: NA auxiliar. En el esquema del curso alimenta -H1." }
+      - { texto: "23-24", correcta: true, retro: "Sí: también es NA (cifras 3-4); sirve si está libre." }
+      - { texto: "21-22", retro: "No: las cifras 1-2 indican un contacto NC; se abre cuando la bobina recibe tensión." }
+      - { texto: "1-2", retro: "No: 1-2, 3-4 y 5-6 son contactos principales; van en el circuito de potencia, nunca en el mando." }
+    explicacion: "En los contactos auxiliares, la segunda cifra indica la función: 3-4 es NA y 1-2 es NC (la primera cifra es solo el número de orden). Los bornes 1-2, 3-4 y 5-6 del contactor son los contactos principales del circuito de potencia."
+    dificultad: 1

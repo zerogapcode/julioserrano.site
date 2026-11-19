@@ -1,0 +1,93 @@
+{
+  "id": "cen-310-16",
+  "titulo": "Ampacidades admisibles de conductores aislados (0–2000 V, 60–90 °C), no más de tres conductores portadores de corriente, ambiente 30 °C",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "Tabla 310.16",
+  "edicionTranscrita": "NEC 2008 (NFPA 70-2008), Table 310.16 «Allowable Ampacities of Insulated Conductors Rated 0 Through 2000 Volts, 60°C Through 90°C (140°F Through 194°F), Not More Than Three Current-Carrying Conductors in Raceway, Cable, or Earth (Directly Buried), Based on Ambient Temperature of 30°C (86°F)», pág. 70-147, leída directamente del texto del PDF. Se cotejó celda por celda con el CEN FONDONORMA 200:2004 (basado en el NEC 2002), «Tabla 310.16 Ampacidades Admisibles de los Conductores Aislados…», pág. 130, de donde salen el título y los encabezados en español, y con el NEC 2005 (archive.org, extracto de Mike Holt y tabla de LugsDirect). Los valores son idénticos en las tres ediciones. No se tuvo acceso al texto del CEN FONDONORMA 200:2009: el PDF público de CODELECTRA es solo un resumen sin tablas.",
+  "fuentes": [
+    "https://www.powerandcables.com/wp-content/uploads/2020/01/2008-National-Electrical-Code-NFPA-70.pdf",
+    "https://archive.org/details/gov.law.nfpa.nec.2008",
+    "https://mitigarconsultores.wordpress.com/wp-content/uploads/2011/08/200-2004.pdf",
+    "https://codelectra.org/wp-content/uploads/2020/11/NTF-200-2009.pdf",
+    "https://archive.org/details/gov.law.nfpa.nec.2005",
+    "https://www.mikeholt.com/documents/catalog/05_EP/05_EP_239.pdf",
+    "https://lugsdirect.com/PDF%20Documents/WireCurrentAmpacitiesNECobsolete.pdf",
+    "https://www.omnicable.com/docs/default-source/technical-resources/nec-ampacity-data.pdf?sfvrsn=2",
+    "https://www.ecmweb.com/qampa/code-quandaries"
+  ],
+  "descripcion": "Corriente máxima admisible, en amperios, de conductores aislados de cobre y de aluminio de 14 AWG a 1000 kcmil, según la temperatura nominal del aislamiento (60, 75 o 90 °C), con no más de tres conductores portadores de corriente en una canalización, cable o directamente enterrados y con temperatura ambiente de 30 °C. Para otras temperaturas ambiente o más conductores se aplican los factores de corrección y de ajuste.",
+  "columnas": [
+    { "id": "calibre", "titulo": "Calibre de los conductores (AWG/kcmil)" },
+    { "id": "cu60", "titulo": "Cobre 60 °C (tipos TW, UF)", "unidad": "A" },
+    { "id": "cu75", "titulo": "Cobre 75 °C (tipos RHW, THHW, THW, THWN, XHHW, USE, ZW)", "unidad": "A" },
+    {
+      "id": "cu90",
+      "titulo": "Cobre 90 °C (tipos TBS, SA, SIS, FEP, FEPB, MI, RHH, RHW-2, THHN, THHW, THW-2, THWN-2, USE-2, XHH, XHHW, XHHW-2, ZW-2)",
+      "unidad": "A"
+    },
+    { "id": "al60", "titulo": "Aluminio o aluminio recubierto de cobre 60 °C (tipos TW, UF)", "unidad": "A" },
+    {
+      "id": "al75",
+      "titulo": "Aluminio o aluminio recubierto de cobre 75 °C (tipos RHW, THHW, THW, THWN, XHHW, USE)",
+      "unidad": "A"
+    },
+    {
+      "id": "al90",
+      "titulo": "Aluminio o aluminio recubierto de cobre 90 °C (tipos TBS, SA, SIS, THHN, THHW, THW-2, THWN-2, RHH, RHW-2, USE-2, XHH, XHHW, XHHW-2, ZW-2)",
+      "unidad": "A"
+    }
+  ],
+  "filas": [
+    { "calibre": "14 AWG", "cu60": 20, "cu75": 20, "cu90": 25, "al60": null, "al75": null, "al90": null },
+    { "calibre": "12 AWG", "cu60": 25, "cu75": 25, "cu90": 30, "al60": 20, "al75": 20, "al90": 25 },
+    { "calibre": "10 AWG", "cu60": 30, "cu75": 35, "cu90": 40, "al60": 25, "al75": 30, "al90": 35 },
+    { "calibre": "8 AWG", "cu60": 40, "cu75": 50, "cu90": 55, "al60": 30, "al75": 40, "al90": 45 },
+    { "calibre": "6 AWG", "cu60": 55, "cu75": 65, "cu90": 75, "al60": 40, "al75": 50, "al90": 60 },
+    { "calibre": "4 AWG", "cu60": 70, "cu75": 85, "cu90": 95, "al60": 55, "al75": 65, "al90": 75 },
+    { "calibre": "3 AWG", "cu60": 85, "cu75": 100, "cu90": 110, "al60": 65, "al75": 75, "al90": 85 },
+    { "calibre": "2 AWG", "cu60": 95, "cu75": 115, "cu90": 130, "al60": 75, "al75": 90, "al90": 100 },
+    { "calibre": "1 AWG", "cu60": 110, "cu75": 130, "cu90": 150, "al60": 85, "al75": 100, "al90": 115 },
+    { "calibre": "1/0 AWG", "cu60": 125, "cu75": 150, "cu90": 170, "al60": 100, "al75": 120, "al90": 135 },
+    { "calibre": "2/0 AWG", "cu60": 145, "cu75": 175, "cu90": 195, "al60": 115, "al75": 135, "al90": 150 },
+    { "calibre": "3/0 AWG", "cu60": 165, "cu75": 200, "cu90": 225, "al60": 130, "al75": 155, "al90": 175 },
+    { "calibre": "4/0 AWG", "cu60": 195, "cu75": 230, "cu90": 260, "al60": 150, "al75": 180, "al90": 205 },
+    { "calibre": "250 kcmil", "cu60": 215, "cu75": 255, "cu90": 290, "al60": 170, "al75": 205, "al90": 230 },
+    { "calibre": "300 kcmil", "cu60": 240, "cu75": 285, "cu90": 320, "al60": 190, "al75": 230, "al90": 255 },
+    { "calibre": "350 kcmil", "cu60": 260, "cu75": 310, "cu90": 350, "al60": 210, "al75": 250, "al90": 280 },
+    { "calibre": "400 kcmil", "cu60": 280, "cu75": 335, "cu90": 380, "al60": 225, "al75": 270, "al90": 305 },
+    { "calibre": "500 kcmil", "cu60": 320, "cu75": 380, "cu90": 430, "al60": 260, "al75": 310, "al90": 350 },
+    { "calibre": "600 kcmil", "cu60": 355, "cu75": 420, "cu90": 475, "al60": 285, "al75": 340, "al90": 385 },
+    { "calibre": "700 kcmil", "cu60": 385, "cu75": 460, "cu90": 520, "al60": 310, "al75": 375, "al90": 420 },
+    { "calibre": "750 kcmil", "cu60": 400, "cu75": 475, "cu90": 535, "al60": 320, "al75": 385, "al90": 435 },
+    { "calibre": "800 kcmil", "cu60": 410, "cu75": 490, "cu90": 555, "al60": 330, "al75": 395, "al90": 450 },
+    { "calibre": "900 kcmil", "cu60": 435, "cu75": 520, "cu90": 585, "al60": 355, "al75": 425, "al90": 480 },
+    { "calibre": "1000 kcmil", "cu60": 455, "cu75": 545, "cu90": 615, "al60": 375, "al75": 445, "al90": 500 }
+  ],
+  "notas": [
+    "Los calibres 14, 12 y 10 AWG llevan asterisco en la tabla, tanto en cobre como en aluminio (aluminio a partir de 12 AWG), con la nota «* Véase 240.4(D)». Salvo que se permita otra cosa en forma específica, esa sección limita la protección contra sobrecorriente a 15 A (14 AWG Cu), 20 A (12 AWG Cu) y 30 A (10 AWG Cu). En aluminio o aluminio recubierto de cobre, el límite es 15 A (12 AWG) y 25 A (10 AWG). La ampacidad de la tabla no autoriza un dispositivo de protección mayor.",
+    "Título literal en el CEN 2004: «Tabla 310.16 Ampacidades Admisibles de los Conductores Aislados para Tensiones Nominales de 0 a 2000 Voltios y 60°C a 90°C (140°F a 194°F) con No Más de Tres Conductores Portadores de Corriente en Una Canalización, Cable o Directamente Enterrados, Basadas en Una Temperatura Ambiente de 30°C (86°F)». En esa edición, la cabecera de página dice «FONDONORMA 200 CÓDIGO ELÉCTRICO NACIONAL 2002», por la edición del NEC en que se basa.",
+    "Encabezado de las columnas: «Régimen de temperatura del conductor (véase la Tabla 310.13)». El CEN 2004 y el NEC 2005 remiten a la Tabla 310.13 y el NEC 2008 a la 310.13(A). Los grupos de columnas se rotulan «COBRE» y «ALUMINIO O ALUMINIO RECUBIERTO DE COBRE».",
+    "Los tipos de aislamiento de los títulos de columna son los del NEC 2008, iguales a los del NEC 2005. El CEN 2004, basado en el NEC 2002, incluía además FEPW y RH en cobre a 75 °C y RH en aluminio a 75 °C, y marcaba varios tipos con asterisco (remisión a 240.4(D)). Los valores de ampacidad son los mismos.",
+    "El aluminio de 14 AWG no tiene valor en la tabla: el CEN 2004 pone «....» y el NEC 2008 deja la celda en blanco. Aquí va como null en al60, al75 y al90.",
+    "Filas que la tabla también incluye pero que quedan fuera del alcance de esta transcripción: 18 AWG y 16 AWG, solo en cobre a 90 °C, con 14 A y 18 A. De 1250 a 2000 kcmil, en el orden Cu 60/75/90 °C y Al 60/75/90 °C: 1250 kcmil, 495/590/665 y 405/485/545; 1500 kcmil, 520/625/705 y 435/520/585; 1750 kcmil, 545/650/735 y 455/545/615; 2000 kcmil, 560/665/750 y 470/560/630. Estos valores están cotejados en el NEC 2008 y en el CEN 2004.",
+    "Factores de corrección al pie de la tabla. Para temperaturas ambiente distintas de 30 °C, las ampacidades se multiplican por el factor de la columna de 60/75/90 °C, que es igual para cobre y aluminio: 21–25 °C: 1,08/1,05/1,04; 26–30 °C: 1,00/1,00/1,00; 31–35 °C: 0,91/0,94/0,96; 36–40 °C: 0,82/0,88/0,91; 41–45 °C: 0,71/0,82/0,87; 46–50 °C: 0,58/0,75/0,82; 51–55 °C: 0,41/0,67/0,76; 56–60 °C: —/0,58/0,71; 61–70 °C: —/0,33/0,58; 71–80 °C: —/—/0,41. Un «—» indica que ese conductor no se permite a esa temperatura ambiente.",
+    "Con más de tres conductores portadores de corriente en la misma canalización o cable se aplican además los factores de ajuste de la Tabla 310.15(B)(2)(a) (véase la tabla cen-310-15-b-2-a), después de la corrección por temperatura.",
+    "La columna que se puede usar también depende de la temperatura nominal de los terminales del equipo, según 110.14(C). En general, en circuitos de 100 A o menos, o con conductores de 14 a 1 AWG, se usa la columna de 60 °C, salvo que el equipo esté listado para 75 °C.",
+    "No confundir con ediciones posteriores del NEC. Desde el NEC 2011 la tabla se numera 310.15(B)(16), y en el NEC 2014 y posteriores varios valores cambian, por ejemplo: 14 AWG Cu 60 °C = 15 A; 12 AWG Cu 60 °C = 20 A; 12 AWG Al 60 °C = 15 A; 8 AWG Al 60 °C = 35 A; 6 AWG Al 90 °C = 55 A; 3 AWG Cu 90 °C = 115 A; 1 AWG Cu 90 °C = 145 A. Aquí se transcriben los valores del NEC 2002 al 2008, que son la base del CEN 2004 y del CEN 2009."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Valores numéricos: no hubo diferencias. Las dos transcripciones coinciden en las 144 celdas (24 calibres × 6 columnas), con null en las tres celdas de aluminio de 14 AWG. El resolvedor las confirmó contra el texto del NEC 2008, pág. 70-147, y contra el del CEN FONDONORMA 200:2004, pág. 130, leídos directamente del PDF. Las cuatro fuentes coinciden celda por celda, incluidas las filas de 18/16 AWG y de 1250 a 2000 kcmil y los factores de corrección que van en las notas.",
+      "Título de la columna al75: la transcripción 1 incluía el tipo RH («RH, RHW, THHW, THW, THWN, XHHW, USE») y la 2 no. El NEC 2008 (y el NEC 2005) lista «RHW, THHW, THW, THWN, XHHW, USE». RH solo aparece en el CEN 2004 (NEC 2002), que además ponía FEPW y RH en cobre a 75 °C, y la transcripción 1 los había quitado solo del cobre. Se adoptan las listas del NEC 2008 por prioridad de edición, y la variante del CEN 2004 queda en las notas.",
+      "Título de la columna de calibre: la transcripción 1 usó «Calibre (AWG/kcmil)» y la 2 «Calibre AWG o kcmil». Se adoptó «Calibre de los conductores (AWG/kcmil)», tomado del encabezado del CEN 2004 («Calibre de los Conductores AWG/ kcmil»).",
+      "Edición transcrita: la transcripción 1 usó como fuente el CEN 2004, cotejado con el NEC 2005 en fuentes secundarias. La 2 usó el NEC 2005/2008 a través de copias secundarias (Mike Holt, LugsDirect). El resolvedor registra como fuente principal el NEC 2008, leído directamente, porque tiene prioridad sobre el NEC 2005 y el CEN 2004. Lo cotejó con el CEN 2004, también leído directamente, y con el NEC 2005 en archive.org. No se consiguió el CEN 2009.",
+      "Celda vacía del aluminio de 14 AWG: la transcripción 1 la describe como «....» y la 2 como guion. El CEN 2004 pone «....» y el NEC 2008 deja la celda en blanco. Las dos usaron null, que se mantiene.",
+      "Remisión del encabezado: la transcripción 1 citó la «Tabla 310.13» del CEN 2004 y la 2 señaló que en el NEC 2008 es la «310.13(A)». Las dos son correctas para su edición, así que se dejan ambas en las notas."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

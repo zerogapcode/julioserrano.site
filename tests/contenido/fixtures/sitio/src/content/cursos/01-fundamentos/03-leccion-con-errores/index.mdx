@@ -1,0 +1,75 @@
+---
+codigo: M1-L03
+titulo: "Lección con errores a propósito"
+descripcion: "Fixture: cada bloque viola una regla del validador."
+objetivos: ["Detectar errores."]
+terminosClave:
+  - { slug: termino-inexistente, definicion: "No existe en el glosario." }
+prerrequisitos: [M1-L09]
+herramientas:
+  - { tipo: simulador, id: no-existe }
+estado: generado
+actualizado: 2026-11-18
+---
+
+# Título de nivel 1
+
+## Ejemplo resuelto
+
+Este texto lo escribió ChatGPT y fue revisado con inteligencia artificial.
+
+Según la NT-01-2008, el patrono debe dotar de EPP.
+
+Ver el Artículo 430 del CEN para motores.
+
+El campo magnético generado por la bobina atrae la armadura.
+
+La corriente fue de 12.5 A en la medición.
+
+<Pendiente tipo="diagrama" id="m1-l03-f01" descripcion="Algo por dibujar." />
+
+<EjemploResuelto titulo="Mal verificado" verificar={[{expr:'1500/120', esperado:13}]}>
+  <Datos>P = 1500 W</Datos>
+</EjemploResuelto>
+
+<Revision id="m5-l03-r01" tipo="opinion" severidad="altisima" estado="pendiente" motivo="Prefijo y valores inválidos.">
+Texto marcado.
+</Revision>
+
+<Revision id="m1-l03-r02" motivo="Si I > 10 A hay riesgo" tipo="seguridad" severidad="alta" estado="pendiente" confianza="baja">
+Procedimiento de rescate.
+</Revision>
+
+<ValorTabla tabla="cen-310-16" fila="8 AWG" columna="cu75" />
+
+<ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu75" />
+
+<ValorTabla tabla="no-existe" fila="1" columna="x" />
+
+<ValorTabla tabla="tabla-mala" fila="14 awg" columna="cu75" />
+
+<Figura src="./img/no-existe.svg" alt="x" />
+
+<Figura src="./img/m1-l03-f01.svg" alt="Figura con nombre repetido en otra carpeta del contenido." />
+
+<Inventado prop="1" />
+
+Fórmula rota: $\fraccion{1}{2}$.
+
+<Seguridad nivel="mortal">Cuidado.</Seguridad>
+
+<ValorTabla tabla="tabla-con-clave" fila="12 AWG" columna="maximo_a" />
+
+<ValorTabla tabla="tabla-con-clave" fila="12 AWG cobre" columna="maximo_a" />
+
+<ValorTabla tabla="tabla-con-clave" fila="10 AWG cobre" columna="maximo_a" />
+
+<Figura src="./figuras/m1-l03-f05.svg" alt="Figura guardada fuera de la carpeta img a propósito." />
+
+<Figura src="./img/m1-l03-f06.svg" alt="Figura con un enlace javascript que el build rechaza." />
+
+<ValorTabla tabla="tabla-con-clave" fila="14 AWG" columna="maximo_a" />
+
+<ValorTabla tabla="tabla-con-clave" fila="12 AWG · aluminio" columna="maximo_a" />
+
+<ValorTabla tabla="tabla-con-clave" fila={['12 AWG', 'cobre']} columna="maximo_a" />

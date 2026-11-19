@@ -1,0 +1,82 @@
+{
+  "id": "nfpa-70e-2024-categorias-epp",
+  "titulo": "Categorías de EPP para arco eléctrico (método de categorías)",
+  "norma": "NFPA 70E-2024",
+  "seccion": "Tabla 130.7(C)(15)(c)",
+  "edicionTranscrita": "NFPA 70E-2024, Tabla 130.7(C)(15)(c) «Personal Protective Equipment (PPE)». El texto sale de documentos públicos del comité técnico de NFPA. Primero, el informe de Segundas Revisiones del ciclo Annual 2023 (Second Revision SR-65, sección 130.7(C)(15)), que dio origen a la edición 2024. Segundo, el informe de Primeras Revisiones del ciclo Annual 2026 (First Revision FR-55), cuyo texto base es la edición 2024 publicada. Ese texto base se cotejó renglón por renglón. No se consultó el libro impreso de la edición 2024. La NFPA 70E no forma parte del CEN ni del NEC, así que no aplica la prioridad CEN 2009 > NEC 2008 > NEC 2005 > CEN 2004.",
+  "fuentes": [
+    "https://docinfofiles.nfpa.org/files/AboutTheCodes/70E/70E_A2023_EEW_AAA_SD_SRStatements.pdf",
+    "https://docinfofiles.nfpa.org/files/AboutTheCodes/70E/70E_A2026_EEW_AAA_FD_FRStatements.pdf",
+    "https://automation.honeywell.com/us/en/support/blog/safety/keeping-up-with-changing-electrical-safety-standards",
+    "https://brainfiller.com/technical-articles/2024-nfpa-70e-changes/",
+    "https://e-hazard.com/changes-in-nfpa-70e-2024-from-2021",
+    "https://e-hazard.com/how-to-select-the-right-arc-flash-ppe/",
+    "https://e-hazard.com/nfpa-70e-work-practices-ppe-tables-hierarchy/",
+    "https://expertce.com/blog/electricians/nfpa-70e-2024-arc-flash-ppe-categories-explained/",
+    "https://www.allumiax.com/blog/nfpa-70e-2024-edition-every-major-change-explained",
+    "https://www.ecmweb.com/safety/ppe/article/20902777/energized-work-what-are-the-ppe-requirements",
+    "https://www.graceport.com/blog/what-ppe-is-required-for-electrical-work-under-nfpa-70e",
+    "https://en.wikipedia.org/wiki/Arc_flash"
+  ],
+  "descripcion": "EPP que exige la NFPA 70E-2024 para cada una de las cuatro categorías de EPP para relámpago de arco cuando se usa el método de categorías: la clasificación de arco mínima de la ropa y la lista de ropa y equipo de protección. La categoría se determina antes con la Tabla 130.7(C)(15)(a) (CA) o con la 130.7(C)(15)(b) (CC).",
+  "columnas": [
+    { "id": "categoria", "titulo": "Categoría de EPP para relámpago de arco" },
+    { "id": "arco_minimo_cal_cm2", "titulo": "Clasificación de arco mínima", "unidad": "cal/cm²" },
+    { "id": "arco_minimo_j_cm2", "titulo": "Clasificación de arco mínima", "unidad": "J/cm²" },
+    { "id": "epp", "titulo": "Equipo de protección personal (EPP)" }
+  ],
+  "filas": [
+    {
+      "categoria": 1,
+      "arco_minimo_cal_cm2": 4,
+      "arco_minimo_j_cm2": 16.75,
+      "epp": "Ropa con clasificación de arco, clasificación de arco mínima de 4 cal/cm² (16,75 J/cm²) (nota a): camisa de manga larga y pantalón con clasificación de arco, u overol con clasificación de arco; careta con clasificación de arco (nota b) o capucha de traje contra relámpago de arco; chaqueta, parka, prenda de alta visibilidad, impermeable o forro de casco con clasificación de arco (según se necesite; nota f). Equipo de protección: casco; gafas de seguridad o monogafas de seguridad (selección requerida); protección auditiva (tapones de inserción en el canal auditivo; nota c); guantes de cuero de servicio pesado, guantes con clasificación de arco o guantes aislantes de caucho con protectores (selección requerida; nota d); calzado de cuero (según se necesite; nota e)."
+    },
+    {
+      "categoria": 2,
+      "arco_minimo_cal_cm2": 8,
+      "arco_minimo_j_cm2": 33.5,
+      "epp": "Ropa con clasificación de arco, clasificación de arco mínima de 8 cal/cm² (33,5 J/cm²) (nota a): camisa de manga larga y pantalón con clasificación de arco, u overol con clasificación de arco; capucha de traje contra relámpago con clasificación de arco, o careta con clasificación de arco (nota b) y pasamontañas (balaclava) con clasificación de arco; chaqueta, parka, prenda de alta visibilidad, impermeable o forro de casco con clasificación de arco (según se necesite; nota f). Equipo de protección: casco; gafas de seguridad o monogafas de seguridad (selección requerida); protección auditiva (tapones de inserción en el canal auditivo; nota c); guantes de cuero de servicio pesado, guantes con clasificación de arco o guantes aislantes de caucho con protectores (selección requerida; nota d); calzado de cuero (nota e)."
+    },
+    {
+      "categoria": 3,
+      "arco_minimo_cal_cm2": 25,
+      "arco_minimo_j_cm2": 104.7,
+      "epp": "Ropa con clasificación de arco, seleccionada de modo que la clasificación de arco del sistema alcance la mínima requerida de 25 cal/cm² (104,7 J/cm²) (nota a): camisa de manga larga con clasificación de arco (según se requiera); pantalón con clasificación de arco (según se requiera); overol con clasificación de arco (según se requiera); chaqueta de traje contra relámpago de arco con clasificación de arco (según se requiera); pantalón de traje contra relámpago de arco con clasificación de arco (según se requiera); capucha de traje contra relámpago de arco con clasificación de arco; guantes con clasificación de arco o guantes aislantes de caucho con protectores (selección requerida; nota d); chaqueta, parka, prenda de alta visibilidad, impermeable o forro de casco con clasificación de arco (según se necesite; nota f). Equipo de protección: casco; gafas de seguridad o monogafas de seguridad (selección requerida); protección auditiva (tapones de inserción en el canal auditivo; nota c); calzado de cuero (nota e)."
+    },
+    {
+      "categoria": 4,
+      "arco_minimo_cal_cm2": 40,
+      "arco_minimo_j_cm2": 167.5,
+      "epp": "Ropa con clasificación de arco, seleccionada de modo que la clasificación de arco del sistema alcance la mínima requerida de 40 cal/cm² (167,5 J/cm²) (nota a): camisa de manga larga con clasificación de arco (según se requiera); pantalón con clasificación de arco (según se requiera); overol con clasificación de arco (según se requiera); chaqueta de traje contra relámpago de arco con clasificación de arco (según se requiera); pantalón de traje contra relámpago de arco con clasificación de arco (según se requiera); capucha de traje contra relámpago de arco con clasificación de arco; guantes con clasificación de arco o guantes aislantes de caucho con protectores (selección requerida; nota d); chaqueta, parka, prenda de alta visibilidad, impermeable o forro de casco con clasificación de arco (según se necesite; nota f). Equipo de protección: casco; gafas de seguridad o monogafas de seguridad (selección requerida); protección auditiva (tapones de inserción en el canal auditivo; nota c); calzado de cuero (nota e)."
+    }
+  ],
+  "notas": [
+    "Marcas de la tabla original: AN (as needed) = según se necesite (opcional); AR (as required) = según se requiera; SR (selection required) = selección requerida. En la columna «epp» las marcas van escritas en español y no con las siglas, porque «AR» se confundiría con «arc-rated» (con clasificación de arco).",
+    "Nota a: la clasificación de arco se define en el Artículo 100.",
+    "Nota b: las caretas deben tener protección envolvente que cubra no solo la cara, sino también la frente, las orejas y el cuello. Si no la tienen, se debe usar una capucha de traje contra relámpago de arco con clasificación de arco.",
+    "Nota c: se permiten otros tipos de protección auditiva en lugar de los tapones de inserción, o además de ellos, siempre que se usen debajo de una capucha de traje contra relámpago de arco con clasificación de arco.",
+    "Nota d: los guantes aislantes de caucho con protectores dan protección contra el relámpago de arco, además de la protección contra el choque eléctrico. Los guantes aislantes de caucho de clase más alta, con protectores, protegen más contra el relámpago de arco porque su material es más grueso.",
+    "Nota e: se permite calzado que no sea de cuero ni dieléctrico si se ensayó y se demostró que no se enciende, no se funde ni gotea a la clasificación de arco mínima de la categoría correspondiente.",
+    "Nota f: las capas exteriores que se ponen sobre la ropa con clasificación de arco para protegerse de la intemperie o por otras razones de seguridad, y que no forman parte de un sistema por capas, no tienen que tener una clasificación de arco igual o mayor que la exposición de energía incidente estimada.",
+    "Uso (130.7(C)(15)(c)): una vez determinada la categoría con la Tabla 130.7(C)(15)(a) (CA) o con la 130.7(C)(15)(b) (CC), esta tabla da el EPP requerido. La ropa y el equipo se usan al trabajar dentro del límite de relámpago de arco. Se permite usar EPP distinto del listado, o además de él, si cumple 130.7(C)(7). Si los parámetros del equipo quedan fuera de las Tablas (a) o (b), se exige un análisis de energía incidente según 130.5(G).",
+    "En la edición 2024 se eliminó la palabra «leather» de «leather protectors» en toda la norma. El Artículo 100 define el protector como un guante o mitón que se usa sobre los guantes aislantes de caucho, sea o no de cuero. Por eso la tabla dice «rubber insulating gloves with protectors» («guantes aislantes de caucho con protectores»).",
+    "En el ciclo de revisión hacia la edición 2027 (First Revision FR-55) se propone añadir los modificadores «arc-rated» y «arc», por ejemplo «arc-rated arc flash suit hood» en las categorías 1 y 2, y reordenar las notas de la tabla. Son cambios de redacción que no forman parte de la edición 2024.",
+    "La redacción en español es una traducción propia, no la versión oficial en español de NFPA."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Fila de la categoría 1, columna epp. Las dos transcripciones listaban las mismas prendas y equipos, y las diferencias eran sobre todo de traducción y de formato. La transcripción 1 usaba «AR» para dos cosas: «arc-rated» (con clasificación de arco) y «as required» (según se requiera). Esa doble lectura es ambigua, así que se adoptó la forma de la transcripción 2, «con clasificación de arco», y las marcas se escriben en español. Las dos transcripciones decían «guantes … con protectores de cuero». El texto de la SR-65 (ciclo 2023, edición 2024) y el texto base de la FR-55 (edición 2024) dicen «rubber insulating gloves with protectors», porque la edición 2024 eliminó «leather» en toda la norma; Honeywell, Brainfiller y e-Hazard lo confirman. Por eso se corrigió a «guantes aislantes de caucho con protectores». También se confirmaron «Arc-rated face shield(b) or arc flash suit hood», «high-visibility apparel» dentro del renglón AN, «ear canal inserts» y «Leather footwear(e) (AN)»: el calzado de cuero es opcional solo en la categoría 1. La glosa «(con protección envolvente)» de la transcripción 2 se reemplazó por una referencia a la nota b.",
+      "Fila de la categoría 2, columna epp. Las dos transcripciones coincidían en el fondo. La SR-65 confirma la protección facial «Arc-rated flash suit hood or arc-rated face shield(b) and arc-rated balaclava», con la capucha primero, y así se resuelve la duda de orden de la transcripción 1. El texto 2024 dice «flash suit hood», sin «arc»; ese «arc» lo añade la FR-55 para 2027. Se confirmó que el calzado de cuero no lleva la marca AN y que la opción de guantes es la misma de la categoría 1. Se corrigió «protectores de cuero» por «protectores» y se uniformó la traducción como en la categoría 1.",
+      "Filas de las categorías 3 y 4, columna epp. Las dos transcripciones coincidían en el fondo y diferían en la redacción. En la transcripción 1, la marca «(según se requiera)» quedaba al final de la enumeración y podía leerse como aplicada solo al último elemento. Se cotejó cada renglón con la SR-65 y la FR-55. Llevan marca AR cinco prendas: camisa de manga larga, pantalón, overol, chaqueta de traje contra relámpago de arco y pantalón de traje contra relámpago de arco. La capucha de traje contra relámpago de arco no lleva marca, es decir, es obligatoria. Los guantes dicen «Arc-rated gloves or rubber insulating gloves with protectors (SR)». El renglón de chaqueta, parka, alta visibilidad, impermeable o forro de casco lleva AN. El calzado de cuero no lleva marca. Ahora la marca va en cada prenda y se corrigió «protectores de cuero» por «protectores».",
+      "Notas al pie, que no eran una columna pero sí diferían. Las notas (a), (c) y (d) de la transcripción 1 no coinciden con el texto 2024: dice «arc rating is defined in Article 100», la protección auditiva alternativa se permite bajo la capucha y la nota d habla de la protección de arco de los guantes de caucho con protectores. Se adoptaron las notas de la transcripción 2, corrigiendo «leather protectors» por «protectors». Se añadió la nota f, que ninguna transcripción traía: las capas exteriores que no forman parte de un sistema por capas no necesitan una clasificación de arco igual a la energía incidente.",
+      "Se añadió la columna arco_minimo_j_cm2 con los valores en J/cm² del encabezado de cada categoría (16,75; 33,5; 104,7; 167,5). Las dos transcripciones ya los daban en notas o en el texto, con los mismos valores. Los valores en cal/cm² (4, 8, 25, 40) coincidían en las dos transcripciones y en la SR-65.",
+      "Duda pendiente: el texto se tomó de los informes del comité técnico de NFPA (SR-65, ciclo 2023, y el texto base de la FR-55, ciclo 2026), no del libro impreso de la edición 2024. La extracción de texto de esos PDF pierde el tachado y el subrayado. Por eso el texto base 2024 dentro de la FR-55 se dedujo de la declaración del comité, que dice que solo se añadieron los modificadores «arc-rated» y «arc» y que se reordenaron las notas. Los dos documentos coinciden renglón por renglón para la edición 2024."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

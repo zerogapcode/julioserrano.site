@@ -1,0 +1,24 @@
+---
+/**
+ * <Termino slug="contactor">texto</Termino> — enlace explícito al glosario.
+ * Si el término no existe o está en borrador, se muestra el texto sin enlace.
+ * Sin texto (<Termino slug="contactor" />) usa el nombre del término.
+ */
+import { getEntry } from 'astro:content';
+import { urlTermino } from '../../lib/content/ids.ts';
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const entrada = slug ? await getEntry('glosario', slug) : undefined;
+const termino = entrada && entrada.data.estado !== 'borrador' ? entrada : undefined;
+const conTexto = Astro.slots.has('default');
+---
+{termino ? (
+  <a class="term" href={urlTermino(slug)} data-def={termino.data.definicion}>{conTexto ? <slot /> : termino.data.termino}</a>
+) : conTexto ? (
+  <slot />
+) : (
+  slug
+)}

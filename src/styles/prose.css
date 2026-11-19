@@ -1,0 +1,774 @@
+/* Prosa de lecciones + componentes MDX (src/components/mdx/*.astro).
+   - `.prose` envuelve el cuerpo renderizado de una lección, práctica, ficha, caso o página.
+   - Los componentes usan clases `mx-*` (globales) más `.term` (glosario) y `.pendiente` (validador).
+   - Incluye el CSS de KaTeX (font-display: swap): NO lo importes otra vez en el layout.
+   Solo tokens de src/styles/tokens.css (sin colores fijos: print.css redefine los tokens a tinta negra
+   y las fichas PDF se generan con media print). Mobile-first; WCAG 2.2 AA. */
+@import 'katex/dist/katex-swap.min.css';
+
+/* =================================================================== 1. Tipografía */
+
+.prose {
+  max-width: var(--prose);
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--fg);
+  overflow-wrap: break-word;
+  font-variant-numeric: lining-nums;
+}
+.prose > :first-child { margin-top: 0; }
+.prose > :last-child { margin-bottom: 0; }
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--display);
+  color: var(--fg);
+  letter-spacing: .01em;
+  text-wrap: balance;
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.prose h2 {
+  /* Sin text-transform en ningún título de contenido: «30 mA» → «30 MA» (megaamperios),
+     «mm²» → «MM²». La marca la dan la familia condensada, el peso y el filete superior. */
+  text-transform: none;
+  font-weight: 700;
+  font-size: clamp(28px, 6vw, 38px);
+  line-height: 1.05;
+  margin: 2.1em 0 .6em;
+  padding-top: .55em;
+  border-top: 1px solid var(--line);
+}
+.prose h3 {
+  font-weight: 700;
+  font-size: clamp(23px, 4.8vw, 28px);
+  line-height: 1.12;
+  margin: 1.7em 0 .5em;
+  text-transform: none;
+}
+.prose h4 {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.2;
+  margin: 1.5em 0 .4em;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+
+.prose p { margin: 0 0 1em; }
+.prose strong, .prose b { font-weight: 600; color: var(--fg); }
+.prose em, .prose i { font-style: italic; }
+.prose small { font-size: .85em; color: var(--fg-2); }
+.prose abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; }
+
+.prose a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.prose a:hover { color: var(--fg); text-decoration-color: currentColor; }
+
+.prose ul,
+.prose ol { margin: 0 0 1.1em; padding-left: 1.5em; }
+.prose li { margin: .4em 0; padding-left: .2em; }
+.prose li > p { margin: 0 0 .5em; }
+.prose li > :last-child { margin-bottom: 0; }
+.prose li > ul, .prose li > ol { margin: .4em 0 0; }
+.prose ul > li::marker { color: var(--accent); }
+.prose ol > li::marker { color: var(--accent); font-family: var(--mono); font-size: .85em; font-weight: 500; }
+
+.prose blockquote {
+  margin: 1.4em 0;
+  padding: .2em 0 .2em 1em;
+  border-left: 3px solid var(--line-3);
+  color: var(--fg-2);
+}
+.prose hr { border: 0; height: 1px; background: var(--line-2); margin: 2.2em 0; }
+
+.prose code {
+  font-family: var(--mono);
+  font-size: .86em;
+  background: var(--card);
+  border: 1px solid var(--line-2);
+  padding: .05em .35em;
+  overflow-wrap: anywhere;
+}
+.prose pre {
+  margin: 1.4em 0;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.prose pre code { background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; }
+
+.prose img, .prose video { max-width: 100%; height: auto; }
+
+/* Tablas markdown (≤ 4 columnas; más anchas → <Tabla>). */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1.3em;
+  font-size: 16px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.prose th,
+.prose td {
+  border: 1px solid var(--line-2);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.prose th[align="right"], .prose td[align="right"] { text-align: right; }
+.prose th[align="center"], .prose td[align="center"] { text-align: center; }
+.prose thead th {
+  background: var(--card);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: .02em;
+  color: var(--fg);
+}
+.prose tbody tr:nth-child(even) { background: var(--panel); background: color-mix(in srgb, var(--fg) 3%, transparent); }
+
+/* =================================================================== 2. KaTeX en oscuro */
+
+.katex { font-size: 1.08em; color: inherit; text-rendering: auto; }
+.katex .mord.text { font-family: inherit; }
+.katex-display {
+  margin: 1.1em 0;
+  padding: 4px 0;
+  /* Respaldo si una fórmula no está envuelta: no ensancha la página a 320 px. */
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-3) transparent;
+}
+.katex-display > .katex { padding: 0 2px; }
+/* Zonas desplazables ENFOCABLES (tabindex=0): <Formula> y rehype-katex-desplazable.
+   El desplazamiento está en el envoltorio, no en .katex-display (WCAG 2.1.1). */
+.mx-katex-desplazable,
+.mx-formula-expr {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-3) transparent;
+}
+.mx-katex-desplazable { margin: 1.1em 0; }
+.mx-katex-desplazable > .katex-display,
+.mx-formula-expr .katex-display { overflow: visible; }
+.mx-katex-desplazable > .katex-display { margin: 0; }
+.mx-katex-desplazable:focus-visible,
+.mx-formula-expr:focus-visible { outline: var(--focus); outline-offset: 2px; }
+/* En línea, KaTeX ya permite cortes tras = + − (no forzar nowrap: rompería el reflujo a 320 px). */
+
+/* =================================================================== 3. Glosario */
+
+a.term {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--muted);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: help;
+}
+a.term:hover,
+a.term:focus-visible { text-decoration-style: solid; text-decoration-color: var(--accent); color: var(--fg); }
+
+/* =================================================================== 4. Piezas comunes */
+
+.mx-etq {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.mx-icono { flex: none; width: 20px; height: 20px; }
+.mx-callout,
+.mx-seguridad,
+.mx-ejemplo,
+.mx-formula,
+.mx-comprueba,
+.mx-herramienta,
+.mx-ficha,
+.mx-tabla,
+.mx-figura,
+.mx-pendiente,
+.mx-errores,
+.mx-resumen,
+.mx-pasos,
+.mx-ejercicio,
+.mx-rev--bloque { margin: 1.6em 0; }
+:is(.mx-callout-cuerpo, .mx-seg-cuerpo, .mx-ejemplo-cuerpo, .mx-comprueba-resp, .mx-herr-tarea, .mx-paso-cuerpo,
+  .mx-datos-cuerpo, .mx-resultado-cuerpo, .mx-solucion-cuerpo, .mx-enunciado, .mx-rev-cuerpo) > :first-child { margin-top: 0; }
+:is(.mx-callout-cuerpo, .mx-seg-cuerpo, .mx-ejemplo-cuerpo, .mx-comprueba-resp, .mx-herr-tarea, .mx-paso-cuerpo,
+  .mx-datos-cuerpo, .mx-resultado-cuerpo, .mx-solucion-cuerpo, .mx-enunciado, .mx-rev-cuerpo) > :last-child { margin-bottom: 0; }
+
+/* Indicador desplegable (sin texto generado: no lo leen los lectores de pantalla). */
+.mx-chevron {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform .15s ease;
+}
+details[open] > summary .mx-chevron { transform: rotate(225deg) translate(-2px, -2px); }
+
+/* summary sin el triángulo nativo */
+.mx-comprueba > summary,
+.mx-rev-insignia > summary,
+.mx-paso-revelar > summary,
+.mx-solucion > summary { list-style: none; cursor: pointer; }
+.mx-comprueba > summary::-webkit-details-marker,
+.mx-rev-insignia > summary::-webkit-details-marker,
+.mx-paso-revelar > summary::-webkit-details-marker,
+.mx-solucion > summary::-webkit-details-marker { display: none; }
+
+/* =================================================================== 5. Recuadros (callouts) */
+
+.mx-callout {
+  background: var(--card);
+  border: 1px solid var(--line-2);
+  border-left: 4px solid var(--callout, var(--line-3));
+  padding: 14px 16px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.mx-callout-cab { display: flex; align-items: center; gap: 8px; margin: 0 0 .5em; color: var(--callout, var(--fg-2)); }
+.mx-callout-cab .mx-etq { color: inherit; }
+.mx-envenezuela { --callout: var(--info); }
+.mx-nota--dato { --callout: var(--info); }
+.mx-nota--recuerda { --callout: var(--accent); }
+.mx-nota--en-campo { --callout: var(--ok); }
+
+/* Seguridad: palabra de señal en franja de color + icono + texto (nunca solo color). */
+.mx-seguridad {
+  --seg: var(--accent);
+  background: var(--card);
+  border: 2px solid var(--seg);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.mx-seguridad--peligro { --seg: var(--stop); }
+.mx-seguridad--advertencia { --seg: var(--fault); }
+.mx-seguridad--precaucion { --seg: var(--accent); }
+.mx-seg-franja {
+  height: 10px;
+  background: repeating-linear-gradient(-45deg, var(--accent) 0 12px, var(--bg) 12px 24px);
+}
+.mx-seg-cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 8px 14px;
+  background: var(--seg);
+  color: var(--accent-ink);
+  font-family: var(--display);
+  line-height: 1.15;
+}
+.mx-seg-icono { flex: none; width: 24px; height: 24px; }
+.mx-seg-palabra { font-weight: 700; font-size: 22px; letter-spacing: .08em; text-transform: uppercase; }
+.mx-seg-titulo { font-weight: 600; font-size: 19px; letter-spacing: .02em; }
+.mx-seg-cuerpo { padding: 14px 16px; }
+
+/* =================================================================== 6. Marca de revisión técnica */
+
+.mx-rev[data-revision-estado="pendiente"].mx-rev--bloque,
+.mx-rev[data-revision-estado="corregido"].mx-rev--bloque {
+  border: 2px dashed var(--accent);
+  padding: 10px 14px 12px;
+}
+.mx-rev--aprobado.mx-rev--bloque { margin: 0; }
+.mx-rev-insignia { margin: 0 0 .5em; font-size: 14px; }
+.mx-rev-insignia > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 2px 8px;
+  border: 1px dashed var(--accent);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.mx-rev-insignia > summary:hover { background: var(--accent-soft); }
+.mx-rev-detalle { margin: 6px 0 0; padding: 8px 10px; background: var(--panel); border: 1px solid var(--line-2); color: var(--fg-2); }
+.mx-rev-detalle dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 0; }
+.mx-rev-detalle dt { color: var(--muted); }
+.mx-rev-detalle dd { margin: 0; }
+
+.mx-rev--linea[data-revision-estado="pendiente"],
+.mx-rev--linea[data-revision-estado="corregido"] {
+  text-decoration: underline dashed var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Chip-botón en línea (revisión en línea, valor sin verificar): abre un popover con la información.
+   Funciona con toque y teclado (nada depende del hover); 24 px de alto (WCAG 2.5.8). */
+.mx-chip {
+  display: inline-block;
+  min-height: 24px;
+  margin: 0 0 0 .3em;
+  padding: 0 .45em;
+  border: 1px dashed var(--accent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  vertical-align: .1em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mx-chip:hover { background: var(--accent-soft); }
+.mx-chip:focus-visible { outline: var(--focus); outline-offset: 2px; }
+
+/* Popover (atributo HTML popover): centrado, se cierra con Esc, tocando fuera o con «Cerrar».
+   Sin soporte de popover, el texto queda visible en línea entre corchetes. */
+.mx-tt-pop {
+  font-family: var(--body);
+  font-size: .85em;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+  color: var(--fg-2);
+}
+@supports not selector(:popover-open) {
+  .mx-tt-pop::before { content: ' ['; }
+  .mx-tt-pop::after { content: ']'; }
+  .mx-tt-cerrar { display: none; }
+}
+@supports selector(:popover-open) {
+  .mx-tt-pop {
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(32em, calc(100vw - 32px));
+    margin: auto;
+    padding: 14px 16px;
+    background: var(--panel);
+    border: 2px dashed var(--accent);
+    color: var(--fg);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .mx-tt-pop:popover-open { display: block; }
+  .mx-tt-pop::backdrop { background: color-mix(in srgb, var(--bg) 55%, transparent); }
+  .mx-tt-txt { display: block; }
+  .mx-tt-tit { display: block; margin: 0 0 4px; color: var(--accent); font-weight: 600; }
+  .mx-tt-cerrar {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 0 14px;
+    background: var(--card);
+    border: 1px solid var(--line-3);
+    color: var(--fg);
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .mx-tt-cerrar:hover { border-color: var(--muted-2); }
+}
+.mx-rev-retenido {
+  display: block;
+  margin: .4em 0 0;
+  padding: 4px 8px;
+  background: var(--accent-soft);
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.mx-rev--linea .mx-rev-retenido { display: inline; margin: 0 0 0 .3em; }
+
+/* =================================================================== 7. Fórmula */
+
+.mx-formula { background: var(--panel); border: 1px solid var(--line-2); }
+.mx-formula-nombre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: .02em;
+}
+.mx-formula-expr { padding: 2px 14px; font-size: 1.05em; }
+.mx-formula-expr:focus-visible { outline-offset: -2px; }
+.mx-formula-expr .katex-display { margin: .7em 0; }
+.mx-formula-donde { padding: 10px 14px 14px; border-top: 1px dashed var(--line-2); font-size: 16px; line-height: 1.5; }
+.mx-donde-titulo { margin: 0 0 6px; font-style: italic; color: var(--fg-2); }
+.mx-donde { margin: 0; display: grid; gap: 6px; }
+.mx-donde-fila { display: grid; grid-template-columns: minmax(3.2em, max-content) 1fr; gap: 12px; align-items: baseline; }
+.mx-donde dt { text-align: right; }
+.mx-donde dd { margin: 0; color: var(--fg-2); }
+.mx-unidad { color: var(--muted); }
+
+/* =================================================================== 8. Comprueba */
+
+.mx-comprueba { background: var(--card); border: 1px solid var(--line-2); }
+.mx-comprueba[open] { border-color: var(--accent); }
+.mx-comprueba > summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  min-height: 48px;
+  padding: 10px 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.mx-comprueba > summary:hover { background: var(--card-open); background: color-mix(in srgb, var(--fg) 5%, var(--card)); }
+.mx-comprueba-pregunta { flex: 1 1 14em; }
+.mx-comprueba-resp { padding: 2px 16px 14px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--fg-2); font-size: 17px; }
+
+/* =================================================================== 9. Ejemplos y pasos */
+
+.mx-ejemplo {
+  background: var(--panel);
+  border: 1px solid var(--line-2);
+  border-top: 4px solid var(--accent);
+  padding: 14px 16px 16px;
+}
+.mx-ejemplo--guiado { border-top-color: var(--info); }
+.mx-ejemplo--guiado > .mx-etq { color: var(--info); }
+.mx-ejemplo .mx-ejemplo-titulo {
+  margin: 4px 0 .7em;
+  padding: 0;
+  border: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(22px, 4.6vw, 26px);
+  line-height: 1.12;
+  text-transform: none;
+}
+.mx-ejemplo-instr { margin: -.3em 0 .9em; color: var(--fg-2); font-size: 16px; }
+.mx-ejemplo-cuerpo { display: flex; flex-direction: column; gap: 12px; }
+.mx-ejemplo-cuerpo > * { min-width: 0; }
+
+.mx-datos { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); }
+.mx-datos-cuerpo { font-family: var(--mono); font-size: 15px; line-height: 1.6; flex: 1 1 12em; }
+
+.mx-paso { padding: 0 0 0 14px; border-left: 2px solid var(--line-3); }
+.mx-paso-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0 0 .3em; }
+.mx-paso-n {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.mx-paso-titulo { font-weight: 600; color: var(--fg); }
+.mx-paso-tu {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--info);
+  border: 1px solid currentColor;
+  padding: 0 6px;
+}
+.mx-paso--oculto { border-left-color: var(--info); border-left-style: dashed; }
+.mx-paso-pregunta { margin: 0 0 .5em; font-weight: 500; }
+.mx-paso-revelar { margin-top: 8px; }
+.mx-paso-revelar > summary,
+.mx-solucion > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-3);
+  background: var(--card);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.mx-paso-revelar > summary:hover,
+.mx-solucion > summary:hover { background: var(--card-open); background: color-mix(in srgb, var(--fg) 5%, var(--card)); border-color: var(--muted-2); }
+.mx-paso-revelar[open] > .mx-paso-cuerpo,
+.mx-solucion[open] > .mx-solucion-cuerpo { margin-top: 10px; }
+.mx-paso-respuesta { font-family: var(--mono); }
+
+.mx-porque {
+  display: block;
+  margin: .5em 0 0;
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid var(--accent);
+  color: var(--fg-2);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.mx-porque-etq {
+  margin: 0 .5em 0 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+div.mx-porque > .mx-porque-etq { margin: 0 0 .2em; }
+
+.mx-resultado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 10px 14px;
+  border: 2px solid var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+  color: var(--fg);
+}
+.mx-resultado-cuerpo { flex: 1 1 12em; }
+.mx-comprobacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--ok);
+  background: var(--card);
+  font-size: 16px;
+}
+.mx-comprobacion > .mx-etq { color: var(--ok); display: inline-flex; align-items: center; gap: 6px; }
+.mx-comprobacion-cuerpo { flex: 1 1 12em; }
+
+/* Respuesta numérica (custom element). Sin JS no se muestra: queda el «Ver la respuesta». */
+respuesta-numerica { display: block; margin: 8px 0 0; }
+respuesta-numerica:not(:defined) { display: none; }
+.mx-rn-fila { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.mx-rn-label { display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--fg-2); }
+.mx-rn-campo { display: flex; align-items: center; gap: 6px; }
+.mx-rn-input {
+  width: 9em;
+  height: 44px;
+  padding: 0 12px;
+  background: var(--input);
+  border: 1px solid var(--field-border);
+  border-radius: 0;
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 17px;
+}
+.mx-rn-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mx-rn-input[aria-invalid="true"] { border-color: var(--fault); }
+.mx-rn-u { font-family: var(--mono); color: var(--fg-2); }
+.mx-rn-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--card);
+  border: 1px solid var(--line-3);
+  color: var(--fg);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.mx-rn-btn:hover { background: var(--card-open); background: color-mix(in srgb, var(--fg) 5%, var(--card)); }
+.mx-rn-msg { display: block; min-height: 1.5em; margin-top: 6px; font-size: 15px; }
+respuesta-numerica[data-estado="correcto"] .mx-rn-msg { color: var(--ok); }
+respuesta-numerica[data-estado="incorrecto"] .mx-rn-msg,
+respuesta-numerica[data-estado="invalido"] .mx-rn-msg { color: var(--fault); }
+respuesta-numerica[data-estado="correcto"] .mx-rn-input { border-color: var(--ok); }
+
+/* =================================================================== 10. Ejercicios */
+
+.mx-ejercicio { background: var(--panel); border: 1px solid var(--line-2); padding: 14px 16px 16px; scroll-margin-top: calc(var(--header-h) + 16px); }
+.mx-ej-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 .6em; }
+.mx-ej-id { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--accent); }
+.mx-ej-dif { display: inline-flex; gap: 3px; }
+.mx-ej-dif-pip { width: 10px; height: 10px; border: 1.5px solid var(--muted); }
+.mx-ej-dif-pip.is-on { background: var(--accent); border-color: var(--accent); }
+.mx-ej-tipo { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); border: 1px solid var(--line-2); padding: 1px 8px; }
+.mx-ejercicio .mx-ejemplo-titulo { margin-top: 0; }
+.mx-enunciado { margin: 0 0 .8em; }
+.mx-solucion { margin-top: 12px; }
+.mx-solucion-cuerpo { padding: 12px 14px; background: var(--card); border: 1px solid var(--line); }
+
+/* =================================================================== 11. Herramienta y ficha */
+
+.mx-herramienta,
+.mx-ficha {
+  background: var(--card);
+  border: 1px solid var(--line-2);
+  border-left: 4px solid var(--accent);
+  padding: 14px 16px 16px;
+}
+.mx-herr-cab,
+.mx-ficha-cab { display: flex; align-items: center; gap: 10px; margin: 0 0 .4em; }
+.mx-herr-titulo,
+.mx-ficha-titulo {
+  margin: 0 0 .4em;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1.12;
+  color: var(--fg);
+}
+.mx-herr-tarea { margin: 0 0 12px; font-size: 17px; }
+.mx-ficha-desc { margin: 0 0 12px; color: var(--fg-2); font-size: 16px; }
+.mx-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+.prose .mx-acciones a.btn { text-decoration: none; color: inherit; }
+.prose .mx-acciones a.btn-primary { color: var(--accent-ink); }
+.mx-pronto { margin: 0; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* =================================================================== 12. Norma y valor de tabla */
+
+.mx-norma {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: .78em;
+  letter-spacing: .02em;
+  color: var(--fg-2);
+  border: 1px solid var(--line-3);
+  padding: .05em .45em;
+  /* Un chip no se parte en dos cajas: pasa entero a la línea siguiente; solo si es más ancho que la
+     columna se parte dentro (inline-block + max-width). */
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.35;
+  vertical-align: baseline;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.mx-valor-tabla { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mx-vt-pend { margin-left: .25em; }
+
+/* =================================================================== 13. Tabla y figura */
+
+.mx-tabla-titulo {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: .02em;
+}
+.mx-tabla-desplazable { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line-3) transparent; }
+.mx-tabla-desplazable > table { margin: 0; min-width: 100%; }
+/* Las celdas de texto se parten en líneas (con un ancho mínimo legible); solo las numéricas
+   (alineadas a la derecha o con clase .num) quedan en una línea. */
+.mx-tabla-desplazable th,
+.mx-tabla-desplazable td { white-space: normal; min-width: 6em; overflow-wrap: break-word; hyphens: auto; }
+.mx-tabla-desplazable td:first-child { min-width: 7em; }
+.mx-tabla-desplazable :is(th, td):is([align="right"], .num) { white-space: nowrap; min-width: 0; hyphens: manual; }
+.mx-tabla-fuente { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+
+.mx-figura-lienzo { background: var(--panel); border: 1px solid var(--line); padding: 12px; color: var(--fg); }
+.mx-figura-lienzo > svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
+.mx-figura-pie { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+
+.pendiente,
+.mx-pendiente {
+  padding: 14px 16px;
+  border: 2px dashed var(--line-3);
+  background: repeating-linear-gradient(45deg, var(--card) 0 12px, var(--panel) 12px 24px);
+  color: var(--fg-2);
+  font-size: 16px;
+}
+.mx-pendiente-cab { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 0 0 .4em; }
+.mx-pendiente-cab .mx-etq { color: var(--muted); }
+.mx-pendiente-id { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.mx-pendiente-desc { margin: 0; }
+
+/* =================================================================== 14. Listas especiales */
+
+/* Cada error es una tarjeta con borde de falla a la izquierda: sin viñeta suelta fuera de la caja. */
+.mx-errores > ul { list-style: none; padding-left: 0; }
+.mx-errores > ol { padding-left: 1.3em; }
+.mx-errores li { margin: .7em 0; padding: 8px 12px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--fault); }
+.mx-errores li::marker { color: var(--fault); }
+.mx-errores li > strong:first-child { color: var(--fault); }
+
+.mx-resumen { padding: 14px 16px 14px 14px; border: 1px solid var(--accent); background: var(--accent-soft); }
+.mx-resumen > ul,
+.mx-resumen > ol { margin: 0; padding-left: 1.4em; }
+.mx-resumen li { margin: .45em 0; }
+
+.mx-pasos > ol { padding-left: 2.2em; }
+.mx-pasos > ol > li { margin: .8em 0; padding: 2px 0 2px .4em; }
+.mx-pasos > ol > li::marker {
+  color: var(--accent);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.15em;
+}
+.mx-pasos > ul { padding-left: 1.4em; }
+
+/* =================================================================== 15. Móvil y movimiento */
+
+@media (max-width: 600px) {
+  .prose { font-size: 18px; }
+  .mx-callout, .mx-ejemplo, .mx-ejercicio, .mx-herramienta, .mx-ficha { padding-left: 12px; padding-right: 12px; }
+  .mx-seg-cuerpo { padding: 12px; }
+  .mx-figura-lienzo { padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mx-chevron { transition: none; }
+}
+
+/* =================================================================== 16. Impresión y fichas PDF */
+
+@media print {
+  /* Por si una hoja ajena fija colores claros: la tinta la deciden los tokens de print.css. */
+  .prose strong, .prose b, .mx-paso-titulo, .mx-resultado, a.term { color: inherit; }
+  .mx-katex-desplazable, .mx-formula-expr { overflow: visible; }
+  /* print.css oculta los botones: la información del popover se imprime en línea. */
+  .mx-tt-pop {
+    display: inline !important;
+    position: static;
+    inset: auto;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: .85em;
+  }
+  .mx-tt-pop::before { content: ' ['; }
+  .mx-tt-pop::after { content: ']'; }
+  .mx-tt-txt, .mx-tt-tit { display: inline; }
+  .mx-tt-cerrar { display: none; }
+}

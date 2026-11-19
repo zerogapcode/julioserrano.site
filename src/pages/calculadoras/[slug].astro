@@ -1,0 +1,82 @@
+---
+import { getCollection, render } from 'astro:content';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Icono from '../../components/site/Icono.astro';
+import { mdxComponents } from '../../components/mdx/index.ts';
+import { calculadoras } from '../../components/site/externos/calculadoras.ts';
+import {
+  calcEsPublica,
+  mapaTablas,
+  pendientes,
+  personaLd,
+  retencionCalculadora,
+  type EntradaCalculadora,
+  type Enlace,
+} from '../../components/curso/datos.ts';
+import { esPublica } from '../../lib/content/publish.ts';
+import { urlLeccion } from '../../lib/content/ids.ts';
+import { CATEGORIAS_CALCULADORA_UI, t } from '../../i18n/ui.ts';
+import { SITIO, urlAbsoluta } from '../../data/site.ts';
+
+export async function getStaticPaths() {
+  const [calcs, tablas] = await Promise.all([getCollection('calculadoras'), mapaTablas()]);
+  return calcs.filter((c) => calcEsPublica(c, tablas)).map((entrada) => ({ params: { slug: entrada.id }, props: { entrada } }));
+}
+
+interface Props {
+  entrada: EntradaCalculadora;
+}
+const { entrada } = Astro.props;
+const d = entrada.data;
+const Calculadora = calculadoras[entrada.id];
+const [lecciones, tablas] = await Promise.all([getCollection('lecciones'), mapaTablas()]);
+const porCodigo = new Map(lecciones.map((l) => [l.data.codigo, l]));
+const relacionadas: Enlace[] = d.lecciones.map((c) => {
+  const l = porCodigo.get(c);
+  return l
+    ? { titulo: l.data.titulo, codigo: c, url: esPublica(l) ? urlLeccion(l.id) : undefined, leccionId: l.id }
+    : { titulo: c, codigo: c };
+});
+const { Content } = await render(entrada);
+const url = `/calculadoras/${entrada.id}/`;
+const ld = {
+  '@type': 'WebApplication',
+  name: d.titulo,
+  description: d.descripcion,
+  url: urlAbsoluta(url),
+  inLanguage: SITIO.idioma,
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Cualquiera (navegador web)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+  author: personaLd(),
+  copyrightHolder: personaLd(),
+};
+---
+<ToolLayout
+  tipo="calculadora"
+  titulo={d.titulo}
+  descripcion={d.descripcion}
+  codigo={d.codigo}
+  migas={[{ nombre: 'Inicio', url: '/' }, { nombre: t('curso.calculadoras'), url: '/calculadoras/' }, { nombre: d.titulo }]}
+  meta={[CATEGORIAS_CALCULADORA_UI[d.categoria] ?? d.categoria]}
+  estado={d.estado}
+  pendientes={pendientes(entrada.body)}
+  retencion={retencionCalculadora(entrada, tablas)}
+  lecciones={relacionadas}
+  normas={d.normas}
+  advertencia={d.advertencia}
+  jsonld={ld}
+>
+  <Fragment slot="herramienta">
+    {Calculadora ? (
+      <Calculadora />
+    ) : (
+      <div class="aviso">
+        <Icono nombre="calculadora" tam={20} />
+        <p><strong>{t('estado.proximamente')}.</strong> {t('herramienta.noDisponible')}</p>
+      </div>
+    )}
+  </Fragment>
+  <Content components={mdxComponents} />
+</ToolLayout>

@@ -1,0 +1,97 @@
+{
+  "id": "astm-d120-guantes",
+  "titulo": "Clases de guantes aislantes de caucho: tensión máxima de uso, tensión de ensayo, color de etiqueta e intervalo de ensayo",
+  "norma": "ASTM D120 / OSHA 29 CFR 1910.137",
+  "seccion": "Tablas de clases",
+  "edicionTranscrita": "OSHA 29 CFR 1910.137, texto vigente en osha.gov (revisión de 2014). De ahí salen la tensión de ensayo CA (Tabla I-1, que coincide con la tensión de reensayo CA de la Tabla I-4), la tensión máxima de uso CA (Tabla I-4) y el intervalo de ensayo de la fila «Rubber insulating gloves» (Tabla I-5). La tensión máxima de uso en CC y el color de etiqueta son los de la ASTM D120: Tabla 1 y cláusula de marcado. Se tomaron de los fragmentos indexados de las ediciones D120-02a (2006) y D120-09 y de fuentes secundarias (Saf-T-Gard, JM Test Systems y WC Safety). Los PDF completos de la norma no fueron accesibles (404). Esta tabla no forma parte del CEN ni del NEC, así que no aplica la prioridad CEN 2009 > NEC.",
+  "fuentes": [
+    "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.137",
+    "https://standards.iteh.ai/catalog/standards/astm/31672df8-2c8d-4184-9df4-50d00d0e6089/astm-d120-02a-2006",
+    "https://standards.iteh.ai/catalog/standards/astm/b6abe854-b5c7-40ed-9bc7-4b9069eef240/astm-d120-09",
+    "https://www.saftgard.com/saf_t_gard_online_store/faq.aspx",
+    "https://jmtest.com/high-voltage-gloves/",
+    "https://wcsafety.com/blogs/reference/electrical-glove-classes-astm-d120",
+    "https://www.powerandcables.com/?p=33336",
+    "https://yotsugi.co.jp/english/?p=132"
+  ],
+  "descripcion": "Las seis clases de guantes aislantes de caucho (00 a 4). Para cada clase se da la tensión máxima de uso en CA y en CC, la tensión de ensayo en CA y el color de etiqueta que fija la ASTM D120, además del intervalo de ensayo periódico que exige la OSHA 29 CFR 1910.137.",
+  "columnas": [
+    { "id": "clase", "titulo": "Clase" },
+    { "id": "tension_max_uso_ca_v", "titulo": "Tensión máxima de uso CA (eficaz)", "unidad": "V" },
+    { "id": "tension_ensayo_ca_v", "titulo": "Tensión de ensayo CA (eficaz)", "unidad": "V" },
+    { "id": "tension_max_uso_cc_v", "titulo": "Tensión máxima de uso CC", "unidad": "V" },
+    { "id": "color_etiqueta", "titulo": "Color de etiqueta" },
+    { "id": "intervalo_ensayo", "titulo": "Intervalo de ensayo" }
+  ],
+  "filas": [
+    {
+      "clase": "00",
+      "tension_max_uso_ca_v": 500,
+      "tension_ensayo_ca_v": 2500,
+      "tension_max_uso_cc_v": 750,
+      "color_etiqueta": "Beige",
+      "intervalo_ensayo": "Antes de la primera entrega y cada 6 meses a partir de entonces; cuando se sospeche de su valor aislante; después de una reparación; y después de usarlos sin protectores"
+    },
+    {
+      "clase": "0",
+      "tension_max_uso_ca_v": 1000,
+      "tension_ensayo_ca_v": 5000,
+      "tension_max_uso_cc_v": 1500,
+      "color_etiqueta": "Rojo",
+      "intervalo_ensayo": "Antes de la primera entrega y cada 6 meses a partir de entonces; cuando se sospeche de su valor aislante; después de una reparación; y después de usarlos sin protectores"
+    },
+    {
+      "clase": "1",
+      "tension_max_uso_ca_v": 7500,
+      "tension_ensayo_ca_v": 10000,
+      "tension_max_uso_cc_v": 11250,
+      "color_etiqueta": "Blanco",
+      "intervalo_ensayo": "Antes de la primera entrega y cada 6 meses a partir de entonces; cuando se sospeche de su valor aislante; después de una reparación; y después de usarlos sin protectores"
+    },
+    {
+      "clase": "2",
+      "tension_max_uso_ca_v": 17000,
+      "tension_ensayo_ca_v": 20000,
+      "tension_max_uso_cc_v": 25500,
+      "color_etiqueta": "Amarillo",
+      "intervalo_ensayo": "Antes de la primera entrega y cada 6 meses a partir de entonces; cuando se sospeche de su valor aislante; después de una reparación; y después de usarlos sin protectores"
+    },
+    {
+      "clase": "3",
+      "tension_max_uso_ca_v": 26500,
+      "tension_ensayo_ca_v": 30000,
+      "tension_max_uso_cc_v": 39750,
+      "color_etiqueta": "Verde",
+      "intervalo_ensayo": "Antes de la primera entrega y cada 6 meses a partir de entonces; cuando se sospeche de su valor aislante; después de una reparación; y después de usarlos sin protectores"
+    },
+    {
+      "clase": "4",
+      "tension_max_uso_ca_v": 36000,
+      "tension_ensayo_ca_v": 40000,
+      "tension_max_uso_cc_v": 54000,
+      "color_etiqueta": "Naranja",
+      "intervalo_ensayo": "Antes de la primera entrega y cada 6 meses a partir de entonces; cuando se sospeche de su valor aislante; después de una reparación; y después de usarlos sin protectores"
+    }
+  ],
+  "notas": [
+    "Nota 1 de la Tabla I-4 de OSHA: la tensión máxima de uso es la tensión nominal de diseño más alta del sistema energizado en el que se puede trabajar con seguridad. En circuitos polifásicos es la tensión entre fases. Se toma la tensión fase-tierra solo si no hay exposición polifásica, o si los equipos están aislados o separados para eliminarla en un circuito en estrella puesto a tierra.",
+    "Nota 2 de la Tabla I-4 de OSHA: la tensión de ensayo se aplica de forma continua al menos 1 minuto y no más de 3 minutos.",
+    "La tensión de ensayo CA (Tabla I-1 de OSHA) coincide con la tensión de reensayo CA de la Tabla I-4 y con la de la Tabla 1 de la ASTM D120. La tensión de ensayo en CC no es una de las columnas de esta tabla: vale 10000, 20000, 40000, 50000, 60000 y 70000 V para las clases 00, 0, 1, 2, 3 y 4 (Tabla I-2 y Tabla I-4 de OSHA).",
+    "La tensión máxima de uso en CC es 1,5 veces la de CA. OSHA 1910.137 no la recoge; viene de la Tabla 1 de la ASTM D120.",
+    "El color de etiqueta lo fija la cláusula de marcado de la ASTM D120 (clase 00 beige, 0 rojo, 1 blanco, 2 amarillo, 3 verde, 4 naranja). OSHA no fija colores.",
+    "El intervalo de ensayo es el de la fila de guantes de la Tabla I-5 de OSHA y es el mismo para todas las clases, así que se repite en cada fila. La ASTM D120 es una norma de fabricación y no fija intervalos de ensayo en servicio.",
+    "Nota 1 de la Tabla I-5 de OSHA: un guante ensayado eléctricamente pero no entregado para servicio no puede ponerse en servicio si no se ensayó en los 12 meses anteriores.",
+    "Saf-T-Gard indica que en sectores como las telecomunicaciones, donde los guantes se usan solo como protección preventiva, el intervalo puede ser de 9 meses. OSHA 1910.137 no recoge esa excepción."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Columna intervalo_ensayo, filas de las clases 00, 0, 1, 2, 3 y 4 (6 diferencias con la misma causa). La transcripción 1 solo ponía «Antes de la primera entrega y cada 6 meses a partir de entonces» y dejaba el resto de las condiciones en una nota. La transcripción 2 traducía completa la fila «Rubber insulating gloves» de la Tabla I-5 de OSHA. Se cotejó con el texto vigente de osha.gov 1910.137: la fila de guantes dice antes de la primera entrega, cada 6 meses a partir de entonces, cuando se sospeche de su valor aislante, después de una reparación y después de usarlos sin protectores. Se adoptó el texto completo de la transcripción 2 porque reproduce fielmente la fila de la norma. El periodo de 6 meses es el mismo en las dos transcripciones, así que no hay diferencia de fondo.",
+      "Las demás columnas (tensiones CA y CC y color de etiqueta) coincidían en las dos transcripciones. Se volvieron a cotejar las tensiones CA con las Tablas I-1 e I-4 de osha.gov. Las tensiones CC y los colores se cotejaron con fragmentos indexados de la ASTM D120-02a (2006) y D120-09: fila de la clase 00 (2500 / 500 / 10000 / 750), fila de la clase 4 (40000 / 36000 / 70000 / 54000) y la frase «Class 00—beige, Class 0—red, Class 1—white, Class 2—yellow, Class 3—green, and Class 4—orange»."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

@@ -1,0 +1,56 @@
+---
+/** Tarjeta genérica (simulador, calculadora, ficha, caso, sección de recursos). Sin url → «Próximamente». */
+import Icono from '../site/Icono.astro';
+import { t } from '../../i18n/ui.ts';
+
+interface Props {
+  titulo: string;
+  descripcion?: string | undefined;
+  url?: string | undefined;
+  /** Texto superior derecho (código, categoría…). */
+  etiqueta?: string | undefined;
+  icono?: string | undefined;
+  /** Texto del pie (nivel, módulo…). */
+  meta?: string | undefined;
+  nivel?: 2 | 3;
+  /** Insignia «En revisión técnica». */
+  enRevision?: boolean;
+  /** Enlace secundario de descarga del PDF (fichas). Solo se muestra si hay `url`. */
+  pdf?: string | undefined;
+}
+const { titulo, descripcion, url, etiqueta, icono, meta, nivel = 3, enRevision = false, pdf } = Astro.props;
+const Titulo = nivel === 2 ? 'h2' : 'h3';
+const desc = descripcion && descripcion !== 'Próximamente.' ? descripcion : undefined;
+---
+<article class:list={['tarjeta', 'tarjeta-recurso', { 'es-proxima': !url }]}>
+  <div class="tarjeta-sup">
+    {icono ? <Icono nombre={icono} tam={28} grosor={1.75} /> : <span></span>}
+    {etiqueta && <span class="tarjeta-num">{etiqueta}</span>}
+  </div>
+  <Titulo class="tarjeta-titulo">{url ? <a class="tarjeta-enlace" href={url}>{titulo}</a> : titulo}</Titulo>
+  {desc && <p class="tarjeta-desc">{desc}</p>}
+  {url && pdf && (
+    <p class="sobre-enlace tr-pdf">
+      <a href={pdf} type="application/pdf" download>{t('ficha.descargarPdf')}<span class="visually-hidden">: {titulo}</span></a>
+    </p>
+  )}
+  <div class="tarjeta-pie">
+    <span>{meta ?? ''}</span>
+    {url ? (
+      enRevision ? <span class="insignia insignia-revision">{t('estado.enRevision')}</span> : <Icono nombre="flecha-der" tam={18} />
+    ) : (
+      <span class="proximamente">{t('estado.proximamente')}</span>
+    )}
+  </div>
+</article>
+
+<style>
+  .tarjeta-recurso .tarjeta-sup :global(svg) { color: var(--accent); }
+  .tarjeta-recurso.es-proxima .tarjeta-sup :global(svg) { color: var(--muted-2); }
+  .tarjeta-recurso .tarjeta-titulo { font-size: 24px; }
+  .tr-pdf { margin: 0; }
+  .tr-pdf a {
+    display: inline-flex; align-items: center; min-height: 32px;
+    font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent);
+  }
+</style>

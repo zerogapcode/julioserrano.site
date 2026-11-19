@@ -1,0 +1,63 @@
+{
+  "id": "cen-110-26-a-1",
+  "titulo": "Profundidad del espacio de trabajo alrededor de equipos eléctricos",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "Tabla 110.26(A)(1)",
+  "edicionTranscrita": "CEN FONDONORMA 200:2009 (NTF 200:2009, 8.ª revisión), Tabla 110.26(A)(1) «Espacio de Trabajo», pág. 17 (encabezado «NTF 200:2009 CÓDIGO ELÉCTRICO NACIONAL»). Se leyó en la imagen de la diapositiva 35 de la copia pública de SlideShare; los apartados 110.26(A)(1)(a) a (c) continúan en la pág. 18 (diapositiva 36). Se cotejó con el NEC 2008 (NFPA 70-2008, Table 110.26(A)(1), pág. 70-36), que tiene los mismos valores (914 mm, 1.07 m, 1.22 m), con el NEC 2005 y con el CEN FONDONORMA 200:2004. Las dos últimas ediciones usan otros redondeos métricos de las mismas distancias en pies.",
+  "fuentes": [
+    "https://www.slideshare.net/slideshow/cdigo-elctrico-nacional-8va-revisin-fondonorma-2002009pdf/254587945",
+    "https://image.slidesharecdn.com/cdigoelctriconacional8varevisinfondonorma200-2009-221129192754-eb5c38ed/75/Codigo-Electrico-Nacional-8va-Revision-FONDONORMA-200-2009-pdf-35-2048.jpg",
+    "https://image.slidesharecdn.com/cdigoelctriconacional8varevisinfondonorma200-2009-221129192754-eb5c38ed/75/Codigo-Electrico-Nacional-8va-Revision-FONDONORMA-200-2009-pdf-36-2048.jpg",
+    "https://archive.org/details/gov.law.nfpa.nec.2008",
+    "https://archive.org/download/gov.law.nfpa.nec.2008/page/n41.jpg",
+    "https://archive.org/details/gov.law.nfpa.nec.2005",
+    "https://archive.org/download/gov.law.nfpa.nec.2005/page/n41.jpg",
+    "https://archive.org/download/gov.law.nfpa.nec.2005/nfpa.nec.2005_djvu.txt",
+    "https://mitigarconsultores.wordpress.com/wp-content/uploads/2011/08/200-2004.pdf"
+  ],
+  "descripcion": "Profundidad mínima del espacio de trabajo frente a equipos de 600 V nominales o menos que puedan necesitar inspección, ajuste, reparación o mantenimiento energizados. Depende de la tensión nominal a tierra y de lo que haya al otro lado del espacio de trabajo (condiciones 1, 2 y 3).",
+  "columnas": [
+    { "id": "tension_a_tierra", "titulo": "Tensión nominal a tierra", "unidad": "V" },
+    { "id": "condicion1_m", "titulo": "Distancia libre mínima — Condición 1", "unidad": "m" },
+    { "id": "condicion2_m", "titulo": "Distancia libre mínima — Condición 2", "unidad": "m" },
+    { "id": "condicion3_m", "titulo": "Distancia libre mínima — Condición 3", "unidad": "m" }
+  ],
+  "filas": [
+    { "tension_a_tierra": "0–150", "condicion1_m": 0.914, "condicion2_m": 0.914, "condicion3_m": 0.914 },
+    { "tension_a_tierra": "151–600", "condicion1_m": 0.914, "condicion2_m": 1.07, "condicion3_m": 1.22 }
+  ],
+  "notas": [
+    "Título literal en el CEN 2009 (pág. 17): «Tabla 110.26 (A) (1) Espacio de Trabajo». Encabezados: «Tensión Nominal a Tierra», «Distancia Libre Mínima» y «Condición 1», «Condición 2», «Condición 3». El título de esta tabla es descriptivo, no literal.",
+    "Valores tal como están impresos en el CEN 2009. Fila 0-150: «914 mm (3 p)» en las tres condiciones. Fila 151-600: «914 mm (3 p)», «1,07 m (3p6”)» y «1.22 m (4 p)». Al pie dice «p: pies». El original mezcla coma y punto decimal (1,07 m y 1.22 m). Aquí todos los valores se guardan en metros: 914 mm = 0,914 m.",
+    "Equivalencias en pies: 0,914 m = 3 pies; 1,07 m = 3 pies 6 pulgadas (3½ pies); 1,22 m = 4 pies.",
+    "Condición 1 (texto literal del CEN 2009): «Partes energizadas expuestas en un lado y ninguna parte energizada o puesta a tierra en el otro lado del espacio de trabajo, o partes energizadas expuestas a ambos lados, protegidas eficazmente por madera u otros materiales aislantes adecuados. No se considerarán como partes energizadas los cables o barras aisladas que funcionen a menos de 300 V a tierra.»",
+    "Condición 2 (texto literal del CEN 2009): «Partes energizadas expuestas a un lado y partes puestas a tierra en el otro. Las paredes de concreto, ladrillo o baldosa se considerarán como puestas a tierra.»",
+    "Condición 3 (texto literal del CEN 2009): «Partes energizadas expuestas en ambos lados del espacio de trabajo (no protegidas como está previsto en la condición 1), con el operador entre ambas.»",
+    "Alcance, 110.26(A) del CEN 2009: «El espacio de trabajo para equipo que opera a tensión nominal de 600 V o menos y que pueda requerir inspección, ajuste, reparación o mantenimiento mientras está energizado cumplirá con las dimensiones indicadas en Tabla 110.26(A)(1),(2), y (3) o las que se requieran o permitan en alguna otra parte de este Código.»",
+    "Cómo se mide, 110.26(A)(1) del CEN 2009: la profundidad se toma «en la dirección del acceso a las partes energizadas». «Las distancias se medirán desde las partes energizadas si están expuestas o desde el frente del cerramiento o abertura si se encuentran encerradas.» Se permiten menos de lo que da la tabla solo en los casos (a), (b) o (c).",
+    "(a) Ensambles de frente muerto: no se exige espacio de trabajo detrás de cuadros eléctricos de frente muerto o centros de control de motores sin partes intercambiables o ajustables (fusibles, conmutadores) en su parte posterior, si todas las conexiones son accesibles desde otros lados. Si hace falta acceso posterior para trabajar en partes no electrificadas, el espacio mínimo de trabajo es de 762 mm (30 pulgadas) en horizontal.",
+    "(b) Baja tensión: «Con permiso especial, se permitirán espacios más pequeños si todas las partes no aisladas están a una tensión inferior a 30 V rms, 42 V pico o 60 V cc.»",
+    "(c) Edificios existentes: si se reemplaza el equipo eléctrico, se permite dejar el espacio de la Condición 2 entre cuadros de frente muerto, cuadros de conexiones o centros de control de motores enfrentados a lo largo de un pasillo. Hace falta que haya instrucciones escritas que prohíban abrir a la vez los equipos de ambos lados y que la instalación la revisen personas calificadas debidamente autorizadas.",
+    "Otras dimensiones de 110.26 en el CEN 2009 (págs. 17–18): ancho del espacio de trabajo igual al del equipo o 762 mm (30 pulgadas), el que sea mayor, y que permita abrir puertas o paneles abisagrados al menos 90° (110.26(A)(2)). La altura libre llega hasta la requerida en 110.26(E): 2,0 m (6½ pies) o la altura del equipo, si es mayor (110.26(A)(3)).",
+    "La misma distancia en pies tiene distinto valor métrico según la edición. CEN 2004 y NEC 2002: 900 mm / 1 m / 1,2 m. NEC 2005: 900 mm / 1,1 m / 1,2 m. NEC 2008 y CEN 2009: 914 mm / 1,07 m / 1,22 m. En pies es siempre 3 / 3½ / 4. Esta tabla usa los valores del CEN 2009.",
+    "Los textos de las condiciones del CEN 2009 son iguales a los del CEN 2004, que vienen del NEC 2002: mencionan «madera» y excluyen los cables o barras aisladas de menos de 300 V a tierra. El NEC 2005/2008 ya no tiene esas frases. Los valores numéricos, en cambio, sí son los del NEC 2008."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Fila 0–150 V, condiciones 1, 2 y 3 (3 diferencias): la transcripción 1 daba 0,9 m y la 2 daba 0,914 m. Se adoptó 0,914 m. El resolvedor encontró la tabla en el CEN 2009: pág. 17, imagen de la diapositiva 35 de SlideShare, ampliada para leer las celdas. Allí dice «914 mm (3 p)» en las tres celdas, igual que el NEC 2008. Los 0,9 m de la transcripción 1 son el redondeo del NEC 2002/2005 y del CEN 2004, que no es el de la edición prioritaria.",
+      "Fila 151–600 V, condición 1: 0,9 m (transcripción 1) frente a 0,914 m (transcripción 2). Se adoptó 0,914 m porque el CEN 2009, pág. 17, imprime «914 mm (3 p)».",
+      "Fila 151–600 V, condición 2: 1 m (transcripción 1) frente a 1,07 m (transcripción 2). Se adoptó 1,07 m porque el CEN 2009, pág. 17, imprime «1,07 m (3p6”)», como el NEC 2008 («1.07 m (3 ft 6 in.)»). Los otros valores que se mencionaron son de otras ediciones: 1 m del CEN 2004 y el NEC 2002, y 1,1 m del NEC 2005 y la NOM-001-SEDE-2012 de México. Ninguno corresponde al CEN 2009.",
+      "Fila 151–600 V, condición 3: 1,2 m (transcripción 1) frente a 1,22 m (transcripción 2). Se adoptó 1,22 m porque el CEN 2009, pág. 17, imprime «1.22 m (4 p)», igual que el NEC 2008. 1,2 m es el valor del CEN 2004 y del NEC 2002/2005.",
+      "Edición transcrita: ninguna de las dos transcripciones consiguió el CEN 2009. La 1 usó el NEC 2008 en SI, pero con los redondeos del NEC 2002/2005 (0,9 / 1,0 / 1,2 m), y lo cotejó con OSHA 1910.303 y la NOM mexicana. La 2 usó el NEC 2008 (914 mm / 1,07 m / 1,22 m) y lo cotejó con el NEC 2005 y el CEN 2004. El resolvedor leyó la tabla en la imagen de la pág. 17 del CEN 2009 (SlideShare, diapositiva 35) y confirmó los valores de la transcripción 2. También los confirmó en el texto del NEC 2008 y comprobó en el OCR del NEC 2005 que esa edición da 900 mm / 1,1 m / 1,2 m. Se registra el CEN 2009, la edición de mayor prioridad, como edición transcrita.",
+      "Columna de tensión: la transcripción 1 le puso unidad «V» y la 2 no. Ambas escribieron «0–150 V» en las celdas. Se adoptó unidad «V» en la columna y celdas «0–150» y «151–600» sin unidad, como el original («0-150», «151-600») y como las demás tablas de rangos del sitio. <ValorTabla> trata igual el guion y la raya, así que fila=\"0-150\" también funciona.",
+      "Textos de las condiciones: las dos transcripciones tradujeron la nota del NEC 2005/2008. La 2 además copió el texto literal del CEN 2004. El resolvedor comprobó que la nota del CEN 2009 (pág. 17) dice lo mismo que la del CEN 2004, incluidas la mención de la «madera» y la frase sobre cables o barras aisladas de menos de 300 V. Se adoptó el texto literal del CEN 2009 y se descartaron las traducciones del NEC.",
+      "Notas de excepciones (a), (b) y (c): se redactaron a partir del CEN 2009, págs. 17–18. El texto es el mismo del CEN 2004 que había transcrito la 2. Se añadió que el CEN 2009 fija el ancho en 762 mm (30 pulgadas); el CEN 2004 decía 750 mm.",
+      "Se omitieron las notas de la transcripción 1 sobre OSHA 1910.303 (Tabla S-1) y sobre la NOM-001-SEDE-2012. El resolvedor no pudo abrir la página de OSHA (HTTP 403), y ninguna de las dos fuentes es el CEN ni el NEC. La diferencia entre ediciones quedó explicada en las notas con las fuentes comprobadas."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

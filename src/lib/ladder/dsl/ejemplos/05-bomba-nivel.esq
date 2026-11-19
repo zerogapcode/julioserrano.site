@@ -1,0 +1,21 @@
+# Bomba de agua: cisterna con electrodos (relé de nivel -K5, protege contra marcha en seco),
+# tanque elevado con flotador -B2 y relé de supervisión de fases -F4 (retardo de reconexión).
+titulo: Bomba con relé de nivel y supervisión de fases
+alimentacion: 120 V CA, F3
+F3 = fusible
+F4 = rele-supervision
+F2 = rele-termico
+S5 = selector "Automático"
+K5 = rele-nivel "Cisterna con agua"
+B2 = flotador "Tanque lleno"
+K1 = contactor "Bomba"
+H1 = lampara verde "Bomba en marcha"
+H2 = lampara ambar "Falla"
+H3 = lampara ambar "Falla de red"
+retardo: F4 5s
+via: F4[11-14] {1} K5
+via: {1} F2[95-96] {2} S5[13-14] {3} K5[13-14] {4} B2[11-12] K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+via: F4[11-12] H3
+potencia: directo Q1 K1 F2 M1

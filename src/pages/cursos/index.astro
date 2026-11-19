@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/site/Breadcrumbs.astro';
+import TarjetaModulo from '../../components/curso/TarjetaModulo.astro';
+import TarjetaRecurso from '../../components/curso/TarjetaRecurso.astro';
+import { ContinuarCard } from '../../components/site/externos/ContinuarCard.ts';
+import { cargarCasos, cargarModulos, cargarPracticas, cargarSeries, cursoLd } from '../../components/curso/datos.ts';
+import { horas, plural } from '../../i18n/ui.ts';
+import { urlAbsoluta } from '../../data/site.ts';
+
+const [modulos, practicas, series, casos] = await Promise.all([cargarModulos(), cargarPracticas(), cargarSeries(), cargarCasos()]);
+const totalLecciones = modulos.reduce((s, m) => s + m.lecciones.length, 0);
+const totalHoras = modulos.reduce((s, m) => s + m.horas, 0);
+const practicasPublicas = practicas.filter((p) => p.publica).length;
+const seriesPublicas = series.filter((s) => s.publica).length;
+const casosPublicos = casos.filter((c) => c.publica).length;
+/** Primer módulo con página: destino de «Empieza por el Módulo N». Sin él, ContinuarCard enlazaría a esta misma página. */
+const primerModulo = modulos.find((m) => m.abierto);
+
+const ld = {
+  '@type': 'ItemList',
+  name: 'Cursos de electricidad industrial',
+  url: urlAbsoluta('/cursos/'),
+  itemListElement: modulos.filter((m) => m.abierto).map((m, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: cursoLd(m, false),
+  })),
+};
+---
+<BaseLayout
+  titulo="Cursos de electricidad industrial"
+  descripcion="Seis módulos gratuitos y abiertos: fundamentos, medición, instalaciones, máquinas eléctricas, control industrial y seguridad. Con prácticas, ejercicios y simuladores."
+  jsonld={ld}
+>
+  <Breadcrumbs migas={[{ nombre: 'Inicio', url: '/' }, { nombre: 'Cursos' }]} />
+  <header class="pagina-cab">
+    <p class="eyebrow">// Cursos</p>
+    <h1>Cursos</h1>
+    <p class="lead">
+      Seis módulos en orden, de los parámetros eléctricos al tablero de control, con la seguridad como base.
+      Puedes seguir la ruta completa o saltar al módulo que necesitas. Gratis y sin registro.
+    </p>
+    <p class="seccion-nota">
+      {plural(modulos.length, 'módulo', 'módulos')} · {plural(totalLecciones, 'lección', 'lecciones')} · unas {horas(totalHoras)} de estudio
+    </p>
+  </header>
+
+  {ContinuarCard && primerModulo && (
+    <section class="seccion" aria-label="Continúa donde quedaste">
+      <ContinuarCard inicio={primerModulo.url} moduloInicio={primerModulo.numero} tituloInicio={primerModulo.tituloCorto} />
+    </section>
+  )}
+
+  <section class="seccion" aria-labelledby="cursos-modulos">
+    <div class="seccion-cab">
+      <h2 id="cursos-modulos">Módulos</h2>
+      <a class="seccion-nota" href="/empieza-aqui/">¿Por dónde empiezo?</a>
+    </div>
+    <div class="rejilla">
+      {modulos.map((m) => <TarjetaModulo modulo={m} />)}
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="cursos-mas">
+    <div class="seccion-cab">
+      <h2 id="cursos-mas">Para practicar</h2>
+    </div>
+    <div class="rejilla">
+      <TarjetaRecurso
+        titulo="Prácticas de taller"
+        descripcion="Montajes guiados con lista de materiales, procedimiento seguro y verificación. Con instructor; para iniciarte, mando a 24 V."
+        url="/practicas/"
+        icono="herramienta"
+        etiqueta={plural(practicas.length, 'práctica', 'prácticas')}
+        meta={practicasPublicas ? `${practicasPublicas} disponibles` : 'En preparación'}
+      />
+      <TarjetaRecurso
+        titulo="Ejercicios por módulo"
+        descripcion="Series A, B y C con solución paso a paso para comprobar lo aprendido."
+        url="/recursos/#ejercicios"
+        icono="lista"
+        etiqueta={plural(series.length, 'serie', 'series')}
+        meta={seriesPublicas ? `${seriesPublicas} disponibles` : 'En preparación'}
+      />
+      <TarjetaRecurso
+        titulo="Casos integradores"
+        descripcion="Problemas de planta completos que combinan varios módulos: cálculo, montaje y diagnóstico."
+        url="/recursos/casos/"
+        icono="caso"
+        etiqueta={plural(casos.length, 'caso', 'casos')}
+        meta={casosPublicos ? `${casosPublicos} disponibles` : 'En preparación'}
+      />
+    </div>
+  </section>
+</BaseLayout>

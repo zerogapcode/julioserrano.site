@@ -1,0 +1,66 @@
+{
+  "id": "cen-cap9-tabla-1",
+  "titulo": "Porcentaje de la sección transversal de tubos y tuberías para conductores",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "Capítulo 9, Tabla 1",
+  "edicionTranscrita": "CEN FONDONORMA 200:2004 (7.ª revisión), Capítulo 9, «Notas Generales a las Tablas» y Tabla 1, pág. 693 impresa (pág. 860 del PDF de mitigarconsultores). Se leyó en la imagen de la página y no solo en el texto extraído. Se cotejó con el NEC 2005 y el NEC 2008 (NFPA 70), Chapter 9, Table 1 y «Notes to Tables». El NEC 2008 es la base del CEN 2009. Los tres valores son idénticos en las tres fuentes. No se consiguió el texto de la Tabla 1 del CEN 2009: en la copia OCR de SlideShare solo se lee el índice, que la sitúa en la pág. 760. Una tesis de la UCV (2012) que cita el CEN FONDONORMA 200:2009 reproduce los mismos valores (53, 31 y 40).",
+  "fuentes": [
+    "https://mitigarconsultores.wordpress.com/wp-content/uploads/2011/08/200-2004.pdf",
+    "https://www.slideshare.net/slideshow/cdigo-elctrico-nacional-8va-revisin-fondonorma-2002009pdf/254587945",
+    "https://archive.org/details/gov.law.nfpa.nec.2008",
+    "https://archive.org/download/gov.law.nfpa.nec.2008/nfpa.nec.2008_djvu.txt",
+    "https://archive.org/details/gov.law.nfpa.nec.2005",
+    "https://archive.org/download/gov.law.nfpa.nec.2005/nfpa.nec.2005_djvu.txt",
+    "https://saber.ucv.ve/jspui/bitstream/10872/4297/1/Tesis%20000026-2012.pdf",
+    "https://do.vlex.com/vid/resolucion-n-anexos-resolucion-1090950104"
+  ],
+  "descripcion": "Porcentaje máximo del área interna de un tubo o tubería que pueden ocupar los conductores, según cuántos sean: 53 % para uno, 31 % para dos y 40 % para más de dos. Junto con las Tablas 4 y 5 del Capítulo 9 sirve para calcular la ocupación (factor de relleno) de una canalización.",
+  "columnas": [
+    { "id": "conductores", "titulo": "Número de conductores" },
+    { "id": "porcentaje", "titulo": "Todos los tipos de conductores", "unidad": "%" }
+  ],
+  "filas": [
+    { "conductores": "1", "porcentaje": 53 },
+    { "conductores": "2", "porcentaje": 31 },
+    { "conductores": "más de 2", "porcentaje": 40 }
+  ],
+  "notas": [
+    "Títulos literales. CEN 2004: «Tabla 1. Porcentaje de la Sección Transversal de Conductos y Tubería para Conductores». Índice del CEN 2009 (pág. 760): «Porcentaje de la Sección Transversal de Conducto y Tubería para Conductores». NEC 2005/2008: «Percent of Cross Section of Conduit and Tubing for Conductors». En el CEN 2004 los encabezados son «Número de Conductores» y «Todos los Tipos de Conductores», y la última fila dice «Más de 2». El título de esta tabla es el del temario, no el literal.",
+    "Cada valor es el porcentaje máximo del área interna total del tubo o tubería que puede ocupar la suma de las áreas de los conductores, aislamiento incluido. En el original la columna no indica unidad: el porcentaje se deduce del título.",
+    "NOTA No. 1 (FPN No. 1 en el NEC): «La Tabla 1 se basa en las condiciones más comunes de cableado y alineación apropiadas de los conductores, cuando la longitud de los tramos de halado de conductores y el número de las curvas estén dentro de límites razonables. Sin embargo, es conveniente reconocer que para algunas condiciones podrán ser considerados tanto un conducto de mayor diámetro como un porcentaje de ocupación menor del conducto».",
+    "NOTA No. 2 (FPN No. 2 en el NEC): «Cuando se halen tres conductores o cables dentro de una canalización, si la relación de la canalización (diámetro interno) al conductor o cable (diámetro externo) está entre 2,8 a 3,2, puede ocurrir un atascamiento. Aunque también puede ocurrir un atascamiento cuando se halan cuatro o más conductores o cables en una canalización, la probabilidad es muy baja».",
+    "Las «Notas Generales a las Tablas» (1) a (9) que siguen se aplican a todas las tablas del Capítulo 9, no solo a la Tabla 1.",
+    "Nota general (1): «Véase en el Apéndice C el número máximo de conductores, cordones y cables flexibles, todos del mismo calibre (área de sección transversal total, incluido el aislamiento), permitidos para las distintas medidas estándar de conductos y tuberías». El NEC dice «conductors and fixture wires», es decir, conductores y cables de aparatos.",
+    "Nota general (2): «La Tabla 1 aplicará sólo a los sistemas completos de conductos o tuberías y no a las secciones diversas de conductos o tuberías que se emplean para proteger los cables expuestos contra daños físicos».",
+    "Nota general (3): «Para calcular el porcentaje de ocupación por los cables de un conducto o tubería, se tendrá también en cuenta los conductores de puesta a tierra o de conexión equipotencial de equipos, cuando se utilicen. En los cálculos serán utilizados la sección o calibre real de dichos conductores, tanto de los aislados como de los desnudos».",
+    "Nota general (4): «Cuando entre las cajas, gabinetes y envolventes similares se instalen tramos de niples de conductos o tuberías cuya longitud total no supera 600 mm (24 pulg), se permitirá que esos niples estén ocupados hasta el 60 % de su sección total y que no se apliquen a esas condiciones los factores de ajuste de 310.15(B)(2)(a)».",
+    "Nota general (5): «Para los conductores no incluidos en el Capítulo 9, como por ejemplo los cables multiconductores, se utilizarán sus dimensiones reales».",
+    "Nota general (6): «Para combinaciones de conductores de calibres diferentes se aplican las Tablas 5 y 5A del Capítulo 9 para las dimensiones de los conductores y la Tabla 4 del mismo Capítulo 9 para las dimensiones de los conductos o tuberías».",
+    "Nota general (7): «Cuando se calcule el número máximo de conductores permitidos en un conducto o tubería, todos del mismo calibre (área de sección transversal total, incluido el aislamiento), si los cálculos del número máximo de conductores permitido dan un resultado decimal de 0,8 o mayor, se usará el número entero mayor siguiente».",
+    "Nota general (8): «Cuando en otras Secciones de este Código se autorice la utilización de conductores desnudos, se permitirá utilizar las dimensiones de los conductores desnudos según la Tabla [8]». El número de la tabla falta en el original del CEN 2004 y se completa según el NEC 2005/2008 («Table 8»).",
+    "Nota general (9): «Para calcular el área porcentual de ocupación de un conducto, un cable multiconductor consistente de dos o más conductores será considerado como un solo conductor. Para los cables que contienen conductores de sección transversal elíptica, el cálculo del área de la sección transversal se basará en el uso del diámetro mayor de la elipse como diámetro de un círculo». En el NEC 2008, base del CEN 2009, la nota dice «A multiconductor cable or flexible cord of two or more conductors», así que también incluye el cordón flexible. El NEC 2005 y el CEN 2004 no lo mencionan.",
+    "En la Tabla 4 del Capítulo 9 estos porcentajes aparecen como columnas de área disponible para cada tipo de tubo: «1 Conductor 53%», «2 Conductores 31%», «Más de 2 Conductores 40%» y «60 %» (para los niples de la nota 4), además del «Área Total 100%»."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Valores numéricos: no hubo diferencias (el cotejo automático encontró 0). Las dos transcripciones dan 53, 31 y 40. El resolvedor los confirmó en la imagen de la pág. 693 del CEN 2004 y en el OCR del NEC 2005 y del NEC 2008. También coinciden con la tesis de la UCV (2012, Tabla 2.6), que cita el CEN FONDONORMA 200:2009.",
+      "Edición transcrita: ninguna transcripción consiguió el texto del CEN 2009, y el resolvedor tampoco. El OCR de SlideShare llega solo hasta la pág. 82 aprox., aunque su índice sitúa la Tabla 1 en la pág. 760. Se registra el CEN 2004, cotejado con el NEC 2008 (base del CEN 2009) y el NEC 2005.",
+      "Título: la transcripción 1 señaló que el CEN 2004 dice «Conductos y Tubería». El índice del CEN 2009 dice «Conducto y Tubería». Se mantuvo el título pedido por el temario («tubos y tuberías») y los literales quedaron en las notas.",
+      "Columnas: las dos transcripciones usaron los mismos id y títulos, que coinciden con los encabezados literales del CEN 2004. Se mantuvieron, con unidad «%» en la columna de porcentaje.",
+      "Última fila: el CEN escribe «Más de 2». Se mantuvo «más de 2», como en las dos transcripciones, y la forma literal se dejó en una nota.",
+      "Redacción de las notas: la transcripción 1 transcribió el texto literal del CEN 2004 y la 2 dio una paráfrasis propia del NEC. Se adoptó el texto literal del CEN 2004, verificado por el resolvedor en la imagen renderizada de la página (no solo en el texto extraído), porque es la redacción venezolana oficial más cercana al CEN 2009. Su contenido se cotejó nota por nota con el NEC 2008.",
+      "Nota (10) de la transcripción 2 (valores de la Tabla 5 en el peor caso; Tabla 5A para conductores compactos): se descartó. En el OCR del NEC 2008, «Notes to Tables» solo tiene las notas (1) a (9). Esa nota se añadió en una edición posterior del NEC, así que no forma parte de la base del CEN 2009.",
+      "Nota (9), «o cordón flexible»: el NEC 2008 lo incluye; el NEC 2005 y el CEN 2004, no. El CEN 2009 sigue al NEC 2008 (por ejemplo, incorpora las filas de 18 y 16 AWG en 240.4(D)). Por eso la nota recoge el texto del CEN 2004 y añade la diferencia del NEC 2008, sin poder confirmar la redacción exacta del CEN 2009.",
+      "Nota (8): la imagen de la página confirma que «según la Tabla» sin número es una omisión del propio CEN 2004 y no un fallo de extracción. Se completó como Tabla 8, según el NEC 2005/2008, y se indicó con corchetes.",
+      "Erratas del CEN 2004: en la nota (2), «sistemas completas» se corrigió a «completos». En la nota (4), «(24 “)» se escribió «(24 pulg)».",
+      "Nombre de las notas informativas: la transcripción 2 no sabía cómo traduce el CEN las «FPN». El CEN 2004 usa «NOTA No. 1» y «NOTA No. 2», y así se registraron. No se pudo confirmar la denominación en el CEN 2009.",
+      "Referencia 310.15(B)(2)(a) de la nota (4): la transcripción 2 dudaba de la numeración. Aparece igual en el CEN 2004, el NEC 2005 y el NEC 2008, así que se mantuvo.",
+      "Fuentes: el PDF del CEN 2004 que usó la transcripción 1 no tenía URL registrada. El resolvedor comprobó que su SHA-256 coincide con el de mitigarconsultores.wordpress.com y registró esa URL. De la transcripción 2 se descartaron las URL inaccesibles (codelectra.org, mitigarconsultores.com) y las de Enel y Scribd, cuyo contenido no se verificó. Se añadieron la copia del CEN 2009 en SlideShare (índice) y la tesis de la UCV."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

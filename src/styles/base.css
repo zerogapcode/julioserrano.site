@@ -33,6 +33,8 @@ img, svg { max-width: 100%; }
 .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
 .mono { font-family: var(--mono); }
 .upper { text-transform: uppercase; }
+/* Designaciones (-K1), bornes (13-14) y códigos que no se parten (src/lib/markdown/rehype-sin-cortes.ts). */
+.nw { white-space: nowrap; }
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;

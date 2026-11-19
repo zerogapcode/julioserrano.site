@@ -1,0 +1,72 @@
+---
+/**
+ * Páginas sueltas: /empieza-aqui/, /acerca/, /aviso-legal/.
+ * La URL existe siempre (está en la cabecera y el pie); si la página no es pública aún,
+ * se muestra «Próximamente» con noindex.
+ */
+import { getCollection, render } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import Icono from '../components/site/Icono.astro';
+import { mdxComponents } from '../components/mdx/index.ts';
+import { pendientes, retencionVisible, type Miga } from '../components/curso/datos.ts';
+import { esPublica } from '../lib/content/publish.ts';
+import { PAGINAS_FIJAS, SITIO } from '../data/site.ts';
+import { t } from '../i18n/ui.ts';
+
+export function getStaticPaths() {
+  return PAGINAS_FIJAS.map((pagina) => ({ params: { pagina }, props: { pagina } }));
+}
+
+const RESPALDO: Record<string, { titulo: string; descripcion: string }> = {
+  'empieza-aqui': {
+    titulo: 'Empieza aquí',
+    descripcion: 'Cómo usar los cursos gratuitos de electricidad industrial: rutas de aprendizaje, convenciones y seguridad primero.',
+  },
+  acerca: { titulo: 'Acerca de', descripcion: 'Quién está detrás de los cursos gratuitos de electricidad industrial de Julio Serrano.' },
+  'aviso-legal': { titulo: 'Aviso legal', descripcion: 'Condiciones de uso, derechos de autor y alcance del material educativo.' },
+};
+
+interface Props {
+  pagina: string;
+}
+const { pagina } = Astro.props;
+const entrada = (await getCollection('paginas')).find((p) => p.id === pagina);
+const publica = entrada ? esPublica(entrada) : false;
+const respaldo = RESPALDO[pagina] ?? { titulo: pagina, descripcion: SITIO.descripcion };
+const titulo = entrada?.data.titulo || respaldo.titulo;
+const descripcion = entrada?.data.descripcion || respaldo.descripcion;
+const locales = Astro.locals as Record<string, unknown>;
+locales['coleccion'] = 'paginas';
+const render_ = publica && entrada ? await render(entrada) : undefined;
+const Content = render_?.Content;
+const migas: Miga[] = [{ nombre: 'Inicio', url: '/' }, { nombre: titulo }];
+---
+<PageLayout
+  titulo={titulo}
+  descripcion={descripcion}
+  migas={migas}
+  headings={render_?.headings ?? []}
+  noindex={!publica}
+  pagefind={publica ? { tipo: 'Página' } : undefined}
+  estado={publica ? entrada?.data.estado : undefined}
+  pendientes={publica ? pendientes(entrada?.body) : 0}
+  retencion={entrada ? retencionVisible(entrada) : []}
+>
+  {Content ? (
+    <Content components={mdxComponents} />
+  ) : (
+    <div class="aviso">
+      <Icono nombre="reloj" tam={20} />
+      <p><strong>{t('estado.proximamente')}.</strong> {t('curso.sinContenido')} Mientras tanto, puedes ver los <a href="/cursos/">cursos</a>.</p>
+    </div>
+  )}
+  <Fragment slot="despues">
+    {pagina === 'acerca' && SITIO.correo.includes('@') && !SITIO.correo.startsWith('[') && (
+      <p class="contacto">{t('sitio.contacto')}: <a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a></p>
+    )}
+  </Fragment>
+</PageLayout>
+
+<style>
+  .contacto { margin: 0; font-family: var(--mono); font-size: 14px; color: var(--muted); }
+</style>

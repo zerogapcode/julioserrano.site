@@ -1,0 +1,60 @@
+{
+  "id": "cen-310-15-b-2-a",
+  "titulo": "Factores de ajuste para más de tres conductores portadores de corriente en una canalización o cable",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "310.15(B)(2)(a) (numeración NEC 2005/2008; confirma la del CEN)",
+  "edicionTranscrita": "NEC 2008 (NFPA 70-2008), Table 310.15(B)(2)(a) «Adjustment Factors for More Than Three Current-Carrying Conductors in a Raceway or Cable», cotejada celda por celda con el CEN FONDONORMA 200:2004 (basado en NEC 2002), «Tabla 310.15 (B)(2)(a) Factores de Ajuste para Más de Tres Conductores Portadores de Corriente en Una Canalización o Cable», pág. 128, de donde se toman los encabezados en español. No se tuvo acceso al texto del CEN FONDONORMA 200:2009: el PDF público de CODELECTRA es solo un resumen sin tablas.",
+  "fuentes": [
+    "https://www.powerandcables.com/wp-content/uploads/2020/01/2008-National-Electrical-Code-NFPA-70.pdf",
+    "https://mitigarconsultores.wordpress.com/wp-content/uploads/2011/08/200-2004.pdf",
+    "https://codelectra.org/wp-content/uploads/2020/11/NTF-200-2009.pdf",
+    "https://t3.lappcdn.com/fileadmin/catalog/es_T_pdf/T13_Capacidad_de_carga_según_el_National_Electrical_Code_NEC_de_EE_UU_es.pdf",
+    "https://www.awcwire.com/customersupport/techinfo/ampacities-and-correction-factors",
+    "https://elliottelectric.com/StaticPages/ElectricalReferences/ElectricalTables/Derate_Conductors.aspx",
+    "https://www.productinfo.schneider-electric.com/na-std-ref/viewer/5c0fee4b347bdf0001de4d55/5c0fee5b347bdf0001de4d6b/r/CorrectionAndAdjustmentFactors-F20BC8E5",
+    "https://www.ecmweb.com/qampa/code-qa-112",
+    "https://www.ecmag.com/magazine/articles/article-detail/codes-standards-sizing-conductors-part-viii",
+    "https://www.mikeholt.com/documents/catalog/05_EP/05_EP_239.pdf"
+  ],
+  "descripcion": "Porcentaje al que se reduce la ampacidad de las Tablas 310.16 a 310.19, ya corregida por temperatura ambiente, cuando hay más de tres conductores portadores de corriente en una canalización o cable, o cuando los conductores o cables van agrupados más de 600 mm sin separación y fuera de canalización.",
+  "columnas": [
+    { "id": "conductores", "titulo": "Número de conductores portadores de corriente" },
+    {
+      "id": "porcentaje",
+      "titulo": "Porcentaje de los valores en las Tablas 310.16 a 310.19, ajustadas para la temperatura ambiente si es necesario",
+      "unidad": "%"
+    }
+  ],
+  "filas": [
+    { "conductores": "4–6", "porcentaje": 80 },
+    { "conductores": "7–9", "porcentaje": 70 },
+    { "conductores": "10–20", "porcentaje": 50 },
+    { "conductores": "21–30", "porcentaje": 45 },
+    { "conductores": "31–40", "porcentaje": 40 },
+    { "conductores": "41 y más", "porcentaje": 35 }
+  ],
+  "notas": [
+    "Numeración: la tabla es la 310.15(B)(2)(a) en el NEC 2002, 2005 y 2008 y en el CEN FONDONORMA 200:2004, que escribe «Tabla 310.15 (B)(2)(a)» con punto. En el NEC 1999 era la 310-15(b)(2)(a); en el NEC 2011, 2014 y 2017 pasó a ser la 310.15(B)(3)(a), y desde el NEC 2020 es la 310.15(C)(1). Los seis porcentajes no cambiaron en ninguna de esas ediciones.",
+    "Cuándo se aplica (310.15(B)(2)(a)): cuando hay más de tres conductores portadores de corriente en una canalización o cable, o cuando conductores unipolares o cables multiconductores van agrupados más de 600 mm (24 pulg) sin mantener separación y no están en canalización. El factor multiplica la ampacidad de las Tablas 310.16 a 310.19 después de corregirla por temperatura ambiente.",
+    "Excepciones según el texto del CEN 2004: (1) con conductores de sistemas diferentes (300.3) en una canalización o cable común, el factor se aplica solo al número de conductores de potencia y alumbrado; (2) en bandejas portacables rige 392.11; (3) no se aplica en niples de 600 mm (24 pulg) o menos; (4) no se aplica a conductores subterráneos que entran o salen de una zanja exterior protegidos por tubo metálico rígido, intermedio o no metálico rígido de no más de 3,05 m, si no pasan de cuatro conductores; (5) no se aplica a cables AC y MC sin cubierta externa continua con no más de tres conductores portadores por cable, de cobre 12 AWG y no más de 20 conductores portadores agrupados; si se superan los 20 se aplica un factor del 60 %.",
+    "La tabla no tiene fila para 1 a 3 conductores: en ese caso se usan los valores de las tablas base sin ajuste (100 %).",
+    "Para saber cuántos conductores cuentan como portadores de corriente, véanse 310.15(B)(4) (conductor neutro) y 310.15(B)(5) (conductor de puesta a tierra o de unión, que no se cuenta).",
+    "Para más de tres conductores portadores con diversidad de carga, el CEN 2004 remite a la Tabla B.310.11 del Apéndice B.",
+    "Rótulo de la última fila: el CEN 2004 dice «41 y en adelante» y el NEC 2008 «41 and above». Aquí se usa «41 y más», con el mismo significado (41 conductores o más).",
+    "Los rangos de las filas son inclusivos: «4–6» significa de 4 a 6 conductores, ambos incluidos."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Valores numéricos: no hubo diferencias. Las dos transcripciones dan 80, 70, 50, 45, 40 y 35 %. El resolvedor los confirmó extrayendo el texto de la pág. 128 del PDF del CEN FONDONORMA 200:2004, que da las mismas cifras, y coinciden con el NEC 2008.",
+      "Título de la segunda columna: la transcripción 1 decía «…ajustados por temperatura ambiente si es necesario» y la 2, con traducción propia, «…si fuera necesario». Se adoptó el encabezado literal del CEN 2004 (pág. 128), «Porcentaje de los Valores en las Tablas 310.16 a 310.19, Ajustadas para la Temperatura Ambiente, si es Necesario.», solo pasado a minúsculas.",
+      "Rótulo de la última fila: las dos transcripciones usaron «41 y más». El CEN 2004 dice literalmente «41 y en adelante». Se mantuvo «41 y más» por el formato pedido y por coincidir con Lapp en español, y se dejó la variante en las notas.",
+      "Numeración: las dos transcripciones coinciden en 310.15(B)(2)(a). Está confirmada en el NEC 2008 y en el CEN 2004; en el CEN 2009 se deduce de su base NEC 2005/2008.",
+      "Edición transcrita: la transcripción 1 usó el NEC 2008 como fuente primaria, cotejado con el CEN 2004; la 2 usó NEC 2005/2008 a través de fuentes secundarias (AWC, Lapp, Elliott). Se registra como fuente el NEC 2008 más el CEN 2004 verificado directamente, porque tienen más prioridad que las secundarias y no se consiguió el CEN 2009."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

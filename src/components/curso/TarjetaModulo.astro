@@ -1,0 +1,50 @@
+---
+/**
+ * Tarjeta de módulo (index.html, líneas 131–152, convertida en enlace).
+ * Si el módulo no tiene página aún, se muestra «Próximamente» sin enlace.
+ */
+import Icono from '../site/Icono.astro';
+import { BarraModulo } from '../site/externos/BarraModulo.ts';
+import { horas, plural, t } from '../../i18n/ui.ts';
+import type { ModuloNav } from './datos.ts';
+
+interface Props {
+  modulo: ModuloNav;
+  /** Nivel del título dentro de la página. */
+  nivel?: 2 | 3;
+  progreso?: boolean;
+}
+const { modulo: m, nivel = 3, progreso = true } = Astro.props;
+const Titulo = nivel === 2 ? 'h2' : 'h3';
+const total = m.lecciones.length;
+const publicas = m.idsPublicos.length;
+const desc = m.descripcion || m.titulo;
+---
+<article class:list={['tarjeta', 'tarjeta-modulo', { 'es-proxima': !m.abierto }]} data-modulo={m.slug}>
+  <div class="tarjeta-sup">
+    <Icono nombre={m.icono} tam={30} grosor={1.75} />
+    <span class="tarjeta-num">{m.numeroTexto}</span>
+  </div>
+  <Titulo class="tarjeta-titulo">
+    {m.abierto ? <a class="tarjeta-enlace" href={m.url}>{m.tituloCorto}</a> : m.tituloCorto}
+  </Titulo>
+  <p class="tarjeta-desc">{desc}</p>
+  {m.abierto && progreso && publicas > 0 && BarraModulo && (
+    <div class="sobre-enlace tm-progreso"><BarraModulo modulo={m.slug} ids={m.idsPublicos} titulo={m.tituloCorto} /></div>
+  )}
+  <div class="tarjeta-pie">
+    <span>{total > 0 ? plural(total, 'lección', 'lecciones') : ''}{m.horas ? ` · ${horas(m.horas)}` : ''}</span>
+    {m.abierto ? (
+      publicas < total ? <span>{publicas} de {total} disponibles</span> : <Icono nombre="flecha-der" tam={18} />
+    ) : (
+      <span class="proximamente">{t('estado.proximamente')}</span>
+    )}
+  </div>
+</article>
+
+<style>
+  .tarjeta-modulo { min-height: 260px; }
+  .tarjeta-modulo .tarjeta-sup :global(svg) { color: var(--accent); }
+  .es-proxima .tarjeta-sup :global(svg) { color: var(--muted-2); }
+  .tm-progreso { margin-top: 4px; }
+</style>

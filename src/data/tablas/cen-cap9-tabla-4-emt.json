@@ -1,0 +1,62 @@
+{
+  "id": "cen-cap9-tabla-4-emt",
+  "titulo": "Dimensiones y porcentaje disponible de tubería eléctrica metálica (EMT)",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "Capítulo 9, Tabla 4 (Sección 358)",
+  "edicionTranscrita": "CEN FONDONORMA 200:2009 (NTF 200:2009, 8.ª revisión), Capítulo 9, Tabla 4, «Sección 358 - Tubería Metálica Eléctrica (EMT)», pág. 761 impresa. Se leyó en la imagen de la página (diapositiva 775) de la copia del CEN 2009 publicada en SlideShare. Se cotejó celda por celda con el NEC 2008 y el NEC 2005 (NFPA 70), Chapter 9, Table 4, «Article 358 — Electrical Metallic Tubing (EMT)», en el OCR de archive.org, y con el CEN FONDONORMA 200:2004, Capítulo 9, Tabla 4, «Sección 358 Tubería Metálica Eléctrica (EMT)», pág. 694, en el texto del PDF de mitigarconsultores. Los valores son idénticos en las cuatro fuentes.",
+  "fuentes": [
+    "https://www.slideshare.net/slideshow/cdigo-elctrico-nacional-8va-revisin-fondonorma-2002009pdf/254587945",
+    "https://image.slidesharecdn.com/cdigoelctriconacional8varevisinfondonorma200-2009-221129192754-eb5c38ed/75/Codigo-Electrico-Nacional-8va-Revision-FONDONORMA-200-2009-pdf-775-2048.jpg",
+    "https://archive.org/details/gov.law.nfpa.nec.2008",
+    "https://archive.org/download/gov.law.nfpa.nec.2008/nfpa.nec.2008_djvu.txt",
+    "https://archive.org/details/gov.law.nfpa.nec.2005",
+    "https://archive.org/download/gov.law.nfpa.nec.2005/nfpa.nec.2005_djvu.txt",
+    "https://mitigarconsultores.wordpress.com/wp-content/uploads/2011/08/200-2004.pdf",
+    "https://en.wikipedia.org/wiki/Electrical_conduit"
+  ],
+  "descripcion": "Diámetro interno nominal y área interna de la tubería eléctrica metálica (EMT), de 1/2 a 4 pulg, junto con el área que pueden ocupar los conductores cuando son más de dos (40 % del área total, según la Tabla 1 del Capítulo 9). Con ella se elige el tamaño de la tubería: la suma de las áreas de los conductores no debe superar la columna de 40 %.",
+  "columnas": [
+    { "id": "tamano_comercial", "titulo": "Tamaño comercial", "unidad": "pulg" },
+    { "id": "designador_metrico", "titulo": "Designación métrica" },
+    { "id": "diametro_interno_mm", "titulo": "Diámetro interno nominal", "unidad": "mm" },
+    { "id": "area_total_mm2", "titulo": "Área total 100 %", "unidad": "mm²" },
+    { "id": "area_40_mm2", "titulo": "Más de 2 conductores 40 %", "unidad": "mm²" }
+  ],
+  "filas": [
+    { "tamano_comercial": "1/2", "designador_metrico": 16, "diametro_interno_mm": 15.8, "area_total_mm2": 196, "area_40_mm2": 78 },
+    { "tamano_comercial": "3/4", "designador_metrico": 21, "diametro_interno_mm": 20.9, "area_total_mm2": 343, "area_40_mm2": 137 },
+    { "tamano_comercial": "1", "designador_metrico": 27, "diametro_interno_mm": 26.6, "area_total_mm2": 556, "area_40_mm2": 222 },
+    { "tamano_comercial": "1 1/4", "designador_metrico": 35, "diametro_interno_mm": 35.1, "area_total_mm2": 968, "area_40_mm2": 387 },
+    { "tamano_comercial": "1 1/2", "designador_metrico": 41, "diametro_interno_mm": 40.9, "area_total_mm2": 1314, "area_40_mm2": 526 },
+    { "tamano_comercial": "2", "designador_metrico": 53, "diametro_interno_mm": 52.5, "area_total_mm2": 2165, "area_40_mm2": 866 },
+    { "tamano_comercial": "2 1/2", "designador_metrico": 63, "diametro_interno_mm": 69.4, "area_total_mm2": 3783, "area_40_mm2": 1513 },
+    { "tamano_comercial": "3", "designador_metrico": 78, "diametro_interno_mm": 85.2, "area_total_mm2": 5701, "area_40_mm2": 2280 },
+    { "tamano_comercial": "3 1/2", "designador_metrico": 91, "diametro_interno_mm": 97.4, "area_total_mm2": 7451, "area_40_mm2": 2980 },
+    { "tamano_comercial": "4", "designador_metrico": 103, "diametro_interno_mm": 110.1, "area_total_mm2": 9521, "area_40_mm2": 3808 }
+  ],
+  "notas": [
+    "Uso: la Tabla 1 del Capítulo 9 limita la ocupación al 53 % del área total con 1 conductor, al 31 % con 2 conductores y al 40 % con más de 2. La columna de 40 % es el área máxima que pueden ocupar los conductores en el caso habitual de más de dos. Se compara con la suma de las áreas de los conductores, que para conductores aislados se toman de la Tabla 5 del Capítulo 9.",
+    "Títulos literales. CEN 2009 (pág. 761): «Tabla 4 Dimensiones y Área Porcentual de los Tubos y Tuberías. (Áreas de Conductos o Tuberías para las Combinaciones de Conductores Permitidas en la Tabla 1, Capítulo 9)», sección «Sección 358 - Tubería Metálica Eléctrica (EMT)». El CEN 2004 (pág. 694) trae el mismo título y la sección «Sección 358 Tubería Metálica Eléctrica (EMT)». NEC 2005/2008: «Article 358 — Electrical Metallic Tubing (EMT)». El título de esta tabla es el del temario, no el literal.",
+    "Columnas de la tabla que no se transcriben aquí, en mm², de 1/2 a 4 pulg (CEN 2009, iguales en el NEC 2008). 60 %: 118, 206, 333, 581, 788, 1299, 2270, 3421, 4471, 5712. 1 conductor (53 %): 104, 182, 295, 513, 696, 1147, 2005, 3022, 3949, 5046. 2 conductores (31 %): 61, 106, 172, 300, 407, 671, 1173, 1767, 2310, 2951.",
+    "Valores en pulgadas del CEN 2009 (iguales en el NEC 2008), de 1/2 a 4 pulg. Diámetro interno: 0,622; 0,824; 1,049; 1,380; 1,610; 2,067; 2,731; 3,356; 3,834; 4,334 pulg. Área total: 0,304; 0,533; 0,864; 1,496; 2,036; 3,356; 5,858; 8,846; 11,545; 14,753 pulg². 40 %: 0,122; 0,213; 0,346; 0,598; 0,814; 1,342; 2,343; 3,538; 4,618; 5,901 pulg².",
+    "Comprobación geométrica: π/4·d² con el diámetro interno reproduce el área total redondeada en las 10 filas (15,8 mm → 196,07 ≈ 196 mm²; 110,1 mm → 9520,60 ≈ 9521 mm²). El 40 % del área sin redondear reproduce la última columna (0,4 × 196,07 = 78,43 ≈ 78; 0,4 × 9520,60 = 3808,24 ≈ 3808). Las columnas de 60 %, 53 % y 31 % de la nota anterior cuadran del mismo modo.",
+    "Cómo leer los números del CEN: la coma es el separador decimal en milímetros y pulgadas (15,8; 0,622), pero también el de miles en las áreas en mm² («1,314» significa 1314 mm²). El CEN 2009 ordena las columnas de porcentaje 60 %, 53 %, 31 % y 40 %, como el NEC 2008. El CEN 2004 las ordena 31 %, 40 %, 53 % y 60 %.",
+    "La sección EMT del CEN 2009 va de 1/2 a 4 pulg (designaciones 16 a 103). No trae el renglón de 3/8 (designación 12), que sí aparece en otras secciones de la Tabla 4, como la de FMC.",
+    "Formato del tamaño comercial: el CEN 2009 imprime las fracciones mixtas con espacio y carácter de fracción («1 ¼», «1 ½», «2 ½», «3 ½»), y el CEN 2004 con barra («1 1/4»). Aquí se guardan con espacio y barra («1 1/4», «1 1/2», «2 1/2», «3 1/2»), igual que en cen-cap9-tabla-4-pvc40. Ese texto es la clave de fila para <ValorTabla>, por ejemplo fila=\"1 1/4\". La designación métrica se guarda como número."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Valores numéricos: no hubo diferencias (el cotejo automático encontró 0). Las dos transcripciones coinciden en las 50 celdas (10 tamaños × 5 columnas). El resolvedor las confirmó una por una en la imagen de la pág. 761 del CEN 2009 (ampliada para leer cada cifra), en el OCR del NEC 2008 y del NEC 2005 y en el texto del PDF del CEN 2004, pág. 694. Las cuatro fuentes dan los mismos valores.",
+      "Edición transcrita: ninguna transcripción tuvo acceso al CEN 2009. La 1 partió de la NOM-001-SEDE-2012 mexicana y la 2 transcribió de memoria y comprobó con los diámetros exteriores y espesores de Wikipedia. El resolvedor encontró la Tabla 4 del CEN 2009 en las imágenes de la copia de SlideShare (diapositiva 775 = pág. 761 impresa), así que la edición registrada es el propio CEN 2009, cotejado con el NEC 2008, el NEC 2005 y el CEN 2004.",
+      "Duda de la transcripción 2 sobre si el CEN 2009 presenta los mm de otra forma: usa la coma decimal (15,8) y la coma como separador de miles en las áreas (1,314). Los valores son los mismos del NEC y en el JSON se guardan como números.",
+      "Formato del tamaño comercial (duda de las dos transcripciones): las dos usaron «1 1/4». El CEN 2009 imprime «1 ¼» y el CEN 2004 «1 1/4». Se mantuvo «1 1/4», «1 1/2», «2 1/2» y «3 1/2», con espacio y barra ASCII, para coincidir con la tabla hermana cen-cap9-tabla-4-pvc40 y facilitar la búsqueda de filas en <ValorTabla>.",
+      "Títulos de columna: la transcripción 1 puso la unidad «pulgadas» y la 2 «pulg». Se adoptó «pulg», como en cen-cap9-tabla-4-pvc40. «Designador métrico», de las dos transcripciones, se cambió a «Designación métrica», según el encabezado del CEN 2009 («Designación Métrica»), sin tocar el id de la columna. «Más de 2 conductores 40 %» sigue el encabezado del CEN 2009 («Más de 2 Conductores 40%»).",
+      "Fuentes: se registraron la copia del CEN 2009 en SlideShare (página e imagen de la pág. 761), el OCR del NEC 2008 y el NEC 2005 de archive.org y el CEN 2004 de mitigarconsultores. Se mantuvo Wikipedia como comprobación auxiliar (diámetro exterior menos dos espesores). Se descartaron: los enlaces del DOF, porque la NOM-001-SEDE-2012 no es la edición pedida y el resolvedor no verificó su contenido; las URL inaccesibles (codelectra.org, mitigarconsultores.com, scribd), y las guías de estudio y blogs, que no son fuentes primarias."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

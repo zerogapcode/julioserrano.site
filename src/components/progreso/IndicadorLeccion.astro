@@ -1,0 +1,30 @@
+---
+/**
+ * Marca ✓ de lección completada para listas (navegación, módulo, tarjetas). Casilla vacía si está pendiente.
+ * Para lectores de pantalla añade « (completada)» solo cuando lo está: colócalo DESPUÉS del título
+ * en el orden del HTML (puedes mostrarlo a la izquierda con CSS `order`).
+ */
+interface Props {
+  leccionId: string;
+}
+const { leccionId } = Astro.props;
+---
+<span class="ind" data-leccion-id={leccionId}>
+  <span class="ind-caja" aria-hidden="true">✓</span>
+  <span class="visually-hidden ind-sr"> (completada)</span>
+</span>
+
+<script>
+  import './progreso-ui.ts';
+</script>
+
+<style>
+  .ind { display: inline-flex; flex: none; vertical-align: -0.2em; }
+  .ind-caja {
+    display: inline-grid; place-items: center; width: 20px; height: 20px;
+    border: 2px solid var(--off); color: transparent;
+    font-family: var(--mono); font-size: 13px; font-weight: 700; line-height: 1;
+  }
+  .ind[data-done] .ind-caja { border-color: var(--ok); background: var(--ok); color: var(--accent-ink); }
+  .ind:not([data-done]) .ind-sr { display: none; }
+</style>

@@ -1,0 +1,68 @@
+{
+  "id": "cen-cap9-tabla-4-rmc",
+  "titulo": "Dimensiones y porcentaje disponible de tubo metálico rígido (RMC)",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "Capítulo 9, Tabla 4 (Sección 344)",
+  "edicionTranscrita": "CEN FONDONORMA 200:2009 (NTF 200:2009, 8.ª revisión), Capítulo 9, «Tabla 4. (Continuación 4)», «Sección 344 – Tubo Metálico Rígido (RMC)», pág. 765 (encabezado «NTF 200:2009 CÓDIGO ELÉCTRICO NACIONAL»). Se leyó en la imagen de la diapositiva 779 de la copia pública de SlideShare. El título general de la Tabla 4 está en la pág. 761 (diapositiva 775). Se cotejó celda por celda con el CEN FONDONORMA 200:2004 (7.ª revisión), Tabla 4 (Continuación 4), Sección 344, pág. 697, y con la Table 4, Article 344, del NEC 2008 (NFPA 70-2008) y del NEC 2005. Los valores del alcance son idénticos en las cuatro ediciones.",
+  "fuentes": [
+    "https://www.slideshare.net/slideshow/cdigo-elctrico-nacional-8va-revisin-fondonorma-2002009pdf/254587945",
+    "https://image.slidesharecdn.com/cdigoelctriconacional8varevisinfondonorma200-2009-221129192754-eb5c38ed/75/Codigo-Electrico-Nacional-8va-Revision-FONDONORMA-200-2009-pdf-779-2048.jpg",
+    "https://image.slidesharecdn.com/cdigoelctriconacional8varevisinfondonorma200-2009-221129192754-eb5c38ed/75/Codigo-Electrico-Nacional-8va-Revision-FONDONORMA-200-2009-pdf-775-2048.jpg",
+    "https://mitigarconsultores.wordpress.com/wp-content/uploads/2011/08/200-2004.pdf",
+    "https://archive.org/details/gov.law.nfpa.nec.2008",
+    "https://archive.org/stream/gov.law.nfpa.nec.2008/nfpa.nec.2008_djvu.txt",
+    "https://archive.org/details/gov.law.nfpa.nec.2005",
+    "https://archive.org/stream/gov.law.nfpa.nec.2005/nfpa.nec.2005_djvu.txt",
+    "https://www.wheatland.com/wp-content/uploads/2018/11/Color-Rigid-Metal-Conduit-Submittal-Sheet.pdf"
+  ],
+  "descripcion": "Diámetro interno nominal, área interior total y área disponible al 40 % (más de 2 conductores) del tubo metálico rígido (RMC), en tamaños comerciales de 1/2 a 4. Sirve para comprobar la ocupación de un tubo RMC con los porcentajes de la Tabla 1 del Capítulo 9.",
+  "columnas": [
+    { "id": "tamano_comercial", "titulo": "Tamaño comercial" },
+    { "id": "designador_metrico", "titulo": "Designación métrica" },
+    { "id": "diametro_interno_mm", "titulo": "Diámetro interno nominal", "unidad": "mm" },
+    { "id": "area_total_mm2", "titulo": "Área total 100 %", "unidad": "mm²" },
+    { "id": "area_40_mm2", "titulo": "Más de 2 conductores 40 %", "unidad": "mm²" }
+  ],
+  "filas": [
+    { "tamano_comercial": "1/2", "designador_metrico": 16, "diametro_interno_mm": 16.1, "area_total_mm2": 204, "area_40_mm2": 81 },
+    { "tamano_comercial": "3/4", "designador_metrico": 21, "diametro_interno_mm": 21.2, "area_total_mm2": 353, "area_40_mm2": 141 },
+    { "tamano_comercial": "1", "designador_metrico": 27, "diametro_interno_mm": 27, "area_total_mm2": 573, "area_40_mm2": 229 },
+    { "tamano_comercial": "1 1/4", "designador_metrico": 35, "diametro_interno_mm": 35.4, "area_total_mm2": 984, "area_40_mm2": 394 },
+    { "tamano_comercial": "1 1/2", "designador_metrico": 41, "diametro_interno_mm": 41.2, "area_total_mm2": 1333, "area_40_mm2": 533 },
+    { "tamano_comercial": "2", "designador_metrico": 53, "diametro_interno_mm": 52.9, "area_total_mm2": 2198, "area_40_mm2": 879 },
+    { "tamano_comercial": "2 1/2", "designador_metrico": 63, "diametro_interno_mm": 63.2, "area_total_mm2": 3137, "area_40_mm2": 1255 },
+    { "tamano_comercial": "3", "designador_metrico": 78, "diametro_interno_mm": 78.5, "area_total_mm2": 4840, "area_40_mm2": 1936 },
+    { "tamano_comercial": "3 1/2", "designador_metrico": 91, "diametro_interno_mm": 90.7, "area_total_mm2": 6461, "area_40_mm2": 2584 },
+    { "tamano_comercial": "4", "designador_metrico": 103, "diametro_interno_mm": 102.9, "area_total_mm2": 8316, "area_40_mm2": 3326 }
+  ],
+  "notas": [
+    "Título general de la tabla en el CEN 2009, pág. 761: «Tabla 4 Dimensiones y Área Porcentual de los Tubos y Tuberías. (Áreas de Conductos o Tuberías para las Combinaciones de Conductores Permitidas en la Tabla 1, Capítulo 9).» La parte de RMC está en la pág. 765, con el rótulo «Tabla 4. (Continuación 4)» y el subtítulo «Sección 344 – Tubo Metálico Rígido (RMC)».",
+    "Encabezados literales del CEN 2009: «Designación Métrica», «Tamaño Comercial», «Diámetro Interno Nominal» (mm y pulgadas), «Área Total 100%» (mm² y pulg.²), «60%», «1 Conductor 53%», «2 Conductores 31%» y «Más de 2 Conductores 40%», cada una en mm² y pulg.². Aquí se transcribieron solo las columnas métricas del diámetro, del área total y del 40 %. Las columnas en pulgadas y las de 60 %, 53 % y 31 % quedan fuera.",
+    "Alcance: tamaños comerciales de 1/2 a 4. La tabla original empieza con el tamaño 3/8 (designación 12), sin valores («-»), y sigue con 5 (129): 128,9 mm, 13 050 mm² y 5220 mm² al 40 %; y con 6 (155): 154,8 mm, 18 821 mm² y 7528 mm² al 40 %.",
+    "El tamaño comercial es una designación nominal en pulgadas, no una medida. El CEN 2009 no le pone unidad e imprime las fracciones con caracteres especiales («½», «1 ¼»). Aquí se escriben con barra («1/2», «1 1/4»).",
+    "Separadores en el original: el CEN usa la coma como separador decimal y también como separador de miles («1,333» = 1333 mm², «8,316» = 8316 mm²). Hay además puntos sueltos: «35.4» y «52.9» en la columna del diámetro, y «1.806» y «1.363» en la fila de 2 pulgadas. Cada valor se leyó según el NEC y según el cálculo π/4·d².",
+    "Comprobación: el área total es π/4·d² con el diámetro interno nominal, redondeada a mm² entero (p. ej., 16,1 mm → 203,6 → 204 mm²). La columna del 40 % es el 40 % del área sin redondear, redondeado después (p. ej., 203,58 × 0,4 = 81,4 → 81 mm²; 8316,12 × 0,4 = 3326,4 → 3326 mm²). Todas las filas cuadran. Si se calcula el 40 % del área ya redondeada, el tamaño 1/2 da 82 (204 × 0,4 = 81,6), pero la tabla trae 81.",
+    "Los diámetros internos coinciden con los de ANSI C80.1 de la ficha de Wheatland (16,05; 21,23; 27,00; 35,41; 41,25; 52,91; 63,22; 78,49; 90,68 y 102,87 mm), redondeados a un decimal.",
+    "Uso: según la Tabla 1 del Capítulo 9, con más de 2 conductores la suma de sus áreas no debe pasar del 40 % del área interior del tubo, que es el valor de la última columna. Con 1 conductor el límite es 53 % y con 2 conductores, 31 %.",
+    "Los valores son idénticos en el CEN 2009 (pág. 765), en el CEN 2004 (pág. 697) y en la Table 4, Article 344, del NEC 2005 y del NEC 2008. El CEN 2004 ordena las columnas de porcentaje como 31 %, 40 %, 53 % y 60 %. El CEN 2009 sigue el orden del NEC: 60 %, 53 %, 31 % y 40 %."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Valores numéricos: no hubo diferencias. Las dos transcripciones coinciden en las 50 celdas de las 10 filas (designación, diámetro interno, área total y área al 40 %). El resolvedor las confirmó una por una en la imagen del CEN 2009, pág. 765 (diapositiva 779 de SlideShare), en el texto extraído del CEN 2004, pág. 697, y en el OCR del NEC 2008.",
+      "Edición transcrita: ninguna de las dos transcripciones consiguió el CEN 2009. La 1 cotejó el NEC 2008, el NEC 2005 y el CEN 2004. La 2 partió de su conocimiento del NEC y lo comprobó con los diámetros de ANSI C80.1 y con el cálculo de las áreas. El resolvedor encontró la Tabla 4 del CEN 2009 en la copia de SlideShare (pág. 761, diapositiva 775, para el título; pág. 765, diapositiva 779, para la Sección 344). Por eso se registra el CEN 2009, la edición de mayor prioridad, como edición transcrita.",
+      "Título de la columna de designación: la transcripción 1 escribió «Designación métrica» y la 2, «Designador métrico», traducción del «Metric Designator» del NEC. Se adoptó «Designación métrica», que es el encabezado literal del CEN 2009 («Designación Métrica»).",
+      "Unidad del tamaño comercial: la transcripción 2 le puso «pulg» y la 1 no le puso unidad. El encabezado del CEN 2009 («Tamaño Comercial») no lleva unidad, y el tamaño es una designación nominal. Se dejó sin unidad y se explicó en una nota.",
+      "Espacio antes del signo %: la transcripción 1 escribió «100%» y «40%», como el original. La 2 escribió «100 %» y «40 %». Se adoptó «100 %» y «40 %», con espacio, que es la norma ortográfica del español. No cambia ningún valor.",
+      "Duda de la transcripción 2 sobre el 40 % del tamaño 4 (103), 3326 mm²: resuelta. El CEN 2009 imprime «3,326» (3326 mm²), igual que el CEN 2004 y el NEC 2008.",
+      "Duda de la transcripción 1 sobre el orden de las columnas de porcentaje: el CEN 2009 sigue el orden del NEC (60 %, 53 %, 31 %, 40 %) y no el del CEN 2004 (31 %, 40 %, 53 %, 60 %). Los valores no cambian. Quedó registrado en una nota.",
+      "Duda de la transcripción 1 sobre los artefactos de OCR del NEC 2005 (p. ej., «21» por «27»): descartada. La imagen del CEN 2009 se lee con claridad y confirma las designaciones 16, 21, 27, 35, 41, 53, 63, 78, 91 y 103.",
+      "Duda de la transcripción 2 sobre los valores en pulg.² al 40 % de una guía de estudio (open-exam-prep): descartada. El CEN 2009 trae 0,220; 1,946; 3,000; 4,004 y 5,153 pulg.² para 3/4, 2 1/2, 3, 3 1/2 y 4, igual que el NEC. La guía tiene errores. Esa columna no forma parte de la transcripción.",
+      "Separadores mezclados del original («35.4», «52.9», «1.806», «1.363», y la coma de miles en «1,333» o «8,316»): ambas transcripciones los leyeron igual, según el NEC y el cálculo π/4·d². El CEN 2009 tiene las mismas irregularidades que el CEN 2004. Se explicó en una nota."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

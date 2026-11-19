@@ -1,0 +1,56 @@
+{
+  "id": "neta-termografia",
+  "titulo": "Criterios de severidad de termografía infrarroja para equipos eléctricos",
+  "norma": "ANSI/NETA MTS",
+  "seccion": "Tabla 100.18",
+  "edicionTranscrita": "ANSI/NETA MTS, Tabla 100.18 «Thermographic Survey Suggested Actions Based on Temperature Rise». Los valores y las acciones son los mismos en las ediciones recientes de la MTS (2011 a 2023) y en la Tabla 100.18 de la ANSI/NETA ATS; uno de los resultados de búsqueda describe un escaneo de la ATS-2009 con la misma tabla. No se tuvo acceso al texto primario de NETA. La tabla se transcribió de fuentes secundarias que coinciden entre sí (guías open-exam-prep de los niveles 1 y 2 de ITC) y se cotejó con el conocimiento previo de la norma. No es una tabla del CEN ni del NEC, así que el orden de prioridad CEN 2009 > NEC 2008 > NEC 2005 > CEN 2004 no se aplica.",
+  "fuentes": [
+    "https://open-exam-prep.com/study-guides/itc-ir-level-1/electrical-equipment-severity-evaluation/delta-t-severity-criteria",
+    "https://open-exam-prep.com/study-guides/itc-ir-level-2/severity-classification/neta-ats-criteria",
+    "https://www.scribd.com/document/523706073/thermography-table",
+    "https://irinfo.org/tip-of-week-alphabeta/setting-temperature-limits",
+    "https://ifactoryapp.com/article/power-plant-thermography-infrared-inspection",
+    "https://media.fluke.com/e5fe5900-3285-4e45-8896-b10600678538_original%20file.pdf",
+    "https://construnews.com/archivos/27251/severity_criteria_eng_se_ingles.pdf"
+  ],
+  "descripcion": "Acción sugerida según el calentamiento (ΔT) medido en una inspección termográfica de equipos eléctricos. La tabla tiene dos criterios: la comparación entre componentes similares con carga similar y la comparación del componente con la temperatura del aire ambiente.",
+  "columnas": [
+    { "id": "criterio", "titulo": "Criterio de comparación" },
+    { "id": "delta_t", "titulo": "Diferencia de temperatura (ΔT)", "unidad": "°C" },
+    { "id": "accion", "titulo": "Acción recomendada" }
+  ],
+  "filas": [
+    { "clave": "entre-componentes 1–3", "criterio": "entre-componentes", "delta_t": "1–3 °C", "accion": "Posible deficiencia; amerita investigación" },
+    { "clave": "entre-componentes 4–15", "criterio": "entre-componentes", "delta_t": "4–15 °C", "accion": "Indica probable deficiencia; reparar cuando el tiempo lo permita" },
+    { "clave": "entre-componentes >15", "criterio": "entre-componentes", "delta_t": ">15 °C", "accion": "Discrepancia mayor; reparar inmediatamente" },
+    { "clave": "sobre-ambiente 1–10", "criterio": "sobre-ambiente", "delta_t": "1–10 °C", "accion": "Posible deficiencia; amerita investigación" },
+    { "clave": "sobre-ambiente 11–20", "criterio": "sobre-ambiente", "delta_t": "11–20 °C", "accion": "Indica probable deficiencia; reparar cuando el tiempo lo permita" },
+    { "clave": "sobre-ambiente 21–40", "criterio": "sobre-ambiente", "delta_t": "21–40 °C", "accion": "Monitorear hasta que se puedan aplicar medidas correctivas" },
+    { "clave": "sobre-ambiente >40", "criterio": "sobre-ambiente", "delta_t": ">40 °C", "accion": "Discrepancia mayor; reparar inmediatamente" }
+  ],
+  "notas": [
+    "Estructura del original: la tabla tiene 4 renglones, uno por acción, y 3 columnas: «ΔT entre componentes similares con carga similar», «ΔT entre el componente y la temperatura del aire ambiente» y «Acción recomendada». Aquí se reorganizó en 7 filas, una por cada combinación de criterio y rango. Primero van los 3 rangos de «entre-componentes» y luego los 4 de «sobre-ambiente», cada grupo de menor a mayor ΔT, que es el orden de la tabla.",
+    "Valores de la columna criterio: «entre-componentes» es la comparación entre componentes similares con carga similar, y «sobre-ambiente» es la comparación entre el componente y la temperatura del aire ambiente. Los dos criterios no son intercambiables: una ΔT entre componentes no se evalúa con los rangos del aire ambiente.",
+    "En la columna entre componentes, el renglón de la acción «Monitor until corrective measures can be accomplished» lleva «--»: ese criterio no tiene rango para esa acción. Por eso no tiene fila propia y «entre-componentes» salta de 4–15 °C a >15 °C. La acción de monitorear solo corresponde a 21–40 °C sobre el ambiente.",
+    "Rangos tal como los escribe la norma: «1°C - 3°C», «4°C - 15°C» y «>15°C» entre componentes; «1°C - 10°C», «11°C - 20°C», «21°C - 40°C» y «>40°C» sobre el ambiente. Aquí se escriben con raya y espacio antes de la unidad («1–3 °C», «>15 °C»).",
+    "Texto original en inglés de las acciones: «Possible deficiency; warrants investigation», «Indicates probable deficiency; repair as time permits», «Monitor until corrective measures can be accomplished» y «Major discrepancy; repair immediately». La versión en español es traducción propia.",
+    "Notas al pie de la tabla NETA, resumidas. 1) Las especificaciones de temperatura varían según el tipo exacto de equipo, incluso dentro de una misma clase (por ejemplo, cables). 2) El calentamiento depende aproximadamente del cuadrado de la corriente, así que la corriente de carga influye mucho en ΔT; a falta de normas de consenso sobre ΔT, los valores de la tabla son una guía razonable. 3) Como método alternativo de evaluación, la nota remite al sistema basado en las temperaturas nominales de las normas que expone Paul Gill en Electrical Power Systems Maintenance and Testing (1998). 4) Quien haga la inspección termográfica debe estar capacitado y tener experiencia con los equipos y el sistema evaluados, y conocer la metodología termográfica.",
+    "La tabla no asigna números de prioridad ni plazos de reparación. Las escalas que circulan con prioridades P1 a P4, plazos de 7–30 o 30–90 días o rangos de 21–35 °C entre componentes no son de NETA.",
+    "Contexto de la inspección según la sección de termografía de la MTS: el equipo de imagen debe detectar una diferencia mínima de 1 °C a 30 °C, y la inspección debe hacerse en el período de máxima carga posible, con remisión a la ANSI/NFPA 70B."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Fila 6 (sobre-ambiente, 21–40 °C), columna accion. Transcripción 1: «Monitorear hasta que se puedan aplicar medidas correctivas». Transcripción 2: «Monitorear hasta que puedan realizarse las medidas correctivas». Las dos traducen el mismo texto inglés, «Monitor until corrective measures can be accomplished», que se confirmó en las dos guías de open-exam-prep. El sentido es el mismo. Se adoptó la redacción de la transcripción 1 porque, igual que el original, no lleva artículo delante de «medidas correctivas» y mantiene la forma impersonal de las demás acciones.",
+      "Rangos y acciones: no hubo otras diferencias. Las dos transcripciones coinciden en los 7 rangos (1–3, 4–15 y >15 °C entre componentes; 1–10, 11–20, 21–40 y >40 °C sobre el ambiente) y en el texto de las otras 6 acciones. El resolvedor confirmó los rangos y el texto inglés de las acciones en las dos guías de open-exam-prep.",
+      "Nota sobre el método alternativo de evaluación (diferencia en las notas, no detectada automáticamente). La transcripción 1 dice que la nota de la tabla remite al sistema basado en temperaturas nominales que expone Paul Gill (Electrical Power Systems Maintenance and Testing). La transcripción 2 dice que remite a la NFPA 70B. Se adoptó la versión de la transcripción 1: un resultado de búsqueda que describe un escaneo de la Tabla 100.18 de la ATS-2009 cita a Paul Gill (1998) como método alternativo. La NFPA 70B aparece en la sección de inspección termográfica de la MTS, a propósito de la carga durante la inspección, no en la nota de la tabla.",
+      "Fila «entre-componentes» para la acción de monitorear: las dos transcripciones la omitieron porque la norma imprime «--». Se mantuvo esa decisión y se explica en una nota.",
+      "Frase adicional de open-exam-prep en la primera acción («Record in the baseline database and re-examine on the next routine survey») y plazos de ifactoryapp (7–30 y 30–90 días): la transcripción 1 los descartó como ajenos a NETA. Se confirma que se descartan. En la consulta del resolvedor, la tabla de esas guías no mostraba esa frase, y los plazos son de un proveedor, no de la norma.",
+      "Campo «clave»: se añadió a cada fila (por ejemplo, «sobre-ambiente 21–40») porque la primera columna, criterio, se repite y <ValorTabla> necesita identificar cada fila sin ambigüedad."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

@@ -1,0 +1,119 @@
+---
+/**
+ * Página de documento genérica (páginas fijas, casos, ejercicios…): migas, cabecera, avisos de
+ * revisión, contenido con prose.css e índice opcional a la derecha (≥ 1200 px).
+ * Slots: default (contenido; va en .prose si `prosa`), "antes", "despues".
+ */
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/site/Breadcrumbs.astro';
+import MetaBusqueda from '../components/site/MetaBusqueda.astro';
+import PlegablesEscritorio from '../components/site/PlegablesEscritorio.astro';
+import Toc from '../components/curso/Toc.astro';
+import EstadoRevision from '../components/curso/EstadoRevision.astro';
+import type { Miga } from '../components/curso/datos.ts';
+
+// Estilos del contenido MDX (agente F).
+import '../styles/prose.css';
+
+interface Props {
+  titulo: string;
+  descripcion?: string | undefined;
+  /** Título para <title> si difiere del h1. */
+  tituloSeo?: string | undefined;
+  migas: Miga[];
+  eyebrow?: string | undefined;
+  lead?: string | undefined;
+  headings?: MarkdownHeading[] | undefined;
+  jsonld?: Record<string, unknown> | Record<string, unknown>[] | undefined;
+  noindex?: boolean | undefined;
+  /** Si se indica, el contenido se indexa en Pagefind con estos filtros. */
+  pagefind?: { tipo: string; modulo?: string | undefined } | undefined;
+  estado?: string | undefined;
+  pendientes?: number | undefined;
+  retencion?: string[] | undefined;
+  ogType?: 'website' | 'article' | undefined;
+  modificado?: Date | undefined;
+  /** Envuelve el contenido en .prose (por defecto, sí). */
+  prosa?: boolean | undefined;
+}
+const {
+  titulo,
+  descripcion,
+  tituloSeo,
+  migas,
+  eyebrow,
+  lead,
+  headings = [],
+  jsonld,
+  noindex,
+  pagefind,
+  estado,
+  pendientes = 0,
+  retencion = [],
+  ogType,
+  modificado,
+  prosa = true,
+} = Astro.props;
+const conIndice = headings.filter((h) => h.depth === 2).length > 1;
+const cuerpoBusqueda = pagefind ? { 'data-pagefind-body': '' } : {};
+---
+<BaseLayout
+  titulo={tituloSeo ?? titulo}
+  descripcion={descripcion}
+  jsonld={jsonld}
+  noindex={noindex}
+  ogType={ogType}
+  modificado={modificado}
+>
+  <Breadcrumbs migas={migas} />
+  <div class:list={['pag-doc', { 'con-indice': conIndice }]}>
+    <header class="pagina-cab pag-doc-cab" {...cuerpoBusqueda}>
+      {pagefind && <MetaBusqueda tipo={pagefind.tipo} modulo={pagefind.modulo} />}
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{titulo}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      {estado && (
+        <div class="pagina-cab-meta">
+          <EstadoRevision estado={estado} retencion={retencion} modo="insignias" />
+        </div>
+      )}
+      {estado && <EstadoRevision estado={estado} pendientes={pendientes} retencion={retencion} modo="avisos" />}
+      <slot name="cabecera" />
+    </header>
+    {conIndice && (
+      <div class="pag-doc-toc no-imprimir">
+        <Toc headings={headings} desde={1200} />
+      </div>
+    )}
+    <div class="pag-doc-cuerpo">
+      <slot name="antes" />
+      {prosa ? (
+        <div class="prose" {...cuerpoBusqueda}><slot /></div>
+      ) : (
+        <div {...cuerpoBusqueda}><slot /></div>
+      )}
+      <slot name="despues" />
+    </div>
+  </div>
+  {conIndice && <PlegablesEscritorio />}
+</BaseLayout>
+
+<style>
+  .pag-doc {
+    display: grid; gap: 24px; padding-bottom: 64px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'cab' 'toc' 'cuerpo';
+  }
+  .pag-doc-cab { grid-area: cab; min-width: 0; }
+  .pag-doc-toc { grid-area: toc; min-width: 0; }
+  .pag-doc-cuerpo { grid-area: cuerpo; min-width: 0; max-width: 820px; display: flex; flex-direction: column; gap: 28px; }
+  @media (min-width: 1200px) {
+    .pag-doc.con-indice {
+      column-gap: 48px;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      grid-template-rows: auto 1fr;
+      grid-template-areas: 'cab cab' 'cuerpo toc';
+    }
+  }
+</style>

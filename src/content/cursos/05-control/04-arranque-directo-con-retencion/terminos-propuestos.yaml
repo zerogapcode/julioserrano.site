@@ -1,0 +1,18 @@
+# Términos que usa M5-L04 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: paro-prioritario
+    termino: "paro prioritario"
+    ingles: "stop priority"
+    categoria: control
+    definicion: "Disposición del mando en la que el pulsador de paro, NC y en serie antes de la marcha y la retención, abre la vía aunque se pulse la marcha al mismo tiempo."
+    relacionados: [contacto-de-retencion, mando-a-tres-hilos, pulsador]
+    leccion: M5-L04
+  - slug: estacion-de-mando
+    termino: "estación de mando"
+    ingles: "control station"
+    categoria: control
+    definicion: "Caja con los pulsadores, selectores y lámparas desde donde se manda una máquina; puede estar en el tablero o lejos de él."
+    sinonimos: ["estaciones de mando", "botonera", "botoneras"]
+    relacionados: [mando-desde-varios-puntos, pulsador, lampara-de-senalizacion]
+    leccion: M5-L04

@@ -1,0 +1,102 @@
+---
+codigo: M1-L02
+titulo: "Ley de Ohm, potencia y energía"
+descripcion: "Calcula tensión, corriente, resistencia, potencia y energía en circuitos resistivos."
+nivel: basico
+duracionMin: 30
+lecturaMin: 3
+objetivos:
+  - "Calcular V, I y R con la ley de Ohm."
+  - "Calcular potencia y energía de una carga resistiva."
+terminosClave:
+  - { slug: ley-de-ohm, definicion: "Relación V = I·R entre tensión, corriente y resistencia." }
+  - { slug: potencia-activa, definicion: "Energía convertida por unidad de tiempo, en vatios." }
+prerrequisitos: [M1-L01]
+repasoDe: [M1-L01]
+herramientas:
+  - { tipo: calculadora, id: ley-de-ohm-y-potencia }
+  - { tipo: simulador, id: arranque-directo, retos: [r1] }
+practicas: [P01]
+fichas: [F01]
+estado: generado
+actualizado: 2026-11-18
+---
+
+## ¿Por qué importa?
+
+En un taller de Valencia, un calentador de 1500 W dispara el interruptor automático cada mañana. Con la ley de Ohm sabes en segundos si el circuito está bien dimensionado.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿Qué magnitud empuja a las cargas por un circuito?">La tensión, en voltios.</Comprueba>
+
+<Comprueba pregunta="¿Un conductor más largo tiene más o menos resistencia?">Más: la resistencia crece con la longitud.</Comprueba>
+
+## La ley de Ohm
+
+La corriente que circula por un conductor es proporcional a la tensión aplicada (el «voltaje» del habla cotidiana).
+
+<Formula nombre="Ley de Ohm" variables={[{s:'V', d:'tensión', u:'V'}, {s:'I', d:'corriente', u:'A'}, {s:'R', d:'resistencia', u:'Ω'}]}>
+
+$$
+V = I \cdot R
+$$
+
+</Formula>
+
+<Figura src="./img/m1-l02-f01.svg" alt="Rueda de fórmulas: V es el producto de I por R y de ahí salen las otras dos." pie="La ley de Ohm en una rueda." />
+
+Un conductor de 12 AWG a 75 °C admite <ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu75" /> A.
+
+<Revision id="m1-l02-r01" tipo="tabla" severidad="alta" ref="CEN, Sección 310.16" confianza="media" estado="pendiente" motivo="Valor de la tabla 310.16 transcrito del NEC 2008.">
+La ampacidad depende del aislamiento y de la temperatura ambiente.
+</Revision>
+
+<Comprueba pregunta="Si duplicas la tensión sobre la misma resistencia, ¿qué pasa con la corriente?">Se duplica: $I = V/R$.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Corriente de un calentador de 1500 W a 120 V" verificar={[{expr:'1500/120', esperado:12.5}, {expr:'120^2/1500', esperado:9.6}]}>
+  <Datos>P = 1500 W · V = 120 V</Datos>
+  <Paso n="1" titulo="Elige la fórmula">$I = \dfrac{P}{V}$ <Porque>Conoces potencia y tensión.</Porque></Paso>
+  <Paso n="2" titulo="Sustituye">$I = \dfrac{1500\ \text{W}}{120\ \text{V}} = 12{,}5\ \text{A}$</Paso>
+  <Resultado>I = 12,5 A; R = 9,6 Ω</Resultado>
+  <Comprobacion>12,5 A × 120 V = 1500 W</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="El mismo elemento a 240 V">
+  <Paso n="1" visible>La resistencia del elemento no cambia: R = 9,6 Ω.</Paso>
+  <Paso n="2" oculto respuesta="25" unidad="A" tolerancia="0.1">Calcula la corriente: $I = V/R$.</Paso>
+  <Paso n="3" oculto pregunta="¿Qué pasa con la potencia?">Se cuadruplica.</Paso>
+</EjemploGuiado>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Usar la potencia nominal a otra tensión** → la potencia cambia con el cuadrado de la tensión.
+- **Confundir W con Wh** → el vatio es potencia; el vatio-hora es energía.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="ley-de-ohm-y-potencia">Calcula la corriente de un horno de 3500 W a 240 V. Resultado esperado: 14,6 A.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- La ley de Ohm relaciona V, I y R.
+- La potencia es $P = V \cdot I$.
+- La energía es potencia por tiempo.
+- La potencia de una resistencia crece con el cuadrado de la tensión.
+- Verifica siempre las unidades.
+</Resumen>
+
+<FichaDescarga id="f01-formulas-esenciales" />
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009), Sección 310.16. La NT-01-2008 está derogada.

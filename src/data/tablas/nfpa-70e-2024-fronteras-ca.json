@@ -1,0 +1,80 @@
+{
+  "id": "nfpa-70e-2024-fronteras-ca",
+  "titulo": "Fronteras de aproximación a partes vivas expuestas para protección contra choque eléctrico, sistemas de corriente alterna",
+  "norma": "NFPA 70E-2024",
+  "seccion": "Tabla 130.4(E)(a)",
+  "edicionTranscrita": "NFPA 70E-2024, Tabla 130.4(E)(a) «Electric Shock Protection Approach Boundaries to Exposed Energized Electrical Conductors or Circuit Parts for Alternating-Current Systems». No se tuvo acceso al texto oficial de NFPA. Los valores y las notas a–e se tomaron de la reproducción accesible de la tabla de 2024 que publica UConn EHS (ApproachBound2024Access.pdf, abril de 2025). Se cotejaron con missioncriticalsafety.org, que da los mismos 16 renglones (lo atribuye a la edición 2027), y con arcflashtraining.org (renglones hasta 36 kV). También con los resúmenes de cambios de 2024 de brainfiller.com: fronteras restringidas alineadas con las distancias mínimas de aproximación de OSHA, corrección de redondeo de la columna 2 y nueva nota de altitud. Por último, con las Tablas R-6 y R-7 de OSHA 29 CFR 1910.269, de las que salen los valores de la frontera restringida. Las dos transcripciones iniciales reproducían de memoria la tabla de las ediciones 2015–2021, que la edición 2024 modificó.",
+  "fuentes": [
+    "https://ehs.media.uconn.edu/wp-content/uploads/sites/3238/2025/04/ApproachBound2024Access.pdf",
+    "https://missioncriticalsafety.org/tools/safepath/tables/",
+    "https://arcflashtraining.org/guide/nfpa-70e/approach-boundaries/",
+    "https://brainfiller.com/technical-articles/2024-nfpa-70e-major-changes/",
+    "https://brainfiller.com/technical-articles/2024-nfpa-70e-changes/",
+    "https://www.law.cornell.edu/cfr/text/29/1910.269",
+    "https://www.fm.virginia.edu/docs/ohs/programs/2025/ElectricalSafetyProgram%20_122325JW.pdf",
+    "http://www.depts.ttu.edu/opmanual/OP60.14D.pdf",
+    "https://ehs.illinoisstate.edu/downloads/UniversityElectricalProgram-2025.pdf",
+    "https://resources.duralabel.com/articles/arc-flash-boundary"
+  ],
+  "descripcion": "Distancias de las fronteras de aproximación limitada y restringida para protección contra choque eléctrico frente a conductores o partes de circuito energizados expuestos, en sistemas de corriente alterna, según la tensión nominal fase a fase. La frontera limitada distingue entre conductor móvil expuesto (típicamente líneas aéreas) y parte fija del circuito expuesta; la restringida ya incluye el adicional por movimiento involuntario.",
+  "columnas": [
+    { "id": "rango_tension", "titulo": "Rango de tensión nominal del sistema, fase a fase" },
+    { "id": "limitada_movil_m", "titulo": "Frontera de aproximación limitada: conductor móvil expuesto", "unidad": "m" },
+    { "id": "limitada_movil_pies", "titulo": "Frontera de aproximación limitada: conductor móvil expuesto (en pies y pulgadas)", "unidad": "pies y pulg." },
+    { "id": "limitada_fija_m", "titulo": "Frontera de aproximación limitada: parte fija del circuito expuesta", "unidad": "m" },
+    { "id": "limitada_fija_pies", "titulo": "Frontera de aproximación limitada: parte fija del circuito expuesta (en pies y pulgadas)", "unidad": "pies y pulg." },
+    { "id": "restringida_m", "titulo": "Frontera de aproximación restringida (incluye el adicional por movimiento involuntario)", "unidad": "m" },
+    { "id": "restringida_pies", "titulo": "Frontera de aproximación restringida (incluye el adicional por movimiento involuntario, en pies y pulgadas)", "unidad": "pies y pulg." }
+  ],
+  "filas": [
+    { "rango_tension": "Menos de 50 V", "limitada_movil_m": "No especificado", "limitada_movil_pies": "No especificado", "limitada_fija_m": "No especificado", "limitada_fija_pies": "No especificado", "restringida_m": "No especificado", "restringida_pies": "No especificado" },
+    { "rango_tension": "50 V–150 V", "limitada_movil_m": 3.1, "limitada_movil_pies": "10 pies 0 pulg.", "limitada_fija_m": 1.0, "limitada_fija_pies": "3 pies 6 pulg.", "restringida_m": "Evitar contacto", "restringida_pies": "Evitar contacto" },
+    { "rango_tension": "151 V–750 V", "limitada_movil_m": 3.1, "limitada_movil_pies": "10 pies 0 pulg.", "limitada_fija_m": 1.0, "limitada_fija_pies": "3 pies 6 pulg.", "restringida_m": 0.31, "restringida_pies": "1 pie 0 pulg." },
+    { "rango_tension": "751 V–5 kV", "limitada_movil_m": 3.1, "limitada_movil_pies": "10 pies 0 pulg.", "limitada_fija_m": 1.0, "limitada_fija_pies": "3 pies 6 pulg.", "restringida_m": 0.63, "restringida_pies": "2 pies 1 pulg." },
+    { "rango_tension": "5.1 kV–15 kV", "limitada_movil_m": 3.1, "limitada_movil_pies": "10 pies 0 pulg.", "limitada_fija_m": 1.5, "limitada_fija_pies": "5 pies 0 pulg.", "restringida_m": 0.65, "restringida_pies": "2 pies 2 pulg." },
+    { "rango_tension": "15.1 kV–36 kV", "limitada_movil_m": 3.1, "limitada_movil_pies": "10 pies 0 pulg.", "limitada_fija_m": 1.8, "limitada_fija_pies": "6 pies 0 pulg.", "restringida_m": 0.77, "restringida_pies": "2 pies 7 pulg." },
+    { "rango_tension": "36.1 kV–46 kV", "limitada_movil_m": 3.1, "limitada_movil_pies": "10 pies 0 pulg.", "limitada_fija_m": 2.5, "limitada_fija_pies": "8 pies 0 pulg.", "restringida_m": 0.84, "restringida_pies": "2 pies 10 pulg." },
+    { "rango_tension": "46.1 kV–72.5 kV", "limitada_movil_m": 3.1, "limitada_movil_pies": "10 pies 0 pulg.", "limitada_fija_m": 2.5, "limitada_fija_pies": "8 pies 0 pulg.", "restringida_m": 1.0, "restringida_pies": "3 pies 4 pulg." },
+    { "rango_tension": "72.6 kV–121 kV", "limitada_movil_m": 3.3, "limitada_movil_pies": "10 pies 8 pulg.", "limitada_fija_m": 2.5, "limitada_fija_pies": "8 pies 0 pulg.", "restringida_m": 1.2, "restringida_pies": "3 pies 9 pulg." },
+    { "rango_tension": "121.1 kV–145 kV", "limitada_movil_m": 3.4, "limitada_movil_pies": "11 pies 0 pulg.", "limitada_fija_m": 3.1, "limitada_fija_pies": "10 pies 0 pulg.", "restringida_m": 1.3, "restringida_pies": "4 pies 4 pulg." },
+    { "rango_tension": "145.1 kV–169 kV", "limitada_movil_m": 3.6, "limitada_movil_pies": "11 pies 8 pulg.", "limitada_fija_m": 3.6, "limitada_fija_pies": "11 pies 8 pulg.", "restringida_m": 1.5, "restringida_pies": "4 pies 10 pulg." },
+    { "rango_tension": "169.1 kV–242 kV", "limitada_movil_m": 4.0, "limitada_movil_pies": "13 pies 0 pulg.", "limitada_fija_m": 4.0, "limitada_fija_pies": "13 pies 0 pulg.", "restringida_m": 2.1, "restringida_pies": "6 pies 8 pulg." },
+    { "rango_tension": "242.1 kV–362 kV", "limitada_movil_m": 4.7, "limitada_movil_pies": "15 pies 4 pulg.", "limitada_fija_m": 4.7, "limitada_fija_pies": "15 pies 4 pulg.", "restringida_m": 3.5, "restringida_pies": "11 pies 2 pulg." },
+    { "rango_tension": "362.1 kV–420 kV", "limitada_movil_m": 5.8, "limitada_movil_pies": "19 pies 0 pulg.", "limitada_fija_m": 5.8, "limitada_fija_pies": "19 pies 0 pulg.", "restringida_m": 4.3, "restringida_pies": "14 pies 0 pulg." },
+    { "rango_tension": "420.1 kV–550 kV", "limitada_movil_m": 5.8, "limitada_movil_pies": "19 pies 0 pulg.", "limitada_fija_m": 5.8, "limitada_fija_pies": "19 pies 0 pulg.", "restringida_m": 5.1, "restringida_pies": "16 pies 8 pulg." },
+    { "rango_tension": "550.1 kV–800 kV", "limitada_movil_m": 7.2, "limitada_movil_pies": "23 pies 9 pulg.", "limitada_fija_m": 7.2, "limitada_fija_pies": "23 pies 9 pulg.", "restringida_m": 6.9, "restringida_pies": "22 pies 7 pulg." }
+  ],
+  "notas": [
+    "Título original (2024): «Electric Shock Protection Approach Boundaries to Exposed Energized Electrical Conductors or Circuit Parts for Alternating-Current Systems». Encabezados de columna: (1) «Nominal System Voltage Range, Phase to Phase» (nota a); (2) «Limited Approach Boundary: Exposed Movable Conductor» (nota c); (3) «Limited Approach Boundary: Exposed Fixed Circuit Part»; (4) «Restricted Approach Boundary; Includes Inadvertent Movement Adder» (notas b y d). El título de esta ficha es una traducción, no un texto literal.",
+    "Cada distancia ocupa dos columnas: metros (número) y pies y pulgadas (texto). Los metros son los que imprime la norma, que redondea la conversión: 3 pies 6 pulg. = 1,07 m, pero la tabla imprime 1,0 m; 10 pies = 3,05 m, y la tabla imprime 3,1 m. Un valor impreso como «1.0 m» o «4.0 m» se guarda como el número 1 o 4.",
+    "Textos traducidos: «Not specified» → «No especificado»; «Avoid contact» → «Evitar contacto»; «ft» → «pies» («pie» en singular); «in.» → «pulg.». En los renglones «No especificado» y «Evitar contacto» el mismo texto va en la columna en metros y en la de pies.",
+    "Nota (1) de la tabla: para la frontera de relámpago de arco (arc flash boundary), ver 130.5(E). Esa frontera no está en esta tabla.",
+    "Nota (2) de la tabla: todas las dimensiones son la distancia desde los conductores o partes de circuito energizados expuestos hasta el trabajador.",
+    "Nota a: en sistemas monofásicos de más de 250 V, se elige el rango igual a la tensión máxima fase a tierra del sistema multiplicada por 1,732.",
+    "Nota b (frontera restringida): ver la definición en el Artículo 100 de NFPA 70E, el texto de 130.4(F)(3) y el Anexo informativo C.",
+    "Nota c: «conductor móvil expuesto» describe la condición en que la distancia entre el conductor y la persona no está bajo el control de la persona. El término se aplica normalmente a conductores de líneas aéreas sostenidos por postes.",
+    "Nota d (nueva en 2024): la frontera restringida de la columna 4 se basa en una altitud no mayor de 900 m (3000 pies). A mayor altitud debe considerarse ajustarla. OSHA 29 CFR 1910.269, Tabla R-5, da factores de corrección por altitud para las distancias mínimas de aproximación. En Venezuela hay zonas de trabajo por encima de 900 m, por ejemplo en los Andes.",
+    "Nota e (renglón 50 V–150 V): incluye los circuitos cuya exposición no excede 120 V nominales.",
+    "Cambios de 2024 respecto de las ediciones 2015–2021: la columna 2 pasó de 3,0 m a 3,1 m (corrección de redondeo de 10 pies); el renglón 751 V–15 kV se dividió en 751 V–5 kV y 5,1 kV–15 kV; las fronteras restringidas se alinearon con las distancias mínimas de aproximación fase a tierra de OSHA 29 CFR 1910.269, Tablas R-6 y R-7; los rangos por encima de 72,5 kV pasaron de valores discretos (138–145 kV, 161–169 kV, 230–242 kV, 345–362 kV, 500–550 kV, 765–800 kV) a rangos continuos, con un rango nuevo de 362,1 kV–420 kV; y se añadió la nota d sobre altitud.",
+    "Hasta 72,5 kV los rangos y las fronteras restringidas siguen la Tabla R-6 de OSHA 1910.269 (0,63 m; 0,65 m; 0,77 m; 0,84 m; 1,00 m fase a tierra). Por encima siguen la Tabla R-7 (1,13 m; 1,30 m; 1,46 m; 2,01 m; 3,41 m; 4,25 m; 5,07 m; 6,88 m fase a tierra), redondeadas hacia arriba en la tabla de NFPA 70E. Para 151 V–750 V, NFPA conserva 0,31 m (1 pie), algo menos que los 0,33 m de OSHA para 301 V–750 V.",
+    "Numeración: la tabla es la 130.4(E)(a) en la edición 2024. La edición 2012 la numeraba 130.4(C)(a), según la reproducción del manual de Texas Tech de 2013, y la edición 2018 la numeraba 130.4(D)(a). La frontera de aproximación prohibida se eliminó en la edición 2015.",
+    "Esta tabla es de NFPA 70E (seguridad eléctrica en el trabajo); no forma parte del Código Eléctrico Nacional venezolano (FONDONORMA 200) ni del NEC (NFPA 70)."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Formato de pulgadas (37 diferencias): todas las celdas con pies y pulgadas de los renglones 50 V–150 V a 765 kV–800 kV, salvo la restringida de 500 kV–550 kV (tratada aparte). La transcripción 1 escribía «pulg.» y la 2, «pulg». Los valores eran iguales. Se adoptó «pulg.», abreviatura con punto, como el «in.» del original. Además, cada distancia se separó en dos columnas, metros (número) y pies y pulgadas (texto), como en las demás tablas del sitio, donde <ValorTabla> no añade la unidad.",
+      "Renglón 500 kV–550 kV, frontera restringida: «3.6 m (11 pies 10 pulg.)» (transcripción 1) frente a «3.6 m (11 pies 8 pulg)» (transcripción 2). En la tabla anterior a 2024 el valor correcto era 3,6 m (11 pies 10 pulg.). Así aparece en la Tabla 130.4(C)(a) de 2012 reproducida por Texas Tech (OP 60.14D, 2013) y en la reproducción de la Universidad de Virginia (2025). Illinois State (2025) da 11 pies 8 pulg., pero su tabla tiene otros errores evidentes («354 kV», 2 pies 9 pulg. en 15,1–36 kV, 3 pies 6 pulg. en 46,1–72,5 kV). De todos modos, en la edición 2024 ese renglón ya no existe: lo sustituye 420,1 kV–550 kV, con frontera restringida de 5,1 m (16 pies 8 pulg.). Se adoptó el valor de 2024.",
+      "Edición (no detectada automáticamente, porque ambas transcripciones coincidían): las dos reproducían de memoria la tabla de 2015–2021, y la edición 2024 la modificó. Se adoptaron los 16 renglones de 2024 de la reproducción de UConn EHS. Coinciden celda por celda con missioncriticalsafety.org y, hasta 36 kV, con arcflashtraining.org. Concuerdan con los cambios que resume brainfiller.com y con las Tablas R-6 y R-7 de OSHA 1910.269. Cambios aplicados respecto de ambas transcripciones: (a) columna 2 de todos los renglones hasta 72,5 kV, 3,0 m → 3,1 m (10 pies 0 pulg.), y columna 3 de 121,1–145 kV, 3,0 m → 3,1 m; (b) 751 V–15 kV dividido en 751 V–5 kV (1,0 m / 3 pies 6 pulg. y 0,63 m / 2 pies 1 pulg.) y 5,1 kV–15 kV (1,5 m / 5 pies 0 pulg. y 0,65 m / 2 pies 2 pulg.); (c) frontera restringida 151 V–750 V, 0,3 m → 0,31 m; 15,1–36 kV, 0,8 m → 0,77 m; 36,1–46 kV, 0,8 m (2 pies 9 pulg.) → 0,84 m (2 pies 10 pulg.); 46,1–72,5 kV, 3 pies 3 pulg. → 3 pies 4 pulg.; 72,6–121 kV, 1,0 m (3 pies 4 pulg.) → 1,2 m (3 pies 9 pulg.); (d) rangos superiores: 138–145 → 121,1–145 kV (restringida 1,3 m / 4 pies 4 pulg.); 161–169 → 145,1–169 kV (1,5 m / 4 pies 10 pulg.); 230–242 → 169,1–242 kV (2,1 m / 6 pies 8 pulg.); 345–362 → 242,1–362 kV (3,5 m / 11 pies 2 pulg.); nuevo 362,1–420 kV (5,8 m, 5,8 m, 4,3 m / 14 pies 0 pulg.); 500–550 → 420,1–550 kV (5,1 m / 16 pies 8 pulg.); 765–800 → 550,1–800 kV (6,9 m / 22 pies 7 pulg.).",
+      "Duda de la transcripción 1 sobre un posible cambio a 1000 V en 2024: no ocurrió. Se mantienen 151 V–750 V y el corte en 751 V. Lo nuevo es la división en 5 kV.",
+      "Dudas de ambas transcripciones sobre 36,1–46 kV (2 pies 9 pulg.) y 72,6–121 kV (3 pies 4 pulg.): eran los valores de 2015–2021, y en 2024 cambiaron a 0,84 m (2 pies 10 pulg.) y 1,2 m (3 pies 9 pulg.). La columna 3 de 72,6–121 kV sigue en 2,5 m (8 pies 0 pulg.).",
+      "Notas: las dos transcripciones daban las notas (1), (2), a y c de ediciones anteriores. La 2 citaba además la nota b sin el apartado. Se adoptaron las notas de 2024 según UConn: b remite a 130.4(F)(3); d, nueva, trata de la altitud; e, del renglón 50 V–150 V, existía antes con otra letra.",
+      "Numeración histórica: la transcripción 1 decía 130.4(C)(a) para 2015/2018 y 130.4(D)(a) para 2021; la 2, 130.4(D)(a) para 2018 y 130.4(E)(a) para 2021. Solo se registra lo comprobado: 130.4(C)(a) en 2012 (Texas Tech) y 130.4(D)(a) en 2018 (duralabel, citado por la transcripción 2). La numeración de 2015 y 2021 no se verificó.",
+      "Se descartaron las URL de las transcripciones que devolvieron 403/404 o no contenían la tabla. Límite de la resolución: no se consultó el texto oficial de NFPA 70E-2024 (link.nfpa.org requiere sesión). Los valores salen de reproducciones secundarias que coinciden entre sí y con OSHA."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

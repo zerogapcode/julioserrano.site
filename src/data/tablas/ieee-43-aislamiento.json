@@ -1,0 +1,75 @@
+{
+  "id": "ieee-43-aislamiento",
+  "titulo": "Prueba de resistencia de aislamiento de máquinas rotativas: tensiones de prueba, valores mínimos e índice de polarización",
+  "norma": "IEEE 43-2013",
+  "seccion": "Tablas 1, 3 y 4",
+  "edicionTranscrita": "IEEE Std 43-2013, «IEEE Recommended Practice for Testing Insulation Resistance of Electric Machinery». Aprobada el 2013-12-11 y publicada el 2014-03-06; sustituye a IEEE 43-2000. IEEE la declaró inactiva el 2024-03-21 y la revisión P43 está en curso. No se consultó el texto primario, que es de pago. La tabla se reconstruyó con reproducciones secundarias de la edición 2013: la Tabla 100.11 de ANSI/NETA MTS-2015 y ATS-2017 («Values based on IEEE Std 43-2013», reproducida en forum.testguy.net), guías de open-exam-prep.com e insulationtesting.com y el artículo de reliamag.com sobre los cambios de 2013 frente a 2000. Esta tabla no está en el CEN (FONDONORMA 200) ni en el NEC, así que no aplica la prioridad CEN/NEC.",
+  "fuentes": [
+    "https://standards.ieee.org/ieee/43/4791/",
+    "https://shop.standards.ie/en-ie/standards/ieee-43-2013-570483_saig_ieee_ieee_1305467",
+    "https://forum.testguy.net/content/240",
+    "https://open-exam-prep.com/study-guides/neta-ett-level-ii/insulation-resistance-testing/ir-test-voltages-ieee-43-minimums",
+    "https://open-exam-prep.com/study-guides/pe-electrical-power/measurement-instrumentation/insulation-resistance-megger",
+    "https://insulationtesting.com/insulation-resistance-testing-motors-ieee-43/",
+    "https://insulationtesting.com/polarization-index/",
+    "https://reliamag.com/articles/insulation-testing-ieee-standards-43-and-p97/",
+    "https://reliamag.com/topics/articles/insulation-testing-ieee-standards-43-and-p97",
+    "https://www.cbmconnect.com/the-importance-behind-the-addition-of-annex-d-in-ieee-standard-43-2013/",
+    "https://www.plantservices.com/articles/2003/135",
+    "https://wiki.testguy.net/t/field-testing-of-motors/249",
+    "https://industrialmonitordirect.com/blogs/knowledgebase/electrical-insulation-testing-megger-procedures-and-acceptance",
+    "https://www.manualslib.com/manual/1247879/Siemens-1la8.html?page=43"
+  ],
+  "descripcion": "Tensión continua de prueba según la tensión nominal del devanado, resistencia de aislamiento mínima a 1 minuto (corregida a 40 °C) según el tipo de devanado, e índice de polarización mínimo según la clase térmica del aislamiento, para máquinas rotativas de 750 W o más según IEEE 43-2013.",
+  "columnas": [
+    { "id": "tabla", "titulo": "Tabla" },
+    { "id": "condicion", "titulo": "Condición" },
+    { "id": "valor", "titulo": "Valor" },
+    { "id": "unidad", "titulo": "Unidad" }
+  ],
+  "filas": [
+    { "clave": "tp-menor-1000", "tabla": "tension-prueba", "condicion": "Tensión nominal del devanado < 1000 V", "valor": 500, "unidad": "V c.c." },
+    { "clave": "tp-1000-2500", "tabla": "tension-prueba", "condicion": "Tensión nominal del devanado 1000–2500 V", "valor": "500–1000", "unidad": "V c.c." },
+    { "clave": "tp-2501-5000", "tabla": "tension-prueba", "condicion": "Tensión nominal del devanado 2501–5000 V", "valor": "1000–2500", "unidad": "V c.c." },
+    { "clave": "tp-5001-12000", "tabla": "tension-prueba", "condicion": "Tensión nominal del devanado 5001–12 000 V", "valor": "2500–5000", "unidad": "V c.c." },
+    { "clave": "tp-mayor-12000", "tabla": "tension-prueba", "condicion": "Tensión nominal del devanado > 12 000 V", "valor": "5000–10 000", "unidad": "V c.c." },
+    { "clave": "ir-antes-1970", "tabla": "ir-minimo", "condicion": "La mayoría de los devanados fabricados antes de 1970 aproximadamente, todos los devanados de campo y otros no descritos abajo", "valor": "kV + 1", "unidad": "MΩ" },
+    { "clave": "ir-preformadas-ca", "tabla": "ir-minimo", "condicion": "La mayoría de los devanados de c.a. fabricados después de 1970 aproximadamente (bobinas preformadas)", "valor": 100, "unidad": "MΩ" },
+    { "clave": "ir-aleatorio-bt", "tabla": "ir-minimo", "condicion": "La mayoría de las máquinas con bobinas de estator de devanado aleatorio (alambre redondo), con bobinas preformadas de tensión nominal inferior a 1 kV y con inducidos (armaduras) de c.c.", "valor": 5, "unidad": "MΩ" },
+    { "clave": "ip-clase-a", "tabla": "ip-minimo", "condicion": "Clase térmica 105 (A)", "valor": 1.5, "unidad": null },
+    { "clave": "ip-clase-b", "tabla": "ip-minimo", "condicion": "Clase térmica 130 (B)", "valor": 2, "unidad": null },
+    { "clave": "ip-clase-f", "tabla": "ip-minimo", "condicion": "Clase térmica 155 (F)", "valor": 2, "unidad": null },
+    { "clave": "ip-clase-h", "tabla": "ip-minimo", "condicion": "Clase térmica 180 (H)", "valor": 2, "unidad": null }
+  ],
+  "notas": [
+    "Cada fila tiene un campo «clave» que la identifica, porque la primera columna («tabla») se repite. Ejemplo de uso: <ValorTabla tabla=\"ieee-43-aislamiento\" fila=\"ip-clase-f\" columna=\"valor\" />. Las claves «tp-…» corresponden a las tensiones de prueba, «ir-…» a la resistencia de aislamiento mínima e «ip-…» al índice de polarización mínimo.",
+    "Correspondencia con la numeración de IEEE 43-2013, según dos guías secundarias independientes (open-exam-prep.com e insulationtesting.com): «tension-prueba» = Tabla 1; «ip-minimo» = Tabla 3 (cláusula 12.2); «ir-minimo» = Tabla 4 (cláusula 12.3). La Tabla 2 de la edición 2013 contiene los factores de corrección por temperatura y no se transcribe aquí. En IEEE 43-2000 la numeración era: Tabla 1 = tensiones, Tabla 2 = IP, Tabla 3 = IR mínima.",
+    "Tabla 1, nota a: la «tensión nominal del devanado» es la tensión de línea a línea en máquinas trifásicas de c.a., la de línea a tierra en máquinas monofásicas y la tensión continua nominal en máquinas de c.c. o devanados de campo.",
+    "Tensiones de prueba: los rangos de la columna «valor» (p. ej. «500–1000») son la tensión continua de prueba recomendada. Se elige dentro del rango según el estado y la historia del devanado.",
+    "Resistencia de aislamiento mínima (IR1min): es el valor mínimo recomendado, en MΩ, del devanado completo, medido 1 minuto después de aplicar la tensión y corregido a 40 °C. En la fila «kV + 1», kV es la tensión nominal de la máquina entre terminales, en kV eficaces (en máquinas de c.c. y devanados de campo, la tensión continua nominal). Ejemplo: para un motor de 4,16 kV fabricado antes de 1970, IR1min = 4,16 + 1 = 5,16 MΩ.",
+    "Según el texto de la cláusula 12.3 (leído en fuentes secundarias sobre la edición 2000), si se prueba una sola fase con las otras dos a tierra, el mínimo es aproximadamente el doble del valor del devanado completo. Si cada fase se prueba por separado con las otras en guarda, es aproximadamente el triple.",
+    "Índice de polarización: IP = IR10min / IR1min (lecturas a 10 min y a 1 min). Es adimensional, por eso su unidad es null. Las clases térmicas se designan con la temperatura en °C y la letra tradicional (IEC 60085): 105 (A), 130 (B), 155 (F) y 180 (H). La clase H se añadió en la edición 2000.",
+    "Limitación del IP (cláusula 12.2.2): si IR1min corregida a 40 °C supera 5000 MΩ, el IP puede no indicar el estado del aislamiento y no se recomienda como criterio de evaluación. Según fuentes secundarias, en aislamientos antiguos de cambray barnizado, goma laca con micafolio o asfálticos, un IP mayor que 8 puede indicar envejecimiento térmico.",
+    "Corrección a 40 °C: los mínimos de IR están referidos a 40 °C y se corrigen con R40 = K_T · R_T, donde R_T es la lectura a la temperatura T del devanado. En IEEE 43-2000, K_T = 0,5^((40 − T)/10) para todos los aislamientos: la IR se reduce a la mitad por cada 10 °C de aumento y se duplica por cada 10 °C de descenso. La edición 2013 conserva esa fórmula solo para aislamientos termoplásticos (asfálticos, goma laca con micafolio, en general anteriores a los años 60). Para los termoestables (epoxi, poliéster) usa dos ecuaciones, una por encima y otra por debajo de 40 °C, cuyos factores da en la Tabla 2. También recomienda medir a una temperatura parecida para comparar tendencias. No se corrige por debajo del punto de rocío. El IP no necesita corrección porque K_T se cancela en el cociente.",
+    "La Tabla 100.11 de ANSI/NETA MTS-2015 y ATS-2017 reproduce las mismas tensiones de prueba y los mismos mínimos de IR, con la nota «Values based on IEEE Std 43-2013».",
+    "IEEE 43 no forma parte del CEN (FONDONORMA 200) ni del NEC. Es una práctica recomendada internacional, de uso extendido en la industria, no una norma venezolana obligatoria. IEEE 43-2013 está inactiva desde el 2024-03-21 y su revisión (P43) está en curso."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Número de filas (13 frente a 12): la fila 13 de la transcripción 1 (etiqueta «ir-minimo», valor 40, unidad °C) es una nota sobre la corrección de temperatura, no un renglón de ninguna tabla de IEEE 43. Se eliminó de «filas» y su contenido pasó a las notas. Allí se aclara además que la fórmula K_T = 0,5^((40 − T)/10) que proponía es la de la edición 2000; la edición 2013 solo la conserva para aislamientos termoplásticos (reliamag.com, insulationtesting.com).",
+      "Guiones en los rangos (filas 2 a 5, columnas «condicion» y «valor»): la transcripción 1 escribía «500 – 1000» y la 2, «500–1000». Las cifras son las mismas. Se adoptó la raya sin espacios, que es la convención de las demás tablas del repositorio (p. ej. «0–150» en cen-110-26-a-1 y «4–6» en cen-310-15-b-2-a). Los valores se confirmaron con la Tabla 100.11 de NETA MTS-2015/ATS-2017 (forum.testguy.net) y con insulationtesting.com. Se descartó el «1000–5000» que da industrialmonitordirect.com para 5001–12 000 V, por ser una paráfrasis errónea.",
+      "Fila 6 (kV + 1): las redacciones solo difieren en el orden de las palabras («antes de aproximadamente 1970» frente a «antes de 1970 aproximadamente»). Se adoptó la segunda, que sigue el original «made before about 1970».",
+      "Filas 7 y 8 (inducidos de c.c.): la transcripción 1 ponía los inducidos (armaduras) de c.c. en el renglón de 100 MΩ, como en IEEE 43-2000. La 2 los ponía en el de 5 MΩ. Se adoptó la transcripción 2. Según reliamag.com, la edición 2013 eliminó de la norma la limitación de los inducidos de c.c. (el renglón de 100 MΩ). Además, open-exam-prep.com e insulationtesting.com sitúan los «DC armatures» en el renglón de 5 MΩ de la edición 2013. Como contraindicio queda la Tabla 100.11 de NETA, que conserva «DC Armature» en la columna de 100 MΩ, probablemente arrastrado de la versión 2000 (ver dudas). En la fila 8 se tradujo «random-wound» como «devanado aleatorio (alambre redondo)» y «DC armatures» como «inducidos (armaduras) de c.c.».",
+      "Filas 9 a 12 (rótulos de clase térmica): la transcripción 1 escribía «Clase térmica A (105 °C)» y la 2, «Clase térmica 105 (A)». Los valores son idénticos (1,5; 2,0; 2,0; 2,0) y los confirman reliamag.com (A = 1,5; B y F = 2,0) e insulationtesting.com (A, B, F y H). Se adoptó la designación «105 (A)», la de IEC 60085, que incluye la temperatura y la letra. El rótulo literal de la edición 2013 no se pudo confirmar.",
+      "Numeración de las tablas (no la marcó el detector, pero afecta a las notas): las dos transcripciones aceptaron la numeración del encargo (Tabla 3 = IR mínima, Tabla 4 = IP). Dos fuentes secundarias independientes indican lo contrario para la edición 2013. open-exam-prep.com cita «Clause 12.3, Table 4» para IR1min, e insulationtesting.com da «Table 3 / Clause 12.2» para el IP mínimo, Tabla 4 para IR1min y Tabla 2 para los factores de corrección por temperatura. Encaja con la edición 2000 (Tabla 2 = IP, Tabla 3 = IR) si se añade una tabla de corrección por temperatura como Tabla 2. Se mantiene «Tablas 1, 3 y 4» en «seccion», porque es el mismo conjunto, y las notas indican la correspondencia corregida: Tabla 3 = IP, Tabla 4 = IR mínima.",
+      "Notas de las transcripciones: se unieron. Se tomaron de la 2 la regla del doble o triple para pruebas por fase, la observación de IP > 8 en aislamientos antiguos, la nota NETA y la descripción de la corrección por tipo de aislamiento de 2013. De la 1 se tomó la limitación del IP por encima de 5000 MΩ, que también da la 2 citando la cláusula 12.2.2, confirmada por insulationtesting.com.",
+      "Campo «clave»: el resolvedor añadió a cada fila un identificador único (tp-…, ir-…, ip-…). La primera columna («tabla») se repite, y <ValorTabla> busca primero por «clave» (src/lib/markdown/tablas.ts). No cambia ningún valor.",
+      "Fuentes: se conservaron las URL de la transcripción 2 y se añadieron las páginas de insulationtesting.com y la ficha de standards.ie (índice de la norma). Las URL de la transcripción 1 no se incluyen porque ninguna reproducía la tabla (403/404/503 o páginas sin contenido pertinente)."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

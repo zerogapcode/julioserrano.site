@@ -1,0 +1,35 @@
+preguntas:
+  - id: p01
+    tipo: numerica
+    enunciado: "¿Corriente?"
+    respuesta: { valor: 12.5, unidad: "A", tolerancia: { rel: 0.02 } }
+    verificar: { expr: "1500/100" }
+    explicacion: "Mal a propósito."
+  - id: p02
+    tipo: numerica
+    enunciado: "Sin verificar."
+    respuesta: { valor: 3, unidad: "A" }
+    explicacion: "Falta verificar."
+  - id: p03
+    tipo: encontrar-falla
+    esquema: |
+      S1 = pulsador "Paro"
+      K1 = contactor
+      via: S1[11-12] K1
+    sintoma: "No arranca."
+    candidatos:
+      - { id: "S1:11-12", etiqueta: "-S1", retro: "…" }
+      - { id: "K1", etiqueta: "Bobina", correcta: true, retro: "…" }
+      - { id: "K7:13-14", etiqueta: "Inexistente", retro: "…" }
+    explicacion: "…"
+  - id: p04
+    tipo: verdadero-falso
+    repasoDe: M1-L09
+    enunciado: "Fórmula rota $\\fraccion{1}{2}$."
+    respuesta: true
+    explicacion: "…"
+  - id: p05
+    tipo: ordenar
+    enunciado: "Ordena."
+    elementos: ["A", "B", "A"]
+    explicacion: "…"

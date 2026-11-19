@@ -1,0 +1,14 @@
+---
+/**
+ * Texto plano de una prop (pregunta de <Comprueba>, título de un paso…) sin cortes de línea dentro de
+ * designaciones (-K1), pares de bornes (13-14) ni entre número y unidad. Misma regla que el plugin
+ * src/lib/markdown/rehype-sin-cortes.ts aplica a la prosa MDX.
+ */
+import { partirSinCortes } from '../../lib/markdown/rehype-sin-cortes.ts';
+
+interface Props {
+  texto: string;
+}
+const partes = partirSinCortes(Astro.props.texto);
+---
+{partes.map((p) => (p.junto ? <span class="nw">{p.valor}</span> : p.valor))}

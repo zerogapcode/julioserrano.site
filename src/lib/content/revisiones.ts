@@ -9,9 +9,9 @@ export interface MarcaRevision {
   tipo: TipoRevision | string;
   severidad: 'baja' | 'media' | 'alta' | string;
   estado: 'pendiente' | 'corregido' | 'aprobado' | string;
-  ref?: string;
-  motivo?: string;
-  confianza?: string;
+  ref?: string | undefined;
+  motivo?: string | undefined;
+  confianza?: string | undefined;
   /** Texto marcado (primeros 400 caracteres, sin etiquetas). */
   extracto: string;
 }

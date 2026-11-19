@@ -1,0 +1,73 @@
+---
+import { getCollection, render } from 'astro:content';
+import PrintLayout from '../../../layouts/PrintLayout.astro';
+import { mdxComponents } from '../../../components/mdx/index.ts';
+import { cargarModulos, pendientes, personaLd, retencionVisible, type EntradaFicha, type Enlace } from '../../../components/curso/datos.ts';
+import { esPublica } from '../../../lib/content/publish.ts';
+import { urlFicha, urlLeccion } from '../../../lib/content/ids.ts';
+import { fechaIso } from '../../../i18n/ui.ts';
+import { SITIO, urlAbsoluta } from '../../../data/site.ts';
+
+export async function getStaticPaths() {
+  const fichas = (await getCollection('fichas')).filter(esPublica);
+  return fichas.map((entrada) => ({ params: { slug: entrada.id }, props: { entrada } }));
+}
+
+interface Props {
+  entrada: EntradaFicha;
+}
+const { entrada } = Astro.props;
+const d = entrada.data;
+const [modulos, lecciones] = await Promise.all([cargarModulos(), getCollection('lecciones')]);
+const modulo = modulos.find((m) => m.slug === d.modulo);
+const porCodigo = new Map(lecciones.map((l) => [l.data.codigo, l]));
+const relacionadas: Enlace[] = [
+  ...new Set([...d.lecciones, ...lecciones.filter((l) => l.data.fichas.includes(d.codigo)).map((l) => l.data.codigo)]),
+].map((c) => {
+  const l = porCodigo.get(c);
+  return l
+    ? { titulo: l.data.titulo, codigo: c, url: esPublica(l) ? urlLeccion(l.id) : undefined, leccionId: l.id }
+    : { titulo: c, codigo: c };
+});
+const locales = Astro.locals as Record<string, unknown>;
+locales['coleccion'] = 'fichas';
+locales['fichaId'] = entrada.id;
+const { Content } = await render(entrada);
+const url = urlFicha(entrada.id);
+const ld = {
+  '@type': 'LearningResource',
+  name: `${d.codigo}: ${d.titulo}`,
+  description: d.descripcion || undefined,
+  url: urlAbsoluta(url),
+  inLanguage: SITIO.idioma,
+  learningResourceType: 'Ficha de consulta',
+  isAccessibleForFree: true,
+  author: personaLd(),
+  copyrightHolder: personaLd(),
+  copyrightYear: SITIO.anio,
+  dateModified: fechaIso(d.actualizado),
+};
+---
+<PrintLayout
+  codigo={d.codigo}
+  titulo={d.titulo}
+  descripcion={d.descripcion}
+  url={url}
+  migas={[
+    { nombre: 'Inicio', url: '/' },
+    { nombre: 'Recursos', url: '/recursos/' },
+    { nombre: 'Fichas', url: '/recursos/fichas/' },
+    { nombre: `${d.codigo}: ${d.titulo}` },
+  ]}
+  estado={d.estado}
+  actualizado={d.actualizado}
+  orientacion={d.orientacion}
+  paginas={d.paginas}
+  modulo={modulo?.tituloCorto ?? (d.modulo === 'general' ? 'General' : undefined)}
+  lecciones={relacionadas}
+  pendientes={pendientes(entrada.body)}
+  retencion={retencionVisible(entrada)}
+  jsonld={ld}
+>
+  <Content components={mdxComponents} />
+</PrintLayout>

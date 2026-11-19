@@ -1,0 +1,20 @@
+---
+/**
+ * <Tabla titulo="…" fuente?="…"> + tabla markdown (con líneas en blanco antes y después).
+ * <figure> con título y contenedor desplazable enfocable (<section tabindex=0> con nombre = región) para móvil (WCAG 1.4.10 / 2.1.1).
+ */
+import { nuevoId } from '../../lib/markdown/html.ts';
+
+interface Props {
+  titulo: string;
+  fuente?: string;
+}
+const { titulo, fuente } = Astro.props;
+if (!titulo || !titulo.trim()) throw new Error('<Tabla>: falta «titulo».');
+const id = nuevoId('tabla', titulo);
+---
+<figure class="mx-tabla">
+  <figcaption class="mx-tabla-titulo" id={id}>{titulo}</figcaption>
+  <section class="mx-tabla-desplazable" tabindex="0" aria-labelledby={id}><slot /></section>
+  {fuente && <p class="mx-tabla-fuente">Fuente: {fuente}</p>}
+</figure>

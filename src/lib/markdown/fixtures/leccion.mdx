@@ -1,0 +1,78 @@
+---
+titulo: "Ley de Ohm (prueba)"
+estado: generado
+---
+
+## ¿Por qué importa?
+
+En el taller, el contactor de la bomba no cierra. Antes de cambiarlo, mide la tensión en la bobina: un relé térmico disparado también lo explica.
+
+<Formula nombre="Ley de Ohm" variables={[{s:'V', d:'tensión', u:'V'}, {s:'I', d:'corriente', u:'A'}, {s:'R', d:'resistencia', u:'Ω'}]}>
+
+$$
+V = I \cdot R = 12,5 \cdot 9,6
+$$
+
+</Formula>
+
+<Comprueba pregunta="Si duplicas la tensión sobre la misma resistencia, ¿qué pasa con la corriente?">Se duplica: $I = V/R$.</Comprueba>
+
+<EjemploResuelto titulo="Corriente de un calentador de 1500 W a 120 V" verificar={[{expr:'1500/120', esperado:12.5}, {expr:'120^2/1500', esperado:9.6}]}>
+  <Datos>P = 1500 W · V = 120 V</Datos>
+  <Paso n="1" titulo="Elige la fórmula">$I = \dfrac{P}{V}$ <Porque>Conoces potencia y tensión; la carga es resistiva (FP = 1).</Porque></Paso>
+  <Paso n="2" titulo="Sustituye con unidades">$I = \dfrac{1500\ \text{W}}{120\ \text{V}} = 12,5\ \text{A}$</Paso>
+  <Resultado>I = 12,5 A; R = 9,6 Ω</Resultado>
+  <Comprobacion>12,5 A × 120 V = 1500 W ✓</Comprobacion>
+</EjemploResuelto>
+
+<EjemploGuiado titulo="El mismo elemento conectado a 240 V">
+  <Paso n="1" visible>La resistencia del elemento no cambia: R = 9,6 Ω.</Paso>
+  <Paso n="2" oculto respuesta="25" unidad="A" tolerancia="0.1">Calcula la corriente: $I = V/R$.</Paso>
+  <Paso n="3" oculto pregunta="¿Qué pasa con la potencia y por qué es peligroso?">Se cuadruplica (P = V²/R = 6000 W).</Paso>
+</EjemploGuiado>
+
+El relé de sobrecarga se ajusta según la placa. <Revision id="m1-l02-r01" tipo="normativa" severidad="media" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Confirmar porcentaje.">No más de 125 % de la corriente de placa.</Revision> Con <ValorTabla tabla="cen-310-15-b-2-a" fila="4-6" columna="porcentaje" /> % de ajuste. Ver <Norma ref="CEN, Sección 310.15(B)(2)(a)" /> y el <Termino slug="contactor">aparato de maniobra</Termino>. El 12 AWG de cobre se protege con <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A como máximo.
+
+<Seguridad nivel="peligro" titulo="Tensión de red">
+<Revision id="m1-l02-r02" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.5" estado="pendiente" motivo="Procedimiento LOTO.">
+Verifica ausencia de tensión con un probador comprobado antes y después.
+</Revision>
+</Seguridad>
+
+<Nota tipo="en-campo">Lleva siempre un probador de tensión comprobado.</Nota>
+
+<EnVenezuela>
+En viviendas el suministro es 120/240 V a 60 Hz.
+</EnVenezuela>
+
+<ErroresComunes>
+- **Usar la potencia nominal a otra tensión** → la potencia cambia con el cuadrado de la tensión.
+- **Medir corriente en paralelo** → la pinza o el amperímetro van en serie.
+</ErroresComunes>
+
+<Tabla titulo="Resistividad de conductores" fuente="Valores típicos a 20 °C">
+
+| Material | ρ (Ω·mm²/m) | Uso | Nota | Extra |
+|---|---|---|---|---|
+| Cobre | 0,0172 | Conductores | — | — |
+
+</Tabla>
+
+<Figura src="./img/m1-l02-f01.svg" alt="Circuito con fuente de 120 V y resistencia de 9,6 Ω; la corriente es 12,5 A." pie="Circuito del ejemplo." />
+
+<Pendiente tipo="grafico" id="m1-l02-f02" descripcion="Rueda de fórmulas V, I, R, P." />
+
+<Pasos>
+1. Desenergiza.
+2. Bloquea y etiqueta.
+3. Verifica ausencia de tensión.
+</Pasos>
+
+<Ejercicio id="EJ-M1-001" dificultad={1} tipo="calculo" respuesta={{valor:12.5, unidad:'A', tolerancia:{rel:0.02}}} verificar={{expr:'1500/120'}}>
+  <Enunciado>Un calentador de 1500 W a 120 V. ¿Corriente?</Enunciado>
+  <Solucion>$I = 1500/120 = 12,5$ A.</Solucion>
+</Ejercicio>
+
+<Resumen>
+- La ley de Ohm relaciona V, I y R.
+</Resumen>

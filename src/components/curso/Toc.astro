@@ -1,0 +1,91 @@
+---
+/**
+ * Índice de la página a partir de los encabezados h2/h3 de render(entry).headings.
+ * Desplegable en móvil; columna fija desde `desde` px (lo abre el script de LessonLayout).
+ */
+import type { MarkdownHeading } from 'astro';
+import { t } from '../../i18n/ui.ts';
+
+interface Props {
+  headings: MarkdownHeading[];
+  /** Ancho (px) a partir del cual se muestra siempre abierto. */
+  desde?: number;
+}
+const { headings, desde = 1200 } = Astro.props;
+
+interface Nodo {
+  h: MarkdownHeading;
+  hijos: MarkdownHeading[];
+}
+const arbol: Nodo[] = [];
+for (const h of headings.filter((x) => x.depth === 2 || x.depth === 3)) {
+  if (h.depth === 2 || arbol.length === 0) arbol.push({ h, hijos: [] });
+  else arbol[arbol.length - 1]!.hijos.push(h);
+}
+---
+{arbol.filter((n) => n.h.depth === 2).length > 1 && (
+  <details class="toc plegable" data-abrir-desde={String(desde)} data-pagefind-ignore>
+    <summary class="plegable-sum"><span>{t('curso.enEstaPagina')}</span></summary>
+    <nav aria-label={t('curso.enEstaPagina')}>
+      <ol class="toc-lista">
+        {arbol.map((n) => (
+          <li>
+            <a href={`#${n.h.slug}`} data-toc={n.h.slug}>{n.h.text}</a>
+            {n.hijos.length > 0 && (
+              <ol>
+                {n.hijos.map((h) => (
+                  <li><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>
+                ))}
+              </ol>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </details>
+)}
+
+<script>
+  // Resalta en el índice la sección visible.
+  const enlaces = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a[data-toc]'));
+  if (enlaces.length && 'IntersectionObserver' in window) {
+    const objetivos = enlaces
+      .map((a) => document.getElementById(a.dataset.toc!))
+      .filter((x): x is HTMLElement => x !== null);
+    const visibles = new Set<string>();
+    const marcar = () => {
+      const primero = objetivos.find((o) => visibles.has(o.id));
+      if (!primero) return;
+      enlaces.forEach((a) => a.classList.toggle('activo', a.dataset.toc === primero.id));
+    };
+    const io = new IntersectionObserver(
+      (entradas) => {
+        for (const e of entradas) {
+          if (e.isIntersecting) visibles.add(e.target.id);
+          else visibles.delete(e.target.id);
+        }
+        marcar();
+      },
+      { rootMargin: '-80px 0px -60% 0px' },
+    );
+    objetivos.forEach((o) => io.observe(o));
+  }
+</script>
+
+<style>
+  .toc { background: var(--panel); border: 1px solid var(--line); }
+  .toc nav { padding: 8px 0 12px; }
+  .toc-lista, .toc-lista ol { list-style: none; margin: 0; padding: 0; }
+  .toc-lista ol { padding-left: 14px; }
+  .toc a {
+    display: block; padding: 6px 14px; min-height: 32px; font-size: 15px; line-height: 1.4;
+    color: var(--fg-2); text-decoration: none; border-left: 3px solid transparent;
+  }
+  .toc-lista ol a { font-size: 14px; color: var(--muted); }
+  .toc a:hover { color: #fff; text-decoration: underline; }
+  .toc a.activo { color: var(--fg); border-left-color: var(--accent); font-weight: 600; }
+  @media (min-width: 1200px) {
+    .toc[data-escritorio] { position: sticky; top: calc(var(--header-h) + 16px); background: transparent; border: 0; border-left: 1px solid var(--line); }
+    .toc[data-escritorio] nav { max-height: calc(100vh - var(--header-h) - 48px); overflow-y: auto; scrollbar-width: thin; }
+  }
+</style>

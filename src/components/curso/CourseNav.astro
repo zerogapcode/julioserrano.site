@@ -1,0 +1,98 @@
+---
+/**
+ * Navegación del curso: un <details> por módulo (abierto el actual) con IndicadorLeccion (agente E).
+ * En móvil es un desplegable «Contenido del curso»; desde 1024 px el script de LessonLayout lo
+ * abre y oculta el resumen (barra lateral). Sin JS sigue siendo un desplegable funcional.
+ */
+import { IndicadorLeccion } from '../site/externos/IndicadorLeccion.ts';
+import { t } from '../../i18n/ui.ts';
+import type { ModuloNav } from './datos.ts';
+
+interface Props {
+  modulos: ModuloNav[];
+  actualId?: string | undefined;
+  moduloActual?: string | undefined;
+}
+const { modulos, actualId, moduloActual } = Astro.props;
+---
+<details class="curso-nav plegable" data-abrir-desde="1024" data-pagefind-ignore>
+  <summary class="plegable-sum">
+    <span>{t('curso.navCurso')}</span>
+  </summary>
+  <nav class="cn-scroll" aria-label={t('curso.navCurso')}>
+    {modulos.map((m) => (
+      <details class="cn-mod" open={m.slug === moduloActual}>
+        <summary class="cn-mod-sum">
+          <span class="cn-num">{m.numeroTexto}</span>
+          <span class="cn-mod-tit">{m.tituloCorto}</span>
+        </summary>
+        <ol class="cn-lista">
+          {m.lecciones.map((l) => (
+            <li class:list={['cn-item', { actual: l.id === actualId }]} data-leccion-id={l.publica ? l.id : undefined}>
+              {l.publica ? (
+                <a href={l.url} aria-current={l.id === actualId ? 'page' : undefined}>
+                  <span class="cn-cod">{l.codigo.replace(/^M\d-/, '')}</span>
+                  <span class="cn-tit">
+                    {l.titulo}
+                    {IndicadorLeccion && <span class="cn-ind"><IndicadorLeccion leccionId={l.id} /></span>}
+                  </span>
+                </a>
+              ) : (
+                <span class="cn-prox">
+                  <span class="cn-cod">{l.codigo.replace(/^M\d-/, '')}</span>
+                  <span>{l.titulo} <span class="proximamente">{t('estado.proximamente')}</span></span>
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+        {m.abierto && (
+          <a class="cn-ver" href={m.url}>{t('curso.verModulo')}</a>
+        )}
+      </details>
+    ))}
+  </nav>
+</details>
+
+<style>
+  .curso-nav { background: var(--panel); border: 1px solid var(--line); }
+  .cn-scroll { position: relative; padding: 8px 0; }
+  .cn-mod { border-top: 1px solid var(--line); }
+  .cn-mod:first-child { border-top: 0; }
+  .cn-mod-sum {
+    display: flex; align-items: baseline; gap: 10px; min-height: 44px; padding: 10px 14px;
+    cursor: pointer; list-style: none; font-family: var(--display); font-weight: 600; font-size: 18px;
+    letter-spacing: .03em; text-transform: uppercase; color: var(--fg);
+  }
+  .cn-mod-sum::-webkit-details-marker { display: none; }
+  .cn-mod-sum::after { content: '+'; margin-left: auto; font-family: var(--mono); color: var(--muted); }
+  .cn-mod[open] > .cn-mod-sum::after { content: '−'; }
+  .cn-num { font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--accent); letter-spacing: .04em; }
+  .cn-lista { list-style: none; margin: 0; padding: 0 0 8px; }
+  .cn-item { position: relative; display: flex; align-items: flex-start; gap: 0; }
+  .cn-tit { display: inline; }
+  .cn-ind { display: inline-flex; margin-left: 6px; vertical-align: -0.15em; }
+  .cn-item a, .cn-prox {
+    flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 6px;
+    padding: 8px 14px; min-height: 40px; font-size: 15px; line-height: 1.4; text-decoration: none; color: var(--fg-2);
+    border-left: 3px solid transparent;
+  }
+  .cn-item a:hover { color: #fff; background: var(--card); }
+  .cn-item a[aria-current='page'] { color: var(--fg); background: var(--card-open); border-left-color: var(--accent); font-weight: 600; }
+  .cn-prox { color: var(--muted-2); }
+  .cn-prox .proximamente { display: block; margin-top: 2px; font-size: 11px; }
+  .cn-prox .proximamente::before { content: none; }
+  .cn-cod { font-family: var(--mono); font-size: 12px; color: var(--muted-2); padding-top: 2px; }
+  .cn-ver {
+    display: inline-flex; align-items: center; min-height: 36px; margin: 0 14px 12px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent);
+  }
+
+  @media (min-width: 1024px) {
+    .curso-nav[data-escritorio] { position: sticky; top: calc(var(--header-h) + 16px); }
+    .curso-nav[data-escritorio] .cn-scroll {
+      max-height: calc(100vh - var(--header-h) - 48px); overflow-y: auto; overscroll-behavior: contain;
+      scrollbar-width: thin; scrollbar-color: var(--line-3) transparent;
+    }
+  }
+</style>

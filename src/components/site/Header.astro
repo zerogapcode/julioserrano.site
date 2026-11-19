@@ -1,0 +1,246 @@
+---
+/**
+ * Cabecera fija: marca, navegación principal, búsqueda y menú móvil (<dialog> nativo).
+ * Sin JS: la navegación de escritorio y el mapa del pie siguen funcionando; el formulario
+ * de búsqueda envía a /buscar/?q=…
+ */
+import Brand from './Brand.astro';
+import Icono from './Icono.astro';
+import { NAV_PRINCIPAL, NAV_PIE } from '../../data/site.ts';
+import { t } from '../../i18n/ui.ts';
+
+interface Props {
+  actual: string;
+}
+const { actual } = Astro.props;
+
+function estadoActual(href: string, secciones: readonly string[]): 'page' | 'true' | undefined {
+  if (actual === href) return 'page';
+  return secciones.some((s) => actual.startsWith(s)) ? 'true' : undefined;
+}
+const extras = [
+  { etiqueta: 'Prácticas de taller', href: '/practicas/' },
+  { etiqueta: 'Glosario', href: '/recursos/glosario/' },
+  { etiqueta: 'Fichas imprimibles', href: '/recursos/fichas/' },
+  { etiqueta: 'Mi progreso', href: '/progreso/' },
+];
+const legales = NAV_PIE.find((g) => g.titulo === 'El sitio')?.enlaces ?? [];
+---
+<header class="cab" data-pagefind-ignore>
+  <div class="wrap cab-in">
+    <Brand actual={actual} />
+
+    <nav class="cab-nav" aria-label={t('sitio.navPrincipal')}>
+      <ul>
+        {NAV_PRINCIPAL.map((e) => (
+          <li>
+            <a
+              href={e.href}
+              class:list={['cab-enlace', { destacado: e.destacado }]}
+              aria-current={estadoActual(e.href, e.secciones)}
+            >{e.etiqueta}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="cab-acciones">
+      <form class="cab-buscar" action="/buscar/" method="get" role="search">
+        <label class="visually-hidden" for="cab-q">{t('buscar.etiqueta')}</label>
+        <input id="cab-q" name="q" type="search" placeholder="Buscar…" autocomplete="off" enterkeyhint="search" />
+        <button type="submit" class="cab-buscar-btn">
+          <Icono nombre="buscar" tam={18} />
+          <span class="visually-hidden">{t('buscar.boton')}</span>
+        </button>
+      </form>
+      <a class="cab-icono cab-icono-buscar" href="/buscar/" aria-current={actual === '/buscar/' ? 'page' : undefined}>
+        <Icono nombre="buscar" />
+        <span class="visually-hidden">{t('buscar.titulo')}</span>
+      </a>
+      <button
+        type="button"
+        class="cab-icono cab-menu"
+        commandfor="menu-movil"
+        command="show-modal"
+        aria-haspopup="dialog"
+        aria-controls="menu-movil"
+        data-menu-abrir
+      >
+        <Icono nombre="menu" />
+        <span class="cab-menu-txt">{t('sitio.menu')}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="menu-movil" class="menu-movil" aria-labelledby="menu-movil-titulo" closedby="any" data-pagefind-ignore>
+  <div class="mm-in">
+    <div class="mm-cab">
+      <p id="menu-movil-titulo" class="mm-titulo">{t('sitio.menu')}</p>
+      <button type="button" class="cab-icono" commandfor="menu-movil" command="close" data-menu-cerrar>
+        <Icono nombre="cerrar" />
+        <span class="visually-hidden">{t('sitio.cerrarMenu')}</span>
+      </button>
+    </div>
+    <form class="mm-buscar" action="/buscar/" method="get" role="search">
+      <label class="visually-hidden" for="mm-q">{t('buscar.etiqueta')}</label>
+      <input id="mm-q" name="q" type="search" placeholder={t('buscar.marcador')} autocomplete="off" enterkeyhint="search" />
+      <button type="submit" class="btn btn-primary mm-buscar-btn">
+        <Icono nombre="buscar" tam={18} />
+        <span class="visually-hidden">{t('buscar.boton')}</span>
+      </button>
+    </form>
+    <nav aria-label={t('sitio.navMenu')}>
+      <ul class="mm-lista">
+        {NAV_PRINCIPAL.map((e) => (
+          <li>
+            <a href={e.href} class:list={['mm-enlace', { destacado: e.destacado }]} aria-current={estadoActual(e.href, e.secciones)}>
+              <span>{e.etiqueta}</span>
+              <Icono nombre="flecha-der" tam={18} />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <ul class="mm-extras">
+        {[...extras, ...legales].map((e) => (
+          <li><a href={e.href} aria-current={actual === e.href ? 'page' : undefined}>{e.etiqueta}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</dialog>
+
+<script>
+  // Respaldo para navegadores sin «invoker commands» (command/commandfor) y gestión del foco.
+  const dlg = document.getElementById('menu-movil') as HTMLDialogElement | null;
+  const abrir = document.querySelector<HTMLButtonElement>('[data-menu-abrir]');
+  if (dlg && abrir) {
+    const conCommand = 'command' in HTMLButtonElement.prototype;
+    if (!conCommand) {
+      abrir.addEventListener('click', () => {
+        if (!dlg.open) dlg.showModal();
+      });
+      dlg.querySelectorAll<HTMLButtonElement>('[data-menu-cerrar]').forEach((b) =>
+        b.addEventListener('click', () => dlg.close()),
+      );
+    }
+    // Clic en el fondo (fuera del panel) cierra el menú.
+    dlg.addEventListener('click', (ev) => {
+      if (ev.target === dlg) dlg.close();
+    });
+    dlg.addEventListener('close', () => {
+      const activo = document.activeElement;
+      if (!activo || activo === document.body || dlg.contains(activo)) abrir.focus();
+    });
+    // Si la ventana crece hasta escritorio, el menú móvil se cierra.
+    const mq = window.matchMedia('(min-width: 960px)');
+    mq.addEventListener('change', (e) => {
+      if (e.matches && dlg.open) dlg.close();
+    });
+  }
+</script>
+
+<style>
+  .cab {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .cab-in {
+    min-height: var(--header-h);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+
+  /* Navegación de escritorio */
+  .cab-nav { display: none; }
+  .cab-nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; }
+  .cab-enlace {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+    font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: .05em;
+    text-transform: uppercase; text-decoration: none; color: var(--fg-2);
+    border-bottom: 2px solid transparent;
+  }
+  .cab-enlace:hover { color: #fff; border-bottom-color: var(--line-3); }
+  .cab-enlace[aria-current] { color: var(--fg); border-bottom-color: var(--accent); }
+  .cab-enlace.destacado { border: 1px solid var(--accent); color: var(--accent); margin-left: 8px; }
+  .cab-enlace.destacado:hover { background: var(--accent-soft); color: var(--accent); }
+  .cab-enlace.destacado[aria-current] { background: var(--accent); color: var(--accent-ink); }
+
+  .cab-acciones { display: flex; align-items: center; gap: 8px; }
+  .cab-icono {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-width: 44px; min-height: 44px; padding: 0 10px;
+    background: var(--card); border: 1px solid var(--line-2); color: var(--fg); cursor: pointer;
+    text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 17px;
+    letter-spacing: .05em; text-transform: uppercase;
+  }
+  .cab-icono:hover { background: #1B2027; border-color: var(--line-3); color: var(--fg); }
+  .cab-icono[aria-current] { border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+  /* Texto visible desde 420 px; antes solo para lectores de pantalla (el botón conserva su nombre). */
+  .cab-menu-txt {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  @media (min-width: 420px) {
+    .cab-menu-txt { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  }
+
+  .cab-buscar { display: none; }
+  .cab-buscar input {
+    width: 190px; height: 44px; padding: 0 12px; background: var(--input);
+    border: 1px solid var(--field-border); border-right: 0; color: var(--fg); font-size: 16px; border-radius: 0;
+  }
+  .cab-buscar input:focus-visible { outline: var(--focus); outline-offset: 2px; }
+  .cab-buscar-btn {
+    width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--card); border: 1px solid var(--field-border); color: var(--fg); cursor: pointer;
+  }
+  .cab-buscar-btn:hover { background: #1B2027; }
+
+  @media (min-width: 960px) {
+    .cab-nav { display: block; }
+    .cab-menu { display: none; }
+  }
+  @media (min-width: 1200px) {
+    .cab-buscar { display: flex; }
+    .cab-icono-buscar { display: none; }
+  }
+
+  /* Menú móvil */
+  .menu-movil {
+    margin: 0 0 0 auto; padding: 0; width: min(100%, 440px); max-width: 100%;
+    height: 100%; max-height: none; min-height: 100dvh;
+    background: var(--panel); color: var(--fg); border: 0; border-left: 1px solid var(--line-2);
+  }
+  .menu-movil::backdrop { background: rgba(5, 7, 9, .72); }
+  .mm-in { min-height: 100%; padding: 0 var(--gutter) 32px; display: flex; flex-direction: column; gap: 20px; }
+  .mm-in::before {
+    content: ''; display: block; height: 8px; margin: 0 calc(-1 * var(--gutter));
+    background: repeating-linear-gradient(-45deg, var(--accent) 0 14px, var(--panel) 14px 28px);
+  }
+  .mm-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .mm-titulo {
+    margin: 0; font-family: var(--mono); font-size: 13px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .mm-buscar { display: flex; }
+  .mm-buscar input {
+    flex: 1 1 auto; min-width: 0; height: 48px; padding: 0 14px; background: var(--input);
+    border: 1px solid var(--field-border); border-right: 0; color: var(--fg); font-size: 17px; border-radius: 0;
+  }
+  .mm-buscar-btn { min-width: 52px; padding: 0 14px; }
+  .mm-lista, .mm-extras { list-style: none; margin: 0; padding: 0; }
+  .mm-lista { border-top: 1px solid var(--line); }
+  .mm-enlace {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px;
+    border-bottom: 1px solid var(--line); text-decoration: none; color: var(--fg);
+    font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: .03em; text-transform: uppercase;
+  }
+  .mm-enlace svg { color: var(--muted); }
+  .mm-enlace[aria-current] { color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); padding-left: 14px; }
+  .mm-enlace.destacado { color: var(--accent); }
+  .mm-extras { margin-top: 20px; display: flex; flex-direction: column; gap: 2px; }
+  .mm-extras a {
+    display: flex; align-items: center; min-height: 44px; color: var(--fg-2);
+    font-size: 17px; text-underline-offset: 4px;
+  }
+  .mm-extras a[aria-current] { color: var(--fg); font-weight: 600; text-decoration-thickness: 2px; }
+</style>

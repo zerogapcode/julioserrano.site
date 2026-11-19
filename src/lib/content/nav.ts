@@ -29,7 +29,9 @@ export function ordenarLecciones<T extends EntradaOrdenable>(xs: T[]): T[] {
 export function prevNext<T extends EntradaOrdenable>(ordenadas: T[], id: string): { prev?: T; next?: T } {
   const i = ordenadas.findIndex((x) => x.id === id);
   if (i < 0) return {};
-  return { prev: ordenadas[i - 1], next: ordenadas[i + 1] };
+  const prev = ordenadas[i - 1];
+  const next = ordenadas[i + 1];
+  return { ...(prev ? { prev } : {}), ...(next ? { next } : {}) };
 }
 
 /** Ordena por un código con número final (P07, F12, C05, SIM-03, CI-02). */

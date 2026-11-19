@@ -1,0 +1,15 @@
+---
+/**
+ * <Porque>…</Porque> — justificación de un paso («¿Por qué?») dentro de <Paso>.
+ * Funciona en línea (dentro de un párrafo → <span>) y como bloque (→ <div>).
+ */
+import { contieneBloques } from '../../lib/markdown/html.ts';
+
+const html = (await Astro.slots.render('default')) ?? '';
+const bloque = contieneBloques(html);
+---
+{bloque ? (
+  <div class="mx-porque"><p class="mx-porque-etq">¿Por qué?</p><Fragment set:html={html.trim()} /></div>
+) : (
+  <span class="mx-porque"><span class="mx-porque-etq">¿Por qué?</span> <Fragment set:html={html.trim()} /></span>
+)}

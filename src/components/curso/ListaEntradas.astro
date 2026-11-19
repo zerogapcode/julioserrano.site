@@ -1,0 +1,39 @@
+---
+/**
+ * Lista de entradas (lecciones, prácticas, fichas…). Las públicas enlazan; las demás muestran
+ * «Próximamente» sin enlace. Con `indicador`, añade IndicadorLeccion (agente E) a las que tienen leccionId.
+ */
+import { IndicadorLeccion } from '../site/externos/IndicadorLeccion.ts';
+import { t } from '../../i18n/ui.ts';
+import type { Enlace } from './datos.ts';
+
+interface Props {
+  items: Enlace[];
+  indicador?: boolean;
+  ordenada?: boolean;
+  /** Etiqueta accesible de la lista. */
+  etiqueta?: string;
+  class?: string;
+}
+const { items, indicador = false, ordenada = false, etiqueta, class: clase } = Astro.props;
+const Lista = ordenada ? 'ol' : 'ul';
+---
+<Lista class:list={['lista-entradas', clase]} aria-label={etiqueta}>
+  {items.map((it) => (
+    <li data-leccion-id={indicador && it.leccionId && it.url ? it.leccionId : undefined}>
+      <span class="entrada-cod">{it.codigo ?? ''}</span>
+      <span class="entrada-cuerpo">
+        <span class="entrada-fila">
+          {it.url ? (
+            <a class="entrada-titulo" href={it.url}>{it.titulo}</a>
+          ) : (
+            <span class="entrada-titulo es-proxima">{it.titulo}</span>
+          )}
+          {!it.url && <span class="proximamente">{t('estado.proximamente')}</span>}
+          {indicador && it.url && it.leccionId && IndicadorLeccion && <IndicadorLeccion leccionId={it.leccionId} />}
+        </span>
+        {it.detalle && <span class="entrada-meta">{it.detalle}</span>}
+      </span>
+    </li>
+  ))}
+</Lista>

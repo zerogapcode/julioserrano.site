@@ -1,0 +1,205 @@
+---
+/**
+ * Panel de /progreso/: resumen, avance por módulo y lección (con mejor puntaje de la autoevaluación),
+ * simuladores (opcional) y exportar / importar / reiniciar con confirmación.
+ * Usa encabezados h2 (secciones) y h3 (módulos): ponlo bajo el h1 de la página.
+ */
+import BarraModulo from './BarraModulo.astro';
+import ContinuarCard from './ContinuarCard.astro';
+import IndicadorLeccion from './IndicadorLeccion.astro';
+
+interface LeccionPanel {
+  id: string;
+  titulo: string;
+  url: string;
+}
+interface ModuloPanel {
+  slug: string;
+  titulo: string;
+  /** Título corto («Fundamentos»), para «Empieza por el Módulo 1: Fundamentos». */
+  tituloCorto?: string | undefined;
+  /** Número del módulo en el curso («Módulo 05»). Por defecto, su posición en `modulos`. */
+  numero?: number | undefined;
+  /** Página del módulo. Pásala SOLO si existe (módulo abierto); sin ella el título va sin enlace. */
+  url?: string | undefined;
+  lecciones: LeccionPanel[];
+}
+interface SimuladorPanel {
+  id: string;
+  titulo: string;
+  url: string;
+}
+interface Props {
+  /** Módulos en orden del curso, con sus lecciones publicadas en orden. */
+  modulos: ModuloPanel[];
+  /** Opcional: simuladores para listar sus diagnósticos. */
+  simuladores?: SimuladorPanel[];
+}
+const { modulos, simuladores = [] } = Astro.props;
+const todas = modulos.flatMap((m) => m.lecciones.map((l) => l.id));
+const dos = (n: number) => String(n).padStart(2, '0');
+const num = (m: ModuloPanel, i: number) => m.numero ?? i + 1;
+// «Empieza por el Módulo N» apunta al primer módulo con página; si no hay ninguno, ContinuarCard usa /cursos/.
+const iPrimero = modulos.findIndex((m) => m.url);
+const primero = modulos[iPrimero];
+---
+<panel-progreso class="panel">
+  <noscript>
+    <p class="p-aviso">Tu progreso se guarda en este navegador y necesita JavaScript activado para mostrarse.</p>
+  </noscript>
+  <p class="p-aviso" data-p-memoria hidden>
+    <span aria-hidden="true">⚠ </span>Este navegador no permite guardar datos (modo privado o almacenamiento
+    bloqueado). Tu progreso se perderá al cerrar la pestaña: expórtalo antes de salir.
+  </p>
+
+  <section class="p-seccion" aria-labelledby="p-resumen-t">
+    <h2 id="p-resumen-t">Resumen</h2>
+    <ContinuarCard
+      inicio={primero?.url}
+      moduloInicio={primero ? num(primero, iPrimero) : undefined}
+      tituloInicio={primero?.tituloCorto}
+    />
+    <div class="p-total">
+      <p class="p-etiqueta">Lecciones completadas</p>
+      <BarraModulo modulo="curso" titulo="todo el curso" ids={todas} />
+    </div>
+    <dl class="p-datos">
+      <div><dt>Autoevaluaciones hechas</dt><dd data-p-quices>0</dd></div>
+      <div><dt>Diagnósticos en simuladores</dt><dd data-p-diag>Ninguno todavía</dd></div>
+    </dl>
+  </section>
+
+  <section class="p-seccion" aria-labelledby="p-modulos-t">
+    <h2 id="p-modulos-t">Por módulo</h2>
+    {modulos.map((m, i) => (
+      <section class="p-modulo" aria-labelledby={`p-mod-${m.slug}`}>
+        <h3 id={`p-mod-${m.slug}`}>
+          <span class="p-num">Módulo {dos(num(m, i))}</span>
+          {m.url ? <a href={m.url}>{m.titulo}</a> : <span>{m.titulo}</span>}
+        </h3>
+        <BarraModulo modulo={m.slug} titulo={m.titulo} ids={m.lecciones.map((l) => l.id)} />
+        {m.lecciones.length > 0 && (
+          <ol class="p-lecciones">
+            {m.lecciones.map((l) => (
+              <li>
+                <a class="p-leccion" href={l.url}>{l.titulo}</a>
+                <IndicadorLeccion leccionId={l.id} />
+                <span class="p-quiz" data-p-quiz={l.id}>Autoevaluación: sin intentos</span>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+    ))}
+  </section>
+
+  {simuladores.length > 0 && (
+    <section class="p-seccion" aria-labelledby="p-sims-t">
+      <h2 id="p-sims-t">Simuladores</h2>
+      <ul class="p-lecciones p-sims">
+        {simuladores.map((s) => (
+          <li>
+            <a class="p-leccion" href={s.url}>{s.titulo}</a>
+            <span class="p-quiz" data-p-sim={s.id}>Sin diagnósticos</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="p-seccion" aria-labelledby="p-mover-t">
+    <h2 id="p-mover-t">Guardar o mover tu progreso</h2>
+    <p class="p-texto">
+      No hay cuentas ni registro: tu progreso vive solo en este navegador. Para pasarlo a otro equipo,
+      exporta el archivo aquí e impórtalo allá. Borrar los datos del navegador también lo borra.
+    </p>
+    <div class="p-acciones">
+      <button type="button" class="btn" data-p-exportar>Exportar progreso</button>
+      <button type="button" class="btn" data-p-importar>Importar progreso</button>
+      <input type="file" accept="application/json,.json" data-p-archivo hidden />
+      <button type="button" class="btn p-peligro" data-p-reiniciar>Reiniciar progreso</button>
+    </div>
+    <p class="p-estado" role="status" data-p-estado></p>
+  </section>
+
+  <dialog class="p-dialogo" data-p-dlg-importar aria-labelledby="p-dlg-imp-t">
+    <form method="dialog">
+      <h2 id="p-dlg-imp-t">Importar progreso</h2>
+      <p data-p-dlg-resumen></p>
+      <p>
+        <strong>Combinar</strong> conserva lo que ya tienes aquí y le suma lo del archivo.
+        <strong>Reemplazar</strong> borra lo de este navegador y deja solo lo del archivo.
+      </p>
+      <div class="p-acciones">
+        <button type="submit" class="btn btn-primary" value="combinar" autofocus>Combinar</button>
+        <button type="submit" class="btn" value="reemplazar">Reemplazar</button>
+        <button type="submit" class="btn" value="">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="p-dialogo" data-p-dlg-reiniciar aria-labelledby="p-dlg-rei-t">
+    <form method="dialog">
+      <h2 id="p-dlg-rei-t">¿Borrar tu progreso?</h2>
+      <p>
+        Se borrarán las lecciones completadas, los puntajes y los diagnósticos guardados en este navegador.
+        No se puede deshacer. Si quieres conservarlo, exporta antes tu progreso.
+      </p>
+      <div class="p-acciones">
+        <button type="submit" class="btn" value="" autofocus>Cancelar</button>
+        <button type="submit" class="btn p-peligro" value="reiniciar">Sí, borrar mi progreso</button>
+      </div>
+    </form>
+  </dialog>
+</panel-progreso>
+
+<script>
+  import './panel-progreso.ts';
+</script>
+
+<style>
+  .panel { display: flex; flex-direction: column; gap: 48px; }
+  .panel:not(:defined) .p-acciones { visibility: hidden; }
+  .p-seccion { display: flex; flex-direction: column; gap: 20px; }
+  h2 { margin: 0; font-size: clamp(28px, 6vw, 36px); }
+  h3 { margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 24px; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { text-decoration: underline; }
+  .p-num, .p-etiqueta {
+    margin: 0; font-family: var(--mono); font-size: 13px; font-weight: 400; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .p-total { display: flex; flex-direction: column; gap: 8px; }
+  .p-aviso { margin: 0; padding: 14px 16px; border: 1px solid var(--fault); background: var(--card); color: var(--fg); }
+  .p-datos { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .p-datos div { padding: 14px 16px; background: var(--card); border: 1px solid var(--line); }
+  .p-datos dt { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .p-datos dd { margin: 4px 0 0; font-family: var(--display); font-weight: 700; font-size: 26px; }
+  .p-modulo { display: flex; flex-direction: column; gap: 14px; padding: 20px; background: var(--panel); border: 1px solid var(--line); }
+  .p-lecciones { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+  .p-lecciones li {
+    display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 2px; align-items: baseline;
+    padding: 10px 0; border-top: 1px solid var(--line);
+  }
+  .p-lecciones :global(.ind) { grid-column: 1; grid-row: 1; }
+  .p-leccion { grid-column: 2; grid-row: 1; line-height: 1.4; }
+  .p-quiz { grid-column: 2; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .p-sims li { grid-template-columns: 1fr; }
+  .p-sims .p-leccion, .p-sims .p-quiz { grid-column: 1; }
+  .p-sims .p-quiz { grid-row: 2; }
+  .p-texto { margin: 0; max-width: var(--prose); color: var(--fg-2); }
+  .p-acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .p-acciones .btn { flex: 1 1 200px; }
+  .p-peligro { border-color: var(--stop); }
+  .p-peligro:hover { border-color: var(--stop); background: rgba(229, 72, 77, .12); }
+  .p-estado { margin: 0; min-height: 1.6em; font-family: var(--mono); font-size: 14px; color: var(--fg-2); }
+  .p-estado[data-error] { color: var(--fault); }
+  .p-dialogo {
+    width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 24px;
+    background: var(--panel); color: var(--fg); border: 1px solid var(--line-3); border-top: 4px solid var(--accent);
+  }
+  .p-dialogo::backdrop { background: rgba(5, 7, 9, .75); }
+  .p-dialogo form { display: flex; flex-direction: column; gap: 16px; }
+  .p-dialogo h2 { font-size: 28px; }
+  .p-dialogo p { margin: 0; color: var(--fg-2); }
+</style>

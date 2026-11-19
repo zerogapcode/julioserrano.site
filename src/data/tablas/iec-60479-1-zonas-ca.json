@@ -1,0 +1,91 @@
+{
+  "id": "iec-60479-1-zonas-ca",
+  "titulo": "Zonas de efectos de la corriente alterna (15–100 Hz) en el cuerpo humano, trayecto mano izquierda–pies",
+  "norma": "IEC 60479-1",
+  "seccion": "Figura 20 y Tabla 11 (efectos por zona)",
+  "edicionTranscrita": "IEC/TS 60479-1:2005 (4.ª edición), Tabla 11 «Time/current zones for a.c. 15 Hz to 100 Hz for hand to feet pathway: Summary of zones of Figure 20» (pág. 26) y Figura 20 (pág. 46), apartado 5.8. El título, la numeración y las páginas se comprobaron en el índice de la muestra oficial de la norma (iTeh). La IEC 60479-1:2018 (1.ª ed. como norma internacional) conserva la numeración: Tabla 11 en la pág. 25, Figura 20 en la pág. 44 y apartado 5.9. Su prólogo solo menciona como cambio técnico significativo la incorporación de la antigua IEC/TR 60479-3 sobre animales domésticos en un anexo H nuevo. El texto de las celdas no se pudo leer en la fuente primaria, porque las muestras públicas terminan antes de la pág. 25. Las dos transcripciones lo reconstruyeron de memoria a partir del original inglés y coinciden en estructura, límites y porcentajes. La traducción al español es propia: no se cotejó con la versión oficial española (UNE-IEC/TS 60479-1). No es una tabla del CEN ni del NEC, así que no aplica la prioridad CEN 2009 > NEC.",
+  "fuentes": [
+    "https://cdn.standards.iteh.ai/samples/12593/07ceffde29e14493ba3bbf46cb63739a/IEC-TS-60479-1-2005.pdf",
+    "https://standards.iteh.ai/catalog/standards/iec/351128fd-2966-4a7e-9a4d-9a7a86bcc6cb/iec-ts-60479-1-2005",
+    "https://cdn.standards.iteh.ai/samples/102053/a6ad398bc8e94fc29370ca887ba3cb16/IEC-60479-1-2018.pdf",
+    "https://standards.iteh.ai/catalog/standards/iec/d1fa6359-af30-4e4f-8b86-79a01de41738/iec-60479-1-2018",
+    "https://en.wikipedia.org/wiki/Electrical_injury",
+    "https://commons.wikimedia.org/wiki/File:IEC_TS_60479-1_electric_shock_graph.svg",
+    "https://upload.wikimedia.org/wikipedia/commons/7/7f/IEC_TS_60479-1_electric_shock_graph.svg",
+    "https://www.insst.es/InshtWeb/Contenidos/Documentacion/FichasTecnicas/NTP/Ficheros/301a400/ntp_400.pdf",
+    "https://assets.hager.com/step-content/P/HA_47612714/Document/es-ES/ES_DOCUMENTO%20-%20Interruptores%20diferenciales.pdf"
+  ],
+  "descripcion": "Resumen de las zonas convencionales tiempo/corriente de la Figura 20 de la IEC 60479-1. Para corriente alterna de 15 Hz a 100 Hz por el trayecto mano izquierda–pies, cada zona tiene sus límites (curvas a, b, c1, c2 y c3) y los efectos fisiológicos que cabe esperar, desde la simple percepción hasta la fibrilación ventricular.",
+  "columnas": [
+    { "id": "zona", "titulo": "Zona" },
+    { "id": "limites", "titulo": "Límites de la zona" },
+    { "id": "efectos", "titulo": "Efectos fisiológicos" }
+  ],
+  "filas": [
+    {
+      "zona": "AC-1",
+      "limites": "Hasta 0,5 mA (curva a)",
+      "efectos": "Percepción posible, pero normalmente sin reacción de «sobresalto»"
+    },
+    {
+      "zona": "AC-2",
+      "limites": "De 0,5 mA hasta la curva b",
+      "efectos": "Percepción y contracciones musculares involuntarias probables, pero normalmente sin efectos fisiológicos eléctricos perjudiciales"
+    },
+    {
+      "zona": "AC-3",
+      "limites": "Curva b y por encima",
+      "efectos": "Fuertes contracciones musculares involuntarias. Dificultad para respirar. Alteraciones reversibles de la función cardíaca. Puede producirse inmovilización. Efectos crecientes con la intensidad de la corriente. Normalmente no se esperan daños orgánicos"
+    },
+    {
+      "zona": "AC-4",
+      "limites": "Por encima de la curva c1",
+      "efectos": "Pueden producirse efectos fisiopatológicos tales como paro cardíaco, paro respiratorio y quemaduras u otros daños celulares. Probabilidad de fibrilación ventricular creciente con la intensidad de la corriente y el tiempo (véase la nota a)"
+    },
+    {
+      "zona": "AC-4.1",
+      "limites": "Entre las curvas c1 y c2",
+      "efectos": "Probabilidad de fibrilación ventricular que aumenta hasta aproximadamente el 5 %"
+    },
+    {
+      "zona": "AC-4.2",
+      "limites": "Entre las curvas c2 y c3",
+      "efectos": "Probabilidad de fibrilación ventricular hasta aproximadamente el 50 %"
+    },
+    {
+      "zona": "AC-4.3",
+      "limites": "Más allá de la curva c3",
+      "efectos": "Probabilidad de fibrilación ventricular superior al 50 %"
+    }
+  ],
+  "notas": [
+    "Título de la Tabla 11 (IEC/TS 60479-1:2005, traducido): «Zonas tiempo/corriente para c.a. de 15 Hz a 100 Hz, trayecto mano–pies: resumen de las zonas de la Figura 20». Título de la Figura 20: «Zonas convencionales tiempo/corriente de los efectos de las corrientes alternas (15 Hz a 100 Hz) en las personas, para un trayecto de corriente mano izquierda–pies». Las zonas se describen en el apartado 5.8, que es el 5.9 en la edición de 2018.",
+    "Nota a de la fila AC-4 (traducida): «Para duraciones de paso de la corriente inferiores a 200 ms, la fibrilación ventricular solo se inicia dentro del período vulnerable si se superan los umbrales correspondientes. En lo que respecta a la fibrilación ventricular, esta figura se refiere a los efectos de la corriente que circula por el trayecto mano izquierda–pies. Para otros trayectos de corriente hay que tener en cuenta el factor de corriente de corazón.» Ese factor F se da en la Tabla 12 de la misma norma.",
+    "En la tabla original, las subzonas AC-4.1, AC-4.2 y AC-4.3 aparecen como renglones dentro de la zona AC-4, con los límites «c1 – c2», «c2 – c3» y «más allá de la curva c3». Aquí van como filas aparte. Todo lo que dice la fila AC-4 vale también para sus tres subzonas.",
+    "Curvas de la Figura 20. La a es la recta vertical de 0,5 mA, el umbral de percepción. La b es el umbral de reacción muscular y de no soltar. La c1 es el umbral de fibrilación ventricular, con probabilidad de aproximadamente 0 %. La c2 corresponde a una probabilidad de aproximadamente el 5 % y la c3, a aproximadamente el 50 %.",
+    "La tabla no da valores en mA para las curvas b, c1, c2 y c3: solo se leen en la gráfica de la Figura 20. El único valor numérico de la tabla es el de 0,5 mA de la curva a.",
+    "Cambio respecto de la edición de 1994: según el prólogo de la IEC/TS 60479-1:2005, la curva b de la Figura 20 pasó de 10 mA a 5 mA. Por eso el valor de unos 10 mA como umbral de no soltar que aún se ve en mucha bibliografía (por ejemplo, la NTP 400 del INSST) corresponde a la IEC 479-1:1994 y no a esta edición. La NTP 400, basada en la edición de 1994, numera las zonas de 1 a 4 y describe sus efectos con otra redacción. No debe mezclarse con esta tabla.",
+    "Ejes de la Figura 20, en escalas logarítmicas: corriente eficaz por el cuerpo IB, de 0,1 mA a 10 000 mA, frente a la duración del paso de la corriente t, de 10 ms a 10 000 ms.",
+    "Las fuentes secundarias consultadas confirman la estructura AC-1 a AC-4.3 y los porcentajes de las subzonas: Wikipedia en inglés y el gráfico redibujado de Wikimedia Commons, que dicen «AC-4.2: 5–50 %». Esas fuentes resumen los efectos con otra redacción: AC-1, imperceptible; AC-2, perceptible sin reacción muscular; AC-3, contracción muscular con efectos reversibles; AC-4, posibles efectos irreversibles."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Contenido: las dos transcripciones coinciden en las 7 filas (AC-1, AC-2, AC-3, AC-4, AC-4.1, AC-4.2 y AC-4.3), en los límites (0,5 mA y curvas a, b, c1, c2 y c3) y en los porcentajes (5 % y 50 %). Las 10 diferencias detectadas son de redacción o de puntuación, no de valores.",
+      "Fila AC-1, límites: «línea a» (transcripción 1) frente a «curva a» (transcripción 2). Se adoptó «Hasta 0,5 mA (curva a)». El original inglés de 2005 dice «Up to 0,5 mA curve a», como recuerdan las dos transcripciones; la 1 cambió a «línea» porque en la figura a es una recta vertical. «Línea a» era la redacción de la edición de 1994, que también decía «line b».",
+      "Punto final en las celdas de efectos (filas AC-1, AC-2, AC-4.2 y AC-4.3, y también al final de AC-3, AC-4 y AC-4.1): la transcripción 1 cerraba cada celda con punto y la 2 no. Se adoptó la forma sin punto final, que es la del original IEC y la que siguen las demás tablas del proyecto. Los puntos internos que separan frases dentro de AC-3 y AC-4 se mantienen.",
+      "Fila AC-3, efectos: «Efectos crecientes con la intensidad de la corriente» (transcripción 1) frente a «Efectos que aumentan con la magnitud de la corriente» (transcripción 2). Las dos traducen «Effects increasing with current magnitude». Se adoptó la 1, porque «intensidad de la corriente» es el término técnico habitual en español para la magnitud de una corriente.",
+      "Fila AC-4, efectos: «Probabilidad de fibrilación ventricular creciente con la intensidad de la corriente y el tiempo» (transcripción 1) frente a «La probabilidad de fibrilación ventricular aumenta con la magnitud de la corriente y con el tiempo» (transcripción 2). Se adoptó la 1 por el mismo criterio, «intensidad», y porque conserva la construcción nominal del original («Probability of ventricular fibrillation increasing with current magnitude and time»). Se añadió la llamada «(véase la nota a)», que en el original es la nota a pie de la fila AC-4.",
+      "Filas AC-4.1 y AC-4.2, límites: «c1 – c2» y «c2 – c3» (transcripción 1) frente a «Entre c1 y c2» y «Entre c2 y c3» (transcripción 2). El original dice «c1 - c2» y «c2 - c3». Se adoptó «Entre las curvas c1 y c2» y «Entre las curvas c2 y c3», más legible y paralela a «Por encima de la curva c1» y «Más allá de la curva c3». En las notas se deja constancia de la forma original.",
+      "Fila AC-4.1, efectos: «creciente hasta aproximadamente el 5 %» (transcripción 1) frente a «que aumenta hasta aproximadamente el 5 %» (transcripción 2). Las dos traducen «increased up to about 5 %». Se adoptó la 2 porque se lee mejor en español; el sentido es el mismo.",
+      "Título de la columna de límites: «Límites de la zona» (transcripción 1) frente a «Límites» (transcripción 2). No lo marcó el comparador. Se adoptó «Límites de la zona».",
+      "Curva b: la transcripción 1 anotaba una asíntota de unos 10 mA y la 2 dudaba entre 5 y 10 mA. El prólogo de la IEC/TS 60479-1:2005, leído en la muestra oficial, dice «Change of Curve B in Figure 20 from 10 mA to 5 mA». Se corrigió la nota y no se puso ningún valor en mA para la curva b en la columna de límites, porque la tabla no lo trae.",
+      "Numeración Figura 20 / Tabla 11 en la edición de 2018: la transcripción 1 no pudo confirmarla y la 2 la daba por buena. Se confirmó en el índice de la muestra oficial de la IEC 60479-1:2018: Tabla 11 en la pág. 25, Figura 20 en la pág. 44 y descripción de zonas en el apartado 5.9.",
+      "Redacción literal de las celdas: ninguna transcripción ni el resolvedor pudieron leer la Tabla 11 en una fuente primaria. Las muestras públicas de 2005 y de 2018 terminan antes de la tabla, el presupuesto de búsquedas web se agotó y varias fuentes técnicas devolvieron HTTP 403. El texto de efectos es una traducción propia del original inglés recordado de memoria, en la que las dos transcripciones coinciden casi palabra por palabra."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

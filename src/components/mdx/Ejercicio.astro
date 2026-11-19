@@ -1,0 +1,103 @@
+---
+/**
+ * <Ejercicio id="EJ-M1-001" dificultad={1} tipo="calculo"
+ *   respuesta={{valor:12.5, unidad:'A', tolerancia:{rel:0.02}}} verificar={{expr:'1500/120'}}>
+ *   <Enunciado>…</Enunciado>
+ *   <Solucion>…</Solucion>
+ * </Ejercicio>
+ * Solo en ejercicios y casos. `verificar` (objeto o lista) se recalcula en el BUILD; el esperado
+ * por defecto es `respuesta.valor`. Con `respuesta`, aparece un campo para comprobar el resultado
+ * (acepta coma o punto) entre el enunciado y la solución.
+ */
+import { verificarCalculos, type PropVerificar } from '../../lib/calc/verificar.ts';
+import { dividirAntesDe } from '../../lib/markdown/html.ts';
+import { formatearNumero, leerNumero, parsearTolerancia, type Tolerancia } from '../../lib/markdown/numeros.ts';
+
+interface Respuesta {
+  valor: number;
+  unidad?: string;
+  tolerancia?: Tolerancia;
+  decimales?: number;
+}
+interface Props {
+  id: string;
+  dificultad?: 1 | 2 | 3 | number;
+  tipo?: string;
+  respuesta?: Respuesta;
+  verificar?: PropVerificar;
+}
+const { id, dificultad = 1, tipo, respuesta, verificar } = Astro.props;
+if (!id) throw new Error('<Ejercicio>: falta «id» (p. ej. «EJ-M1-001»).');
+const donde = `<Ejercicio id="${id}">`;
+if (!Number.isInteger(Number(dificultad)) || Number(dificultad) < 1 || Number(dificultad) > 3) {
+  throw new Error(`${donde}: «dificultad» debe ser 1, 2 o 3.`);
+}
+const nivel = Number(dificultad);
+
+let valor: number | undefined;
+let tol: Tolerancia = {};
+if (respuesta !== undefined) {
+  const v = leerNumero(respuesta?.valor);
+  if (v === null) throw new Error(`${donde}: «respuesta.valor» debe ser un número.`);
+  valor = v;
+  try {
+    tol = parsearTolerancia(respuesta.tolerancia);
+  } catch (err) {
+    throw new Error(`${donde}: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+verificarCalculos(id, verificar, { componente: 'Ejercicio', esperadoPorDefecto: valor });
+
+const TIPOS: Record<string, string> = {
+  calculo: 'Cálculo', concepto: 'Concepto', diagnostico: 'Diagnóstico', esquema: 'Esquema',
+  seleccion: 'Selección', procedimiento: 'Procedimiento', medicion: 'Medición', normativa: 'Normativa',
+};
+const tipoTxt = tipo ? (TIPOS[tipo] ?? tipo.charAt(0).toUpperCase() + tipo.slice(1)) : undefined;
+const decimales = respuesta?.decimales;
+const unidad = respuesta?.unidad;
+
+// Con respuesta numérica: el campo va entre el enunciado y la <Solucion>.
+let antes = '';
+let despues = '';
+if (valor !== undefined) {
+  const html = (await Astro.slots.render('default')) ?? '';
+  [antes, despues] = dividirAntesDe(html, /<details\b[^>]*\bdata-mx-solucion\b/);
+}
+const ancla = id.toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+---
+<article class="mx-ejercicio" id={ancla} data-ejercicio={id} data-dificultad={nivel} data-tipo={tipo} data-rn-raiz>
+  <p class="mx-ej-cab">
+    <span class="mx-ej-id">{id}</span>
+    <span class="mx-ej-dif" title={`Dificultad ${nivel} de 3`}>
+      <span class="visually-hidden">Dificultad {nivel} de 3</span>
+      {[1, 2, 3].map((i) => <span class={`mx-ej-dif-pip${i <= nivel ? ' is-on' : ''}`} aria-hidden="true"></span>)}
+    </span>
+    {tipoTxt && <span class="mx-ej-tipo">{tipoTxt}</span>}
+  </p>
+  {valor === undefined ? (
+    <slot />
+  ) : (
+    <>
+      <Fragment set:html={antes} />
+      <respuesta-numerica class="mx-rn" data-pagefind-ignore="all" data-valor={String(valor)} data-abs={tol.abs !== undefined ? String(tol.abs) : undefined} data-rel={tol.rel !== undefined ? String(tol.rel) : undefined} data-unidad={unidad} data-decimales={decimales !== undefined ? String(decimales) : undefined}>
+        <span class="mx-rn-fila">
+          <label class="mx-rn-label">Tu resultado{unidad ? ` (${unidad})` : ''}<span class="mx-rn-campo"><input class="mx-rn-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" enterkeyhint="done" /></span></label>
+          <button type="button" class="mx-rn-btn">Comprobar</button>
+        </span>
+        <output class="mx-rn-msg" aria-live="polite"></output>
+      </respuesta-numerica>
+      <Fragment set:html={despues} />
+      {despues === '' && (
+        <details class="mx-solucion" data-pagefind-ignore>
+          <summary>Ver la respuesta<span class="mx-chevron" aria-hidden="true"></span></summary>
+          <p class="mx-solucion-cuerpo">{formatearNumero(valor, decimales !== undefined ? { decimales } : {})}{unidad ? ` ${unidad}` : ''}</p>
+        </details>
+      )}
+    </>
+  )}
+</article>
+
+<script>
+  import { definirRespuestaNumerica } from '../../lib/markdown/respuesta-numerica.ts';
+  definirRespuestaNumerica();
+</script>

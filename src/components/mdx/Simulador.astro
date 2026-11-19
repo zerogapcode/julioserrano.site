@@ -1,0 +1,63 @@
+---
+/**
+ * <Simulador id="arranque-directo" compacto? />
+ * Incrusta un simulador de src/content/simuladores/<id>.mdx (motor «ladder») con su circuito, fallas,
+ * escenarios y modos. `compacto`: solo el esquema de mando, el estado y los pulsadores (portada y
+ * lecciones); el simulador completo está en /simuladores/<id>/.
+ *
+ * Datos del frontmatter (simuladorSchema):
+ *  - `variantes: [{ id, titulo, circuito }]`: otros circuitos del mismo simulador (p. ej. 2 hilos, con
+ *    relé de supervisión) que se eligen en el modo libre;
+ *  - `fallas[].cableado`: circuito realmente cableado para errores de diseño que la superposición de
+ *    fallas no puede expresar (p. ej. la retención en paralelo con -S1 y -S2).
+ */
+import { getEntry } from 'astro:content';
+import SimPanel from '../sim/SimPanel.astro';
+import type { FallaEntrada, ModoSim, VarianteEntrada } from '../sim/datos.ts';
+
+interface Props {
+  /** Slug del simulador (nombre del archivo en src/content/simuladores). */
+  id: string;
+  /** Versión reducida para la portada y las lecciones. */
+  compacto?: boolean;
+}
+
+const { id, compacto = false } = Astro.props;
+const entrada = await getEntry('simuladores', id);
+if (!entrada) throw new Error(`<Simulador id="${id}">: no existe src/content/simuladores/${id}.mdx`);
+const d = entrada.data;
+
+// `?? []`: un almacén de contenido anterior al campo `variantes` (caché de .astro) no lo trae.
+const variantes: VarianteEntrada[] =
+  d.motor === 'ladder' && d.circuito ? [{ id: 'principal', titulo: d.titulo, circuito: d.circuito }, ...(d.variantes ?? [])] : [];
+const fallas: FallaEntrada[] = d.fallas.map((f) => ({
+  id: f.id,
+  nivel: f.nivel,
+  tipo: f.tipo,
+  objetivo: f.objetivo,
+  sintoma: f.sintoma,
+  explicacion: f.explicacion,
+  medicionClave: f.medicionClave,
+  cableado: f.cableado,
+}));
+const escenarios = d.escenarios.map((e) => ({
+  id: e.id,
+  titulo: e.titulo,
+  pasos: e.pasos.map((p) => ({ accion: p.accion, espera: p.espera, ...(p.texto ? { texto: p.texto } : {}) })),
+}));
+---
+{variantes.length > 0 ? (
+  <SimPanel
+    id={id}
+    codigo={d.codigo}
+    titulo={d.titulo}
+    variantes={variantes}
+    modos={d.modos as ModoSim[]}
+    fallas={fallas}
+    escenarios={escenarios}
+    estadoInicial={d.estadoInicial}
+    compacto={compacto}
+  />
+) : (
+  <p class="sim-pendiente">El simulador «{d.titulo}» está en preparación.</p>
+)}

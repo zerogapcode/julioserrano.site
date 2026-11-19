@@ -1,0 +1,20 @@
+{
+  "id": "otra-cosa",
+  "titulo": "Tabla con errores",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "",
+  "edicionTranscrita": "x",
+  "fuentes": ["fixture"],
+  "columnas": [
+    { "id": "calibre", "titulo": "Calibre" },
+    { "id": "cu75", "titulo": "Cobre 75 °C" }
+  ],
+  "filas": [
+    { "calibre": "14 AWG", "cu75": 20 },
+    { "calibre": "14 AWG", "cu75": 25, "extra": 1 }
+  ],
+  "transcripcion": { "metodo": "prueba", "fecha": "2026-11-18" },
+  "verificado": true,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

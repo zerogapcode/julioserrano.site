@@ -1,0 +1,97 @@
+---
+/**
+ * <Paso> funciona en dos contenedores:
+ *
+ * En <EjemploResuelto>:   <Paso n="1" titulo="Elige la fórmula">… <Porque>…</Porque></Paso>
+ *
+ * En <EjemploGuiado> («Ahora tú»):
+ *   <Paso n="1" visible>…</Paso>                         paso a la vista.
+ *   <Paso n="2" oculto>…</Paso>                          contenido oculto tras «Mostrar el paso 2».
+ *   <Paso n="2" oculto pregunta="¿…?">…</Paso>           se ve la pregunta; el contenido (la respuesta) se revela con un botón.
+ *   <Paso n="3" oculto respuesta="6.25" unidad="A" tolerancia="0.05">Calcula…</Paso>
+ *        se ve el contenido (el enunciado del paso) y un campo numérico (acepta coma o punto) que se
+ *        compara con `respuesta` ± `tolerancia` (absoluta, en la unidad; «2 %» = relativa; defecto 2 %).
+ *        «Ver la respuesta» muestra el valor. Con `pregunta` además, el contenido pasa a ser la solución oculta.
+ * `respuesta` y `tolerancia` se escriben con punto decimal. Con `respuesta="6.25"` (texto) se muestran
+ * los decimales escritos («6,25»; «6.20» → «6,20»); con `respuesta={6.25}` (número), los necesarios.
+ * `visible` no se combina con `oculto`, `pregunta`, `respuesta` ni `tolerancia` (rompe el build).
+ */
+import SinCortes from '../site/SinCortes.astro';
+import { decimalesEscritos, formatearNumero, leerNumero, parsearTolerancia } from '../../lib/markdown/numeros.ts';
+
+interface Props {
+  n: string | number;
+  titulo?: string;
+  visible?: boolean;
+  oculto?: boolean;
+  pregunta?: string;
+  respuesta?: string | number;
+  unidad?: string;
+  tolerancia?: string | number;
+}
+const { n, titulo, visible = false, oculto = false, pregunta, respuesta, unidad, tolerancia } = Astro.props;
+const donde = `<Paso n="${n}">`;
+const tieneRespuesta = respuesta !== undefined && respuesta !== '';
+if (visible) {
+  const choca = [oculto && 'oculto', pregunta !== undefined && 'pregunta', tieneRespuesta && 'respuesta', tolerancia !== undefined && 'tolerancia'].filter(Boolean);
+  if (choca.length > 0) {
+    throw new Error(`${donde}: «visible» no se puede combinar con ${choca.map((x) => `«${x}»`).join(', ')}. Un paso visible no se oculta ni se comprueba; quita «visible» o esas props.`);
+  }
+}
+if (!tieneRespuesta && tolerancia !== undefined) throw new Error(`${donde}: «tolerancia» sin «respuesta».`);
+const esOculto = !visible && (oculto || pregunta !== undefined || tieneRespuesta);
+
+let valor: number | undefined;
+let tol: { abs?: number; rel?: number } = {};
+if (tieneRespuesta) {
+  const v = leerNumero(respuesta);
+  if (v === null) throw new Error(`${donde}: «respuesta» no es un número («${respuesta}»). Escríbela con punto decimal, sin unidad.`);
+  valor = v;
+  try {
+    tol = parsearTolerancia(tolerancia);
+  } catch (err) {
+    throw new Error(`${donde}: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+// Decimales fijos solo si la respuesta se escribió como texto («6.20» → 2); un número usa los necesarios.
+const decimales = decimalesEscritos(respuesta);
+const valorTxt = valor !== undefined ? formatearNumero(valor, decimales !== undefined ? { decimales } : {}) : '';
+const unidadTxt = unidad ? `\u00A0${unidad}` : '';
+---
+{!esOculto ? (
+  <div class={`mx-paso${visible ? ' mx-paso--visible' : ''}`} data-paso={n}>
+    <p class="mx-paso-cab"><span class="mx-paso-n">Paso {n}</span> {titulo && <span class="mx-paso-titulo"><SinCortes texto={titulo} /></span>}</p>
+    <div class="mx-paso-cuerpo"><slot /></div>
+  </div>
+) : (
+  <div class="mx-paso mx-paso--oculto" data-paso={n} data-rn-raiz>
+    <p class="mx-paso-cab"><span class="mx-paso-n">Paso {n}</span> {titulo && <span class="mx-paso-titulo"><SinCortes texto={titulo} /></span>} <span class="mx-paso-tu">Tu turno</span></p>
+    {pregunta && <p class="mx-paso-pregunta"><SinCortes texto={pregunta} /></p>}
+    {!pregunta && valor !== undefined && <div class="mx-paso-cuerpo"><slot /></div>}
+    {valor !== undefined && (
+      <respuesta-numerica class="mx-rn" data-pagefind-ignore="all" data-valor={String(valor)} data-abs={tol.abs !== undefined ? String(tol.abs) : undefined} data-rel={tol.rel !== undefined ? String(tol.rel) : undefined} data-unidad={unidad} data-decimales={decimales !== undefined ? String(decimales) : undefined}>
+        <span class="mx-rn-fila">
+          <label class="mx-rn-label">Tu resultado{unidad ? ` (${unidad})` : ''}<span class="mx-rn-campo"><input class="mx-rn-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" enterkeyhint="done" /></span></label>
+          <button type="button" class="mx-rn-btn">Comprobar</button>
+        </span>
+        <output class="mx-rn-msg" aria-live="polite"></output>
+      </respuesta-numerica>
+    )}
+    {pregunta || valor === undefined ? (
+      <details class="mx-paso-revelar" data-rn-revelar data-pagefind-ignore>
+        <summary>{pregunta ? 'Ver la respuesta' : `Mostrar el paso ${n}`}<span class="mx-chevron" aria-hidden="true"></span></summary>
+        <div class="mx-paso-cuerpo"><slot /></div>
+      </details>
+    ) : (
+      <details class="mx-paso-revelar" data-rn-revelar data-pagefind-ignore>
+        <summary>Ver la respuesta<span class="mx-chevron" aria-hidden="true"></span></summary>
+        <p class="mx-paso-cuerpo mx-paso-respuesta">{valorTxt}{unidadTxt}</p>
+      </details>
+    )}
+  </div>
+)}
+
+<script>
+  import { definirRespuestaNumerica } from '../../lib/markdown/respuesta-numerica.ts';
+  definirRespuestaNumerica();
+</script>

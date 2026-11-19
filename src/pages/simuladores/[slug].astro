@@ -1,0 +1,75 @@
+---
+import { getCollection, render } from 'astro:content';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Icono from '../../components/site/Icono.astro';
+import { mdxComponents } from '../../components/mdx/index.ts';
+import { Simulador } from '../../components/site/externos/Simulador.ts';
+import { cargarModulos, pendientes, personaLd, retencionVisible, type EntradaSimulador, type Enlace } from '../../components/curso/datos.ts';
+import { esPublica } from '../../lib/content/publish.ts';
+import { urlLeccion } from '../../lib/content/ids.ts';
+import { NIVELES, t } from '../../i18n/ui.ts';
+import { SITIO, urlAbsoluta } from '../../data/site.ts';
+
+export async function getStaticPaths() {
+  const sims = (await getCollection('simuladores')).filter(esPublica);
+  return sims.map((entrada) => ({ params: { slug: entrada.id }, props: { entrada } }));
+}
+
+interface Props {
+  entrada: EntradaSimulador;
+}
+const { entrada } = Astro.props;
+const d = entrada.data;
+const [modulos, lecciones] = await Promise.all([cargarModulos(), getCollection('lecciones')]);
+const modulo = modulos.find((m) => m.slug === d.modulo);
+const porCodigo = new Map(lecciones.map((l) => [l.data.codigo, l]));
+const relacionadas: Enlace[] = d.lecciones.map((c) => {
+  const l = porCodigo.get(c);
+  return l
+    ? { titulo: l.data.titulo, codigo: c, url: esPublica(l) ? urlLeccion(l.id) : undefined, leccionId: l.id }
+    : { titulo: c, codigo: c };
+});
+const { Content } = await render(entrada);
+const url = `/simuladores/${entrada.id}/`;
+const ld = {
+  '@type': 'LearningResource',
+  name: d.titulo,
+  description: d.descripcion,
+  url: urlAbsoluta(url),
+  inLanguage: SITIO.idioma,
+  learningResourceType: 'Simulación interactiva',
+  interactivityType: 'active',
+  educationalLevel: NIVELES[d.nivel] ?? d.nivel,
+  isAccessibleForFree: true,
+  author: personaLd(),
+  copyrightHolder: personaLd(),
+  copyrightYear: SITIO.anio,
+};
+---
+<ToolLayout
+  tipo="simulador"
+  titulo={d.titulo}
+  descripcion={d.descripcion}
+  codigo={d.codigo}
+  migas={[{ nombre: 'Inicio', url: '/' }, { nombre: t('curso.simuladores'), url: '/simuladores/' }, { nombre: d.titulo }]}
+  meta={[NIVELES[d.nivel] ?? d.nivel, ...(modulo ? [modulo.tituloCorto] : [])]}
+  estado={d.estado}
+  pendientes={pendientes(entrada.body)}
+  retencion={retencionVisible(entrada)}
+  lecciones={relacionadas}
+  retos={d.retos}
+  modulo={modulo?.tituloCorto}
+  jsonld={ld}
+>
+  <Fragment slot="herramienta">
+    {Simulador ? (
+      <Simulador id={entrada.id} />
+    ) : (
+      <div class="aviso">
+        <Icono nombre="simulador" tam={20} />
+        <p>{t('herramienta.noDisponible')}</p>
+      </div>
+    )}
+  </Fragment>
+  <Content components={mdxComponents} />
+</ToolLayout>

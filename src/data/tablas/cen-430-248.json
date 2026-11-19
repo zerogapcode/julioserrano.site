@@ -1,0 +1,64 @@
+{
+  "id": "cen-430-248",
+  "titulo": "Corriente a plena carga de motores monofásicos de corriente alterna",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "Tabla 430.248",
+  "edicionTranscrita": "NEC 2008 (NFPA 70-2008), Table 430.248 «Full-Load Currents in Amperes, Single-Phase Alternating-Current Motors», pág. 70–324, leída directamente del texto del PDF. Se cotejó celda por celda con el CEN FONDONORMA 200:2004 (basado en el NEC 2002), donde es la «Tabla 430.148 Corriente a Plena Carga en Amperios - Motores Monofásicos de Corriente Alterna», pág. 331, de donde salen los encabezados en español. También se cotejó con el NEC 2005, Table 430.248, pág. 70-310 (texto OCR de archive.org), y con el NEC 2020 (reproducción de Elliott Electric). Los valores son idénticos en todas esas ediciones. No se tuvo acceso al texto del CEN FONDONORMA 200:2009: el PDF público de CODELECTRA es solo un resumen sin tablas.",
+  "fuentes": [
+    "https://www.powerandcables.com/wp-content/uploads/2020/01/2008-National-Electrical-Code-NFPA-70.pdf",
+    "https://mitigarconsultores.wordpress.com/wp-content/uploads/2011/08/200-2004.pdf",
+    "https://archive.org/details/gov.law.nfpa.nec.2005",
+    "https://codelectra.org/wp-content/uploads/2020/11/NTF-200-2009.pdf",
+    "https://solar365.com/green-homes/national-electric-code-2008/motors--motor-circuits--and-controllers/page/0/35?page=0,35",
+    "https://solar365.com/green-homes/national-electric-code-2008/motors--motor-circuits--and-controllers/page/0/36?page=0,36",
+    "https://www.elliottelectric.com/StaticPages/ElectricalReferences/ElectricalTables/Amperes_Single_Phase_Alternate.aspx",
+    "https://www.mikeholt.com/files/PDF/Motor_and_Wire_Protection_Chart.pdf",
+    "https://paigewire.com/resources/430-148"
+  ],
+  "descripcion": "Corriente a plena carga, en amperios, de motores monofásicos de corriente alterna de 1/6 a 10 hp, para tensiones nominales del motor de 115, 200, 208 y 230 V. Estos valores, y no la corriente de placa, se usan para dimensionar los conductores, los interruptores y la protección contra cortocircuito y falla a tierra del circuito ramal del motor.",
+  "columnas": [
+    { "id": "hp", "titulo": "Potencia (hp)" },
+    { "id": "v115", "titulo": "115 V", "unidad": "A" },
+    { "id": "v200", "titulo": "200 V", "unidad": "A" },
+    { "id": "v208", "titulo": "208 V", "unidad": "A" },
+    { "id": "v230", "titulo": "230 V", "unidad": "A" }
+  ],
+  "filas": [
+    { "hp": "1/6", "v115": 4.4, "v200": 2.5, "v208": 2.4, "v230": 2.2 },
+    { "hp": "1/4", "v115": 5.8, "v200": 3.3, "v208": 3.2, "v230": 2.9 },
+    { "hp": "1/3", "v115": 7.2, "v200": 4.1, "v208": 4, "v230": 3.6 },
+    { "hp": "1/2", "v115": 9.8, "v200": 5.6, "v208": 5.4, "v230": 4.9 },
+    { "hp": "3/4", "v115": 13.8, "v200": 7.9, "v208": 7.6, "v230": 6.9 },
+    { "hp": "1", "v115": 16, "v200": 9.2, "v208": 8.8, "v230": 8 },
+    { "hp": "1 1/2", "v115": 20, "v200": 11.5, "v208": 11, "v230": 10 },
+    { "hp": "2", "v115": 24, "v200": 13.8, "v208": 13.2, "v230": 12 },
+    { "hp": "3", "v115": 34, "v200": 19.6, "v208": 18.7, "v230": 17 },
+    { "hp": "5", "v115": 56, "v200": 32.2, "v208": 30.8, "v230": 28 },
+    { "hp": "7 1/2", "v115": 80, "v200": 46, "v208": 44, "v230": 40 },
+    { "hp": "10", "v115": 100, "v200": 57.5, "v208": 55, "v230": 50 }
+  ],
+  "notas": [
+    "Encabezado de la tabla en el CEN 2004, cuyo texto equivale al del NEC 2008: «Los valores de la corriente a plena carga siguientes corresponden a motores que funcionan a velocidad normal y con par normal. […] Las tensiones listadas son las tensiones de régimen del motor. Las corrientes listadas serán permitidas para los rangos de tensión del sistema de 110 a 120 voltios y 220 a 240 voltios.»",
+    "En el CEN 2004 (Tabla 430.148, basada en el NEC 2002) el encabezado trae además esta frase: «Los motores construidos especialmente para bajas velocidades o alto par, pueden tener corrientes mayores. Los motores de velocidades múltiples tendrán corrientes que variarán con la velocidad, en cuyo caso serán utilizadas las corrientes de régimen que indique su placa de características.» En el NEC 2005 y en el NEC 2008 esa frase ya no está en el encabezado: pasó a 430.6(A)(1), que precisa «baja velocidad (menos de 1200 RPM)».",
+    "Uso de la tabla según 430.6(A)(1) del NEC 2008: salvo en motores de baja velocidad (menos de 1200 RPM) o de alto par y en motores de varias velocidades, estos valores se usan en lugar de la corriente marcada en la placa para determinar la ampacidad de los conductores y la capacidad de los interruptores y de la protección contra cortocircuito y falla a tierra del circuito ramal. Si la placa indica amperios y no hp, la potencia se toma de la tabla, interpolando si hace falta. La protección contra sobrecarga independiente del motor se basa en la corriente de placa (430.6(A)(2)).",
+    "Las tensiones de las columnas son tensiones nominales del motor, no del sistema. La columna de 115 V se aplica a sistemas de 110 a 120 V y la de 230 V a sistemas de 220 a 240 V.",
+    "Numeración: Tabla 430-148 en el NEC 1999, Tabla 430.148 en el NEC 2002 y en el CEN 2004, y Tabla 430.248 desde el NEC 2005. Los valores no cambiaron en esas ediciones ni en el NEC 2020.",
+    "Las potencias con fracción mixta se escriben «1 1/2» y «7 1/2». El NEC 2008 las imprime como fracciones tipográficas (1½, 7½), y el CEN 2004 como «1½», «7 ½» y «¾».",
+    "Valores enteros: el NEC 2008 imprime 4.0, 8.0, 11.0, 44.0, 46.0 y 55.0 con el «.0», y 16, 20, 24, 34, 56, 80, 100, 10, 12, 17, 28, 40 y 50 sin decimal. El CEN 2004 escribe los decimales con coma y omite el «,0» salvo en 4,0 (imprime 8, 11, 44, 46 y 55). Aquí se guardan como números, así que el valor es el mismo."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Valores numéricos: no hubo diferencias. Las dos transcripciones coinciden en las 48 celdas (12 potencias × 4 tensiones). El resolvedor las confirmó contra el texto del NEC 2008, pág. 70–324, y contra el del CEN FONDONORMA 200:2004, Tabla 430.148, pág. 331, los dos leídos directamente del PDF, y contra el NEC 2005, pág. 70-310 (OCR de archive.org). Las fuentes coinciden celda por celda. Las diferencias aparentes del OCR del NEC 2005 (por ejemplo «22» por 2.2 o «13:8» por 13.8) son errores de reconocimiento y no del documento.",
+      "Título de la columna de potencia: la transcripción 1 usó «Caballos de fuerza (hp)» y la 2 «Potencia (HP)». Se adoptó «Potencia (hp)», tomado del encabezado del CEN 2004 («Potencia en hp»). Para las columnas de tensión el CEN 2004 dice «115 Voltios», etc. Se mantuvo «115 V», que usaron las dos transcripciones, con la unidad A aparte.",
+      "Nota de encabezado: las dos transcripciones incluyeron la frase sobre motores de baja velocidad o alto par y motores de varias velocidades (la 2 la atribuía al NEC 2008). En el NEC 2005 y en el NEC 2008 el encabezado de la Tabla 430.248 no la tiene: está en 430.6(A)(1). Sí aparece en el encabezado de la Tabla 430.148 del CEN 2004. Se siguió el NEC 2008 por prioridad de edición, y la frase quedó en una nota aparte que indica dónde está en cada edición.",
+      "Historia de la numeración: las dos transcripciones decían que la tabla pasó a numerarse 430.248 en el NEC 2002. El CEN 2004, basado en el NEC 2002, la numera 430.148, y el NEC 2005 ya usa 430.248. Se corrigió en las notas: 430-148 (NEC 1999), 430.148 (NEC 2002 y CEN 2004) y 430.248 (desde el NEC 2005).",
+      "Edición transcrita: la transcripción 1 partió de reproducciones del NEC 2020 (Elliott Electric, Mike Holt) y la 2 de una copia OCR del NEC 2008 (solar365.com) que corta la tabla entre dos páginas. El resolvedor registra como fuente principal el NEC 2008 leído del PDF completo, con la tabla entera en una sola página, y lo cotejó con el CEN 2004 y con el NEC 2005. Así se confirmó también el orden de columnas que la transcripción 2 tuvo que suponer para las filas de 1 1/2 a 10 hp. No se consiguió el CEN 2009.",
+      "Formato de las fracciones y de los enteros: las dos transcripciones coinciden («1 1/2», «7 1/2»; enteros sin decimal). Se mantuvo ese formato y se documentó en las notas cómo imprimen el NEC 2008 y el CEN 2004 las fracciones y el «.0»."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

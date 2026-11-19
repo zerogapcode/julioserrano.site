@@ -1,0 +1,267 @@
+---
+/**
+ * /revision/ (noindex, interna): todas las marcas <Revision> del contenido, agrupadas por página, con estado
+ * de retención y motivo, más contadores por tipo y severidad. Para la revisión técnica del dueño.
+ * Incluye las calculadoras retenidas por tablas sin verificar aunque no tengan marcas (contratos §0).
+ *
+ * Solo se genera con paginasInternas(): `astro dev`, `npm run revisar` (MOSTRAR_RETENIDO=1) o INTERNO=1.
+ * En el build de producción no existe (getStaticPaths vacío). Ruta con parámetro rest para poder omitirla:
+ * `ruta: undefined` produce exactamente /revision/.
+ * Fuera del modo revisión, de las páginas no publicadas solo se muestran id, tipo, severidad y estado.
+ */
+import { getCollection, type CollectionKey } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/site/Breadcrumbs.astro';
+import {
+  calcEsPublica,
+  mapaTablas,
+  motivosCalculadora,
+  paginasInternas,
+  tablasSinVerificar,
+  type EntradaCalculadora,
+} from '../../components/curso/datos.ts';
+import { esPublica, motivoRetencion, mostrarTodo, retenidaPorRevision } from '../../lib/content/publish.ts';
+import { extraerRevisiones, retiene, TIPOS_REVISION, type MarcaRevision } from '../../lib/content/revisiones.ts';
+import {
+  splitLeccionId,
+  urlCalculadora,
+  urlCaso,
+  urlFicha,
+  urlLeccion,
+  urlModulo,
+  urlPractica,
+  urlSimulador,
+  urlTermino,
+} from '../../lib/content/ids.ts';
+import { SEVERIDADES_UI, TIPOS_REVISION_UI } from '../../i18n/ui.ts';
+
+export function getStaticPaths() {
+  return paginasInternas() ? [{ params: { ruta: undefined } }] : [];
+}
+
+type Coleccion = Exclude<CollectionKey, 'quizzes' | 'enlaces' | 'tablas'>;
+const COLECCIONES: { c: Coleccion; nombre: string }[] = [
+  { c: 'paginas', nombre: 'Página' },
+  { c: 'modulos', nombre: 'Módulo' },
+  { c: 'lecciones', nombre: 'Lección' },
+  { c: 'practicas', nombre: 'Práctica' },
+  { c: 'ejercicios', nombre: 'Ejercicios' },
+  { c: 'casos', nombre: 'Caso' },
+  { c: 'fichas', nombre: 'Ficha' },
+  { c: 'simuladores', nombre: 'Simulador' },
+  { c: 'calculadoras', nombre: 'Calculadora' },
+  { c: 'glosario', nombre: 'Glosario' },
+];
+
+const revision = mostrarTodo();
+const tablas = await mapaTablas();
+
+function urlDe(c: Coleccion, id: string, data: Record<string, unknown>): string {
+  switch (c) {
+    case 'lecciones': return urlLeccion(id);
+    case 'practicas': return urlPractica(id);
+    case 'fichas': return urlFicha(id);
+    case 'casos': return urlCaso(id);
+    case 'simuladores': return urlSimulador(id);
+    case 'calculadoras': return urlCalculadora(id);
+    case 'glosario': return urlTermino(id);
+    case 'modulos': return urlModulo(id);
+    case 'ejercicios': return `/cursos/${String(data['modulo'] ?? splitLeccionId(id).modulo)}/ejercicios/`;
+    case 'paginas': return `/${id}/`;
+  }
+}
+
+interface Grupo {
+  coleccion: string;
+  id: string;
+  titulo: string;
+  codigo?: string | undefined;
+  estado: string;
+  url: string;
+  publica: boolean;
+  retenida: boolean;
+  motivos: string[];
+  marcas: MarcaRevision[];
+}
+
+const grupos: Grupo[] = [];
+for (const { c, nombre } of COLECCIONES) {
+  const entradas = await getCollection(c);
+  for (const e of entradas) {
+    const marcas = extraerRevisiones(e.body);
+    const data = e.data as Record<string, unknown> & { estado: string };
+    // Calculadoras: también las retiene una tabla sin verificar (aunque no tengan marcas).
+    const calc = c === 'calculadoras' ? (e as unknown as EntradaCalculadora) : undefined;
+    const sinVerificar = calc ? tablasSinVerificar(calc, tablas) : [];
+    if (marcas.length === 0 && sinVerificar.length === 0) continue;
+    const publica = calc ? calcEsPublica(calc, tablas) : esPublica(e);
+    const titulo = String(data['titulo'] ?? data['termino'] ?? e.id);
+    grupos.push({
+      coleccion: nombre,
+      id: e.id,
+      titulo,
+      codigo: typeof data['codigo'] === 'string' ? data['codigo'] : undefined,
+      estado: data.estado,
+      url: urlDe(c, e.id, data),
+      publica,
+      retenida: data.estado !== 'borrador' && (retenidaPorRevision(e) || sinVerificar.length > 0),
+      motivos: calc ? motivosCalculadora(calc, tablas) : motivoRetencion(e),
+      marcas,
+    });
+  }
+}
+grupos.sort((a, b) => Number(b.retenida) - Number(a.retenida) || a.url.localeCompare(b.url));
+
+const todas = grupos.flatMap((g) => g.marcas);
+const pendiente = (m: MarcaRevision) => m.estado !== 'aprobado';
+const porTipo = [...new Set([...TIPOS_REVISION, ...todas.map((m) => m.tipo)])].map((tipo) => {
+  const xs = todas.filter((m) => m.tipo === tipo);
+  return { clave: tipo, total: xs.length, pendientes: xs.filter(pendiente).length, retienen: xs.filter(retiene).length };
+});
+const porSeveridad = ['alta', 'media', 'baja'].map((s) => {
+  const xs = todas.filter((m) => m.severidad === s);
+  return { clave: s, total: xs.length, pendientes: xs.filter(pendiente).length };
+});
+const retenidas = grupos.filter((g) => g.retenida).length;
+const conMarcas = grupos.filter((g) => g.marcas.length > 0).length;
+const tablasPendientes = (await getCollection('tablas')).filter((x) => !x.data.verificado).length;
+/** Fuera del modo revisión, de las páginas no publicadas solo se ven id, tipo, severidad y estado. */
+const verExtracto = (g: Grupo) => revision || g.publica;
+const estadoTxt: Record<string, string> = { borrador: 'Borrador', generado: 'Generado', aprobado: 'Aprobado' };
+---
+<BaseLayout titulo="Revisión técnica" descripcion="Marcas de revisión técnica pendientes del contenido del sitio." noindex>
+  <Breadcrumbs migas={[{ nombre: 'Inicio', url: '/' }, { nombre: 'Revisión técnica' }]} />
+  <header class="pagina-cab">
+    <p class="eyebrow">// Interno · Revisión técnica</p>
+    <h1>Revisión técnica</h1>
+    <p class="lead">
+      Todas las marcas de revisión del contenido, agrupadas por página. Las marcas de seguridad, médicas o legales de
+      severidad alta sin aprobar <strong>retienen</strong> la página: no se publica hasta su aprobación. Las
+      calculadoras que usan una tabla sin verificar también quedan retenidas.
+    </p>
+    <ul class="rev-resumen">
+      <li><span class="rev-num">{todas.length}</span> marcas</li>
+      <li><span class="rev-num">{todas.filter(pendiente).length}</span> sin aprobar</li>
+      <li><span class="rev-num">{conMarcas}</span> páginas con marcas</li>
+      <li><span class="rev-num">{retenidas}</span> páginas retenidas</li>
+      <li><span class="rev-num">{tablasPendientes}</span> tablas sin verificar</li>
+    </ul>
+    {!revision && (
+      <p class="rev-nota">
+        Para leer las referencias, motivos y extractos de las páginas no publicadas, abre esta página con
+        <code>npm run revisar</code>.
+      </p>
+    )}
+  </header>
+
+  <section class="seccion" aria-labelledby="rev-contadores">
+    <h2 id="rev-contadores">Contadores</h2>
+    <div class="rev-tablas">
+      <table class="rev-tabla">
+        <caption>Por tipo</caption>
+        <thead><tr><th scope="col">Tipo</th><th scope="col">Marcas</th><th scope="col">Sin aprobar</th><th scope="col">Retienen</th></tr></thead>
+        <tbody>
+          {porTipo.map((x) => (
+            <tr><th scope="row">{TIPOS_REVISION_UI[x.clave] ?? x.clave}</th><td>{x.total}</td><td>{x.pendientes}</td><td>{x.retienen}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <table class="rev-tabla">
+        <caption>Por severidad</caption>
+        <thead><tr><th scope="col">Severidad</th><th scope="col">Marcas</th><th scope="col">Sin aprobar</th></tr></thead>
+        <tbody>
+          {porSeveridad.map((x) => (
+            <tr><th scope="row">{SEVERIDADES_UI[x.clave] ?? x.clave}</th><td>{x.total}</td><td>{x.pendientes}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="rev-paginas">
+    <h2 id="rev-paginas">Por página</h2>
+    {grupos.length === 0 && <p class="proximamente">No hay marcas de revisión ni calculadoras retenidas.</p>}
+    {grupos.map((g) => (
+      <article class:list={['rev-grupo', { retenida: g.retenida }]} aria-labelledby={`rev-${g.coleccion}-${g.id}`.replace(/[^a-zA-Z0-9-]/g, '-')}>
+        <header class="rev-grupo-cab">
+          <p class="rev-col">{g.coleccion}{g.codigo ? ` · ${g.codigo}` : ''}</p>
+          <h3 id={`rev-${g.coleccion}-${g.id}`.replace(/[^a-zA-Z0-9-]/g, '-')} class="rev-grupo-tit">
+            {g.publica || g.coleccion === 'Página' ? <a href={g.url}>{g.titulo}</a> : g.titulo}
+          </h3>
+          <p class="rev-insignias">
+            <span class="insignia">{estadoTxt[g.estado] ?? g.estado}</span>
+            {g.retenida ? (
+              <span class="insignia insignia-retenida">Retenida</span>
+            ) : g.publica ? (
+              <span class="insignia insignia-revision">Publicada</span>
+            ) : (
+              <span class="insignia insignia-prox">No publicada</span>
+            )}
+            <span class="rev-url mono-num">{g.url}</span>
+          </p>
+          {g.motivos.length > 0 && <p class="rev-motivo">Motivo de retención: {g.motivos.join(' · ')}</p>}
+        </header>
+        {g.marcas.length === 0 ? (
+          <p class="rev-oculto">Sin marcas de revisión.</p>
+        ) : (
+        <ol class="rev-marcas">
+          {g.marcas.map((m) => (
+            <li class:list={['rev-marca', { retiene: retiene(m) }]}>
+              <p class="rev-marca-cab">
+                <span class="mono-num rev-id">{m.id || '(sin id)'}</span>
+                <span class="insignia">{TIPOS_REVISION_UI[m.tipo] ?? m.tipo}</span>
+                <span class:list={['insignia', { 'insignia-retenida': m.severidad === 'alta' }]}>Severidad {SEVERIDADES_UI[m.severidad] ?? m.severidad}</span>
+                <span class="insignia">{m.estado}</span>
+                {m.confianza && <span class="insignia insignia-prox">Confianza {m.confianza}</span>}
+                {retiene(m) && <span class="insignia insignia-retenida">Retiene</span>}
+              </p>
+              {verExtracto(g) ? (
+                <Fragment>
+                  {m.ref && <p class="rev-ref"><strong>Referencia:</strong> {m.ref}</p>}
+                  {m.motivo && <p class="rev-ref"><strong>Motivo:</strong> {m.motivo}</p>}
+                  {m.extracto && <blockquote class="rev-extracto">{m.extracto}</blockquote>}
+                </Fragment>
+              ) : (
+                <p class="rev-oculto">Referencia, motivo y extracto ocultos: la página no está publicada.</p>
+              )}
+            </li>
+          ))}
+        </ol>
+        )}
+      </article>
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .rev-resumen { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-family: var(--mono); font-size: 14px; color: var(--muted); }
+  .rev-num { font-size: 28px; color: var(--fg); margin-right: 6px; font-family: var(--display); font-weight: 700; }
+  .rev-nota { margin: 0; font-size: 15px; color: var(--muted); }
+  .rev-nota code { font-family: var(--mono); color: var(--fg-2); }
+  .rev-tablas { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .rev-tabla { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .rev-tabla caption { text-align: left; padding-bottom: 8px; font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .rev-tabla th, .rev-tabla td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+  .rev-tabla td { font-family: var(--mono); text-align: right; }
+  .rev-tabla thead th { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .rev-tabla thead th:not(:first-child) { text-align: right; }
+
+  .rev-grupo { border: 1px solid var(--line); background: var(--card); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .rev-grupo.retenida { border-left: 4px solid var(--fault); }
+  .rev-grupo-cab { display: flex; flex-direction: column; gap: 6px; }
+  .rev-col { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .rev-grupo-tit { font-size: 24px; }
+  .rev-grupo-tit a { color: var(--fg); }
+  .rev-insignias { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .rev-url { font-size: 12px; color: var(--muted-2); overflow-wrap: anywhere; }
+  .rev-motivo { margin: 0; font-size: 15px; color: var(--fault); }
+  .rev-marcas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .rev-marca { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .rev-marca.retiene { box-shadow: inset 3px 0 0 var(--fault); padding-left: 12px; }
+  .rev-marca-cab { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .rev-id { font-size: 13px; color: var(--fg); margin-right: 4px; }
+  .rev-ref { margin: 0; font-size: 15px; color: var(--fg-2); line-height: 1.5; }
+  .rev-extracto { margin: 0; padding: 8px 12px; border-left: 3px solid var(--line-3); background: var(--panel); font-size: 15px; color: var(--muted); line-height: 1.5; }
+  .rev-oculto { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted-2); }
+  .seccion { gap: 16px; }
+</style>

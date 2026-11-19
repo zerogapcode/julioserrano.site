@@ -1,13 +1,30 @@
 ---
 import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { mdxComponents } from '../../../components/mdx';
-import { esPublica } from '../../../lib/content/publish';
+import LessonLayout from '../../../layouts/LessonLayout.astro';
+import { mdxComponents } from '../../../components/mdx/index.ts';
+import { contextoLeccion, type EntradaLeccion } from '../../../components/curso/datos.ts';
+import { esPublica } from '../../../lib/content/publish.ts';
+import { splitLeccionId } from '../../../lib/content/ids.ts';
+
 export async function getStaticPaths() {
-  const ls = (await getCollection('lecciones')).filter(esPublica);
-  return ls.map((e) => { const [modulo, leccion] = e.id.split('/'); return { params: { modulo, leccion }, props: { e } }; });
+  const lecciones = (await getCollection('lecciones')).filter(esPublica);
+  return lecciones.map((entrada) => {
+    const { modulo, leccion } = splitLeccionId(entrada.id);
+    return { params: { modulo, leccion }, props: { entrada } };
+  });
 }
-const { e } = Astro.props;
-const { Content } = await render(e);
+
+interface Props {
+  entrada: EntradaLeccion;
+}
+const { entrada } = Astro.props;
+// Para componentes MDX que necesitan saber en qué lección están (p. ej. <Autoevaluacion />).
+const locales = Astro.locals as Record<string, unknown>;
+locales['leccionId'] = entrada.id;
+locales['coleccion'] = 'lecciones';
+const ctx = await contextoLeccion(entrada);
+const { Content, headings } = await render(entrada);
 ---
-<BaseLayout titulo={e.data.titulo}><h1>{e.data.titulo}</h1><Content components={mdxComponents} /></BaseLayout>
+<LessonLayout ctx={ctx} headings={headings}>
+  <Content components={mdxComponents} />
+</LessonLayout>

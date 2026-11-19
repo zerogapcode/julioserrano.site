@@ -1,0 +1,255 @@
+---
+/**
+ * /recursos/simbologia/ — Simbología IEC 60617 (DIN EN 60617).
+ * Generada desde la biblioteca src/lib/iec (registro explícito + catálogo de variantes).
+ * Es contenido de consulta y también el objetivo de la regresión visual de los símbolos.
+ */
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/site/Breadcrumbs.astro';
+import '../../styles/iec.css';
+import { CODIGOS_LETRA, ESTADOS, seccionesCatalogo, svgEntrada, svgEstado } from '../../lib/iec/catalogo.ts';
+import { esPublica } from '../../lib/content/publish.ts';
+import { urlFicha, urlLeccion } from '../../lib/content/ids.ts';
+
+const titulo = 'Simbología IEC 60617 (DIN EN 60617)';
+const descripcion =
+  'Símbolos de mando y potencia según IEC 60617: contactos, pulsadores, bobinas, protecciones, lámparas, motores e instrumentos, con designación y bornes.';
+
+const secciones = seccionesCatalogo();
+const total = secciones.reduce((n, s) => n + s.entradas.length, 0);
+
+// Enlaces relacionados: solo si la lección o la ficha ya están publicadas.
+const relacionados: { href: string; texto: string }[] = [];
+const leccion = await getEntry('lecciones', 'control/esquemas-de-mando-simbologia-iec-y-elementos-de-mando');
+if (leccion && esPublica(leccion)) relacionados.push({ href: urlLeccion(leccion.id), texto: `Lección: ${leccion.data.titulo}` });
+for (const id of ['f03-simbologia-iec-60617-para-mando-y-potencia', 'f04-numeracion-de-bornes']) {
+  const ficha = await getEntry('fichas', id);
+  if (ficha && esPublica(ficha)) relacionados.push({ href: urlFicha(ficha.id), texto: `Ficha imprimible: ${ficha.data.titulo}` });
+}
+---
+<BaseLayout titulo={titulo} descripcion={descripcion}>
+  <Breadcrumbs migas={[{ nombre: 'Inicio', url: '/' }, { nombre: 'Recursos', url: '/recursos/' }, { nombre: 'Simbología IEC 60617' }]} />
+
+  <header class="pagina-cab">
+    <p class="eyebrow">// Recursos · {total} símbolos</p>
+    <h1>{titulo}</h1>
+    <p class="lead">
+      Estos son los símbolos que verás en todos los esquemas de mando y potencia del curso y en los simuladores. Cada
+      uno trae su designación (-K1, -S2…), sus bornes y para qué sirve.
+    </p>
+    <p class="pagina-cab-meta"><span class="insignia insignia-revision">En revisión técnica</span></p>
+  </header>
+
+  <section class="seccion" aria-labelledby="como-leer">
+    <h2 id="como-leer">Cómo leer un esquema</h2>
+    <ul class="simb-claves">
+      <li>Los conductores van en vertical: <strong>L1 arriba y N abajo</strong>. Cada columna es una vía numerada.</li>
+      <li>Todo se dibuja <strong>en reposo</strong>: sin tensión en las bobinas y sin pulsar nada.</li>
+      <li>La <strong>designación</strong> identifica el aparato: el mismo -K1 aparece en su bobina y en cada uno de sus contactos.</li>
+      <li>Los números pequeños son los <strong>bornes</strong>: A1-A2 en la bobina, 13-14 en un contacto NA, 95-96 en el relé térmico.</li>
+      <li>La <strong>línea discontinua</strong> es un enlace mecánico: une piezas que se mueven juntas.</li>
+    </ul>
+    <nav class="simb-nav" aria-label="Categorías de símbolos">
+      <ul>
+        {secciones.map((s) => (
+          <li><a href={`#cat-${s.id}`}>{s.titulo}</a></li>
+        ))}
+        <li><a href="#codigos">Códigos de letra</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <section class="seccion" aria-labelledby="estados">
+    <h2 id="estados">Estados en los simuladores</h2>
+    <p class="simb-intro">
+      En los esquemas interactivos el dibujo cambia con el estado del circuito. Además del color, cambia la forma: el
+      trazo se engrosa cuando circula corriente, la cuchilla gira al accionarse y las fallas se ven con trazo discontinuo.
+    </p>
+    <ul class="simb-grid simb-grid-estados">
+      {ESTADOS.map((e) => (
+        <li class="simb-card">
+          <figure>
+            <div class="simb-fig" set:html={svgEstado(e, 1.75)} />
+            <figcaption>
+              <h3>{e.titulo}</h3>
+              <p>{e.texto}</p>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {secciones.map((s) => (
+    <section class="seccion" id={`cat-${s.id}`} aria-labelledby={`cat-${s.id}-t`}>
+      <h2 id={`cat-${s.id}-t`}>{s.titulo}</h2>
+      <p class="simb-intro">{s.intro}</p>
+      <ul class="simb-grid">
+        {s.entradas.map((e) => (
+          <li class="simb-card" id={`simbolo-${e.clave}`}>
+            <figure>
+              <div class="simb-fig" set:html={svgEntrada(e, 1.75)} />
+              <figcaption>
+                <h3>{e.nombre}</h3>
+                {e.ejemplo && <p class="simb-ej">{e.ejemplo}</p>}
+                <p>{e.descripcion}</p>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="seccion" aria-labelledby="codigos">
+    <h2 id="codigos">Códigos de letra</h2>
+    <p class="simb-intro">
+      La letra de la designación dice qué tipo de aparato es; el número lo distingue de los demás del mismo tipo. En este
+      curso usamos los códigos clásicos, que son los más comunes en los tableros. La edición más reciente de la norma
+      IEC 81346-2 asigna otras letras a algunos aparatos: si un plano no coincide, revisa su leyenda.
+    </p>
+    <div class="simb-tabla">
+      <table>
+        <thead>
+          <tr><th scope="col">Código</th><th scope="col">Aparato</th><th scope="col">Ejemplo</th></tr>
+        </thead>
+        <tbody>
+          {CODIGOS_LETRA.map((c) => (
+            <tr><th scope="row" class="simb-cod">{c.codigo}</th><td>{c.aparato}</td><td class="simb-cod-ej">{c.ejemplo}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="notas">
+    <h2 id="notas">Notas</h2>
+    <ul class="simb-claves">
+      <li>
+        Símbolos dibujados para este sitio siguiendo la representación de IEC 60617 (DIN EN 60617) para esquemas de
+        mando y potencia.
+      </li>
+      <li>
+        Los planos de edificaciones y los esquemas unifilares usan otra familia de símbolos (NTF 398 y NTF 391), que
+        verás en el módulo de instalaciones.
+      </li>
+      <li>Colores de las lámparas en este curso: -H1 verde = marcha, -H2 ámbar = falla. El color siempre va escrito junto al símbolo.</li>
+    </ul>
+    {relacionados.length > 0 && (
+      <ul class="simb-rel">
+        {relacionados.map((r) => (
+          <li><a href={r.href}>{r.texto}</a></li>
+        ))}
+      </ul>
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  .simb-claves {
+    margin: 0;
+    padding-left: 1.2em;
+    max-width: 72ch;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--fg-2);
+  }
+  .simb-claves strong { color: var(--fg); font-weight: 600; }
+  .simb-intro { margin: 0; max-width: 72ch; color: var(--muted); }
+
+  .simb-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .simb-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line-2);
+    background: var(--card);
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--fg-2);
+  }
+  .simb-nav a:hover { border-color: var(--line-3); color: var(--fg); }
+
+  .simb-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 560px) {
+    .simb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 960px) {
+    .simb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .simb-grid-estados { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+  .simb-card { min-width: 0; scroll-margin-top: calc(var(--header-h) + 16px); }
+  .simb-card figure {
+    margin: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--line-2);
+  }
+  .simb-fig {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    padding: 16px 12px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+  .simb-fig :global(svg) { max-width: 100%; height: auto; }
+  .simb-card figcaption { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; }
+  .simb-card h3 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: .02em;
+  }
+  .simb-card p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--fg-2); }
+  .simb-card .simb-ej {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: .02em;
+    color: var(--accent);
+  }
+
+  .simb-tabla { max-width: 100%; overflow-x: auto; }
+  .simb-tabla table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .simb-tabla th,
+  .simb-tabla td { padding: 10px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-2); overflow-wrap: anywhere; }
+  @media (min-width: 560px) {
+    .simb-tabla th,
+    .simb-tabla td { padding: 10px 12px; }
+  }
+  .simb-tabla thead th {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .simb-tabla .simb-cod { font-family: var(--mono); font-weight: 500; color: var(--accent); white-space: nowrap; }
+  .simb-tabla .simb-cod-ej { font-family: var(--mono); font-size: 14px; color: var(--fg-2); }
+  .simb-tabla td { color: var(--fg-2); }
+
+  .simb-rel { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+  .simb-rel a { display: inline-block; padding: 4px 0; }
+
+  @media print {
+    .simb-nav { display: none; }
+    .simb-card figure, .simb-fig { background: none; border-color: gray; }
+    .simb-card { break-inside: avoid; }
+  }
+</style>

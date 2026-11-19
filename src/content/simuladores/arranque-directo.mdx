@@ -1,9 +1,329 @@
 ---
 codigo: SIM-01
-titulo: "Arranque directo"
-descripcion: "Próximamente."
+titulo: "Arranque directo con retención"
+descripcion: "Arranca y para un motor con pulsadores, provoca sobrecargas, cortes y pérdidas de fase, y encuentra fallas con el multímetro virtual."
 nivel: intermedio
 modulo: control
+lecciones: [M5-L04, M5-L03, M5-L01, M1-L04]
 motor: ladder
-estado: borrador
+modos: [libre, guiado, diagnostico]
+circuito: |
+  titulo: Arranque directo con retención
+  alimentacion: 120 V CA, F3
+  F3 = fusible
+  F2 = rele-termico
+  S1 = pulsador "Paro"
+  S2 = pulsador "Marcha"
+  K1 = contactor
+  H1 = lampara verde "Marcha"
+  H2 = lampara ambar "Falla"
+  via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+  via: K1[43-44] H1
+  via: F2[97-98] H2
+  potencia: directo Q1 K1 F2 M1
+# Otros circuitos del mismo simulador (se eligen en el modo libre; los lee <Simulador>).
+variantes:
+  - id: dos-hilos
+    titulo: "Mando de 2 hilos con selector"
+    circuito: |
+      titulo: Mando de 2 hilos con selector
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F2 = rele-termico
+      S0 = pulsador-emergencia "Emergencia"
+      S5 = selector "Marcha"
+      K1 = contactor
+      H1 = lampara verde "Marcha"
+      H2 = lampara ambar "Falla"
+      via: F2[95-96] {2} S0[11-12] {3} S5[13-14] {4} K1
+      via: K1[43-44] H1
+      via: F2[97-98] H2
+      potencia: directo Q1 K1 F2 M1
+  - id: supervision
+    titulo: "3 hilos con relé de supervisión -F4"
+    circuito: |
+      titulo: Arranque directo con relé de supervisión de fases
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F4 = rele-supervision "Supervisión de red"
+      F2 = rele-termico
+      S0 = pulsador-emergencia "Emergencia"
+      S1 = pulsador "Paro"
+      S2 = pulsador "Marcha"
+      K1 = contactor
+      H1 = lampara verde "Marcha"
+      H2 = lampara ambar "Falla"
+      H3 = lampara ambar "Falla de red"
+      retardo: F4 5s
+      via: F4[11-14] {1} F2[95-96] {2} S0[11-12] S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+      via: K1[43-44] H1
+      via: F2[97-98] H2
+      via: F4[11-12] H3
+      potencia: directo Q1 K1 F2 M1
+  - id: dos-hilos-supervision
+    titulo: "2 hilos con relé de supervisión -F4"
+    circuito: |
+      titulo: Mando de 2 hilos con relé de supervisión de fases
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F4 = rele-supervision "Supervisión de red"
+      F2 = rele-termico
+      S0 = pulsador-emergencia "Emergencia"
+      S5 = selector "Marcha"
+      K1 = contactor
+      H1 = lampara verde "Marcha"
+      H2 = lampara ambar "Falla"
+      H3 = lampara ambar "Falla de red"
+      retardo: F4 5s
+      via: F4[11-14] {1} F2[95-96] {2} S0[11-12] {3} S5[13-14] {4} K1
+      via: K1[43-44] H1
+      via: F2[97-98] H2
+      via: F4[11-12] H3
+      potencia: directo Q1 K1 F2 M1
+fallas:
+  - id: D01
+    nivel: basico
+    tipo: fusible-fundido
+    objetivo: F3
+    sintoma: "No funciona nada: el motor no arranca y ninguna lámpara enciende, ni siquiera la de falla."
+    explicacion: "El fusible de mando -F3 está fundido: aguas abajo no hay tensión y ni la bobina ni las lámparas pueden energizarse. Antes de reponerlo busca la causa (un cortocircuito, una bobina en corto) y usa un fusible del mismo valor."
+    medicionClave: "F3:1 a N = 120 V; F3:2 a N = 0 V"
+  - id: D02
+    nivel: intermedio
+    tipo: cable-abierto
+    objetivo: "F2:96"
+    sintoma: "El motor no arranca y la lámpara de falla -H2 está apagada: el relé térmico no se ve disparado."
+    explicacion: "El conductor del borne 96 de -F2 está suelto: el contacto 95-96 está cerrado, pero la corriente no pasa al conductor 2. Con el circuito sin tensión y bloqueado, aprieta el borne y revisa el terminal."
+    medicionClave: "F2:95 a N = 120 V; F2:96 a N = 0 V"
+  - id: D03
+    nivel: basico
+    tipo: contacto-abierto
+    objetivo: "S1:11-12"
+    sintoma: "Al pulsar Marcha no pasa nada; las lámparas siguen apagadas."
+    explicacion: "El contacto NC 11-12 del pulsador de paro -S1 no cierra (contactos sucios o el pulsador trabado hacia adentro). Como está en serie con todo el mando de la bobina, corta el circuito."
+    medicionClave: "S1:11 a N = 120 V; S1:12 a N = 0 V"
+  - id: D04
+    nivel: intermedio
+    tipo: contacto-abierto
+    objetivo: "S2:13-14"
+    sintoma: "Al pulsar Marcha no pasa nada; las lámparas siguen apagadas."
+    explicacion: "El contacto NA 13-14 de -S2 no cierra al pulsarlo (bloque de contacto suelto o desgastado). Con -S2 pulsado, su borne 14 debería tener la misma tensión que el 13."
+    medicionClave: "Con -S2 pulsado: S2:13 a N = 120 V; S2:14 a N = 0 V"
+  - id: D05
+    nivel: basico
+    tipo: contacto-abierto
+    objetivo: "K1:13-14"
+    sintoma: "El motor solo funciona mientras se mantiene pulsado Marcha; al soltarlo se para."
+    explicacion: "El contacto de retención 13-14 de -K1 no cierra: al soltar -S2 la bobina se queda sin camino. Revisa el bloque auxiliar de -K1 y los dos conductores de la retención."
+    medicionClave: "Con -K1 energizado y -S2 suelto: K1:13 a N = 120 V; K1:14 a N = 0 V"
+  - id: D06
+    nivel: intermedio
+    tipo: bobina-abierta
+    objetivo: K1
+    sintoma: "Al pulsar Marcha el contactor no se mueve, el motor no arranca y -H1 sigue apagada."
+    explicacion: "La bobina de -K1 está abierta (quemada o con un hilo cortado): le llega tensión, pero no circula corriente y el contactor no cierra. Bajo bloqueo, una bobina sana mide unos 80 Ω en este modelo; la abierta marca OL."
+    medicionClave: "Con -S2 pulsado: K1:A1 a K1:A2 = 120 V; bajo bloqueo, K1:A1 a K1:A2 = OL"
+  - id: D07
+    nivel: avanzado
+    tipo: cable-abierto
+    objetivo: "K1:A2"
+    sintoma: "Al pulsar Marcha no pasa nada: el contactor no se mueve."
+    explicacion: "El retorno de la bobina (de A2 a N) está suelto. A1 tiene 120 V y A2 también, porque la bobina sin corriente no tiene caída de tensión: entre A1 y A2 hay 0 V. No es la bobina, es el neutro."
+    medicionClave: "Con -S2 pulsado: K1:A1 a N = 120 V; K1:A2 a N = 120 V"
+  - id: D08
+    nivel: basico
+    tipo: lampara-fundida
+    objetivo: H1
+    sintoma: "El motor arranca y funciona, pero la lámpara verde de marcha -H1 no enciende."
+    explicacion: "La lámpara -H1 está fundida: el contacto 43-44 de -K1 cierra y le llega tensión, pero la lámpara está abierta. Cámbiala por una de la misma tensión."
+    medicionClave: "Con el motor en marcha: H1:X1 a H1:X2 = 120 V"
+  - id: D09
+    nivel: avanzado
+    tipo: contacto-soldado
+    objetivo: K1
+    sintoma: "El motor gira aunque -H1 está apagada y Paro no lo detiene; solo se para al abrir -Q1."
+    explicacion: "Los contactos principales de -K1 están soldados: la bobina cae, pero el portacontactos queda retenido y el motor sigue conectado. Es una falla peligrosa: el paro no garantiza que la máquina esté parada. Se abre -Q1, se bloquea y se cambia el contactor."
+    medicionClave: "Con -K1 sin tensión: -M1 borne U1 a borne V1 = 208 V"
+  - id: D10
+    nivel: intermedio
+    tipo: perdida-de-fase
+    objetivo: L3
+    sintoma: "Al arrancar, el motor zumba y apenas gira; a los pocos segundos se para y enciende la lámpara de falla -H2."
+    explicacion: "Falta la fase L3 aguas arriba. El mando sigue vivo porque se alimenta de L1 y N, pero el motor queda en dos fases, consume corriente alta y el relé térmico -F2 dispara. Un relé de supervisión -F4 habría impedido el arranque."
+    medicionClave: "Salida de -Q1: L1 a L2 = 208 V; L2 a L3 = 0 V; L3 a L1 = 0 V"
+  - id: D11
+    nivel: avanzado
+    tipo: error-de-cableado
+    objetivo: "K1:13-14"
+    sintoma: "El motor arranca con Marcha, pero Paro no lo detiene; solo se para al abrir -Q1 o si dispara el térmico."
+    explicacion: "Error de cableado: la retención 13-14 de -K1 quedó en paralelo con -S1 y -S2 juntos, en vez de solo con -S2. Una vez energizada, la bobina se alimenta por la retención y -S1 queda puenteado. La retención va en paralelo solo con el pulsador de marcha, después del paro."
+    medicionClave: "Con el motor en marcha y -S1 pulsado: K1:13 a N = 120 V; S1:12 a N = 0 V"
+    cableado: |
+      titulo: Arranque directo con la retención mal cableada
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F2 = rele-termico
+      S1 = pulsador "Paro"
+      S2 = pulsador "Marcha"
+      K1 = contactor
+      H1 = lampara verde "Marcha"
+      H2 = lampara ambar "Falla"
+      via: F2[95-96] {2} ( S1[11-12] {3} S2[13-14] | K1[13-14] ) {4} K1
+      via: K1[43-44] H1
+      via: F2[97-98] H2
+      potencia: directo Q1 K1 F2 M1
+escenarios:
+  - id: retencion
+    titulo: "Retención: el motor sigue al soltar Marcha"
+    pasos:
+      - accion: "pulsar S2"
+        espera: { K1: true, H1: true, motor: marcha }
+        texto: "-K1 entra y -H1 se enciende."
+      - accion: "soltar S2"
+        espera: { K1: true, "K1:13-14": true, motor: marcha }
+        texto: "La retención 13-14 de -K1 mantiene la bobina."
+      - accion: "esperar 2s"
+        espera: { motor: marcha, H1: true }
+      - accion: "pulsar S1"
+        espera: { K1: false, H1: false, motor: parado }
+        texto: "El paro abre la vía y la bobina cae."
+      - accion: "soltar S1"
+        espera: { K1: false, motor: parado }
+        texto: "Al soltar el paro el motor no vuelve a arrancar: la retención ya se abrió."
+  - id: paro-prioritario
+    titulo: "El paro tiene prioridad"
+    pasos:
+      - accion: "pulsar S1"
+        espera: { K1: false }
+        texto: "Mantén el paro pulsado."
+      - accion: "pulsar S2"
+        espera: { K1: false, H1: false }
+        texto: "Con el paro pulsado, Marcha no hace nada."
+      - accion: "soltar S1"
+        espera: { K1: true }
+        texto: "Como -S2 sigue pulsado, al soltar el paro el contactor entra."
+      - accion: "soltar S2"
+        espera: { K1: true, motor: marcha }
+      - accion: "pulsar y soltar S1"
+        espera: { K1: false, motor: parado }
+  - id: termico
+    titulo: "Sobrecarga, disparo del térmico y rearme"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, motor: marcha }
+      - accion: "sobrecarga"
+        espera: { F2: normal, motor: marcha }
+        texto: "El motor trabaja con más carga de la que puede: -F2 se calienta."
+      - accion: "esperar 3s"
+        espera: { F2: normal, K1: true }
+      - accion: "esperar 1,5 s"
+        espera: { F2: disparado, K1: false, H2: true, H1: false, motor: parado }
+        texto: "-F2 dispara: su 95-96 abre el mando y su 97-98 enciende -H2."
+      - accion: "fin-sobrecarga"
+        espera: { F2: disparado }
+        texto: "Quita la causa de la sobrecarga antes de rearmar."
+      - accion: "esperar 5,5 s"
+        espera: { F2: rearmable }
+        texto: "El térmico necesita enfriarse antes de poder rearmarlo."
+      - accion: "rearmar F2"
+        espera: { F2: normal, H2: false, K1: false, motor: parado }
+        texto: "En 3 hilos el motor no arranca solo después del rearme."
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, motor: marcha }
+  - id: corte-3-hilos
+    titulo: "Corte de red en 3 hilos: sin rearranque"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, motor: marcha }
+      - accion: "corte"
+        espera: { K1: false, H1: false, motor: parado }
+        texto: "Sin tensión la bobina cae y la retención se abre."
+      - accion: "retorno"
+        espera: { K1: false, motor: parado }
+        texto: "Vuelve la red, pero el motor no arranca solo: protección contra el rearranque."
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, motor: marcha }
+  - id: perdida-l3
+    titulo: "Pérdida de L3 sin relé de supervisión"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, motor: marcha }
+      - accion: "perder L3"
+        espera: { K1: true, motor: dos-fases }
+        texto: "El mando sigue vivo (L1-N), pero el motor queda en dos fases."
+      - accion: "esperar 3,5 s"
+        espera: { F2: disparado, K1: false, H2: true, motor: parado }
+        texto: "La corriente alta hace disparar a -F2."
+      - accion: "restaurar L3"
+        espera: { K1: false }
+  - id: perdida-l1
+    titulo: "Pérdida de L1: muere todo el mando"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, motor: marcha }
+      - accion: "perder L1"
+        espera: { K1: false, H1: false, H2: false, motor: parado }
+        texto: "El mando se alimenta de L1-N: sin L1 no hay tensión ni para la lámpara de falla."
+      - accion: "restaurar L1"
+        espera: { K1: false, motor: parado }
+retos:
+  - id: r1
+    titulo: "El paro manda"
+    enunciado: "Mantén pulsado Paro (-S1) y pulsa Marcha (-S2). ¿Arranca el motor? Explica con el esquema por qué el paro tiene prioridad. Con ratón, activa «Mantener pulsado con un clic»."
+  - id: r2
+    titulo: "Rearmar antes de tiempo"
+    enunciado: "Aplica la sobrecarga hasta que dispare -F2 e intenta rearmarlo enseguida. ¿Por qué no te deja? ¿Qué pasa si arrancas otra vez sin quitar la sobrecarga?"
+  - id: r3
+    titulo: "Corte de red: 3 hilos frente a 2 hilos"
+    enunciado: "Con el motor en marcha, corta la red y devuélvela. Repite con el circuito «Mando de 2 hilos con selector». ¿En cuál arranca solo el motor y por qué es peligroso?"
+  - id: r4
+    titulo: "Pérdida de L3 con y sin -F4"
+    enunciado: "Pierde L3 con el motor en marcha en el circuito principal y en «3 hilos con relé de supervisión -F4». Compara qué se apaga, cuándo, y qué lámpara avisa en cada caso."
+  - id: r5
+    titulo: "Pérdida de L1"
+    enunciado: "Pierde L1 con el motor en marcha. ¿Por qué se apaga todo el mando, incluida la lámpara de falla, y no solo el motor?"
+estado: generado
 ---
+
+## Cómo usar
+
+El simulador arranca con todo en reposo: red presente, interruptor -Q1 cerrado, motor detenido y lámparas apagadas. Los pulsadores son momentáneos, como en el tablero: mantén pulsado Marcha (-S2) con el dedo, el ratón o la barra espaciadora, y suéltalo. Un clic suelto equivale a una pulsación corta.
+
+En la vista **Potencial** se colorea todo lo que está unido a L1 a través de elementos cerrados: es lo que leerías con un voltímetro entre ese punto y N. En la vista **Corriente** solo se colorea el camino completo por donde circula corriente, de L1 a la carga y de vuelta a N. Compara las dos con el motor parado: la tensión llega hasta el contacto abierto de -S2.
+
+Con los controles de **Red y carga** puedes provocar una sobrecarga mecánica, un corte de red o la pérdida de una fase. La línea de estado y el registro de eventos describen cada cambio en texto, con su tiempo. La **cámara lenta** estira el tiempo diez veces para ver el orden en que conmutan los contactos.
+
+Los tiempos son de un modelo didáctico y aproximado: el térmico dispara a los 4 s de sobrecarga y necesita unos 5 s para enfriarse.
+
+## Modos de práctica
+
+- **Libre:** pruebas lo que quieras y eliges el circuito: el principal de 3 hilos, el de 2 hilos con selector o los que llevan un relé de supervisión de fases -F4.
+- **Guiado:** sigues una práctica paso a paso. El paso se marca como hecho cuando el circuito responde como debe.
+- **Diagnóstico:** el simulador esconde una avería y te cuenta el síntoma. En este modo el esquema no muestra dónde hay tensión: tienes que medir con el multímetro, como en el tablero. Antes de medir resistencia abre -Q1, coloca el candado y verifica que no hay tensión. Al final compara tus mediciones con las de un técnico con experiencia.
+
+<Nota tipo="en-campo">
+El enlace con la semilla (por ejemplo, `?semilla=4821`) reproduce la misma avería: sirve para que un grupo resuelva el mismo caso y lo compare.
+</Nota>
+
+## Qué aprenderás
+
+- Por qué el contacto 13-14 de -K1 en paralelo con -S2 mantiene la bobina al soltar Marcha (autorretención).
+- Por qué el paro va en serie y siempre tiene prioridad sobre la marcha.
+- Qué hace el relé térmico -F2 con sus dos contactos: 95-96 abre el mando y 97-98 enciende la lámpara de falla -H2.
+- Por qué un mando de 3 hilos no arranca solo cuando vuelve la energía y uno de 2 hilos sí.
+- Qué le pasa a un motor que pierde una fase y por qué en Venezuela se instalan relés de supervisión de red.
+- Cómo seguir la tensión punto por punto para encontrar un contacto abierto, una bobina cortada o un neutro suelto.
+
+## Retos
+
+Los cinco retos de la columna lateral llevan el circuito al límite. Antes de pulsar, escribe qué esperas que pase y por qué; después compruébalo con la línea de estado y el registro de eventos.
+
+<Seguridad nivel="advertencia" titulo="Esto es un modelo">
+El simulador ayuda a entender el circuito, pero no reemplaza la práctica supervisada. En un tablero real, toda medición con tensión la hace solo personal calificado, con equipo de protección y procedimiento, y para iniciarte conviene un mando de 24 V.
+</Seguridad>
+
+## El esquema en papel
+
+Imprime la ficha de esquemas básicos de mando y sigue con el lápiz cada vía mientras usas el simulador.
+
+<FichaDescarga id="f11-esquemas-basicos-de-mando" />

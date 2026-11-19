@@ -1,0 +1,146 @@
+---
+/**
+ * Simuladores y calculadoras: cabecera, zona de la herramienta (slot "herramienta"),
+ * explicación (slot por defecto, MDX) y material relacionado.
+ */
+import SinCortes from '../components/site/SinCortes.astro';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/site/Breadcrumbs.astro';
+import Icono from '../components/site/Icono.astro';
+import MetaBusqueda from '../components/site/MetaBusqueda.astro';
+import ListaEntradas from '../components/curso/ListaEntradas.astro';
+import EstadoRevision from '../components/curso/EstadoRevision.astro';
+import type { Enlace, Miga } from '../components/curso/datos.ts';
+import { SITIO } from '../data/site.ts';
+import { t } from '../i18n/ui.ts';
+
+// Estilos del contenido MDX (agente F).
+import '../styles/prose.css';
+
+interface Props {
+  tipo: 'simulador' | 'calculadora';
+  titulo: string;
+  descripcion?: string | undefined;
+  codigo: string;
+  migas: Miga[];
+  /** Datos cortos para la fila de metadatos (nivel, categoría, módulo…). */
+  meta?: string[];
+  estado: string;
+  pendientes?: number;
+  retencion?: string[];
+  lecciones?: Enlace[];
+  normas?: string[];
+  retos?: { id: string; titulo: string; enunciado: string }[];
+  advertencia?: string | undefined;
+  modulo?: string | undefined;
+  jsonld?: Record<string, unknown> | Record<string, unknown>[] | undefined;
+}
+const {
+  tipo,
+  titulo,
+  descripcion,
+  codigo,
+  migas,
+  meta = [],
+  estado,
+  pendientes = 0,
+  retencion = [],
+  lecciones = [],
+  normas = [],
+  retos = [],
+  advertencia,
+  modulo,
+  jsonld,
+} = Astro.props;
+const etiqueta = tipo === 'simulador' ? t('herramienta.simulador') : t('herramienta.calculadora');
+const desc = descripcion && descripcion !== 'Próximamente.' ? descripcion : undefined;
+---
+<BaseLayout titulo={`${titulo} · ${etiqueta}`} descripcion={desc} jsonld={jsonld} ancho="normal">
+  <Breadcrumbs migas={migas} />
+
+  <header class="pagina-cab herr-cab" data-pagefind-body>
+    <MetaBusqueda tipo={tipo === 'simulador' ? 'Simulador' : 'Calculadora'} modulo={modulo} />
+    <p class="eyebrow"><Icono nombre={tipo} tam={16} /> {etiqueta} {codigo}</p>
+    <h1>{titulo}</h1>
+    {desc && <p class="lead">{desc}</p>}
+    <ul class="herr-meta" data-pagefind-ignore>
+      {meta.map((x) => <li>{x}</li>)}
+      <li><EstadoRevision estado={estado} retencion={retencion} modo="insignias" /></li>
+    </ul>
+    <EstadoRevision estado={estado} pendientes={pendientes} retencion={retencion} modo="avisos" />
+  </header>
+
+  <section class="herr-zona" aria-label={`${etiqueta}: ${titulo}`} data-pagefind-ignore>
+    <slot name="herramienta" />
+  </section>
+
+  {tipo === 'calculadora' && (
+    <div class="aviso herr-aviso" role="note">
+      <Icono nombre="alerta" tam={20} />
+      <p>
+        <strong>{SITIO.avisoCalculadora}</strong>
+        {advertencia && <span> {advertencia}</span>}
+      </p>
+    </div>
+  )}
+
+  <div class="herr-rejilla">
+    <div class="herr-texto">
+      <div class="prose" data-pagefind-body><slot /></div>
+    </div>
+    <aside class="herr-lateral" aria-label="Material relacionado" data-pagefind-ignore>
+      {retos.length > 0 && (
+        <section class="herr-sec">
+          <h2 class="herr-sec-tit">{t('curso.retos')}</h2>
+          <ol class="herr-retos">
+            {retos.map((r) => (
+              <li id={`reto-${r.id}`}>
+                <strong>{r.titulo}</strong>
+                <span><SinCortes texto={r.enunciado} /></span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      {lecciones.length > 0 && (
+        <section class="herr-sec">
+          <h2 class="herr-sec-tit">{t('curso.leccionesRelacionadas')}</h2>
+          <ListaEntradas items={lecciones} indicador />
+        </section>
+      )}
+      {normas.length > 0 && (
+        <section class="herr-sec">
+          <h2 class="herr-sec-tit">Referencias</h2>
+          <ul class="herr-normas">{normas.map((n) => <li><span class="chip">{n}</span></li>)}</ul>
+        </section>
+      )}
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .herr-cab .eyebrow { display: inline-flex; align-items: center; gap: 8px; }
+  .herr-meta {
+    list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+    font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--fg-2);
+  }
+  .herr-meta li { display: inline-flex; align-items: center; gap: 8px; }
+  .herr-zona { padding: 28px 0 8px; min-width: 0; }
+  .herr-aviso { margin-top: 20px; }
+  .herr-rejilla { display: grid; gap: 32px 48px; grid-template-columns: minmax(0, 1fr); padding: 32px 0 64px; }
+  .herr-texto { min-width: 0; max-width: 780px; }
+  .herr-lateral { min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+  .herr-sec { display: flex; flex-direction: column; gap: 12px; }
+  .herr-sec-tit {
+    margin: 0; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .herr-retos { margin: 0; padding-left: 1.4em; display: grid; gap: 12px; }
+  .herr-retos li { display: grid; gap: 2px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+  .herr-retos li::marker { font-family: var(--mono); color: var(--accent); }
+  .herr-retos strong { color: var(--fg); font-weight: 600; }
+  .herr-normas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (min-width: 1024px) {
+    .herr-rejilla { grid-template-columns: minmax(0, 1fr) 340px; }
+  }
+</style>

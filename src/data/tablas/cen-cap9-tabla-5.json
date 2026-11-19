@@ -1,0 +1,282 @@
+{
+  "id": "cen-cap9-tabla-5",
+  "titulo": "Dimensiones de conductores aislados (THHN/THWN-2 y THW)",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "Capítulo 9, Tabla 5",
+  "edicionTranscrita": "NFPA 70 (NEC) 2008, Chapter 9, Table 5 «Dimensions of Insulated Conductors and Fixture Wires», págs. 70-676 a 70-678. Se leyó en las imágenes escaneadas de archive.org (Public.Resource.Org). Es la base en inglés del CEN 2009. Se cotejó con el NEC 2005 (texto OCR, págs. 70-630/70-631) y con el CEN FONDONORMA 200:2004, Cap. 9, Tabla 5 y su «Continuación 2», págs. 700-701, y no hubo ninguna diferencia en los valores en mm y mm² de las 36 filas. No se consiguió el texto completo del CEN 2009: la copia de CODELECTRA es un resumen sin esta tabla y su descarga falló.",
+  "fuentes": [
+    "https://archive.org/details/gov.law.nfpa.nec.2008",
+    "https://archive.org/download/gov.law.nfpa.nec.2008/nfpa.nec.2008_djvu.txt",
+    "https://archive.org/download/gov.law.nfpa.nec.2008/page/n681.jpg",
+    "https://archive.org/download/gov.law.nfpa.nec.2008/page/n682.jpg",
+    "https://archive.org/download/gov.law.nfpa.nec.2008/page/n683.jpg",
+    "https://archive.org/download/gov.law.nfpa.nec.2008/nfpa.nec.2008_page_numbers.json",
+    "https://archive.org/details/gov.law.nfpa.nec.2005",
+    "https://archive.org/download/gov.law.nfpa.nec.2005/nfpa.nec.2005_djvu.txt",
+    "https://mitigarconsultores.wordpress.com/wp-content/uploads/2011/08/200-2004.pdf"
+  ],
+  "descripcion": "Diámetro y área aproximados (aislamiento incluido) de los conductores THHN/THWN-2 y THW de 14 AWG a 500 kcmil. Son las áreas que se suman para calcular la ocupación de un tubo con las Tablas 1 y 4 del Capítulo 9.",
+  "columnas": [
+    {
+      "id": "tipo",
+      "titulo": "Tipo"
+    },
+    {
+      "id": "calibre",
+      "titulo": "Calibre (AWG o kcmil)"
+    },
+    {
+      "id": "diametro_mm",
+      "titulo": "Diámetro aproximado",
+      "unidad": "mm"
+    },
+    {
+      "id": "area_mm2",
+      "titulo": "Área aproximada",
+      "unidad": "mm²"
+    }
+  ],
+  "filas": [
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "14",
+      "diametro_mm": 2.819,
+      "area_mm2": 6.258
+    },
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "12",
+      "diametro_mm": 3.302,
+      "area_mm2": 8.581
+    },
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "10",
+      "diametro_mm": 4.166,
+      "area_mm2": 13.61
+    },
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "8",
+      "diametro_mm": 5.486,
+      "area_mm2": 23.61
+    },
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "6",
+      "diametro_mm": 6.452,
+      "area_mm2": 32.71
+    },
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "4",
+      "diametro_mm": 8.23,
+      "area_mm2": 53.16
+    },
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "3",
+      "diametro_mm": 8.941,
+      "area_mm2": 62.77
+    },
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "2",
+      "diametro_mm": 9.754,
+      "area_mm2": 74.71
+    },
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "1",
+      "diametro_mm": 11.33,
+      "area_mm2": 100.8
+    },
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "1/0",
+      "diametro_mm": 12.34,
+      "area_mm2": 119.7
+    },
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "2/0",
+      "diametro_mm": 13.51,
+      "area_mm2": 143.4
+    },
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "3/0",
+      "diametro_mm": 14.83,
+      "area_mm2": 172.8
+    },
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "4/0",
+      "diametro_mm": 16.31,
+      "area_mm2": 208.8
+    },
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "250",
+      "diametro_mm": 18.06,
+      "area_mm2": 256.1
+    },
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "300",
+      "diametro_mm": 19.46,
+      "area_mm2": 297.3
+    },
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "350",
+      "diametro_mm": 20.75,
+      "area_mm2": 338.2
+    },
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "400",
+      "diametro_mm": 21.95,
+      "area_mm2": 378.3
+    },
+    {
+      "tipo": "THHN/THWN-2",
+      "calibre": "500",
+      "diametro_mm": 24.1,
+      "area_mm2": 456.3
+    },
+    {
+      "tipo": "THW",
+      "calibre": "14",
+      "diametro_mm": 3.378,
+      "area_mm2": 8.968
+    },
+    {
+      "tipo": "THW",
+      "calibre": "12",
+      "diametro_mm": 3.861,
+      "area_mm2": 11.68
+    },
+    {
+      "tipo": "THW",
+      "calibre": "10",
+      "diametro_mm": 4.47,
+      "area_mm2": 15.68
+    },
+    {
+      "tipo": "THW",
+      "calibre": "8",
+      "diametro_mm": 5.994,
+      "area_mm2": 28.19
+    },
+    {
+      "tipo": "THW",
+      "calibre": "6",
+      "diametro_mm": 7.722,
+      "area_mm2": 46.84
+    },
+    {
+      "tipo": "THW",
+      "calibre": "4",
+      "diametro_mm": 8.941,
+      "area_mm2": 62.77
+    },
+    {
+      "tipo": "THW",
+      "calibre": "3",
+      "diametro_mm": 9.652,
+      "area_mm2": 73.16
+    },
+    {
+      "tipo": "THW",
+      "calibre": "2",
+      "diametro_mm": 10.46,
+      "area_mm2": 86
+    },
+    {
+      "tipo": "THW",
+      "calibre": "1",
+      "diametro_mm": 12.5,
+      "area_mm2": 122.6
+    },
+    {
+      "tipo": "THW",
+      "calibre": "1/0",
+      "diametro_mm": 13.51,
+      "area_mm2": 143.4
+    },
+    {
+      "tipo": "THW",
+      "calibre": "2/0",
+      "diametro_mm": 14.68,
+      "area_mm2": 169.3
+    },
+    {
+      "tipo": "THW",
+      "calibre": "3/0",
+      "diametro_mm": 16,
+      "area_mm2": 201.1
+    },
+    {
+      "tipo": "THW",
+      "calibre": "4/0",
+      "diametro_mm": 17.48,
+      "area_mm2": 239.9
+    },
+    {
+      "tipo": "THW",
+      "calibre": "250",
+      "diametro_mm": 19.43,
+      "area_mm2": 296.5
+    },
+    {
+      "tipo": "THW",
+      "calibre": "300",
+      "diametro_mm": 20.83,
+      "area_mm2": 340.7
+    },
+    {
+      "tipo": "THW",
+      "calibre": "350",
+      "diametro_mm": 22.12,
+      "area_mm2": 384.4
+    },
+    {
+      "tipo": "THW",
+      "calibre": "400",
+      "diametro_mm": 23.32,
+      "area_mm2": 427
+    },
+    {
+      "tipo": "THW",
+      "calibre": "500",
+      "diametro_mm": 25.48,
+      "area_mm2": 509.7
+    }
+  ],
+  "notas": [
+    "Título literal en el CEN 2004: «Tabla 5. Dimensiones de Conductores Aislados y de Cables de Aparatos». En el NEC 2008 es «Dimensions of Insulated Conductors and Fixture Wires». Esta transcripción toma solo las filas de THHN/THWN-2 y THW de 14 AWG a 500 kcmil, y de las columnas solo los mm y mm². El original también da pulgadas y pulgadas².",
+    "El calibre se escribe como en la columna «Calibre (AWG ó kcmil)». De 14 a 1 y de 1/0 a 4/0 son AWG. De 250 a 500 son kcmil.",
+    "En el original, la fila THHN/THWN-2 dice «THHN, THWN, THWN-2», con las mismas medidas para los tres tipos.",
+    "En el original, las filas de THW están agrupadas con otros tipos de iguales medidas. 14 AWG: «TW, XF, XFF, THHW, THW, THW-2». 12 a 8 AWG: «TW, THHW, THW, THW-2». 6 AWG a 500 kcmil: «TW, THW, THHW, THW-2, RHH*, RHW*, RHW-2*». El asterisco indica RHH, RHW y RHW-2 sin cubierta exterior.",
+    "Orden de las filas: aquí van primero THHN/THWN-2 y después THW, siguiendo el título. En la Tabla 5 original las filas de THW van antes: NEC 2008 págs. 70-676/70-677, frente a la pág. 70-678 para THHN. Dentro de cada tipo se respeta el orden original, de 14 AWG a 500 kcmil.",
+    "Al guardarlos como números en JSON se pierden los ceros finales del original. Se imprimen 8.230, 4.470, 12.50, 24.10, 16.00, 86.00 y 427.0 mm o mm², y aquí quedan como 8.23, 4.47, 12.5, 24.1, 16, 86 y 427.",
+    "En la tabla, el área en mm² es la conversión del área en pulg² (× 645,16), no el resultado de π·d²/4 con el diámetro en mm. Por eso, al recalcularla desde el diámetro, sale algo distinta: THHN 14 da π·2,819²/4 = 6,241 mm², frente a 6,258 mm² en la tabla. Se transcribieron los valores impresos.",
+    "Erratas del CEN 2004 en columnas que no se transcribieron. En THW 4/0 dice 0,658 pulg (el NEC dice 0.688), y en THW 8 AWG dice 0,0436 pulg² (el NEC dice 0.0437). Los valores en mm y mm² de esas filas son correctos.",
+    "Errata del CEN 2004 que no afecta a THW. En la «Continuación 2» (pág. 701), el renglón de 10 AWG con 5,232 mm / 21,48 mm² lleva la etiqueta «THHW, THW, AF, XF, XFF». En el NEC 2005/2008 ese renglón es «RHH*, RHW*, RHW-2*, XF, XFF», es decir, RHH/RHW sin cubierta. El THW de 10 AWG mide 4,470 mm / 15,68 mm², como da el NEC y la pág. 700 del mismo CEN 2004."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "El comparador automático no encontró diferencias: las dos transcripciones dan los mismos valores en las 36 filas (18 de THHN/THWN-2 y 18 de THW) y en el mismo orden.",
+      "Solo difería el texto de los encabezados: «Tipo de aislamiento» frente a «Tipo», y «Área aproximada» frente a «Área (sección) aproximada». Se usaron «Tipo» y «Área aproximada», más cercanos al original («Tipos», «Área (Sección) Aproximado»), y la unidad se separó en el campo «unidad».",
+      "Comprobación del resolvedor: las 18 filas de THHN/THWN-2 se cotejaron una por una con la imagen escaneada de la pág. 70-678 del NEC 2008 (archive.org, page/n683), y todas coinciden. Las 18 de THW se cotejaron con el OCR del NEC 2008 (págs. 70-676/70-677) y con el texto del CEN 2004 (págs. 700-701), y también coinciden.",
+      "Duda de la transcripción 2 sobre THW 10 AWG: el CEN 2004 rotula «THHW, THW, AF, XF, XFF» un renglón de 10 AWG con 5,232 mm / 21,48 mm². El OCR del NEC 2008 muestra que ese renglón es «RHH*, RHW*, RHW-2*, XF, XFF». Se mantiene THW 10 AWG = 4,470 mm / 15,68 mm², como en el NEC 2005/2008 y en la pág. 700 del CEN 2004.",
+      "No se pudo consultar el CEN 2009: codelectra.org cerró la conexión (error SSL / socket cerrado), y la búsqueda web no dio ninguna reproducción de su Tabla 5. Se aplicó la prioridad indicada y se usó el NEC 2008, base del CEN 2009 junto con el NEC 2005. Ambas ediciones del NEC y el CEN 2004 coinciden en todos los valores."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

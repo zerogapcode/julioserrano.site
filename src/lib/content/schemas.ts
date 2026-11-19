@@ -268,6 +268,8 @@ export const fallaSchema = z.object({
   sintoma: z.string(),
   explicacion: z.string(),
   medicionClave: z.string().optional(),
+  /** DSL del circuito realmente cableado (errores de diseño que la superposición de fallas no expresa). */
+  cableado: z.string().optional(),
 });
 
 export const pasoEscenario = z.object({
@@ -287,6 +289,8 @@ export const simuladorSchema = z.object({
   motor: z.enum(['ladder', 'personalizado']),
   componente: z.string().optional(), // nombre de carpeta en src/components/sim/personalizados/
   circuito: z.string().optional(), // DSL ```esquema```
+  /** Otros circuitos del mismo simulador que se eligen en el modo libre (p. ej. 2 hilos, con relé de supervisión). */
+  variantes: z.array(z.object({ id: slug, titulo: z.string(), circuito: z.string() })).default([]),
   modos: z.array(z.enum(['libre', 'guiado', 'diagnostico'])).default(['libre']),
   estadoInicial: z.array(z.string()).default([]),
   fallas: z.array(fallaSchema).default([]),

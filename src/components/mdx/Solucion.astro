@@ -1,0 +1,10 @@
+---
+/**
+ * <Solucion>…</Solucion> — dentro de <Ejercicio>. Plegada («Ver solución») y fuera del índice de búsqueda.
+ * Ejercicio.astro reconoce el atributo data-mx-solucion para colocar antes el campo de respuesta.
+ */
+---
+<details class="mx-solucion" data-mx-solucion data-pagefind-ignore>
+  <summary>Ver solución<span class="mx-chevron" aria-hidden="true"></span></summary>
+  <div class="mx-solucion-cuerpo"><slot /></div>
+</details>

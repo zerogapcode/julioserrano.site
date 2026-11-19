@@ -1,0 +1,49 @@
+---
+/** Mi progreso: panel del agente E (PanelProgreso {modulos}). Todo se guarda en este navegador. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/site/Breadcrumbs.astro';
+import Icono from '../components/site/Icono.astro';
+import { PanelProgreso } from '../components/site/externos/PanelProgreso.ts';
+import { cargarModulos, cargarSimuladores } from '../components/curso/datos.ts';
+
+const [mods, sims] = await Promise.all([cargarModulos(), cargarSimuladores()]);
+const simuladores = sims
+  .filter((s) => s.publica)
+  .map((s) => ({ id: s.entrada.id, titulo: s.entrada.data.titulo, url: s.url }));
+const modulos = mods.map((m) => ({
+  slug: m.slug,
+  numero: m.numero,
+  titulo: m.titulo,
+  tituloCorto: m.tituloCorto,
+  url: m.abierto ? m.url : undefined,
+  ids: m.idsPublicos,
+  lecciones: m.lecciones
+    .filter((l) => l.publica)
+    .map((l) => ({ id: l.id, codigo: l.codigo, titulo: l.titulo, url: l.url, duracionMin: l.duracionMin })),
+}));
+---
+<BaseLayout
+  titulo="Mi progreso"
+  descripcion="Tu avance en los cursos: lecciones completadas, resultados de las autoevaluaciones y dónde quedaste."
+  noindex
+>
+  <Breadcrumbs migas={[{ nombre: 'Inicio', url: '/' }, { nombre: 'Mi progreso' }]} />
+  <header class="pagina-cab">
+    <p class="eyebrow">// Progreso</p>
+    <h1>Mi progreso</h1>
+    <p class="lead">
+      Tu avance se guarda solo en este navegador, sin cuentas ni registro. Para pasarlo a otro equipo, exporta el
+      archivo y luego impórtalo allá.
+    </p>
+  </header>
+  <section class="seccion" aria-label="Panel de progreso">
+    {PanelProgreso ? (
+      <PanelProgreso modulos={modulos} simuladores={simuladores} />
+    ) : (
+      <div class="aviso">
+        <Icono nombre="progreso" tam={20} />
+        <p>{`El panel de progreso estará disponible muy pronto. Mientras tanto, sigue con los `}<a href="/cursos/">cursos</a>.</p>
+      </div>
+    )}
+  </section>
+</BaseLayout>

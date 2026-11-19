@@ -1,0 +1,126 @@
+---
+/**
+ * Búsqueda con Pagefind (astro-pagefind indexa en el build). Usa los elementos de
+ * @pagefind/component-ui con tema oscuro mapeado a los tokens y filtros por tipo y módulo.
+ * Lee ?q= (formularios de la cabecera) y lanza la búsqueda.
+ */
+import PagefindConfig from 'astro-pagefind/components/PagefindConfig.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/site/Breadcrumbs.astro';
+import { t } from '../i18n/ui.ts';
+---
+<BaseLayout titulo={t('buscar.titulo')} descripcion="Busca lecciones, términos del glosario, fichas, simuladores y calculadoras." noindex>
+  <Breadcrumbs migas={[{ nombre: 'Inicio', url: '/' }, { nombre: t('buscar.titulo') }]} />
+  <header class="pagina-cab">
+    <p class="eyebrow">// Buscar</p>
+    <h1>{t('buscar.titulo')}</h1>
+    <p class="lead">{t('buscar.ayuda')}</p>
+  </header>
+
+  <noscript>
+    <p class="aviso sin-js">
+      {t('buscar.sinJs')} <a href="/cursos/">Ver cursos</a> · <a href="/recursos/glosario/">Glosario A–Z</a>
+    </p>
+  </noscript>
+
+  <div class="buscador" data-pf-theme="dark">
+    <PagefindConfig lang="es" />
+    <div class="buscador-entrada">
+      <pagefind-input placeholder={t('buscar.marcador')} debounce="250"></pagefind-input>
+    </div>
+    <div class="buscador-filtros" role="group" aria-label="Filtros">
+      <pagefind-filter-dropdown filter="tipo" label="Tipo de contenido"></pagefind-filter-dropdown>
+      <pagefind-filter-dropdown filter="modulo" label="Módulo"></pagefind-filter-dropdown>
+    </div>
+    <pagefind-summary></pagefind-summary>
+    <pagefind-results max-sub-results="3"></pagefind-results>
+  </div>
+</BaseLayout>
+
+<script>
+  // Accesibilidad de @pagefind/component-ui: el disparador de cada filtro es role="combobox", cuyo nombre
+  // accesible no sale de su contenido (axe: button-name). Se le enlaza su propio rótulo con aria-labelledby.
+  // De paso, los conteos de las opciones («Lección, 1 result») quedan en español.
+  function arreglarFiltros(): void {
+    document.querySelectorAll<HTMLElement>('.pf-dropdown-trigger').forEach((b) => {
+      const rotulo = b.querySelector<HTMLElement>('.pf-dropdown-trigger-label');
+      if (!rotulo || b.hasAttribute('aria-labelledby')) return;
+      if (!rotulo.id) rotulo.id = `${b.id || 'pf-filtro'}-rotulo`;
+      b.setAttribute('aria-labelledby', rotulo.id);
+    });
+    document.querySelectorAll<HTMLElement>('.pf-dropdown-option[aria-label]').forEach((o) => {
+      const a = o.getAttribute('aria-label') ?? '';
+      const n = a.replace(/(\d+) results?$/, (_m, k: string) => `${k} ${k === '1' ? 'resultado' : 'resultados'}`);
+      if (n !== a) o.setAttribute('aria-label', n);
+    });
+  }
+  const buscador = document.querySelector('.buscador');
+  if (buscador) new MutationObserver(arreglarFiltros).observe(buscador, { childList: true, subtree: true });
+  arreglarFiltros();
+
+  // Prellenar con ?q= cuando se llega desde el formulario de la cabecera.
+  const q = new URLSearchParams(window.location.search).get('q')?.trim();
+  if (q) {
+    customElements.whenDefined('pagefind-input').then(() => {
+      const el = document.querySelector('pagefind-input') as (HTMLElement & { inputEl?: HTMLInputElement | null }) | null;
+      const intentar = (n: number) => {
+        const input = el?.inputEl ?? el?.querySelector('input') ?? null;
+        if (input) {
+          input.value = q;
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        } else if (n > 0) {
+          window.setTimeout(() => intentar(n - 1), 100);
+        }
+      };
+      intentar(20);
+    });
+  }
+</script>
+
+<style>
+  .buscador {
+    --pf-text: var(--fg);
+    --pf-text-secondary: var(--fg-2);
+    --pf-text-muted: var(--muted);
+    --pf-background: var(--panel);
+    --pf-border: var(--line-2);
+    --pf-border-focus: var(--field-border);
+    --pf-skeleton: var(--card);
+    --pf-skeleton-shine: var(--card-open);
+    --pf-hover: var(--card-open);
+    --pf-mark: var(--accent);
+    --pf-scroll-shadow: rgba(0, 0, 0, .4);
+    --pf-outline-focus: var(--fg);
+    --pf-outline-width: 2px;
+    --pf-outline-offset: 3px;
+    --pf-font: var(--body);
+    --pf-border-radius: 0;
+    --pf-input-height: 52px;
+    --pf-input-font-size: 18px;
+    --pf-summary-font-size: 14px;
+    --pf-result-title-font-size: 19px;
+    --pf-result-excerpt-font-size: 16px;
+    --pf-results-gap: 12px;
+    --pf-error-bg: var(--panel);
+    --pf-error-border: var(--fault);
+    --pf-error-text: var(--fault);
+    --pf-error-text-secondary: var(--fault);
+    display: flex; flex-direction: column; gap: 16px; padding: 28px 0 64px; max-width: 880px;
+  }
+  /* Mayor especificidad que [data-pf-theme="dark"] del CSS de Pagefind. */
+  .buscador[data-pf-theme] {
+    --pf-text: var(--fg);
+    --pf-background: var(--panel);
+    --pf-border: var(--line-2);
+    --pf-hover: var(--card-open);
+    --pf-mark: var(--accent);
+    --pf-outline-focus: var(--fg);
+    --pf-text-muted: var(--muted);
+    --pf-text-secondary: var(--fg-2);
+    --pf-skeleton: var(--card);
+    --pf-skeleton-shine: var(--card-open);
+  }
+  .buscador-filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+  .buscador :global(mark) { background: var(--accent-soft); color: var(--fg); border-bottom: 2px solid var(--accent); }
+  .sin-js { margin-top: 24px; }
+</style>

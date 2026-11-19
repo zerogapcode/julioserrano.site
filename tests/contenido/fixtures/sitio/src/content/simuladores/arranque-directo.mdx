@@ -1,0 +1,31 @@
+---
+codigo: SIM-01
+titulo: "Arranque directo"
+descripcion: "Mando con retención: marcha, paro y relé térmico."
+nivel: intermedio
+modulo: control
+motor: ladder
+circuito: |
+  alimentacion: 120 V CA, F3
+  F3 = fusible
+  F2 = rele-termico
+  S1 = pulsador "Paro"
+  S2 = pulsador "Marcha"
+  K1 = contactor
+  H1 = lampara verde "Marcha"
+  via: F2[95-96] S1[11-12] ( S2[13-14] | K1[13-14] ) K1
+  via: K1[43-44] H1
+fallas:
+  - { id: f1, nivel: basico, tipo: contacto-abierto, objetivo: "K1:13-14", sintoma: "No retiene.", explicacion: "El contacto de retención no cierra." }
+  - { id: f2, nivel: basico, tipo: bobina-abierta, objetivo: "K9", sintoma: "Nada.", explicacion: "Objetivo inexistente." }
+escenarios:
+  - id: e1
+    titulo: "Marcha y paro"
+    pasos:
+      - { accion: "pulsar S2", espera: { K1: true } }
+      - { accion: "soltar S2", espera: { K1: true } }
+      - { accion: "pulsar S1", espera: { K1: false } }
+retos:
+  - { id: r1, titulo: "Retención", enunciado: "Arranca el motor y suelta S2." }
+estado: generado
+---

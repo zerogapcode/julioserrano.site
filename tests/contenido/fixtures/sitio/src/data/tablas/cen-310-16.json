@@ -1,0 +1,21 @@
+{
+  "id": "cen-310-16",
+  "titulo": "Ampacidades admisibles (extracto de prueba)",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "Tabla 310.16",
+  "edicionTranscrita": "Datos ficticios para pruebas",
+  "fuentes": ["fixture"],
+  "columnas": [
+    { "id": "calibre", "titulo": "Calibre" },
+    { "id": "cu75", "titulo": "Cobre 75 °C", "unidad": "A" }
+  ],
+  "filas": [
+    { "calibre": "14 AWG", "cu75": 20 },
+    { "calibre": "12 AWG", "cu75": 25 },
+    { "calibre": "10 AWG", "cu75": null }
+  ],
+  "transcripcion": { "metodo": "prueba", "fecha": "2026-11-18" },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

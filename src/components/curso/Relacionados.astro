@@ -1,0 +1,36 @@
+---
+/** Herramientas, prácticas, fichas y prerrequisitos relacionados (no públicos → «Próximamente»). */
+import ListaEntradas from './ListaEntradas.astro';
+import type { GrupoEnlaces } from './datos.ts';
+
+interface Props {
+  grupos: GrupoEnlaces[];
+  titulo?: string;
+  id?: string;
+}
+const { grupos, titulo = 'Para practicar', id = 'relacionados' } = Astro.props;
+const visibles = grupos.filter((g) => g.items.length > 0);
+---
+{visibles.length > 0 && (
+  <section class="relacionados" aria-labelledby={`${id}-tit`} data-pagefind-ignore>
+    <h2 id={`${id}-tit`} class="relacionados-tit">{titulo}</h2>
+    <div class="relacionados-grupos">
+      {visibles.map((g) => (
+        <div class="rel-grupo">
+          <h3 class="rel-grupo-tit">{g.titulo}</h3>
+          <ListaEntradas items={g.items} indicador />
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .relacionados { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 20px; }
+  .relacionados-tit { font-size: clamp(26px, 4vw, 34px); }
+  .relacionados-grupos { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .rel-grupo-tit {
+    margin: 0 0 8px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent);
+  }
+</style>

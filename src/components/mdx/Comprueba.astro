@@ -1,0 +1,16 @@
+---
+/**
+ * <Comprueba pregunta="¿…?">respuesta en markdown</Comprueba>
+ * Micro‑pregunta no calificada: la respuesta queda plegada en un <details>.
+ */
+import SinCortes from '../site/SinCortes.astro';
+interface Props {
+  /** Pregunta en texto plano. */
+  pregunta: string;
+}
+const { pregunta } = Astro.props;
+---
+<details class="mx-comprueba">
+  <summary><span class="mx-etq">Comprueba</span> <span class="mx-comprueba-pregunta"><SinCortes texto={pregunta} /></span><span class="mx-chevron" aria-hidden="true"></span></summary>
+  <div class="mx-comprueba-resp"><slot /></div>
+</details>

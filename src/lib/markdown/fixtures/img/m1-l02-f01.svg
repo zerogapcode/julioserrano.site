@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 200" width="460" height="200" role="img">
+  <title>Circuito</title>
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker></defs>
+  <path d="M40 40H420V160H40Z" fill="none" stroke="currentColor" stroke-width="2" marker-mid="url(#flecha)"/>
+  <text x="230" y="30" font-family="JetBrains Mono, monospace" font-size="14" fill="var(--fg)" text-anchor="middle">I = 12,5 A</text>
+</svg>

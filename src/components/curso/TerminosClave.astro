@@ -1,0 +1,40 @@
+---
+/** Caja «Términos clave» desde el frontmatter `terminosClave`; enlaza al glosario si el término está publicado. */
+import { t } from '../../i18n/ui.ts';
+import type { TerminoClaveVista } from './datos.ts';
+
+interface Props {
+  terminos: TerminoClaveVista[];
+}
+const { terminos } = Astro.props;
+---
+{terminos.length > 0 && (
+  <aside class="terminos" aria-labelledby="terminos-clave-tit">
+    <h2 id="terminos-clave-tit" class="terminos-tit">{t('curso.terminosClave')}</h2>
+    <dl>
+      {terminos.map((tc) => (
+        <div class="termino">
+          <dt>{tc.url ? <a href={tc.url}>{tc.termino}</a> : tc.termino}</dt>
+          <dd>{tc.definicion}</dd>
+        </div>
+      ))}
+    </dl>
+  </aside>
+)}
+
+<style>
+  .terminos { border: 1px solid var(--line-2); background: var(--panel); padding: 18px 20px; }
+  .terminos-tit {
+    margin: 0 0 12px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  dl { margin: 0; display: grid; gap: 12px; }
+  .termino { display: grid; gap: 2px; align-content: start; }
+  dt { font-weight: 600; font-size: 17px; color: var(--fg); }
+  dt a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 4px; }
+  dt a:hover { color: #fff; }
+  dd { margin: 0; font-size: 16px; line-height: 1.5; color: var(--muted); }
+  @media (min-width: 720px) {
+    dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/site/Breadcrumbs.astro';
+import TarjetaRecurso from '../../components/curso/TarjetaRecurso.astro';
+import ListaEntradas from '../../components/curso/ListaEntradas.astro';
+import { cargarCasos, cargarEnlaces, cargarFichas, cargarGlosario, cargarModulos, cargarSeries, etiquetaModulo, type Enlace } from '../../components/curso/datos.ts';
+import { plural, t } from '../../i18n/ui.ts';
+
+const [terminos, fichas, casos, series, modulos, enlaces] = await Promise.all([
+  cargarGlosario(),
+  cargarFichas(),
+  cargarCasos(),
+  cargarSeries(),
+  cargarModulos(),
+  cargarEnlaces(),
+]);
+const terminosPublicos = terminos.filter((x) => x.publica).length;
+const fichasPublicas = fichas.filter((x) => x.publica).length;
+const casosPublicos = casos.filter((x) => x.publica).length;
+const totalEnlaces = enlaces.reduce((s, e) => s + e.data.enlaces.filter((x) => x.estado === 'activo').length, 0);
+
+const ejercicios: Enlace[] = modulos.map((m) => {
+  const propias = series.filter((s) => s.entrada.data.modulo === m.slug);
+  const publicas = propias.filter((s) => s.publica);
+  return {
+    titulo: m.tituloCorto,
+    codigo: etiquetaModulo(m.numero).replace('Módulo ', 'M'),
+    url: publicas.length ? `/cursos/${m.slug}/ejercicios/` : undefined,
+    detalle: propias.length ? `Series ${propias.map((s) => s.entrada.data.serie).join(', ')}` : undefined,
+  };
+});
+---
+<BaseLayout
+  titulo="Recursos"
+  descripcion="Glosario de electricidad industrial, fichas imprimibles, ejercicios por módulo, casos integradores, simbología y enlaces útiles verificados."
+>
+  <Breadcrumbs migas={[{ nombre: 'Inicio', url: '/' }, { nombre: 'Recursos' }]} />
+  <header class="pagina-cab">
+    <p class="eyebrow">// Recursos</p>
+    <h1>Recursos</h1>
+    <p class="lead">Material de consulta para tener a mano en el taller: definiciones, fichas para imprimir, ejercicios y enlaces.</p>
+  </header>
+
+  <section class="seccion" aria-label="Secciones de recursos">
+    <div class="rejilla">
+      <TarjetaRecurso
+        titulo="Glosario"
+        descripcion="Términos de electricidad industrial de la A a la Z, con símbolo, unidad y equivalente en inglés."
+        url="/recursos/glosario/"
+        icono="abc"
+        etiqueta={plural(terminosPublicos, 'término', 'términos')}
+        nivel={2}
+      />
+      <TarjetaRecurso
+        titulo="Fichas imprimibles"
+        descripcion="Hojas de consulta rápida en tamaño Carta: fórmulas, simbología, bornes, colores, motores, LOTO y más."
+        url="/recursos/fichas/"
+        icono="ficha"
+        etiqueta={`${fichasPublicas} de ${fichas.length}`}
+        nivel={2}
+      />
+      <TarjetaRecurso
+        titulo="Casos integradores"
+        descripcion="Proyectos de planta que combinan cálculo, montaje, mando y diagnóstico."
+        url="/recursos/casos/"
+        icono="caso"
+        etiqueta={`${casosPublicos} de ${casos.length}`}
+        nivel={2}
+      />
+      {/* /recursos/simbologia/ es una página fija (agente A): se enlaza sin importarla, para no arrastrar su CSS. */}
+      <TarjetaRecurso
+        titulo="Simbología IEC 60617"
+        descripcion="Símbolos de mando y potencia con sus letras de identificación (-K, -S, -F, -Q, -M…)."
+        url="/recursos/simbologia/"
+        icono="simbolo"
+        nivel={2}
+      />
+      <TarjetaRecurso
+        titulo="Enlaces útiles"
+        descripcion="Organismos, normas de libre consulta, fabricantes, software y formación gratuita, verificados uno por uno."
+        url="/recursos/enlaces/"
+        icono="enlace"
+        etiqueta={totalEnlaces ? plural(totalEnlaces, 'enlace', 'enlaces') : undefined}
+        nivel={2}
+      />
+      <TarjetaRecurso
+        titulo="Prácticas de taller"
+        descripcion="Montajes guiados con procedimiento seguro y verificación."
+        url="/practicas/"
+        icono="herramienta"
+        nivel={2}
+      />
+    </div>
+  </section>
+
+  <section class="seccion" id="ejercicios" aria-labelledby="rec-ejercicios">
+    <div class="seccion-cab">
+      <h2 id="rec-ejercicios">{t('curso.ejercicios')} por módulo</h2>
+      <span class="seccion-nota">Series A, B y C</span>
+    </div>
+    <ListaEntradas items={ejercicios} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/site/Breadcrumbs.astro';
+import TarjetaRecurso from '../../components/curso/TarjetaRecurso.astro';
+import { cargarModulos, cargarSimuladores } from '../../components/curso/datos.ts';
+import { NIVELES, t } from '../../i18n/ui.ts';
+
+const [sims, modulos] = await Promise.all([cargarSimuladores(), cargarModulos()]);
+const nombreModulo = new Map(modulos.map((m) => [m.slug, m.tituloCorto]));
+---
+<BaseLayout
+  titulo="Simuladores de control de motores"
+  descripcion="Simuladores gratuitos de mando de motores con simbología IEC 60617: arranque directo, inversión de giro, estrella-triángulo, control de bomba, diagnóstico de fallas y PLC."
+>
+  <Breadcrumbs migas={[{ nombre: 'Inicio', url: '/' }, { nombre: t('curso.simuladores') }]} />
+  <header class="pagina-cab">
+    <p class="eyebrow">// Simuladores</p>
+    <h1>Simuladores</h1>
+    <p class="lead">
+      Pulsa marcha y paro, provoca fallas y mide como en el tablero. Los esquemas usan la simbología IEC 60617
+      (DIN EN 60617) con mando a 120 V CA. Los tiempos son didácticos y aproximados.
+    </p>
+  </header>
+
+  <section class="seccion" aria-label="Lista de simuladores">
+    {sims.length === 0 ? (
+      <p class="proximamente">{t('estado.proximamente')}</p>
+    ) : (
+      <div class="rejilla">
+        {sims.map((s) => (
+          <TarjetaRecurso
+            titulo={s.entrada.data.titulo}
+            descripcion={s.entrada.data.descripcion}
+            url={s.publica ? s.url : undefined}
+            etiqueta={s.entrada.data.codigo}
+            icono="simulador"
+            meta={`${NIVELES[s.entrada.data.nivel] ?? s.entrada.data.nivel} · ${nombreModulo.get(s.entrada.data.modulo) ?? ''}`}
+            enRevision={s.entrada.data.estado === 'generado'}
+            nivel={2}
+          />
+        ))}
+      </div>
+    )}
+  </section>
+</BaseLayout>

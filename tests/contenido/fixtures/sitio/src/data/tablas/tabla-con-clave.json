@@ -1,0 +1,24 @@
+{
+  "id": "tabla-con-clave",
+  "titulo": "Protección máxima de conductores pequeños (extracto de prueba)",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "Tabla 240.4(D)",
+  "edicionTranscrita": "Datos ficticios para pruebas",
+  "fuentes": ["fixture"],
+  "columnas": [
+    { "id": "calibre", "titulo": "Calibre" },
+    { "id": "material", "titulo": "Material" },
+    { "id": "maximo_a", "titulo": "Protección máxima", "unidad": "A" }
+  ],
+  "filas": [
+    { "clave": "14 AWG cobre", "calibre": "14 AWG", "material": "cobre", "maximo_a": 15 },
+    { "clave": "12 AWG cobre", "calibre": "12 AWG", "material": "cobre", "maximo_a": 20 },
+    { "clave": "12 AWG aluminio", "calibre": "12 AWG", "material": "aluminio", "maximo_a": 15 },
+    { "clave": "10 AWG cobre", "calibre": "10 AWG", "material": "cobre", "maximo_a": 30 },
+    { "clave": "10 AWG cobre", "calibre": "10 AWG", "material": "cobre", "maximo_a": 35 }
+  ],
+  "transcripcion": { "metodo": "prueba", "fecha": "2026-11-18" },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/site/Breadcrumbs.astro';
+import Icono from '../../components/site/Icono.astro';
+import TarjetaRecurso from '../../components/curso/TarjetaRecurso.astro';
+import { cargarCalculadoras } from '../../components/curso/datos.ts';
+import { CATEGORIAS_CALCULADORA_UI, t } from '../../i18n/ui.ts';
+import { SITIO } from '../../data/site.ts';
+
+const calcs = await cargarCalculadoras();
+const orden = Object.keys(CATEGORIAS_CALCULADORA_UI);
+const categorias = [...new Set(calcs.map((c) => c.entrada.data.categoria))].sort((a, b) => orden.indexOf(a) - orden.indexOf(b));
+---
+<BaseLayout
+  titulo="Calculadoras eléctricas"
+  descripcion="Calculadoras gratuitas para electricistas: ley de Ohm y potencia, factor de potencia, conversiones, caída de tensión, ampacidad, motores, transformadores y más."
+>
+  <Breadcrumbs migas={[{ nombre: 'Inicio', url: '/' }, { nombre: t('curso.calculadoras') }]} />
+  <header class="pagina-cab">
+    <p class="eyebrow">// Calculadoras</p>
+    <h1>Calculadoras</h1>
+    <p class="lead">
+      Cálculos de todos los días en planta y en obra, con el procedimiento explicado. Escribe los decimales con coma o con punto.
+    </p>
+    <div class="aviso" role="note">
+      <Icono nombre="alerta" tam={20} />
+      <p>{SITIO.avisoCalculadora} Las calculadoras que usan tablas normativas se publican cuando sus valores han sido cotejados.</p>
+    </div>
+  </header>
+
+  {calcs.length === 0 && <p class="seccion proximamente">{t('estado.proximamente')}</p>}
+  {categorias.map((cat) => (
+    <section class="seccion" aria-labelledby={`calc-${cat}`}>
+      <div class="seccion-cab">
+        <h2 id={`calc-${cat}`}>{CATEGORIAS_CALCULADORA_UI[cat] ?? cat}</h2>
+      </div>
+      <div class="rejilla">
+        {calcs
+          .filter((c) => c.entrada.data.categoria === cat)
+          .map((c) => (
+            <TarjetaRecurso
+              titulo={c.entrada.data.titulo}
+              descripcion={c.entrada.data.descripcion}
+              url={c.publica ? c.url : undefined}
+              etiqueta={c.entrada.data.codigo}
+              icono="calculadora"
+              enRevision={c.entrada.data.estado === 'generado'}
+            />
+          ))}
+      </div>
+    </section>
+  ))}
+</BaseLayout>

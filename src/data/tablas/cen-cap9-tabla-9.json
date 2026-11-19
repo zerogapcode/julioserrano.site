@@ -1,0 +1,403 @@
+{
+  "id": "cen-cap9-tabla-9",
+  "titulo": "Resistencia y reactancia en corriente alterna de cables de 600 V, trifásicos, 60 Hz, 75 °C (ohm por kilómetro)",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "Capítulo 9, Tabla 9",
+  "edicionTranscrita": "NFPA 70 (NEC) 2008, Chapter 9, Table 9 «Alternating-Current Resistance and Reactance for 600-Volt Cables, 3-Phase, 60 Hz, 75°C (167°F) — Three Single Conductors in Conduit», págs. 70-682 y 70-683. Se leyó en las imágenes escaneadas de la copia de Public.Resource.Org en archive.org (hojas n687 y n688). El NEC 2008 es la base del CEN 2009. Se cotejó celda por celda con el CEN FONDONORMA 200:2004 (Tabla 9, págs. 708 a 710 impresas, texto nativo del PDF de mitigarconsultores), con el OCR del NEC 2005 y con la NOM-001-SEDE-2012 de México (DOF del 29/11/2012), que es una traducción del NEC 2008. En las columnas transcritas, el NEC 2008 y el CEN 2004 coinciden en todas las celdas. La NOM también coincide, salvo que deja con raya el aluminio de 12, 10 y 8 AWG. No se consiguió el texto de la Tabla 9 del CEN 2009.",
+  "fuentes": [
+    "https://archive.org/details/gov.law.nfpa.nec.2008",
+    "https://archive.org/download/gov.law.nfpa.nec.2008/page/n687.jpg",
+    "https://archive.org/download/gov.law.nfpa.nec.2008/page/n688.jpg",
+    "https://archive.org/download/gov.law.nfpa.nec.2008/nfpa.nec.2008_djvu.txt",
+    "https://archive.org/details/gov.law.nfpa.nec.2005",
+    "https://archive.org/download/gov.law.nfpa.nec.2005/nfpa.nec.2005_djvu.txt",
+    "https://mitigarconsultores.wordpress.com/wp-content/uploads/2011/08/200-2004.pdf",
+    "https://dof.gob.mx/nota_detalle.php?codigo=5280623&fecha=29/11/2012"
+  ],
+  "descripcion": "Resistencia en corriente alterna, reactancia inductiva e impedancia eficaz a factor de potencia 0,85, en ohmios al neutro por kilómetro, para tres conductores sencillos de 600 V en tubo de PVC, de aluminio o de acero, a 60 Hz y 75 °C, del 14 AWG al 1000 kcmil. Sirve para calcular la caída de tensión en circuitos de corriente alterna.",
+  "columnas": [
+    {
+      "id": "calibre",
+      "titulo": "Calibre (AWG o kcmil)"
+    },
+    {
+      "id": "xl_pvc_al",
+      "titulo": "Reactancia XL (todos los conductores), tubo de PVC o de aluminio",
+      "unidad": "Ω/km"
+    },
+    {
+      "id": "xl_acero",
+      "titulo": "Reactancia XL (todos los conductores), tubo de acero",
+      "unidad": "Ω/km"
+    },
+    {
+      "id": "r_cu_pvc",
+      "titulo": "Resistencia en c.a., cobre sin recubrir, tubo de PVC",
+      "unidad": "Ω/km"
+    },
+    {
+      "id": "r_cu_al",
+      "titulo": "Resistencia en c.a., cobre sin recubrir, tubo de aluminio",
+      "unidad": "Ω/km"
+    },
+    {
+      "id": "r_cu_acero",
+      "titulo": "Resistencia en c.a., cobre sin recubrir, tubo de acero",
+      "unidad": "Ω/km"
+    },
+    {
+      "id": "r_al_pvc",
+      "titulo": "Resistencia en c.a., aluminio, tubo de PVC",
+      "unidad": "Ω/km"
+    },
+    {
+      "id": "r_al_al",
+      "titulo": "Resistencia en c.a., aluminio, tubo de aluminio",
+      "unidad": "Ω/km"
+    },
+    {
+      "id": "r_al_acero",
+      "titulo": "Resistencia en c.a., aluminio, tubo de acero",
+      "unidad": "Ω/km"
+    },
+    {
+      "id": "zef_cu_pvc",
+      "titulo": "Impedancia eficaz Z a FP 0,85, cobre sin recubrir, tubo de PVC",
+      "unidad": "Ω/km"
+    },
+    {
+      "id": "zef_cu_al",
+      "titulo": "Impedancia eficaz Z a FP 0,85, cobre sin recubrir, tubo de aluminio",
+      "unidad": "Ω/km"
+    },
+    {
+      "id": "zef_cu_acero",
+      "titulo": "Impedancia eficaz Z a FP 0,85, cobre sin recubrir, tubo de acero",
+      "unidad": "Ω/km"
+    }
+  ],
+  "filas": [
+    {
+      "calibre": "14",
+      "xl_pvc_al": 0.19,
+      "xl_acero": 0.24,
+      "r_cu_pvc": 10.2,
+      "r_cu_al": 10.2,
+      "r_cu_acero": 10.2,
+      "r_al_pvc": null,
+      "r_al_al": null,
+      "r_al_acero": null,
+      "zef_cu_pvc": 8.9,
+      "zef_cu_al": 8.9,
+      "zef_cu_acero": 8.9
+    },
+    {
+      "calibre": "12",
+      "xl_pvc_al": 0.177,
+      "xl_acero": 0.223,
+      "r_cu_pvc": 6.6,
+      "r_cu_al": 6.6,
+      "r_cu_acero": 6.6,
+      "r_al_pvc": 10.5,
+      "r_al_al": 10.5,
+      "r_al_acero": 10.5,
+      "zef_cu_pvc": 5.6,
+      "zef_cu_al": 5.6,
+      "zef_cu_acero": 5.6
+    },
+    {
+      "calibre": "10",
+      "xl_pvc_al": 0.164,
+      "xl_acero": 0.207,
+      "r_cu_pvc": 3.9,
+      "r_cu_al": 3.9,
+      "r_cu_acero": 3.9,
+      "r_al_pvc": 6.6,
+      "r_al_al": 6.6,
+      "r_al_acero": 6.6,
+      "zef_cu_pvc": 3.6,
+      "zef_cu_al": 3.6,
+      "zef_cu_acero": 3.6
+    },
+    {
+      "calibre": "8",
+      "xl_pvc_al": 0.171,
+      "xl_acero": 0.213,
+      "r_cu_pvc": 2.56,
+      "r_cu_al": 2.56,
+      "r_cu_acero": 2.56,
+      "r_al_pvc": 4.3,
+      "r_al_al": 4.3,
+      "r_al_acero": 4.3,
+      "zef_cu_pvc": 2.26,
+      "zef_cu_al": 2.26,
+      "zef_cu_acero": 2.3
+    },
+    {
+      "calibre": "6",
+      "xl_pvc_al": 0.167,
+      "xl_acero": 0.21,
+      "r_cu_pvc": 1.61,
+      "r_cu_al": 1.61,
+      "r_cu_acero": 1.61,
+      "r_al_pvc": 2.66,
+      "r_al_al": 2.66,
+      "r_al_acero": 2.66,
+      "zef_cu_pvc": 1.44,
+      "zef_cu_al": 1.48,
+      "zef_cu_acero": 1.48
+    },
+    {
+      "calibre": "4",
+      "xl_pvc_al": 0.157,
+      "xl_acero": 0.197,
+      "r_cu_pvc": 1.02,
+      "r_cu_al": 1.02,
+      "r_cu_acero": 1.02,
+      "r_al_pvc": 1.67,
+      "r_al_al": 1.67,
+      "r_al_acero": 1.67,
+      "zef_cu_pvc": 0.95,
+      "zef_cu_al": 0.95,
+      "zef_cu_acero": 0.98
+    },
+    {
+      "calibre": "3",
+      "xl_pvc_al": 0.154,
+      "xl_acero": 0.194,
+      "r_cu_pvc": 0.82,
+      "r_cu_al": 0.82,
+      "r_cu_acero": 0.82,
+      "r_al_pvc": 1.31,
+      "r_al_al": 1.35,
+      "r_al_acero": 1.31,
+      "zef_cu_pvc": 0.75,
+      "zef_cu_al": 0.79,
+      "zef_cu_acero": 0.79
+    },
+    {
+      "calibre": "2",
+      "xl_pvc_al": 0.148,
+      "xl_acero": 0.187,
+      "r_cu_pvc": 0.62,
+      "r_cu_al": 0.66,
+      "r_cu_acero": 0.66,
+      "r_al_pvc": 1.05,
+      "r_al_al": 1.05,
+      "r_al_acero": 1.05,
+      "zef_cu_pvc": 0.62,
+      "zef_cu_al": 0.62,
+      "zef_cu_acero": 0.66
+    },
+    {
+      "calibre": "1",
+      "xl_pvc_al": 0.151,
+      "xl_acero": 0.187,
+      "r_cu_pvc": 0.49,
+      "r_cu_al": 0.52,
+      "r_cu_acero": 0.52,
+      "r_al_pvc": 0.82,
+      "r_al_al": 0.85,
+      "r_al_acero": 0.82,
+      "zef_cu_pvc": 0.52,
+      "zef_cu_al": 0.52,
+      "zef_cu_acero": 0.52
+    },
+    {
+      "calibre": "1/0",
+      "xl_pvc_al": 0.144,
+      "xl_acero": 0.18,
+      "r_cu_pvc": 0.39,
+      "r_cu_al": 0.43,
+      "r_cu_acero": 0.39,
+      "r_al_pvc": 0.66,
+      "r_al_al": 0.69,
+      "r_al_acero": 0.66,
+      "zef_cu_pvc": 0.43,
+      "zef_cu_al": 0.43,
+      "zef_cu_acero": 0.43
+    },
+    {
+      "calibre": "2/0",
+      "xl_pvc_al": 0.141,
+      "xl_acero": 0.177,
+      "r_cu_pvc": 0.33,
+      "r_cu_al": 0.33,
+      "r_cu_acero": 0.33,
+      "r_al_pvc": 0.52,
+      "r_al_al": 0.52,
+      "r_al_acero": 0.52,
+      "zef_cu_pvc": 0.36,
+      "zef_cu_al": 0.36,
+      "zef_cu_acero": 0.36
+    },
+    {
+      "calibre": "3/0",
+      "xl_pvc_al": 0.138,
+      "xl_acero": 0.171,
+      "r_cu_pvc": 0.253,
+      "r_cu_al": 0.269,
+      "r_cu_acero": 0.259,
+      "r_al_pvc": 0.43,
+      "r_al_al": 0.43,
+      "r_al_acero": 0.43,
+      "zef_cu_pvc": 0.289,
+      "zef_cu_al": 0.302,
+      "zef_cu_acero": 0.308
+    },
+    {
+      "calibre": "4/0",
+      "xl_pvc_al": 0.135,
+      "xl_acero": 0.167,
+      "r_cu_pvc": 0.203,
+      "r_cu_al": 0.22,
+      "r_cu_acero": 0.207,
+      "r_al_pvc": 0.33,
+      "r_al_al": 0.36,
+      "r_al_acero": 0.33,
+      "zef_cu_pvc": 0.243,
+      "zef_cu_al": 0.256,
+      "zef_cu_acero": 0.262
+    },
+    {
+      "calibre": "250",
+      "xl_pvc_al": 0.135,
+      "xl_acero": 0.171,
+      "r_cu_pvc": 0.171,
+      "r_cu_al": 0.187,
+      "r_cu_acero": 0.177,
+      "r_al_pvc": 0.279,
+      "r_al_al": 0.295,
+      "r_al_acero": 0.282,
+      "zef_cu_pvc": 0.217,
+      "zef_cu_al": 0.23,
+      "zef_cu_acero": 0.24
+    },
+    {
+      "calibre": "300",
+      "xl_pvc_al": 0.135,
+      "xl_acero": 0.167,
+      "r_cu_pvc": 0.144,
+      "r_cu_al": 0.161,
+      "r_cu_acero": 0.148,
+      "r_al_pvc": 0.233,
+      "r_al_al": 0.249,
+      "r_al_acero": 0.236,
+      "zef_cu_pvc": 0.194,
+      "zef_cu_al": 0.207,
+      "zef_cu_acero": 0.213
+    },
+    {
+      "calibre": "350",
+      "xl_pvc_al": 0.131,
+      "xl_acero": 0.164,
+      "r_cu_pvc": 0.125,
+      "r_cu_al": 0.141,
+      "r_cu_acero": 0.128,
+      "r_al_pvc": 0.2,
+      "r_al_al": 0.217,
+      "r_al_acero": 0.207,
+      "zef_cu_pvc": 0.174,
+      "zef_cu_al": 0.19,
+      "zef_cu_acero": 0.197
+    },
+    {
+      "calibre": "400",
+      "xl_pvc_al": 0.131,
+      "xl_acero": 0.161,
+      "r_cu_pvc": 0.108,
+      "r_cu_al": 0.125,
+      "r_cu_acero": 0.115,
+      "r_al_pvc": 0.177,
+      "r_al_al": 0.194,
+      "r_al_acero": 0.18,
+      "zef_cu_pvc": 0.161,
+      "zef_cu_al": 0.174,
+      "zef_cu_acero": 0.184
+    },
+    {
+      "calibre": "500",
+      "xl_pvc_al": 0.128,
+      "xl_acero": 0.157,
+      "r_cu_pvc": 0.089,
+      "r_cu_al": 0.105,
+      "r_cu_acero": 0.095,
+      "r_al_pvc": 0.141,
+      "r_al_al": 0.157,
+      "r_al_acero": 0.148,
+      "zef_cu_pvc": 0.141,
+      "zef_cu_al": 0.157,
+      "zef_cu_acero": 0.164
+    },
+    {
+      "calibre": "600",
+      "xl_pvc_al": 0.128,
+      "xl_acero": 0.157,
+      "r_cu_pvc": 0.075,
+      "r_cu_al": 0.092,
+      "r_cu_acero": 0.082,
+      "r_al_pvc": 0.118,
+      "r_al_al": 0.135,
+      "r_al_acero": 0.125,
+      "zef_cu_pvc": 0.131,
+      "zef_cu_al": 0.144,
+      "zef_cu_acero": 0.154
+    },
+    {
+      "calibre": "750",
+      "xl_pvc_al": 0.125,
+      "xl_acero": 0.157,
+      "r_cu_pvc": 0.062,
+      "r_cu_al": 0.079,
+      "r_cu_acero": 0.069,
+      "r_al_pvc": 0.095,
+      "r_al_al": 0.112,
+      "r_al_acero": 0.102,
+      "zef_cu_pvc": 0.118,
+      "zef_cu_al": 0.131,
+      "zef_cu_acero": 0.141
+    },
+    {
+      "calibre": "1000",
+      "xl_pvc_al": 0.121,
+      "xl_acero": 0.151,
+      "r_cu_pvc": 0.049,
+      "r_cu_al": 0.062,
+      "r_cu_acero": 0.059,
+      "r_al_pvc": 0.075,
+      "r_al_al": 0.089,
+      "r_al_acero": 0.082,
+      "zef_cu_pvc": 0.105,
+      "zef_cu_al": 0.118,
+      "zef_cu_acero": 0.131
+    }
+  ],
+  "notas": [
+    "Títulos literales. NEC 2008: «Alternating-Current Resistance and Reactance for 600-Volt Cables, 3-Phase, 60 Hz, 75°C (167°F) — Three Single Conductors in Conduit». CEN 2004: «Tabla 9 Resistencia y Reactancia de Corriente Alterna (ca) para Cables de 600 Voltios, 3 Fases, 60 Hz, 75°C (167°F) - Tres Conductores Sencillos en Conducto», con el encabezado «Ohmios al Neutro por kM». El CEN 2004 llama «Ductos» a los tubos («Ductos de PVC y Aluminio», «Ductos de Acero»). El título de esta tabla es el del temario, no el literal.",
+    "Los valores son ohmios al neutro por kilómetro y corresponden a tres conductores sencillos en un mismo tubo. El calibre va sin unidad, igual que en la tabla: hasta el 4/0 está en AWG y desde el 250 en kcmil. La tabla no trae renglones para el 5 AWG ni para 450, 700, 800 o 900 kcmil, y termina en 1000 kcmil.",
+    "La reactancia XL es un solo valor para cobre y para aluminio. Se da una columna para tubo de PVC o de aluminio (no magnéticos) y otra para tubo de acero, que da una reactancia mayor.",
+    "En 14 AWG las columnas de aluminio traen una raya (—) en el NEC 2008 y en el CEN 2004. Esas celdas van como null.",
+    "Los valores se guardan como números, así que se pierden los ceros finales del original. En la tabla impresa aparecen como 0,190 y 0,240 (XL de 14 AWG), 0,210 (XL en acero del 6 AWG), 0,180 (XL en acero del 1/0), 2,30 (Z eficaz en acero del 8 AWG), 0,220 (cobre en tubo de aluminio del 4/0), 0,230 y 0,240 (Z eficaz del 250 kcmil), 0,200 (aluminio en PVC del 350 kcmil), 0,190 (Z eficaz en tubo de aluminio del 350 kcmil) y 0,180 (aluminio en acero del 400 kcmil).",
+    "La tabla original trae además, debajo de cada calibre, un segundo renglón en ohmios al neutro por 1000 pies, y tres columnas de impedancia eficaz a FP 0,85 para conductores de aluminio. No se transcribieron porque no están entre las columnas pedidas.",
+    "Impedancia eficaz a FP 0,85 de los conductores de aluminio en Ω/km según el NEC 2008 (tubo de PVC / de aluminio / de acero): 14 AWG: —; 12: 9,2 / 9,2 / 9,2; 10: 5,9 / 5,9 / 5,9; 8: 3,6 / 3,6 / 3,6; 6: 2,33 / 2,36 / 2,36; 4: 1,51 / 1,51 / 1,51; 3: 1,21 / 1,21 / 1,21; 2: 0,98 / 0,98 / 0,98; 1: 0,79 / 0,79 / 0,82; 1/0: 0,62 / 0,66 / 0,66; 2/0: 0,52 / 0,52 / 0,52; 3/0: 0,43 / 0,43 / 0,46; 4/0: 0,36 / 0,36 / 0,36; 250: 0,308 / 0,322 / 0,33; 300: 0,269 / 0,282 / 0,289; 350: 0,240 / 0,253 / 0,262; 400: 0,217 / 0,233 / 0,240; 500: 0,187 / 0,200 / 0,210; 600: 0,167 / 0,180 / 0,190; 750: 0,148 / 0,161 / 0,171; 1000: 0,128 / 0,138 / 0,151. El CEN 2004 da 9,3 en lugar de 9,2 para el 12 AWG en tubo de PVC.",
+    "Nota 1 (CEN 2004): los valores se basan en conductores aprobados por UL, tipo RHH, con trenzado clase B en configuración de horquilla (en el NEC, «cradled»). La conductividad es del 100 % IACS para el cobre y del 61 % IACS para el aluminio, y la de los tubos de aluminio es del 45 % IACS. No se toma en cuenta la reactancia capacitiva, que es despreciable a estas tensiones. Las resistencias solo son válidas a 75 °C y para los parámetros dados, pero son representativas para conductores de 600 V que funcionen a 60 Hz.",
+    "Nota 2 (CEN 2004): la impedancia eficaz se define como Ze = R cos θ + X sen θ, donde θ es el ángulo del factor de potencia del circuito. Si se multiplica la corriente por la impedancia eficaz, se obtiene una aproximación bastante buena de la caída de tensión entre fase y neutro. Para otro factor de potencia, Ze = R × FP + XL × sen[arccos(FP)].",
+    "Coherencia aritmética: del 3/0 al 1000 kcmil, la Z eficaz del cobre se obtiene con R × 0,85 + XL × 0,527 con un error menor del 2 % (por ejemplo, 600 kcmil en PVC: 0,075 × 0,85 + 0,128 × 0,527 = 0,131). En los calibres pequeños la diferencia llega al 5 % porque R y XL están redondeadas en la tabla (por ejemplo, 10 AWG: 3,9 × 0,85 + 0,164 × 0,527 = 3,40, frente a 3,6 en la tabla). Esos valores son iguales en el NEC 2008 y en el CEN 2004, así que se transcribieron tal como aparecen.",
+    "En 14 AWG la resistencia en c.a. (10,2 Ω/km) es algo menor que la resistencia en c.c. del conductor cableado en la Tabla 8 (10,3 Ω/km). El valor coincide con la conversión de 3,1 Ω/1000 pies, la cifra redondeada que trae la propia tabla. No es un error de transcripción."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Valores numéricos: no hubo diferencias (el cotejo automático encontró 0). Las dos transcripciones dan los mismos 21 renglones y los mismos valores en las once columnas numéricas. El resolvedor los confirmó celda por celda con un script contra el texto nativo del CEN 2004 (0 diferencias) y a ojo en las imágenes de las págs. 70-682 y 70-683 del NEC 2008 (hojas n687 y n688 de archive.org). El OCR del NEC 2005, aunque con ruido, no contradice ningún valor.",
+      "Aluminio de 12, 10 y 8 AWG (10,5, 6,6 y 4,3 Ω/km en los tres tipos de tubo): la transcripción 1 los puso de memoria porque su fuente, la NOM-001-SEDE-2012, trae rayas en esas celdas. La transcripción 2 los leyó en el NEC 2008. El resolvedor los confirmó en la imagen del NEC 2008 (3,2, 2,0 y 1,3 Ω/1000 pies) y en el texto del CEN 2004, y se mantuvieron. Las rayas son propias de la edición mexicana, que también deja en blanco la Z eficaz del aluminio de esos calibres. No aparecen ni en el NEC ni en el CEN.",
+      "Edición transcrita: la transcripción 1 declaró la NOM-001-SEDE-2012 y la transcripción 2 el NEC 2008. Ninguna consiguió el texto del CEN 2009, y el resolvedor tampoco (las copias locales del NTF 200:2009 están vacías o son un resumen sin tablas). Según el orden de prioridad, se registra el NEC 2008, leído en imagen, cotejado con el CEN 2004, el NEC 2005 y la NOM.",
+      "Z eficaz del cobre en 600, 750 y 1000 kcmil: los dos transcriptores recordaban de memoria valores algo menores (por ejemplo, 0,128 o 0,125 en 600 kcmil con tubo de PVC). Aun así, los dos transcribieron de sus fuentes 0,131 / 0,144 / 0,154 (600), 0,118 / 0,131 / 0,141 (750) y 0,105 / 0,118 / 0,131 (1000). La imagen del NEC 2008 y el CEN 2004 confirman estos valores, y se mantuvieron.",
+      "Columnas: las dos transcripciones usaron los mismos id. Los títulos se unificaron en español («cobre sin recubrir», «tubo de PVC o de aluminio»). La unidad «ohm/km» se escribió «Ω/km», como en la Tabla 8 del proyecto.",
+      "Fuentes: se descartaron las URL inaccesibles (codelectra.org, mitigarconsultores.com y los foros que respondieron 403). También se descartaron páginas secundarias que no se usaron para leer valores (pdhonline, el extracto de Mike Holt, industrialmonitordirect y ecmweb), y el segundo enlace del DOF, porque la tabla está en la nota 5280623. La transcripción 2 citó el PDF del CEN 2004 sin URL. El resolvedor registró la copia de mitigarconsultores.wordpress.com que usan las demás tablas del proyecto, donde la Tabla 9 ocupa las págs. 708 a 710 impresas. Se añadieron los enlaces a los textos OCR de archive.org."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

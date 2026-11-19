@@ -1,0 +1,35 @@
+---
+/**
+ * <CurvaDisparo tipo="B|C|D" mostrarZonas? />
+ * Curva tiempo–corriente ESQUEMÁTICA de un interruptor automático (IEC 60898-1), escalas
+ * logarítmicas, generada en el build (SVG en línea, sin JS). Zona térmica (tiempo inverso) y
+ * magnética: B 3–5·In, C 5–10·In, D 10–20·In. `mostrarZonas` sombrea y rotula las zonas (la magnética
+ * llega hasta el final del eje, más intensa en la franja del umbral) y las regiones «Dispara» / «No dispara».
+ * Extras: titulo, descripcion, pie.
+ */
+import { svgCurvaDisparo, type CurvaDisparoOpciones } from '../../lib/graficos/curva-disparo.ts';
+import { siguienteId } from '../../lib/graficos/svg.ts';
+
+interface Props extends CurvaDisparoOpciones {
+  /** Pie de figura (texto plano). */
+  pie?: string;
+}
+const { pie, ...opciones } = Astro.props;
+const id = siguienteId('curva-disparo', Astro.locals);
+const svg = svgCurvaDisparo(opciones, id);
+---
+<figure class="mx-figura grafico" data-grafico="curva-disparo">
+  <div class="mx-figura-lienzo grafico-lienzo" role="region" tabindex="0" aria-labelledby={`${id}-t`} data-pagefind-ignore set:html={svg} />
+  {pie && <figcaption class="mx-figura-pie">{pie}</figcaption>}
+</figure>
+
+<style is:global>
+  /* Gráficos paramétricos: bloque idéntico en los cinco componentes (≈ 230 B; pendiente de pasar a
+     prose.css). La base viene de .mx-figura / .mx-figura-lienzo (prose.css). En pantallas angostas el
+     SVG conserva un ancho mínimo para que los textos de 12–13 unidades se vean a ≥ 11 px, y el lienzo
+     se desplaza en horizontal (región enfocable con teclado, como <Tabla>). */
+  @media (max-width: 479.98px) {
+    .grafico > .grafico-lienzo { overflow-x: auto; padding: 4px; scrollbar-width: thin; scrollbar-color: var(--line-3) transparent; }
+    .grafico > .grafico-lienzo > svg { min-width: 440px; }
+  }
+</style>

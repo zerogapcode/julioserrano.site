@@ -1,0 +1,72 @@
+{
+  "id": "cen-430-7-b",
+  "titulo": "Letras de código indicadoras de rotor bloqueado (kVA por hp)",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "Tabla 430.7(B)",
+  "edicionTranscrita": "NEC 2008 (NFPA 70-2008), Table 430.7(B) «Locked-Rotor Indicating Code Letters», leída en la página pública de solar365.com y en el texto OCR de archive.org. Se cotejó con el NEC 2005 (NFPA 70-2005, Table 430.7(B), texto OCR de archive.org) y con el CEN FONDONORMA 200:2004, Tabla 430.7(B) «Letras de Código de los Motores con Rotor Bloqueado» (PDF de mitigarconsultores). Los 19 rangos son idénticos en las tres ediciones. No se pudo leer el texto del CEN 2009: la copia de SlideShare solo llega hasta la pág. 82 (Sección 240) y el PDF de codelectra es un extracto de 2 páginas sin tablas.",
+  "fuentes": [
+    "https://solar365.com/green-homes/national-electric-code-2008/motors--motor-circuits--and-controllers/page/0/3",
+    "https://archive.org/details/gov.law.nfpa.nec.2008",
+    "https://archive.org/download/gov.law.nfpa.nec.2008/nfpa.nec.2008_djvu.txt",
+    "https://archive.org/details/gov.law.nfpa.nec.2005",
+    "https://archive.org/download/gov.law.nfpa.nec.2005/nfpa.nec.2005_djvu.txt",
+    "https://mitigarconsultores.wordpress.com/wp-content/uploads/2011/08/200-2004.pdf",
+    "https://codelectra.org/wp-content/uploads/2020/11/NTF-200-2009.pdf",
+    "https://www.slideshare.net/slideshow/cdigo-elctrico-nacional-8va-revisin-fondonorma-2002009pdf/254587945",
+    "https://www.engineeringtoolbox.com/locked-rotor-code-d_917.html",
+    "https://www.ecmag.com/section/codes-standards/motors-motor-circuits-and-controllers-part-iv-article-430",
+    "https://eepower.com/technical-articles/the-meaning-behind-motor-and-multi-motor-marking/",
+    "https://forums.mikeholt.com/threads/430-7-b.81975"
+  ],
+  "descripcion": "Rangos de kVA por hp con rotor bloqueado que corresponden a cada letra de código (A a V) marcada en la placa de características del motor, según 430.7(B). Con la letra y la potencia en hp se estima la corriente de arranque (rotor bloqueado) del motor.",
+  "columnas": [
+    { "id": "letra", "titulo": "Letra de código" },
+    { "id": "kva_hp_min", "titulo": "kVA por hp con rotor bloqueado, mínimo", "unidad": "kVA/hp" },
+    { "id": "kva_hp_max", "titulo": "kVA por hp con rotor bloqueado, máximo", "unidad": "kVA/hp" }
+  ],
+  "filas": [
+    { "letra": "A", "kva_hp_min": 0, "kva_hp_max": 3.14 },
+    { "letra": "B", "kva_hp_min": 3.15, "kva_hp_max": 3.54 },
+    { "letra": "C", "kva_hp_min": 3.55, "kva_hp_max": 3.99 },
+    { "letra": "D", "kva_hp_min": 4, "kva_hp_max": 4.49 },
+    { "letra": "E", "kva_hp_min": 4.5, "kva_hp_max": 4.99 },
+    { "letra": "F", "kva_hp_min": 5, "kva_hp_max": 5.59 },
+    { "letra": "G", "kva_hp_min": 5.6, "kva_hp_max": 6.29 },
+    { "letra": "H", "kva_hp_min": 6.3, "kva_hp_max": 7.09 },
+    { "letra": "J", "kva_hp_min": 7.1, "kva_hp_max": 7.99 },
+    { "letra": "K", "kva_hp_min": 8, "kva_hp_max": 8.99 },
+    { "letra": "L", "kva_hp_min": 9, "kva_hp_max": 9.99 },
+    { "letra": "M", "kva_hp_min": 10, "kva_hp_max": 11.19 },
+    { "letra": "N", "kva_hp_min": 11.2, "kva_hp_max": 12.49 },
+    { "letra": "P", "kva_hp_min": 12.5, "kva_hp_max": 13.99 },
+    { "letra": "R", "kva_hp_min": 14, "kva_hp_max": 15.99 },
+    { "letra": "S", "kva_hp_min": 16, "kva_hp_max": 17.99 },
+    { "letra": "T", "kva_hp_min": 18, "kva_hp_max": 19.99 },
+    { "letra": "U", "kva_hp_min": 20, "kva_hp_max": 22.39 },
+    { "letra": "V", "kva_hp_min": 22.4, "kva_hp_max": null }
+  ],
+  "notas": [
+    "La tabla tiene 19 filas, de la A a la V. No usa las letras I, O ni Q.",
+    "Letra V: el CEN 2004 dice «22,4 en adelante» y el NEC dice «22.4 and up». No tiene límite superior, por eso kva_hp_max es null.",
+    "Letra A: el original dice «0 – 3,14», así que kva_hp_min = 0.",
+    "El CEN 2004 escribe los decimales con coma (3,14; 4,0; 10,0 …). Aquí se guardan como números con punto decimal.",
+    "Título literal en el CEN 2004: «Tabla 430.7(B) Letras de Código de los Motores con Rotor Bloqueado»; encabezados: «Letra de Código» y «kVA por hp con Rotor Bloqueado». En el NEC 2005/2008: «Table 430.7(B) Locked-Rotor Indicating Code Letters», con «Code Letter» y «Kilovolt-Amperes per Horsepower with Locked Rotor». El título de esta tabla es el pedido por el temario, no el literal.",
+    "430.7(B) exige que la letra de código vaya en un recuadro propio de la placa de características. Casos particulares del NEC 2008: motores de varias velocidades, la letra de la velocidad más alta a la que puede arrancar (los de potencia constante, la de mayor kVA por hp); motores de una velocidad con arranque en estrella y marcha en triángulo, la letra de la conexión en estrella; motores de doble tensión, la letra de la tensión con mayor kVA por hp; motores de 50/60 Hz, la letra a 60 Hz; motores de arranque por devanado parcial, la letra basada en la corriente de rotor bloqueado del devanado completo. El CEN 2004 recoge los cinco casos, del (1) al (5), con el mismo sentido (al de devanado parcial lo llama «arranque a devanado fraccionado»).",
+    "Uso típico: corriente de rotor bloqueado trifásica ≈ (kVA/hp × hp × 1000) / (√3 × V). Para dimensionar se suele tomar el valor máximo del rango de la letra.",
+    "Esta clasificación es la misma de las letras de código de rotor bloqueado de NEMA MG 1."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Valores numéricos: no hubo diferencias. Las dos transcripciones dan las mismas 19 filas (A a V) con los mismos límites. El resolvedor los volvió a leer en el NEC 2008 (archive.org y solar365.com), en el NEC 2005 (archive.org) y en el CEN FONDONORMA 200:2004 (PDF de mitigarconsultores, Tabla 430.7(B)), y coinciden en las tres ediciones.",
+      "Títulos de las columnas: la transcripción 1 usaba «Kilovoltamperios por caballo de fuerza (hp) con rotor bloqueado, mínimo/máximo» (traducción propia del NEC) y la 2, «kVA por hp con rotor bloqueado (mínimo)/(máximo)». Se adoptó «kVA por hp con rotor bloqueado, mínimo/máximo», que sigue el encabezado literal del CEN 2004 («kVA por hp con Rotor Bloqueado»). Los id de columna eran iguales en las dos y se mantuvieron.",
+      "Límite superior de la letra B: la transcripción 1 señaló que engineeringtoolbox.com da 3.55, que se solapa con el mínimo de la C. Se mantuvo 3.54, que es el valor del texto normativo en el NEC 2005, el NEC 2008 y el CEN 2004. El 3.55 de esa fuente secundaria es un error.",
+      "Edición transcrita: las dos transcripciones usaron el NEC 2008 y ninguna obtuvo el CEN 2009. La 2 cotejó además el NEC 2005 y el CEN 2004. El resolvedor intentó leer el CEN 2009 en la copia de SlideShare que se usó para la Tabla 240.6(A), pero su texto solo llega hasta la pág. 82 (Sección 240) y no incluye la Sección 430 (pág. 325 y siguientes). Se registra el NEC 2008 como edición transcrita, cotejado con el NEC 2005 y el CEN 2004.",
+      "Fuentes de la transcripción 2: citaba copias locales sin URL de origen. El resolvedor comprobó por tamaño de archivo que son el PDF del CEN 2004 de mitigarconsultores (5 208 816 bytes) y los textos OCR del NEC 2005 (3 459 727 bytes) y del NEC 2008 (3 471 787 bytes) de archive.org. En «fuentes» se ponen esas URL en lugar de las rutas locales."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

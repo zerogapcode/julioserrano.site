@@ -1,0 +1,22 @@
+---
+/**
+ * <EjemploGuiado titulo="…">
+ *   <Paso n="1" visible>…</Paso>
+ *   <Paso n="2" oculto pregunta="¿…?">respuesta (se revela con un botón)</Paso>
+ *   <Paso n="3" oculto respuesta="6.25" unidad="A" tolerancia="0.05">enunciado del paso</Paso>
+ * </EjemploGuiado>
+ * «Ahora tú»: ver Paso.astro para el comportamiento de cada paso.
+ */
+import SinCortes from '../site/SinCortes.astro';
+interface Props {
+  titulo: string;
+}
+const { titulo } = Astro.props;
+if (!titulo) throw new Error('<EjemploGuiado>: falta «titulo».');
+---
+<div class="mx-ejemplo mx-ejemplo--guiado">
+  <p class="mx-etq">Ahora tú</p>
+  <h3 class="mx-ejemplo-titulo"><SinCortes texto={titulo} /></h3>
+  <p class="mx-ejemplo-instr">Resuelve cada paso oculto antes de mostrarlo.</p>
+  <div class="mx-ejemplo-cuerpo"><slot /></div>
+</div>

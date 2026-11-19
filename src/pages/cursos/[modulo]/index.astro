@@ -1,0 +1,82 @@
+---
+import { render } from 'astro:content';
+import ModuleLayout from '../../../layouts/ModuleLayout.astro';
+import { mdxComponents } from '../../../components/mdx/index.ts';
+import {
+  cargarCalculadoras,
+  cargarFichas,
+  cargarModulos,
+  cargarPracticas,
+  cargarSeries,
+  cargarSimuladores,
+  type Enlace,
+  type ModuloNav,
+} from '../../../components/curso/datos.ts';
+import { MODOS_PRACTICA, minutos } from '../../../i18n/ui.ts';
+
+export async function getStaticPaths() {
+  const modulos = await cargarModulos();
+  return modulos.filter((m) => m.abierto).map((m) => ({ params: { modulo: m.slug }, props: { slug: m.slug } }));
+}
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const [modulos, practicas, fichas, series, sims, calcs] = await Promise.all([
+  cargarModulos(),
+  cargarPracticas(),
+  cargarFichas(),
+  cargarSeries(slug),
+  cargarSimuladores(),
+  cargarCalculadoras(),
+]);
+const m = modulos.find((x) => x.slug === slug) as ModuloNav;
+const codigos = new Set(m.lecciones.map((l) => l.codigo));
+
+const listaPracticas: Enlace[] = practicas
+  .filter((p) => p.entrada.data.modulo === slug)
+  .map((p) => ({
+    titulo: p.entrada.data.titulo,
+    codigo: p.entrada.data.codigo,
+    url: p.publica ? p.url : undefined,
+    detalle: `${MODOS_PRACTICA[p.entrada.data.modo] ?? p.entrada.data.modo} · ${minutos(p.entrada.data.duracionMin)}`,
+    leccionId: p.entrada.id,
+  }));
+
+const fichasModulo = new Set<string>();
+for (const l of m.lecciones) for (const f of l.entrada.data.fichas) fichasModulo.add(f);
+const listaFichas: Enlace[] = fichas
+  .filter((f) => f.entrada.data.modulo === slug || fichasModulo.has(f.entrada.data.codigo) || f.entrada.data.lecciones.some((c) => codigos.has(c)))
+  .map((f) => ({ titulo: f.entrada.data.titulo, codigo: f.entrada.data.codigo, url: f.publica ? f.url : undefined }));
+
+const listaSeries: Enlace[] = series.map((s) => ({
+  titulo: s.entrada.data.titulo,
+  codigo: `Serie ${s.entrada.data.serie}`,
+  url: s.publica ? s.url : undefined,
+  detalle: s.entrada.data.descripcion || undefined,
+}));
+const urlEjercicios = series.some((s) => s.publica) ? `/cursos/${slug}/ejercicios/` : undefined;
+
+const herramientas: Enlace[] = [
+  ...sims
+    .filter((s) => s.entrada.data.modulo === slug || s.entrada.data.lecciones.some((c) => codigos.has(c)))
+    .map((s) => ({ titulo: s.entrada.data.titulo, codigo: 'Simulador', url: s.publica ? s.url : undefined })),
+  ...calcs
+    .filter((c) => c.entrada.data.lecciones.some((x) => codigos.has(x)))
+    .map((c) => ({ titulo: c.entrada.data.titulo, codigo: 'Calculadora', url: c.publica ? c.url : undefined })),
+];
+
+const Content = m.publico ? (await render(m.entrada)).Content : undefined;
+---
+<ModuleLayout
+  modulo={m}
+  practicas={listaPracticas}
+  fichas={listaFichas}
+  series={listaSeries}
+  herramientas={herramientas}
+  urlEjercicios={urlEjercicios}
+  conCuerpo={Boolean(Content)}
+>
+  {Content && <Content components={mdxComponents} />}
+</ModuleLayout>

@@ -1,0 +1,61 @@
+---
+/**
+ * <Herramienta tipo="simulador|calculadora" id="arranque-directo" reto?="r1">tarea concreta + resultado esperado</Herramienta>
+ * Tarjeta con la tarea y un enlace a /simuladores/<id>/ o /calculadoras/<id>/ (#reto-<reto> si hay reto).
+ * Si la herramienta aún no se publica (borrador o retenida), muestra «Disponible próximamente» sin enlace.
+ * Un id que no existe en la colección rompe el build.
+ */
+import { getCollection, getEntry } from 'astro:content';
+import { calculadoraPublica } from '../../lib/content/publish.ts';
+import { urlCalculadora, urlSimulador } from '../../lib/content/ids.ts';
+
+interface Props {
+  tipo: 'simulador' | 'calculadora';
+  id: string;
+  reto?: string;
+}
+const { tipo, id, reto } = Astro.props;
+const donde = `<Herramienta tipo="${tipo}" id="${id}">`;
+if (tipo !== 'simulador' && tipo !== 'calculadora') throw new Error(`${donde}: tipo inválido; usa simulador o calculadora.`);
+if (!id) throw new Error(`${donde}: falta «id».`);
+
+let titulo: string;
+let publicada: boolean;
+let tituloReto: string | undefined;
+if (tipo === 'simulador') {
+  const e = await getEntry('simuladores', id);
+  if (!e) throw new Error(`${donde}: no existe src/content/simuladores/${id}.mdx.`);
+  titulo = e.data.titulo;
+  publicada = e.data.estado !== 'borrador';
+  tituloReto = reto ? e.data.retos.find((r) => r.id === reto)?.titulo : undefined;
+  if (reto && publicada && !tituloReto) {
+    console.warn(`${donde}: el simulador no declara el reto «${reto}» (retos: ${e.data.retos.map((r) => r.id).join(', ') || 'ninguno'}).`);
+  }
+} else {
+  const e = await getEntry('calculadoras', id);
+  if (!e) throw new Error(`${donde}: no existe src/content/calculadoras/${id}.mdx.`);
+  titulo = e.data.titulo;
+  const tablas = new Map((await getCollection('tablas')).map((t) => [t.id, { verificado: t.data.verificado }]));
+  publicada = calculadoraPublica(e, tablas);
+}
+const href = `${tipo === 'simulador' ? urlSimulador(id) : urlCalculadora(id)}${reto ? `#reto-${reto}` : ''}`;
+const nombre = tipo === 'simulador' ? 'Simulador' : 'Calculadora';
+const accion = tipo === 'simulador' ? 'Abrir el simulador' : 'Abrir la calculadora';
+---
+<div class="mx-herramienta" data-herramienta={tipo} data-herramienta-id={id} data-reto={reto}>
+  <p class="mx-herr-cab">
+    {tipo === 'simulador' ? (
+      <svg class="mx-icono" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21h8M12 17v4M6 13l3-4 3 3 3-5 3 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    ) : (
+      <svg class="mx-icono" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="4.5" y="2.5" width="15" height="19" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2" stroke="currentColor" stroke-width="2"/></svg>
+    )}
+    <span class="mx-etq">{nombre}{tituloReto ? ` · Reto: ${tituloReto}` : ''}</span>
+  </p>
+  <p class="mx-herr-titulo">{titulo}</p>
+  <div class="mx-herr-tarea"><slot /></div>
+  {publicada ? (
+    <p class="mx-acciones"><a class="btn btn-primary" href={href}>{accion}<span class="visually-hidden">: {titulo}</span></a></p>
+  ) : (
+    <p class="mx-pronto">{nombre} disponible próximamente</p>
+  )}
+</div>
