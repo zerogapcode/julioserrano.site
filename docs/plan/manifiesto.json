@@ -1,0 +1,1020 @@
+{
+ "modulos": [
+  {
+   "slug": "fundamentos",
+   "num": "01",
+   "titulo": "Fundamentos de electricidad: parámetros eléctricos"
+  },
+  {
+   "slug": "medicion",
+   "num": "02",
+   "titulo": "Medición de parámetros eléctricos y diagnóstico"
+  },
+  {
+   "slug": "instalaciones",
+   "num": "03",
+   "titulo": "Instalaciones y circuitos: esquemas, protecciones, conductores y puesta a tierra"
+  },
+  {
+   "slug": "maquinas",
+   "num": "04",
+   "titulo": "Máquinas eléctricas: motores, transformadores y generadores"
+  },
+  {
+   "slug": "control",
+   "num": "05",
+   "titulo": "Control industrial: contactores, relés, sensores y diagramas de mando"
+  },
+  {
+   "slug": "seguridad",
+   "num": "06",
+   "titulo": "Higiene y seguridad en el trabajo eléctrico"
+  }
+ ],
+ "lecciones": [
+  {
+   "codigo": "M1-L01",
+   "modulo": "fundamentos",
+   "moduloNum": "01",
+   "orden": 1,
+   "slug": "carga-corriente-tension-y-resistencia",
+   "titulo": "Carga, corriente, tensión y resistencia",
+   "carpeta": "src/content/cursos/01-fundamentos/01-carga-corriente-tension-y-resistencia",
+   "spec": "- **Obj:** Explain charge, current, voltage and resistance and their units, and tell conductors from insulators.\n- **Key:** coulomb; conventional current vs electron flow; potential difference; R = ρ·L/S and the effect of temperature; conductors, insulators and semiconductors; AC vs DC as a preview.\n- **Fig:** battery, switch and light bulb with current direction; a water analogy with its limits labelled; a conductor showing L and S.\n- **Tool:** C04 (AWG↔mm²), C01.\n- **Flags:** none (generic safety box: \"lo que daña es la corriente que atraviesa el cuerpo\", linking to M6-L01)."
+  },
+  {
+   "codigo": "M1-L02",
+   "modulo": "fundamentos",
+   "moduloNum": "01",
+   "orden": 2,
+   "slug": "ley-de-ohm-potencia-y-energia",
+   "titulo": "Ley de Ohm, potencia y energía",
+   "carpeta": "src/content/cursos/01-fundamentos/02-ley-de-ohm-potencia-y-energia",
+   "spec": "- **Obj:** Calculate V, I, R, P and energy (kWh) in resistive circuits, and estimate an appliance's consumption.\n- **Key:** V = I·R; P = V·I = I²R = V²/R; Joule effect; kWh; efficiency; nameplate ratings.\n- **Fig:** formula wheel; water heater at 120 V and 240 V; linear V–I graph.\n- **Tool:** C01.\n- **Worked example:** 1 500 W heater at 120 V gives 12,5 A and 9,6 Ω.\n- **Flags:** D if any tariff appears (use a clearly hypothetical tariff)."
+  },
+  {
+   "codigo": "M1-L03",
+   "modulo": "fundamentos",
+   "moduloNum": "01",
+   "orden": 3,
+   "slug": "circuitos-serie-paralelo-y-mixtos",
+   "titulo": "Circuitos serie, paralelo y mixtos",
+   "carpeta": "src/content/cursos/01-fundamentos/03-circuitos-serie-paralelo-y-mixtos",
+   "spec": "- **Obj:** Calculate equivalent R, currents and voltages in series, parallel and mixed circuits.\n- **Key:** equivalent resistance; voltage divider; current divider; household loads in parallel; contacts in series = Y (AND), contacts in parallel = O (OR), previewing control logic.\n- **Fig:** series, parallel and mixed circuits with values; push buttons as AND/OR logic.\n- **Tool:** C02.\n- **Flags:** none."
+  },
+  {
+   "codigo": "M1-L04",
+   "modulo": "fundamentos",
+   "moduloNum": "01",
+   "orden": 4,
+   "slug": "leyes-de-kirchhoff-y-deteccion-de-fallas",
+   "titulo": "Leyes de Kirchhoff aplicadas a la detección de fallas",
+   "carpeta": "src/content/cursos/01-fundamentos/04-leyes-de-kirchhoff-y-deteccion-de-fallas",
+   "spec": "- **Obj:** Use Kirchhoff's current and voltage laws to predict voltmeter readings in healthy circuits and circuits with an open contact.\n- **Key:** node, loop, the two laws; \"un contacto abierto tiene toda la tensión entre sus bornes\"; open circuit vs short circuit.\n- **Fig:** node currents; loop voltage drops; a simplified control rung with one open contact and the voltmeter reading at each point.\n- **Tool:** SIM-01 in \"potencial\" display mode.\n- **Flags:** none. This lesson is the foundation for troubleshooting in M5."
+  },
+  {
+   "codigo": "M1-L05",
+   "modulo": "fundamentos",
+   "moduloNum": "01",
+   "orden": 5,
+   "slug": "magnetismo-y-electromagnetismo",
+   "titulo": "Magnetismo, electromagnetismo e inducción",
+   "carpeta": "src/content/cursos/01-fundamentos/05-magnetismo-y-electromagnetismo",
+   "spec": "- **Obj:** Describe the field of a current, the electromagnet and induction, and recognise them in contactors, transformers and motors.\n- **Key:** flux; electromagnet; force on a conductor; Faraday and Lenz; right-hand rule; eddy currents and laminations.\n- **Fig:** field lines around a wire and a coil; a contactor electromagnet (core, armature, shading ring); a rotating loop producing a sine wave.\n- **Tool:** none.\n- **Flags:** none."
+  },
+  {
+   "codigo": "M1-L06",
+   "modulo": "fundamentos",
+   "moduloNum": "01",
+   "orden": 6,
+   "slug": "corriente-alterna-senoidal",
+   "titulo": "Corriente alterna: onda senoidal, frecuencia y valor eficaz",
+   "carpeta": "src/content/cursos/01-fundamentos/06-corriente-alterna-senoidal",
+   "spec": "- **Obj:** Read a sine wave and calculate peak, peak-to-peak, RMS, period and frequency for the 60 Hz grid.\n- **Key:** cycle; T and f; V_rms = V_p/√2; phase angle; true-RMS meters (preview of M2).\n- **Fig:** 120 V rms sine with V_p ≈ 170 V and T = 16,7 ms; two phase-shifted waves; rotating phasor drawn alongside its wave.\n- **Tool:** none.\n- **Flags:** D/baja (60 Hz)."
+  },
+  {
+   "codigo": "M1-L07",
+   "modulo": "fundamentos",
+   "moduloNum": "01",
+   "orden": 7,
+   "slug": "resistencia-inductancia-capacitancia-e-impedancia",
+   "titulo": "R, L y C en corriente alterna: reactancia e impedancia",
+   "carpeta": "src/content/cursos/01-fundamentos/07-resistencia-inductancia-capacitancia-e-impedancia",
+   "spec": "- **Obj:** Calculate X_L, X_C and Z, and explain the phase shift in each case.\n- **Key:** X_L = 2πfL; X_C = 1/(2πfC); Z = √(R² + X²); φ; lagging vs leading loads.\n- **Fig:** R, L and C phasors; impedance triangle; RL series model of a contactor coil.\n- **Tool:** C01 in AC mode.\n- **Flags:** none."
+  },
+  {
+   "codigo": "M1-L08",
+   "modulo": "fundamentos",
+   "moduloNum": "01",
+   "orden": 8,
+   "slug": "potencia-en-ca-y-factor-de-potencia",
+   "titulo": "Potencia activa, reactiva y aparente: el triángulo de potencias",
+   "carpeta": "src/content/cursos/01-fundamentos/08-potencia-en-ca-y-factor-de-potencia",
+   "spec": "- **Obj:** Calculate P, Q, S and power factor, and explain why a low power factor raises current and losses.\n- **Key:** W, VAR, VA; FP = P/S (equal to cos φ only for sinusoidal waveforms); capacitor correction; low-PF penalties.\n- **Fig:** power triangle; the same P at FP 0,70 and 0,95 with the resulting currents; motor with a capacitor bank.\n- **Tool:** C03.\n- **Flags:** D (whether and how CORPOELEC penalises low PF must be verified)."
+  },
+  {
+   "codigo": "M1-L09",
+   "modulo": "fundamentos",
+   "moduloNum": "01",
+   "orden": 9,
+   "slug": "sistemas-trifasicos-y-tensiones-en-venezuela",
+   "titulo": "Sistemas trifásicos y tensiones normalizadas en Venezuela",
+   "carpeta": "src/content/cursos/01-fundamentos/09-sistemas-trifasicos-y-tensiones-en-venezuela",
+   "spec": "- **Obj:** Relate line and phase quantities in Y and Δ, calculate three-phase power, and identify the 120/240 V, 208Y/120 V and 480Y/277 V systems.\n- **Key:** phase sequence; V_L = √3·V_F; I_L = √3·I_F; P = √3·V_L·I_L·FP; 13,8 kV and 34,5 kV distribution; phase names L1-L2-L3 (= R-S-T = A-B-C).\n- **Fig:** three sines 120° apart; Y and Δ with labels; 120/240 V secondary with L-N and L-L voltages; 208Y/120 and 480Y/277 V secondaries with the voltages a meter should read.\n- **Tool:** C01 (three-phase), ficha F02.\n- **Worked example:** 480 V, 40 A, FP 0,85 gives 28,3 kW.\n- **Flags:** D/media."
+  },
+  {
+   "codigo": "M2-L01",
+   "modulo": "medicion",
+   "moduloNum": "02",
+   "orden": 1,
+   "slug": "seguridad-en-la-medicion-categorias-cat",
+   "titulo": "Seguridad en la medición: categorías CAT y prueba vivo–muerto–vivo",
+   "carpeta": "src/content/cursos/02-medicion/01-seguridad-en-la-medicion-categorias-cat",
+   "spec": "- **Obj:** Choose an instrument with the right measurement category and voltage, and check it before and after every measurement.\n- **Key:** IEC 61010-1 CAT II/III/IV; transients; probe guards and caps; HRC fuses; live–dead–live test; dedicated voltage tester vs multimeter; limits of non-contact detectors.\n- **Fig:** CAT zones in a plant from the service entrance to the outlet; anatomy of a meter and its leads; the live–dead–live sequence.\n- **Tool:** ficha F12.\n- **Flags:** S/alta, N."
+  },
+  {
+   "codigo": "M2-L02",
+   "modulo": "medicion",
+   "moduloNum": "02",
+   "orden": 2,
+   "slug": "multimetro-tension-corriente-resistencia-y-continuidad",
+   "titulo": "El multímetro: tensión, corriente, resistencia y continuidad",
+   "carpeta": "src/content/cursos/02-medicion/02-multimetro-tension-corriente-resistencia-y-continuidad",
+   "spec": "- **Obj:** Connect a multimeter correctly for V (parallel), I (series), Ω and continuity, and avoid the errors that cause accidents.\n- **Key:** jacks and ranges; true-RMS vs average-responding; ghost voltages and LoZ mode; diode test; Ω only on de-energised circuits; testing a contactor coil.\n- **Fig:** the three connections; the error of leads in the A jack across a voltage source (a short circuit); a distorted wave read by TRMS and average-responding meters.\n- **Tool:** SIM-05 virtual multimeter.\n- **Flags:** S."
+  },
+  {
+   "codigo": "M2-L03",
+   "modulo": "medicion",
+   "moduloNum": "02",
+   "orden": 3,
+   "slug": "pinza-amperimetrica-secuencia-de-fases-y-desbalance",
+   "titulo": "Pinza amperimétrica, secuencia de fases y desbalance",
+   "carpeta": "src/content/cursos/02-medicion/03-pinza-amperimetrica-secuencia-de-fases-y-desbalance",
+   "spec": "- **Obj:** Measure running and inrush current, check phase sequence, and calculate voltage and current unbalance.\n- **Key:** clamp principle (CT or Hall); clamp a single conductor; inrush; leakage clamp; phase-rotation meter; % unbalance (NEMA MG-1 definition) and motor derating; neutral current.\n- **Fig:** correct vs incorrect clamping; measuring the three motor currents; phase-rotation tester on motor terminals.\n- **Tool:** C14.\n- **Flags:** S, T (derating curve), N."
+  },
+  {
+   "codigo": "M2-L04",
+   "modulo": "medicion",
+   "moduloNum": "02",
+   "orden": 4,
+   "slug": "medicion-de-potencia-energia-y-factor-de-potencia",
+   "titulo": "Potencia, energía y factor de potencia: vatímetro, medidor y analizador de redes",
+   "carpeta": "src/content/cursos/02-medicion/04-medicion-de-potencia-energia-y-factor-de-potencia",
+   "spec": "- **Obj:** Measure P, Q, S, power factor and energy, read an energy meter, and connect a power analyzer with clamps.\n- **Key:** wattmeter coils; two-wattmeter method (concept); kWh and demand; CT ratio (for example 200/5); clamp arrow towards the load; trend logging.\n- **Fig:** single-phase wattmeter; analyzer on a 3-phase 4-wire system; CT with a warning callout.\n- **Tool:** C03.\n- **Flags:** S/alta (never open a CT secondary under load), D (CORPOELEC meters)."
+  },
+  {
+   "codigo": "M2-L05",
+   "modulo": "medicion",
+   "moduloNum": "02",
+   "orden": 5,
+   "slug": "resistencia-de-aislamiento-con-megohmetro",
+   "titulo": "Resistencia de aislamiento con megóhmetro",
+   "carpeta": "src/content/cursos/02-medicion/05-resistencia-de-aislamiento-con-megohmetro",
+   "spec": "- **Obj:** Run and interpret a spot insulation test and a polarization index (PI) test on motors and cables, safely.\n- **Key:** test voltage set by the equipment's rated voltage; 1-minute reading; PI = R10/R1; dielectric absorption ratio (DAR); temperature correction; discharge afterwards; trending; disconnect VFDs and electronics first.\n- **Fig:** megger from winding to frame; R vs time for healthy and wet insulation; conductor-to-conductor test on a cable.\n- **Tool:** C10.\n- **Flags:** S/alta, T (IEEE 43 values)."
+  },
+  {
+   "codigo": "M2-L06",
+   "modulo": "medicion",
+   "moduloNum": "02",
+   "orden": 6,
+   "slug": "medicion-de-resistencia-de-puesta-a-tierra",
+   "titulo": "Medición de la resistencia de puesta a tierra",
+   "carpeta": "src/content/cursos/02-medicion/06-medicion-de-resistencia-de-puesta-a-tierra",
+   "spec": "- **Obj:** Measure an electrode by fall of potential and by clamp-on tester, and judge the result against the CEN.\n- **Key:** earth tester; 3-point method and the 62 % rule; the plateau; clamp-on limits (needs a multi-grounded loop); Wenner method (intro); CEN Sección 250.56 (25 Ω, supplementary electrode); dry vs rainy season.\n- **Fig:** E–P–C layout with distances; R vs distance curve; clamp-on in a multi-grounded system.\n- **Note:** self-contained, with a forward link to M3-L09.\n- **Flags:** N, T, S."
+  },
+  {
+   "codigo": "M2-L07",
+   "modulo": "medicion",
+   "moduloNum": "02",
+   "orden": 7,
+   "slug": "termografia-infrarroja-en-mantenimiento",
+   "titulo": "Termografía infrarroja para mantenimiento predictivo",
+   "carpeta": "src/content/cursos/02-medicion/07-termografia-infrarroja-en-mantenimiento",
+   "spec": "- **Obj:** Plan a basic IR survey of panels and motors and classify temperature differences by severity.\n- **Key:** emissivity; reflected temperature; minimum load; ΔT between similar components and ΔT over ambient; NETA severity criteria; IR windows; arc-flash risk when opening panels.\n- **Fig:** schematic thermogram of a loose lug; severity table (from the data file); inspection route.\n- **Flags:** S/alta, T."
+  },
+  {
+   "codigo": "M2-L08",
+   "modulo": "medicion",
+   "moduloNum": "02",
+   "orden": 8,
+   "slug": "calidad-de-energia-fluctuaciones-y-armonicos",
+   "titulo": "Calidad de energía: fluctuaciones de tensión, desbalance y armónicos",
+   "carpeta": "src/content/cursos/02-medicion/08-calidad-de-energia-fluctuaciones-y-armonicos",
+   "spec": "- **Obj:** Identify sags, swells, transients, interruptions, unbalance and harmonics, their effects, and the protections used in Venezuela.\n- **Key:** THD; non-linear loads (VFDs, LEDs, UPS); triplen harmonics in the neutral; \"protectores de voltaje\"; supervision relays; reactors and filters; IEEE 519 (mention); FP vs displacement cos φ when harmonics are present.\n- **Fig:** sag, swell, interruption and distortion waveforms; third-harmonic currents adding in the neutral; where to install a protector or supervision relay.\n- **Tool:** SIM-06.\n- **Flags:** D, T, F."
+  },
+  {
+   "codigo": "M3-L01",
+   "modulo": "instalaciones",
+   "moduloNum": "03",
+   "orden": 1,
+   "slug": "codigo-electrico-nacional-como-leerlo",
+   "titulo": "El Código Eléctrico Nacional (CEN) y la normativa venezolana",
+   "carpeta": "src/content/cursos/03-instalaciones/01-codigo-electrico-nacional-como-leerlo",
+   "spec": "- **Obj:** Find requirements in FONDONORMA 200:2009 and tell mandatory text, exceptions and informational notes apart.\n- **Key:** relation to NFPA 70; chapters, sections, parts, tables, Chapter 9; \"debe\" vs Nota; how to cite (\"CEN, Sección 240.4(D)\"); NTF 398, 391, 599 and NVF 734; authority having jurisdiction; projects signed by engineers registered with the Colegio de Ingenieros de Venezuela (CIV).\n- **Fig:** map of CEN chapters; anatomy of a section with an exception and a note; how the norms relate.\n- **Flags:** N/alta, D, L."
+  },
+  {
+   "codigo": "M3-L02",
+   "modulo": "instalaciones",
+   "moduloNum": "03",
+   "orden": 2,
+   "slug": "esquemas-unifilares-planos-y-simbologia",
+   "titulo": "Esquemas unifilares, multifilares y planos: simbología NTF 398",
+   "carpeta": "src/content/cursos/03-instalaciones/02-esquemas-unifilares-planos-y-simbologia",
+   "spec": "- **Obj:** Read and draw the one-line diagram and plan of a small installation, including its load schedule.\n- **Key:** one-line vs multi-line vs functional; floor plan and legend; NTF 398 symbols; NTF 391 for power one-lines; load schedule and phase balancing; branch circuits (210) vs feeders (215).\n- **Fig:** one-line of a small workshop (service → meter → main panel → subpanel → circuits); multi-line of one circuit; floor plan with symbols; load schedule.\n- **Tool:** ficha F05.\n- **Flags:** N (symbols must be checked against NTF 398), D."
+  },
+  {
+   "codigo": "M3-L03",
+   "modulo": "instalaciones",
+   "moduloNum": "03",
+   "orden": 3,
+   "slug": "acometida-medicion-y-tableros",
+   "titulo": "Del transformador al tablero: acometida, medición y tableros",
+   "carpeta": "src/content/cursos/03-instalaciones/03-acometida-medicion-y-tableros",
+   "spec": "- **Obj:** Identify the parts of a service entrance and a panelboard, and check the basics: working space, labelling and connections.\n- **Key:** pole transformer; overhead and underground service; meter; main disconnect; panelboards (408); phase, neutral and ground bars; circuit directory; working space (110.26); IP/NEMA ratings; tightening torque; EV-charger sidebar (625).\n- **Fig:** pole → meter → panel; panel interior; working-space clearance.\n- **Flags:** N, T, D, S."
+  },
+  {
+   "codigo": "M3-L04",
+   "modulo": "instalaciones",
+   "moduloNum": "03",
+   "orden": 4,
+   "slug": "conductores-calibres-aislamientos-y-ampacidad",
+   "titulo": "Conductores: calibres, aislamientos y ampacidad",
+   "carpeta": "src/content/cursos/03-instalaciones/04-conductores-calibres-aislamientos-y-ampacidad",
+   "spec": "- **Obj:** Size a copper conductor from Tabla 310.16, the termination temperature rating and the ambient and grouping corrections.\n- **Key:** AWG/kcmil ↔ mm²; Cu vs Al; THW, THHN/THWN-2, TTU, XHHW insulations; 60/75/90 °C columns; 110.14(C); ambient correction (hot Venezuelan climate); more than three current-carrying conductors; 240.4(D).\n- **Fig:** AWG sizes to scale; selection flowchart; THHN cross-section.\n- **Tool:** C09, C04.\n- **Flags:** N + T/alta."
+  },
+  {
+   "codigo": "M3-L05",
+   "modulo": "instalaciones",
+   "moduloNum": "03",
+   "orden": 5,
+   "slug": "caida-de-tension-y-seleccion-de-calibre",
+   "titulo": "Caída de tensión y selección del calibre",
+   "carpeta": "src/content/cursos/03-instalaciones/05-caida-de-tension-y-seleccion-de-calibre",
+   "spec": "- **Obj:** Calculate single- and three-phase voltage drop and upsize the conductor when it exceeds the CEN's recommendations.\n- **Key:** Chapter 9 Tablas 8 and 9; one-way length; 3 % and 5 % (210.19(A) Nota 4 and 215.2 Nota 2, which are informational, so writers must say \"recomienda\"); motor torque ∝ V²; long rural runs.\n- **Fig:** drop distributed along a circuit; % drop vs length by size; motor at the end of a long line.\n- **Tool:** C06.\n- **Flags:** N + T/alta."
+  },
+  {
+   "codigo": "M3-L06",
+   "modulo": "instalaciones",
+   "moduloNum": "03",
+   "orden": 6,
+   "slug": "canalizaciones-cajas-y-llenado",
+   "titulo": "Canalizaciones, cajas y porcentaje de llenado",
+   "carpeta": "src/content/cursos/03-instalaciones/06-canalizaciones-cajas-y-llenado",
+   "spec": "- **Obj:** Choose a raceway for the environment and check fill and bends.\n- **Key:** EMT (358), IMC (342), RMC (344), PVC (352), flexible conduit; cable trays (392); boxes (314); 40 % fill (Chapter 9 Tabla 1); trade sizes in inches with metric designators; 360° between pull points; metal raceway as ground path; damp and corrosive locations.\n- **Fig:** raceway types; fill cross-section; run with bends and a pull box.\n- **Tool:** C12.\n- **Flags:** N + T."
+  },
+  {
+   "codigo": "M3-L07",
+   "modulo": "instalaciones",
+   "moduloNum": "03",
+   "orden": 7,
+   "slug": "proteccion-contra-sobrecorriente",
+   "titulo": "Protección contra sobrecorriente: fusibles e interruptores automáticos",
+   "carpeta": "src/content/cursos/03-instalaciones/07-proteccion-contra-sobrecorriente",
+   "spec": "- **Obj:** Tell overload from short circuit, read time-current curves, and select a breaker or fuse by rating and interrupting capacity.\n- **Key:** thermal and magnetic trip; IEC B/C/D curves vs NEMA breakers; gG/aM and RK5/J fuses; interrupting rating (110.9); standard sizes (240.6(A)); conductor protection (240.4); selectivity concept; counterfeit and recycled breakers (local safety box).\n- **Fig:** time-current curve with zones; breaker cutaway; upstream and downstream coordination.\n- **Flags:** N + T/alta, S, D."
+  },
+  {
+   "codigo": "M3-L08",
+   "modulo": "instalaciones",
+   "moduloNum": "03",
+   "orden": 8,
+   "slug": "diferenciales-sobretensiones-y-protectores-de-voltaje",
+   "titulo": "Protección diferencial, sobretensiones y protectores de voltaje",
+   "carpeta": "src/content/cursos/03-instalaciones/08-diferenciales-sobretensiones-y-protectores-de-voltaje",
+   "spec": "- **Obj:** Explain how GFCIs protect people and how SPDs and voltage protectors protect equipment, and where the CEN requires them.\n- **Key:** residual current; GFCI (Class A) vs IEC 30 mA RCDs; TEST button; 210.8 locations; AFCI (mention); SPDs (Sección 285) in cascade; lightning protection, NTF 599 / IEC 62305 (intro); voltage protectors with reconnection delay.\n- **Fig:** toroid principle; SPD cascade; voltage protector timing.\n- **Flags:** N + T + S + D."
+  },
+  {
+   "codigo": "M3-L09",
+   "modulo": "instalaciones",
+   "moduloNum": "03",
+   "orden": 9,
+   "slug": "puesta-a-tierra-y-union-equipotencial",
+   "titulo": "Puesta a tierra y unión equipotencial",
+   "carpeta": "src/content/cursos/03-instalaciones/09-puesta-a-tierra-y-union-equipotencial",
+   "spec": "- **Obj:** Tell the grounded conductor, the equipment grounding conductor (EGC) and the grounding electrode conductor (GEC) apart, and check that the neutral–ground bond exists only where it should.\n- **Key:** electrode system (250.50/52); GEC (Tabla 250.66); EGC (Tabla 250.122); main bonding jumper; bond only at the service and at separately derived systems; colours (200.6, 250.119); fault-current return path; touch voltage; common errors (neutral bonded in a subpanel, ground rod used as the only return path).\n- **Fig:** service grounding layout; fault path with and without an EGC; subpanel with separate bars.\n- **Flags:** N + T + S/alta."
+  },
+  {
+   "codigo": "M4-L01",
+   "modulo": "maquinas",
+   "moduloNum": "04",
+   "orden": 1,
+   "slug": "transformador-monofasico-principio-y-placa",
+   "titulo": "El transformador: principio, relación de transformación y placa",
+   "carpeta": "src/content/cursos/04-maquinas/01-transformador-monofasico-principio-y-placa",
+   "spec": "- **Obj:** Calculate the turns ratio and currents of a single-phase transformer and read its nameplate.\n- **Key:** a = N1/N2 = V1/V2 = I2/I1; kVA; iron and copper losses; efficiency; additive vs subtractive polarity; %Z and short-circuit current.\n- **Fig:** core with windings; pole-transformer nameplate; polarity test.\n- **Tool:** C08.\n- **Worked example:** 25 kVA, 13 800/240 V gives 1,81 A and 104,2 A.\n- **Flags:** D (how CORPOELEC connects pole transformers), F."
+  },
+  {
+   "codigo": "M4-L02",
+   "modulo": "maquinas",
+   "moduloNum": "04",
+   "orden": 2,
+   "slug": "transformadores-trifasicos-de-control-y-proteccion",
+   "titulo": "Transformadores trifásicos y de control: conexiones y protección",
+   "carpeta": "src/content/cursos/04-maquinas/02-transformadores-trifasicos-de-control-y-proteccion",
+   "spec": "- **Obj:** Recognise Δ–Y, Y–Y, Δ–Δ and open-delta connections, size a control transformer, and apply the limits of Sección 450.\n- **Key:** banks of three single-phase units; 30° shift in Δ–Y; open delta (57,7 %); control-transformer sealed and inrush VA; autotransformer and buck-boost; Tabla 450.3(B); PCB/askarel in old transformers.\n- **Fig:** connections with phasors; pole-mounted bank; 480/120 V control transformer with fuses inside a starter.\n- **Tool:** C08.\n- **Flags:** N + T + D + S."
+  },
+  {
+   "codigo": "M4-L03",
+   "modulo": "maquinas",
+   "moduloNum": "04",
+   "orden": 3,
+   "slug": "motor-de-induccion-trifasico",
+   "titulo": "Motor de inducción trifásico: campo giratorio, deslizamiento y par",
+   "carpeta": "src/content/cursos/04-maquinas/03-motor-de-induccion-trifasico",
+   "spec": "- **Obj:** Explain how the squirrel-cage motor works and calculate synchronous speed and slip.\n- **Key:** stator; squirrel-cage and wound rotors; rotating field; n_s = 120·f/P (P = number of poles; writers must flag the IEC form 60·f/p, where p = pole pairs); slip; torque–speed curve; starting current 6–8·I_n; reversing by swapping two phases; NEMA design letters.\n- **Fig:** exploded TEFC motor; rotating field at four instants; torque and current vs speed.\n- **Tool:** C04.\n- **Worked example:** 4 poles at 60 Hz, 1 750 rpm gives s = 2,8 %.\n- **Flags:** F/baja."
+  },
+  {
+   "codigo": "M4-L04",
+   "modulo": "maquinas",
+   "moduloNum": "04",
+   "orden": 4,
+   "slug": "placa-de-datos-y-conexiones-del-motor",
+   "titulo": "Placa de datos y conexiones del motor: 6, 9 y 12 puntas",
+   "carpeta": "src/content/cursos/04-maquinas/04-placa-de-datos-y-conexiones-del-motor",
+   "spec": "- **Obj:** Read NEMA and IEC nameplates and connect a motor in Y or Δ and at low or high voltage.\n- **Key:** HP/kW, FLA, service factor (FS), kVA code letter, design letter, insulation class, ambient, duty S1, IP/enclosure, frame; U1–W2 vs T1–T12; 6-lead Y/Δ; 9-lead 230/460 V; 12-lead; why a 9-lead NEMA motor cannot be star-delta started; identifying unmarked leads by continuity.\n- **Fig:** annotated NEMA and IEC nameplates; 6-lead terminal box with Y and Δ links; 9-lead connection table and diagram.\n- **Tool:** ficha F10.\n- **Practice:** P07.\n- **Flags:** F + T + N."
+  },
+  {
+   "codigo": "M4-L05",
+   "modulo": "maquinas",
+   "moduloNum": "04",
+   "orden": 5,
+   "slug": "seleccion-y-proteccion-de-motores-seccion-430",
+   "titulo": "Selección y protección de motores según la Sección 430 del CEN",
+   "carpeta": "src/content/cursos/04-maquinas/05-seleccion-y-proteccion-de-motores-seccion-430",
+   "spec": "- **Obj:** Size the conductors, overload protection, short-circuit/ground-fault protection and disconnect for a motor circuit.\n- **Key:**\n  - use the table current, not the nameplate current, for conductors and short-circuit protection (430.6(A)); 430.248 and 430.250 tables;\n  - conductors at 125 % (430.22);\n  - overload at 115 % or 125 % of the nameplate current (430.32);\n  - short-circuit device from Tabla 430.52;\n  - disconnect at 115 % (430.110);\n  - motor protective circuit breaker (guardamotor);\n  - EGC from 250.122, which never needs to be larger than the circuit conductors.\n- **Fig:** motor branch circuit broken into its parts; calculation flow; combination starter.\n- **Tool:** C05.\n- **Worked example:** 10 HP, 460 V. **Guided example:** 5 HP, 208 V. All values must come from the data files.\n- **Flags:** N + T/alta."
+  },
+  {
+   "codigo": "M4-L06",
+   "modulo": "maquinas",
+   "moduloNum": "04",
+   "orden": 6,
+   "slug": "eficiencia-de-motores-clases-ie-y-rebobinado",
+   "titulo": "Eficiencia de motores: clases IE, ahorro de energía y rebobinado",
+   "carpeta": "src/content/cursos/04-maquinas/06-eficiencia-de-motores-clases-ie-y-rebobinado",
+   "spec": "- **Obj:** Compare classes IE1–IE4, estimate the annual savings of a replacement, and decide between rewinding and replacing.\n- **Key:** loss categories; IEC 60034-30-1; NEMA Premium ≈ IE3; efficiency vs load; oversizing; how rewinding affects efficiency (local practice); life-cycle cost.\n- **Fig:** loss Sankey diagram; efficiency vs % load; rewind-or-replace decision tree.\n- **Tool:** C13.\n- **Flags:** N + T + D."
+  },
+  {
+   "codigo": "M4-L07",
+   "modulo": "maquinas",
+   "moduloNum": "04",
+   "orden": 7,
+   "slug": "motores-monofasicos",
+   "titulo": "Motores monofásicos: fase partida, capacitor y aplicaciones",
+   "carpeta": "src/content/cursos/04-maquinas/07-motores-monofasicos",
+   "spec": "- **Obj:** Identify single-phase motor types, connect their windings and capacitors, and reverse them.\n- **Key:** main and auxiliary windings; centrifugal switch; start capacitor vs permanent-split capacitor (PSC); pumps and compressors; capacitor testing after discharge; built-in thermal protector.\n- **Fig:** split-phase; capacitor-start; PSC; reversing terminal board.\n- **Flags:** S (capacitor discharge), F."
+  },
+  {
+   "codigo": "M4-L08",
+   "modulo": "maquinas",
+   "moduloNum": "04",
+   "orden": 8,
+   "slug": "generadores-sincronos-y-plantas-electricas",
+   "titulo": "Generadores: alternador síncrono y plantas eléctricas",
+   "carpeta": "src/content/cursos/04-maquinas/08-generadores-sincronos-y-plantas-electricas",
+   "spec": "- **Obj:** Explain the alternator and the \"planta eléctrica\", and estimate generator size taking motor starting into account.\n- **Key:** excitation and automatic voltage regulator (AVR); f = P·n/120; governor; prime vs standby rating; transient dip on motor starting; code letters (Tabla 430.7(B)); Sección 445; carbon monoxide, fuel and siting.\n- **Fig:** alternator section; block diagram of engine, alternator, AVR and controller; voltage dip when a motor starts.\n- **Tool:** C11.\n- **Flags:** N + T + S + D."
+  },
+  {
+   "codigo": "M4-L09",
+   "modulo": "maquinas",
+   "moduloNum": "04",
+   "orden": 9,
+   "slug": "transferencia-ups-y-sistemas-fotovoltaicos",
+   "titulo": "Energía de respaldo: transferencia, UPS y sistemas fotovoltaicos con baterías",
+   "carpeta": "src/content/cursos/04-maquinas/09-transferencia-ups-y-sistemas-fotovoltaicos",
+   "spec": "- **Obj:** Describe safe connection of a backup source through a transfer switch, and compare generator, UPS and PV with storage.\n- **Key:** backfeed danger to linemen; manual and automatic transfer; 3- vs 4-pole transfer and separately derived systems; Secciones 700, 701 and 702; offline, line-interactive and online UPS; PV module, string, and grid-tie, off-grid and hybrid inverters; lead-acid vs LiFePO4; Sección 690 (the CEN 2009 text predates current technology, so writers must say so); DC hazards.\n- **Fig:** one-line with a transfer switch; backfeed illustration; hybrid PV + battery + grid + generator one-line.\n- **Tool:** C11.\n- **Flags:** N + S/alta + D + T."
+  },
+  {
+   "codigo": "M5-L01",
+   "modulo": "control",
+   "moduloNum": "05",
+   "orden": 1,
+   "slug": "esquemas-de-mando-simbologia-iec-y-elementos-de-mando",
+   "titulo": "Esquemas de mando y potencia: simbología IEC 60617, pulsadores y señalización",
+   "carpeta": "src/content/cursos/05-control/01-esquemas-de-mando-simbologia-iec-y-elementos-de-mando",
+   "spec": "- **Obj:** Read and draw power and control diagrams with IEC 60617 symbols, designations, terminal numbering and cross-references, and identify push buttons, selectors and pilot lights with their standard colours.\n- **Key:** power vs control circuits; developed diagram with numbered rungs (\"vías\"); device letter codes; terminal function digits; contact mirror under each coil; wire numbers; NO/NC contacts, mushroom E-stop, selectors, pilot lights; IEC 60204-1 colours; ANSI/NEMA equivalents; sidebar on IEC 81346-2:2019 letter codes (-Q, -P, -B).\n- **Fig:** symbol sheet; fully labelled DOL power and control diagrams; contact mirror; colour table.\n- **Tool:** SIM-01; fichas F03, F04, F06.\n- **Flags:** N, plus owner decision D1."
+  },
+  {
+   "codigo": "M5-L02",
+   "modulo": "control",
+   "moduloNum": "05",
+   "orden": 2,
+   "slug": "contactores-reles-y-temporizadores",
+   "titulo": "Contactores, relés auxiliares y temporizadores",
+   "carpeta": "src/content/cursos/05-control/02-contactores-reles-y-temporizadores",
+   "spec": "- **Obj:** Explain how a contactor works, select it by utilization category and coil voltage, and use on-delay and off-delay timers.\n- **Key:** electromagnet and shading ring; main and auxiliary contacts; AC-1/AC-3/AC-4 (IEC 60947-4-1); rated operational current and power; coil voltages (24 V DC, 120 V AC, 220/240 V AC); mechanical and electrical life; auxiliary blocks; control and interface relays; on-delay, off-delay, star-delta and multifunction timers (15-16 and 15-18); timing diagrams; coil test.\n- **Fig:** contactor cutaway; symbol with terminals; timing diagrams; a generic selection table.\n- **Tool:** SIM-01.\n- **Flags:** F + N."
+  },
+  {
+   "codigo": "M5-L03",
+   "modulo": "control",
+   "moduloNum": "05",
+   "orden": 3,
+   "slug": "proteccion-y-supervision-del-motor",
+   "titulo": "Protección del motor: relé térmico, guardamotor y relés de supervisión de red",
+   "carpeta": "src/content/cursos/05-control/03-proteccion-y-supervision-del-motor",
+   "spec": "- **Obj:** Set an overload relay, choose between a thermal relay, a guardamotor and an electronic relay, and apply phase and voltage monitoring relays against grid faults.\n- **Key:** bimetal; trip class 10/20/30; setting from nameplate current; manual vs automatic reset (danger of automatic); guardamotor; PTC thermistor relay; monitoring relay for phase loss, phase sequence, under- and overvoltage and asymmetry; restart delay after outages; contacts 11-12/11-14.\n- **Fig:** class 10 and 20 trip curves; monitoring relay in the control circuit; guardamotor + contactor.\n- **Tool:** SIM-01 (phase-loss fault), C05.\n- **Flags:** N (430.32), F, D."
+  },
+  {
+   "codigo": "M5-L04",
+   "modulo": "control",
+   "moduloNum": "05",
+   "orden": 4,
+   "slug": "arranque-directo-con-retencion",
+   "titulo": "Arranque directo con retención y mando desde varios puntos",
+   "carpeta": "src/content/cursos/05-control/04-arranque-directo-con-retencion",
+   "spec": "- **Obj:** Analyse, wire in the simulator and verify DOL with seal-in, and explain why 3-wire control prevents automatic restart after an outage.\n- **Key:** seal-in through 13-14; 2-wire vs 3-wire control; no-voltage release; stop has priority; multiple stations (stops in series, starts in parallel); jog; signalling.\n- **Fig:** DOL power; DOL control; 2-wire vs 3-wire; two-station control.\n- **Tool:** SIM-01 (challenges R1–R5); ficha F11.\n- **Practices:** P10, P11.\n- **Spaced retrieval:** M1-L03, M1-L05, M5-L02.\n- **Flags:** S/baja."
+  },
+  {
+   "codigo": "M5-L05",
+   "modulo": "control",
+   "moduloNum": "05",
+   "orden": 5,
+   "slug": "inversion-de-giro-con-enclavamientos",
+   "titulo": "Inversión de giro con enclavamiento eléctrico y mecánico",
+   "carpeta": "src/content/cursos/05-control/05-inversion-de-giro-con-enclavamientos",
+   "spec": "- **Obj:** Explain and verify a reversing starter with electrical, push-button and mechanical interlocks, and limit travel with limit switches.\n- **Key:** swapping L1 and L3; the short circuit if both contactors close; interlock through 21-22; mechanical interlock; push-button interlock; reversing through stop vs direct reversal (plugging); limit switches on gates and hoists.\n- **Fig:** K1/K2 power circuit; control with all three interlocks; gate with limit switches.\n- **Tool:** SIM-03.\n- **Practice:** P12.\n- **Flags:** S, F."
+  },
+  {
+   "codigo": "M5-L06",
+   "modulo": "control",
+   "moduloNum": "05",
+   "orden": 6,
+   "slug": "arranque-estrella-triangulo",
+   "titulo": "Arranque estrella–triángulo: secuencia, temporizador y ajuste del térmico",
+   "carpeta": "src/content/cursos/05-control/06-arranque-estrella-triangulo",
+   "spec": "- **Obj:** Explain the current and torque reduction, check that the motor is suitable, set the timer and overload, and follow the contactor sequence.\n- **Key:** about one-third current and torque in star; 6- or 12-lead motor whose Δ voltage equals the network voltage; K1 line, K2 star, K3 delta, K4 timer; about 50 ms changeover pause; K2/K3 interlock; overload at 0,58·I_n when placed in the winding phases; open-transition current spike.\n- **Fig:** power; control; current and torque curves for Y, Δ and DOL; terminal box with links removed.\n- **Tool:** SIM-04, C07.\n- **Practice:** P13.\n- **Flags:** F + N."
+  },
+  {
+   "codigo": "M5-L07",
+   "modulo": "control",
+   "moduloNum": "05",
+   "orden": 7,
+   "slug": "sensores-industriales-y-control-de-nivel",
+   "titulo": "Sensores industriales y control de nivel de bombas",
+   "carpeta": "src/content/cursos/05-control/07-sensores-industriales-y-control-de-nivel",
+   "spec": "- **Obj:** Select and wire discrete sensors and design pump level control.\n- **Key:** dry contact vs electronic sensor; 2-, 3- and 4-wire; PNP (sourcing) vs NPN (sinking); BN/BU/BK colours (IEC 60947-5-2); sensing distance; hydropneumatic-system pressure switch; float switch; electrode level relay; dry-run protection; low tank and high tank; IIoT sidebar (4–20 mA, IO-Link).\n- **Fig:** PNP vs NPN wiring to a relay or PLC; cistern + roof-tank control; pressure switch hysteresis.\n- **Tool:** SIM-06.\n- **Practice:** P14.\n- **Flags:** F + D."
+  },
+  {
+   "codigo": "M5-L08",
+   "modulo": "control",
+   "moduloNum": "05",
+   "orden": 8,
+   "slug": "arrancadores-suaves-y-variadores-de-frecuencia",
+   "titulo": "Arrancadores suaves y variadores de frecuencia",
+   "carpeta": "src/content/cursos/05-control/08-arrancadores-suaves-y-variadores-de-frecuencia",
+   "spec": "- **Obj:** Compare starting methods, connect a soft starter and a VFD, and set their basic parameters safely.\n- **Key:**\n  - soft starter: thyristors, ramp, current limit, bypass contactor;\n  - VFD: rectifier, DC bus, IGBT inverter, PWM, V/f;\n  - L1-L3 vs U-V-W terminals; never open an output contactor while the motor runs; shielded cable and grounding;\n  - parameters: nameplate data, ramps, min/max frequency, command source; DI and AI (0–10 V, 4–20 mA);\n  - typical faults: overcurrent, DC-bus overvoltage, undervoltage; harmonics and bearing currents;\n  - single-phase supply to a three-phase VFD (derating); DC-bus discharge time.\n- **Fig:** VFD block diagram; power and control wiring; starting-current comparison DOL / Y-Δ / soft / VFD.\n- **Tool:** SIM-09.\n- **Practice:** P16.\n- **Flags:** S + F/alta + N."
+  },
+  {
+   "codigo": "M5-L09",
+   "modulo": "control",
+   "moduloNum": "05",
+   "orden": 9,
+   "slug": "introduccion-al-plc-y-lenguaje-ladder",
+   "titulo": "Introducción al PLC: del esquema de relés al lenguaje ladder",
+   "carpeta": "src/content/cursos/05-control/09-introduccion-al-plc-y-lenguaje-ladder",
+   "spec": "- **Obj:** Describe PLC architecture and scan cycle and translate DOL seal-in to ladder (IEC 61131-3), wiring the stop button correctly.\n- **Key:** CPU, I/O and power supply; scan cycle; LD, FBD, ST and SFC; seal-in in ladder; a stop button wired NC (fail-safe) is programmed as an NO contact; TON timer; OpenPLC and CODESYS; the E-stop must not depend only on the PLC.\n- **Fig:** PLC blocks; I/O wiring; ladder rung equivalent to DOL.\n- **Tool:** SIM-08.\n- **Practice:** P17.\n- **Flags:** F, S/baja."
+  },
+  {
+   "codigo": "M6-L01",
+   "modulo": "seguridad",
+   "moduloNum": "06",
+   "orden": 1,
+   "slug": "riesgo-electrico-y-efectos-de-la-corriente",
+   "titulo": "El riesgo eléctrico: choque, arco y efectos de la corriente en el cuerpo",
+   "carpeta": "src/content/cursos/06-seguridad/01-riesgo-electrico-y-efectos-de-la-corriente",
+   "spec": "- **Obj:** Explain how current harms the body, what aggravates a shock, and how shock, arc flash and arc blast differ.\n- **Key:** direct and indirect contact; IEC 60479-1 thresholds (from the data file); path, time and body resistance (sweat); burns; arc flash vs arc blast; secondary injuries.\n- **Fig:** simplified time–current zones; current paths; arc in a panel.\n- **Flags:** S + M + T."
+  },
+  {
+   "codigo": "M6-L02",
+   "modulo": "seguridad",
+   "moduloNum": "06",
+   "orden": 2,
+   "slug": "marco-legal-lopcymat-inpsasel-y-nt-04-2023",
+   "titulo": "Marco legal venezolano: LOPCYMAT, Reglamento, NT-04-2023 e INPSASEL",
+   "carpeta": "src/content/cursos/06-seguridad/02-marco-legal-lopcymat-inpsasel-y-nt-04-2023",
+   "spec": "- **Obj:** Identify workers' and employers' rights and duties under current Venezuelan law.\n- **Key:** LOPCYMAT (G.O. 38.236, 26-07-2005); Reglamento Parcial (Decreto 5.078, 2006); INPSASEL; Servicio de SST; Comité de Seguridad y Salud Laboral; Delegados de Prevención; Programa de SST under NT-04-2023 (in force since 12-09-2023; NT-01-2008 is repealed); risk notification; accident declaration; refusing work under imminent danger; NFPA 70E and OSHA as international good practice, not Venezuelan law.\n- **Fig:** the actors (company, committee, delegates, INPSASEL); timeline of the norms; accident notification flow.\n- **Note:** every article number cited must be verified.\n- **Flags:** L/alta + D."
+  },
+  {
+   "codigo": "M6-L03",
+   "modulo": "seguridad",
+   "moduloNum": "06",
+   "orden": 3,
+   "slug": "cinco-reglas-de-oro-y-trabajo-sin-tension",
+   "titulo": "Trabajo sin tensión: las cinco reglas de oro",
+   "carpeta": "src/content/cursos/06-seguridad/03-cinco-reglas-de-oro-y-trabajo-sin-tension",
+   "spec": "- **Obj:** Apply the sequence that creates an electrically safe work condition and verify absence of voltage with a suitable tester.\n- **Key:** the five golden rules; NFPA 70E electrically safe work condition (ESWC; 120.6 in the 2024 edition, re-check against 2027); multiple sources and backfeeds; stored energy; temporary protective grounding; test the tester before and after.\n- **Fig:** the five rules illustrated; decision flowchart; one-line with grid + generator showing every point to open.\n- **Tool:** SIM-05 LOTO gating.\n- **Flags:** S + N/alta."
+  },
+  {
+   "codigo": "M6-L04",
+   "modulo": "seguridad",
+   "moduloNum": "06",
+   "orden": 4,
+   "slug": "bloqueo-y-etiquetado-loto",
+   "titulo": "Bloqueo y etiquetado (LOTO): procedimiento y bloqueo grupal",
+   "carpeta": "src/content/cursos/06-seguridad/04-bloqueo-y-etiquetado-loto",
+   "spec": "- **Obj:** Carry out individual and group lockout/tagout on a motor starter.\n- **Key:** written procedure; energy inventory (electrical, mechanical, pneumatic, hydraulic, gravity, thermal); one person, one lock, one key; multi-lock hasp; group lockbox; \"PELIGRO – NO OPERAR\" tag; try-start plus measurement; shift change; removing an absent worker's lock; OSHA 1910.147 and NFPA 70E Art. 120 as references.\n- **Fig:** lockout devices; the 8-step sequence; group lockbox.\n- **Tool:** SIM-05; ficha F13.\n- **Practice:** P19.\n- **Flags:** S/alta + N."
+  },
+  {
+   "codigo": "M6-L05",
+   "modulo": "seguridad",
+   "moduloNum": "06",
+   "orden": 5,
+   "slug": "equipo-de-proteccion-personal-electrico",
+   "titulo": "Equipo de protección personal para trabajos eléctricos",
+   "carpeta": "src/content/cursos/06-seguridad/05-equipo-de-proteccion-personal-electrico",
+   "spec": "- **Obj:** Select, inspect and use PPE for electrical risk.\n- **Key:** COVENIN 2237-89; hierarchy of controls; dielectric glove classes, air-inflation test, leather protectors and test dates; arc-rated clothing (ATPV/EBT, cal/cm²) and PPE categories; face shield and balaclava; class E helmet; dielectric footwear; 1000 V insulated tools (IEC 60900); no synthetic clothing in hot weather; no jewellery.\n- **Fig:** head-to-toe PPE; 5-step glove inspection; glove class label.\n- **Tool:** ficha F14.\n- **Practice:** P20.\n- **Flags:** S + N + T/alta."
+  },
+  {
+   "codigo": "M6-L06",
+   "modulo": "seguridad",
+   "moduloNum": "06",
+   "orden": 6,
+   "slug": "evaluacion-de-riesgos-fronteras-y-arco-electrico",
+   "titulo": "Evaluación de riesgos eléctricos: fronteras de aproximación y arco eléctrico",
+   "carpeta": "src/content/cursos/06-seguridad/06-evaluacion-de-riesgos-fronteras-y-arco-electrico",
+   "spec": "- **Obj:** Perform a basic shock and arc-flash risk assessment, read an arc-flash label, and determine approach boundaries.\n- **Key:** shock risk assessment (130.4); limited and restricted approach boundaries; qualified vs unqualified person; arc-flash risk assessment (130.5); incident-energy vs PPE-category method; arc-flash boundary; energized work permit (130.2); justification for energized work; ART and \"permiso de trabajo\" as used in Venezuelan industry; the 2027 additional-person requirement (to be verified).\n- **Fig:** concentric boundaries; annotated arc-flash label; energized-work decision tree.\n- **Flags:** S + N + T/alta."
+  },
+  {
+   "codigo": "M6-L07",
+   "modulo": "seguridad",
+   "moduloNum": "06",
+   "orden": 7,
+   "slug": "senalizacion-orden-alturas-y-espacios-confinados",
+   "titulo": "Señalización, orden y limpieza, trabajos en altura y espacios confinados",
+   "carpeta": "src/content/cursos/06-seguridad/07-senalizacion-orden-alturas-y-espacios-confinados",
+   "spec": "- **Obj:** Apply safety signage (NVF 187:2003), keep the work area orderly, and recognise working-at-height and confined-space hazards.\n- **Key:** sign colours and shapes; electrical-hazard sign; barricading; 5S; fibreglass ladders and the 4:1 rule; harness and anchorage; vaults and transformer basements: atmosphere testing, permit, attendant.\n- **Fig:** sign table; ladder at 4:1; vault hazards.\n- **Flags:** S + N + D."
+  },
+  {
+   "codigo": "M6-L08",
+   "modulo": "seguridad",
+   "moduloNum": "06",
+   "orden": 8,
+   "slug": "higiene-ocupacional-en-el-trabajo-electrico",
+   "titulo": "Higiene ocupacional: iluminación, ruido, calor y agentes químicos",
+   "carpeta": "src/content/cursos/06-seguridad/08-higiene-ocupacional-en-el-trabajo-electrico",
+   "spec": "- **Obj:** Recognise the physical, chemical and ergonomic agents in electrical work and how to control them.\n- **Key:** lighting (COVENIN 2249-93) and the lux meter; noise and hearing conservation (exact COVENIN norm to verify); heat stress; battery electrolyte and hydrogen; PCB/askarel; SF6; solvents; ergonomics; fatigue and shift work.\n- **Fig:** lux table (from the data file); PCB transformer label; ventilated battery room.\n- **Flags:** N + T + S + D."
+  },
+  {
+   "codigo": "M6-L09",
+   "modulo": "seguridad",
+   "moduloNum": "06",
+   "orden": 9,
+   "slug": "emergencias-primeros-auxilios-e-incendios-electricos",
+   "titulo": "Respuesta a emergencias: rescate, primeros auxilios e incendios eléctricos",
+   "carpeta": "src/content/cursos/06-seguridad/09-emergencias-primeros-auxilios-e-incendios-electricos",
+   "spec": "- **Obj:** Act on an electrical accident without becoming a second victim, activate emergency services, and choose the right extinguisher.\n- **Key:** de-energise before touching; insulating hook (low voltage only); call 911 (VEN 911); CPR and AED (refer learners to certified training, for example Cruz Roja Venezolana); burns; medical check after any shock; class C electrical fires: CO₂ or dry chemical powder (PQS), never water; COVENIN 1040 (verify); emergency plan; incident report (link to M6-L02).\n- **Fig:** rescue sequence; extinguisher selection; chain of survival.\n- **Flags:** S + M + D/alta."
+  }
+ ],
+ "practicas": [
+  {
+   "codigo": "P01",
+   "slug": "p01-medicion-segura-en-circuito-ramal",
+   "titulo": "Medición segura de tensión y continuidad en un circuito ramal",
+   "modulo": "medicion",
+   "relacion": "M2-L01/L02"
+  },
+  {
+   "codigo": "P02",
+   "slug": "p02-corrientes-secuencia-y-desbalance-de-motor",
+   "titulo": "Corrientes, secuencia de fases y desbalance de un motor",
+   "modulo": "medicion",
+   "relacion": "C14"
+  },
+  {
+   "codigo": "P03",
+   "slug": "p03-prueba-de-aislamiento-de-motor",
+   "titulo": "Prueba de aislamiento e índice de polarización de un motor",
+   "modulo": "medicion",
+   "relacion": "C10"
+  },
+  {
+   "codigo": "P04",
+   "slug": "p04-medicion-de-puesta-a-tierra",
+   "titulo": "Medición de puesta a tierra por caída de potencial",
+   "modulo": "medicion",
+   "relacion": "—"
+  },
+  {
+   "codigo": "P05",
+   "slug": "p05-circuito-de-iluminacion-y-tomacorrientes",
+   "titulo": "Circuito ramal: interruptor sencillo, de tres vías y tomacorriente con tierra",
+   "modulo": "instalaciones",
+   "relacion": "—"
+  },
+  {
+   "codigo": "P06",
+   "slug": "p06-armado-y-verificacion-de-subtablero",
+   "titulo": "Armado y verificación de un subtablero con GFCI y DPS",
+   "modulo": "instalaciones",
+   "relacion": "—"
+  },
+  {
+   "codigo": "P07",
+   "slug": "p07-identificacion-de-puntas-y-conexion-de-motor",
+   "titulo": "Identificación de puntas y conexión Y/Δ y 230/460 V",
+   "modulo": "maquinas",
+   "relacion": "F10"
+  },
+  {
+   "codigo": "P08",
+   "slug": "p08-relacion-y-polaridad-de-transformador",
+   "titulo": "Relación y polaridad de un transformador (baja tensión)",
+   "modulo": "maquinas",
+   "relacion": "C08"
+  },
+  {
+   "codigo": "P09",
+   "slug": "p09-planta-electrica-con-transferencia-manual",
+   "titulo": "Conexión de planta con transferencia manual (demostración supervisada)",
+   "modulo": "maquinas",
+   "relacion": "S/alta"
+  },
+  {
+   "codigo": "P10",
+   "slug": "p10-arranque-directo-con-retencion",
+   "titulo": "Arranque directo con retención y señalización",
+   "modulo": "control",
+   "relacion": "SIM-01"
+  },
+  {
+   "codigo": "P11",
+   "slug": "p11-mando-desde-dos-puntos-y-paro-de-emergencia",
+   "titulo": "Mando desde dos puntos con paro de emergencia",
+   "modulo": "control",
+   "relacion": "SIM-01 variant"
+  },
+  {
+   "codigo": "P12",
+   "slug": "p12-inversion-de-giro",
+   "titulo": "Inversión de giro con enclavamientos",
+   "modulo": "control",
+   "relacion": "SIM-03"
+  },
+  {
+   "codigo": "P13",
+   "slug": "p13-arranque-estrella-triangulo",
+   "titulo": "Arranque estrella–triángulo",
+   "modulo": "control",
+   "relacion": "SIM-04"
+  },
+  {
+   "codigo": "P14",
+   "slug": "p14-control-de-bomba-por-nivel-con-supervision-de-fases",
+   "titulo": "Bomba con control de nivel y relé de supervisión de fases",
+   "modulo": "control",
+   "relacion": "SIM-06"
+  },
+  {
+   "codigo": "P15",
+   "slug": "p15-arranque-secuencial-de-dos-motores",
+   "titulo": "Arranque secuencial de cintas transportadoras",
+   "modulo": "control",
+   "relacion": "SIM-07"
+  },
+  {
+   "codigo": "P16",
+   "slug": "p16-puesta-en-marcha-de-variador",
+   "titulo": "Puesta en marcha y parametrización básica de un variador",
+   "modulo": "control",
+   "relacion": "SIM-09"
+  },
+  {
+   "codigo": "P17",
+   "slug": "p17-arranque-con-retencion-en-plc",
+   "titulo": "Arranque con retención programado en PLC",
+   "modulo": "control",
+   "relacion": "SIM-08"
+  },
+  {
+   "codigo": "P18",
+   "slug": "p18-diagnostico-de-fallas-en-tablero-de-mando",
+   "titulo": "Diagnóstico de fallas inyectadas por el instructor",
+   "modulo": "control",
+   "relacion": "SIM-05"
+  },
+  {
+   "codigo": "P19",
+   "slug": "p19-bloqueo-y-etiquetado-de-un-arrancador",
+   "titulo": "Bloqueo y etiquetado de un arrancador",
+   "modulo": "seguridad",
+   "relacion": "SIM-05"
+  },
+  {
+   "codigo": "P20",
+   "slug": "p20-inspeccion-de-guantes-y-epp",
+   "titulo": "Inspección de guantes dieléctricos y EPP",
+   "modulo": "seguridad",
+   "relacion": "F14"
+  }
+ ],
+ "fichas": [
+  {
+   "codigo": "F01",
+   "titulo": "Fórmulas esenciales de electricidad",
+   "contenido": "Ohm and power (DC, 1φ, 3φ); RMS; X_L, X_C, Z; P, Q, S, FP; n_s and slip; HP/CV/kW conversions",
+   "marcas": "baja",
+   "slug": "f01-formulas-esenciales-de-electricidad"
+  },
+  {
+   "codigo": "F02",
+   "titulo": "Sistemas de tensión en Venezuela",
+   "contenido": "120/240, 208Y/120, 480Y/277 and 480 Δ diagrams with expected L-N, L-L and L-G readings; 13,8 and 34,5 kV; phase naming",
+   "marcas": "D",
+   "slug": "f02-sistemas-de-tension-en-venezuela"
+  },
+  {
+   "codigo": "F03",
+   "titulo": "Simbología IEC 60617 para mando y potencia",
+   "contenido": "about 40 symbols plus letter codes (-Q, -F, -K, -S, -H, -M, -T, -X, -B) and the IEC 81346 note",
+   "marcas": "N",
+   "slug": "f03-simbologia-iec-60617-para-mando-y-potencia"
+  },
+  {
+   "codigo": "F04",
+   "titulo": "Numeración de bornes",
+   "contenido": "contactor (1/L1…6/T3, 13-14, 21-22, 43-44, A1-A2); overload (95-96, 97-98); timers (15-16-18); monitoring relay (11-12-14); function-digit rules",
+   "marcas": "N, F",
+   "slug": "f04-numeracion-de-bornes"
+  },
+  {
+   "codigo": "F05",
+   "titulo": "Simbología de planos (NTF 398 / NTF 391)",
+   "contenido": "outlets, switches, luminaires, panels, special outlets; one-line symbols",
+   "marcas": "N",
+   "slug": "f05-simbologia-de-planos-ntf-398-ntf-391"
+  },
+  {
+   "codigo": "F06",
+   "titulo": "Colores normalizados",
+   "contenido": "200.6 neutral, 250.119 ground, common phase practice (not mandated); IEC 60204-1 push buttons and lamps; sensor BN/BU/BK",
+   "marcas": "N, D",
+   "slug": "f06-colores-normalizados"
+  },
+  {
+   "codigo": "F07",
+   "titulo": "Conductores: calibres y ampacidad",
+   "contenido": "AWG/kcmil ↔ mm² extract; Tabla 310.16 Cu 60/75/90 °C extract (14 AWG–500 kcmil); ambient and grouping factors; 240.4(D); 110.14(C)",
+   "marcas": "T/alta",
+   "slug": "f07-conductores-calibres-y-ampacidad"
+  },
+  {
+   "codigo": "F08",
+   "titulo": "Caída de tensión",
+   "contenido": "formulas; 3 %/5 % (informational); Tabla 8 R extract; worked mini-example",
+   "marcas": "T/alta",
+   "slug": "f08-caida-de-tension"
+  },
+  {
+   "codigo": "F09",
+   "titulo": "Motores: corriente y protección (Sección 430)",
+   "contenido": "430.250 extract (208/230/460 V); 125 %, 115/125 % rules; Tabla 430.52 %; 430.110; calculation flow",
+   "marcas": "T/alta",
+   "slug": "f09-motores-corriente-y-proteccion-seccion-430"
+  },
+  {
+   "codigo": "F10",
+   "titulo": "Placa y conexiones de motores",
+   "contenido": "annotated NEMA and IEC nameplates; 6-, 9- and 12-lead diagrams; U1…W2 ↔ T1…T12",
+   "marcas": "F, T",
+   "slug": "f10-placa-y-conexiones-de-motores"
+  },
+  {
+   "codigo": "F11",
+   "titulo": "Esquemas básicos de mando",
+   "contenido": "DOL, reversing and Y-Δ mini-diagrams with settings (0,58·I_n, timer guidance)",
+   "marcas": "F",
+   "slug": "f11-esquemas-basicos-de-mando"
+  },
+  {
+   "codigo": "F12",
+   "titulo": "Medición segura",
+   "contenido": "CAT table; live–dead–live; meter connections; megger test voltages, PI criteria, discharge",
+   "marcas": "S, T",
+   "slug": "f12-medicion-segura"
+  },
+  {
+   "codigo": "F13",
+   "titulo": "LOTO y cinco reglas de oro",
+   "contenido": "tick-box checklist; group lockout; lock removal; verification",
+   "marcas": "S/alta",
+   "slug": "f13-loto-y-cinco-reglas-de-oro"
+  },
+  {
+   "codigo": "F14",
+   "titulo": "EPP eléctrico y fronteras",
+   "contenido": "glove classes and test dates; inspection; PPE categories; boundary table (from data file)",
+   "marcas": "S, T/alta",
+   "slug": "f14-epp-electrico-y-fronteras"
+  },
+  {
+   "codigo": "F15",
+   "titulo": "Emergencia por choque eléctrico",
+   "contenido": "rescue sequence; 911; CPR/AED pointer; extinguisher selection",
+   "marcas": "S, M/alta",
+   "slug": "f15-emergencia-por-choque-electrico"
+  },
+  {
+   "codigo": "F16",
+   "titulo": "Diagnóstico de fallas",
+   "contenido": "symptom → likely cause → test, for control circuits and motors",
+   "marcas": "baja",
+   "slug": "f16-diagnostico-de-fallas"
+  },
+  {
+   "codigo": "F17",
+   "titulo": "Corrección del FP",
+   "contenido": "table of tan φ1 − tan φ2 factors, computed",
+   "marcas": "según contenido",
+   "slug": "f17-correccion-del-fp"
+  },
+  {
+   "codigo": "F18",
+   "titulo": "Puesta a tierra",
+   "contenido": "250.66 and 250.122 extracts, measurement",
+   "marcas": "según contenido",
+   "slug": "f18-puesta-a-tierra"
+  },
+  {
+   "codigo": "F19",
+   "titulo": "Termografía",
+   "contenido": "ΔT criteria",
+   "marcas": "según contenido",
+   "slug": "f19-termografia"
+  },
+  {
+   "codigo": "F20",
+   "titulo": "Señalización",
+   "contenido": "NVF 187",
+   "marcas": "según contenido",
+   "slug": "f20-senalizacion"
+  }
+ ],
+ "calculadoras": [
+  {
+   "codigo": "C01",
+   "slug": "ley-de-ohm-y-potencia",
+   "entradas": "any 2 of V, I, R, P; mode DC / AC 1φ (+FP) / 3φ (V_L, I_L, FP)",
+   "salidas": "V=IR, P=VI…, P=√3·V_L·I_L·FP. **Tests:** 120 V and 1 500 W give 12,5 A and 9,6 Ω; 480 V, 40 A, 0,85 gives 28,27 kW",
+   "tablas": "none",
+   "riesgo": "baja",
+   "fase": "MVP"
+  },
+  {
+   "codigo": "C02",
+   "slug": "resistencias-serie-paralelo",
+   "entradas": "list of R values, topology (nested groups), optional V",
+   "salidas": "R_eq, branch currents and drops",
+   "tablas": "none",
+   "riesgo": "baja",
+   "fase": "MVP"
+  },
+  {
+   "codigo": "C03",
+   "slug": "triangulo-de-potencias-y-correccion-fp",
+   "entradas": "P (kW) or V, I, FP; FP actual, FP target; V_L; 1φ/3φ; Δ/Y; f = 60",
+   "salidas": "S, Q; Qc = P(tan φ1 − tan φ2); I before and after; C per phase: Δ C = Qc/(3·2πf·V_L²), Y C = Qc/(2πf·V_L²). **Test:** 50 kW, 0,70 → 0,95 gives 34,6 kVAR",
+   "tablas": "optional standard capacitor sizes (manufacturer data)",
+   "riesgo": "baja",
+   "fase": "MVP"
+  },
+  {
+   "codigo": "C04",
+   "slug": "conversor-de-unidades",
+   "entradas": "HP↔kW↔CV (745,7 W and 735,5 W); AWG/kcmil↔mm²; °C↔°F; m↔ft; f, poles, n → n_s and slip; conduit trade size ↔ metric designator",
+   "salidas": "n_s = 120·f/P; s = (n_s − n)/n_s. **Tests:** 10 HP = 7,457 kW; 12 AWG = 3,31 mm²; 4 poles at 1 750 rpm gives s = 2,78 %",
+   "tablas": "AWG table (check against Tabla 8 areas); trade sizes",
+   "riesgo": "baja/T",
+   "fase": "MVP"
+  },
+  {
+   "codigo": "C05",
+   "slug": "corriente-de-motor-y-protecciones",
+   "entradas": "HP, voltage column (115/200/208/230/460/575), phases, nameplate FLA, service factor or temperature rise, short-circuit device type",
+   "salidas": "FLC (table) → conductor ≥ 1,25·FLC → size (60/75 °C per 110.14(C)); overload ≤ 1,15 or 1,25 × nameplate; maximum short-circuit device (% from Tabla 430.52, next standard size per 430.52(C)(1) Exc. 1); disconnect ≥ 1,15·FLC; EGC (Tabla 250.122, capped at the size of the circuit conductors). **Test case** (owner must confirm the expected outputs): 10 HP at 460 V → FLC 14 A",
+   "tablas": "Tablas 430.248, 430.250, 430.52, 240.6(A), 310.16, 250.122, 430.7(B)",
+   "riesgo": "T/alta, gated",
+   "fase": "2"
+  },
+  {
+   "codigo": "C06",
+   "slug": "caida-de-tension-y-calibre",
+   "entradas": "system (1φ 2-wire, 120/240 V, 3φ); V; I or kW + FP; one-way length (m/ft); Cu/Al; conduit type; limit 3 %/5 %",
+   "salidas": "1φ ΔV = 2·I·L·(R cos φ + X sin φ); 3φ ΔV = √3·I·L·(…); simplified mode uses Tabla 8 R; result: smallest size meeting both ampacity and drop",
+   "tablas": "Cap. 9 Tablas 8 and 9; 310.16",
+   "riesgo": "T/alta, gated",
+   "fase": "2"
+  },
+  {
+   "codigo": "C07",
+   "slug": "estrella-triangulo",
+   "entradas": "motor kW/HP, V, nameplate I_n (or from C05), F2 position, starting multiplier (default 6)",
+   "salidas": "DOL vs star starting current; K1, K3 ≥ 0,58·I_n; K2 ≥ 0,33·I_n; F2 = 0,58·I_n (winding position) or I_n (line position); motor-suitability check. **Test:** I_n 28 A gives F2 = 16,2 A",
+   "tablas": "manufacturer factors",
+   "riesgo": "F/media",
+   "fase": "2"
+  },
+  {
+   "codigo": "C08",
+   "slug": "transformador",
+   "entradas": "kVA, V1, V2, 1φ/3φ, %Z",
+   "salidas": "I1, I2, a; I_sc ≈ I2/(%Z/100); maximum protection per Tabla 450.3(B) (gated part). **Test:** 25 kVA, 13 800/240 V gives 1,81 A / 104,2 A, a = 57,5",
+   "tablas": "Tabla 450.3(B)",
+   "riesgo": "T/alta for the protection part",
+   "fase": "2"
+  },
+  {
+   "codigo": "C09",
+   "slug": "ampacidad-de-conductores",
+   "entradas": "size, Cu/Al, insulation, termination temperature, ambient, number of current-carrying conductors; or reverse (current → size)",
+   "salidas": "corrected ampacity = table value × ambient factor × grouping factor; 240.4(D) cap",
+   "tablas": "310.16 + factors",
+   "riesgo": "T/alta, gated",
+   "fase": "2"
+  },
+  {
+   "codigo": "C14",
+   "slug": "desbalance-de-tension",
+   "entradas": "V_ab, V_bc, V_ca (or three currents)",
+   "salidas": "average; maximum deviation; % = max dev/avg × 100; derating",
+   "tablas": "NEMA MG-1 derating curve",
+   "riesgo": "T/media",
+   "fase": "2"
+  },
+  {
+   "codigo": "C10",
+   "slug": "resistencia-de-aislamiento",
+   "entradas": "IR reading, winding temperature, test voltage, IR1 and IR10, winding type",
+   "salidas": "IR corrected to 40 °C (halves per 10 °C, approximate); PI; pass/fail vs minimum",
+   "tablas": "IEEE 43 minimums and test voltages",
+   "riesgo": "T/alta",
+   "fase": "3"
+  },
+  {
+   "codigo": "C11",
+   "slug": "respaldo-baterias-y-planta",
+   "entradas": "load list (W, hours, motor?), autonomy, battery V, DoD, η",
+   "salidas": "Wh; Ah = Wh/(V·DoD·η); inverter VA; generator kVA including motor starting kVA (code letter)",
+   "tablas": "Tabla 430.7(B)",
+   "riesgo": "T/media",
+   "fase": "3"
+  },
+  {
+   "codigo": "C12",
+   "slug": "llenado-de-tuberia",
+   "entradas": "conductor type, size and count; raceway type",
+   "salidas": "% fill; minimum trade size",
+   "tablas": "Cap. 9 Tablas 1, 4, 5",
+   "riesgo": "T/alta",
+   "fase": "3"
+  },
+  {
+   "codigo": "C13",
+   "slug": "ahorro-por-eficiencia-de-motor",
+   "entradas": "P_out, η1, η2, hours, tariff",
+   "salidas": "ΔkW = P_out(1/η1 − 1/η2); kWh per year; cost; payback",
+   "tablas": "optional IE table",
+   "riesgo": "baja",
+   "fase": "3"
+  }
+ ],
+ "simuladores": [
+  {
+   "codigo": "SIM-01",
+   "slug": "arranque-directo",
+   "spec": "**Elements:**\n- **Power:** L1-L2-L3-PE, -Q1, -K1 1/L1–6/T3, -F2 (2-4-6 → U1 V1 W1), -M1.\n- **Control at 120 V AC (L1–N, tapped downstream of -Q1), in series:** -F3 (1-2), -F2 95-96, (-S0 11-12 in the variant), -S1 11-12, [-S2 13-14 ∥ -K1 13-14], -K1 A1-A2.\n- **Rung 2:** -K1 43-44 → -H1.\n- **Rung 3:** -F2 97-98 → -H2.\n- **Variant elements:** -S3 and -S4 (second station), -S5 2-wire selector, -F4 phase monitor with 11-12 in series after -F3 and -H3 \"falla de red\".\n\n**Inputs:**\n- S2 and S1 (momentary); S0 (latching).\n- Open/close -Q1.\n- \"Corte de energía\" (supply off/on).\n- \"Sobrecarga\": F2 heats for 4 s, with a \"calentando\" bar, then trips.\n- \"Rearmar F2\": enabled after a 5 s cool-down; manual by default, automatic as an option.\n- \"Pérdida de fase\" with a choice of L1, L2 or L3.\n- Mode: 3 hilos or 2 hilos.\n- Display mode: corriente or potencial.\n\n**Logic, iterated until stable (at most 5 passes):**\n\n```\nVc  = supply ∧ Q1 ∧ F3ok ∧ ¬lost(L1) [∧ F4ok if the monitor is fitted]\n3 hilos: K1 = Vc ∧ ¬F2trip ∧ ¬S0 ∧ ¬S1 ∧ (S2 ∨ K1)\n2 hilos: K1 = Vc ∧ ¬F2trip ∧ ¬S0 ∧ S5\nH1 = Vc ∧ K1\nH2 = Vc ∧ F2trip\nMotor = supply ∧ Q1 ∧ K1, with states MARCHA, DETENIDO, DOS_FASES\n```\n\n**What learners should observe:**\n- **Losing L2 or L3** puts the motor in DOS_FASES (humming, high current) and F2 trips in about 3 s.\n- **Losing L1** kills the whole control circuit, because control is taken from L1–N.\n- **With -F4 fitted,** K1 drops instantly on phase loss and H3 lights. When power returns there is a 5 s reconnection delay. In 3-wire the motor stays off; in 2-wire it restarts after the delay.\n- **After F2 is reset,** K1 stays off in 3-wire mode. In 2-wire mode with automatic reset, the motor restarts and the log warns \"Rearranque automático: peligro para el personal\".\n\n**Default state:** stopped, with all lamps off.\n\n**Challenges:**\n- R1: stop has priority. Hold S1 and press S2.\n- R2: try to start before resetting F2.\n- R3: power outage in 3-wire vs 2-wire.\n- R4: lose L3 with and without -F4.\n- R5: lose L1. Why does the whole control circuit die?\n\n**Learning goals:** seal-in; no-voltage release; series and parallel logic; overload behaviour; why phase monitoring matters in Venezuela."
+  },
+  {
+   "codigo": "SIM-03",
+   "slug": "inversion-de-giro",
+   "spec": "**Power:** -K1 connects L1→U1, L2→V1, L3→W1. -K2 swaps L1 and L3. -F2 and -M1 as in SIM-01.\n\n**Control:**\n- After -F3, -F2 95-96 and -S1:\n  - rung K1: [-S2 13-14 ∥ -K1 13-14] → (-S3 21-22 if push-button interlock) → -K2 21-22 → -K1 A1-A2;\n  - rung K2: [-S3 13-14 ∥ -K2 13-14] → (-S2 21-22) → -K1 21-22 → -K2 A1-A2.\n- Lamps: -H1 adelante (K1 43-44), -H3 atrás (K2 43-44), -H2 falla.\n- The mechanical interlock is drawn as a dashed triangle between the two coils.\n\n**Configuration toggles:** electrical interlock (default on), mechanical interlock (on), push-button interlock (off).\n\n**Logic:**\n\n```\nK1 = Vc ∧ ¬F2 ∧ ¬S1 ∧ (S2 ∨ K1) ∧ [¬K2 if electrical] ∧ [¬S3 if push-button]\nK2 = mirror of K1\n```\n\n**Behaviour:**\n- **Both coils energised with the mechanical interlock on:** the contactor already closed stays closed and the other is blocked. Log: \"bobina bloqueada: zumbido, riesgo de quemarse\". If both are energised simultaneously, K1 has priority.\n- **Both close with the mechanical interlock off:** state CORTOCIRCUITO L1–L3. -Q1 trips, everything goes dark, and the learner must press \"Rearmar Q1\". The log explains the cause.\n- **Direct reversal with the push-button interlock on:** a current gauge spikes (labelled \"≈ 2× la corriente de arranque\", qualitative), the speed ramps from +n to −n, and a warning about mechanical stress appears.\n- **Motor display:** a fan with a direction arrow.\n\n**Challenges:**\n- R1: forward → stop → reverse.\n- R2: press S2 and S3 together, with and without each interlock.\n- R3: direct reversal.\n- R4: sandbox with no interlocks, then explain the result.\n\n**Learning goals:** phase swap; three layers of interlock; plugging."
+  },
+  {
+   "codigo": "SIM-04",
+   "slug": "estrella-triangulo",
+   "spec": "The canonical circuit below must be checked by the owner against a manufacturer application note (flag F).\n\n**Power:** -Q1; -K1 (line → U1, V1, W1); -F2 placed after -K1, in the winding phases; -K2 shorts U2-V2-W2; -K3 connects the delta (W2→L1, U2→L2, V2→L3, i.e. U1–W2, V1–U2, W1–V2).\n\n**Control:**\n- [-S2 ∥ -K1 13-14] → node B.\n- B → -K4 A1-A2 (on-delay timer).\n- B → -K4 15-16 → -K3 21-22 → -K2 coil.\n- B → [-K2 13-14 ∥ -K1 43-44] → -K1 coil. The star contactor closes first, so K2 never makes under load.\n- B → -K4 15-18 → -K2 21-22 → -K3 coil.\n- Lamps: -H3 estrella (K2), -H1 marcha (K3), -H2 falla.\n\n**States:** DETENIDO → ESTRELLA (K2 + K1, timer running) → CONMUTACIÓN (pause of at least 50 ms, K1 only) → TRIÁNGULO (K1 + K3) → DETENIDO or FALLA.\n\n**Inputs:**\n- S1, S2; F2 trip and reset.\n- Timer setting, 1–15 s (default 6).\n- Load: ligera, nominal or pesada, giving 2, 4 or 8 s to reach about 90 % speed. A heavy load plateaus at about 75 %.\n- F2 setting in amperes, with motor I_n shown (example: 10 HP at 230 V, 28 A, so the correct setting is 16,2 A).\n\n**Outputs:**\n- **Speed bar.**\n- **Line-current chart in multiples of I_n:**\n  - DOL reference: 6×;\n  - star start: about 2×;\n  - changeover spike: about 2,5× if speed is at least 90 %, about 4,5× at about 70 %, about 6× below 60 %.\n- **F2 heating:** builds when the motor stays in star too long under heavy load, or when F2 is set to I_n so that the windings overheat without a trip.\n\n**Faults:**\n- timer too short or too long (set by the learner);\n- K4 coil open (stuck in star);\n- K2 contacts welded or overlapping timer contacts, giving a K2 + K3 short and a Q1 trip;\n- wrong delta wiring (advanced: the motor brakes at changeover and Q1 trips);\n- F2 set to I_n.\n\n**Learning goals:** one-third current and torque; motor suitability; changeover timing; the 0,58 setting."
+  },
+  {
+   "codigo": "SIM-05",
+   "slug": "diagnostico",
+   "spec": "**Flow:**\n1. A hidden fault is drawn at the chosen level.\n2. A symptom is reported: \"El operador reporta: …\".\n3. The learner may operate the controls to observe.\n4. The learner measures with the virtual multimeter:\n   - **Voltage:** black probe on N by default (movable), red probe on any labelled test point (`F3:2, F2:95, F2:96, S1:11, S1:12, S2:13, S2:14, K1:13, K1:14, K1:A1, K1:A2, H1:X1…`). The reading is 120 V or 0 V from node potential. Floating nodes read 0 V, or a 30–80 V \"tensión fantasma\" at advanced level unless LoZ is selected.\n   - **Resistance/continuity:** allowed only after Q1 is open, a padlock is applied and absence of voltage is verified. Trying it live gives a warning and a score penalty. Values are didactic: coil about 80 Ω, closed contact 0,1 Ω, open contact OL.\n5. The learner diagnoses by picking a component and a failure mode.\n6. Feedback compares the learner's measurement count with an expert path and explains the fault.\n\n**SIM-01 fault catalogue:**\n\n| ID | Level | Fault | Symptom | Key measurement |\n|---|---|---|---|---|\n| D01 | básico | -F3 blown | nothing works, no lamps | F3:1 = 120 V, F3:2 = 0 V |\n| D02 | intermedio | loose wire at -F2:96, no trip | won't start, H2 off | 95 = 120 V, 96 = 0 V |\n| D03 | básico | -S1 NC contact open | won't start | S1:11 = 120 V, S1:12 = 0 V |\n| D04 | intermedio | -S2 doesn't close | won't start | S2:14 = 0 V while pressed |\n| D05 | básico | seal-in 13-14 open | runs only while S2 is held | K1:14 = 0 V after releasing S2 |\n| D06 | intermedio | -K1 coil open | won't start, H1 off | 120 V across A1-A2; under LOTO, OL |\n| D07 | avanzado | A2–N return open | won't start | A1 = 120 V and A2 = 120 V to N |\n| D08 | básico | -H1 burnt out | runs, lamp off | 120 V across H1 |\n| D09 | avanzado | -K1 main contacts welded | S1 drops the coil but the motor keeps running; must open Q1 | safety debrief |\n| D10 | intermedio | upstream loss of L3 | hums, F2 trips | L-L voltages in the power view |\n| D11 | avanzado | seal-in wired across S1 + S2 | cannot be stopped with S1 | design-error debrief |\n\nSIM-03 and SIM-04 each get about six faults (listed under those simulators)."
+  },
+  {
+   "codigo": "SIM-06",
+   "slug": "control-de-bomba-por-nivel",
+   "spec": "- **Elements:** cistern with electrodes giving dry-run protection (-K5 level relay); roof tank or hydropneumatic system with float or pressure switch -B2; -F4 phase monitor with reconnection delay; DOL.\n  - **Inputs:** water consumption; intermittent mains water supply; outages; voltage sag and swell; phase loss.\n  - **Goals:** hysteresis; dry-run protection; staggered restart."
+  },
+  {
+   "codigo": "SIM-07",
+   "slug": "arranque-secuencial",
+   "spec": "M2 can start only if M1 is running; reverse-order or timed stop; E-stop stops everything."
+  },
+  {
+   "codigo": "SIM-08",
+   "slug": "ladder-plc",
+   "spec": "- **Layout:** relay diagram and ladder side by side, with IEC addresses (%IX0.0 = S1 wired NC, %IX0.1 = S2, %IX0.2 = F2 95-96, %QX0.0 = K1).\n  - **Behaviour:** step-through scan cycle; a \"cablear S1 como NA\" toggle followed by a broken-wire fault demonstrates the fail-unsafe case."
+  },
+  {
+   "codigo": "SIM-09",
+   "slug": "variador-de-frecuencia",
+   "spec": "- **Interface:** keypad; parameters (motor V, I, f, rpm; accel/decel; f min/max; command source); DI forward/reverse; 0–10 V reference slider.\n  - **Display:** f, I and DC-bus voltage.\n  - **Faults:** OC from short accel with heavy load; OV from short decel with high inertia; UV on supply sag; motor overload.\n  - **After power-off:** the DC-bus reading decays with \"espera N min según fabricante\"."
+  }
+ ]
+}

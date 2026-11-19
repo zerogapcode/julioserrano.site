@@ -1,0 +1,20 @@
+---
+/* Esqueleto mínimo de la fase 0. W1-G lo reemplaza por el layout completo (cabecera, menú, pie, SEO). */
+import '../styles/tokens.css';
+import '../styles/base.css';
+interface Props { titulo: string; descripcion?: string }
+const { titulo, descripcion = 'Cursos de electricidad industrial — Julio Serrano' } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+  </head>
+  <body>
+    <div class="hazard" aria-hidden="true"></div>
+    <main id="contenido" class="wrap"><slot /></main>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { mdxComponents } from '../../../components/mdx';
+import { esPublica } from '../../../lib/content/publish';
+export async function getStaticPaths() {
+  const ls = (await getCollection('lecciones')).filter(esPublica);
+  return ls.map((e) => { const [modulo, leccion] = e.id.split('/'); return { params: { modulo, leccion }, props: { e } }; });
+}
+const { e } = Astro.props;
+const { Content } = await render(e);
+---
+<BaseLayout titulo={e.data.titulo}><h1>{e.data.titulo}</h1><Content components={mdxComponents} /></BaseLayout>
