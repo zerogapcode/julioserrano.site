@@ -6,7 +6,7 @@
  *  - calculadoras que usan alguna tabla con verificado:false → RETENIDAS.
  *  - MOSTRAR_RETENIDO=1 (npm run revisar) publica todo, con aviso, para la revisión del dueño.
  */
-import { extraerRevisiones, retiene } from './revisiones';
+import { extraerRevisiones, retiene } from './revisiones.ts';
 
 export const mostrarTodo = (): boolean => {
   try {

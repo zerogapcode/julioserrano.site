@@ -213,3 +213,13 @@ Para ver el resultado: `npm run esquema:png -- archivo.esq salida.png` (lo crea 
 `verificar` usa `src/lib/calc/expr.ts`: expresión aritmética segura con `+ - * / ^ ( )`, números con punto,
 constantes `pi`, `e`, y funciones `sqrt, abs, sin, cos, tan, asin, acos, atan, atan2, ln, log10, exp, min, max, round, deg, rad`
 (`sin/cos/tan` en radianes; `deg(x)` radianes→grados, `rad(x)` grados→radianes). Ej.: `sqrt(3)*480*40*0.85/1000`.
+
+## 10. Reglas de código
+
+- `src/lib/**` es TypeScript **puro y ejecutable en Node** (los scripts lo importan con `node scripts/x.ts`):
+  importaciones relativas **con extensión `.ts`** (`import { x } from './y.ts'`), sin `import.meta.glob`,
+  sin `astro:*`, sin APIs del navegador en el nivel superior. Las pruebas van junto al código: `src/lib/<area>/*.test.ts`.
+- `import.meta.glob` solo en componentes `.astro` o en `src/components/**/index.ts`.
+- Componentes interactivos: Astro + `<script>` que define un custom element; nada de frameworks UI.
+- Tipos estrictos (`astro/tsconfigs/strictest`). Sin `any` salvo en límites con hast/mdast.
+- Scripts de `scripts/*.ts` se ejecutan con `node` (strip-types de Node 22): sin enums ni namespaces, solo sintaxis borrable.

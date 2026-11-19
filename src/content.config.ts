@@ -3,8 +3,8 @@ import { glob } from 'astro/loaders';
 import {
   moduloSchema, leccionSchema, practicaSchema, quizSchema, glosarioSchema, fichaSchema,
   serieEjerciciosSchema, casoSchema, simuladorSchema, calculadoraSchema, enlacesSchema, paginaSchema, tablaSchema,
-} from './lib/content/schemas';
-import { stripNum } from './lib/content/ids';
+} from './lib/content/schemas.ts';
+import { stripNum } from './lib/content/ids.ts';
 
 const CURSOS = './src/content/cursos';
 const sinIndice = (entry: string, archivo: string) =>

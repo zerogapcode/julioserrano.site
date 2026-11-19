@@ -1,7 +1,7 @@
 /**
  * Orden del curso: SIEMPRE por los prefijos numéricos de carpeta (NN-), nunca por el orden de getCollection.
  */
-import { numPrefix } from './ids';
+import { numPrefix } from './ids.ts';
 
 export interface EntradaOrdenable {
   id: string;
