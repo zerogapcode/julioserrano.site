@@ -4,6 +4,7 @@ import ToolLayout from '../../layouts/ToolLayout.astro';
 import Icono from '../../components/site/Icono.astro';
 import { mdxComponents } from '../../components/mdx/index.ts';
 import { Simulador } from '../../components/site/externos/Simulador.ts';
+import { simPersonalizados } from '../../components/site/externos/SimPersonalizados.ts';
 import { cargarModulos, pendientes, personaLd, retencionVisible, type EntradaSimulador, type Enlace } from '../../components/curso/datos.ts';
 import { esPublica } from '../../lib/content/publish.ts';
 import { urlLeccion } from '../../lib/content/ids.ts';
@@ -20,6 +21,7 @@ interface Props {
 }
 const { entrada } = Astro.props;
 const d = entrada.data;
+const Personalizado = d.motor === 'personalizado' ? simPersonalizados[d.componente ?? entrada.id] : undefined;
 const [modulos, lecciones] = await Promise.all([cargarModulos(), getCollection('lecciones')]);
 const modulo = modulos.find((m) => m.slug === d.modulo);
 const porCodigo = new Map(lecciones.map((l) => [l.data.codigo, l]));
@@ -62,7 +64,9 @@ const ld = {
   jsonld={ld}
 >
   <Fragment slot="herramienta">
-    {Simulador ? (
+    {Personalizado ? (
+      <Personalizado id={entrada.id} />
+    ) : Simulador && d.motor === 'ladder' ? (
       <Simulador id={entrada.id} />
     ) : (
       <div class="aviso">

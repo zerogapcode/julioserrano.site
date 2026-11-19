@@ -58,6 +58,10 @@ const escenarios = d.escenarios.map((e) => ({
     estadoInicial={d.estadoInicial}
     compacto={compacto}
   />
+) : d.motor === 'personalizado' ? (
+  <p class="sim-pendiente">
+    <a href={`/simuladores/${id}/`}>Abrir el simulador «{d.titulo}»</a> (se abre en su propia página).
+  </p>
 ) : (
   <p class="sim-pendiente">El simulador «{d.titulo}» está en preparación.</p>
 )}
