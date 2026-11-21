@@ -11,7 +11,7 @@ modo: taller-supervisado
 prerrequisitos: [M1-L04, M2-L01, M2-L02, M6-L03, M6-L04, M6-L05]
 lecciones: [M2-L01, M2-L02, M6-L03, M6-L04, M6-L05]
 simuladores: [diagnostico]
-fichas: [F12, F13, F14]
+fichas: [F12, F13, F14, F15]
 seguridadCritica: true
 ---
 
@@ -24,8 +24,8 @@ Todo lo que se hace a 24 V puedes armarlo tú. Toda medición en el ramal de 120
 ## Datos de la práctica
 
 - **Código:** P01 · **Nivel:** básico · **Duración:** 120 min · **Modo:** taller supervisado (con variante sin taller).
-- **Grupo:** parejas; uno mide y otro lee, anota y vigila. Se rotan los papeles.
-- **Producto:** banco armado y verificado, hoja de registro completa y firma del instructor.
+- **Grupo:** parejas; uno mide y otro anota y vigila. Rotan los papeles.
+- **Producto:** banco verificado y hoja de registro firmada.
 
 ## Objetivo y competencias
 
@@ -38,13 +38,12 @@ Al terminar podrás:
 
 ## Requisitos previos
 
-Lecciones M1-L04, M2-L01, M2-L02, M6-L03, M6-L04 y M6-L05 aprobadas. Sin ellas no entras al taller. Lleva impresa la ficha F12 (medición segura).
+Lecciones M1-L04, M2-L01, M2-L02, M6-L03, M6-L04 y M6-L05 aprobadas. Sin ellas no entras al taller. Lleva impresa la ficha F12.
 
 ## Simúlalo primero
 
-<Herramienta tipo="simulador" id="diagnostico" reto="r2">En nivel intermedio, resuelve una avería que necesite el óhmetro. Antes de medir resistencia, abre -Q1, coloca el candado y verifica la ausencia de tensión. Resultado esperado: el registro muestra 0 V entre L1 y N, y el óhmetro mide sin descontarte puntos.</Herramienta>
+<Herramienta tipo="simulador" id="diagnostico" reto="r2">En nivel intermedio, resuelve una avería que necesite el óhmetro. Antes de medir resistencia, abre -Q1, coloca el candado y verifica la ausencia de tensión. Resultado esperado: el óhmetro mide sin descontarte puntos por medir con tensión.</Herramienta>
 
-Si no completas el reto sin errores de procedimiento, repítelo antes de ir al taller.
 
 ## Materiales, equipos y herramientas
 
@@ -64,10 +63,10 @@ Si no completas el reto sin errores de procedimiento, repítelo antes de ir al t
 </Tabla>
 
 <Revision id="p01-r02" tipo="fabricante" severidad="media" ref="Fichas de los componentes del banco" confianza="media" estado="pendiente" motivo="Valores del banco (50 VA, fusibles, bobina) elegidos como ejemplo; deben confirmarse con los datos del fabricante de cada componente.">
-Estos valores son un ejemplo coherente: 50 VA a 24 V dan 2,08 A, y el fusible de 2 A protege el secundario. Si tu banco usa otros, aplica los datos de placa y las instrucciones del fabricante.
+Valores de ejemplo coherentes: 50 VA a 24 V dan 2,08 A, y -F3 de 2 A protege el secundario. Si tu banco usa otros, aplica los datos del fabricante.
 </Revision>
 
-El ramal de 120 V del taller (interruptor automático -Q1 y tomacorriente) lo prepara el instructor. El primario de -T1 llega a una clavija con el cableado cubierto.
+El ramal de 120 V (interruptor automático -Q1 y tomacorriente) lo prepara el instructor.
 
 ## EPP requerido
 
@@ -92,7 +91,7 @@ Gafas de seguridad, calzado dieléctrico o de seguridad, ropa de algodón de man
 
 ## Esquemas y lista de cables
 
-El banco se alimenta a 24 V CA por -T1, como recomienda el curso para iniciarse. Los conductores 1 a 4 sirven de puntos de medición. La variante a 120 V, hecha solo por el instructor, es el mismo esquema sin -T1. Aquí no hay circuito de potencia: el banco es solo mando.
+El banco se alimenta a 24 V CA por -T1, como recomienda el curso para iniciarse. Los conductores 1 a 4 son puntos de medición. No hay circuito de potencia: el banco es solo mando.
 
 ```esquema titulo="Banco de medición: luz y bobina a 24 V" id="p01-f01"
 alimentacion: 24 V CA, T1, F3
@@ -117,6 +116,8 @@ via: F5 {3} S2[13-14] {4} K1
 | 3 | -F5 borne 2 | -S2 borne 13 |
 | 4 | -S2 borne 14 | -K1 borne A1 |
 | N | -H1 X2 y -K1 A2 | Barra N |
+| 5 | -T1 secundario, borne alto | -F3 entrada |
+| 6 | -T1 secundario, borne común | Barra N |
 
 </Tabla>
 
@@ -154,17 +155,19 @@ Con la clavija fuera y -F3 abierto, para que el secundario de -T1 no falsee las 
 
 ## Puesta en servicio
 
-Primero el mando a 24 V, después el ramal de 120 V. Cada fase con el instructor.
+Primero el mando a 24 V, después el ramal de 120 V; cada fase con el instructor.
 
-<Revision id="p01-r04" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6(7); M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Procedimiento de verificación de ausencia de tensión en el ramal; debe coincidir con M2-L01, M6-L03, M6-L04 y la ficha F12. NFPA 70E es referencia internacional; cotejar con la edición 2027.">
+<Revision id="p01-r04" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, Art. 120; M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Procedimiento de trabajo sin tensión y verificación de ausencia de tensión en el ramal; debe coincidir con M2-L01, M6-L03, M6-L04 y la ficha F12. NFPA 70E es referencia internacional; cotejar con la edición vigente.">
+Las cinco reglas de oro, en este orden: 1) desconectar (seccionar); 2) impedir la reconexión (bloqueo y etiquetado); 3) verificar la ausencia de tensión (vivo–muerto–vivo); 4) poner a tierra y en cortocircuito; 5) proteger frente a elementos próximos en tensión y delimitar la zona. Aquí practicas las tres primeras sobre un tomacorriente; el instructor explica cuándo se exigen la 4 y la 5 (M6-L03). Referencia internacional: NFPA 70E-2024, Art. 120.
+
 <Pasos>
 1. **Fase A, 24 V.** El instructor conecta la clavija y cierra -F3. Mide en V~ la salida de -T1. **Verifica:** alrededor de 24 V, algo más sin carga.
 2. Mide en V~ el conductor 1 contra N, y el 2 contra N con -S1 abierto y luego cerrado. **Verifica:** 24 V en el 1; en el 2, 0 V con -S1 abierto y 24 V con -S1 cerrado.
-3. **Fase B, 120 V (instructor).** El instructor abre -Q1 del ramal, lo bloquea y lo rotula. **Verifica:** candado y tarjeta con su nombre.
-4. **Vivo.** Comprueba el probador en una fuente conocida de 120 V. **Verifica:** indica 120 V.
+3. **Fase B, 120 V (solo con el instructor).** El instructor abre -Q1 del ramal (regla 1), lo bloquea y lo rotula (regla 2). **Verifica:** candado y tarjeta con su nombre.
+4. **Vivo** (regla 3). Con gafas y guantes indicados, comprueba el probador en una fuente conocida de 120 V. **Verifica:** indica 120 V.
 5. **Muerto.** Mide entre fase y neutro, fase y tierra, y neutro y tierra del tomacorriente. **Verifica:** 0 V en las tres.
 6. **Vivo otra vez.** Vuelve a la misma fuente. **Verifica:** indica 120 V; si no, repite todo.
-7. El instructor retira el bloqueo y energiza. Mide entre fase y neutro, fase y tierra, y neutro y tierra. **Verifica:** cerca de 120 V, 120 V y casi 0 V; si el neutro a tierra marca varios voltios, avisa.
+7. El instructor retira su bloqueo y energiza; tú no operas -Q1. Con los guantes puestos, mide entre fase y neutro, fase y tierra, y neutro y tierra. **Verifica:** cerca de 120 V, 120 V y casi 0 V; si el neutro a tierra marca varios voltios, avisa.
 </Pasos>
 </Revision>
 
@@ -174,7 +177,7 @@ Si alguien sufre un choque: no lo toques mientras siga en contacto, corta la ene
 
 ## Hoja de registro
 
-Anota fecha, integrantes, instrumento (categoría y tensión), instructor y firma. Luego:
+Anota fecha, integrantes, instrumento, instructor y firma. Luego:
 
 <Tabla titulo="Registro de mediciones">
 
@@ -194,20 +197,20 @@ Anota fecha, integrantes, instrumento (categoría y tensión), instructor y firm
 <ErroresComunes>
 - **La lámpara no enciende con 24 V en {1}** → -S1 abierto o cable 2 suelto; sin tensión, mide continuidad por tramos.
 - **Marca 0 V con tensión presente** → selector en CC o punta en borne equivocado; revisa selector y bornes.
-- **El probador no indica a 24 V** → su umbral es mayor; verifica con el multímetro en V~.
+- **El probador no indica a 24 V** → su umbral es mayor; usa el multímetro en V~.
 - **Una lectura de decenas de voltios en un conductor suelto** → tensión fantasma; contrasta con LoZ o con el probador y trátala con cuidado.
 - **El fusible -F3 se funde al cerrar** → corto; abre, busca con la prueba en frío y no lo sustituyas por uno mayor.
 </ErroresComunes>
 
 ## Preguntas de cierre
 
-<Comprueba pregunta="¿Por qué se mide el probador antes y después de la medición que importa?">Porque un probador averiado marca 0 V igual que uno bueno en un circuito sin tensión. Solo si funciona antes y después, los 0 V valen.</Comprueba>
+<Comprueba pregunta="¿Por qué se mide el probador antes y después de la medición que importa?">Porque un probador averiado marca 0 V igual que uno bueno. Solo si funciona antes y después, los 0 V valen.</Comprueba>
 
 <Comprueba pregunta="¿Por qué mides continuidad con -F3 abierto y la clavija fuera?">Porque el óhmetro solo funciona sin tensión, y el secundario de -T1, de pocos ohmios, falsearía lo que mides entre la entrada y N.</Comprueba>
 
 <Comprueba pregunta="Mides en el ramal y tu punta roja está en el borne A. ¿Qué ocurre y qué debiste revisar?">Haces un cortocircuito; debiste revisar selector y bornes antes de apoyar las puntas.</Comprueba>
 
-<Comprueba pregunta="¿Qué relación hay entre 120 V y 24 V en -T1 y qué corriente da 50 VA a 24 V?">La relación es 120/24 = 5:1. La corriente de 50 VA a 24 V es 50/24 = 2,08 A.</Comprueba>
+<Comprueba pregunta="¿Qué corriente da -T1 de 50 VA a 24 V?">50/24 = 2,08 A; por eso -F3 es de 2 A.</Comprueba>
 
 ## Rúbrica
 
@@ -232,4 +235,4 @@ Un fallo en los criterios 1 a 3 repite la práctica, sin importar el total.
 
 ## Variante sin taller
 
-Abre el simulador de diagnóstico, resuelve las averías del nivel básico y del intermedio y anota las lecturas en la hoja de registro. Si prefieres, usa CADe_SIMU con el esquema de arriba. Tras cada práctica, repasa la ficha F12 y practica la secuencia del vivo–muerto–vivo en voz alta.
+Abre el simulador de diagnóstico, resuelve las averías del nivel básico y del intermedio y anota las lecturas en la hoja de registro. También puedes usar CADe_SIMU con el esquema de arriba. Repasa la ficha F12 y di en voz alta la secuencia vivo–muerto–vivo.

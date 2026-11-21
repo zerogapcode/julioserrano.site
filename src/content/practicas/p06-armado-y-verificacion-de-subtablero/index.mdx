@@ -1,7 +1,7 @@
 ---
 codigo: P06
 titulo: "Armado y verificación de un subtablero con GFCI y DPS"
-descripcion: "Arma un subtablero 120/240 V con principal, GFCI, alumbrado y DPS; verifícalo en frío con el multímetro y pónlo en servicio con el instructor."
+descripcion: "Arma un subtablero 120/240 V con principal, GFCI, alumbrado y DPS; verifícalo en frío con el multímetro y ponlo en servicio con el instructor."
 modulo: instalaciones
 nivel: intermedio
 duracionMin: 180
@@ -38,11 +38,11 @@ Al terminar, sabrás armar un subtablero con principal, interruptor automático 
 
 ## Requisitos previos
 
-Haber cursado M2-L01, M3-L03, M3-L07, M3-L08, M3-L09 y, de seguridad, M6-L03, M6-L04 y M6-L05. Sin eso, no entres.
+Haber cursado M2-L01, M3-L03, M3-L07, M3-L08, M3-L09 y, de seguridad, M6-L03, M6-L04 y M6-L05.
 
 ## Simúlalo primero
 
-<Herramienta tipo="calculadora" id="caida-de-tension-y-calibre">Calcula 30 A en 3 m de 10 AWG de cobre; resultado esperado: una caída de unos 0,7 V (0,6 %), muy por debajo del 3 % recomendado.</Herramienta>
+<Herramienta tipo="calculadora" id="caida-de-tension-y-calibre">Calcula 30 A en 3 m de 10 AWG de cobre; resultado esperado: una caída de unos 0,7 V (0,6 % de 120 V), muy por debajo del 3 % recomendado.</Herramienta>
 
 <Herramienta tipo="calculadora" id="ley-de-ohm-y-potencia">Calcula la corriente de una lámpara de 100 W a 120 V; resultado esperado: 0,83 A, mucho menos que el límite de -Q2.</Herramienta>
 
@@ -77,7 +77,7 @@ Lentes de seguridad, calzado dieléctrico, ropa de algodón de manga larga sin j
 
 | Peligro | Consecuencia | Control |
 |---|---|---|
-| Tablero con tensión mientras cableas | Choque, quemadura | Alimentador sin conectar, LOTO y vivo-muerto-vivo |
+| Tablero con tensión mientras cableas | Choque, quemadura | Alimentador desconectado, bloqueo y etiquetado, y vivo–muerto–vivo |
 | Borne flojo | Calentamiento, arco | Torque del fabricante, revisión con tirón |
 | Neutro unido a tierra | Corriente de retorno en el chasis | Barra de neutro aislada del gabinete |
 | Cable de DPS largo | Tensión extra en el impulso | Conductores cortos y rectos |
@@ -116,6 +116,7 @@ via: Q3 {6} S1[13-14] {7} E2
 | 18 | -Q2:N (neutro de carga) | -XS1 (borne plateado) | 12 |
 | 19, 20 | -X2, -X3 | -E2:N, -XS1:PE | 14, 12 |
 | 21 | -X3 | -E2:PE | 14 |
+| 22 | -Q2:N (cable flexible) | -X2 | 12 |
 
 </Tabla>
 
@@ -130,7 +131,7 @@ Aguas abajo de la acometida, el neutro no se une a la tierra: la barra de neutro
 ## Montaje paso a paso
 
 <Revision id="p06-r04" tipo="seguridad" severidad="alta" ref="M6-L03; M6-L04; NFPA 70E (2024), Art. 120" confianza="media" estado="pendiente" motivo="Procedimiento de trabajo sin tensión y bloqueo resumido de M6-L03 y M6-L04; NFPA 70E es referencia internacional, no ley venezolana.">
-Antes de tocar el alimentador, el instructor abre su interruptor, lo bloquea con candado y etiqueta, y verifica ausencia de tensión con vivo-muerto-vivo: probador en una fuente conocida, medición entre todos los pares de conductores y tierra, y de nuevo la fuente conocida. Quien arma pone su candado.
+Antes de tocar el alimentador, el instructor aplica las cinco reglas de oro: 1) desconectar (seccionar); 2) impedir la reconexión (bloqueo y etiquetado); 3) verificar la ausencia de tensión (vivo–muerto–vivo: probador en una fuente conocida, medición entre todos los pares de conductores y tierra, y de nuevo la fuente conocida); 4) poner a tierra y en cortocircuito, solo si el instructor lo exige; 5) proteger frente a elementos próximos en tensión y delimitar la zona. Quien arma pone su candado y no empieza hasta que el instructor confirme.
 </Revision>
 
 <Pasos>
@@ -139,7 +140,7 @@ Antes de tocar el alimentador, el instructor abre su interruptor, lo bloquea con
 2. **Barras.** Instala las barras y comprueba que la de neutro está aislada del gabinete. Verifica: no suena continuidad entre -X2 y el cuerpo metálico.
 3. **Principal.** Monta -Q1 y los conductores 8 y 9 a las barras con el par de apriete del fabricante. Verifica: tirón suave a cada borne.
 4. **Ramales.** Monta -Q2, -Q3 y los cables 5 a 7, 10 a 13, 18 a 21. Verifica: calibre y color iguales a la lista.
-5. **GFCI.** Conecta el neutro de carga del GFCI al conductor 18 y su cable flexible a -X2. Verifica: ningún neutro compartido con otro circuito.
+5. **GFCI.** Conecta el neutro de carga del GFCI al conductor 18 y su cable flexible a -X2 (conductor 22). Verifica: ningún neutro compartido con otro circuito.
 6. **DPS.** Monta -Q4 y -F1 con los cables 14 a 17, cortos y rectos. Verifica: sin bucles; el DPS cerca de las barras.
 7. **Cargas.** Conecta -XS1, -S1 y -E2. Verifica: tierra verde a cada caja y a cada tomacorriente.
 8. **Directorio.** Rotula cada interruptor en la puerta. Verifica: todo circuito nombrado y legible.
@@ -154,7 +155,7 @@ Con el alimentador desconectado y los interruptores cerrados, mide en continuida
 
 | Medición | Esperado |
 |---|---|
-| Cada conductor 1 a 21, de punta a punta | Menor que 0,5 Ω |
+| Cada conductor 1 a 22, de punta a punta | Menor que 0,5 Ω |
 | -X3 a gabinete metálico | Menor que 0,5 Ω |
 | -X2 a gabinete o a -X3 | Abierto (OL) |
 | -X4 a -X5 y -X4 a -X3 | Abierto (OL) |
@@ -177,7 +178,7 @@ No uses megóhmetro con el DPS ni el GFCI conectados: los dañarías.
 ## Puesta en servicio
 
 <Revision id="p06-r05" tipo="seguridad" severidad="alta" ref="M6-L03; CEN, Sección 110.26" confianza="media" estado="pendiente" motivo="Secuencia de energización supervisada; el orden y los criterios los confirma el instructor en el taller.">
-Con el instructor: despeja el área, abre todos los interruptores, retira el bloqueo y conecta el alimentador. Cierra -Q1, mide en las barras y ve cerrando los demás uno por uno, de pie a un lado del gabinete y con la tapa puesta.
+Solo con el instructor: despeja el área, abre todos los interruptores, coloca la tapa frontal y retira el bloqueo cuando él lo indique. Cierra -Q1 de pie a un lado del gabinete, con el rostro apartado. Las mediciones en las barras las hace el instructor, o tú bajo su vigilancia, con EPP y puntas CAT III. Luego cierra los demás interruptores uno por uno.
 </Revision>
 
 1. **Barras primero.** Con -Q1 cerrado, mide tensiones en las barras: -X4 a -X2, -X5 a -X2 y -X4 a -X5. Esperado: 120, 120 y 240 V, con holgura de unos ±5 % (114 a 126 V y 228 a 252 V).
@@ -250,4 +251,4 @@ El interruptor de respaldo del DPS, la longitud máxima de sus conductores, el p
 
 ## Variante sin taller
 
-Sin taller, haz el armado en papel: dibuja el unifilar y la lista de cables, elige el calibre de cada circuito con <Norma ref="CEN, Tabla 310.16" /> y <Norma ref="CEN, Tabla 250.122" />, y predice las lecturas de la prueba en frío. Revisa el calibre en la calculadora de caída de tensión.
+Sin taller, haz el armado en papel: dibuja el unifilar y la lista de cables, elige cada calibre con <Norma ref="CEN, Tabla 310.16" /> y <Norma ref="CEN, Tabla 250.122" />, y predice las lecturas de la prueba en frío.

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 280" role="img" font-family="JetBrains Mono, monospace">
-<title>Prueba de polaridad: el transformador -T1 aplica 24 V CA entre T1 y T4, T4 se une con T2 y el voltímetro entre T1 y T5 lee unos 12 V si todo está bien o unos 36 V si la bobina T2-T5 está invertida</title>
+<title>Prueba de polaridad: el transformador -T1 aplica 24 V CA entre T1 y T4, T4 se une con T2 y el voltímetro entre T1 y T5 da una lectura distinta si la bobina T2-T5 está invertida; los valores dependen del motor y se comparan con un motor conocido</title>
 <rect x="10" y="90" width="76" height="70" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
 <g font-size="13" fill="var(--fg)" text-anchor="middle"><text x="48" y="120">-T1</text><text x="48" y="142">24 V CA</text></g>
 <g fill="none" stroke="var(--fg-2)" stroke-width="2">
@@ -23,8 +23,8 @@
 <text x="184" y="95" fill="var(--muted)">A</text><text x="184" y="177" fill="var(--muted)">B</text>
 </g>
 <g font-size="12">
-<text x="290" y="112" fill="var(--ok)">Bien: unos 12 V</text>
-<text x="290" y="134" fill="var(--fault)">Invertida: unos 36 V</text>
-<text x="290" y="162" fill="var(--muted)">Límite: 24 V</text>
+<text x="290" y="112" fill="var(--ok)">Bien: una lectura</text>
+<text x="290" y="134" fill="var(--fault)">Invertida: otra</text>
+<text x="290" y="162" fill="var(--muted)">Compara con motor</text><text x="290" y="180" fill="var(--muted)">conocido</text>
 </g>
 </svg>

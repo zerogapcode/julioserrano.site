@@ -41,9 +41,9 @@ Lecciones M2-L01, M3-L04, M3-L07, M3-L09, M6-L03, M6-L04 y M6-L05 aprobadas. Lle
 
 ## Simúlalo primero
 
-<Herramienta tipo="calculadora" id="caida-de-tension-y-calibre">Calcula la caída de tensión de un ramal monofásico de 120 V con 15 A y 25 m de longitud, con 14 AWG de cobre, y comprueba si sube el calibre. Resultado esperado: sabrás por qué el ramal de iluminación y el de tomacorrientes no siempre usan el mismo calibre.</Herramienta>
+<Herramienta tipo="calculadora" id="caida-de-tension-y-calibre">Calcula la caída de tensión de un ramal monofásico de 120 V con 15 A y 25 m de longitud, con 14 AWG de cobre, y comprueba si sube el calibre.</Herramienta>
 
-Después, recorre en papel las cuatro posiciones de los interruptores de tres vías del esquema.
+Después, recorre en papel las cuatro posiciones de los interruptores de tres vías.
 
 ## Materiales, equipos y herramientas
 
@@ -126,7 +126,7 @@ via: F5 {3} ( S1[11-12] S2[11-12] | S1[13-14] S2[13-14] ) H2
 <Figura src="./img/p05-f03.svg" alt="Tomacorriente -XS1: la fase 7 sale de -Q1 al tornillo de latón, el neutro 8 va de la barra N al tornillo plateado y la tierra 9 va de la barra de tierra al tornillo verde." pie="Figura 3. Ramal de 120 V del tomacorriente, que arma el instructor." />
 
 <Revision id="p05-r04" tipo="dato-local" severidad="media" ref="Ficha F06" confianza="media" estado="pendiente" motivo="Colores de conductores y tornillos del tomacorriente según la práctica habitual en Venezuela; confirmar con el CEN y con el fabricante.">
-En el tomacorriente, el tornillo de latón (dorado) recibe la fase, el plateado el neutro y el verde la tierra. Los colores de los conductores los fija el instructor según la ficha F06; lo que manda es la función, no el color.
+En el tomacorriente, el tornillo de latón (dorado) recibe la fase, el plateado el neutro y el verde la tierra. Los colores de los conductores los fija el instructor (ficha F06): manda la función, no el color.
 </Revision>
 
 <Tabla titulo="Lista de cables del ramal de 120 V (lo arma el instructor)">
@@ -153,16 +153,16 @@ En el tomacorriente, el tornillo de latón (dorado) recibe la fase, el plateado 
 
 ## Prueba en frío
 
-Con la clavija fuera y -F3 abierto, mide continuidad o resistencia.
+Con la clavija fuera, -F3 abierto y -F4 y -F5 con su fusible puesto, mide continuidad o resistencia.
 
 <Tabla titulo="Valores esperados sin tensión">
 
 | Medición | Condición | Esperado |
 |---|---|---|
-| Entrada de -F4 a N | -S3 abierto | OL |
-| Entrada de -F4 a N | -S3 cerrado | Valor finito de la lámpara, no cercano a 0 Ω |
-| Entrada de -F5 a N | -S1 y -S2 en la misma posición | Valor finito de la lámpara |
-| Entrada de -F5 a N | -S1 y -S2 en posiciones distintas | OL |
+| Borne 2 de -F4 (conductor 1) a N | -S3 abierto | OL |
+| Borne 2 de -F4 (conductor 1) a N | -S3 cerrado | Valor finito de la lámpara, no cercano a 0 Ω |
+| Borne 2 de -F5 (conductor 3) a N | -S1 y -S2 en la misma posición | Valor finito de la lámpara |
+| Borne 2 de -F5 (conductor 3) a N | -S1 y -S2 en posiciones distintas | OL |
 | Barra de tierra a carcasa del tomacorriente | Instructor | Cercano a 0 Ω |
 | Fase a neutro y fase a tierra del ramal | Instructor, -Q1 abierto | OL en ambos |
 
@@ -174,16 +174,18 @@ Con la clavija fuera y -F3 abierto, mide continuidad o resistencia.
 
 Primero el banco a 24 V, después el ramal de 120 V, con el instructor.
 
-<Revision id="p05-r05" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6(7); M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Procedimiento de energización y de ausencia de tensión del ramal; debe coincidir con M6-L03, M6-L04 y la ficha F13. NFPA 70E es referencia internacional.">
+<Revision id="p05-r05" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, Art. 120; M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Procedimiento de energización y de ausencia de tensión del ramal; debe coincidir con M6-L03, M6-L04 y la ficha F13. NFPA 70E es referencia internacional.">
 <Pasos>
 1. **Fase A, 24 V.** El instructor conecta la clavija y cierra -F3. **Verifica:** alrededor de 24 V en la salida de -T1.
 2. Opera -S3. **Verifica:** -H1 enciende y apaga con cada operación.
 3. Opera -S1 y -S2 en las cuatro combinaciones. **Verifica:** -H2 enciende solo con ambos en la misma posición.
-4. **Fase B, 120 V (instructor).** El instructor abre -Q1 del ramal, lo bloquea y lo rotula. **Verifica:** candado y tarjeta con su nombre.
-5. **Vivo.** Comprueba el probador en una fuente conocida de 120 V. **Verifica:** indica 120 V.
-6. **Muerto.** Mide fase a neutro, fase a tierra y neutro a tierra en el tomacorriente. **Verifica:** 0 V en las tres.
-7. **Vivo otra vez.** Vuelve a la fuente conocida. **Verifica:** indica 120 V; si no, repite todo.
-8. El instructor retira el bloqueo y energiza. Conecta el probador de tomacorrientes. **Verifica:** cerca de 120 V de fase a neutro y de fase a tierra, y casi 0 V de neutro a tierra; el probador indica conexión correcta.
+4. **Fase B, 120 V (instructor). Regla 1, desconectar.** El instructor abre -Q1 y el seccionador que alimenta el ramal. **Verifica:** ambos abiertos a la vista.
+5. **Regla 2, impedir la reconexión.** El instructor bloquea y rotula (bloqueo y etiquetado). **Verifica:** candado y tarjeta con su nombre.
+6. **Regla 3, verificar la ausencia de tensión (vivo–muerto–vivo). Vivo.** Comprueba el probador en una fuente conocida de 120 V. **Verifica:** indica 120 V.
+7. **Muerto.** Mide fase a neutro, fase a tierra y neutro a tierra en el tomacorriente. **Verifica:** 0 V en las tres.
+8. **Vivo otra vez.** Vuelve a la fuente conocida. **Verifica:** indica 120 V; si no, repite todo.
+9. **Reglas 4 y 5.** En este ramal de 120 V de banco el instructor decide si hace falta poner a tierra y en cortocircuito; en todo caso delimita la zona y protege frente a elementos próximos en tensión. **Verifica:** zona señalizada y nadie ajeno dentro.
+10. El instructor retira el bloqueo y energiza. Conecta el probador de tomacorrientes. **Verifica:** cerca de 120 V de fase a neutro y de fase a tierra, y casi 0 V de neutro a tierra; el probador indica conexión correcta.
 </Pasos>
 </Revision>
 
@@ -197,8 +199,8 @@ Si alguien sufre un choque: no lo toques mientras siga en contacto, corta la ene
 
 | Punto | Esperado | Medido | ¿Cumple? |
 |---|---|---|---|
-| Entrada de -F4 a N, -S3 abierto | OL | | |
-| Entrada de -F5 a N, posiciones distintas | OL | | |
+| Borne 2 de -F4 a N, -S3 abierto | OL | | |
+| Borne 2 de -F5 a N, posiciones distintas | OL | | |
 | Salida de -T1 | Alrededor de 24 V | | |
 | -H2 con las cuatro combinaciones | Enciende en 2 de 4 | | |
 | Tomacorriente: fase a neutro | Cerca de 120 V | | |

@@ -17,7 +17,7 @@ seguridadCritica: true
 
 <Seguridad nivel="peligro" titulo="La alimentación va siempre al lado de 120 V">
 <Revision id="p08-r01" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Riesgo de elevación de tensión por conectar la fuente al devanado equivocado; frontera de la práctica (tensión de red solo con instructor).">
-Un transformador funciona en los dos sentidos: si conectas 120 V a los bornes de 24 V, en los de 120 V aparecen unos 600 V. Por eso la fuente solo se conecta a H1-H2, con el instructor presente, y la tensión de red nunca la aplicas tú sin él.
+Un transformador funciona en los dos sentidos: si conectas 120 V a los bornes de 24 V, en los de 120 V aparecen unos 600 V. Por eso la fuente solo se conecta a H1-H2. Se mide primero con 24 V; los 120 V los aplica el instructor, nunca tú solo.
 </Revision>
 </Seguridad>
 
@@ -33,11 +33,11 @@ Al terminar podrás:
 - Leer la placa de un transformador de control y calcular su relación y sus corrientes nominales (M4-L01).
 - Medir la relación con dos voltímetros y calcular su desviación respecto a la de placa.
 - Determinar la polaridad con la prueba del puente y decidir si coincide con los bornes marcados.
-- Cambiar conexiones sin tensión, con bloqueo y verificación de ausencia de tensión.
+- Cambiar conexiones sin tensión, aplicando las cinco reglas de oro (M6-L03).
 
 ## Requisitos previos
 
-Lecciones M2-L01, M2-L02, M4-L01, M6-L03, M6-L04 y M6-L05 aprobadas. Lleva impresas las fichas F12 y F13.
+Lecciones M2-L01, M2-L02, M4-L01, M6-L03, M6-L04 y M6-L05 aprobadas. Lleva impresas las fichas F12, F13 y F14.
 
 ## Simúlalo primero
 
@@ -52,7 +52,7 @@ No hay simulador de polaridad. Con 24,0 V aplicados, en el secundario aparecen 2
 | Elemento | Valor nominal | Cantidad |
 |---|---|---|
 | Transformador de control -T1 | 100 VA, 120/24 V, bornes H1-H2 y X1-X2 | 1 |
-| Fuente de c.a. variable y aislada | 0 a 120 V, con interruptor | 1 |
+| Fuente de c.a. variable y aislada: variac más transformador de aislamiento | 0 a 120 V, con interruptor; el variac solo no aísla de la red | 1 |
 | Fusible -F1 retardado con portafusible | 2 A | 1 |
 | Multímetros V~ | CAT III 600 V | 2 |
 | Pinza amperimétrica | Escala de 1 A o menor | 1 |
@@ -89,7 +89,7 @@ Gafas de seguridad, calzado de seguridad sin partes metálicas expuestas, ropa d
 
 ## Esquemas y lista de cables
 
-La medición es de baja tensión: primero con 24 V en el primario y solo después con 120 V. El circuito de carga, con el transformador alimentado por H1-H2, es este:
+La medición es de baja tensión: primero con 24 V en el primario y solo después con 120 V. Este es el circuito de carga. **Aclaración:** el esquema dibuja el primario de -T1 como «L1-L2» porque así representa el transformador de mando; en el montaje el primario es H1-H2, alimentado desde la fuente aislada, y los bornes X1 y X2 de la lámpara -H3 no son los del secundario de -T1.
 
 ```esquema titulo="Carga de 24 V en el secundario de -T1" id="p08-f03"
 alimentacion: 24 V CA, T1
@@ -117,14 +117,16 @@ via: S1[13-14] {5} H3
 
 </Tabla>
 
+Los voltímetros y la pinza llevan sus propias puntas; el número 5 del esquema es el conductor 5 de la lista.
+
 ## Montaje paso a paso
 
 <Pasos>
-1. Con la fuente apagada y desconectada, anota los datos de la placa de -T1. **Verifica:** kVA o VA, 120/24 V y marcas H1-H2 y X1-X2 anotadas en la hoja.
+1. Con la fuente apagada y desconectada, anota los datos de la placa de -T1. **Verifica:** VA, 120/24 V y marcas H1-H2 y X1-X2 anotadas en la hoja.
 2. Calcula la relación nominal y las corrientes nominales. **Verifica:** a = 5; I1 = 0,83 A; I2 = 4,17 A.
-3. Monta los conductores 1 a 3 y la medición de V1 en H1-H2, con la fuente en cero. **Verifica:** el selector del multímetro está en V~ y el rango admite 24 V.
-4. Conecta V2 en X1-X2. **Verifica:** secundario sin carga y sin puente.
-5. Revisa que -F1 sea de 2 A retardado y que el fusible se mire con la fuente apagada. **Verifica:** continuidad del fusible.
+3. Revisa -F1 (2 A retardado) fuera del circuito. **Verifica:** continuidad del fusible.
+4. Monta los conductores 1 a 3 con la fuente en cero y abierta, y V1 en H1-H2. **Verifica:** el multímetro está en V~ y su rango admite 24 V.
+5. Conecta V2 en X1-X2. **Verifica:** secundario sin carga y sin puente.
 6. Pide al instructor que revise el montaje antes de energizar. **Verifica:** firma en la hoja de registro.
 </Pasos>
 
@@ -132,11 +134,15 @@ via: S1[13-14] {5} H3
 
 Con la fuente apagada, bloqueada y verificada sin tensión, mide con el multímetro en ohmios.
 
-<Revision id="p08-r04" tipo="seguridad" severidad="alta" ref="M6-L03; M6-L04; F13" confianza="media" estado="pendiente" motivo="Procedimiento de trabajo sin tensión: apertura, bloqueo y verificación de ausencia de tensión antes de tocar bornes; aplica antes de cada cambio de conexión.">
+<Revision id="p08-r04" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, Art. 120; M6-L03; M6-L04; F13" confianza="media" estado="pendiente" motivo="Procedimiento de trabajo sin tensión: las cinco reglas de oro antes de tocar bornes; aplica antes de cada cambio de conexión.">
+Antes de cada cambio de conexión aplica las cinco reglas de oro, en este orden (referencia internacional: NFPA 70E-2024, Art. 120):
+
 <Pasos>
-1. Apaga la fuente y desconéctala de la red. **Verifica:** interruptor abierto y clavija fuera.
-2. Coloca tu candado y tu etiqueta. **Verifica:** nadie puede cerrar la fuente sin retirarlos.
-3. Comprueba el multímetro en una fuente conocida, mide H1-H2 y X1-X2, y vuelve a comprobarlo. **Verifica:** 0 V en los bornes y el multímetro funciona.
+1. Desconectar (seccionar): apaga la fuente y sácala de la red. **Verifica:** interruptor abierto y clavija fuera.
+2. Impedir la reconexión (bloqueo y etiquetado): coloca tu candado y tu etiqueta. **Verifica:** nadie puede cerrar la fuente sin retirarlos.
+3. Verificar la ausencia de tensión (vivo–muerto–vivo): comprueba el multímetro en una fuente conocida, mide H1-H2 y X1-X2 y vuélvelo a comprobar. **Verifica:** 0 V en los bornes y el multímetro funciona.
+4. Poner a tierra y en cortocircuito: en este banco aislado de baja tensión no se instalan equipos de puesta a tierra temporal, salvo que el instructor lo indique. **Verifica:** el instructor dejó dicho si aplica.
+5. Proteger frente a elementos próximos en tensión y delimitar la zona: cubre los bornes de la fuente y marca el área del banco. **Verifica:** nada con tensión queda al alcance.
 </Pasos>
 </Revision>
 
@@ -159,24 +165,24 @@ Con la fuente apagada, bloqueada y verificada sin tensión, mide con el multíme
 
 Primero el circuito de medición en vacío, luego la prueba de polaridad y al final, con carga y 120 V.
 
-<Revision id="p08-r05" tipo="seguridad" severidad="alta" ref="IEEE C57.12.90; M6-L03" confianza="media" estado="pendiente" motivo="Secuencia de energización con el instructor; el paso a tensión de red y la prueba con carga son pasos con tensión.">
+<Revision id="p08-r05" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, Art. 120; M6-L03" confianza="media" estado="pendiente" motivo="Secuencia de energización con el instructor; el paso a tensión de red y la prueba con carga son pasos con tensión.">
 <Pasos>
 1. Con el instructor, lleva la fuente a cero, ciérrala y sube hasta 24,0 V en V1. **Verifica:** V2 marca unos 4,8 V.
 2. Anota V1 y V2 y baja la fuente a cero. **Verifica:** a = V1 / V2, cercana a 5.
-3. Abre y bloquea la fuente, y coloca el puente 7 entre H1 y X1. **Verifica:** puente firme y sin otro conductor tocado.
+3. Aplica las cinco reglas de oro y coloca el puente 7 entre H1 y X1. **Verifica:** puente firme y sin otro conductor tocado.
 4. Mueve V2 entre H2 y X2, sube la fuente a 24,0 V y lee. **Verifica:** 19,2 V es sustractiva y 28,8 V, aditiva; después, baja la fuente a cero.
-5. Abre y bloquea la fuente, retira el puente y conecta -S1 y -H3. **Verifica:** puente fuera y carga con -S1 abierto.
-6. Solo con el instructor, sube a 120 V en V1, mide V2 en vacío, y con la pinza la corriente de vacío del primario. **Verifica:** V2 cerca de 24 V y corriente mucho menor que 0,83 A.
+5. Aplica las cinco reglas de oro, retira el puente y conecta -S1 y -H3. **Verifica:** puente fuera y carga con -S1 abierto.
+6. Solo con el instructor presente y después de que revise el montaje, sube a 120 V en V1, mide V2 en vacío, y con la pinza la corriente de vacío del primario. **Verifica:** V2 cerca de 24 V y corriente mucho menor que 0,83 A.
 7. Cierra -S1 y mide I1 e I2 con la pinza, uno a la vez. **Verifica:** I2 cerca de 1,67 A e I1 unas 5 veces menor, más la corriente de vacío.
-8. Apaga la fuente, bloquéala y verifica ausencia de tensión antes de desmontar. **Verifica:** 0 V en H1-H2 y X1-X2.
+8. Aplica las cinco reglas de oro antes de desmontar. **Verifica:** 0 V en H1-H2 y X1-X2.
 </Pasos>
 </Revision>
 
-<Revision id="p08-r06" tipo="tabla" severidad="alta" ref="CEN, Tabla 450.3(B)" confianza="media" estado="pendiente" motivo="Porcentaje de la tabla de protección de transformadores de 600 V o menos; transcrito del NEC 2005/2008, falta cotejar con el CEN 2009.">
+<Revision id="p08-r06" tipo="tabla" severidad="alta" ref="CEN, Sección 450.3(B), Tabla 450.3(B)" confianza="media" estado="pendiente" motivo="Porcentaje de la tabla de protección de transformadores de 600 V o menos; transcrito del NEC 2005/2008, falta cotejar con el CEN 2009.">
 Para el fusible del primario, la Tabla 450.3(B) fija, con solo protección primaria y primario menor de 2 A, un máximo de <ValorTabla tabla="cen-450-3-b" fila="Solo primario, primario menor de 2 A" columna="pct_primario" /> % de la corriente nominal. Con 0,83 A, el máximo es 2,5 A, y por eso se usa un fusible retardado de 2 A.
 </Revision>
 
-<Revision id="p08-r07" tipo="normativa" severidad="media" ref="IEEE C57.12.90" confianza="media" estado="pendiente" motivo="La tolerancia de relación de 0,5 % es de la norma internacional para transformadores de distribución; la de 2 % es criterio didáctico de esta práctica.">
+<Revision id="p08-r07" tipo="normativa" severidad="media" ref="IEEE C57.12.00" confianza="media" estado="pendiente" motivo="La tolerancia de relación de 0,5 % es de la norma internacional para transformadores de distribución; la de 2 % es criterio didáctico de esta práctica.">
 En transformadores de distribución, la IEEE C57.12.00 acepta una diferencia de 0,5 % entre la relación medida y la de placa. Como tus voltímetros son de taller, en esta práctica aceptas hasta 2 %.
 </Revision>
 
@@ -227,7 +233,7 @@ Anota la desviación porcentual de a.
 | Criterio | Evidencia | Máx. |
 |---|---|---|
 | Seguridad: ART y EPP | Revisados antes de empezar | 2 |
-| Seguridad: bloqueo y ausencia de tensión | Aplicados antes de cada cambio | 2 |
+| Seguridad: cinco reglas de oro | Aplicadas antes de cada cambio | 2 |
 | Lectura de la placa | Datos y corrientes correctos | 2 |
 | Prueba en frío | Tabla completa | 2 |
 | Conexión del montaje | Según la lista de cables | 2 |
@@ -243,4 +249,4 @@ Un fallo en los criterios 1 y 2 repite la práctica, sin importar el total.
 
 ## Variante sin taller
 
-Con 24,0 V aplicados, un transformador de 120/24 V da 4,76 V en el secundario. La relación es 24,0 / 4,76 = 5,04, con +0,8 % de desviación: pasa el criterio de 2 %. Con el puente H1-X1, la lectura entre H2 y X2 es 19,24 V, menos que lo aplicado: polaridad sustractiva. Con carga, I2 = 1,67 A e I1 = 0,34 A: I2 / I1 = 4,9.
+Con 24,0 V aplicados, un transformador de 120/24 V da 4,76 V en el secundario. La relación es 24,0 / 4,76 = 5,04, con +0,8 % de desviación: pasa el criterio de 2 %. Con el puente H1-X1, la lectura entre H2 y X2 es 19,24 V, menos que lo aplicado: polaridad sustractiva. Con carga y 120 V, I2 = 1,67 A e I1 = 0,34 A (incluye la corriente de vacío): I2 / I1 = 4,9.

@@ -1,7 +1,7 @@
 ---
 codigo: P07
 titulo: "Identificación de puntas y conexión de motor 230/460 V"
-descripcion: "Identifica con el óhmetro y 24 V CA las puntas de un motor de 9 puntas, conéctalo en serie o en paralelo según la red y arráncalo con instructor."
+descripcion: "Identifica con el óhmetro y una prueba de 24 V CA las puntas de un motor de 9 puntas, conéctalo en serie o en paralelo según la red y arráncalo con instructor."
 modulo: maquinas
 nivel: intermedio
 duracionMin: 150
@@ -29,7 +29,7 @@ seguridadCritica: true
 
 ## Objetivo y competencias
 
-Al terminar habrás agrupado las puntas de un motor de 9 puntas con el óhmetro, comprobado su polaridad con 24 V CA y conectado el motor en serie (460 V) o en paralelo (230 V), según la red, y lo habrás arrancado con instructor.
+Al terminar habrás agrupado las puntas de un motor de 9 puntas con el óhmetro, comprobado la polaridad de sus bobinas con 24 V CA y conectado el motor en serie (460 V) o en paralelo (230 V), según la red, y lo habrás arrancado con instructor.
 
 
 ## Requisitos previos
@@ -148,7 +148,7 @@ El conductor de tierra va verde <Norma ref="CEN, Sección 250.119" />. Con tres 
 
 <Pasos>
 
-1. Con el instructor, abre -Q1, aplica tu candado y tarjeta, y verifica ausencia de tensión en los bornes del motor con un instrumento que probaste antes y después en una fuente conocida. **Verifica:** el instrumento marca 0 V entre las tres líneas y la carcasa.
+1. Aplica con el instructor las cinco reglas de oro (<Norma ref="NFPA 70E-2024, Art. 120" />, referencia internacional): **(1)** desconecta y secciona abriendo -Q1; **(2)** impide la reconexión con tu candado y tu tarjeta; **(3)** verifica la ausencia de tensión en los bornes del motor con el método vivo–muerto–vivo (pruebas el instrumento en una fuente conocida, mides y lo pruebas de nuevo); **(4)** pon a tierra y en cortocircuito si el instructor lo exige para este equipo; **(5)** protege frente a elementos próximos en tensión y delimita la zona de trabajo. **Verifica:** el instrumento marca 0 V entre las tres líneas y entre cada línea y la carcasa.
 2. Anota la placa: tensión, corriente, conexión y diagrama de puntas. **Verifica:** coincide con la ficha F10 y con la red que te da el instructor.
 3. Suelta las puntas del motor, sepáralas y deja la tapa abierta. **Verifica:** ninguna punta toca otra ni la carcasa.
 
@@ -160,17 +160,17 @@ El conductor de tierra va verde <Norma ref="CEN, Sección 250.119" />. Con tres 
 
 4. Con el multímetro en ohmios, mide entre todas las parejas de puntas y agrúpalas. **Verifica:** aparecen tres pares y un trío.
 5. Con el megóhmetro a <ValorTabla tabla="ieee-43-aislamiento" fila="tp-menor-1000" columna="valor" /> V c.c., mide cada grupo contra la carcasa (como en P03) y descarga el devanado. **Verifica:** cada lectura supera <ValorTabla tabla="ieee-43-aislamiento" fila="ir-aleatorio-bt" columna="valor" /> MΩ.
-6. Haz la prueba de polaridad de 24 V CA (sección siguiente). **Verifica:** las dos lecturas son menores que 24 V.
+6. Con el instructor, haz la prueba de polaridad de 24 V CA (sección siguiente), primero en un motor conocido. **Verifica:** las tres lecturas son parecidas entre sí; una que se aparte señala una bobina invertida.
 7. Haz los puentes de la tabla según la red; aísla cada unión con terminal y cinta. **Verifica:** un puente por unión y ninguna punta suelta.
 8. Conecta los conductores 41, 42 y 43 y la tierra 50, y cierra la tapa. **Verifica:** cada número coincide con la lista de cables.
 
 </Pasos>
 
-<Revision id="p07-r05" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Relación de tensiones deducida de la inductancia mutua entre fases (cos 120° = −0,5); los valores reales dependen del motor.">
-Prueba de polaridad. Une T4 con T2 y aplica 24 V CA entre T1 y T4 con -T1. En el motor sano, T2-T5 recibe cerca de 12 V, la mitad y en sentido contrario, y entre T1 y T5 lees unos 12 V. Si lees más de 24 V (unos 36 V), la bobina T2-T5 está invertida. Repite con T2-T5 y T3-T6.
+<Revision id="p07-r05" tipo="fabricante" severidad="media" confianza="baja" estado="pendiente" motivo="Prueba de polaridad por acoplamiento entre fases: el principio es razonable, pero las cifras dependen del motor y del equipo; el redactor retiró los valores deducidos (12 V y 36 V). Falta validarla con un motor real.">
+Prueba de polaridad. Pruébala primero en un motor conocido, con la polaridad ya comprobada: los valores dependen del motor y del equipo, y ahí anotas cuál lectura corresponde a la conexión correcta y cuál a la invertida. Une T4 con T2, aplica 24 V CA entre T1 y T4 con -T1 y lee la tensión entre T1 y T5. Repite con T2-T5 unido a T3 y la lectura entre T2 y T6, y luego con T3-T6 unido a T1. Las tres lecturas deben ser parecidas; una bobina invertida da una lectura distinta de las otras dos (en general mayor). Si hay duda, no energices: consulta al instructor y a la placa. Esta prueba no reemplaza el diagrama de la placa, y el instructor te indica a qué par pertenece cada punta del trío T7-T8-T9.
 </Revision>
 
-<Figura src="./img/p07-f04.svg" alt="Prueba de polaridad: -T1 aplica 24 V CA entre T1 y T4, se une T4 con T2 y el voltímetro entre T1 y T5 lee unos 12 V si la bobina está bien o unos 36 V si está invertida." pie="Prueba de polaridad con 24 V CA." />
+<Figura src="./img/p07-f04.svg" alt="Prueba de polaridad: -T1 aplica 24 V CA entre T1 y T4, se une T4 con T2 y el voltímetro entre T1 y T5 da una lectura distinta si la bobina está invertida; las cifras dependen del motor." pie="Prueba de polaridad con 24 V CA; compara con un motor conocido." />
 
 ## Prueba en frío
 
@@ -225,28 +225,28 @@ Primero el mando, luego la potencia, siempre con el instructor.
 | Resistencia de pares (Ω) | T1-T4: ___ T2-T5: ___ T3-T6: ___ |
 | Resistencia del trío (Ω) | |
 | Aislamiento contra carcasa (MΩ) | |
-| Lecturas de la prueba de 24 V | ___ V y ___ V |
+| Lecturas de la prueba de 24 V (motor conocido y motor de práctica) | ___ V, ___ V y ___ V |
 | Corriente por conductor 41, 42, 43 (A) | |
 
 </Tabla>
 
 Escribe fecha, nombres y firma del instructor.
 
-<EjemploResuelto titulo="Resistencias esperadas del motor de ejemplo" verificar={[{expr:'5+5', esperado:10}, {expr:'2*(5+5)', esperado:20}, {expr:'2*(5*5/(5+5))', esperado:5}, {expr:'208/sqrt(3)', esperado:120.1}, {expr:'100*(1-(208/sqrt(3))/(230/sqrt(3)))', esperado:9.57}, {expr:'24-12', esperado:12}]}>
+<EjemploResuelto titulo="Resistencias esperadas del motor de ejemplo" verificar={[{expr:'5+5', esperado:10}, {expr:'2*(5+5)', esperado:20}, {expr:'2*(5*5/(5+5))', esperado:5}, {expr:'208/sqrt(3)', esperado:120.1}, {expr:'100*(1-(208/sqrt(3))/(460/sqrt(3)/2))', esperado:9.57}, {expr:'5*5/(5+5)', esperado:2.5}]}>
   <Datos>Cada bobina mide 5,0 Ω. Red de 208 V con conexión paralelo.</Datos>
   <Paso n="1" titulo="Trío">T7-T8 son dos bobinas en serie: 10,0 Ω.</Paso>
   <Paso n="2" titulo="Serie">Entre dos líneas hay dos fases de dos bobinas: 20 Ω.</Paso>
-  <Paso n="3" titulo="Paralelo">Cada fase vale 5,0 Ω entre dos ramas paralelas de 10 Ω; entre dos líneas, 5,0 Ω.</Paso>
+  <Paso n="3" titulo="Paralelo">Cada fase son dos bobinas de 5,0 Ω en paralelo, 2,5 Ω; entre dos líneas, 5,0 Ω.</Paso>
   <Paso n="4" titulo="Tensión de bobina">$208/\sqrt{3} = 120{,}1\ \text{V}$, 9,6 % menos que los 133 V de diseño.</Paso>
-  <Resultado>Paralelo, 5,0 Ω entre líneas; lectura de la prueba de 24 V cercana a 12 V.</Resultado>
-  <Comprobacion>$24 - 12 = 12\ \text{V}$ ✓ y el paralelo da la cuarta parte del serie ✓</Comprobacion>
+  <Resultado>Paralelo, 5,0 Ω entre líneas, y bobinas a unos 120 V frente a 133 V de diseño.</Resultado>
+  <Comprobacion>el paralelo da la cuarta parte del serie: $20/4 = 5\ \Omega$ ✓</Comprobacion>
 </EjemploResuelto>
 
 ## Fallas comunes y cómo encontrarlas
 
 <ErroresComunes>
 - **Dos pares miden distinto** → una conexión floja o espiras en corto: con el motor sin tensión, revisa el apriete y avisa al instructor.
-- **Zumbido y corrientes desiguales al arrancar** → hay una bobina invertida; abre -Q1, bloquea y repite la prueba de 24 V.
+- **Zumbido y corrientes desiguales al arrancar** → puede haber una bobina invertida; abre -Q1, aplica las cinco reglas de oro y repite la prueba de 24 V.
 - **-H2 enciende y el motor no arranca** → disparó -F2: revisa el ajuste y busca la causa antes de rearmar.
 - **Motor que calienta en vacío** → verifica que la conexión coincide con la red: serie con 208 V da la mitad de la tensión que necesita.
 </ErroresComunes>
@@ -257,7 +257,7 @@ Escribe fecha, nombres y firma del instructor.
 
 <Comprueba pregunta="¿Cómo reconoces con el óhmetro el trío T7-T8-T9?">Son tres puntas que se leen entre sí con un mismo valor, el doble que un par.</Comprueba>
 
-<Comprueba pregunta="La prueba de 24 V da 36 V entre T1 y T5. ¿Qué concluyes?">La bobina T2-T5 está invertida; se corrige antes de energizar a tensión de red.</Comprueba>
+<Comprueba pregunta="En la prueba de 24 V, una de las tres lecturas se aparta de las otras dos. ¿Qué concluyes?">Sospechas una bobina invertida (compara con el motor conocido); no energizas y lo consultas con el instructor y la placa.</Comprueba>
 
 ## Rúbrica
 
@@ -269,7 +269,7 @@ Escribe fecha, nombres y firma del instructor.
 | Aplica bloqueo y verifica ausencia de tensión | Sí / No |
 | Agrupa las puntas por continuidad | Sí / No |
 | Mide el aislamiento y descarga | Sí / No |
-| Hace la prueba de 24 V y la interpreta | Sí / No |
+| Hace la prueba de polaridad de 24 V y la interpreta | Sí / No |
 | Escoge la conexión según la placa y la red | Sí / No |
 | Cablea con los puentes aislados y numerados | Sí / No |
 | Completa la prueba en frío | Sí / No |

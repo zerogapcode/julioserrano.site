@@ -17,15 +17,15 @@ seguridadCritica: true
 
 <Seguridad nivel="peligro" titulo="Tensión de red: solo con instructor">
 <Revision id="p19-r01" tipo="seguridad" severidad="alta" confianza="alta" estado="pendiente" motivo="Frontera de la práctica: qué se hace solo y qué con instructor; debe coincidir con M6-L03 y M6-L04.">
-Esta práctica trata de dejar un tablero sin tensión, y para eso hay que abrir, medir y probar sobre un equipo que empieza energizado. Todo paso con tensión de red (abrir -Q1, medir antes de bloquear, el intento de arranque y la reenergización) se hace solo con el instructor presente. Hasta verificar la ausencia de tensión, trata cada borne como energizado.
+Todo paso con tensión de red (abrir -Q1, medir antes de bloquear, el intento de arranque y la reenergización) se hace solo con el instructor presente. Hasta verificar la ausencia de tensión, trata cada borne como energizado.
 </Revision>
 </Seguridad>
 
 ## Datos de la práctica
 
 - **Código:** P19 · **Nivel:** intermedio · **Duración:** 150 min · **Modo:** taller supervisado (con variante sin taller).
-- **Grupo:** parejas más el instructor, que participa como tercer titular de candado.
-- **Producto:** procedimiento escrito, tarjetas llenas, hoja de registro firmada y un arrancador bloqueado, verificado y devuelto a servicio.
+- **Grupo:** parejas más el instructor, tercer titular de candado.
+- **Producto:** inventario, hoja de registro firmada y un arrancador bloqueado, verificado y devuelto a servicio.
 
 ## Objetivo y competencias
 
@@ -38,11 +38,11 @@ Al terminar podrás:
 
 ## Requisitos previos
 
-M2-L01, M2-L02, M5-L04 y M6-L03 a M6-L05 aprobadas. Lleva impresa la ficha F13 (bloqueo y cinco reglas de oro), revisa la F14 (EPP y fronteras) y la F04 (numeración de bornes). 
+M2-L01, M2-L02, M5-L04 y M6-L03 a M6-L05 aprobadas. Lleva impresa la ficha F13, y revisa la F14 y la F04.
 
 ## Simúlalo primero
 
-<Herramienta tipo="simulador" id="diagnostico" reto="r2">En nivel intermedio, abre -Q1, coloca el candado, verifica la ausencia de tensión y solo entonces mide la bobina de -K1 con el óhmetro. Resultado esperado: bobina sana cerca de 80 Ω; abierta, lectura OL.</Herramienta>
+<Herramienta tipo="simulador" id="diagnostico" reto="r2">En nivel intermedio, abre -Q1, coloca el candado, verifica la ausencia de tensión y solo entonces mide la bobina de -K1 con el óhmetro. Resultado esperado: bobina sana cerca de 80 Ω; abierta, lectura OL. Es el modelo didáctico de 120 V; en el banco de 24 V la resistencia real de la bobina es según el fabricante.</Herramienta>
 
 ## Materiales, equipos y herramientas
 
@@ -55,8 +55,8 @@ M2-L01, M2-L02, M5-L04 y M6-L03 a M6-L05 aprobadas. Lleva impresa la ficha F13 (
 | Interruptor -Q2 | 2 polos, alimenta -T1; con orejas para candado | 1 |
 | Motor -M1 sin carga | 1 HP (0,75 kW), 1,9 A de placa | 1 |
 | Candados de bloqueo personales | Una llave cada uno, con nombre grabado | 3 (2 alumnos e instructor) |
-| Candados del grupo y caja de bloqueo grupal | Uno por punto; caja para varios candados | 2 y 1 |
-| Pinza de bloqueo múltiple | 3 o más agujeros | 1 |
+| Candados del grupo y caja de grupo | Uno por punto; caja con pinza | 2 y 1 |
+| Pinza de bloqueo múltiple | 3 agujeros, para la caja | 1 |
 | Tarjetas «PELIGRO – NO OPERAR» | Nombre, fecha, motivo | 1 por candado |
 | Probador de dos polos | CAT III 600 V, con unidad de comprobación | 1 |
 | Multímetro | CAT III 600 V; V, Ω y continuidad | 1 |
@@ -66,7 +66,7 @@ M2-L01, M2-L02, M5-L04 y M6-L03 a M6-L05 aprobadas. Lleva impresa la ficha F13 (
 ## EPP requerido
 
 <Revision id="p19-r02" tipo="seguridad" severidad="alta" ref="COVENIN 2237-89; M6-L05" confianza="media" estado="pendiente" motivo="EPP mínimo de taller; el adicional para abrir y medir con tensión lo define el instructor según el ART y las fronteras de M6-L06.">
-Gafas de seguridad, calzado de seguridad dieléctrico, ropa de algodón de mangas largas, sin anillos, cadenas ni relojes. Para las maniobras con tensión (abrir -Q1 y medir antes y después del bloqueo), el instructor define el EPP adicional, como guantes dieléctricos ya inspeccionados (P20) y protección facial.
+Gafas de seguridad, calzado de seguridad dieléctrico, ropa de algodón de mangas largas, sin anillos, cadenas ni relojes. Para las maniobras con tensión, el instructor define el EPP adicional, como guantes dieléctricos inspeccionados (P20) y protección facial.
 </Revision>
 
 ## Análisis de riesgo (ART)
@@ -76,16 +76,16 @@ Gafas de seguridad, calzado de seguridad dieléctrico, ropa de algodón de manga
 | Peligro | Consecuencia | Control |
 |---|---|---|
 | Tensión de red en -Q1 y en el primario de -T1 | Choque eléctrico, arco | Maniobra con el instructor, EPP y probador comprobado |
-| Un punto de aislamiento sin bloquear (-Q2 olvidado) | Mando energizado con alguien dentro | Inventario escrito; candado en -Q1 y en -Q2 |
-| Reenergización por un compañero | Choque, arranque inesperado | Un trabajador, un candado, una llave |
-| Medición en un probador sin comprobar | Falso «sin tensión» | Prueba vivo–muerto–vivo |
-| Eje o aspa del motor girando | Enganche, golpes | Motor sin carga, cubierta, rotor frenado |
+| Un punto de aislamiento sin bloquear (-Q2 olvidado) | Mando energizado con alguien dentro | Inventario escrito; candado en -Q1 y -Q2; medir también el primario de -T1 |
+| Reenergización por un compañero | Choque, arranque | Un trabajador, un candado, una llave |
+| Probador sin comprobar | Falso «sin tensión» | Prueba vivo–muerto–vivo |
+| Eje del motor girando | Enganche, golpes | Motor sin carga, cubierta, eje inmovilizado |
 
 </Tabla>
 
 ## Esquemas y lista de cables
 
-El arrancador es el de P10. Hay dos fuentes que cortar: la potencia por -Q1 y el mando, que sale de -Q2 por -T1 y -F3. El pulsador -S1 no es un punto de aislamiento.
+El arrancador es el de P10, con los mismos dos puntos de aislamiento: la potencia por -Q1 y el mando, que sale de -Q2 por -T1 y -F3 (el primario de -T1 es tensión de red). El pulsador -S1 no es un punto de aislamiento.
 
 ```esquema titulo="P19: mando a 24 V y potencia del arrancador" id="p19-f01"
 alimentacion: 24 V CA, T1, F3
@@ -116,31 +116,29 @@ potencia: directo Q1 K1 F2 M1
 
 </Tabla>
 
-Los conductores 2, 3, 5 y 6 son los de P10. Escribe en tu hoja el inventario: eléctrica (-Q1, -Q2, secundario de -T1), mecánica (eje y acople, que se inmovilizan) y ninguna neumática, hidráulica ni térmica en este banco.
+Los conductores 2, 3, 5 y 6 son los de P10. Escribe el inventario: eléctrica (-Q1, -Q2), mecánica (eje y acople, que se inmovilizan) y ninguna neumática, hidráulica ni térmica en este banco; el secundario de -T1 queda sin tensión al abrir -Q2.
 
 ## Montaje paso a paso
 
-El arrancador ya está armado. Lo que montas es el sistema de bloqueo.
-
 <Revision id="p19-r03" tipo="seguridad" severidad="alta" ref="M6-L04; OSHA 29 CFR 1910.147" confianza="media" estado="pendiente" motivo="Procedimiento de bloqueo y etiquetado; debe coincidir con los ocho pasos de M6-L04 y con la ficha F13.">
 <Pasos>
-1. **Prepara e inventaría.** Reúne esquema y tarjetas. **Verifica:** el inventario lista -Q1, -Q2 y el eje, y el instructor lo firma.
-2. **Avisa.** Informa al taller y marca la zona. **Verifica:** nadie más operará el tablero.
+1. **Prepara e inventaría.** **Verifica:** el inventario lista -Q1, -Q2 y el eje, y el instructor lo firma.
+2. **Avisa.** Informa y marca la zona. **Verifica:** nadie más opera el tablero.
 3. **Para con el mando normal.** Pulsa -S1 y comprueba que -H1 se apaga. **Verifica:** el motor está detenido; no abras -Q1 con carga.
-4. **Aísla** (regla de oro 1). Con el instructor, abre -Q1 y luego -Q2. **Verifica:** ambas palancas en «abierto» y sin otra fuente que llegue al tablero.
-5. **Bloquea y etiqueta** (regla 2). Cierra el candado del grupo con pinza múltiple en -Q1 y en -Q2; cada persona pone su candado personal y su tarjeta en la pinza. Las llaves del grupo van a la caja, y cada quien la cierra con el suyo. **Verifica:** ni -Q1 ni -Q2 se pueden cerrar.
+4. **Aísla** (regla de oro 1). Con el instructor, abre -Q1 y luego -Q2. **Verifica:** ambas palancas en «abierto» y ninguna otra fuente llega al tablero.
+5. **Bloquea y etiqueta** (regla 2). Cierra un candado del grupo en -Q1 y otro en -Q2, con su tarjeta. Guarda sus llaves en la caja y ciérrala con la pinza múltiple: cada persona pone en ella su candado personal y su tarjeta. **Verifica:** ni -Q1 ni -Q2 se pueden cerrar.
 6. **Controla la energía almacenada.** Frena el eje y retira lo que pueda moverse. **Verifica:** el eje no gira a mano libre.
-7. **Verifica** (regla 3). Intento de arranque con -S2, con todos a distancia; devuelve el mando a paro. Luego, con el probador comprobado, mide las 9 mediciones de la tabla de más abajo. **Verifica:** 0 V en todas, probador comprobado de nuevo al final.
-8. **Trabaja bajo bloqueo.** Sigue la tarea del instructor: con el óhmetro, mide la bobina -K1 (A1-A2) y el contacto 13-14. **Verifica:** valores dentro de lo esperado; la bobina, según el fabricante.
+7. **Verifica** (regla 3). Intento de arranque con -S2, con todos a distancia; devuelve el mando a paro. Luego, con el probador comprobado, mide las 10 mediciones de la prueba en frío. **Verifica:** 0 V en todas, probador comprobado de nuevo al final.
+8. **Trabaja bajo bloqueo.** Con el óhmetro, mide la bobina -K1 (A1-A2) y, soltando antes el conductor 4 del borne 14 (si no, el óhmetro lee la bobina por el conductor 3), el contacto 13-14; vuelve a conectarlo. **Verifica:** valores dentro de lo esperado; la bobina, según el fabricante; conductor 4 de nuevo en 14.
 </Pasos>
 </Revision>
 
-Las reglas 4 y 5 (puesta a tierra temporal y delimitación) las define el instructor para este banco, según M6-L03. El intento de arranque prueba el bloqueo; no prueba la ausencia de tensión, y la medición no sustituye al intento.
+Las reglas 4 y 5 se aplican según M6-L03: la puesta a tierra temporal y en cortocircuito en el banco de 460 V es a criterio del instructor, y la zona ya quedó delimitada en el paso 2. El intento de arranque prueba el bloqueo; no prueba la ausencia de tensión, y la medición no sustituye al intento.
 
 ## Prueba en frío
 
 <Revision id="p19-r04" tipo="seguridad" severidad="alta" ref="M6-L03; M2-L01" confianza="alta" estado="pendiente" motivo="Verificación de ausencia de tensión; debe coincidir con la prueba vivo–muerto–vivo de M2-L01 y las cinco reglas de oro.">
-Con el tablero bloqueado, haz la prueba vivo–muerto–vivo: el probador en una fuente conocida (marca tensión), las nueve mediciones (marca 0 V) y otra vez la fuente conocida (marca tensión). Si falla la comprobación final, repite. Son 6 mediciones de potencia en -K1 (1, 3, 5): tres entre fases y tres de fase a tierra; y 3 de mando: 1-N, 1-tierra y N-tierra. Con las dos comprobaciones, 11 lecturas.
+Con el tablero bloqueado, haz la prueba vivo–muerto–vivo: el probador en una fuente conocida (marca tensión), las nueve mediciones (marca 0 V) y otra vez la fuente conocida (marca tensión). Si falla la comprobación final, repite todo. Son 10 mediciones: 6 de potencia en -K1 (1, 3, 5), tres entre fases y tres de fase a tierra; 3 en el primario de -T1 (entre sus dos fases y de cada una a tierra) y 1 en el secundario (conductor 1 a N). Con las dos comprobaciones, 12 lecturas.
 </Revision>
 
 <Tabla titulo="Valores esperados con el arrancador bloqueado">
@@ -149,9 +147,10 @@ Con el tablero bloqueado, haz la prueba vivo–muerto–vivo: el probador en una
 |---|---|---|
 | Entre fases en -K1 (1, 3, 5) | -Q1 bloqueado | 0 V |
 | Cada fase a tierra | -Q1 bloqueado | 0 V |
-| Conductor 1 a N; 1 y N a tierra | -Q2 bloqueado | 0 V |
-| Bobina -K1, A1-A2 | Sin tensión | Decenas de ohmios, según el fabricante (en el simulador, unos 80 Ω) |
-| Contacto -K1, 13-14 | Reposo; accionado a mano | Abierto (OL); continuidad |
+| Primario de -T1: entre fases y cada fase a tierra | -Q2 bloqueado | 0 V |
+| Secundario: conductor 1 a N | -Q2 bloqueado | 0 V |
+| Bobina -K1, A1-A2 | Sin tensión | Según el fabricante (en el simulador de 120 V, unos 80 Ω) |
+| Contacto -K1, 13-14 | Conductor 4 suelto de 14; reposo y accionado a mano | Abierto (OL); continuidad |
 
 </Tabla>
 
@@ -159,8 +158,8 @@ Con el tablero bloqueado, haz la prueba vivo–muerto–vivo: el probador en una
 
 <Revision id="p19-r05" tipo="seguridad" severidad="alta" ref="M6-L04; M5-L04" confianza="media" estado="pendiente" motivo="Retiro del bloqueo y reenergización con instructor: orden y avisos; debe coincidir con M6-L04.">
 <Pasos>
-1. Retira herramientas, pinzas del multímetro y materiales; repón las tapas. **Verifica:** nada suelto dentro del tablero.
-2. Cuenta a las personas y aléjalas de las partes vivas. **Verifica:** todos fuera de la zona y el instructor lo confirma.
+1. Retira herramientas y materiales; repón las tapas. **Verifica:** nada suelto dentro del tablero.
+2. Cuenta a las personas y aléjalas del tablero. **Verifica:** todos fuera de la zona.
 3. Cada quien retira su candado y su tarjeta de la caja; el instructor retira el suyo al final. **Verifica:** la caja queda vacía y las llaves del grupo liberadas.
 4. Avisa a operación y quita los candados del grupo. **Verifica:** -Q1 y -Q2 se pueden operar.
 5. Primero el mando: cierra -Q2. **Verifica:** 24 V entre el conductor 1 y N.
@@ -169,9 +168,13 @@ Con el tablero bloqueado, haz la prueba vivo–muerto–vivo: el probador en una
 </Pasos>
 </Revision>
 
+<Revision id="p19-r06" tipo="fabricante" severidad="media" ref="Manual de -K1" confianza="media" estado="pendiente" motivo="La resistencia de la bobina de 24 V depende del fabricante; los 80 Ω son del modelo de 120 V del simulador.">
+Compara la resistencia medida con el dato del fabricante.
+</Revision>
+
 ## Hoja de registro
 
-Anota fecha, integrantes, instructor y firma. Luego:
+Anota fecha, integrantes, instructor y firma.
 
 <Tabla titulo="Registro de la práctica">
 
@@ -182,7 +185,7 @@ Anota fecha, integrantes, instructor y firma. Luego:
 | Candados y tarjetas colocados (de 5) | | |
 | Intento de arranque | | |
 | Probador comprobado antes y después | | |
-| Mediciones de ausencia de tensión (9) | | |
+| Mediciones de ausencia de tensión (10) | | |
 | Resistencia de la bobina -K1 (Ω) | | |
 | Retiro de candados en orden | | |
 | Tensión del mando al reenergizar (V) | | |
@@ -192,17 +195,17 @@ Anota fecha, integrantes, instructor y firma. Luego:
 ## Fallas comunes y cómo encontrarlas
 
 <ErroresComunes>
-- **El motor no arranca en el intento, pero marca tensión en -K1** → bloqueaste el mando pero no la potencia; falta -Q1 o su candado.
-- **El mando marca 24 V con -Q1 bloqueado** → -Q2 queda cerrado: es el segundo punto de aislamiento.
-- **El probador marca 0 V en todo, incluso en la fuente conocida** → probador o puntas dañados: no sirve; cámbialo.
-- **Sobra un candado en la caja al final** → alguien sigue dentro o se fue sin retirarlo: no energices; sigue el procedimiento de candado ajeno.
+- **El motor no arranca en el intento, pero marca tensión en -K1** → falta bloquear -Q1.
+- **El primario de -T1 marca tensión con -Q1 bloqueado** → -Q2 sigue cerrado: es el segundo punto de aislamiento.
+- **El probador marca 0 V incluso en la fuente conocida** → probador dañado: cámbialo.
+- **Sobra un candado en la caja al final** → alguien sigue dentro o se fue sin retirarlo: no energices; aplica el procedimiento de candado ajeno.
 </ErroresComunes>
 
 ## Preguntas de cierre
 
-<Comprueba pregunta="¿Por qué el intento de arranque no sustituye a la medición?">Porque el motor puede no arrancar por un fusible de mando abierto o un paro activo, y aun así haber tensión en los bornes de -K1.</Comprueba>
+<Comprueba pregunta="¿Por qué el intento de arranque no sustituye a la medición?">Porque un fusible de mando abierto también impide el arranque, y aun así hay tensión en -K1.</Comprueba>
 
-<Comprueba pregunta="¿Cuántos candados lleva este bloqueo grupal y por qué?">Cinco: dos del grupo, uno por punto de aislamiento, y tres personales (los dos alumnos y el instructor), que cierran la caja.</Comprueba>
+<Comprueba pregunta="¿Cuántos candados lleva este bloqueo grupal y por qué?">Cinco: dos del grupo (uno por punto) y tres personales, que cierran la caja.</Comprueba>
 
 <Comprueba pregunta="¿Retiras el candado de un compañero que se fue?">No. Se sigue el procedimiento de la empresa para candado ajeno, con constancia escrita.</Comprueba>
 
@@ -218,15 +221,15 @@ Anota fecha, integrantes, instructor y firma. Luego:
 | Bloqueo y etiquetado | Candado y tarjeta por persona | 2 |
 | Uso de la caja de grupo | Llaves dentro, caja cerrada | 2 |
 | Intento de arranque | Hecho a distancia segura | 2 |
-| Verificación de ausencia de tensión | Vivo–muerto–vivo y nueve mediciones | 2 |
+| Verificación de ausencia de tensión | Vivo–muerto–vivo y diez mediciones | 2 |
 | Trabajo bajo bloqueo | Medición de bobina y contacto | 2 |
 | Retiro y reenergización | Orden y avisos correctos | 2 |
 | Registro | Hoja completa y legible | 2 |
 
 </Tabla>
 
-Un fallo en los criterios de aislamiento, bloqueo o verificación repite la práctica, sin importar el total.
+Fallar en aislamiento, bloqueo o verificación repite la práctica, sin importar el total.
 
 ## Variante sin taller
 
-Usa el simulador «Diagnóstico de fallas con multímetro» en nivel intermedio y resuelve el reto r2. Redacta el procedimiento de ocho pasos para el arrancador del simulador, con inventario y puntos de aislamiento, y anota en la hoja de registro qué ocurre cuando mides antes de bloquear y cuando lo haces en orden.
+Resuelve el reto r2 del simulador «Diagnóstico de fallas con multímetro». Redacta los ocho pasos para su arrancador, con inventario y puntos de aislamiento, y anota qué ocurre al medir antes de bloquear y al hacerlo en orden.

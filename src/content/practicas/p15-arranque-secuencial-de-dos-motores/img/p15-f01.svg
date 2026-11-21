@@ -9,7 +9,7 @@
 </g>
 <g stroke="var(--accent)">
 <path d="M40 74 V96 M36 90 L40 96 L44 90"/>
-<path d="M150 98 V90 M244 130 V176 M240 170 L244 176 L248 170"/>
+<path d="M244 130 V176 M240 170 L244 176 L248 170"/>
 <path d="M420 192 H440 M434 188 L440 192 L434 196"/>
 </g>
 <g fill="currentColor" stroke="none">

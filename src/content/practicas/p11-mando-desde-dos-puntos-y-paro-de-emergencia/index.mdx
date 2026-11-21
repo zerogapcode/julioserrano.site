@@ -11,21 +11,20 @@ modo: taller-supervisado
 prerrequisitos: [M2-L01, M5-L01, M5-L02, M5-L03, M5-L04, M6-L03, M6-L04, M6-L05, P10]
 lecciones: [M5-L01, M5-L02, M5-L03, M5-L04, M6-L03, M6-L04]
 simuladores: [arranque-directo]
-fichas: [F03, F04, F11, F13, F16]
+fichas: [F03, F04, F11, F13, F15, F16]
 seguridadCritica: true
 ---
 
 <Seguridad nivel="peligro" titulo="Tensión de red: solo con instructor">
 <Revision id="p11-r01" tipo="seguridad" severidad="alta" confianza="alta" estado="pendiente" motivo="Frontera de la práctica: qué se hace solo y qué con instructor; debe coincidir con P10, M5-L04 y el módulo 6.">
-El mando a 24 V puedes armarlo y probarlo tú. Todo paso con tensión de red (primario de -T1, circuito de potencia y motor) lo haces solo con el instructor presente, con el EPP indicado y con el procedimiento escrito. Una seta de emergencia no es un medio de seccionamiento: para intervenir, abre -Q1, bloquéalo y verifica ausencia de tensión.
+El mando a 24 V puedes armarlo y probarlo tú. Todo paso con tensión de red (primario de -T1, circuito de potencia y motor) lo haces solo con el instructor presente, con el EPP indicado y con el procedimiento escrito. Una seta de emergencia no es un medio de seccionamiento: para intervenir, aplica las cinco reglas de oro (abajo) empezando por abrir -Q1.
 </Revision>
 </Seguridad>
 
 ## Datos de la práctica
 
 - **Código:** P11 · **Nivel:** intermedio · **Duración:** 150 min · **Modo:** taller supervisado, con variante sin taller.
-- **Grupo:** parejas; una persona cablea y la otra lee el esquema y marca cada conductor.
-- **Producto:** tablero armado, prueba en frío completa, hoja de registro y firma del instructor.
+- **Grupo:** parejas: una cablea y la otra lee el esquema. **Producto:** tablero armado, prueba en frío, registro firmado.
 
 ## Objetivo y competencias
 
@@ -38,13 +37,13 @@ Al terminar podrás:
 
 ## Requisitos previos
 
-Lecciones M2-L01, M5-L01 a M5-L04 y M6-L03 a M6-L05 aprobadas, y la práctica P10 firmada. Sin ellas no entras al taller. Lleva impresas las fichas F03, F04 y F11.
+Lecciones M2-L01, M5-L01 a M5-L04 y M6-L03 a M6-L05 aprobadas y práctica P10 firmada. Lleva impresas las fichas F03, F04 y F11.
 
 ## Simúlalo primero
 
-<Herramienta tipo="simulador" id="arranque-directo" reto="r1">Mantén pulsado -S1 y pulsa -S2. Resultado esperado: el motor no arranca, porque el paro está en serie antes de la marcha. Luego dibuja en papel el esquema de esta práctica y predice qué pasa al pulsar -S3 con el motor en marcha.</Herramienta>
+<Herramienta tipo="simulador" id="arranque-directo" reto="r1">Mantén pulsado -S1 y pulsa -S2. Resultado esperado: el motor no arranca, porque el paro está en serie antes de la marcha. Luego predice, en papel, qué pasa al pulsar -S3 con el motor en marcha.</Herramienta>
 
-El simulador no trae el circuito de dos estaciones: tu esquema es el de abajo.
+El simulador «Arranque directo» no tiene variante de dos puntos ni de seta: solo practica el paro en serie (reto r1). El circuito de dos estaciones lo dibujas en CADe_SIMU o en papel; tu esquema es el de abajo.
 
 ## Materiales, equipos y herramientas
 
@@ -65,10 +64,10 @@ El simulador no trae el circuito de dos estaciones: tu esquema es el de abajo.
 </Tabla>
 
 <Revision id="p11-r02" tipo="fabricante" severidad="media" ref="Fichas de los componentes del banco" confianza="media" estado="pendiente" motivo="Valores del banco (50 VA, 8 VA de bobina, 2 W por lámpara, motor de 0,37 kW) elegidos como ejemplo; confirmar con los datos del fabricante.">
-Estos valores son un ejemplo coherente: la carga del mando es 8 VA + 3 × 2 VA = 14 VA, es decir 14/24 = 0,58 A en el secundario, frente a los 2,08 A que da -T1 como máximo (margen de 3,6 veces). Con tus componentes, usa sus placas y las instrucciones del fabricante.
+Estos valores son un ejemplo coherente: la carga del mando es 8 VA + 3 × 2 VA = 14 VA, es decir 14/24 = 0,58 A en el secundario, frente a los 2,08 A que da -T1 como máximo (margen de 3,6 veces). Al cerrar, la bobina toma una corriente de llamada mayor que la de régimen: no dimensiones -T1 al límite. Con tus componentes, usa sus placas y las instrucciones del fabricante.
 </Revision>
 
-La segunda estación, con -S5, -S3 y -S4, va en una caja aparte a unos metros del tablero. El instructor prepara el primario de -T1 y el circuito de potencia hasta -Q1.
+La estación 2 (-S5, -S3, -S4) va en una caja aparte. El instructor prepara el primario de -T1 y la potencia hasta -Q1.
 
 ## EPP requerido
 
@@ -91,7 +90,7 @@ Gafas de seguridad, calzado dieléctrico o de seguridad y ropa de algodón de ma
 
 ## Esquemas y lista de cables
 
-El mando va a 24 V CA por -T1, como recomienda el curso para iniciarse. La variante a 120 V, hecha solo por el instructor, es el mismo esquema sin -T1. Cada estación lleva una seta, un paro y una marcha. Los paros y las setas van en serie, las marchas en paralelo con -K1 (13-14). La lámpara roja -H3 se enciende por el NA 13-14 de -S0 mientras la seta está pulsada.
+El mando va a 24 V CA por -T1 (la variante a 120 V, solo con el instructor, es el mismo esquema sin -T1). Paros y setas en serie; marchas en paralelo con -K1 (13-14). La lámpara roja -H3 se enciende por el NA 13-14 de -S0 mientras la seta está pulsada: es una opción de diseño solo para señalización; la parada la hace siempre el NC 11-12, nunca ese NA.
 
 ```esquema titulo="Mando desde dos puntos con setas de emergencia" id="p11-f01"
 alimentacion: 24 V CA, T1, F3
@@ -133,13 +132,13 @@ potencia: directo Q1 K1 F2 M1
 
 </Tabla>
 
-La potencia la cablea el instructor: L1, L2 y L3 a -Q1 (1, 3, 5); -Q1 (2, 4, 6) a -K1 (1, 3, 5); -K1 (2, 4, 6) a -F2 (1, 3, 5); -F2 (2, 4, 6) a -M1 (U1, V1, W1), y tierra a la carcasa.
+La potencia la cablea el instructor: L1, L2, L3 a -Q1, -K1, -F2 y -M1 (U1, V1, W1) por sus bornes 1-2, 3-4, 5-6, y tierra a la carcasa.
 
 ## Montaje paso a paso
 
 <Pasos>
 1. Con -Q1 abierto, la clavija de -T1 fuera y -F3 abierto, revisa el tablero. **Verifica:** sin conductores pelados ni tornillos flojos.
-2. Fija y rotula -F2, -K1, -S0, -S1, -S2, -H1, -H2 y -H3 como en el esquema; en la caja remota, -S3, -S4 y -S5. **Verifica:** cada designación coincide con el esquema.
+2. Fija y rotula -F2, -K1, -S0, -S1, -S2, -H1, -H2 y -H3 como en el esquema; en la caja remota, -S3, -S4 y -S5. **Verifica:** designaciones iguales al esquema.
 3. Tiende los conductores 2, 3 y 4 con sus etiquetas en ambos extremos. **Verifica:** cada uno va de borne a borne como en la lista.
 4. Tiende el cable a la estación 2: conductores 4, 5, 6 y 7. **Verifica:** los pulsadores NC usan 11-12 y los NA, 13-14, comprobado con continuidad.
 5. Une -S2, -S4 y -K1 (13-14) con los conductores 6 y 7. **Verifica:** en cada marcha, 13 va al conductor 6 y 14 al 7.
@@ -172,29 +171,37 @@ Con -Q1 abierto y bloqueado, la clavija de -T1 fuera y -F3 abierto, mide continu
 
 Primero el mando a 24 V, después la potencia sin motor y al final con el motor, siempre con el instructor.
 
-<Revision id="p11-r04" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6; M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Secuencia de puesta en servicio y de intervención tras una falla; debe coincidir con M5-L04, M6-L03 y M6-L04. NFPA 70E es referencia internacional; cotejar con la edición 2027.">
+<Revision id="p11-r04" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, Art. 120; M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Secuencia de puesta en servicio y de intervención tras una falla; debe coincidir con M5-L04, M6-L03 y M6-L04. NFPA 70E es referencia internacional.">
 <Pasos>
 1. **Mando.** Con -Q1 abierto, el instructor conecta la clavija de -T1 y cierra -F3. **Verifica:** unos 24 V en la salida de -F3.
 2. Pulsa -S2: -K1 cierra y -H1 enciende. Suéltalo. **Verifica:** -K1 sigue cerrado por su 13-14.
 3. Pulsa -S3 y repite con -S4, -S1 y -S5. **Verifica:** cada paro abre -K1 y cada marcha lo cierra, desde su estación.
 4. Con -K1 cerrado, pulsa -S0. **Verifica:** -K1 abre, -H3 enciende, y al girar la seta y soltarla el motor no arranca solo.
-5. **Potencia sin motor.** Abre -F3 y -Q1, bloquea y verifica ausencia de tensión (vivo, muerto, vivo); desconecta el motor y aísla las puntas. El instructor cierra -Q1. **Verifica:** -K1 cierra y abre; entre U1, V1 y W1 hay la tensión de línea, medida por el instructor.
+5. **Potencia sin motor.** Con -F3 y -Q1 abiertos y bloqueados, el instructor verifica ausencia de tensión (vivo, muerto, vivo), desconecta el motor y aísla las puntas. Luego retira el bloqueo, cierra -Q1 y -F3. **Verifica:** -K1 cierra y abre; entre U1, V1 y W1 hay la tensión de línea, medida por el instructor.
 6. **Con motor.** Con el eje libre, avisa en voz alta y pulsa -S2. **Verifica:** gira y se detiene con cada paro y cada seta.
-7. Para tocar cualquier cableado, abre -Q1, bloquéalo y rotúlalo antes de intervenir.
+7. Para tocar cualquier cableado, aplica las cinco reglas de oro, en este orden. **Verifica:** las cinco cumplidas antes del primer contacto.
 </Pasos>
+
+Las cinco reglas de oro:
+
+1. Desconectar (seccionar): abre -Q1.
+2. Impedir la reconexión: bloqueo y etiquetado.
+3. Verificar la ausencia de tensión: vivo, muerto, vivo.
+4. Poner a tierra y en cortocircuito, cuando el instructor lo exija.
+5. Proteger frente a elementos próximos en tensión y delimitar la zona.
 </Revision>
 
-<Revision id="p11-r05" tipo="normativa" severidad="media" ref="IEC 60204-1, apartados 9.2.3 y 10.7" confianza="baja" estado="pendiente" motivo="Resumen de requisitos de paro de emergencia (seta roja sobre fondo amarillo, retención, rearme sin arranque); numeración por confirmar en la edición vigente. Referencia internacional.">
+<Revision id="p11-r05" tipo="normativa" severidad="media" ref="IEC 60204-1 (paro de emergencia)" confianza="media" estado="pendiente" motivo="Resumen de requisitos de paro de emergencia (seta roja sobre fondo amarillo, retención, rearme sin arranque); sin citar apartados concretos. Referencia internacional.">
 En una máquina real, el paro de emergencia es una seta roja sobre fondo amarillo, con retención, que actúa sobre la maniobra y no la rearma sola: soltarla no debe arrancar la máquina. Referencia internacional usada en la industria venezolana. Para riesgos altos se usa un relé de seguridad, no solo esta lógica de relés.
 </Revision>
 
 <Revision id="p11-r06" tipo="medico" severidad="alta" ref="Ficha F15; Cruz Roja Venezolana" confianza="alta" estado="pendiente" motivo="Conducta ante un choque eléctrico, limitada a lo básico con remisión a formación certificada.">
-Si alguien sufre un choque: no lo toques mientras siga en contacto, corta la energía con la seta o con -Q1, llama al 911 y sigue la ficha F15. Lo demás lo enseña la formación certificada.
+Si alguien sufre un choque: no lo toques mientras siga en contacto, pide al instructor abrir -Q1 (la seta no basta: no seccionaliza), llama al 911 y sigue la ficha F15. Lo demás lo enseña la formación certificada.
 </Revision>
 
 ## Hoja de registro
 
-Anota fecha, integrantes, instructor y firma. Luego:
+Anota fecha, integrantes e instructor.
 
 <Tabla titulo="Registro de la práctica">
 
@@ -228,8 +235,6 @@ Anota fecha, integrantes, instructor y firma. Luego:
 
 <Comprueba pregunta="Rearmas la seta con el motor parado. ¿Por qué no arranca?">Porque la retención -K1 (13-14) se abrió al caer la bobina y -S2 y -S4 están sueltos: el mando de tres hilos exige una nueva pulsación de marcha.</Comprueba>
 
-<Comprueba pregunta="¿Qué corriente toma el mando del secundario de -T1 y cuánta da -T1 como máximo?">Con 14 VA, 14/24 = 0,58 A. El máximo es 50/24 = 2,08 A.</Comprueba>
-
 ## Rúbrica
 
 <Tabla titulo="Criterios (cada uno vale 0, 1 o 2 puntos; total 18)">
@@ -248,8 +253,8 @@ Anota fecha, integrantes, instructor y firma. Luego:
 
 </Tabla>
 
-Un fallo en los criterios 1, 2 o 7 repite la práctica, sin importar el total.
+Fallar los criterios 1, 2 o 7 repite la práctica.
 
 ## Variante sin taller
 
-Dibuja el esquema en CADe_SIMU o en papel, con la misma numeración. Con el simulador «Arranque directo», resuelve el reto r1 y, en modo libre, comprueba el corte de red con 3 hilos. Rellena la hoja de registro con lo que predices, y compáralo con la ficha F11.
+Dibuja el esquema en CADe_SIMU o en papel, con la misma numeración. En «Arranque directo» resuelve el reto r1. Rellena la hoja de registro con lo que predices y compáralo con la ficha F11.

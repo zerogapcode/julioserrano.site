@@ -59,7 +59,7 @@ Aunque el motor está sin tensión, el megóhmetro aplica 500 V c.c. y el tabler
 
 ## EPP requerido
 
-<Revision id="p03-r01" tipo="seguridad" severidad="alta" ref="COVENIN 2237-89; NFPA 70E-2024" confianza="media" estado="pendiente" motivo="Lista básica de EPP para la prueba; cotejar con el procedimiento de la planta, con la evaluación de riesgos y con la clase de guante que indique el instructor. NFPA 70E citada en su edición 2024: cotejar con 2027.">
+<Revision id="p03-r01" tipo="seguridad" severidad="alta" ref="COVENIN 2237-89; NFPA 70E-2024, Art. 120" confianza="media" estado="pendiente" motivo="Lista básica de EPP para la prueba; cotejar con el procedimiento de la planta, con la evaluación de riesgos y con la clase de guante que indique el instructor. NFPA 70E es referencia internacional, citada en su edición 2024: cotejar con 2027.">
 Gafas de seguridad, calzado dieléctrico, ropa de algodón de manga larga y guantes aislantes de la clase que fije el instructor, inspeccionados antes de usarlos (práctica P20). Sin joyas ni relojes metálicos.
 </Revision>
 
@@ -111,17 +111,20 @@ potencia: directo Q1 K1 F2 M1
 
 ## Montaje paso a paso
 
-<Revision id="p03-r02" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024; M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Procedimiento de trabajo sin tensión y bloqueo; cotejar con el procedimiento LOTO de la planta y con las cinco reglas de oro. NFPA 70E citada en su edición 2024: cotejar con 2027.">
+<Revision id="p03-r02" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, Art. 120; M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Procedimiento de trabajo sin tensión y bloqueo con las cinco reglas de oro; cotejar con el procedimiento LOTO de la planta. NFPA 70E es referencia internacional, citada en su edición 2024: cotejar con 2027.">
+
+Las cinco reglas de oro, en este orden: 1) desconectar (seccionar); 2) impedir la reconexión (bloqueo y etiquetado); 3) verificar la ausencia de tensión (vivo–muerto–vivo); 4) poner a tierra y en cortocircuito; 5) proteger frente a elementos próximos en tensión y delimitar la zona. Los pasos 3 y 4 tocan conductores que podrían estar energizados: solo con el instructor.
 
 <Pasos>
 
-1. Con el instructor, abre -Q1, coloca tu candado y la etiqueta. Verifica: la palanca no se puede cerrar.
-2. Comprueba el probador en una fuente conocida, mide entre fases y de cada fase a tierra en los bornes de -Q1 aguas abajo, y vuelve a comprobar el probador. Verifica: 0 V en todos los puntos y el probador funciona antes y después.
-3. Abre la caja de bornes de -M1 y suelta los tres cables de alimentación. Verifica: ningún cable toca la carcasa ni otro borne.
-4. Desconecta variador, capacitores o relés electrónicos si los hay. Verifica: nada electrónico queda unido al devanado.
-5. Mide la temperatura de la carcasa y anótala. Verifica: lectura escrita antes de empezar.
-6. Une U1, V1 y W1 con el puente de cobre y deja puestos los puentes de estrella o triángulo. Verifica: el multímetro marca menos de 1 Ω entre U1 y W1.
-7. Conecta E a la carcasa y L al puente (conductores 2 y 1). Verifica: puntas firmes, en metal limpio y fuera de tu mano.
+1. Con el instructor, abre -Q1 (seccionar) y delimita la zona con cinta; protege con una pantalla aislante lo que siga energizado en el tablero. Verifica: el motor está parado y nadie más entra a la zona.
+2. Coloca tu candado y la etiqueta «NO OPERAR» en -Q1. Verifica: la palanca no se puede cerrar.
+3. Con el instructor presente, comprueba el probador en una fuente conocida (vivo), mide entre fases y de cada fase a tierra en la caja de bornes del motor (muerto) y vuelve a comprobar el probador (vivo). Verifica: 0 V en todos los puntos y el probador funciona antes y después.
+4. Con el instructor, pon a tierra y en cortocircuito los tres cables de alimentación y luego suéltalos del motor. Verifica: ningún cable toca la carcasa ni otro borne, salvo el conjunto de puesta a tierra del instructor.
+5. Desconecta variador, capacitores o relés electrónicos si los hay. Verifica: nada electrónico queda unido al devanado.
+6. Mide la temperatura de la carcasa y anótala. Verifica: lectura escrita antes de empezar.
+7. Une U1, V1 y W1 con el puente de cobre y deja puestos los puentes de estrella o triángulo. Verifica: el multímetro marca menos de 1 Ω entre U1 y W1.
+8. Conecta E a la carcasa y L al puente (conductores 2 y 1). Verifica: puntas firmes, en metal limpio y fuera de tu mano.
 
 </Pasos>
 
@@ -129,13 +132,13 @@ potencia: directo Q1 K1 F2 M1
 
 ## Prueba en frío
 
-Con el multímetro en continuidad y todo sin tensión, comprueba:
+Con todo sin tensión, comprueba con el multímetro en continuidad (las dos primeras filas, con el propio megóhmetro):
 
 <Tabla titulo="Valores esperados en frío">
 
 | Medición | Esperado |
 |---|---|
-| Entre puntas del megóhmetro, en corto | 0 MΩ |
+| Entre puntas del megóhmetro, en corto | 0 MΩ (con la prueba a la tensión más baja) |
 | Entre puntas del megóhmetro, abiertas | Infinito |
 | U1-V1-W1 entre sí, con puente | Menos de 1 Ω |
 | Cualquier borne a la carcasa, con el multímetro | Sin continuidad |
@@ -150,8 +153,8 @@ Primero, el instrumento; luego, el motor.
 1. Elige 500 V c.c. (menos de 1000 V nominales: <ValorTabla tabla="ieee-43-aislamiento" fila="tp-menor-1000" columna="valor" /> V c.c.), avisa en voz alta y pulsa PRUEBA.
 2. Anota a 30 s, 1 min y 10 min, con el cronómetro. No toques los bornes.
 
-<Revision id="p03-r03" tipo="seguridad" severidad="alta" ref="IEEE 43-2013" confianza="media" estado="pendiente" motivo="Descarga después de la prueba (cuatro veces el tiempo de aplicación) según fuentes secundarias; cotejar con la norma y con el manual del instrumento.">
-Al terminar, no sueltes las puntas hasta que el instrumento marque casi 0 V. Luego pon el puente de descarga (conductor 4) durante al menos cuatro veces lo que duró la prueba: 40 min para 10 min de prueba.
+<Revision id="p03-r03" tipo="seguridad" severidad="alta" ref="IEEE 43-2013" confianza="media" estado="pendiente" motivo="Procedimiento de descarga. Descarga después de la prueba (cuatro veces el tiempo de aplicación) según fuentes secundarias; cotejar con la norma y con el manual del instrumento.">
+Al terminar, no sueltes las puntas: deja que el instrumento descargue el devanado y espera a que marque casi 0 V. Luego conecta el puente de descarga (conductor 4), primero a la carcasa y después al puente U1-V1-W1, con guantes y sin tocar partes metálicas. Mantenlo al menos cuatro veces lo que duró la aplicación de tensión: 40 min para 10 min de prueba. Hasta entonces, los bornes siguen siendo peligrosos.
 </Revision>
 
 3. Corrige: $K_T = 0{,}5^{(40-T)/10}$ y $R_{40} = K_T \cdot R_1$; calcula $IP = R_{10}/R_1$. Con la tabla IEEE 43: mínimo de <ValorTabla tabla="ieee-43-aislamiento" fila="ir-aleatorio-bt" columna="valor" /> MΩ en baja tensión con alambre redondo; IP mínimo de <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-f" columna="valor" /> en clase F. IEEE 43 es referencia internacional, no norma venezolana.
@@ -171,7 +174,7 @@ Al terminar, no sueltes las puntas hasta que el instrumento marque casi 0 V. Lue
 
 </Tabla>
 
-<Revision id="p03-r04" tipo="tabla" severidad="media" ref="IEEE 43-2013, Tablas 3 y 4" confianza="media" estado="pendiente" motivo="Los mínimos salen de una tabla transcrita de fuentes secundarias; el criterio conjunto IR e IP debe cotejarse. La regla de la mitad cada 10 °C es aproximada.">
+<Revision id="p03-r04" tipo="tabla" severidad="media" ref="IEEE 43-2013, Tablas 3 y 4" confianza="media" estado="pendiente" motivo="Los mínimos salen de una tabla transcrita de fuentes secundarias; el criterio conjunto IR e IP debe cotejarse. La regla de la mitad cada 10 °C es aproximada: IEEE 43-2013 la conserva solo para aislamientos antiguos (termoplásticos); en motores modernos, con aislamiento termoestable, usa los factores de su Tabla 2 o compara a temperatura parecida.">
 Ejemplo: 7,5 HP, clase F, a 28 °C, con $R_1$ = 240 MΩ y $R_{10}$ = 600 MΩ. Entonces $K_T$ = 0,435, $R_{40}$ = 104,5 MΩ e IP = 2,5: cumple ambos mínimos.
 </Revision>
 
@@ -203,6 +206,7 @@ Ejemplo: 7,5 HP, clase F, a 28 °C, con $R_1$ = 240 MΩ y $R_{10}$ = 600 MΩ. En
 
 | Criterio | Evidencia |
 |---|---|
+| Cinco reglas de oro | Aplicadas en orden, con el instructor |
 | Bloqueo y etiquetado | Candado y etiqueta propios |
 | Verificación de ausencia | Probador comprobado antes y después |
 | EPP | Completo e inspeccionado |
@@ -218,4 +222,4 @@ Ejemplo: 7,5 HP, clase F, a 28 °C, con $R_1$ = 240 MΩ y $R_{10}$ = 600 MΩ. En
 
 ## Variante sin taller
 
-Usa la calculadora de arriba con tres casos y justifica la decisión de cada uno: seco ($IR_1$ = 240, $IR_{10}$ = 600 MΩ), húmedo ($IR_1$ = 3, $IR_{10}$ = 3,3) y caliente (80 MΩ a 55 °C). Completa la hoja de registro con esos datos y describe, en tus palabras, los siete pasos de montaje.
+Usa la calculadora de arriba con tres casos y justifica la decisión de cada uno: seco ($IR_1$ = 240, $IR_{10}$ = 600 MΩ), húmedo ($IR_1$ = 3, $IR_{10}$ = 3,3) y caliente (80 MΩ a 55 °C). Completa la hoja de registro con esos datos y describe, en tus palabras, las cinco reglas de oro y los ocho pasos de montaje.

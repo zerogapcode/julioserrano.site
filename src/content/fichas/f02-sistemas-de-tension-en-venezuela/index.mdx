@@ -16,7 +16,7 @@ actualizado: 2026-11-21
 
 <Seguridad nivel="advertencia">
 <Revision id="f02-r01" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Recordatorio general de que toda medición con tensión exige personal calificado; el procedimiento completo está en F12.">
-Medir en un tablero energizado es trabajo solo para personal calificado, con EPP y procedimiento (F12, F14). Estas lecturas son nominales: en un sistema sano, la tensión entre fases es 1,73 veces la de fase a neutro.
+Medir en un tablero energizado es trabajo solo para personal calificado, con EPP y procedimiento (F12, F14). Lecturas nominales: entre fases, 1,73 veces la de fase a neutro.
 </Revision>
 </Seguridad>
 
@@ -32,36 +32,25 @@ Medir en un tablero energizado es trabajo solo para personal calificado, con EPP
 </Tabla>
 
 <Revision id="f02-r02" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Usos típicos según fuentes secundarias (trabajos de grado y manuales de la antigua EDC); confirmar con las normas de servicio vigentes de CORPOELEC.">
-La red venezolana trabaja a 60 Hz. En el taller oirás «la 110» (120 V) y «la 220» (208 o 240 V): son nombres de uso; mide y lee la placa antes de conectar.
+60 Hz. «La 110» es 120 V y «la 220», 208 o 240 V: nombres de uso; mide y lee la placa antes de conectar.
 </Revision>
 
 ## Media tensión y nombres de las fases
 
-<Tabla titulo="Distribución en media tensión (tensión entre fases)">
-
-| Nivel | Entre fases | Fase-neutro | Uso |
-|---|---|---|---|
-| 13,8 kV | 13 800 V | 7,97 kV | Red de distribución; plantas grandes |
-| 34,5 kV | 34 500 V | 19,92 kV | Alimentadores largos, zonas rurales |
-
-</Tabla>
-
 <Revision id="f02-r03" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Niveles de distribución de CORPOELEC tomados de fuentes secundarias; los usos por zona son orientativos.">
-Los 13,8 y 34,5 kV son tensiones entre fases; los transformadores las bajan a los sistemas de arriba. En media tensión no se mide con instrumento de taller.
+Media tensión (entre fases → fase-neutro): 13,8 kV (13 800 V → 7,97 kV) en redes de distribución y plantas grandes; 34,5 kV (34 500 V → 19,92 kV) en alimentadores largos y zonas rurales. Los transformadores las bajan a los sistemas de arriba. En media tensión no se mide con instrumento de taller.
 </Revision>
 
 <Revision id="f02-r04" tipo="normativa" severidad="media" ref="CEN, Secciones 200.6 y 250.119" confianza="media" estado="pendiente" motivo="Requisitos de identificación verificados en el texto de 2004; confirmar la redacción y la numeración del CEN 2009.">
 Fases: L1, L2, L3, también llamadas R-S-T o A-B-C. El neutro es blanco o gris y la puesta a tierra de equipos, verde o verde con franjas amarillas; el CEN no fija colores de fase (F06) <Norma ref="CEN, Secciones 200.6 y 250.119" />.
 </Revision>
 
-Para pasar de tensión de línea a tensión de fase divide entre $\sqrt{3}$: $480 / \sqrt{3} \approx 277$ V y $208 / \sqrt{3} \approx 120$ V.
-
 ## Cuándo desconfiar
 
 <ErroresComunes>
 
-- **Una fase marca mucho menos que las otras** → busca un fusible abierto o un conductor flojo aguas arriba.
-- **Neutro-tierra con varios voltios** → neutro desconectado o desbalance fuerte: avisa al responsable, no lo ignores.
-- <Revision id="f02-r05" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="En delta sin conexión a tierra la lectura fase-tierra depende de la fuga y de la impedancia del instrumento; criterio general de detección de una fase a tierra.">**En delta, fase-tierra inestable** → es normal con voltímetro de alta impedancia. Si una fase marca cerca de 0 V y las otras dos cerca de 480 V, hay una fase a tierra.</Revision>
+- **Una fase marca mucho menos que las otras** → fusible abierto o conductor flojo aguas arriba.
+- **Neutro-tierra con varios voltios** → neutro desconectado o desbalance fuerte: avisa al responsable.
+- <Revision id="f02-r05" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="En delta sin conexión a tierra la lectura fase-tierra depende de la fuga y de la impedancia del instrumento; criterio general de detección de una fase a tierra.">**En delta, fase-tierra inestable** → normal con voltímetro de alta impedancia; una fase cerca de 0 V y las otras cerca de 480 V indica una fase a tierra.</Revision>
 
 </ErroresComunes>

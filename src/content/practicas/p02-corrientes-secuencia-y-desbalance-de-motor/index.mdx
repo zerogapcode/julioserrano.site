@@ -136,25 +136,34 @@ El arrancador ya viene cableado. Tu trabajo es medirlo: revisa que cada conducto
 
 1. Revisa el tablero: tapas, guardas y estado de los cables. **Verifica:** ningún cable pelado ni borne flojo; si lo ves, avisa al instructor.
 2. Anota la placa del motor: tensión, corriente, potencia y conexión. **Verifica:** la conexión de los bornes corresponde a la tensión del taller (ficha F10).
-3. Con el instructor, abre -Q1 y aplica el bloqueo de M6-L04.
-4. Prepara la pinza y el secuencímetro; elige el rango y la categoría. **Verifica:** ponla en CA y comprueba la pantalla con un conductor de prueba conocido.
-5. Etiqueta los conductores 41, 42 y 43 en el cable a la salida de -F2. **Verifica:** cada número coincide con la lista de cables.
+3. Con el instructor, abre -Q1, aplica tu candado y tu tarjeta de bloqueo (M6-L04) y comprueba que -K1 y -Q1 no se pueden cerrar. **Verifica:** el candado queda puesto y la tarjeta lleva tu nombre y la fecha.
+4. Con el instructor, verifica la ausencia de tensión en los bornes 2, 4 y 6 de -Q1 y en los bornes de -M1: primero el instrumento en una fuente conocida (vivo), luego el circuito (muerto), y otra vez la fuente conocida (vivo). **Verifica:** el instrumento marca 0 V entre cada par de fases y de cada fase a tierra, y funciona antes y después.
+5. Prepara la pinza y el secuencímetro; elige el rango y la categoría. **Verifica:** la pinza está en CA y su pantalla responde en el modo correcto.
+6. Etiqueta los conductores 41, 42 y 43 en el cable a la salida de -F2. **Verifica:** cada número coincide con la lista de cables.
 
 </Pasos>
 
-<Revision id="p02-r03" tipo="seguridad" severidad="alta" ref="M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Resumen del procedimiento de trabajo sin tensión; el procedimiento completo y vigente es el de M6-L03 y M6-L04.">
-Para conectar o tocar bornes, el trabajo es sin tensión: abre, bloquea y etiqueta, verifica la ausencia de tensión con un instrumento que antes y después probaste en una fuente conocida, y solo entonces trabaja.
+<Revision id="p02-r03" tipo="seguridad" severidad="alta" ref="M6-L03; M6-L04; NFPA 70E-2024, Art. 120" confianza="media" estado="pendiente" motivo="Resumen del procedimiento de trabajo sin tensión con las cinco reglas de oro; el procedimiento completo y vigente es el de M6-L03 y M6-L04 y el del taller. NFPA 70E es referencia internacional, no ley venezolana.">
+Para conectar o tocar bornes, el trabajo es sin tensión. Aplica con el instructor las cinco reglas de oro, en este orden:
+
+1. Desconectar (seccionar).
+2. Impedir la reconexión (bloqueo y etiquetado).
+3. Verificar la ausencia de tensión (vivo–muerto–vivo).
+4. Poner a tierra y en cortocircuito.
+5. Proteger frente a elementos próximos en tensión y delimitar la zona.
+
+En este tablero de baja tensión el instructor decide si la regla 4 aplica y cómo se hace: no pongas tierra ni cortocircuitos por tu cuenta. Recuerda que, con -Q1 abierto, sus bornes 1, 3 y 5 siguen con tensión de red: no los toques y mantén la tapa puesta.
 </Revision>
 
 ## Prueba en frío
 
-Con -Q1 abierto, bloqueado y sin tensión verificada, mide continuidad.
+Con -Q1 abierto, bloqueado y la ausencia de tensión verificada (paso 4 del montaje), mide continuidad. No midas continuidad a través de los polos de -Q1: sus bornes 1, 3 y 5 siguen con tensión de red.
 
 <Tabla titulo="Valores esperados en frío">
 
 | Medición | Esperado |
 |---|---|
-| -Q1 (1-2, 3-4, 5-6) cerrado | Continuidad (cerca de 0 Ω) |
+| Conductores 21, 22, 23 (de -Q1 a -K1) y 31, 32, 33 (de -K1 a -F2) | Continuidad en cada uno (cerca de 0 Ω) |
 | -K1 (1-2, 3-4, 5-6) en reposo | Abierto |
 | -F2 (1-2, 3-4, 5-6) | Continuidad |
 | Bobina -K1 (A1-A2) | Resistencia según el fabricante |
@@ -163,7 +172,7 @@ Con -Q1 abierto, bloqueado y sin tensión verificada, mide continuidad.
 
 </Tabla>
 
-Si algún valor no coincide, no sigas: avisa al instructor.
+Si algún valor no coincide, no sigas: avisa al instructor. Con el motor en conexión estrella o triángulo, los tres valores entre bornes de -M1 son iguales entre sí.
 
 ## Puesta en servicio
 
@@ -171,12 +180,12 @@ Primero el mando, luego la potencia, siempre con el instructor.
 
 <Pasos>
 
-1. Con el instructor, retira el bloqueo y cierra -Q1 con -K1 en reposo. **Verifica:** -H1 apagada, motor parado.
+1. Despeja el área y retira herramientas y etiquetas de los conductores. Con el instructor, retira tu candado y tu tarjeta y cierra -Q1 con -K1 en reposo. **Verifica:** -H1 apagada, motor parado.
 2. Conecta el secuencímetro a los bornes 1, 3 y 5 de -K1. **Verifica:** indica L1-L2-L3 y fases presentes. Si marca inversa, no arranques: avisa al instructor.
 3. Pulsa -S2 para arrancar. **Verifica:** -K1 cierra, -H1 enciende y el motor gira sin ruido anormal.
-4. Mide con la pinza, un conductor por vez, el 41, el 42 y el 43. **Verifica:** las tres lecturas son cercanas a la de placa.
+4. Mide con la pinza, un conductor por vez, el 41, el 42 y el 43. **Verifica:** las tres lecturas son parecidas entre sí y del orden de la corriente de placa (menores si el motor va sin carga).
 5. Mide entre U1-V1, V1-W1 y W1-U1. **Verifica:** el valor es cercano a la tensión del taller.
-6. Pulsa -S1 y abre -Q1.
+6. Pulsa -S1, abre -Q1 y vuelve a bloquear y etiquetar antes de tocar cualquier conductor.
 
 </Pasos>
 
@@ -210,7 +219,7 @@ Escribe también fecha, motor y placa, y firma de tu instructor.
   <Comprobacion>El 2 % de 200 V son 4 V ✓</Comprobacion>
 </EjemploResuelto>
 
-<Revision id="p02-r06" tipo="normativa" severidad="media" ref="NEMA MG 1, 12.45 y 14.36" confianza="media" estado="pendiente" motivo="Umbral de 1 % y límite de 5 % tomados de NEMA MG 1; cotejar con el texto.">
+<Revision id="p02-r06" tipo="normativa" severidad="media" ref="NEMA MG 1, 14.36" confianza="media" estado="pendiente" motivo="Umbral de 1 % y límite de 5 % tomados de NEMA MG 1; cotejar con el texto.">
 Hasta 1 % de desbalance de tensión no hay reducción de potencia; por encima de 5 %, NEMA no recomienda operar el motor.
 </Revision>
 
@@ -242,7 +251,7 @@ Hasta 1 % de desbalance de tensión no hay reducción de potencia; por encima de
 |---|---|
 | Usa el EPP indicado | Sí / No |
 | Aplica bloqueo y etiquetado con instructor | Sí / No |
-| Verifica ausencia de tensión | Sí / No |
+| Verifica la ausencia de tensión (vivo–muerto–vivo) | Sí / No |
 | Hace la prueba en frío | Sí / No |
 | Comprueba la secuencia antes de arrancar | Sí / No |
 | Abraza un solo conductor | Sí / No |

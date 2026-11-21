@@ -42,7 +42,7 @@ Lecciones M2-L01, M3-L09, M4-L08, M4-L09, M6-L03, M6-L04 y M6-L05 aprobadas. Lle
 
 ## Simúlalo primero
 
-<Herramienta tipo="calculadora" id="respaldo-baterias-y-planta">Escribe las cargas de la práctica (2 400 W resistivos, FP 1) y calcula los kVA mínimos con el margen de 1,25. Resultado esperado: 3 kVA, menos que los 5 kVA de la planta.</Herramienta>
+<Herramienta tipo="calculadora" id="respaldo-baterias-y-planta">Escribe las cargas de la práctica (dos de 600 W y una de 1 200 W, todas resistivas con FP 1, 1 h de uso) y mira la potencia recomendada para la planta. Resultado esperado: 2 400 VA en marcha y, con el margen de 1,25, 3 kVA (2 400 × 1,25 = 3 000 VA), menos que los 5 kVA de la planta, que quedaría al 48 % de su capacidad.</Herramienta>
 
 <Revision id="p09-r02" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Planta de 5 kVA con FP nominal 0,8 y gobernador mecánico, elegida como ejemplo; usa la placa de tu equipo.">
 Los números de esta guía son los de una planta portátil de 5 kVA, 120/240 V, 60 Hz. Si la tuya es otra, recalcula con su placa.
@@ -59,14 +59,14 @@ Los números de esta guía son los de una planta portátil de 5 kVA, 120/240 V, 
 | Interruptor automático -Q1 | 2 polos, 30 A | 1 |
 | Barras de neutro y de tierra | Para 30 A | 2 |
 | Conductores de cobre | 10 AWG (5,26 mm²), negro, rojo, blanco, verde | 20 m |
-| Cargas resistivas | Bancos de 600 W a 120 V (2) y de 1 200 W a 240 V (1) | 3 |
+| Cargas resistivas | Bancos de 600 W a 120 V (uno entre L1 y N, otro entre L2 y N) y de 1 200 W a 240 V (entre L1 y L2) | 3 |
 | Multímetro CAT III 600 V y pinza amperimétrica | Con puntas protegidas | 1 de cada |
 | Megóhmetro | 500 V | 1 |
 | Candados y etiquetas de bloqueo | Uno por persona | 3 |
 
 </Tabla>
 
-Los conductores salen de la corriente de la planta: $I = 5000/240 = 20{,}8$ A, y con el 115 % de la Sección 445 son 24,0 A. El 10 AWG da <ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu60" /> A a 60 °C: sirve.
+Los conductores salen de la corriente de la planta: $I = 5000/240 = 20{,}8$ A, y con el 115 % de la Sección 445 son $1{,}15 \times 20{,}8 = 24{,}0$ A. El 10 AWG da <ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu60" /> A a 60 °C: sirve.
 
 <Revision id="p09-r03" tipo="normativa" severidad="media" ref="CEN, Sección 445.13" confianza="media" estado="pendiente" motivo="Criterio de 115 % tomado del NEC 2005/2008; confirmar numeración en el CEN 2009. Los valores de la planta (5 kVA) son del ejemplo.">
 El CEN pide que los conductores entre los bornes del generador y la primera protección lleven al menos 115 % de la corriente de placa <Norma ref="CEN, Sección 445.13" />.
@@ -75,7 +75,7 @@ El CEN pide que los conductores entre los bornes del generador y la primera prot
 ## EPP requerido
 
 <Revision id="p09-r04" tipo="seguridad" severidad="alta" ref="COVENIN 2237-89; M6-L05" confianza="media" estado="pendiente" motivo="EPP mínimo para la práctica; la clase de guantes y la protección auditiva dependen del análisis del instructor y del fabricante de la planta.">
-Gafas de seguridad, calzado dieléctrico o de seguridad, ropa de algodón de mangas largas sin metal ni cadenas, guantes dieléctricos ya inspeccionados (P20) para operar la transferencia con tensión.
+Gafas de seguridad, calzado dieléctrico o de seguridad, ropa de algodón de mangas largas sin metal ni cadenas, guantes dieléctricos ya inspeccionados (P20) para operar la transferencia con tensión y protección auditiva junto a la planta. Los anillos, relojes y cadenas se quedan fuera del taller.
 </Revision>
 
 ## Análisis de riesgo (ART)
@@ -84,12 +84,12 @@ Gafas de seguridad, calzado dieléctrico o de seguridad, ropa de algodón de man
 
 | Peligro | Consecuencia | Control |
 |---|---|---|
-| Energización inversa de la red | Muerte de quien trabaje en la red | Solo con transferencia; prueba de no puenteo |
-| Monóxido de carbono | Intoxicación y muerte | Planta al aire libre, a 6 m de aberturas |
+| Energización inversa de la red | Muerte de quien trabaje en la red | Solo con transferencia de 2 polos; prueba de no puenteo; nunca un cable con dos machos |
+| Monóxido de carbono | Intoxicación y muerte | Planta al aire libre, con el escape lejos de puertas y ventanas (unos 6 m); nunca en garaje ni bajo techo |
 | Contacto con bornes con tensión | Choque eléctrico | Tapas cerradas; instructor; LOTO |
 | Combustible y superficies calientes | Incendio, quemaduras | Reposta con la planta fría y apagada |
-| Neutro unido a tierra en dos sitios | Corrientes por tierra, disparos | Puente N-PE solo en el tablero |
-| Cambio de fuente con carga | Arco en la transferencia | Pasa siempre por 0 y sin cargas pesadas |
+| Neutro unido a tierra en dos sitios | Corrientes por tierra y por el neutro, disparos | Puente N-PE solo en el tablero; el de la planta, retirado |
+| Cambio de fuente con carga | Arco en la transferencia | Pasa siempre por 0 y con las cargas desconectadas |
 
 </Tabla>
 
@@ -99,8 +99,8 @@ La transferencia es mecánica: no hay circuito de mando propio, así que el esqu
 
 <Figura src="./img/p09-f01.svg" alt="Unifilar: la red entra por -Q1 a los bornes R1 y R2 del interruptor de transferencia -Q2; la planta entra a P1 y P2; la salida C1 y C2 alimenta las cargas. El neutro y la tierra son comunes, y el puente neutro-tierra está solo en el tablero." pie="Transferencia de 2 polos: -Q2 conecta una fuente a la vez; N y PE comunes." />
 
-<Revision id="p09-r05" tipo="normativa" severidad="media" ref="CEN, Secciones 250.30 y 702" confianza="media" estado="pendiente" motivo="Criterio del neutro sólido tomado de 250.30 y 702 (NEC 2005/2008); si tu transferencia conmuta también el neutro, el puente va en la planta. Confirmar texto en el CEN 2009.">
-Con neutro sólido, la planta no es un sistema derivado separadamente: se retira su puente neutro-tierra, o se confirma que no lo tiene, según el manual <Norma ref="CEN, Sección 250.30" />.
+<Revision id="p09-r05" tipo="normativa" severidad="media" ref="CEN, Secciones 250.34 y 702" confianza="media" estado="pendiente" motivo="Criterio del neutro sólido y de la planta portátil tomado de 250.34 y 702 (NEC 2005/2008; 250.30 aplica si la transferencia conmuta el neutro); si tu transferencia conmuta también el neutro, el puente va en la planta. Confirmar texto en el CEN 2009.">
+Con neutro sólido, la planta no es un sistema derivado separadamente: se retira su puente neutro-tierra, o se confirma que no lo tiene, según el manual <Norma ref="CEN, Secciones 250.34 y 702" />.
 </Revision>
 
 <Tabla titulo="Lista de cables (10 AWG)">
@@ -109,7 +109,7 @@ Con neutro sólido, la planta no es un sistema derivado separadamente: se retira
 |---|---|---|
 | 1 / 2 | Red L1 / L2 (negro / rojo) | -Q1 bornes 1 y 3 |
 | 11 / 12 | -Q1 bornes 2 y 4 | -Q2 bornes R1 y R2 |
-| 13 / 14 | Planta L1 / L2, vía -X1 | -Q2 bornes P1 y P2 |
+| 13 / 14 | Planta L1 / L2, vía -X1 (clavija de la planta) | -Q2 bornes P1 y P2 |
 | 15 / 16 | -Q2 bornes C1 y C2 | Barra de cargas L1 / L2 |
 | 20 | Red N (blanco) | Barra N (puente N-PE aquí) |
 | 21 | Planta N | Barra N |
@@ -123,13 +123,23 @@ Con neutro sólido, la planta no es un sistema derivado separadamente: se retira
 
 Todo con -Q1 abierto, bloqueado y etiquetado, y la planta apagada y sin conectar.
 
+<Revision id="p09-r09" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, Art. 120; M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Las cinco reglas de oro aplicadas al tablero de práctica; el instructor adapta el procedimiento al equipo. Referencia internacional, no ley venezolana.">
+Antes de tocar un conductor, aplica las cinco reglas de oro en este orden, con el instructor:
+
+1. **Desconectar (seccionar):** abre -Q1 y deja -Q2 en 0; apaga la planta y desconecta su clavija.
+2. **Impedir la reconexión (bloqueo y etiquetado):** un candado y una etiqueta por persona en -Q1; en la planta, retira la llave o desconecta la batería, y cierra la llave del combustible.
+3. **Verificar la ausencia de tensión (vivo–muerto–vivo):** comprueba el multímetro en una fuente conocida, mide R1, R2, P1, P2 y N contra PE, y vuelve a comprobarlo en la fuente conocida.
+4. **Poner a tierra y en cortocircuito:** en este tablero de baja tensión, solo si el instructor lo exige en su procedimiento; la separación de las dos fuentes la garantizan -Q1 abierto y la planta desconectada.
+5. **Proteger frente a elementos próximos en tensión y delimitar la zona:** tapas puestas, barreras sobre las barras vecinas y la zona acordonada con quien no participa fuera de ella.
+</Revision>
+
 <Pasos>
 1. Monta -Q1, -Q2 y las barras en el tablero de práctica. **Verifica:** firmes, con las tapas puestas y el rótulo Red-0-Planta legible.
 2. Corta, pela y rotula los conductores 1 al 32 con su número. **Verifica:** colores correctos: blanco para N y verde para PE.
 3. Cablea la red: 1 y 2 a -Q1; 11 y 12 a R1 y R2; 20 a la barra N y 30 a la barra PE. **Verifica:** ninguna hebra suelta y cada borne apretado.
 4. Cablea la planta: 13 y 14 a P1 y P2; 21 a la barra N; 31 a la barra PE. **Verifica:** las puntas de la planta apuntan a P y nunca a R.
 5. Cablea la salida: 15 y 16 a C1 y C2; 22 y 32 a las cargas. **Verifica:** cada carga con L, N y PE.
-6. Comprueba que el puente neutro-tierra de la planta está retirado. **Verifica:** el manual lo confirma y no hay continuidad entre N y la carcasa.
+6. Comprueba que el puente neutro-tierra de la planta está retirado. **Verifica:** el manual lo confirma y, con la planta apagada y desconectada, no hay continuidad entre su neutro y su carcasa.
 </Pasos>
 
 ## Prueba en frío
@@ -146,30 +156,31 @@ Con -Q1 abierto y bloqueado, la planta sin conectar y las cargas desconectadas.
 | Posición 0 | Cualquier par R, P y C | Abierto |
 | Posición Planta | P1-C1 y P2-C2 | Continuidad |
 | Posición Planta | R1-C1 y R2-C2; R1-P1 | Abierto |
-| Aislamiento L1, L2 y N contra PE | 500 V | Al menos 1 MΩ |
+| Aislamiento L1 y L2 contra PE, con -Q2 en Red y luego en Planta | 500 V | Al menos 1 MΩ |
+| Continuidad N-PE | Barras N y PE | Cercano a 0 Ω (por el puente único); no se mide aislamiento de N |
 
 </Tabla>
 
 <Revision id="p09-r06" tipo="seguridad" severidad="media" ref="Manual del megóhmetro" confianza="baja" estado="pendiente" motivo="El mínimo de 1 MΩ es un criterio de taller, no un valor del CEN; confirmar con el instructor.">
-El mínimo de 1 MΩ es un criterio de taller. Mide con la planta y las cargas desconectadas.
+El mínimo de 1 MΩ es un criterio de taller. Mide con la planta y las cargas desconectadas; el neutro no se mide con el megóhmetro porque el puente lo une a tierra.
 </Revision>
 
 **Verifica:** si en alguna posición hay continuidad entre R y P, no sigas: la transferencia puentea las fuentes.
 
 ## Puesta en servicio
 
-Primero, con el instructor, se comprueba la planta en vacío; luego se energiza el tablero. 
+Primero, con el instructor, se comprueba la planta en vacío; luego se energiza el tablero. La planta funciona siempre a la intemperie: si alguien siente dolor de cabeza, mareo o náuseas cerca de ella, se apaga, se lleva al aire libre y se llama al 911.
 
-<Revision id="p09-r07" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6; M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Secuencia de energización, verificación de ausencia de tensión y bloqueo; el instructor la adapta al equipo. Referencia internacional, no ley venezolana.">
+<Revision id="p09-r07" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, Art. 120; M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Secuencia de energización, verificación de ausencia de tensión y bloqueo; el instructor la adapta al equipo. Referencia internacional, no ley venezolana.">
 <Pasos>
-1. Con -Q1 abierto y bloqueado, pon la transferencia en 0, ubica la planta al aire libre y conecta el cable. **Verifica:** planta a 6 m de aberturas y apagada.
+1. Con -Q1 abierto y bloqueado, pon la transferencia en 0, ubica la planta al aire libre y conecta el cable. **Verifica:** planta a unos 6 m de aberturas, con el escape orientado lejos del edificio, y apagada.
 2. Arranca la planta sin carga y espera a que estabilice. **Verifica:** unos 240 V entre L1 y L2 (228 a 252 V), 120 V de fase (114 a 126 V) y 60 Hz (59 a 61 Hz).
 3. Con el instructor, quita el bloqueo y cierra -Q1. Mide R1-R2 y N con el multímetro. **Verifica:** unos 240 V, medidos con un instrumento comprobado antes y después.
-4. Pasa -Q2 a Red y conecta las cargas. **Verifica:** L1 y L2 miden 10 A cada una y el neutro 0 A.
-5. Abre -Q1, bloquéalo y simula el corte: pasa -Q2 a 0 y luego a Planta. **Verifica:** las cargas se alimentan, con 20,8 A como límite de la planta.
-6. Con la transferencia en Planta, mide R1, R2 y los bornes 2 y 4 de -Q1. **Verifica:** sin tensión: la planta no alimenta la red.
-7. Quita la carga de L2 (600 W). **Verifica:** L1 mide 10 A, L2 5 A y el neutro 5 A.
-8. Para volver: pasa a 0, desconecta cargas, quita el bloqueo, cierra -Q1, pasa a Red, apaga la planta tras enfriar según el fabricante. **Verifica:** cargas con 240 V y planta parada.
+4. Pasa -Q2 a Red y conecta las cargas. **Verifica:** L1 y L2 miden 10 A cada una (5 A del banco de 120 V más 5 A del de 240 V) y el neutro 0 A; son 2 400 VA, el 48 % de la planta.
+5. Desconecta las cargas, abre -Q1, bloquéalo y simula el corte: pasa -Q2 a 0 y luego a Planta, y reconecta las cargas. **Verifica:** las cargas se alimentan, con 20,8 A por línea como límite de la planta.
+6. Con la transferencia en Planta, mide R1, R2 y los bornes 2 y 4 de -Q1 contra N, con el instrumento comprobado antes y después, con guantes y tapas puestas. **Verifica:** sin tensión: la planta no alimenta la red.
+7. Quita la carga de L2 (600 W). **Verifica:** L1 mide 10 A, L2 5 A y el neutro 5 A (1 800 VA, el 36 % de la planta).
+8. Para volver: desconecta las cargas, pasa -Q2 a 0, quita tu bloqueo (solo quien lo puso), cierra -Q1, pasa a Red y reconecta las cargas; apaga la planta tras enfriar según el fabricante. **Verifica:** cargas con 240 V y planta parada.
 </Pasos>
 </Revision>
 
@@ -200,7 +211,7 @@ Anota también la prueba de no puenteo.
 <ErroresComunes>
 - **La planta marca 60 Hz y la tensión es baja** → falla el AVR o la excitación, no el gobernador. Revisa el manual.
 - **La tensión es baja con carga** → la planta está sobrecargada. Mide la corriente y quita cargas.
-- **Hay corriente en el neutro con cargas iguales** → neutro unido a tierra en dos sitios. Retira el puente de la planta.
+- **La corriente del neutro sale menor que la calculada, o aparece corriente en el conductor de tierra** → neutro unido a tierra en dos sitios. Retira el puente de la planta.
 - **Hay tensión en R con la planta en servicio** → la transferencia puentea las fuentes: apaga, bloquea y repara.
 </ErroresComunes>
 
@@ -212,7 +223,7 @@ Anota también la prueba de no puenteo.
 
 <Comprueba pregunta="Con 10 A en L1 y 5 A en L2, ¿cuánto lleva el neutro?">La diferencia: 10 A menos 5 A, es decir 5 A.</Comprueba>
 
-<Comprueba pregunta="¿Qué mides para demostrar que no hay energización inversa?">Ausencia de tensión en R1, R2 y en los bornes 2 y 4 de -Q1 con la planta en servicio y -Q2 en Planta.</Comprueba>
+<Comprueba pregunta="¿Qué mides para demostrar que no hay energización inversa?">Ausencia de tensión en R1, R2 y en los bornes 2 y 4 de -Q1 con la planta en servicio, -Q2 en Planta y -Q1 abierto.</Comprueba>
 
 ## Rúbrica
 

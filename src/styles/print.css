@@ -99,7 +99,7 @@
 
   .hoja-cab {
     display: flex !important; align-items: center; gap: 4mm;
-    padding: 0 0 2.5mm !important; margin: 0 0 4mm !important;
+    padding: 0 0 2mm !important; margin: 0 0 2.5mm !important;
     border-bottom: 0.6mm solid #000000 !important;
   }
   /* Título a la izquierda y código/versión pegados al margen derecho. */
@@ -113,8 +113,8 @@
 
   .hoja .prose { max-width: none !important; font-size: 9pt !important; line-height: 1.3 !important; color: #000000 !important; }
   .hoja .prose p, .hoja .prose li { font-size: 9pt !important; margin-top: 0; margin-bottom: 1.2mm; }
-  .hoja .prose h2 { font-size: 11.5pt !important; margin: 3.5mm 0 1.5mm !important; padding: 0 !important; border: 0 !important; }
-  .hoja .prose h3 { font-size: 10pt !important; margin: 2.5mm 0 1mm !important; }
+  .hoja .prose h2 { font-size: 11pt !important; margin: 2.5mm 0 1mm !important; padding: 0 !important; border: 0 !important; }
+  .hoja .prose h3 { font-size: 9.5pt !important; margin: 1.5mm 0 0.8mm !important; }
   /* Títulos de <Tabla>, <Formula> y ejemplos: por debajo del h2 de la hoja (jerarquía). */
   .hoja .prose :is(.mx-etq, .esquema-titulo) { font-size: 8pt !important; }
   .hoja .prose :is(.mx-tabla-titulo, .mx-formula-nombre, .mx-ejemplo-titulo, .mx-figura figcaption, .esquema-pie) {
@@ -130,7 +130,7 @@
 
   .hoja-pie {
     display: flex !important; flex-wrap: wrap; justify-content: space-between; gap: 1mm 4mm;
-    margin-top: 4mm !important; padding-top: 2mm !important; border-top: 0.3mm solid #000000 !important;
+    margin-top: 2mm !important; padding-top: 1mm !important; border-top: 0.3mm solid #000000 !important;
     font-size: 8pt !important; color: #000000 !important;
   }
 
@@ -138,7 +138,7 @@
      pendiente/corregida o algún valor de tabla sin verificar. Los avisos por valor/por marca se ocultan. */
   .hoja:has(.mx-vt-pend, .mx-rev[data-revision-estado="pendiente"], .mx-rev[data-revision-estado="corregido"]) .hoja-aviso-print {
     display: block !important;
-    margin: 0 0 3mm; padding: 1mm 2mm; border: 0.3mm dashed #000000;
+    margin: 0 0 2mm; padding: 0.6mm 2mm; border: 0.3mm dashed #000000;
     font-size: 8.5pt; line-height: 1.3; color: #000000;
   }
   .hoja .mx-vt-pend, .hoja .mx-tt-pop, .hoja .mx-rev-chip, .hoja .mx-rev-insignia, .hoja .mx-rev-retenido { display: none !important; }

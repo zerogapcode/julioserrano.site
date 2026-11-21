@@ -17,28 +17,27 @@ seguridadCritica: true
 
 <Seguridad nivel="peligro" titulo="Tensión de red: solo con instructor">
 <Revision id="p10-r01" tipo="seguridad" severidad="alta" confianza="alta" estado="pendiente" motivo="Frontera de la práctica: qué se hace solo y qué con instructor; debe coincidir con M5-L04 y M6-L03.">
-El mando a 24 V puedes armarlo y probarlo tú. Todo lo que tenga la tensión de la red, como la alimentación del transformador y el circuito de potencia del motor, se energiza solo con el instructor presente. Hasta verificar la ausencia de tensión, trata cada borne como energizado.
+El mando a 24 V puedes armarlo y probarlo tú. Todo lo que tenga la tensión de la red, como el primario del transformador y la potencia del motor, se energiza solo con el instructor presente. Hasta verificar la ausencia de tensión, trata cada borne como energizado.
 </Revision>
 </Seguridad>
 
 ## Datos de la práctica
 
 - **Código:** P10 · **Nivel:** intermedio · **Duración:** 180 min · **Modo:** taller supervisado (con variante sin taller).
-- **Grupo:** parejas; una persona cablea y otra lee el esquema, anota y vigila. Se rotan los papeles.
-- **Producto:** tablero armado, probado en frío y en servicio, con hoja de registro firmada por el instructor.
+- **Grupo:** parejas; una cablea y otra lee el esquema y vigila; se rotan.
+- **Producto:** tablero armado y probado, con hoja de registro firmada por el instructor.
 
 ## Objetivo y competencias
 
 Al terminar podrás:
 
-- Cablear el mando de tres hilos de la lección M5-L04: paro en serie, marcha en paralelo con la retención -K1 (13-14).
-- Cablear la potencia: -Q1, -K1, -F2 y -M1.
-- Probar en frío con el multímetro, sin tensión, cada contacto y cada vía.
-- Comprobar en servicio la retención, la prioridad del paro, la señalización y la parada por falta de tensión.
+- Cablear el mando de tres hilos de M5-L04: paro en serie, marcha en paralelo con la retención -K1 (13-14), y la potencia -Q1, -K1, -F2 y -M1.
+- Probar en frío, sin tensión, cada contacto y cada vía.
+- Comprobar en servicio retención, prioridad del paro, señalización y parada por falta de tensión.
 
 ## Requisitos previos
 
-Lecciones M5-L01 a M5-L04, M2-L01, M2-L02 y M6-L03 a M6-L05 aprobadas. Lleva impresa la ficha F11 (esquemas básicos de mando) y revisa la F04 (numeración de bornes).
+Lecciones M5-L01 a M5-L04, M2-L01, M2-L02 y M6-L03 a M6-L05 aprobadas. Lleva impresa la ficha F11 y revisa la F04 (numeración de bornes).
 
 ## Simúlalo primero
 
@@ -53,6 +52,7 @@ Lecciones M5-L01 a M5-L04, M2-L01, M2-L02 y M6-L03 a M6-L05 aprobadas. Lleva imp
 | Elemento | Valor nominal | Cantidad |
 |---|---|---|
 | Transformador -T1 de mando | Primario según la red del taller, secundario 24 V CA, 100 VA | 1 |
+| Interruptor -Q2 | 2 polos, alimenta el primario de -T1; con orejas para candado | 1 |
 | Fusible -F3 del secundario | Según el fabricante del transformador | 1 |
 | Interruptor automático o guardamotor -Q1 | 3 polos, para motor de 1 HP | 1 |
 | Contactor -K1 | AC-3, bobina 24 V CA, contacto auxiliar 13-14 y 43-44 | 1 |
@@ -67,10 +67,10 @@ Lecciones M5-L01 a M5-L04, M2-L01, M2-L02 y M6-L03 a M6-L05 aprobadas. Lleva imp
 </Tabla>
 
 <Revision id="p10-r02" tipo="fabricante" severidad="media" ref="Manual de -T1, -F3, -K1 y -F2" confianza="media" estado="pendiente" motivo="Fusible del secundario, consumo de la bobina y rango del dial dependen del fabricante.">
-La corriente retenida de la bobina ronda 8 VA, es decir, 0,33 A a 24 V; con dos lámparas de 2 W suman 0,42 A, muy por debajo de los 4,2 A que da un transformador de 100 VA. En el arranque la bobina pide varias veces más. Fusible y consumos reales: según el fabricante.
+La corriente retenida de la bobina ronda 8 VA, es decir, 0,33 A a 24 V; con una lámpara de 2 W encendida (0,08 A) suman 0,42 A (-H1 y -H2 no lucen a la vez), muy por debajo de los 4,2 A de un transformador de 100 VA. En el arranque la bobina pide varias veces más. Fusible y consumos: según el fabricante.
 </Revision>
 
-La corriente a plena carga de la tabla para 1 HP a 460 V es <ValorTabla tabla="cen-430-250" fila="1" columna="v460" /> A. Se usa para conductores y protecciones; el relé térmico se ajusta con la placa.
+La corriente a plena carga de la tabla para 1 HP a 460 V es <ValorTabla tabla="cen-430-250" fila="1" columna="v460" /> A. Sirve para conductores y protecciones; el térmico se ajusta con la placa.
 
 ## EPP requerido
 
@@ -85,17 +85,17 @@ Gafas de seguridad, calzado de seguridad dieléctrico, ropa de algodón de manga
 | Peligro | Consecuencia | Control |
 |---|---|---|
 | Tensión de red en -Q1 y -K1 | Choque eléctrico | Armar con -Q1 abierto y bloqueado; energizar solo con el instructor |
-| Tensión en el primario de -T1 | Choque, aunque el mando sea de 24 V | Tratar el primario como red; verificar ausencia de tensión |
+| Tensión en el primario de -T1 | Choque, aunque el mando sea de 24 V | Tratar el primario como red; abrir y bloquear también -Q2; verificar ausencia de tensión |
+| Un solo punto de aislamiento bloqueado (-Q2 olvidado) | Mando energizado con alguien dentro | Bloquear -Q1 y -Q2; verificar en el primario de -T1 |
 | Rearranque inesperado del motor | Atrapamiento, golpes | Motor sin carga, aspa o polea protegida; paro a la mano |
-| Eje o acople girando | Enganche de ropa o cabello | Cubierta; cabello recogido y ropa ajustada |
-| Cable suelto o mal apretado | Calentamiento, falsos contactos | Torque del fabricante y tirón suave a cada borne |
-| Cortocircuito por una mala conexión | Arco, daño | -F3 y -Q1 dimensionados; revisión del instructor antes de energizar |
+| Eje o acople girando | Enganche de ropa o cabello | Cubierta; cabello recogido |
+| Cable suelto o cortocircuito por mala conexión | Calentamiento, arco | Torque del fabricante, tirón suave; revisión del instructor antes de energizar |
 
 </Tabla>
 
 ## Esquemas y lista de cables
 
-El mando va a 24 V CA a través de -T1 y -F3. Con 120 V sería el mismo esquema; solo cambian la bobina y las lámparas.
+El mando va a 24 V CA a través de -T1 y -F3. El primario de -T1 se alimenta de dos fases por su propio interruptor -Q2, tomado de la red antes de -Q1 (no se dibuja en el esquema). Hay dos puntos de aislamiento, -Q1 y -Q2, y los dos se abren y se bloquean (igual que en P19).
 
 ```esquema titulo="P10: mando a 24 V y potencia del arranque directo" id="p10-f01"
 alimentacion: 24 V CA, T1, F3
@@ -132,6 +132,7 @@ potencia: directo Q1 K1 F2 M1
 | Tramo | De | A |
 |---|---|---|
 | Entrada | L1, L2, L3 de la red | -Q1 (1, 3, 5) |
+| Mando | L1, L2 de la red | -Q2 (1, 3); -Q2 (2, 4) a primario de -T1 |
 | Interruptor a contactor | -Q1 (2, 4, 6) | -K1 (1, 3, 5) |
 | Contactor a térmico | -K1 (2, 4, 6) | -F2 (1, 3, 5) |
 | Térmico a motor | -F2 (2, 4, 6) | -M1 (U1, V1, W1) |
@@ -139,16 +140,14 @@ potencia: directo Q1 K1 F2 M1
 
 </Tabla>
 
-El primario de -T1 se toma de dos fases, después de -Q1, para que el interruptor corte también el mando.
-
 ## Montaje paso a paso
 
 <Pasos>
-1. Con -Q1 abierto y sin alimentación al tablero, fija los aparatos en el riel según el esquema. **Verifica:** cada aparato lleva su rótulo (-Q1, -K1, -F2, -T1, -F3).
+1. Con -Q1 y -Q2 abiertos y sin alimentación al tablero, fija los aparatos en el riel. **Verifica:** cada aparato lleva su rótulo (-Q1, -Q2, -K1, -F2, -T1, -F3).
 2. Cablea primero el mando, con los anilleros numerados del 1 al 6 y N. **Verifica:** cada número aparece igual en sus dos extremos y coincide con la lista.
 3. Cablea el paro con el NC 11-12 de -S1 y la marcha con el NA 13-14 de -S2. **Verifica:** la marcha y el 13-14 de -K1 comparten los conductores 3 y 4.
 4. Conecta las lámparas: -H1 por -K1 (43-44) y -H2 por -F2 (97-98). **Verifica:** cada contacto se usa una sola vez.
-5. Cablea la potencia, de -Q1 a -M1, y la tierra. **Verifica:** la secuencia 1-3-5 / 2-4-6 se respeta de punta a punta.
+5. Cablea la potencia, de -Q1 a -M1, la alimentación de -Q2 a -T1 y la tierra. **Verifica:** la secuencia 1-3-5 / 2-4-6 se respeta de punta a punta.
 6. Fija el dial de -F2 en la corriente de placa, 1,9 A. **Verifica:** el dial no pasa del tope de 2,4 A.
 7. Aprieta todos los bornes y tira suavemente de cada conductor. **Verifica:** ninguno se mueve ni deja cobre expuesto.
 8. Pide la revisión al instructor. **Verifica:** firma en la hoja de registro.
@@ -161,14 +160,18 @@ Con factor de servicio de 1,15, el relé de sobrecarga se ajusta a no más de 12
 ## Prueba en frío
 
 <Revision id="p10-r05" tipo="seguridad" severidad="alta" ref="M6-L03; M2-L01" confianza="alta" estado="pendiente" motivo="Procedimiento de trabajo sin tensión y verificación de ausencia de tensión; debe coincidir con las cinco reglas de oro de M6-L03.">
+Aplica las cinco reglas de oro, en este orden:
+
 <Pasos>
-1. Abre -Q1 y desconecta la alimentación del tablero. **Verifica:** el seccionador de la red queda abierto.
-2. Aplica tu candado y tu etiqueta de bloqueo (M6-L04). **Verifica:** -Q1 no se puede cerrar.
-3. Verifica ausencia de tensión con el probador de dos polos, con la prueba vivo–muerto–vivo (M2-L01). **Verifica:** cero tensión entre todos los bornes de entrada y a tierra.
+1. **Desconecta (secciona).** Abre -Q1 y -Q2. **Verifica:** ambas palancas en «abierto» y ninguna otra fuente llega al tablero.
+2. **Impide la reconexión.** Candado personal y etiqueta en -Q1 y en -Q2 (M6-L04). **Verifica:** ninguno se puede cerrar.
+3. **Verifica la ausencia de tensión** con el probador de dos polos, vivo–muerto–vivo (M2-L01): comprueba el probador en una fuente conocida, mide y vuelve a comprobarlo. **Verifica:** cero tensión entre bornes de entrada de -Q1 y de -Q2, entre ellos y a tierra, y en el primario de -T1.
+4. **Pon a tierra y en cortocircuito.** En este banco de baja tensión, sin otra fuente posible, no se instalan puestas a tierra temporales: la verificación del paso 3 lo sustituye, por decisión del instructor. **Verifica:** el instructor lo confirma.
+5. **Protege frente a elementos próximos en tensión y delimita la zona.** Cubre o aleja cualquier parte viva vecina y marca la zona de trabajo. **Verifica:** nada energizado al alcance.
 </Pasos>
 </Revision>
 
-Con el multímetro en continuidad y el tablero sin tensión, mide cada punto. Retira -F3 para aislar el devanado de -T1 de las mediciones del mando.
+Con el multímetro en continuidad y sin tensión, mide cada punto. Retira -F3 para aislar el devanado de -T1 de las mediciones.
 
 <Tabla titulo="Valores esperados en frío">
 
@@ -193,14 +196,14 @@ Con el multímetro en continuidad y el tablero sin tensión, mide cada punto. Re
 
 <Revision id="p10-r06" tipo="seguridad" severidad="alta" ref="M5-L04; M6-L03" confianza="media" estado="pendiente" motivo="Secuencia de energización con instructor: primero mando, luego potencia; criterios de aceptación y de parada.">
 <Pasos>
-1. Con el instructor, retira candados y etiquetas, solo después de que todos se aparten del tablero. **Verifica:** sin herramientas ni cables sueltos dentro.
-2. Primero el mando, con el motor desconectado de -F2 si el instructor lo decide. Cierra -Q1. **Verifica:** 24 V entre el conductor 1 y N, con el multímetro en V~ y puntas con protección.
+1. Con el instructor, avisa, retira candados y etiquetas, solo con todos apartados del tablero. **Verifica:** sin herramientas ni cables sueltos dentro, y -Q1 y -Q2 abiertos.
+2. Primero el mando, con -Q1 abierto: cierra -Q2. **Verifica:** 24 V entre el conductor 1 y N, con el multímetro en V~ y puntas con protección.
 3. Pulsa -S2 y suéltalo. **Verifica:** -K1 se retiene y -H1 se enciende.
 4. Pulsa -S1. **Verifica:** -K1 suelta y -H1 se apaga.
 5. Mantén -S1 pulsado y pulsa -S2. **Verifica:** -K1 no cierra: el paro tiene prioridad.
-6. Abre -Q1 con -K1 retenido y ciérralo. **Verifica:** -K1 queda suelto y espera la marcha (protección por falta de tensión).
-7. Conecta el motor sin carga y arranca con -S2. **Verifica:** gira en el sentido esperado y la corriente es menor que 1,9 A, medida por el instructor con pinza.
-8. Para con -S1 y abre -Q1. **Verifica:** -H1 apagada y motor detenido.
+6. Con -K1 retenido, abre -Q2 y ciérralo. **Verifica:** -K1 queda suelto y espera la marcha (protección por falta de tensión).
+7. Después la potencia: cierra -Q1 con el motor sin carga y arranca con -S2. **Verifica:** gira en el sentido esperado y la corriente es menor que 1,9 A, medida por el instructor con pinza.
+8. Para con -S1 y abre -Q1 y -Q2. **Verifica:** -H1 apagada y motor detenido.
 </Pasos>
 </Revision>
 
@@ -208,7 +211,7 @@ Para probar -H2, el instructor simula un disparo de -F2 con su botón de prueba.
 
 ## Hoja de registro
 
-Anota fecha, integrantes, instructor y firma. Luego:
+Anota fecha, integrantes, instructor y firma:
 
 <Tabla titulo="Registro de la práctica">
 
@@ -228,17 +231,17 @@ Anota fecha, integrantes, instructor y firma. Luego:
 ## Fallas comunes y cómo encontrarlas
 
 <ErroresComunes>
-- **El motor solo gira mientras mantienes -S2** → la retención está abierta: revisa el cable del borne 13 o 14 de -K1 y los conductores 3 y 4.
-- **No arranca y -K1 no se mueve** → mide en cada conductor, de 1 a 4 y N; el punto donde se pierde la tensión marca el contacto o el cable abierto (-F2, -S1, -S2 o el retorno N).
-- **-H1 no enciende con -K1 cerrado** → lámpara fundida o conductores 5 y N flojos; no uses el 13-14.
-- **-F2 dispara al arrancar** → dial muy bajo o sobrecarga mecánica; no subas el dial por encima del tope: busca la causa.
+- **El motor solo gira mientras mantienes -S2** → retención abierta: revisa el 13 o 14 de -K1 y los conductores 3 y 4.
+- **No arranca y -K1 no se mueve** → mide en los conductores 1 a 4 y N; donde se pierde la tensión está el contacto o cable abierto (-F2, -S1, -S2 o N).
+- **-H1 no enciende con -K1 cerrado** → lámpara fundida o conductores 5 y N flojos.
+- **-F2 dispara al arrancar** → dial bajo o sobrecarga mecánica; no subas el dial del tope: busca la causa.
 </ErroresComunes>
 
 ## Preguntas de cierre
 
-<Comprueba pregunta="¿Por qué -S1 va en serie y antes del paralelo?">Para que el paro tenga prioridad: si se pulsan paro y marcha a la vez, la vía queda abierta y -K1 no cierra.</Comprueba>
+<Comprueba pregunta="¿Por qué -S1 va en serie y antes del paralelo?">Para que el paro tenga prioridad: pulsados a la vez, la vía queda abierta y -K1 no cierra.</Comprueba>
 
-<Comprueba pregunta="Con corriente de placa de 1,9 A y FS 1,15, ¿cuál es el tope del dial?">1,25 × 1,9 A = 2,4 A. El dial se pone en 1,9 A y el tope queda como límite.</Comprueba>
+<Comprueba pregunta="Con corriente de placa de 1,9 A y FS 1,15, ¿cuál es el tope del dial?">1,25 × 1,9 A = 2,4 A; el dial va en 1,9 A.</Comprueba>
 
 <Comprueba pregunta="Se va la luz con el motor en marcha y regresa. ¿Qué pasa y por qué?">Queda parado: al faltar la tensión, -K1 soltó su 13-14 y -S2 está abierto.</Comprueba>
 
@@ -264,4 +267,4 @@ Un fallo en los criterios 1 y 2 repite la práctica, sin importar el total.
 
 ## Variante sin taller
 
-Usa el simulador «Arranque directo» en modo guiado y luego en diagnóstico. Dibuja el esquema a mano, numera los conductores y mide con el multímetro virtual. Resuelve los retos r1 y r3 y anota en la hoja de registro qué ocurrió en cada uno.
+Usa el simulador «Arranque directo» en modo guiado y luego en diagnóstico. Dibuja el esquema a mano, numera los conductores y mide con el multímetro virtual. Resuelve r1 y r3 y anota qué ocurrió.
