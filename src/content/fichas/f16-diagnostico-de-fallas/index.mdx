@@ -1,7 +1,97 @@
 ---
 codigo: F16
-titulo: "Diagnóstico de fallas"
+titulo: "Diagnóstico de fallas en mando y motores"
+descripcion: "Método de medición por la vía de mando, tabla síntoma, medición y causa probable para un arranque directo, y revisión de un motor que dispara, zumba o gira mal."
 modulo: general
-estado: borrador
-actualizado: 2026-11-18
+lecciones: [M1-L04, M2-L02, M2-L03, M5-L03, M5-L04]
+paginas: 1
+orientacion: vertical
+estado: generado
+actualizado: 2026-11-21
 ---
+
+## Método: sigue la tensión por la vía
+
+```esquema titulo="Arranque directo: puntos de prueba 2, 3 y 4" id="f16-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] {5} H1
+via: F2[97-98] {6} H2
+```
+
+<Pasos>
+
+1. Observa: motor, lámparas (-H1 verde marcha, -H2 ámbar falla) y relé térmico. Pregunta al operador qué hizo y cuándo se paró.
+2. Pon la punta negra en N y la roja en L1; avanza por la vía (F3, 2, 3, 4). Comienza por la mitad: cada medición descarta la mitad de los sospechosos.
+3. La falla está entre el último punto con 120 V y el primero con 0 V. Un contacto abierto tiene toda la tensión entre sus bornes; uno cerrado, casi cero.
+4. Una lectura intermedia es sospechosa: repítela con LoZ. Una tensión fantasma cae a casi 0 V; una real se mantiene.
+5. Con resistencia o continuidad: primero abre -Q1, bloquea, etiqueta y verifica ausencia de tensión. El óhmetro nunca va en un circuito con tensión.
+
+</Pasos>
+
+<Revision id="f16-r01" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Procedimiento de medición con tensión y paso a medición sin tensión; el bloqueo y la verificación completos se tratan en el módulo 6.">
+<Seguridad nivel="peligro" titulo="Medir con tensión: solo personal calificado">
+Medir en un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento; para practicar, usa 24 V con instructor. El pulsador de paro no es medio de seccionamiento: para tocar el motor o los bornes de entrada, abre -Q1 y aplica bloqueo y etiquetado. Si hay mando de dos hilos o rearme automático, da por hecho que la máquina puede arrancar sola.
+</Seguridad>
+</Revision>
+
+## Mando: síntoma, medición y causa probable
+
+<Tabla titulo="Arranque directo a 120 V (lecturas respecto a N)">
+| Síntoma | Medición clave | Causa probable |
+|---|---|---|
+| No funciona nada; ninguna lámpara | F3:1 = 120 V; F3:2 = 0 V | Fusible -F3 fundido: busca el cortocircuito antes de reponerlo |
+| Marcha no hace nada; lámparas apagadas | Conductor 2 = 120 V y 3 = 0 V | -S1 11-12 no cierra |
+| Ídem, con -S2 pulsado | 13 = 120 V y 14 = 0 V | -S2 13-14 no cierra |
+| Ídem, -H2 apagada | 95 = 120 V y 96 = 0 V | Borne 96 suelto o contacto 95-96 abierto |
+| Funciona solo mientras pulsas Marcha | K1:A1 = 120 V con -S2 pulsado | Retención -K1 13-14 abierta o mal cableada |
+| Contactor no cierra; A1-A2 = 120 V | Bajo bloqueo A1-A2 = OL | Bobina abierta: averigua por qué se quemó |
+| A1 y A2 = 120 V; A1-A2 = 0 V | Con -S2 pulsado | Retorno A2-N suelto: la bobina está sana |
+| Motor marcha, -H1 apagada | K1:44 = 120 V; H1:X1-X2 = 0 V | Lámpara fundida o conductor 5 cortado |
+| Paro no detiene el motor | Con -S1 pulsado: S1:11 y S1:12 = 120 V | -S1 11-12 soldado o puenteado |
+| Se para en plena marcha; -H2 encendida | F2:96 = 0 V | -F2 disparó: busca la causa antes de rearmar |
+</Tabla>
+
+<Revision id="f16-r02" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Criterio de interpretación de lecturas del multímetro; los valores dependen del modelo de instrumento.">
+Nunca descartes una lectura por «fantasma» sin comprobarla con LoZ o con un probador de tensión: una lectura intermedia también puede ser una tensión real.
+</Revision>
+
+## Motor: síntoma y primera revisión
+
+<Tabla titulo="Con el motor energizado, solo personal calificado; corrige sin tensión y bloqueado">
+| Síntoma | Qué mides | Causa probable |
+|---|---|---|
+| Zumba, casi no gira y dispara el térmico | Tensión entre fases: una en 0 V; corriente de cada fase | Fase perdida (fusible, polo del contactor, borne flojo) |
+| Dispara el térmico tras minutos | Corriente de cada fase contra la de placa | Sobrecarga mecánica, tensión baja, ventilación o ajuste mal puesto |
+| Corrientes muy distintas entre fases | Tensiones entre fases y desbalance | Desbalance de tensión o contacto con resistencia alta |
+| Gira al revés | Secuencia con secuencímetro | Secuencia invertida: intercambia dos fases, sin tensión y bloqueado |
+| Arranque lento o corriente de arranque alta | Inrush de la pinza | Tensión baja, rodamientos trabados o carga pesada |
+| Cojinete o carcasa caliente | Termograma con carga (F19) | Lubricación, alineación o sobrecarga |
+| Dispara el diferencial o el interruptor al arrancar | Aislamiento con megóhmetro, sin tensión | Devanado húmedo o deteriorado |
+</Tabla>
+
+<Revision id="f16-r03" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(C)" confianza="media" estado="pendiente" motivo="Condición tomada del NEC 2005/2008; confirmar contra el texto del CEN 2009.">
+No subas el dial de -F2 porque «dispara mucho»: el disparo es un síntoma. El CEN solo admite un ajuste mayor en casos concretos, cuando el ajuste normal no deja arrancar el motor ni llevar su carga <Norma ref="CEN, Sección 430.32(C)" />.
+</Revision>
+
+## Antes de cambiar una pieza
+
+- [ ] Medir en vez de adivinar: identificar el último punto con tensión.
+- [ ] Buscar la causa del fusible fundido, del térmico disparado o de la bobina quemada.
+- [ ] Apretar los bornes sospechosos con el equipo sin tensión y bloqueado.
+- [ ] Probar el mando con el motor desconectado de la potencia cuando se pueda.
+- [ ] Anotar síntoma, mediciones, causa y reparación.
+
+<ErroresComunes>
+- **Cambiar piezas «a ver si es eso»** → mide: la falla está entre el último 120 V y el primer 0 V.
+- **Medir resistencia con tensión** → bloquea y verifica la ausencia de tensión primero.
+- **Culpar a la bobina cuando A1 y A2 marcan 120 V** → es el retorno al neutro.
+- **Rearmar el térmico y subir el dial** → busca sobrecarga, tensión baja o fase perdida.
+</ErroresComunes>

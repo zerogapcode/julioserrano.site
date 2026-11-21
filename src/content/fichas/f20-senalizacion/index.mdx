@@ -1,7 +1,86 @@
 ---
 codigo: F20
-titulo: "Señalización"
-modulo: general
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Señalización, orden, alturas y espacios confinados"
+descripcion: "Colores y formas de las señales de seguridad, cinco S, regla 4:1 de la escalera, arnés y lista de control antes de entrar a una bóveda o espacio confinado."
+modulo: seguridad
+lecciones: [M6-L07, M6-L06]
+paginas: 1
+orientacion: vertical
+estado: generado
+actualizado: 2026-11-21
 ---
+
+## Color y forma: qué dice una señal
+
+<Figura src="./img/f20-f01.svg" alt="Cuatro familias de señales: prohibición, roja, círculo con barra; advertencia, amarilla, triángulo con rayo; obligación, azul, círculo con marca; condición segura, verde, cuadrado con marca." pie="La forma confirma el mensaje aunque el color se desvanezca con el sol o la fotocopia." />
+
+<Revision id="f20-r01" tipo="normativa" severidad="media" ref="NVF 187:2003" confianza="media" estado="pendiente" motivo="Resumen de colores y formas con criterio ISO 3864; confirmar contra el texto de la NVF 187:2003, que no se tuvo a la vista.">
+La NVF 187:2003 normaliza color y forma: rojo para prohibición, parada y equipos contra incendio; amarillo para advertencia; azul para obligación; verde para condición segura, salidas y primeros auxilios <Norma ref="NVF 187:2003" />.
+</Revision>
+
+La señal de riesgo eléctrico es un triángulo amarillo con un rayo: va en la puerta del cuarto eléctrico, tableros, bóvedas y cercas de subestaciones. Una señal informa, no protege: la protección son el aislamiento, las fronteras de aproximación y el bloqueo. Una cinta de peligro avisa y no detiene a nadie.
+
+<Revision id="f20-r02" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de delimitación; las distancias exactas dependen del análisis de riesgos de cada instalación.">
+Al acordonar una zona de paso: delimita un área mayor que la necesaria, pon un vigía si hay público cerca y retira las señales al terminar. Nunca quites la tarjeta o el candado de otra persona.
+</Revision>
+
+## Orden y limpieza: las cinco S
+
+<Tabla titulo="Cinco S en el taller eléctrico">
+| S | Qué haces |
+|---|---|
+| 1. Clasificar | Sacas lo que no hace falta |
+| 2. Ordenar | Lugar marcado para cada herramienta y extintor; franja libre frente a cada tablero |
+| 3. Limpiar | Limpias e inspeccionas; absorbente a mano; cables de extensión recogidos |
+| 4. Estandarizar | Marcas en el piso, rótulos y reglas iguales para todos los turnos |
+| 5. Sostener | Revisas con regularidad hasta que sea hábito |
+</Tabla>
+
+<Revision id="f20-r03" tipo="normativa" severidad="media" ref="CEN, Sección 110.26(B)" confianza="media" estado="pendiente" motivo="Numeración y texto tomados del NEC 2005/2008; confirmar contra el CEN 2009.">
+El CEN exige mantener libre el espacio de trabajo frente a tableros y equipos que se operan con tensión, y no usarlo como depósito <Norma ref="CEN, Sección 110.26(B)" />.
+</Revision>
+
+## Altura: escalera y arnés
+
+<Formula nombre="Regla 4:1 de la escalera" variables={[{s:'d', d:'separación de la base a la pared', u:'m'}, {s:'h', d:'altura hasta el apoyo', u:'m'}, {s:'L', d:'largo hasta el apoyo', u:'m'}]}>
+
+$$
+d = \frac{h}{4} \qquad L = \sqrt{h^2 + d^2}
+$$
+
+</Formula>
+
+<EjemploResuelto titulo="Borde de azotea a 4,8 m" verificar={[{expr:'4.8/4', esperado:1.2}, {expr:'sqrt(4.8^2+1.2^2)', esperado:4.95}, {expr:'sqrt(4.8^2+1.2^2)+1', esperado:5.95}, {expr:'deg(atan(4))', esperado:75.96}]}>
+  <Datos>h = 4,8 m · la escalera sobresale 1 m del apoyo.</Datos>
+  <Paso n="1" titulo="Base y largo">$d = 4{,}8 / 4 = 1{,}2\ \text{m}$; $L = \sqrt{4{,}8^2 + 1{,}2^2} = 4{,}95\ \text{m}$; con el tramo que sobresale, $4{,}95 + 1 = 5{,}95\ \text{m}$. <Porque>Es el triángulo rectángulo escalera-piso-pared.</Porque></Paso>
+  <Resultado>Base a 1,2 m (ángulo de unos 76°); escalera de fibra de vidrio de al menos 6 m.</Resultado>
+  <Comprobacion>Con 6 m útiles, el apoyo queda a 5 m de escalera y a 4,85 m de altura, que supera los 4,8 m ✓.</Comprobacion>
+</EjemploResuelto>
+
+<Revision id="f20-r04" tipo="seguridad" severidad="media" ref="OSHA 1910.23; OSHA 1910.140; ANSI A14" confianza="media" estado="pendiente" motivo="Prácticas de escaleras y arnés de referencia internacional; la distancia libre de caída y la vida útil dependen del fabricante.">
+Cerca de partes con tensión, solo escalera de fibra de vidrio, limpia y seca; revísala antes de cada uso. Sube de frente, con tres puntos de contacto, una persona a la vez, sin pararte en los dos últimos peldaños. Arnés de cuerpo completo con línea y absorbedor a un anclaje calculado (como referencia, 22 kN por persona); revisa costuras y hebillas antes de cada uso. Trabaja siempre con plan de rescate y nunca solo.
+</Revision>
+
+<Revision id="f20-r05" tipo="normativa" severidad="media" ref="OSHA 1910.28; OSHA 1926.501" confianza="baja" estado="pendiente" motivo="Alturas de referencia de OSHA (1,2 m en industria general y 1,8 m en construcción); no se halló cifra equivalente en norma venezolana.">
+Como referencia internacional, se exige protección contra caídas desde 1,2 m (industria general) y 1,8 m (construcción); en tu empresa rige la cifra de su programa de SST.
+</Revision>
+
+## Espacio confinado: bóveda, sótano de transformadores, registro
+
+<Revision id="f20-r06" tipo="seguridad" severidad="alta" ref="OSHA 1910.146; permiso de entrada de la empresa" confianza="media" estado="pendiente" motivo="Procedimiento crítico de entrada a espacios confinados; los límites de oxígeno y de 10 % del límite inferior de explosividad son referencia de OSHA; confirmar con la norma venezolana aplicable y el programa de SST.">
+<Seguridad nivel="peligro" titulo="No se entra sin permiso, atmósfera medida y vigía">
+- [ ] Permiso escrito: espacio, tarea, peligros, mediciones, ventilación, EPP, comunicación y plan de rescate.
+- [ ] Energías aisladas con bloqueo y ausencia de tensión verificada (cinco reglas de oro).
+- [ ] Atmósfera medida con instrumento calibrado, en este orden: oxígeno, inflamables, tóxicos, a distintas alturas. Referencia: oxígeno entre 19,5 % y 23,5 % y inflamables por debajo de 10 % de su límite inferior de explosividad.
+- [ ] Fuera de rango: no se entra; se ventila con aire forzado y se mide de nuevo. Nunca con oxígeno puro, ni por el olfato ni con una llama.
+- [ ] Vigía afuera, con comunicación permanente. El vigía no entra jamás a rescatar: pide ayuda a su supervisor y al 911 (VEN 911).
+- [ ] Mareo, olor extraño o dolor de cabeza: sal de inmediato y avisa.
+</Seguridad>
+</Revision>
+
+<ErroresComunes>
+- **Apoyar la escalera tendida «para sentirte seguro»** → resbala: aplica 4:1 y sobresale 1 m.
+- **Confiar en el olfato para el aire** → muchos gases no huelen: mide.
+- **Entrar a socorrer a un compañero sin equipo** → llama al rescate y al 911.
+- **Pensar que la cinta protege** → solo avisa: aísla, bloquea o pon barrera física.
+</ErroresComunes>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 128" role="img" font-family="Barlow, sans-serif">
+<title>Vista en planta de las fronteras alrededor de partes vivas expuestas: restringida en el centro, limitada alrededor y, en trazo discontinuo, la frontera de relámpago de arco, que se calcula aparte</title>
+<g fill="none" stroke="var(--fg-2)">
+<circle cx="64" cy="64" r="60" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="64" cy="64" r="44" stroke-width="2"/>
+<circle cx="64" cy="64" r="22" stroke-width="3.5"/>
+</g>
+<rect x="54" y="56" width="20" height="16" fill="var(--fg-2)"/>
+<g font-size="12" font-weight="700" fill="var(--fg)" text-anchor="middle">
+<text x="64" y="102">R</text>
+<text x="64" y="40">L</text>
+<text x="64" y="12">A</text>
+</g>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2">
+<line x1="140" y1="26" x2="170" y2="26" stroke-width="3.5"/>
+<line x1="140" y1="64" x2="170" y2="64"/>
+<line x1="140" y1="102" x2="170" y2="102" stroke-dasharray="7 5"/>
+</g>
+<g font-size="12.5" fill="var(--fg)">
+<text x="182" y="20" font-weight="700">R · Restringida</text>
+<text x="182" y="34">Solo persona calificada, con plan, protección</text>
+<text x="182" y="47">contra choque y herramientas aisladas.</text>
+<text x="182" y="58" font-weight="700">L · Limitada</text>
+<text x="182" y="72">Persona no calificada solo si la acompaña</text>
+<text x="182" y="85">una persona calificada.</text>
+<text x="182" y="96" font-weight="700">A · Arco (se calcula aparte)</text>
+<text x="182" y="110">Dentro, EPP de arco; en el borde, 1,2 cal/cm².</text>
+</g>
+</svg>

@@ -1,6 +1,276 @@
 ---
 codigo: CI-01
-titulo: "Taller de carpintería"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Taller de carpintería: de la placa al tablero"
+descripcion: "Dimensiona la alimentación de tres motores de 5, 3 y 2 HP en 208Y/120 V: cuadro de cargas, conductores, protecciones, caída de tensión y mando con paro de emergencia."
+modulos: [instalaciones, maquinas, control, seguridad]
+lecciones: [M3-L04, M3-L05, M3-L07, M4-L05, M5-L03, M5-L04, M6-L03]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
 ---
+
+## El caso
+
+Un taller de carpintería de Barquisimeto estrena local. La distribuidora entrega 208Y/120 V, trifásico de cuatro hilos. Del tablero general sale un alimentador de 30 m, en tubo de PVC, hasta un subtablero de fuerza que solo atiende las tres máquinas. Desde ese subtablero, la sierra de mesa queda a 20 m. El propietario te pide que dejes calculado todo el circuito, de la placa al tablero, y que el mando de la sierra tenga paro de emergencia. Todo el cálculo usa cobre y tablas del Código Eléctrico Nacional (CEN, FONDONORMA 200:2009).
+
+<Seguridad nivel="advertencia" titulo="Es un ejercicio de cálculo">
+<Revision id="ci-01-r01" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Recordatorio general; los procedimientos de trabajo están en el módulo 6.">
+Aquí calculas y justificas. Instalar, energizar o medir en un tablero real lo hace solo personal calificado, con EPP y un procedimiento de trabajo; antes de intervenir, abre, bloquea y verifica la ausencia de tensión (M6-L03).
+</Revision>
+</Seguridad>
+
+**Datos de las máquinas** (motores trifásicos de jaula de ardilla, velocidad normal, a 208 V)
+
+| Motor | Máquina | Potencia | Placa | Factor de servicio |
+|---|---|---|---|---|
+| -M1 | Sierra de mesa | 5 HP | 15,8 A | 1,15 |
+| -M2 | Cepilladora | 3 HP | 10,2 A | 1,15 |
+| -M3 | Colector de polvo | 2 HP | 7,2 A | 1,0 |
+
+**Supuestos:** interruptores automáticos de tiempo inverso, terminales sin marca de temperatura (columna de 60 °C), tres conductores por tubo, 30 °C de ambiente. Herramientas de apoyo: la calculadora <Termino slug="corriente-de-plena-carga">de corriente de motor</Termino> y la de caída de tensión (más abajo).
+
+## Etapa 1. Cuadro de cargas
+
+<Ejercicio id="EJ-CI01-001" dificultad={1} tipo="calculo" respuesta={{valor:34.8, unidad:'A', tolerancia:{rel:0.01}}} verificar={{expr:'16.7+10.6+7.5'}}>
+<Enunciado>
+
+Para dimensionar el taller necesitas las corrientes de tabla, no las de placa (M4-L05).
+
+1. Busca en la Tabla 430.250 la corriente de plena carga de cada motor a 208 V.
+2. Suma las tres corrientes: es la corriente con las tres máquinas a plena carga. Este es el valor que comprueba el campo.
+3. Calcula la potencia aparente total en kVA.
+
+</Enunciado>
+<Solucion>
+
+<Revision id="ci-01-r02" tipo="tabla" severidad="alta" ref="CEN, Tabla 430.250" confianza="media" estado="pendiente" motivo="Valores de cen-430-250 (NEC 2008), sin verificar contra el CEN 2009. Si cambian, recalcula todo el caso.">
+
+<Tabla titulo="Cuadro de cargas: corriente de tabla a 208 V" fuente="CEN, Tabla 430.250">
+
+| Motor | Potencia | $I_t$ (A) |
+|---|---|---|
+| -M1 | 5 HP | <ValorTabla tabla="cen-430-250" fila="5" columna="v208" /> |
+| -M2 | 3 HP | <ValorTabla tabla="cen-430-250" fila="3" columna="v208" /> |
+| -M3 | 2 HP | <ValorTabla tabla="cen-430-250" fila="2" columna="v208" /> |
+
+</Tabla>
+
+</Revision>
+
+**Paso 1.** Tomas la columna de 208 V (la tensión del motor), no la de 230 V.
+
+**Paso 2.** $I_{\text{total}} = 16{,}7 + 10{,}6 + 7{,}5 = 34{,}8\ \text{A}$.
+
+**Paso 3.** $S = \sqrt{3} \cdot 208\ \text{V} \cdot 34{,}8\ \text{A} = 12{,}5\ \text{kVA}$.
+
+**Resultado:** **34,8 A** y 12,5 kVA. Ese 34,8 A es la corriente de funcionamiento, no la que dimensiona el alimentador: eso viene en la etapa 4.
+
+</Solucion>
+</Ejercicio>
+
+## Etapa 2. Conductores y sobrecarga de cada motor
+
+<Ejercicio id="EJ-CI01-002" dificultad={2} tipo="calculo" respuesta={{valor:20.9, unidad:'A', tolerancia:{rel:0.02}}} verificar={{expr:'1.25*16.7'}}>
+<Enunciado>
+
+1. Calcula la ampacidad mínima de los conductores de cada circuito ramal. El valor de -M1 es el que comprueba el campo.
+2. Elige el calibre de cobre de cada uno en la columna de 60 °C.
+3. Calcula el tope del ajuste del relé de sobrecarga de cada motor y dónde pondrías el dial.
+
+</Enunciado>
+<Solucion>
+
+<Revision id="ci-01-r03" tipo="normativa" severidad="alta" ref="CEN, Secciones 430.22 y 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Porcentajes tomados del NEC 2005/2008; confirmar en el CEN 2009.">
+Conductores: 125 % de la corriente de tabla. Sobrecarga: hasta 125 % de la corriente de placa si el factor de servicio es 1,15 o más; 115 % en los demás casos.
+</Revision>
+
+**Paso 1. Ampacidad mínima.** $1{,}25 \cdot 16{,}7 = 20{,}9\ \text{A}$ para -M1; $1{,}25 \cdot 10{,}6 = 13{,}3\ \text{A}$ para -M2; $1{,}25 \cdot 7{,}5 = 9{,}4\ \text{A}$ para -M3.
+
+**Paso 2. Calibre.** <Revision id="ci-01-r04" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.16" confianza="media" estado="pendiente" motivo="Valores de cen-310-16 sin verificar contra el CEN 2009. Si cambian, revisa los calibres.">En la columna de 60 °C, el 14 AWG admite <ValorTabla tabla="cen-310-16" fila="14 AWG" columna="cu60" /> A y el 12 AWG, <ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu60" /> A.</Revision> Para -M1 (20,9 A) el 14 AWG queda corto: **12 AWG**. Para -M2 y -M3, **14 AWG**.
+
+**Paso 3. Sobrecarga.** Con la corriente de placa:
+
+- -M1, factor de servicio 1,15: tope $1{,}25 \cdot 15{,}8 = 19{,}8\ \text{A}$; dial en 15,8 A.
+- -M2, factor de servicio 1,15: tope $1{,}25 \cdot 10{,}2 = 12{,}8\ \text{A}$; dial en 10,2 A.
+- -M3, factor de servicio 1,0: tope $1{,}15 \cdot 7{,}2 = 8{,}3\ \text{A}$; dial en 7,2 A.
+
+**Resultado:** conductores 12, 14 y 14 AWG; dial de cada relé en su corriente de placa.
+
+<Nota tipo="en-campo">
+
+Muchos talleres usan 12 AWG como mínimo en fuerza, por resistencia mecánica. Es una práctica local, no una exigencia de este cálculo.
+
+</Nota>
+
+</Solucion>
+</Ejercicio>
+
+## Etapa 3. Protección contra cortocircuito y puesta a tierra
+
+<Ejercicio id="EJ-CI01-003" dificultad={2} tipo="consulta-normativa" respuesta={{valor:45, unidad:'A', tolerancia:{abs:0}}} verificar={{expr:'45'}}>
+<Enunciado>
+
+1. Calcula el valor máximo del interruptor de tiempo inverso de cada motor y súbelo al valor normalizado si hace falta. El de -M1 es el que comprueba el campo.
+2. Elige el conductor de puesta a tierra de equipos de cada circuito.
+3. Explica por qué el interruptor puede superar la ampacidad del conductor.
+
+</Enunciado>
+<Solucion>
+
+<Revision id="ci-01-r05" tipo="tabla" severidad="alta" ref="CEN, Tabla 430.52; Sección 240.6(A); Tabla 250.122" confianza="media" estado="pendiente" motivo="Porcentaje y tablas transcritos del NEC 2008, sin cotejar con el CEN 2009. Si cambian, recalcula los valores de esta etapa.">
+Para jaula de ardilla con interruptor de tiempo inverso, el máximo es <ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="interruptor_tiempo_inverso" /> % de la corriente de tabla. Si el resultado no es normalizado, se permite el valor inmediato superior de la Sección 240.6(A): <ValorTabla tabla="cen-240-6-a" fila="45" columna="amperios" />, <ValorTabla tabla="cen-240-6-a" fila="30" columna="amperios" /> y <ValorTabla tabla="cen-240-6-a" fila="20" columna="amperios" /> A existen.
+</Revision>
+
+**Paso 1.** -M1: $2{,}5 \cdot 16{,}7 = 41{,}75\ \text{A}$, sube a **45 A**. -M2: $2{,}5 \cdot 10{,}6 = 26{,}5\ \text{A}$, sube a **30 A**. -M3: $2{,}5 \cdot 7{,}5 = 18{,}75\ \text{A}$, sube a **20 A**.
+
+**Paso 2. Puesta a tierra.** <Revision id="ci-01-r06" tipo="tabla" severidad="alta" ref="CEN, Tabla 250.122" confianza="media" estado="pendiente" motivo="Valores de cen-250-122 y límite de 250.122(A) tomados del NEC 2008 y de las notas de la tabla; confirmar en el CEN 2009.">La Tabla 250.122 da, para 60 A (renglón que cubre los 45 A), <ValorTabla tabla="cen-250-122" fila="60" columna="cobre" /> AWG; para 30 A, <ValorTabla tabla="cen-250-122" fila="30" columna="cobre" /> AWG; para 20 A, <ValorTabla tabla="cen-250-122" fila="20" columna="cobre" /> AWG. Pero el conductor de tierra no necesita ser mayor que los de fase.</Revision> Quedan: **12 AWG** en -M1, **14 AWG** en -M2 y -M3.
+
+**Paso 3.** El interruptor se elige grande para dejar pasar el arranque, de 6 a 8 veces la corriente nominal. El conductor lo protege del calor el relé de sobrecarga (M4-L05, Sección 240.4(G)).
+
+**Resultado:** 45 A, 30 A y 20 A; tierras de 12, 14 y 14 AWG.
+
+</Solucion>
+</Ejercicio>
+
+## Etapa 4. Alimentador del subtablero
+
+<Ejercicio id="EJ-CI01-004" dificultad={3} tipo="calculo" respuesta={{valor:39.0, unidad:'A', tolerancia:{rel:0.01}}} verificar={{expr:'1.25*16.7+10.6+7.5'}}>
+<Enunciado>
+
+El alimentador lleva las tres máquinas.
+
+1. Calcula la ampacidad mínima del alimentador. Es el valor que comprueba el campo.
+2. Elige el calibre de cobre.
+3. Calcula el valor máximo de su protección con la regla del alimentador de motores.
+
+</Enunciado>
+<Solucion>
+
+<Revision id="ci-01-r07" tipo="normativa" severidad="alta" ref="CEN, Secciones 430.24 y 430.62(A)" confianza="media" estado="pendiente" motivo="Reglas del alimentador tomadas del NEC 2005/2008. Duda: si el resultado no es normalizado, no está claro si se sube o se baja al valor normalizado; aquí se baja, lado seguro. Confirmar en el CEN 2009.">
+Ampacidad del alimentador: 125 % de la corriente de tabla del motor mayor más la suma de las corrientes de tabla de los demás. Protección: no mayor que el mayor dispositivo de ramal más la suma de las corrientes de tabla de los demás motores.
+</Revision>
+
+**Paso 1.** $A_{\text{mín}} = 1{,}25 \cdot 16{,}7 + 10{,}6 + 7{,}5 = 39{,}0\ \text{A}$.
+
+**Paso 2.** <Revision id="ci-01-r08" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.16" confianza="media" estado="pendiente" motivo="Valor de cen-310-16 sin verificar; con un valor menor el alimentador subiría a 6 AWG.">El 8 AWG admite <ValorTabla tabla="cen-310-16" fila="8 AWG" columna="cu60" /> A en 60 °C, más que 39,0 A: **8 AWG**.</Revision> Es un margen estrecho.
+
+**Paso 3.** $45 + 10{,}6 + 7{,}5 = 63{,}1\ \text{A}$. Sin superarlo, queda un interruptor de **60 A**, que es mayor que los 40 A del conductor. Se permite porque protege contra cortocircuito, y la sobrecarga la cubre cada relé.
+
+**Resultado:** 8 AWG con interruptor de 60 A.
+
+</Solucion>
+</Ejercicio>
+
+## Etapa 5. Caída de tensión
+
+<Ejercicio id="EJ-CI01-005" dificultad={3} tipo="calculo" respuesta={{valor:3.5, unidad:'%', tolerancia:{rel:0.03}}} verificar={{expr:'(sqrt(3)*34.8*0.03*2.26+sqrt(3)*16.7*0.02*5.6)/208*100'}}>
+<Enunciado>
+
+Calcula la caída de tensión hasta -M1 con todas las máquinas en marcha: alimentador (8 AWG, 30 m, 34,8 A) más ramal de -M1 (12 AWG, 20 m, 16,7 A). Usa la impedancia efectiva de la Tabla 9 para tubo de PVC, con FP 0,85, y compara con el 3 % del ramal y el 5 % total, recomendados.
+
+1. Caída en el alimentador.
+2. Caída en el ramal.
+3. Porcentaje total. Este es el valor que comprueba el campo.
+
+</Enunciado>
+<Solucion>
+
+<Revision id="ci-01-r09" tipo="tabla" severidad="alta" ref="CEN, Capítulo 9, Tabla 9" confianza="media" estado="pendiente" motivo="Z efectiva de cen-cap9-tabla-9 (FP 0,85, tubo de PVC), sin verificar contra el CEN 2009. Si cambian, recalcula las caídas.">
+Impedancia efectiva del cobre en PVC: 8 AWG, <ValorTabla tabla="cen-cap9-tabla-9" fila="8" columna="zef_cu_pvc" /> Ω/km; 12 AWG, <ValorTabla tabla="cen-cap9-tabla-9" fila="12" columna="zef_cu_pvc" /> Ω/km.
+</Revision>
+
+En trifásico, $\Delta V = \sqrt{3} \cdot I \cdot L \cdot Z_{ef}$, con $L$ en km.
+
+**Paso 1.** $\sqrt{3} \cdot 34{,}8 \cdot 0{,}030 \cdot 2{,}26 = 4{,}09\ \text{V}$ (2,0 %).
+
+**Paso 2.** $\sqrt{3} \cdot 16{,}7 \cdot 0{,}020 \cdot 5{,}6 = 3{,}24\ \text{V}$ (1,6 %).
+
+**Paso 3.** $(4{,}09 + 3{,}24)/208 = 3{,}5\ \%$. El ramal queda en 1,6 % (menos de 3 %) y el total, en 3,5 % (menos de 5 %).
+
+**Resultado:** **3,5 %**, aceptable.
+
+<Nota tipo="en-campo">
+
+Es la caída en marcha. Al arrancar, la corriente es unas seis veces mayor y el factor de potencia, mucho menor: la caída se multiplica. Si la sierra arranca lenta y el térmico dispara, revisa primero la tensión en bornes del motor mientras arranca.
+
+</Nota>
+
+<Herramienta tipo="calculadora" id="caida-de-tension-y-calibre">Comprueba el ramal de -M1: trifásico, 208 V, 16,7 A, 20 m, cobre 12 AWG en PVC, FP 0,85. Resultado esperado: unos 3,2 V, el 1,6 %.</Herramienta>
+
+</Solucion>
+</Ejercicio>
+
+## Etapa 6. Mando de la sierra con paro de emergencia
+
+Este es el esquema de mando de -M1, a 120 V entre L1 y N, con la seta -S0 en serie.
+
+```esquema titulo="Sierra de mesa: arranque directo con seta de emergencia -S0" id="ci-01-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S0 = pulsador-emergencia "Emergencia"
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Sierra"
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] S0[11-12] S1[11-12] ( S2[13-14] | K1[13-14] ) K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+potencia: directo Q1 K1 F2 M1
+```
+
+<Ejercicio id="EJ-CI01-006" dificultad={2} tipo="lectura-de-esquema">
+<Enunciado>
+
+1. Describe qué ocurre en el mando al pulsar -S2, al soltarlo y al golpear -S0.
+2. ¿Qué pasa con la sierra al volver la energía después de un corte, si -S0 sigue pulsada y si no?
+3. El operario pulsa «Marcha» y -K1 no atrae, pero -H2 está apagada. Nombra tres causas en orden de comprobación.
+4. ¿Es -S0 un medio de seccionamiento para cambiar una cuchilla? Justifica.
+
+</Enunciado>
+<Solucion>
+
+**1.** Al pulsar -S2, la corriente pasa por -F2, -S0 y -S1 hasta la bobina de -K1. Al atraer, -K1 (13-14) cierra en paralelo con -S2 y mantiene la bobina al soltar (retención), y -K1 (43-44) enciende -H1. Al golpear -S0, el contacto 11-12 abre, la bobina cae y el motor para; no rearma solo.
+
+**2.** Con retención, mando de tres hilos: al faltar la energía, -K1 cae y no vuelve a arrancar al regresar. Nada se mueve solo, con -S0 pulsada o no (M5-L04).
+
+**3.** Con -H2 apagada, -F2 no disparó. Comprueba: (a) -F3, el fusible de mando; (b) si -S0 sigue enclavada; (c) el contacto 11-12 de -S1 o del -S0, o un cable suelto en la vía.
+
+**4.** No. Corta el mando, pero los bornes de -K1 y del motor siguen con tensión. Para una cuchilla: abrir -Q1, bloquear, etiquetar y verificar ausencia de tensión (M6-L03).
+
+<Revision id="ci-01-r10" tipo="seguridad" severidad="media" ref="IEC 60204-1; CEN, Sección 430.102" confianza="media" estado="pendiente" motivo="La seta es parada de emergencia (categoría 0), no seccionamiento; confirmar el alcance de cada requisito en la norma vigente.">
+La seta detiene la máquina rápido, pero no aísla: para intervenir se usa el desconectador, con bloqueo y etiquetado.
+</Revision>
+
+</Solucion>
+</Ejercicio>
+
+## Resumen de la solución
+
+<Tabla titulo="Resultados del taller">
+
+| Motor | Conductor | Dial | Interruptor | Tierra |
+|---|---|---|---|---|
+| -M1 | 12 AWG | 15,8 A | 45 A | 12 AWG |
+| -M2 | 14 AWG | 10,2 A | 30 A | 14 AWG |
+| -M3 | 14 AWG | 7,2 A | 20 A | 14 AWG |
+
+</Tabla>
+
+Alimentador: 8 AWG, interruptor de 60 A; caída hasta -M1 de 3,5 %.
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="ci-01-r11" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Descripción general de redes y equipos habituales.">
+En comercios y talleres venezolanos la red de 208Y/120 V es frecuente. Si las máquinas son importadas, revisa la placa: un motor de 230 V en red de 208 V toma más corriente y rinde menos.
+</Revision>
+</EnVenezuela>
+
+<FichaDescarga id="f09-motores-corriente-y-proteccion-seccion-430" />
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Secciones 430.22, 430.24, 430.32, 430.52, 430.62, 240.6(A), 240.4(G), 250.122; Tablas 430.250 y 310.16; Capítulo 9, Tabla 9.
+- IEC 60204-1, equipo eléctrico de máquinas (paro de emergencia).

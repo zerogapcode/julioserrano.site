@@ -9,6 +9,7 @@ import remarkDecimalComma from './src/lib/markdown/remark-decimal-comma.ts';
 import remarkGlosario from './src/lib/markdown/remark-glosario.ts';
 import remarkEsquema from './src/lib/ladder/remark-esquema.ts';
 import rehypeSinCortes from './src/lib/markdown/rehype-sin-cortes.ts';
+import rehypeIdsSerie from './src/lib/markdown/rehype-ids-serie.ts';
 
 const NO_INDEXAR = ['/revision/', '/progreso/', '/buscar/', '/interno/'];
 
@@ -21,7 +22,7 @@ export default defineConfig({
     processor: unified({
       remarkPlugins: [remarkMath, remarkDecimalComma, remarkEsquema, [remarkGlosario, { dir: './src/content/glosario' }]],
       // rehypeSinCortes después de KaTeX: designaciones (-K1), bornes (13-14) y «460 V» sin cortes de línea.
-      rehypePlugins: [[rehypeKatex, { output: 'htmlAndMathml', throwOnError: true, strict: 'ignore' }], rehypeSinCortes],
+      rehypePlugins: [[rehypeKatex, { output: 'htmlAndMathml', throwOnError: true, strict: 'ignore' }], rehypeSinCortes, rehypeIdsSerie],
     }),
   },
   integrations: [

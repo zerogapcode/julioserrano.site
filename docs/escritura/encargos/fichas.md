@@ -1,0 +1,11 @@
+# Encargo: REDACTAR FICHAS DESCARGABLES (una hoja imprimible, Carta, cabe en A4)
+Lee primero docs/escritura/encargos/comun.md, docs/escritura/contratos.md (§3 componentes, §7 figuras, §8 tablas) y docs/plan/contenido.md §4 (fichas: formato, reglas de impresión, contenido y marcas de cada ficha F01–F20). Esquema: `fichaSchema` en src/lib/content/schemas.ts. Mira cómo se renderiza una ficha: src/layouts/PrintLayout.astro, src/pages/recursos/fichas/[slug].astro, src/styles/print.css y scripts/fichas-pdf.ts.
+
+Tu trabajo: reescribir src/content/fichas/<slug>/index.mdx de tus fichas (esqueleto en borrador hoy; slug, código y título en docs/plan/manifiesto.json → fichas[]):
+- Frontmatter: codigo, titulo con tildes (≤ 80), descripcion (≤ 180), modulo (slug de módulo o `general`), lecciones relacionadas, paginas (1 por defecto; 2 solo si es imprescindible), orientacion, estado: generado, actualizado: 2026-11-21.
+- Una hoja: densa pero legible (cuerpo ≥ 9 pt, tablas ≥ 8 pt), útil en el taller, en blanco y negro (el color solo como refuerzo, con etiqueta o patrón). Tablas con <Tabla>, fórmulas con <Formula>, esquemas con el DSL o SVG propio (img/), checklists con casillas.
+- Los valores de tablas normativas SOLO con <ValorTabla> (src/data/tablas) o dentro de <Revision tipo="tabla">; marca con <Revision> lo normativo/seguridad/médico como en las lecciones (severidad alta de seguridad/médico/legal retiene la ficha: úsala solo para procedimientos o datos críticos, como el contenido de F13 LOTO y F15 emergencias).
+- Coherencia con las lecciones relacionadas (designaciones -K1/-S1/-F2…, bornes, notación, coma decimal, «tú» o infinitivo imperativo breve).
+- Calculos con `verificar` si los hay; recalcula con node -e.
+- Pie obligatorio de la ficha: el componente/layout ya añade URL, licencia y aviso; no lo dupliques.
+Valida con `node scripts/validar.ts src/content/fichas/<slug> --estricto` hasta 0 errores. Mira cada figura en PNG (esquema-png.ts / Playwright). Si puedes, genera el PDF con `node scripts/fichas-pdf.ts` para comprobar que cabe en 1 página (A4∩Carta), y corrige. Resumen final en español: por ficha palabras, figuras, marcas por severidad, si queda retenida, dudas técnicas.

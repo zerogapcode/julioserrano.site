@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import ToolLayout from '../../layouts/ToolLayout.astro';
 import Icono from '../../components/site/Icono.astro';
-import { mdxComponents } from '../../components/mdx/index.ts';
+import { mdxComponentsSinSimulador } from '../../components/mdx/sin-simulador.ts';
 import { calculadoras } from '../../components/site/externos/calculadoras.ts';
 import {
   calcEsPublica,
@@ -78,5 +78,5 @@ const ld = {
       </div>
     )}
   </Fragment>
-  <Content components={mdxComponents} />
+  <Content components={mdxComponentsSinSimulador} />
 </ToolLayout>

@@ -1,7 +1,92 @@
 ---
 codigo: F18
-titulo: "Puesta a tierra"
-modulo: general
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Puesta a tierra: calibres y medición"
+descripcion: "Tres conductores que no se confunden, calibres mínimos de las Tablas 250.66 y 250.122, medición por caída de potencial y lista de revisión de subtableros."
+modulo: instalaciones
+lecciones: [M3-L09, M2-L06]
+paginas: 1
+orientacion: vertical
+estado: generado
+actualizado: 2026-11-21
 ---
+
+## Tres conductores, tres funciones
+
+<Figura src="./img/f18-f01.svg" alt="Esquema de una acometida: el neutro del transformador llega a la barra N del equipo de acometida; un puente une la barra N con la barra de tierra; de esa barra salen el conductor del electrodo hacia el electrodo y el conductor de puesta a tierra de equipos hacia la carcasa del motor." pie="El neutro y la tierra se unen solo en la acometida (o en un sistema derivado separadamente)." />
+
+<Tabla titulo="Qué es cada conductor">
+| Conductor | Lleva corriente | Se dimensiona por |
+|---|---|---|
+| Neutro (puesto a tierra), blanco o gris | En servicio normal | Carga del circuito |
+| Puesta a tierra de equipos (EGC), desnudo o verde | Solo en una falla | Protección aguas arriba: Tabla 250.122 |
+| Del electrodo (GEC) | Descargas y fallas | Mayor conductor de la acometida: Tabla 250.66 |
+</Tabla>
+
+La varilla sola no hace disparar el interruptor: sin EGC, una falla de 120 V con 25 Ω y 10 Ω en serie deja pasar unos 3,4 A y la carcasa queda a unos 85 V.
+
+## Calibres mínimos (cobre, AWG o kcmil)
+
+<Revision id="f18-r01" tipo="tabla" severidad="alta" ref="CEN, Tabla 250.66" confianza="alta" estado="pendiente" motivo="Valores tomados de src/data/tablas/cen-250-66.json, leída en la copia pública del CEN 2009 y aún sin cotejar con el ejemplar impreso.">
+<Tabla titulo="Conductor del electrodo (GEC): Tabla 250.66" fuente="CEN, Tabla 250.66">
+| Mayor conductor de acometida, Cu | GEC Cu | Mayor conductor de acometida, Al | GEC Al |
+|---|---|---|---|
+| <ValorTabla tabla="cen-250-66" fila="2 ó menor" columna="cobre_mayor" /> | <ValorTabla tabla="cen-250-66" fila="2 ó menor" columna="gec_cobre" /> | <ValorTabla tabla="cen-250-66" fila="2 ó menor" columna="aluminio_mayor" /> | <ValorTabla tabla="cen-250-66" fila="2 ó menor" columna="gec_aluminio" /> |
+| <ValorTabla tabla="cen-250-66" fila="1 ó 1/0" columna="cobre_mayor" /> | <ValorTabla tabla="cen-250-66" fila="1 ó 1/0" columna="gec_cobre" /> | <ValorTabla tabla="cen-250-66" fila="1 ó 1/0" columna="aluminio_mayor" /> | <ValorTabla tabla="cen-250-66" fila="1 ó 1/0" columna="gec_aluminio" /> |
+| <ValorTabla tabla="cen-250-66" fila="2/0 ó 3/0" columna="cobre_mayor" /> | <ValorTabla tabla="cen-250-66" fila="2/0 ó 3/0" columna="gec_cobre" /> | <ValorTabla tabla="cen-250-66" fila="2/0 ó 3/0" columna="aluminio_mayor" /> | <ValorTabla tabla="cen-250-66" fila="2/0 ó 3/0" columna="gec_aluminio" /> |
+| <ValorTabla tabla="cen-250-66" fila="Sobre 3/0 hasta 350" columna="cobre_mayor" /> | <ValorTabla tabla="cen-250-66" fila="Sobre 3/0 hasta 350" columna="gec_cobre" /> | <ValorTabla tabla="cen-250-66" fila="Sobre 3/0 hasta 350" columna="aluminio_mayor" /> | <ValorTabla tabla="cen-250-66" fila="Sobre 3/0 hasta 350" columna="gec_aluminio" /> |
+| <ValorTabla tabla="cen-250-66" fila="Sobre 350 hasta 600" columna="cobre_mayor" /> | <ValorTabla tabla="cen-250-66" fila="Sobre 350 hasta 600" columna="gec_cobre" /> | <ValorTabla tabla="cen-250-66" fila="Sobre 350 hasta 600" columna="aluminio_mayor" /> | <ValorTabla tabla="cen-250-66" fila="Sobre 350 hasta 600" columna="gec_aluminio" /> |
+| <ValorTabla tabla="cen-250-66" fila="Sobre 600 hasta 1100" columna="cobre_mayor" /> | <ValorTabla tabla="cen-250-66" fila="Sobre 600 hasta 1100" columna="gec_cobre" /> | <ValorTabla tabla="cen-250-66" fila="Sobre 600 hasta 1100" columna="aluminio_mayor" /> | <ValorTabla tabla="cen-250-66" fila="Sobre 600 hasta 1100" columna="gec_aluminio" /> |
+| <ValorTabla tabla="cen-250-66" fila="Sobre 1100" columna="cobre_mayor" /> | <ValorTabla tabla="cen-250-66" fila="Sobre 1100" columna="gec_cobre" /> | <ValorTabla tabla="cen-250-66" fila="Sobre 1100" columna="aluminio_mayor" /> | <ValorTabla tabla="cen-250-66" fila="Sobre 1100" columna="gec_aluminio" /> |
+</Tabla>
+Si el GEC va solo a una varilla, no necesita ser mayor que 6 AWG de cobre (250.66). Aplica también a sistemas derivados separadamente <Norma ref="CEN, Sección 250.66" />.
+</Revision>
+
+<Revision id="f18-r02" tipo="tabla" severidad="alta" ref="CEN, Tabla 250.122" confianza="alta" estado="pendiente" motivo="Valores tomados de src/data/tablas/cen-250-122.json, leída en la copia pública del CEN 2009 y aún sin cotejar con el ejemplar impreso.">
+<Tabla titulo="Conductor de puesta a tierra de equipos (EGC): Tabla 250.122" fuente="CEN, Tabla 250.122">
+| Protección (A) | Cu | Al | Protección (A) | Cu | Al |
+|---|---|---|---|---|---|
+| <ValorTabla tabla="cen-250-122" fila="15" columna="amperios" /> | <ValorTabla tabla="cen-250-122" fila="15" columna="cobre" /> | <ValorTabla tabla="cen-250-122" fila="15" columna="aluminio" /> | <ValorTabla tabla="cen-250-122" fila="200" columna="amperios" /> | <ValorTabla tabla="cen-250-122" fila="200" columna="cobre" /> | <ValorTabla tabla="cen-250-122" fila="200" columna="aluminio" /> |
+| <ValorTabla tabla="cen-250-122" fila="20" columna="amperios" /> | <ValorTabla tabla="cen-250-122" fila="20" columna="cobre" /> | <ValorTabla tabla="cen-250-122" fila="20" columna="aluminio" /> | <ValorTabla tabla="cen-250-122" fila="400" columna="amperios" /> | <ValorTabla tabla="cen-250-122" fila="400" columna="cobre" /> | <ValorTabla tabla="cen-250-122" fila="400" columna="aluminio" /> |
+| <ValorTabla tabla="cen-250-122" fila="30" columna="amperios" /> | <ValorTabla tabla="cen-250-122" fila="30" columna="cobre" /> | <ValorTabla tabla="cen-250-122" fila="30" columna="aluminio" /> | <ValorTabla tabla="cen-250-122" fila="600" columna="amperios" /> | <ValorTabla tabla="cen-250-122" fila="600" columna="cobre" /> | <ValorTabla tabla="cen-250-122" fila="600" columna="aluminio" /> |
+| <ValorTabla tabla="cen-250-122" fila="60" columna="amperios" /> | <ValorTabla tabla="cen-250-122" fila="60" columna="cobre" /> | <ValorTabla tabla="cen-250-122" fila="60" columna="aluminio" /> | <ValorTabla tabla="cen-250-122" fila="800" columna="amperios" /> | <ValorTabla tabla="cen-250-122" fila="800" columna="cobre" /> | <ValorTabla tabla="cen-250-122" fila="800" columna="aluminio" /> |
+| <ValorTabla tabla="cen-250-122" fila="100" columna="amperios" /> | <ValorTabla tabla="cen-250-122" fila="100" columna="cobre" /> | <ValorTabla tabla="cen-250-122" fila="100" columna="aluminio" /> | <ValorTabla tabla="cen-250-122" fila="1000" columna="amperios" /> | <ValorTabla tabla="cen-250-122" fila="1000" columna="cobre" /> | <ValorTabla tabla="cen-250-122" fila="1000" columna="aluminio" /> |
+</Tabla>
+Entra con el régimen del dispositivo de sobrecorriente. Si el valor queda entre dos filas, usa la siguiente mayor. No tiene que ser mayor que los conductores del circuito <Norma ref="CEN, Sección 250.122" />.
+</Revision>
+
+## Medir un electrodo por caída de potencial
+
+<Pasos>
+
+1. Suelta el electrodo solo sin corriente (mídela antes con la pinza), con la instalación desenergizada, bloqueada y etiquetada.
+2. Clava C en línea a unas 10 veces la longitud del electrodo (unos 25 m para una varilla de 2,4 m).
+3. Clava P en la misma línea al 62 % de esa distancia (15,5 m), medida con cinta.
+4. Conecta E, P y C y anota la lectura; repite con P al 52 % y al 72 %.
+5. Si las tres lecturas difieren poco, vale la del 62 %. Si no, aleja C y repite.
+6. Reconecta, aprieta y anota fecha, mes, clima, distancias y equipo.
+
+</Pasos>
+
+<Revision id="f18-r03" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Procedimiento para soltar el conductor del electrodo y medir en campo; el bloqueo y etiquetado completos se tratan en el módulo 6.">
+<Seguridad nivel="peligro" titulo="Antes de soltar el electrodo">
+Si la pinza marca corriente en su conductor, no lo sueltes: al abrirlo puede aparecer tensión peligrosa. No midas con tormenta cerca, localiza antes tuberías y cables enterrados y que nadie toque las picas durante la prueba.
+</Seguridad>
+</Revision>
+
+<Revision id="f18-r04" tipo="normativa" severidad="alta" ref="CEN, Sección 250.56" confianza="media" estado="pendiente" motivo="Texto tomado del NEC 2005/2008 (25 ohmios, separación de 1,8 m); confirmar en el CEN 2009.">
+Una varilla, tubería o placa sola con más de 25 Ω se complementa con un electrodo suplementario, a no menos de 1,8 m de la primera <Norma ref="CEN, Sección 250.56" />. No es una meta de diseño: 25 Ω no garantiza seguridad. Mide en temporada seca.
+</Revision>
+
+## Revisión de un subtablero (sin tensión, bloqueado)
+
+- [ ] Barra de neutro sobre aisladores y sin tornillo ni platina al gabinete.
+- [ ] Neutros solo en la barra de neutro; EGC solo en la barra de tierra, atornillada al gabinete.
+- [ ] Neutro del alimentador suelto: óhmetro entre barra N y gabinete = circuito abierto.
+- [ ] El alimentador trae su EGC; todos los electrodos del edificio unidos entre sí.
+- [ ] Neutro reconectado con el par del fabricante antes de retirar el bloqueo.
+
+<ErroresComunes>
+- **Unir neutro y tierra en un subtablero** → el puente va solo en la acometida o en un sistema derivado separadamente.
+- **Dimensionar el GEC con la Tabla 250.122** → el del electrodo sale de la 250.66, el de equipos de la 250.122.
+- **Puentear neutro y tierra en el tomacorriente** → si el neutro se abre, la carcasa queda a 120 V.
+</ErroresComunes>

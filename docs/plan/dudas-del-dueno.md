@@ -323,3 +323,31 @@
 - Constantes: 1 HP ≈ 746 W; 1 CV ≈ 735,5 W. `delta-abierto` ≈ 58 %; `interruptor-centrifugo` ≈ tres cuartas partes de la velocidad.
 - Cuerpos de `polaridad-aditiva`/`sustractiva`: prueba con tensión reducida, reservada a personal calificado.
 - Regionalismos no confirmados: «chapa», «caballaje», «torque», «el térmico», «bobinado», «switch centrífugo».
+## CI-01 Taller de carpintería (no retenida; 11 marcas)
+- Protección del alimentador (430.62): 63,1 A no es valor normalizado; se baja a 60 A. No está claro si el CEN permite subir al inmediato superior (70 A) (ci-01-r07).
+- Criterios propios marcados `fabricante`: letra de código G (6,29 kVA/HP), X'd 0,20, caída 30 %, planta comercial de 25 kVA.
+- 1502 palabras (en el mínimo).
+## CI-02 Bombeo de un edificio (RETENIDA: seguridad alta ci-02-r10, LOTO)
+- Respaldo mecánico del presostato (válvula de alivio, segundo presostato) depende del proyecto del tanque (ci-02-r05).
+- 8 AWG (el 10 AWG queda corto: 30 A vs 30,3 A mínimos). El PNG del esquema de CI-02 no se vio.
+## CI-03 Cinta transportadora (RETENIDA: seguridad alta ci-03-r01)
+- Tablas CEN 430.250, 430.52, 310.16 sin verificar (marcas de tabla).
+- Inversión de giro con la banda cargada (AC-4) depende del fabricante.
+- Requisito IEC 60204-1 de que el paro de emergencia no dependa solo del PLC: resumido, cotejar edición vigente.
+- Velocidad de banda (1,885 m/s a 60 Hz) desprecia el deslizamiento (el texto lo dice).
+## CI-04 El motor que dispara el térmico (RETENIDA: seguridad alta ci-04-r01)
+- Tablas IEEE 43, NEMA MG 1 y NETA sin verificar.
+- Datos inventados pero coherentes (fase con mala conexión = menor tensión y menor corriente). No da torque de apriete.
+- Los `verificar` solo comprueban la respuesta numérica de cada ejercicio (el validador exige un único `expr`); los números del texto se recalcularon con node.
+## Fichas F16–F20 (RETENIDAS: F16 f16-r01, F18 f18-r03, F19 f19-r04, F20 f20-r06; F17 se publica con insignia)
+- NVF 187:2003 resumida desde ISO 3864, sin tenerla a la vista (f20-r01).
+- OSHA (F20): alturas 1,2 m y 1,8 m, anclaje 22 kN, 19,5 %/23,5 % O2, 10 % LIE: sin equivalente venezolano confirmado.
+- 250.56, 460.6(A), 430.32(C), 110.26(B) del NEC 2005/2008.
+- Tabla neta-termografia transcrita de fuentes secundarias.
+- Recargo por FP bajo de CORPOELEC (0,90) sin confirmar (f17-r03). Criterio de 40 % de carga (NFPA 70B) por confirmar.
+- Pendientes de plataforma: generar PDFs con scripts/fichas-pdf.ts para comprobar que cada ficha cabe en 1 página (F16, F18, F19, F20 las más justas); M6-L07 declara fichas: [] y no enlaza a F20 → añadir F20 en la lección.
+## Módulos y términos nuevos del glosario (+176 → 680 entradas)
+- Horas de módulo = suma de duracionMin redondeada a 0,5 h: M1 5; M2 5 (4,75 redondeado hacia arriba); M3 5,5 (5,25 hacia arriba); M4 5,5; M5 5,5 (suma real 5 h 20 min; el «4 h 35 min» del integrador no coincide); M6 5,5.
+- Las 176 definiciones nuevas salen casi tal cual de las lecciones y no tienen `fuente`: revisar a fondo.
+- `desbalance-de-tension` tiene un sinónimo raro, «desclasificacion» (ya existía).
+- Slugs de `terminosClave` de las lecciones que no existan fuera de las propuestas: no comprobados globalmente.

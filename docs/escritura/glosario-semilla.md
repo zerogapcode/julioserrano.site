@@ -4,7 +4,7 @@
 > sin definición). **Usa EXACTAMENTE estos slugs** en `terminosClave` de las lecciones y en `<Termino slug="…">`.
 > Si necesitas un concepto que no está, NO inventes el slug: proponlo en `terminos-propuestos.yaml` de tu lección.
 
-Total: **504 términos**. Fundamentos 77 · Medición 56 · Instalaciones 77 · Máquinas 80 · Control 94 · Seguridad 74 · Normativa 21 · Siglas 25.
+Total de la semilla: **504 términos** (más las entradas añadidas al final de este documento, 680 en total). Fundamentos 77 · Medición 56 · Instalaciones 77 · Máquinas 80 · Control 94 · Seguridad 74 · Normativa 21 · Siglas 25.
 
 **Slugs renombrados** (ninguna lección los usaba): `realimentacion` → `energizacion-inversa`. No uses el slug viejo.
 
@@ -1132,3 +1132,188 @@ Formas que el autoenlace reconoce además del término y la sigla (útil para no
 - `voltimetro`: «voltímetros»
 - `xhhw`: «cable XHHW», «conductor XHHW»
 - `xhhw-2`: «cable XHHW-2», «conductor XHHW-2»
+
+## Entradas añadidas tras la cosecha de las lecciones (176)
+
+Términos que las lecciones propusieron en `terminos-propuestos.yaml` y que no estaban en la semilla. Están en `estado: generado`. Total actual del glosario: **680** (504 de la semilla + 176). Por categoría: control 28 · fundamentos 28 · instalaciones 31 · maquinas 28 · medicion 36 · normativa 4 · seguridad 20 · siglas 1.
+
+Descartados o fusionados: `corriente-de-cortocircuito-disponible`, `asimetria-de-tension` y `temporizador-ton` (ya son sinónimos de `corriente-de-cortocircuito`, `desbalance-de-tension` y `temporizador-a-la-conexion`); `realimentacion` (slug renombrado a `energizacion-inversa`); `envolvente-tefc` (fusionado con `motor-cerrado-con-ventilacion-exterior`, sigla TEFC).
+
+| slug | término | sigla | categoría | lección |
+|---|---|---|---|---|
+| `apertura-positiva` | apertura positiva | — | control | M5-L01 |
+| `armadura-del-electroiman` | armadura | — | control | M1-L05 |
+| `autoexcitacion-del-motor` | autoexcitación del motor | — | maquinas | M1-L08 |
+| `banco-desintonizado` | banco desintonizado | — | fundamentos | M1-L08 |
+| `barrera-tactil` | barrera táctil | — | medicion | M2-L03 |
+| `bobina-de-rogowski` | bobina de Rogowski | — | medicion | M2-L04 |
+| `borne-de-guarda` | borne de guarda | — | medicion | M2-L05 |
+| `bornera-de-prueba` | bornera de prueba | — | medicion | M2-L04 |
+| `cabeza-de-acometida` | cabeza de acometida | — | instalaciones | M3-L03 |
+| `cadena-de-supervivencia` | cadena de supervivencia | — | seguridad | M6-L09 |
+| `cadena-fotovoltaica` | cadena fotovoltaica | — | maquinas | M4-L09 |
+| `camara-de-extincion` | cámara de extinción | — | instalaciones | M3-L07 |
+| `carcasa-del-motor` | carcasa del motor | — | maquinas | M4-L04 |
+| `carga-continua` | carga continua | — | instalaciones | M3-L01 |
+| `carga-equilibrada` | carga equilibrada | — | fundamentos | M1-L09 |
+| `carga-instalada` | carga instalada | — | instalaciones | M3-L02 |
+| `carga-resistiva` | carga resistiva | — | fundamentos | M1-L02 |
+| `casco-clase-e` | casco clase E | — | seguridad | M6-L05 |
+| `centro-de-control-de-motores` | centro de control de motores | CCM | instalaciones | M2-L01 |
+| `cifra-de-orden` | cifra de orden | — | control | M5-L01 |
+| `circuito-cerrado` | circuito cerrado | — | fundamentos | M1-L01 |
+| `circuito-mixto` | circuito mixto | — | fundamentos | M1-L03 |
+| `codelectra` | CODELECTRA | — | siglas | M3-L01 |
+| `coeficiente-de-temperatura-de-la-resistencia` | coeficiente de temperatura de la resistencia | — | fundamentos | M1-L01 |
+| `componente-de-secuencia-inversa` | componente de secuencia inversa | — | medicion | M2-L03 |
+| `compresor-hermetico` | compresor hermético | — | maquinas | M4-L07 |
+| `conato-de-incendio` | conato de incendio | — | seguridad | M6-L09 |
+| `consumo-de-la-bobina` | consumo de la bobina | — | control | M1-L07 |
+| `contacto-temporizado` | contacto temporizado | — | control | M5-L02 |
+| `contactor-de-salida` | contactor de salida | — | control | M5-L08 |
+| `corriente-de-absorcion` | corriente de absorción | — | medicion | M2-L05 |
+| `corriente-de-carga-capacitiva` | corriente de carga capacitiva | — | medicion | M2-L05 |
+| `corriente-de-excitacion` | corriente de excitación | — | maquinas | M4-L01 |
+| `corriente-presunta` | corriente presunta | — | instalaciones | M3-L07 |
+| `corrientes-en-rodamientos` | corrientes en rodamientos | — | maquinas | M5-L08 |
+| `costo-del-ciclo-de-vida` | costo del ciclo de vida | — | maquinas | M4-L06 |
+| `cuerpo-de-conduit` | cuerpo de conduit | — | instalaciones | M3-L06 |
+| `delegados-de-prevencion-escala` | escala de delegados de prevención | — | seguridad | M6-L02 |
+| `derivacion-del-transformador` | derivación del transformador | — | maquinas | M4-L01 |
+| `desbalance-de-corriente` | desbalance de corriente | — | medicion | M2-L03 |
+| `descargador-de-sobretensiones` | descargador de sobretensiones | — | instalaciones | M3-L08 |
+| `diagrama-de-escalera` | diagrama de escalera | — | control | M5-L01 |
+| `diagrama-fasorial` | diagrama fasorial | — | fundamentos | M2-L04 |
+| `dielectrico` | dieléctrico | — | fundamentos | M1-L07 |
+| `disparo-intempestivo` | disparo intempestivo | — | instalaciones | M3-L08 |
+| `distancia-de-deteccion` | distancia de detección | — | control | M5-L07 |
+| `distancia-de-trabajo` | distancia de trabajo | — | seguridad | M6-L06 |
+| `distancia-libre-de-caida` | distancia libre de caída | — | seguridad | M6-L07 |
+| `dosis-de-ruido` | dosis de ruido | — | seguridad | M6-L08 |
+| `durabilidad-electrica` | durabilidad eléctrica | — | control | M5-L02 |
+| `durabilidad-mecanica` | durabilidad mecánica | — | control | M5-L02 |
+| `electrodo-auxiliar` | electrodo auxiliar | — | instalaciones | M3-L09 |
+| `electrodo-empotrado-en-concreto` | electrodo empotrado en concreto | — | instalaciones | M3-L09 |
+| `electron-libre` | electrón libre | — | fundamentos | M1-L01 |
+| `energia-reactiva` | energía reactiva | — | fundamentos | M1-L08 |
+| `entrada-analogica` | entrada analógica | — | control | M5-L08 |
+| `entrehierro` | entrehierro | — | fundamentos | M1-L05 |
+| `equipo-de-acometida` | equipo de acometida | — | instalaciones | M3-L03 |
+| `estacion-de-mando` | estación de mando | — | control | M5-L04 |
+| `excepcion` | excepción | — | normativa | M3-L01 |
+| `excitatriz` | excitatriz | — | maquinas | — |
+| `factor-de-cresta` | factor de cresta | — | medicion | M2-L02 |
+| `factor-de-demanda` | factor de demanda | — | instalaciones | M3-L02 |
+| `factor-de-multiplicacion` | factor de multiplicación | — | medicion | M2-L04 |
+| `factor-de-transmision` | factor de transmisión | — | medicion | M2-L07 |
+| `faradio` | faradio | — | fundamentos | M1-L07 |
+| `fasor` | fasor | — | fundamentos | M1-L06 |
+| `ficha-de-datos-de-seguridad` | ficha de datos de seguridad | — | seguridad | M6-L08 |
+| `final-de-sobrerrecorrido` | final de sobrerrecorrido | — | control | M5-L05 |
+| `fluctuacion-de-tension` | fluctuación de tensión | — | medicion | M2-L08 |
+| `frecuencia-angular` | frecuencia angular | — | fundamentos | M1-L06 |
+| `frecuencia-del-rotor` | frecuencia del rotor | — | maquinas | M4-L03 |
+| `frente-muerto` | frente muerto | — | instalaciones | M3-L03 |
+| `fuente-de-prueba` | fuente de prueba | — | medicion | M2-L01 |
+| `fundamental` | fundamental | — | medicion | M2-L08 |
+| `fusible-limitador-de-corriente` | fusible limitador de corriente | — | instalaciones | M3-L07 |
+| `gobernador` | gobernador | — | maquinas | — |
+| `grado-electrico` | grado eléctrico | — | fundamentos | M1-L06 |
+| `henrio` | henrio | — | fundamentos | M1-L07 |
+| `histeresis` | histéresis | — | control | M5-L07 |
+| `iec-61243-3` | IEC 61243-3 | — | normativa | M2-L01 |
+| `imagen-de-proceso` | imagen de proceso | — | control | M5-L09 |
+| `impedancia-de-entrada` | impedancia de entrada | — | medicion | M2-L02 |
+| `intento-de-arranque` | intento de arranque | — | seguridad | M6-L04 |
+| `inventario-de-energias` | inventario de energías | — | seguridad | M6-L04 |
+| `io-link` | IO-Link | — | control | M5-L07 |
+| `junta-de-expansion` | junta de expansión | — | instalaciones | M3-L06 |
+| `lesion-secundaria` | lesión secundaria | — | seguridad | M6-L01 |
+| `limite-de-corriente` | límite de corriente | — | control | M5-L08 |
+| `limite-inferior-de-explosividad` | límite inferior de explosividad | — | seguridad | M6-L07 |
+| `llenado-de-cajas` | llenado de cajas | — | instalaciones | M3-L06 |
+| `lugar-mojado` | lugar mojado | — | instalaciones | M3-L06 |
+| `media-tension` | media tensión | — | instalaciones | M1-L09 |
+| `meseta-de-la-curva-de-potencial` | meseta de la curva de potencial | — | medicion | M2-L06 |
+| `metodo-selectivo` | método selectivo | — | medicion | M2-L06 |
+| `monoxido-de-carbono` | monóxido de carbono | CO | seguridad | — |
+| `motor-cerrado-con-ventilacion-exterior` | motor cerrado con ventilación exterior | TEFC | maquinas | M4-L03 |
+| `motor-de-arranque-por-capacitor` | motor de arranque por capacitor | — | maquinas | M4-L07 |
+| `motor-de-capacitor-de-dos-valores` | motor de capacitor de dos valores | — | maquinas | M4-L07 |
+| `motor-sobredimensionado` | motor sobredimensionado | — | maquinas | M4-L06 |
+| `motor-universal` | motor universal | — | maquinas | M1-L05 |
+| `multimetro-de-respuesta-promedio` | multímetro de respuesta promedio | — | medicion | M1-L06 |
+| `neutro-abierto` | neutro abierto | — | instalaciones | M1-L09 |
+| `nivel-basico-de-aislamiento-al-impulso` | nivel básico de aislamiento al impulso | NBI | maquinas | M4-L01 |
+| `nivel-de-proteccion` | nivel de protección | — | instalaciones | M3-L08 |
+| `osciloscopio` | osciloscopio | — | medicion | M1-L06 |
+| `par-maximo` | par máximo | — | maquinas | M4-L03 |
+| `paro-prioritario` | paro prioritario | — | control | M5-L04 |
+| `pausa-de-conmutacion` | pausa de conmutación | — | control | M5-L06 |
+| `perdidas-adicionales-con-carga` | pérdidas adicionales con carga | — | maquinas | M4-L06 |
+| `permiso-de-entrada` | permiso de entrada | — | seguridad | M6-L07 |
+| `persona-autorizada` | persona autorizada | — | seguridad | M6-L04 |
+| `persona-no-calificada` | persona no calificada | — | seguridad | M6-L06 |
+| `pica-de-prueba` | pica de prueba | — | medicion | M2-L06 |
+| `pinza-vatimetrica` | pinza vatimétrica | — | medicion | M2-L04 |
+| `plano-de-planta` | plano de planta | — | instalaciones | M3-L02 |
+| `potencial-electrico` | potencial eléctrico | — | fundamentos | M1-L04 |
+| `proteccion-antiisla` | protección antiisla | — | maquinas | M4-L09 |
+| `protector-de-cuero` | protector de cuero | — | seguridad | M6-L05 |
+| `protector-de-dedos` | protector de dedos | — | medicion | M2-L01 |
+| `prueba-de-aire` | prueba de aire | — | seguridad | M6-L05 |
+| `prueba-puntual` | prueba puntual | — | medicion | M2-L05 |
+| `puente-de-union-del-sistema` | puente de unión del sistema | — | instalaciones | M3-L09 |
+| `punta-de-prueba` | punta de prueba | — | medicion | M2-L01 |
+| `punto-caliente` | punto caliente | — | medicion | M2-L07 |
+| `punto-de-acoplamiento-comun` | punto de acoplamiento común | PCC | medicion | M2-L08 |
+| `punto-de-entrega` | punto de entrega | — | instalaciones | M3-L01 |
+| `punto-de-halado` | punto de halado | — | instalaciones | M3-L06 |
+| `punto-de-prueba` | punto de prueba | — | medicion | M1-L04 |
+| `punto-de-rocio` | punto de rocío | — | medicion | M2-L05 |
+| `rama` | rama | — | fundamentos | M1-L04 |
+| `reactancia` | reactancia | — | fundamentos | M1-L07 |
+| `reactancia-transitoria` | reactancia transitoria | — | maquinas | — |
+| `regla-obligatoria` | regla obligatoria | — | normativa | M3-L01 |
+| `regla-permisiva` | regla permisiva | — | normativa | M3-L01 |
+| `rele-de-arranque` | relé de arranque | — | maquinas | M4-L07 |
+| `rele-electronico-de-sobrecarga` | relé electrónico de sobrecarga | — | control | M5-L03 |
+| `rendimiento-del-transformador` | rendimiento del transformador | — | maquinas | M4-L01 |
+| `resistencia-anticondensacion` | resistencia anticondensación | — | maquinas | M2-L05 |
+| `resistencia-de-contacto` | resistencia de contacto | — | fundamentos | M2-L07 |
+| `resistencia-de-descarga` | resistencia de descarga | — | instalaciones | M1-L08 |
+| `resistencia-de-frenado` | resistencia de frenado | — | control | M5-L08 |
+| `salida` | salida | — | instalaciones | M3-L02 |
+| `santamaria` | santamaría | — | control | M5-L05 |
+| `seccion-transversal` | sección transversal | — | fundamentos | M1-L01 |
+| `seccionador` | seccionador | — | instalaciones | M6-L03 |
+| `seguidor-del-punto-de-maxima-potencia` | seguidor del punto de máxima potencia | MPPT | maquinas | M4-L09 |
+| `seguridad-positiva` | seguridad positiva | — | control | M5-L03 |
+| `semiciclo` | semiciclo | — | fundamentos | M1-L06 |
+| `sensor-de-dos-hilos` | sensor de dos hilos | — | control | M5-L07 |
+| `separador-de-linea` | separador de línea | — | medicion | M2-L03 |
+| `shunt` | shunt | — | medicion | M2-L02 |
+| `sistema-de-electrodos-de-puesta-a-tierra` | sistema de electrodos de puesta a tierra | — | instalaciones | M3-L09 |
+| `sistema-de-gestion-de-baterias` | sistema de gestión de baterías | BMS | maquinas | M4-L09 |
+| `sobrecompensacion` | sobrecompensación | — | fundamentos | M1-L08 |
+| `subtension` | subtensión | — | medicion | M2-L08 |
+| `supresor-de-bobina` | supresor de bobina | — | control | M1-L05 |
+| `temperatura-ambiente-de-placa` | temperatura ambiente de placa | — | maquinas | M4-L04 |
+| `temporizador-multifuncion` | temporizador multifunción | — | control | M5-L02 |
+| `tension-de-impulso` | tensión de impulso | — | medicion | M2-L01 |
+| `tension-inducida` | tensión inducida | — | fundamentos | M1-L05 |
+| `tension-nominal` | tensión nominal | — | fundamentos | M1-L09 |
+| `termograma` | termograma | — | medicion | M2-L07 |
+| `tierra-remota` | tierra remota | — | medicion | M2-L06 |
+| `tipo-de-gabinete-nema` | tipo de gabinete NEMA | — | instalaciones | M3-L03 |
+| `toma-central` | toma central | — | maquinas | M1-L09 |
+| `transformador-de-potencial` | transformador de potencial | TP | medicion | M2-L04 |
+| `transicion-cerrada` | transición cerrada | — | control | M5-L06 |
+| `valor-instantaneo` | valor instantáneo | — | fundamentos | M1-L06 |
+| `valor-nominal` | valor nominal | — | fundamentos | M1-L02 |
+| `variable-remanente` | variable remanente | — | control | M5-L09 |
+| `varistor` | varistor | MOV | instalaciones | M3-L08 |
+| `vatio` | vatio | — | fundamentos | M1-L02 |
+| `vigia-de-espacio-confinado` | vigía de espacio confinado | — | seguridad | M6-L07 |
+| `zona-de-influencia` | zona de influencia | — | medicion | M2-L06 |
+| `zonas-tiempo-corriente` | zonas tiempo/corriente | — | seguridad | M6-L01 |

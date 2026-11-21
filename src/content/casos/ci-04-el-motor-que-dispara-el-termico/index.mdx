@@ -1,6 +1,231 @@
 ---
 codigo: CI-04
 titulo: "El motor que dispara el térmico"
-estado: borrador
-actualizado: 2026-11-18
+descripcion: "Encuentra por qué dispara el relé térmico de una bomba: corrientes y tensiones, desbalance, termografía, megóhmetro y causa raíz, sin subir el dial."
+modulos: [medicion, maquinas, control, seguridad]
+lecciones: [M2-L03, M2-L05, M2-L07, M4-L05, M5-L03, M6-L03, M6-L04]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-21
 ---
+
+## El problema
+
+En una planta de lácteos de Barquisimeto (Lara), la bomba de enfriamiento -M1 lleva años trabajando sin novedad. Desde hace una semana, el relé térmico -F2 la dispara cada 30 o 40 minutos. El rearme manual la pone a andar otra vez. El jefe de turno ya tiene una propuesta: subir el dial del térmico para que «aguante». Tú vas a decidir si eso es lo correcto, y para eso vas a buscar la causa.
+
+Datos de placa de -M1: motor trifásico de jaula de ardilla, 15 HP (11 kW), 460 V, 19,6 A, factor de servicio 1,15, aislamiento clase F. El dial de -F2 está en 19,6 A. El arranque es directo, con contactor -K1 (ver M5-L04).
+
+<Seguridad nivel="peligro" titulo="Sin tensión, bloqueado y verificado">
+
+<Revision id="ci-04-r01" tipo="seguridad" severidad="alta" confianza="alta" estado="pendiente" motivo="Seguridad general del caso; los procedimientos completos (cinco reglas de oro, LOTO, EPP) están en M6-L03, M6-L04 y M6-L05 con sus propias marcas.">
+
+Las mediciones con tensión de este caso (pinza, voltímetro, cámara termográfica con el tablero abierto) las hace solo personal calificado, con EPP y procedimiento de la planta. La prueba con megóhmetro y toda reparación exigen el equipo desenergizado, bloqueado, etiquetado y con ausencia de tensión verificada. Los valores del caso son datos; no son una invitación a trabajar en tensión.
+
+</Revision>
+
+</Seguridad>
+
+El método es el de un buen diagnóstico: primero mide sin tocar nada, luego descarta causas una por una y por último corrige la causa, no el síntoma. Sigue las etapas en orden.
+
+Ten presente que en la práctica el orden de los trabajos cambia: la termografía y las mediciones se hacen con el equipo en servicio y bajo carga, y el megóhmetro solo después de parar, bloquear y verificar. Anota cada lectura con fecha, hora, carga y temperatura ambiente; si dentro de seis meses el problema reaparece, esa hoja te ahorra la mitad del trabajo. Y recuerda que un térmico no «falla» por dispararse: es el aparato de la instalación que más veces acierta.
+
+## Etapa 1: corrientes y tensiones
+
+Con el motor en su carga normal, el técnico mide con la pinza (M2-L03) una fase a la vez, a la salida del térmico, y las tensiones entre fases en los bornes del motor:
+
+<Tabla titulo="Mediciones con -M1 en marcha">
+
+| Fase | Corriente | Tensión entre fases |
+|---|---|---|
+| L1 | 17,5 A | L1-L2: 470 V |
+| L2 | 19,0 A | L2-L3: 478 V |
+| L3 | 23,5 A | L3-L1: 492 V |
+
+</Tabla>
+
+<Ejercicio id="EJ-CI04-001" dificultad={2} tipo="diagnostico" respuesta={{valor:119.9, unidad:'%', tolerancia:{rel:0.01}, decimales:1}} verificar={{expr:'23.5/19.6*100'}}>
+<Enunciado>
+
+1. ¿Qué porcentaje de la corriente de placa lleva la fase más cargada?
+2. ¿Por qué dispara el térmico si el motor «solo» toma 20 % más que su placa?
+3. ¿Es correcto subir el dial hasta 24,5 A?
+
+Escribe el porcentaje del punto 1.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1.** $23{,}5 / 19{,}6 \cdot 100 = 119{,}9\ \%$. La fase L3 pasa de la placa casi 20 %.
+
+**Paso 2.** El relé térmico es de tres elementos bimetálicos, uno por fase: el de L3 se calienta más que los otros y, tras un tiempo, abre el contacto 95-96. Con el dial en la placa, está haciendo su trabajo: detecta un motor que se calienta de más.
+
+**Paso 3.** Aunque el tope del CEN es 125 % de la placa (24,5 A) con factor de servicio 1,15 <Norma ref="CEN, Sección 430.32(A)(1)" />, subir el dial no repara nada: el devanado seguiría recibiendo esa corriente de más. Taparías el síntoma y reducirías la vida del motor.
+
+<Revision id="ci-04-r02" tipo="normativa" severidad="media" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Tope de 125 % tomado de NEC 2005/2008; confirmar contra el texto del CEN 2009.">
+El tope de 125 % aplica con factor de servicio de 1,15 o más; con otro motor sería 115 %.
+</Revision>
+
+</Solucion>
+</Ejercicio>
+
+## Etapa 2: el desbalance
+
+Las tres corrientes y las tres tensiones no son iguales. Con las fórmulas de M2-L03 (NEMA MG 1, referencia internacional usada en la industria venezolana):
+
+<Ejercicio id="EJ-CI04-002" dificultad={2} tipo="calculo" respuesta={{valor:2.5, unidad:'%', tolerancia:{rel:0.02}, decimales:1}} verificar={{expr:'(492-480)/480*100'}}>
+<Enunciado>
+
+1. Calcula el desbalance de tensión.
+2. Calcula el desbalance de corriente. ¿Cuántas veces mayor es?
+3. ¿Cuántos HP puede dar el motor sin recalentarse con ese desbalance?
+
+Escribe el desbalance de tensión.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1.** Promedio: $(470 + 478 + 492)/3 = 480\ \text{V}$. Mayor desviación: $492 - 480 = 12\ \text{V}$. $D_V = 100 \cdot 12/480 = 2{,}5\ \%$.
+
+**Paso 2.** Promedio de corrientes: $(17{,}5 + 19 + 23{,}5)/3 = 20\ \text{A}$. Mayor desviación: $3{,}5\ \text{A}$. $D_I = 100 \cdot 3{,}5/20 = 17{,}5\ \%$, siete veces el de tensión: dentro de la relación de 6 a 10 veces que vimos en la lección.
+
+**Paso 3.** El factor de reducción con 2,5 % es <ValorTabla tabla="nema-mg1-desbalance" fila="2.5" columna="factor" />. $15 \cdot 0{,}92 = 13{,}8\ \text{HP}$. La bomba pide casi 15 HP: se recalienta.
+
+<Revision id="ci-04-r03" tipo="tabla" severidad="media" ref="NEMA MG 1, 14.36" confianza="media" estado="pendiente" motivo="Factor de reducción leído de una reproducción de la curva de NEMA MG 1 (tabla sin verificar).">
+La reducción del factor 0,92 es una lectura de la curva de la norma; cotéjala con su texto.
+</Revision>
+
+Compruébalo con la calculadora:
+
+<Herramienta tipo="calculadora" id="desbalance-de-tension">Escribe 470, 478 y 492 V, 15 HP y las corrientes 17,5, 19 y 23,5 A. Debes obtener 2,5 % de desbalance de tensión y 17,5 % de corriente.</Herramienta>
+
+</Solucion>
+</Ejercicio>
+
+Un desbalance de 2,5 % no viene del motor ni de la bomba: viene de la alimentación. Hay que saber de qué lado está.
+
+<Ejercicio id="EJ-CI04-003" dificultad={2} tipo="diagnostico">
+<Enunciado>
+
+Un técnico, con el motor bloqueado, rota los conductores de alimentación en los bornes del motor: lo que iba a T1 va a T2, lo de T2 a T3 y lo de T3 a T1 (la secuencia no cambia). Al arrancar, la corriente más alta aparece ahora en T1, donde conecta la línea L3.
+
+1. ¿Qué indica que la corriente alta «siguió» a la línea L3?
+2. ¿Dónde puede estar la causa?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1.** Si el problema estuviera en el motor (un devanado distinto), la corriente alta se quedaría en el mismo borne. Como se movió con la línea L3, la causa viene de la alimentación.
+
+**Paso 2.** Aguas arriba de los bornes: conexiones flojas, contactos del contactor, térmico, desconectador o red. Se mide la tensión en cada punto hasta encontrar dónde se pierde, o se busca el punto caliente con termografía.
+
+</Solucion>
+</Ejercicio>
+
+## Etapa 3: termografía bajo carga
+
+Para buscar el punto caliente hay que ver el tablero **con carga**, antes de apagar: el calor depende de la corriente (M2-L07). Con el tablero abierto por personal calificado y con EPP, la cámara muestra (ε = 0,95 sobre el aislamiento, ambiente 33 °C):
+
+<Tabla titulo="Termograma del contactor -K1 (terminales de carga)">
+
+| Terminal | Temperatura |
+|---|---|
+| T1 (L1) | 118 °C |
+| T2 (L2) | 61 °C |
+| T3 (L3) | 63 °C |
+
+</Tabla>
+
+<Ejercicio id="EJ-CI04-004" dificultad={2} tipo="consulta-normativa" respuesta={{valor:57, unidad:'°C', tolerancia:{abs:0.5}}} verificar={{expr:'118-61'}}>
+<Enunciado>
+
+1. ¿Cuál es el ΔT del terminal más caliente respecto de la más fría de las otras dos?
+2. ¿Qué acción pide el criterio de NETA?
+3. ¿Qué relación tiene este terminal con las corrientes del problema?
+
+Escribe el ΔT del punto 1.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1.** $118 - 61 = 57\ \text{°C}$ (y 85 °C sobre el ambiente).
+
+**Paso 2.** Entre componentes similares, más de 15 °C: <ValorTabla tabla="neta-termografia" fila="entre-componentes >15" columna="accion" />. Sobre el ambiente, más de 40 °C: <ValorTabla tabla="neta-termografia" fila="sobre-ambiente >40" columna="accion" />.
+
+<Revision id="ci-04-r04" tipo="tabla" severidad="media" ref="ANSI/NETA MTS, Tabla 100.18" confianza="media" estado="pendiente" motivo="Criterios de NETA transcritos de fuentes secundarias (tabla sin verificar); la planta puede tener los suyos.">
+Los criterios de severidad de NETA son una referencia internacional; la planta puede fijar sus propios límites.
+</Revision>
+
+**Paso 3.** El terminal caliente es el de L1, la fase con **menos** corriente (17,5 A) y la **menor** tensión (470 V): una conexión con resistencia alta calienta (potencia $I^2 R$) y hace caer la tensión de esa fase. Por ejemplo, con 17,5 A y 0,25 Ω de resistencia de contacto, la potencia es $17{,}5^2 \cdot 0{,}25 = 76{,}6\ \text{W}$ en un punto del tamaño de un tornillo, y la caída es de unos 4,4 V.
+
+</Solucion>
+</Ejercicio>
+
+## Etapa 4: el aislamiento del motor
+
+Falta descartar el motor. Después de abrir el desconectador, bloquearlo, etiquetarlo y verificar la ausencia de tensión (M6-L04), se desconecta el motor del cable y se prueba con megóhmetro a 500 V c.c. <Revision id="ci-04-r05" tipo="tabla" severidad="alta" ref="IEEE 43-2013, Tabla 1" confianza="media" estado="pendiente" motivo="Tabla ieee-43-aislamiento reconstruida de fuentes secundarias; falta cotejar con IEEE 43-2013.">Para devanados de menos de 1000 V, IEEE 43 usa <ValorTabla tabla="ieee-43-aislamiento" fila="tp-menor-1000" columna="valor" /> V c.c.</Revision> Con el devanado a 48 °C: lectura a 1 minuto, 180 MΩ; a 10 minutos, 410 MΩ.
+
+<Ejercicio id="EJ-CI04-005" dificultad={3} tipo="calculo" respuesta={{valor:2.28, unidad:'', tolerancia:{rel:0.02}, decimales:2}} verificar={{expr:'410/180'}}>
+<Enunciado>
+
+1. Calcula el índice de polarización (IP).
+2. Corrige la lectura de 1 minuto a 40 °C.
+3. ¿Aprueba el motor? ¿Qué descartas?
+
+Escribe el IP.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1.** $IP = 410/180 = 2{,}28$.
+
+**Paso 2.** $K_T = 0{,}5^{(40-48)/10} = 1{,}74$ y $R_{40} = 1{,}74 \cdot 180 = 313\ \text{M}\Omega$.
+
+**Paso 3.** El mínimo de IEEE 43 para devanados de baja tensión es <ValorTabla tabla="ieee-43-aislamiento" fila="ir-aleatorio-bt" columna="valor" /> MΩ y el IP mínimo de la clase F es <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-f" columna="valor" />. Las dos cifras se cumplen con holgura: el aislamiento está seco y limpio. Se descarta una falla del devanado como causa. Si el IP hubiera salido menor que 2, la humedad habría sido otra línea de investigación.
+
+<Revision id="ci-04-r06" tipo="tabla" severidad="alta" ref="IEEE 43-2013, Tablas 3 y 4" confianza="media" estado="pendiente" motivo="Mínimos de IR e IP transcritos de fuentes secundarias; la regla de la mitad por cada 10 °C es aproximada.">
+Los mínimos y la corrección por temperatura son valores aproximados de una tabla sin verificar.
+</Revision>
+
+</Solucion>
+</Ejercicio>
+
+## Etapa 5: causa raíz y corrección
+
+Con las evidencias, completa los porqués:
+
+<Ejercicio id="EJ-CI04-006" dificultad={3} tipo="escenario">
+<Enunciado>
+
+1. Ordena la cadena de causas desde el síntoma hasta el origen.
+2. ¿Qué haces con el dial de -F2?
+3. Describe la reparación y cómo compruebas que funcionó.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1.** El térmico dispara porque L3 lleva 120 % de la placa; eso ocurre por el desbalance de corriente de 17,5 %; este viene del desbalance de tensión de 2,5 %; que a su vez se debe a una caída de tensión en la fase L1, causada por una resistencia alta en el terminal T1 del contactor -K1 (118 °C). La causa raíz es el contacto o la conexión deteriorados, no el motor.
+
+**Paso 2.** Lo dejas en 19,6 A, la placa: el térmico protegió al motor y no se toca.
+
+**Paso 3.** Con -K1 desenergizado, bloqueado y etiquetado, se revisa el terminal T1: el tornillo flojo o el contacto picado. Se limpia o se sustituye el contactor, según su estado, y se aprieta con el torque que indica el fabricante.
+
+<Revision id="ci-04-r07" tipo="fabricante" severidad="alta" confianza="media" estado="pendiente" motivo="El torque y la vida de los contactos dependen del fabricante; no se da un valor.">
+El torque de apriete y el criterio de cambio del contactor los fija el fabricante: consulta su hoja técnica.
+</Revision>
+
+Para comprobarlo, vuelve a medir con carga: el desbalance debe quedar por debajo de 1 %, las tres corrientes cercanas a la media y el terminal sin diferencia importante de temperatura con los otros dos. Para que no se repita, se incluye -K1 en la ronda termográfica periódica (M2-L07) y se anota la corriente de cada fase.
+
+</Solucion>
+</Ejercicio>
+
+## Qué debes llevarte
+
+<Resumen>
+
+- Un térmico que dispara casi siempre te está avisando de algo: busca la causa antes de tocar el dial.
+- Mide las tres corrientes y las tres tensiones: un desbalance pequeño de tensión produce uno grande de corriente.
+- Rotar los conductores del motor te dice si el problema está en el motor o aguas arriba.
+- La termografía bajo carga encuentra la conexión mala; el megóhmetro, con el equipo bloqueado, descarta el aislamiento.
+- La corrección se verifica volviendo a medir y se previene con inspección periódica.
+
+</Resumen>

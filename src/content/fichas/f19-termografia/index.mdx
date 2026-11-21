@@ -1,7 +1,94 @@
 ---
 codigo: F19
-titulo: "Termografía"
-modulo: general
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Termografía: criterios de ΔT"
+descripcion: "Tabla de acciones según el ΔT (NETA), ajustes de la cámara, condiciones de carga, patrones de calentamiento y lista de campo para una inspección infrarroja."
+modulo: medicion
+lecciones: [M2-L07]
+paginas: 1
+orientacion: vertical
+estado: generado
+actualizado: 2026-11-21
 ---
+
+## Se evalúa el ΔT, no la temperatura
+
+Dos comparaciones, que no son intercambiables: entre componentes similares con carga similar (la más confiable, p. ej. la misma conexión en L1, L2 y L3) y sobre el aire ambiente (cuando no hay con qué comparar).
+
+<Revision id="f19-r01" tipo="tabla" severidad="alta" ref="ANSI/NETA MTS, Tabla 100.18" confianza="media" estado="pendiente" motivo="Valores tomados de src/data/tablas/neta-termografia.json, transcrita de fuentes secundarias; falta cotejar con el texto de NETA. Referencia internacional, no es parte del CEN.">
+<Tabla titulo="Acción sugerida según el ΔT" fuente="ANSI/NETA MTS, Tabla 100.18; traducción propia">
+| ΔT entre componentes | ΔT sobre el ambiente | Acción sugerida |
+|---|---|---|
+| <ValorTabla tabla="neta-termografia" fila="entre-componentes 1–3" columna="delta_t" /> | <ValorTabla tabla="neta-termografia" fila="sobre-ambiente 1–10" columna="delta_t" /> | <ValorTabla tabla="neta-termografia" fila="entre-componentes 1–3" columna="accion" /> |
+| <ValorTabla tabla="neta-termografia" fila="entre-componentes 4–15" columna="delta_t" /> | <ValorTabla tabla="neta-termografia" fila="sobre-ambiente 11–20" columna="delta_t" /> | <ValorTabla tabla="neta-termografia" fila="entre-componentes 4–15" columna="accion" /> |
+| No aplica | <ValorTabla tabla="neta-termografia" fila="sobre-ambiente 21–40" columna="delta_t" /> | <ValorTabla tabla="neta-termografia" fila="sobre-ambiente 21–40" columna="accion" /> |
+| <ValorTabla tabla="neta-termografia" fila="entre-componentes >15" columna="delta_t" /> | <ValorTabla tabla="neta-termografia" fila="sobre-ambiente >40" columna="delta_t" /> | <ValorTabla tabla="neta-termografia" fila="entre-componentes >15" columna="accion" /> |
+</Tabla>
+NETA no fija plazos ni prioridades: los define cada planta. Si las dos comparaciones dan acciones distintas, actúa según la más severa. Además, ningún punto debe pasar la temperatura nominal del terminal ni la del aislamiento del conductor.
+</Revision>
+
+## Ajustes y condiciones de la medición
+
+<Tabla titulo="Qué hacer antes de disparar la cámara">
+| Dato | Cómo |
+|---|---|
+| Emisividad ε | Mide sobre aislamiento, pintura o cinta de vinilo (ε entre 0,9 y 0,95), no sobre metal pulido (ε de 0,1 o menos) |
+| Temperatura reflejada | Papel de aluminio arrugado y estirado, con ε = 1,0, fuera del tablero |
+| Carga | La mayor posible y no menos de 40 % de la nominal; anota la corriente de cada fase con pinza |
+| Aire ambiente | Termómetro junto al equipo |
+| Vidrio o acrílico | La cámara no lo atraviesa; con ventana infrarroja, configura su transmisión según el fabricante |
+</Tabla>
+
+<Revision id="f19-r02" tipo="tabla" severidad="media" ref="Tablas de emisividad de fabricantes de cámaras" confianza="media" estado="pendiente" motivo="Valores típicos que cambian con el acabado, la suciedad, el ángulo y la banda de la cámara.">
+Si un punto caliente se mueve cuando tú te mueves, es un reflejo: cambia el ángulo.
+</Revision>
+
+<Revision id="f19-r03" tipo="normativa" severidad="media" ref="NFPA 70B, inspección termográfica" confianza="media" estado="pendiente" motivo="Carga mínima de 40 % recordada de la NFPA 70B (2016 a 2023); confirmar apartado en la edición vigente.">
+La NFPA 70B, referencia internacional de mantenimiento, recomienda inspeccionar con la mayor carga posible y no menos de 40 % de la nominal.
+</Revision>
+
+<Formula nombre="ΔT a otra carga (aproximación)" variables={[{s:'\\Delta T_2', d:'ΔT estimado', u:'°C'}, {s:'\\Delta T_1', d:'ΔT medido', u:'°C'}, {s:'I_1', d:'corriente durante la medición', u:'A'}, {s:'I_2', d:'corriente de la carga a estimar', u:'A'}]}>
+
+$$
+\Delta T_2 \approx \Delta T_1 \cdot \left( \frac{I_2}{I_1} \right)^2
+$$
+
+</Formula>
+
+## Leer el patrón
+
+<Tabla titulo="Patrón de calor → sospecha">
+| Patrón | Sospecha |
+|---|---|
+| Calor en el borne que baja por su cable | Conexión floja, sucia u oxidada |
+| Las tres fases tibias de punta a punta | Sobrecarga: compara con la ampacidad |
+| Una fase más fría que las otras | Fusible fundido o contacto abierto |
+| Cojinete más caliente que motores iguales | Lubricación o alineación |
+| Toda la carcasa caliente | Sobrecarga, ventilación obstruida o desbalance |
+</Tabla>
+
+<EjemploResuelto titulo="Terminales de salida de -Q3 a 480 V" verificar={[{expr:'67-41', esperado:26}, {expr:'67-33', esperado:34}, {expr:'22/34*100', esperado:64.7}]}>
+  <Datos>Pinza: L1 21 A, L2 22 A, L3 20 A (placa 34 A) · temperaturas: L1 41 °C, L2 67 °C, L3 40 °C · aire 33 °C.</Datos>
+  <Paso n="1" titulo="Carga y ΔT">Carga $22 / 34 = 64{,}7\ \%$. Entre fases: $67 - 41 = 26\ ^\circ\text{C}$. Sobre el aire: $67 - 33 = 34\ ^\circ\text{C}$. <Porque>Las corrientes son parecidas: puedes comparar fase con fase.</Porque></Paso>
+  <Resultado>26 °C entre fases (mayor que 15 °C) y 34 °C sobre el ambiente (rango de 21 a 40 °C): manda la más severa, reparar de inmediato.</Resultado>
+  <Comprobacion>L1 y L3 difieren 1 °C con corrientes parecidas: la referencia es buena ✓. Solo L2 calienta, y desde el borne: es la conexión, no una sobrecarga.</Comprobacion>
+</EjemploResuelto>
+
+## Lista de campo
+
+- [ ] Unifilar, ruta de equipos, permisos, EPP y hora de mayor carga.
+- [ ] Emisividad y temperatura reflejada configuradas.
+- [ ] Por punto: termograma y foto visible, equipo, fase, borne, corriente y aire.
+- [ ] ΔT calculado y clasificado con la columna correcta; informe con acción.
+- [ ] Reparación con equipo sin tensión y bloqueado; nueva inspección con carga.
+
+<Revision id="f19-r04" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), Artículo 130" confianza="media" estado="pendiente" motivo="Resumen de los requisitos de la NFPA 70E 2024 para abrir tableros energizados; cotejar con la edición 2027 y con el procedimiento de la planta.">
+<Seguridad nivel="peligro" titulo="Arco eléctrico al abrir tableros">
+Abrir puertas o quitar tapas de un tablero con tensión lo hace solo personal calificado, con evaluación de riesgos, EPP para arco y permiso de la planta. Inspecciona por ventanas infrarrojas o con las puertas cerradas. La cámara no detecta tensión: un componente frío puede estar energizado. Un hallazgo nunca se reaprieta con tensión.
+</Seguridad>
+</Revision>
+
+<ErroresComunes>
+- **Medir con poca carga** → el calor crece con $I^2$ y el defecto se esconde.
+- **Leer el ΔT por el color de la imagen** → lee el valor del punto, en la columna que corresponde.
+- **Confiar en un metal brillante** → la cámara ve el reflejo; mide sobre aislamiento o cinta.
+</ErroresComunes>

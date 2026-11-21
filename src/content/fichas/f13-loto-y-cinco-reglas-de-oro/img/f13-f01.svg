@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 104" role="img" font-family="Barlow, sans-serif">
+<title>Las cinco reglas de oro en orden: desconectar, bloquear y etiquetar, verificar ausencia de tensión, poner a tierra y en cortocircuito, proteger lo cercano</title>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="2" y="2" width="84" height="100" rx="4" stroke="var(--line-2)" stroke-width="1.5"/>
+<rect x="96" y="2" width="84" height="100" rx="4" stroke="var(--line-2)" stroke-width="1.5"/>
+<rect x="190" y="2" width="84" height="100" rx="4" stroke="var(--line-2)" stroke-width="1.5"/>
+<rect x="284" y="2" width="84" height="100" rx="4" stroke="var(--line-2)" stroke-width="1.5"/>
+<rect x="378" y="2" width="80" height="100" rx="4" stroke="var(--line-2)" stroke-width="1.5"/>
+<!-- 1 seccionador abierto -->
+<path d="M16 50 H34 M34 50 L56 28 M60 50 H74"/>
+<!-- 2 candado -->
+<rect x="124" y="36" width="26" height="22" rx="3"/>
+<path d="M130 36 V30 a7 7 0 0 1 14 0 V36"/>
+<!-- 3 probador 0 V -->
+<rect x="206" y="26" width="52" height="26" rx="3"/>
+<path d="M216 52 V62 M248 52 V62"/>
+<!-- 4 tierra -->
+<path d="M326 24 V42 M308 42 H344 M314 49 H338 M320 56 H332"/>
+<!-- 5 barrera -->
+<path d="M396 60 V28 M440 60 V28 M394 36 H442 M394 48 H442"/>
+</g>
+<g font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="var(--fg)" text-anchor="middle">
+<text x="232" y="45">0 V</text>
+</g>
+<g fill="var(--fg)"><circle cx="34" cy="50" r="2.6"/><circle cx="60" cy="50" r="2.6"/></g>
+<g font-size="12" font-weight="700" fill="var(--fg)" text-anchor="middle">
+<circle cx="14" cy="14" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+<circle cx="108" cy="14" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+<circle cx="202" cy="14" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+<circle cx="296" cy="14" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+<circle cx="390" cy="14" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="14" y="18">1</text><text x="108" y="18">2</text><text x="202" y="18">3</text><text x="296" y="18">4</text><text x="390" y="18">5</text>
+</g>
+<g font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">
+<text x="44" y="82">Desconectar</text>
+<text x="138" y="82">Bloquear</text><text x="138" y="95">y etiquetar</text>
+<text x="232" y="82">Verificar sin</text><text x="232" y="95">tensión</text>
+<text x="326" y="82">Tierra y</text><text x="326" y="95">cortocircuito</text>
+<text x="418" y="82">Proteger</text><text x="418" y="95">lo cercano</text>
+</g>
+</svg>

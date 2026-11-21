@@ -1,7 +1,76 @@
 ---
 codigo: F15
 titulo: "Emergencia por choque eléctrico"
-modulo: general
-estado: borrador
-actualizado: 2026-11-18
+descripcion: "Qué hacer en los primeros minutos tras un choque eléctrico: rescate sin segunda víctima, llamada al 911, RCP y DEA, quemaduras, extintor para fuego con tensión y reporte."
+modulo: seguridad
+lecciones: [M6-L09, M6-L01, M6-L02]
+paginas: 1
+orientacion: vertical
+estado: generado
+actualizado: 2026-11-21
 ---
+
+<Seguridad nivel="peligro" titulo="Nunca toques ni arrastres a la víctima con tensión">
+<Revision id="f15-r01" tipo="seguridad" severidad="alta" ref="Procedimiento de rescate ante contacto eléctrico" confianza="media" estado="pendiente" motivo="Procedimiento de rescate; debe coincidir con m6-l09-r01 y m6-l09-r10. Cotejar con una guía reconocida de primeros auxilios por electrocución y con el procedimiento de la empresa.">
+Una víctima en contacto con un conductor energizado puede pasarte la corriente. No uses las manos, una barra metálica, un cable ni un trapo húmedo, y no arrojes agua. Si dudas de la tensión, trata la instalación como energizada. Tu seguridad va primero.
+</Revision>
+</Seguridad>
+
+<Figura src="./img/f15-f01.svg" alt="Cinco pasos en orden: asegurar la escena, cortar la energía, llamar al 911, evaluar a la víctima y dar RCP con DEA si no responde ni respira con normalidad." pie="Secuencia de rescate (M6-L09). La energía se corta antes de tocar a la víctima." />
+
+## Secuencia de rescate
+
+<Revision id="f15-r02" tipo="seguridad" severidad="alta" ref="Procedimiento de rescate ante contacto eléctrico" confianza="media" estado="pendiente" motivo="Secuencia de rescate y uso del gancho aislante; debe coincidir con m6-l09-r01 y m6-l09-r02. Confirmar la tensión máxima y las condiciones con el procedimiento del empleador.">
+<Pasos>
+1. **Asegura la escena.** Mira antes de acercarte: cable caído, piso mojado, humo o chispas. Si no puedes asegurarla, aléjate, avisa y espera a quien sí pueda.
+2. **Corta la energía** en el punto más cercano y accesible (interruptor, seccionador, tablero o toma). Solo entonces toca a la víctima.
+3. **Pide que llamen al 911** y que traigan el DEA, si hay.
+4. **Evalúa:** ¿responde? ¿respira con normalidad?
+5. **Si no responde y no respira con normalidad:** RCP y DEA.
+</Pasos>
+
+Si no puedes cortar la energía y la tensión es **baja**, una persona calificada puede apartarla con un gancho aislante dentro de su fecha de prueba y con las manos secas; en su defecto, un elemento seco y no conductor, sin tocar a la víctima. En **alta tensión** no te acerques: llama a la compañía eléctrica. Un cable caído puede energizar el suelo (tensión de paso).
+</Revision>
+
+## Llamada y RCP
+
+<Revision id="f15-r03" tipo="dato-local" severidad="alta" ref="VEN 911; Cruz Roja Venezolana" confianza="media" estado="pendiente" motivo="Confirmar el número 911, su cobertura por estado y los teléfonos locales; no se inventan números propios. Debe coincidir con m6-l09-r09.">
+**Emergencias: 911 (VEN 911)**; su cobertura varía según la zona. Anota aquí los locales: Bomberos ______________ · Protección civil ______________ · Centro de salud ______________
+</Revision>
+
+<Revision id="f15-r04" tipo="medico" severidad="alta" ref="Guías de reanimación (AHA / ERC)" confianza="media" estado="pendiente" motivo="Cotejar con las guías vigentes de reanimación y con el curso certificado: frecuencia, relación compresiones-ventilaciones y uso del DEA. Debe coincidir con m6-l09-r03 y m6-l09-r04.">
+- **RCP:** comprime el centro del pecho fuerte y rápido, de 100 a 120 compresiones por minuto, y deja que el pecho suba entre una y otra. Sin entrenamiento, solo compresiones; con entrenamiento, 30 compresiones y 2 ventilaciones.
+- **DEA:** enciéndelo al llegar y sigue sus indicaciones de voz. Parches en el pecho desnudo y seco; nadie toca a la víctima durante el análisis y la descarga. No dejes las compresiones para buscarlo: pide que lo traigan.
+- **Aprende la técnica** en un curso certificado (por ejemplo, con la Cruz Roja Venezolana): esta ficha da el orden, no el entrenamiento.
+</Revision>
+
+## Después del choque
+
+<Revision id="f15-r05" tipo="medico" severidad="alta" ref="Atención básica de quemaduras eléctricas; evaluación médica" confianza="media" estado="pendiente" motivo="Conducta ante quemaduras y evaluación médica obligatoria; verificar con una guía de primeros auxilios. Debe coincidir con m6-l09-r05 y m6-l09-r06.">
+- **Toda persona que recibió un choque** debe ser evaluada por un médico, aunque se sienta bien: el ritmo del corazón puede alterarse horas después.
+- **Quemaduras:** pueden verse leves y ser graves por dentro. Con la víctima sin tensión, cubre con un apósito limpio y seco. No apliques cremas ni remedios caseros, no revientes ampollas, no retires la ropa pegada y quita anillos y relojes antes de que se hinche.
+- **No muevas** a quien cayó o fue lanzado por un arco, salvo peligro inmediato: puede tener lesión de columna.
+</Revision>
+
+## Fuego con tensión: extintor
+
+<Revision id="f15-r06" tipo="normativa" severidad="media" ref="NFPA 10; COVENIN 1040" confianza="baja" estado="pendiente" motivo="Clasificación de fuegos y agentes para equipo con tensión; confirmar la clasificación usada en Venezuela, el número y la vigencia de COVENIN 1040. Debe coincidir con m6-l09-r07.">
+<Tabla titulo="Agente para un fuego en equipo con tensión (clase C)">
+
+| Agente | ¿Con tensión? | Ojo |
+|---|---|---|
+| CO₂ | Sí | Sin residuo; en cuarto cerrado desplaza el oxígeno. |
+| Polvo químico seco (PQS) | Sí | Apaga rápido; su polvo daña tableros y electrónica. |
+| Agua | **No** | Conduce la corriente: riesgo de choque. |
+| Espuma acuosa | **No** | Conduce la corriente: riesgo de choque. |
+
+</Tabla>
+</Revision>
+
+Lo primero, si es seguro, es cortar la energía. El extintor sirve solo para un conato: colócate entre el fuego y tu salida, jala el pasador, apunta a la base, aprieta y barre. Si el humo te rodea, el fuego crece o se acaba la carga, sal, cierra la puerta y avisa a los bomberos. Tras usarlo, hazlo revisar y recargar.
+
+## Después de la emergencia
+
+<Revision id="f15-r07" tipo="legal" severidad="media" ref="LOPCYMAT; NT-04-2023" confianza="media" estado="pendiente" motivo="Obligación de declarar el accidente ante el INPSASEL y de investigar sus causas, como en M6-L02 y m6-l09; confirmar los artículos exactos antes de citarlos.">
+☐ Mantén la energía cortada hasta que alguien autorizado decida reenergizar. ☐ Protege la escena y no muevas equipos. ☐ Anota hora, equipo y testigos. ☐ Declara el accidente ante el INPSASEL y analiza la causa.
+</Revision>

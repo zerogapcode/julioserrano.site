@@ -8,4 +8,8 @@
 - W5b pendiente: glosario (504 semilla + terminos-propuestos), fichas F01–F20, casos CI-01..04, modulo.mdx ×6
 - Plataforma pendiente: campo revision por pregunta de quiz; tablas 310.13 y 314.16(B)
 - PLATAFORMA/HERRAMIENTAS: unificar -K3 en plantilla DSL estrella-triangulo, SIM-04 y C07 (ver dudas M5-L06); unificar finales de carrera -S4/-S5 vs -B3/-B4 (ejercicios serie B)
-- GLOSARIO: 504 definiciones completas; pendiente cosechar terminos-propuestos.yaml
+- GLOSARIO: 680 entradas completas (504 + 176 propuestas). MÓDULOS: 6 páginas de módulo hechas.
+- CASOS: CI-01..CI-04 hechos; en curso: fichas F01–F20 (4 agentes), módulos+términos (1 agente), fix de código (1 agente)
+- FICHAS: F16–F20 hechas; PENDIENTE: build + PDFs de fichas; añadir F20 a M6-L07
+- CÓDIGO: astro check 0 errores; build 585 páginas; qa:html/enlaces/katex/peso en verde (cambios: <section> en Onda/Fasores/TrianguloPotencias/CurvaDisparo/CajaBornes y calculadoras; ids únicos por serie con rehype-ids-serie.ts; calculadoras sin CSS de simuladores vía mdx/sin-simulador.ts).
+- PENDIENTE código: vitest falla 1 test (tests/contenido/consistencia.test.ts): sinónimo «electrodos auxiliares» duplicado en electrodo-auxiliar.md y pica-de-prueba.md (probable obra del agente de términos nuevos en curso). Gaceta Oficial: https falla (SSL), se deja http.
