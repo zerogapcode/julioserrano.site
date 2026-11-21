@@ -27,7 +27,7 @@ preguntas:
     tipo: opcion-unica
     enunciado: "Un ayudante no calificado debe entrar en la frontera de aproximación limitada de un tablero energizado. ¿Qué condición se exige?"
     opciones:
-      - { texto: "Que lo acompañe una persona calificada.", correcta: true, retro: "Correcto: dentro de la limitada una persona no calificada solo puede estar acompañada por una calificada." }
+      - { texto: "Que lo acompañe una persona calificada.", correcta: true, retro: "Correcto: dentro de la limitada una persona no calificada solo puede entrar advertida y acompañada de forma continua por una calificada." }
       - { texto: "Que use guantes de goma y entre rápido.", retro: "Los guantes no sustituyen la calificación ni el acompañamiento." }
       - { texto: "Nada: la limitada es zona libre.", retro: "No: la limitada restringe el acceso a personas no calificadas." }
       - { texto: "Que se acerque hasta la frontera restringida.", retro: "La restringida es aún más cercana y solo es para personas calificadas." }
@@ -51,8 +51,8 @@ preguntas:
     enunciado: "Parar la línea de producción es caro, y eso basta para justificar un trabajo energizado."
     respuesta: false
     retroVerdadero: "No: el costo o la prisa no justifican trabajar energizado."
-    retroFalso: "Correcto: la justificación exige riesgo mayor al desenergizar, inviabilidad o menos de 50 V; el costo no cuenta."
-    explicacion: "NFPA 70E reconoce la justificación por riesgo adicional, inviabilidad o tensión menor que 50 V. La conveniencia económica no es una justificación."
+    retroFalso: "Correcto: la justificación exige riesgo mayor al desenergizar, inviabilidad o menos de 50 V sin mayor exposición a quemadura o arco; el costo no cuenta."
+    explicacion: "NFPA 70E reconoce la justificación por riesgo adicional, inviabilidad o tensión menor que 50 V sin mayor exposición a quemadura o arco. La conveniencia económica no es una justificación."
     dificultad: 1
 
   - id: p06
@@ -82,7 +82,7 @@ preguntas:
     repasoDe: M6-L05
     enunciado: "El estudio da 6,2 cal/cm² en un tablero. ¿Qué ropa con clasificación de arco es aceptable?"
     opciones:
-      - { texto: "Clasificación de arco de 8 cal/cm², igual o mayor que 6,2.", correcta: true, retro: "Correcto: la clasificación debe igualar o superar la energía incidente." }
+      - { texto: "Clasificación de arco de 8 cal/cm².", correcta: true, retro: "Correcto: la clasificación debe igualar o superar la energía incidente." }
       - { texto: "Clasificación de arco de 4 cal/cm².", retro: "4 cal/cm² es menor que 6,2: no alcanza." }
       - { texto: "Algodón de 100 % sin tratamiento.", retro: "Sin clasificación de arco no protege del arco y puede arder." }
       - { texto: "Poliéster grueso.", retro: "El poliéster se funde sobre la piel y no tiene clasificación de arco." }
