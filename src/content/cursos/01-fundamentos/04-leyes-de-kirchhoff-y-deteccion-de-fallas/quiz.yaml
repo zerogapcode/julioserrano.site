@@ -29,9 +29,9 @@ preguntas:
     tipo: opcion-unica
     enunciado: "Pulsas -S2 y el contactor -K1 no cierra. Con -S2 pulsado mides, respecto a N, 120 V en el borne A1 y 120 V en el borne A2 de la bobina. ¿Qué indica?"
     opciones:
-      - { texto: "El retorno de A2 a N está abierto.", correcta: true, retro: "Correcto: la bobina no lleva corriente, así que no tiene caída y A2 queda al mismo potencial que A1. Los 120 V están en el tramo abierto entre A2 y N." }
       - { texto: "La bobina de -K1 está abierta.", retro: "Con la bobina abierta, A2 seguiría unido a N por su cable y marcaría 0 V; los 120 V estarían entre A1 y A2." }
       - { texto: "El pulsador -S2 no cierra.", retro: "Si -S2 no cerrara, A1 marcaría 0 V. Que A1 tenga 120 V prueba que la tensión pasa por -S2." }
+      - { texto: "El retorno de A2 a N está abierto.", correcta: true, retro: "Correcto: la bobina no lleva corriente, así que no tiene caída y A2 queda al mismo potencial que A1. Los 120 V están en el tramo abierto entre A2 y N." }
       - { texto: "Todo está normal: así se mide una bobina energizada.", retro: "Con la bobina funcionando, A2 marca 0 V respecto a N, porque toda la tensión cae en la bobina." }
     explicacion: "Por la segunda ley, los 120 V de la malla tienen que aparecer en algún sitio. Entre A1 y A2 hay 120 V − 120 V = 0 V: la bobina no se lleva nada porque no circula corriente. Lo único que queda entre A2 y N es el conductor de retorno: ahí está la interrupción."
     dificultad: 2
@@ -97,9 +97,9 @@ preguntas:
     repasoDe: M1-L03
     enunciado: "Dos resistencias, de 20 Ω y 40 Ω, están en serie a 120 V. ¿Qué tensión hay en la de 40 Ω?"
     opciones:
-      - { texto: "80 V", correcta: true, retro: "Correcto: I = 120 V / 60 Ω = 2 A y V = 2 A · 40 Ω = 80 V. La resistencia mayor se lleva más tensión." }
       - { texto: "40 V", retro: "40 V es la tensión en la de 20 Ω. En serie, la resistencia mayor se lleva la mayor parte de la tensión." }
       - { texto: "60 V", retro: "La tensión solo se reparte por mitades si las dos resistencias son iguales." }
+      - { texto: "80 V", correcta: true, retro: "Correcto: I = 120 V / 60 Ω = 2 A y V = 2 A · 40 Ω = 80 V. La resistencia mayor se lleva más tensión." }
       - { texto: "120 V", retro: "Así sería si estuvieran en paralelo. En serie, la tensión de la fuente se reparte entre las dos." }
     explicacion: "Divisor de tensión: V₂ = V · R₂ / (R₁ + R₂) = 120 V · 40 Ω / 60 Ω = 80 V. Comprueba con la segunda ley de Kirchhoff: 40 V + 80 V = 120 V."
     dificultad: 1

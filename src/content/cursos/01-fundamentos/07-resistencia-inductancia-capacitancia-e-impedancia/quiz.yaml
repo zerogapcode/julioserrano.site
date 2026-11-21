@@ -43,9 +43,9 @@ preguntas:
     tipo: opcion-unica
     enunciado: "En la misma bobina (R = 24 Ω y XL = 32 Ω en serie), ¿cuál es el desfase entre la tensión y la corriente?"
     opciones:
-      - { texto: "53,1°, con la corriente atrasada.", correcta: true, retro: "Correcto: φ = arctan(32/24) = 53,1°. Es una carga inductiva, así que la corriente se atrasa." }
-      - { texto: "53,1°, con la corriente adelantada.", retro: "El ángulo está bien, pero el sentido no: con reactancia inductiva la corriente se atrasa. Se adelanta en una carga capacitiva." }
       - { texto: "36,9°, con la corriente atrasada.", retro: "Calculaste arctan(R/X). El desfase es arctan(X/R): el ángulo entre R y Z en el triángulo de impedancias." }
+      - { texto: "53,1°, con la corriente adelantada.", retro: "El ángulo está bien, pero el sentido no: con reactancia inductiva la corriente se atrasa. Se adelanta en una carga capacitiva." }
+      - { texto: "53,1°, con la corriente atrasada.", correcta: true, retro: "Correcto: φ = arctan(32/24) = 53,1°. Es una carga inductiva, así que la corriente se atrasa." }
       - { texto: "90°, con la corriente atrasada.", retro: "Eso pasaría en una bobina ideal, sin resistencia. Los 24 Ω de resistencia acercan la corriente a la tensión." }
     explicacion: "φ = arctan(XL / R) = arctan(32/24) = 53,1°. También cos φ = R / Z = 24/40 = 0,6. Como la reactancia es inductiva, la corriente va atrasada respecto de la tensión."
     dificultad: 2
@@ -89,8 +89,8 @@ preguntas:
     repasoDe: M1-L05
     enunciado: "¿Qué ley explica que una bobina se oponga a los cambios de la corriente que la recorre?"
     opciones:
-      - { texto: "La ley de Lenz.", correcta: true, retro: "Correcto: la tensión inducida se opone al cambio que la produce. En CA la corriente cambia sin parar, y de ahí sale la reactancia inductiva." }
       - { texto: "La ley de Ohm.", retro: "La ley de Ohm relaciona tensión, corriente y resistencia (o impedancia en CA), pero no explica de dónde sale la oposición de la bobina." }
+      - { texto: "La ley de Lenz.", correcta: true, retro: "Correcto: la tensión inducida se opone al cambio que la produce. En CA la corriente cambia sin parar, y de ahí sale la reactancia inductiva." }
       - { texto: "La primera ley de Kirchhoff.", retro: "Esa ley dice que la corriente que entra a un nodo es igual a la que sale; no trata de bobinas." }
       - { texto: "El efecto Joule.", retro: "El efecto Joule es el calor en una resistencia. Una bobina ideal no se calienta: guarda energía y la devuelve." }
     explicacion: "Por la ley de Faraday, un flujo que cambia induce una tensión; por la ley de Lenz, esa tensión se opone al cambio que la produce. Como en CA la corriente cambia todo el tiempo, la bobina presenta una oposición permanente: la reactancia inductiva, XL = 2π · f · L."

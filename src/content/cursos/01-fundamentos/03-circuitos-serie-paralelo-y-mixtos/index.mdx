@@ -27,12 +27,12 @@ fichas: [F01]
 normas: ["IEC 60617", "IEC 60947-5-1", "IEC 60050-131"]
 seguridadCritica: false
 estado: generado
-actualizado: 2026-11-19
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
 
-En un taller de Barquisimeto, un técnico enchufa una pistola de calor en la misma extensión larga donde ya trabajaba una lámpara incandescente, y la lámpara baja su brillo. En el tablero de al lado, un contactor no cierra porque uno de tres contactos en serie está abierto. Son dos situaciones distintas con una misma explicación: cómo se reparten la tensión y la corriente cuando los elementos van en serie o en paralelo.
+En un taller de Barquisimeto, un técnico enchufa una pistola de calor en la misma extensión larga donde ya trabajaba una lámpara incandescente, y la lámpara baja su brillo. En el tablero de al lado, un contactor no cierra porque uno de tres contactos en serie está abierto. Una misma explicación: cómo se reparten la tensión y la corriente en serie y en paralelo.
 
 ## Antes de empezar
 
@@ -60,7 +60,7 @@ En la figura, tres resistencias de 2 Ω, 4 Ω y 6 Ω están en serie con una fue
 
 <Figura src="./img/m1-l03-f01.svg" alt="Circuito serie: una fuente de 24 V CC alimenta R1 de 2 Ω, R2 de 4 Ω y R3 de 6 Ω, una detrás de otra. La misma corriente de 2 A recorre todo el circuito y las caídas de 4 V, 8 V y 12 V suman los 24 V de la fuente." pie="Circuito serie: la corriente es la misma en todo el circuito y la tensión de la fuente se reparte en proporción a cada resistencia." />
 
-La resistencia mayor se queda con la mayor parte de la tensión. Esa es la idea del divisor de tensión, que te da la caída de una resistencia sin calcular antes la corriente:
+La resistencia mayor se queda con la mayor parte de la tensión. El divisor de tensión da la caída de una resistencia sin calcular antes la corriente:
 
 <Formula nombre="Divisor de tensión" variables={[{s:'V_k', d:'caída de tensión en la resistencia k', u:'V'}, {s:'V', d:'tensión aplicada al grupo en serie', u:'V'}, {s:'R_k', d:'resistencia k', u:'Ω'}, {s:'R_{eq}', d:'resistencia equivalente del grupo en serie', u:'Ω'}]}>
 
@@ -82,7 +82,7 @@ En un circuito paralelo cada carga se conecta directamente a los dos conductores
 - **Cada rama toma su propia corriente**, según su resistencia: $I_k = V / R_k$.
 - **La corriente total es la suma** de las corrientes de las ramas.
 
-Así se conectan las cargas de una vivienda o de un taller. La lámpara, la nevera y el horno microondas reciben cada uno sus 120 V y funcionan por su cuenta: si una lámpara se funde, lo demás sigue trabajando. Pero cada carga que enchufas suma su corriente, y el total pasa por los mismos conductores y el mismo interruptor automático (breaker) del tablero.
+Así se conectan las cargas de una vivienda o de un taller: cada una recibe sus 120 V y, si una lámpara se funde, lo demás sigue trabajando. Pero cada carga suma su corriente, y el total pasa por los mismos conductores y el mismo interruptor automático (breaker) del tablero.
 
 <Formula nombre="Resistencia equivalente en paralelo" variables={[{s:'R_{eq}', d:'resistencia equivalente', u:'Ω'}, {s:'R_1 \\dots R_n', d:'resistencias de las ramas', u:'Ω'}]}>
 
@@ -114,7 +114,7 @@ Si entran 5 A a un paralelo de 60 Ω y 40 Ω, por la de 60 Ω pasan $5\ \text{A}
 
 ## Circuitos mixtos: reducir y volver
 
-Un circuito mixto combina tramos en serie y en paralelo. No necesitas fórmulas nuevas: lo resuelves por partes con las reglas que ya conoces.
+Un circuito mixto combina tramos en serie y en paralelo. No hay fórmulas nuevas: lo resuelves por partes.
 
 1. Busca los grupos que están claramente en serie o en paralelo, empezando por los más internos.
 2. Cambia cada grupo por su resistencia equivalente y vuelve a dibujar el circuito.
@@ -125,9 +125,9 @@ En la figura, $R_1 = 4\ \Omega$ está en serie con el paralelo de $R_2 = 6\ \Ome
 
 <Figura src="./img/m1-l03-f03.svg" alt="Circuito mixto de 24 V: R1 de 4 Ω en serie con el paralelo de R2 de 6 Ω y R3 de 12 Ω. Primero el paralelo se reduce a R23 de 4 Ω; después la serie suma 8 Ω y la corriente total es 3 A. De vuelta: 12 V en R1, 12 V en el paralelo, 2 A por R2 y 1 A por R3." pie="Circuito mixto: se reduce por grupos hasta una sola resistencia y se vuelve al circuito original para hallar cada tensión y cada corriente." />
 
-Cierra siempre con dos comprobaciones: las caídas en serie suman la tensión de la fuente (12 V + 12 V = 24 V) y las corrientes de las ramas suman la que entra al paralelo (2 A + 1 A = 3 A). Son las leyes de Kirchhoff, que verás en la próxima lección.
+Cierra con dos comprobaciones: las caídas en serie suman la tensión de la fuente (12 V + 12 V = 24 V) y las corrientes de las ramas suman la que entra al paralelo (2 A + 1 A = 3 A). Son las leyes de Kirchhoff, de la próxima lección.
 
-Un caso muy común es una extensión, o el conductor de un circuito, que alimenta varias cargas. Sus conductores tienen una resistencia pequeña en serie con el paralelo de las cargas y se quedan con una parte de la tensión. Esa es la caída de tensión, que calcularás en detalle en M3-L05.
+Los conductores de una extensión o de un circuito tienen una resistencia pequeña en serie con el paralelo de las cargas y se quedan con una parte de la tensión: es la caída de tensión, que verás en detalle en M3-L05.
 
 <Comprueba pregunta="En el circuito de la figura se abre R3. ¿Cuál es la nueva corriente total?">Queda $R_1$ en serie con $R_2$: $R_{eq} = 4 + 6 = 10\ \Omega$ e $I = 24\ \text{V} / 10\ \Omega = 2{,}4\ \text{A}$. La corriente baja porque se perdió un camino.</Comprueba>
 
@@ -164,7 +164,7 @@ via: ( S3[13-14] | S4[13-14] ) H4
 
 </Tabla>
 
-Esta regla explica decisiones de diseño que verás en el módulo 5. Los pulsadores de paro van en serie, porque cualquiera de ellos debe poder cortar; las marchas van en paralelo, porque cualquiera debe poder arrancar. Y una bomba de tanque elevado arranca solo si el selector está en «Automático» **y** el flotador pide agua: dos contactos en serie.
+Por eso, en el módulo 5, los pulsadores de paro van en serie (cualquiera debe poder cortar) y las marchas en paralelo (cualquiera debe poder arrancar). Una bomba de tanque elevado arranca solo si el selector está en «Automático» **y** el flotador pide agua: dos contactos en serie.
 
 <Comprueba pregunta="Quieres que una lámpara de aviso encienda si se abre cualquiera de tres puertas. Cada puerta tiene un final de carrera con un contacto que se cierra al abrirla. ¿Conectas los tres contactos en serie o en paralelo?">En paralelo: basta con que se abra una puerta (lógica O) para que haya un camino cerrado hasta la lámpara. En serie, la lámpara solo encendería con las tres puertas abiertas a la vez.</Comprueba>
 

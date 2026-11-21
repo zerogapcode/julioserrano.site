@@ -1,6 +1,6 @@
 ---
 codigo: M2-L02
-titulo: "Multímetro: tensión, corriente, resistencia y continuidad"
+titulo: "Multímetro: tensión, corriente y resistencia"
 descripcion: "Conecta bien el multímetro para medir tensión, corriente, resistencia, continuidad y diodos, evita el cortocircuito del borne A y reconoce las lecturas engañosas."
 nivel: basico
 duracionMin: 35
@@ -27,7 +27,7 @@ fichas: [F12]
 normas: ["IEC 61010-1", "IEC 61010-2-033", "IEC 60050-300"]
 seguridadCritica: true
 estado: generado
-actualizado: 2026-11-19
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -58,9 +58,9 @@ Las tres conexiones básicas:
 
 <Figura src="./img/m2-l02-f01.svg" alt="Tres circuitos con una fuente de 120 V y una carga: el voltímetro conectado entre los extremos de la carga energizada, el amperímetro intercalado en el conductor abierto y el óhmetro sobre la carga con el interruptor abierto y un cable suelto." pie="Tensión en paralelo, corriente en serie y resistencia sin tensión, con el selector y los bornes de cada caso." />
 
-Antes de conectar, revisa la categoría de medición y la tensión nominal del multímetro y de sus puntas: tienen que ser las del punto donde vas a medir (M2-L01).
+Antes de conectar, revisa que la categoría de medición y la tensión nominal del multímetro y de sus puntas sean las del punto que vas a medir (M2-L01).
 
-<Comprueba pregunta="Vas a medir la tensión de un tomacorriente. ¿Dónde van las puntas y en qué posición el selector?">Negra en COM, roja en V Ω y selector en V~. Apoyas las puntas en los dos contactos, en paralelo, sin abrir nada.</Comprueba>
+<Comprueba pregunta="Vas a medir la tensión de un tomacorriente. ¿Dónde van las puntas y en qué posición el selector?">Negra en COM, roja en V Ω y selector en V~, en paralelo y sin abrir nada.</Comprueba>
 
 ## Corriente en serie y el error del borne A
 
@@ -76,11 +76,11 @@ En un tomacorriente de 120 V ese corto puede llegar a cientos de amperios; en un
 
 Tres hábitos te protegen:
 
-- Al terminar de medir corriente, devuelve la punta roja a V Ω de inmediato.
+- Al terminar de medir corriente, devuelve la punta roja a V Ω.
 - Antes de apoyar las puntas, mira a la vez el selector y los bornes. <Revision id="m2-l02-r04" tipo="fabricante" severidad="baja" ref="Manuales de multímetros digitales" confianza="media" estado="pendiente" motivo="La alerta de borne de corriente existe solo en algunos modelos.">Algunos modelos pitan si la punta está en A y el selector no está en corriente.</Revision>
 - <Revision id="m2-l02-r05" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Práctica recomendada: limitar la medición de corriente en serie a circuitos de poca energía y usar la pinza para el resto.">Mide en serie solo circuitos de poca energía: bobinas de mando, lazos de 4 a 20 mA, cargas pequeñas. Para la corriente de motores y alimentadores usa la pinza amperimétrica, que mide sin abrir el circuito (M2-L03).</Revision>
 
-<Comprueba pregunta="Con el selector en A y la punta roja en el borne A, ¿qué resistencia hay entre las puntas? ¿Qué pasa si las apoyas en un tomacorriente?">Centésimas de ohmio: las del shunt, el fusible y las puntas. En el tomacorriente harías un cortocircuito que tendría que abrir el fusible HRC.</Comprueba>
+<Comprueba pregunta="Con la punta roja en el borne A, ¿qué resistencia hay entre las puntas? ¿Qué pasa si las apoyas en un tomacorriente?">Centésimas de ohmio. En el tomacorriente harías un cortocircuito que tendría que abrir el fusible HRC.</Comprueba>
 
 ## Resistencia, continuidad, diodos y la bobina del contactor
 
@@ -150,8 +150,6 @@ Con una senoide pura acierta. Con la corriente de variadores de frecuencia, fuen
 <Revision id="m2-l02-r11" tipo="fabricante" severidad="baja" ref="Manuales de multímetros TRMS" confianza="media" estado="pendiente" motivo="El factor de cresta máximo y el ancho de banda de un TRMS dependen del modelo.">
 El TRMS también tiene límites que da el fabricante: el factor de cresta máximo (pico entre valor eficaz) y el ancho de banda.
 </Revision>
-
-<Comprueba pregunta="Un multímetro que no es TRMS marca 9 A en un circuito de computadoras. ¿Es esa la corriente que calienta el conductor?">Probablemente no. Las fuentes de las computadoras toman la corriente a pulsos y un multímetro de respuesta promedio marca de menos: el valor eficaz real puede ser bastante mayor. Mide con un TRMS.</Comprueba>
 
 ## Ejemplo resuelto
 

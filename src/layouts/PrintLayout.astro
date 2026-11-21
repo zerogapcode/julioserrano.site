@@ -103,6 +103,7 @@ const urlPdf = url.replace(/\/$/, '.pdf');
           <span>{estadoTexto}</span>
         </p>
       </header>
+      <p class="hoja-aviso-print" data-pagefind-ignore><strong>En revisión técnica:</strong> valores y datos pendientes de cotejar con el CEN y las normas citadas. Verifica siempre con la norma vigente.</p>
       <div class="prose hoja-prose">
         <slot />
       </div>
@@ -168,6 +169,8 @@ const urlPdf = url.replace(/\/$/, '.pdf');
     font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--muted);
   }
   .hoja-cod { color: var(--accent); border: 1px solid var(--accent); padding: 0 6px; }
+  /* Solo se muestra al imprimir (print.css) y únicamente si la ficha tiene marcas pendientes. */
+  .hoja-aviso-print { display: none; }
   .hoja-prose { flex: 1 1 auto; min-width: 0; }
   .hoja-pie {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px;

@@ -19,9 +19,9 @@ preguntas:
     tipo: opcion-unica
     enunciado: "Un calentador de agua de 240 V y 4500 W se conecta por error a 120 V. ¿Qué potencia da?"
     opciones:
-      - { texto: "Unos 1125 W, la cuarta parte.", correcta: true, retro: "Correcto: la resistencia no cambia (12,8 Ω) y P = V²/R. Con la mitad de la tensión, la potencia queda en la cuarta parte." }
       - { texto: "Unos 2250 W, la mitad.", retro: "Con la mitad de la tensión también baja a la mitad la corriente. Como P = V·I, la potencia baja a la cuarta parte, no a la mitad." }
       - { texto: "4500 W, porque la potencia de placa no cambia.", retro: "La potencia de placa solo vale a la tensión de placa. A otra tensión, la potencia de una resistencia cambia con el cuadrado de la tensión." }
+      - { texto: "Unos 1125 W, la cuarta parte.", correcta: true, retro: "Correcto: la resistencia no cambia (12,8 Ω) y P = V²/R. Con la mitad de la tensión, la potencia queda en la cuarta parte." }
       - { texto: "Unos 9000 W, el doble.", retro: "La potencia sube solo si sube la tensión. Aquí la tensión baja a la mitad, así que la potencia baja." }
     explicacion: "Con la placa calculas la resistencia: R = V²/P = 240² / 4500 = 12,8 Ω. A 120 V: P = 120² / 12,8 = 1125 W, la cuarta parte de 4500 W. El calentador no se daña, pero tarda unas cuatro veces más en calentar la misma agua."
     dificultad: 2
@@ -54,8 +54,8 @@ preguntas:
     tipo: opcion-unica
     enunciado: "La placa de un motor dice 3,7 kW y eficiencia 86 %. Trabajando a plena carga, ¿qué afirmación es correcta?"
     opciones:
-      - { texto: "Toma de la red unos 4,3 kW, y unos 0,6 kW se convierten en calor.", correcta: true, retro: "Correcto: los 3,7 kW de la placa son la potencia en el eje. La entrada es 3,7 / 0,86 ≈ 4,3 kW, y la diferencia, unos 0,6 kW, son pérdidas." }
       - { texto: "Toma de la red 3,7 kW y entrega unos 3,2 kW en el eje.", retro: "La placa de un motor indica la potencia mecánica en el eje, no la que toma. Por eso se divide entre la eficiencia, no se multiplica." }
+      - { texto: "Toma de la red unos 4,3 kW, y unos 0,6 kW se convierten en calor.", correcta: true, retro: "Correcto: los 3,7 kW de la placa son la potencia en el eje. La entrada es 3,7 / 0,86 ≈ 4,3 kW, y la diferencia, unos 0,6 kW, son pérdidas." }
       - { texto: "Toma de la red 3,7 kW y no tiene pérdidas, porque trabaja a su potencia nominal.", retro: "Todo motor tiene pérdidas, también a su potencia nominal. Con 86 % de eficiencia, el 14 % de lo que toma sale como calor." }
       - { texto: "Toma de la red unos 4,3 kW, y los 0,6 kW de diferencia vuelven a la red.", retro: "Las pérdidas no vuelven a la red: se convierten en calor dentro del motor, en los devanados, el núcleo, los rodamientos y el ventilador." }
     explicacion: "En un motor, la potencia de placa es la de salida, en el eje. Entrada = salida / η = 3,7 kW / 0,86 ≈ 4,30 kW. Pérdidas = 4,30 − 3,7 ≈ 0,60 kW, que calientan el motor."
@@ -66,10 +66,10 @@ preguntas:
     repasoDe: M1-L01
     enunciado: "Cambias un conductor de cobre por otro del mismo material y la misma sección, pero del doble de longitud. ¿Qué pasa con su resistencia?"
     opciones:
-      - { texto: "Se duplica.", correcta: true, retro: "Correcto: R = ρ·L/S es proporcional a la longitud L." }
       - { texto: "Se reduce a la mitad.", retro: "Eso pasaría si duplicaras la sección S, no la longitud." }
       - { texto: "No cambia, porque el material es el mismo.", retro: "El material fija la resistividad ρ, pero la resistencia también depende de la longitud y de la sección." }
       - { texto: "Se cuadruplica.", retro: "La longitud entra en R = ρ·L/S sin elevarse al cuadrado: doble longitud, doble resistencia." }
+      - { texto: "Se duplica.", correcta: true, retro: "Correcto: R = ρ·L/S es proporcional a la longitud L." }
     explicacion: "R = ρ·L/S. Con el mismo ρ y la misma S, la resistencia es proporcional a L: doble longitud, doble resistencia. Por eso, en tramos largos, la caída de tensión en el cable crece (M3-L05)."
     dificultad: 1
 

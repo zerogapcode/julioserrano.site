@@ -27,7 +27,7 @@ fichas: [F01]
 normas: ["SI (BIPM, 9.ª edición)", "IEC 60050-131", "IEC 60617", "IEC 60947-4-1"]
 seguridadCritica: false
 estado: generado
-actualizado: 2026-11-19
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -42,25 +42,25 @@ En la subestación de una planta de Puerto Ordaz, un técnico conectó un contac
 
 ## La resistencia en CA: tensión y corriente en fase
 
-En M1-L02 calculaste la corriente de un calentador con la ley de Ohm. En corriente alterna esa cuenta sigue valiendo para una resistencia si usas valores eficaces (M1-L06): con 120 V sobre 9,6 Ω pasan 12,5 A.
+La ley de Ohm de M1-L02 sigue valiendo para una resistencia en CA si usas valores eficaces (M1-L06): con 120 V sobre 9,6 Ω pasan 12,5 A.
 
-Lo nuevo en CA es que la tensión sube, baja y cambia de sentido sin parar: 60 ciclos por segundo. En una resistencia, la corriente la sigue al instante: en cada momento vale $i = v / R$. Las dos pasan por cero juntas y llegan juntas a su máximo: están en fase, con un ángulo de desfase φ = 0°.
+En CA la tensión sube, baja y cambia de sentido 60 veces por segundo. En una resistencia, la corriente la sigue al instante: en cada momento vale $i = v / R$. Las dos pasan por cero juntas y llegan juntas a su máximo: están en fase, con un ángulo de desfase φ = 0°.
 
-Para comparar dos ondas se usan fasores. En M1-L06 viste que una senoide se puede dibujar como una flecha que gira: su largo es el valor eficaz y su ángulo, la fase. Si congelas el giro, el ángulo entre dos flechas es el desfase. En una resistencia, V e I apuntan hacia el mismo lado.
+Para comparar dos ondas se usan fasores: flechas cuyo largo es el valor eficaz y cuyo ángulo es la fase. El ángulo entre dos flechas es el desfase. En una resistencia, V e I apuntan hacia el mismo lado.
 
 <Fasores vectores={[{mod:120, ang:0, rot:'V = 120 V'}, {mod:75, ang:0, rot:'I = 12,5 A', color:'info'}]} titulo="Resistencia de 9,6 Ω a 120 V: tensión y corriente en fase" descripcion="Diagrama fasorial: el fasor de la tensión, 120 V, y el de la corriente, 12,5 A, apuntan los dos a 0°; el desfase es cero." pie="Resistencia en CA: la corriente está en fase con la tensión (φ = 0°). V e I se dibujan con escalas distintas." />
 
-Toda la energía que entra en una resistencia se convierte en calor (efecto Joule), y su valor casi no depende de la frecuencia: el elemento de un calentador tiene prácticamente la misma resistencia a 60 Hz que en corriente continua.
+Toda la energía que entra en una resistencia se convierte en calor (efecto Joule), y su valor casi no depende de la frecuencia.
 
-<Comprueba pregunta="Un horno resistivo de 16,5 Ω se conecta a 240 V, 60 Hz. ¿Qué corriente toma y cuál es el desfase entre la tensión y la corriente?">$I = 240\ \text{V} / 16{,}5\ \Omega = 14{,}5\ \text{A}$. El desfase es 0°: en una resistencia, la tensión y la corriente están en fase.</Comprueba>
+<Comprueba pregunta="Un horno resistivo de 16,5 Ω se conecta a 240 V, 60 Hz. ¿Qué corriente toma y qué desfase hay?">$I = 240 / 16{,}5 = 14{,}5\ \text{A}$, con desfase 0°.</Comprueba>
 
 ## La bobina: reactancia inductiva y corriente atrasada
 
 Una bobina es un alambre enrollado, casi siempre sobre un núcleo de hierro: la de un contactor, los devanados de un transformador o de un motor. Su propiedad es la inductancia (L), en henrios (H): una bobina tiene 1 H cuando una corriente que cambia a razón de 1 A por segundo induce en ella 1 V.
 
-En M1-L05 viste que una corriente que cambia induce una tensión que se opone al cambio (ley de Lenz). En corriente continua, una vez estabilizada la corriente, nada cambia: la bobina es solo alambre y únicamente su resistencia limita la corriente.
+Por la ley de Lenz (M1-L05), una corriente que cambia induce una tensión que se opone al cambio. En CC, con la corriente estabilizada, nada cambia: la bobina es solo alambre y únicamente su resistencia limita la corriente.
 
-En corriente alterna la corriente cambia todo el tiempo, y la bobina se opone todo el tiempo. Esa oposición es la reactancia inductiva ($X_L$). Se mide en ohmios, como la resistencia, pero no convierte la energía en calor.
+En CA la corriente cambia todo el tiempo y la bobina se opone todo el tiempo. Esa oposición es la reactancia inductiva ($X_L$): se mide en ohmios, como la resistencia, pero no convierte la energía en calor.
 
 <Formula nombre="Reactancia inductiva" variables={[{s:'X_L', d:'reactancia inductiva', u:'Ω'}, {s:'f', d:'frecuencia', u:'Hz'}, {s:'L', d:'inductancia', u:'H'}]}>
 
@@ -84,7 +84,7 @@ Una bobina ideal no consume energía: la guarda en su campo magnético durante u
 
 Un capacitor (condensador) son dos placas conductoras separadas por un aislante, el dieléctrico. Su propiedad es la capacitancia (C), en faradios (F); como el faradio es enorme, en la práctica se usa el microfaradio: $1\ \mu\text{F} = 10^{-6}\ \text{F}$. El capacitor guarda energía en el campo eléctrico entre sus placas.
 
-Conectado a CC, se carga hasta la tensión de la fuente y la corriente se detiene: bloquea la corriente continua. En CA la polaridad se invierte 120 veces por segundo, y el capacitor se carga, se descarga y se vuelve a cargar al revés sin parar. Por el circuito circula corriente, aunque ninguna carga atraviesa el dieléctrico.
+Conectado a CC, se carga hasta la tensión de la fuente y la corriente se detiene: bloquea la CC. En CA la polaridad se invierte 120 veces por segundo y el capacitor se carga y se descarga sin parar: circula corriente, aunque ninguna carga atraviesa el dieléctrico.
 
 Su oposición a la CA es la reactancia capacitiva ($X_C$), también en ohmios, y se comporta al revés que la de la bobina: baja cuando suben la frecuencia o la capacitancia.
 
@@ -102,9 +102,9 @@ El desfase también es el opuesto: la corriente del capacitor es mayor cuando la
 
 <Fasores vectores={[{mod:1, ang:0, rot:'V'}, {mod:0.55, ang:0, rot:'I en R: en fase', color:'ok'}, {mod:0.55, ang:-90, rot:'I en L: atrasada 90°', color:'info'}, {mod:0.55, ang:90, rot:'I en C: adelantada 90°', color:'fault'}]} mostrarAngulo={false} titulo="Corriente en una resistencia, una bobina y un capacitor con la misma tensión" descripcion="Diagrama fasorial con la tensión V a 0°. La corriente en la resistencia está a 0°, en fase; la de la bobina, a −90°, atrasada; la del capacitor, a +90°, adelantada." pie="Con la misma tensión de referencia: en la resistencia la corriente va en fase; en la bobina, 90° atrás; en el capacitor, 90° adelante." />
 
-Como la bobina, un capacitor ideal guarda y devuelve energía sin consumirla. Y como uno atrasa la corriente y el otro la adelanta, los capacitores sirven para compensar las cargas inductivas: es la corrección del factor de potencia (M1-L08).
+Como la bobina, un capacitor ideal guarda y devuelve energía sin consumirla. Y como uno atrasa la corriente y el otro la adelanta, los capacitores compensan las cargas inductivas: es la corrección del factor de potencia (M1-L08).
 
-<Comprueba pregunta="En el mismo circuito de 120 V y 60 Hz cambias un capacitor de 10 µF por uno de 20 µF. ¿Qué pasa con la reactancia capacitiva y con la corriente?">La reactancia baja a la mitad, de unos 265 Ω a 133 Ω, y la corriente se duplica, de 0,45 A a 0,90 A. Más capacitancia, menos oposición.</Comprueba>
+<Comprueba pregunta="Cambias un capacitor de 10 µF por uno de 20 µF a 120 V y 60 Hz. ¿Qué pasa con la corriente?">Se duplica, de 0,45 A a 0,90 A: más capacitancia, menos reactancia.</Comprueba>
 
 ## Impedancia: resistencia y reactancia juntas
 
@@ -128,7 +128,7 @@ $$
 
 Con R = 30 Ω y $X_L$ = 40 Ω, la impedancia es 50 Ω, no 70 Ω, y a 120 V la carga toma 2,4 A. El desfase es 53,1°: la resistencia acerca la corriente a la tensión, y el atraso queda entre 0° y 90°. El cociente R/Z, cos φ = 0,6, será el factor de potencia en M1-L08.
 
-Si hay bobina y capacitor en serie, sus reactancias se restan. Si gana $X_L$, la carga es inductiva y la corriente se atrasa: motores, transformadores, bobinas y balastos magnéticos, casi todas las cargas de una planta. Si gana $X_C$, la carga es capacitiva y la corriente se adelanta: un banco de capacitores, o un motor con más capacitores de corrección de los necesarios.
+Si hay bobina y capacitor en serie, sus reactancias se restan. Si gana $X_L$, la carga es inductiva y la corriente se atrasa: motores, transformadores, bobinas y balastos magnéticos. Si gana $X_C$, la carga es capacitiva y la corriente se adelanta, como en un banco de capacitores.
 
 <Comprueba pregunta="A la carga de R = 30 Ω y XL = 40 Ω le agregas en serie un capacitor con XC = 10 Ω. ¿Cuánto valen la reactancia neta, la impedancia y la corriente a 120 V? ¿Sigue siendo inductiva?">$X = 40 - 10 = 30\ \Omega$; $Z = \sqrt{30^2 + 30^2} = 42{,}4\ \Omega$; $I = 120\ \text{V} / 42{,}4\ \Omega = 2{,}83\ \text{A}$. Sigue siendo inductiva, porque $X_L$ es mayor que $X_C$, pero el desfase bajó de 53,1° a 45°: el capacitor compensó parte de la bobina.</Comprueba>
 
@@ -172,7 +172,7 @@ La red venezolana trabaja a 60 Hz, pero muchos equipos y repuestos importados es
 
 Como $X_L$ y $X_C$ dependen de la frecuencia, un mismo aparato no se comporta igual a 50 Hz que a 60 Hz. Un capacitor de corrección especificado para 50 Hz, conectado a 60 Hz con la misma tensión, ve bajar su reactancia a 50/60 = 0,83 de su valor: toma un 20 % más de corriente y entrega un 20 % más de potencia reactiva.
 
-Una bobina de 50 Hz conectada a 60 Hz tiene un 20 % más de reactancia: crea menos flujo y su electroimán atrae con menos fuerza.
+Una bobina de 50 Hz conectada a 60 Hz tiene un 20 % más de reactancia y su electroimán atrae con menos fuerza.
 
 <Revision id="m1-l07-r02" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Marcado de bobinas para dos frecuencias (por ejemplo, 110 V 50 Hz / 120 V 60 Hz) y criterio para usarlas a otra frecuencia: dependen del fabricante.">
 Por eso muchas bobinas de contactor traen dos valores en la placa, por ejemplo «110 V 50 Hz / 120 V 60 Hz». Si la placa dice solo 50 Hz, consulta al fabricante antes de usarla en la red venezolana.

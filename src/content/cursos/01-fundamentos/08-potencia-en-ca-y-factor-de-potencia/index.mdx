@@ -26,7 +26,7 @@ fichas: [F01, F17]
 normas: ["CEN, Sección 460", "IEEE 1459-2010", "IEEE 1036", "IEC 60831-1"]
 seguridadCritica: false
 estado: generado
-actualizado: 2026-11-19
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -183,7 +183,7 @@ En muchas plantas el problema no es la falta de banco, sino un banco descuidado:
 <Seguridad nivel="advertencia" titulo="Los capacitores guardan carga">
 - <Revision id="m1-l08-r05" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Advertencia general sobre energía almacenada; el procedimiento completo de trabajo sin tensión se trata en el módulo 6.">Un capacitor desconectado puede conservar una tensión peligrosa. Las resistencias de descarga la bajan, pero tardan y pueden estar dañadas: trátalo como energizado hasta comprobar la ausencia de tensión con el procedimiento de trabajo sin tensión del módulo 6. Un capacitor hinchado, con fugas o caliente está fallando: no lo toques y repórtalo.</Revision>
 - <Revision id="m1-l08-r06" tipo="normativa" severidad="alta" ref="CEN, Sección 460.6(A)" confianza="media" estado="pendiente" motivo="Tiempo y tensión de descarga tomados del NEC 2005/2008 para capacitores de hasta 600 V; confirmar contra el texto del CEN 2009.">El CEN pide que, en instalaciones de hasta 600 V, la tensión residual de un capacitor baje a 50 V o menos en un minuto después de desconectarlo <Norma ref="CEN, Sección 460.6(A)" />. Es un requisito de diseño: no reemplaza la comprobación.</Revision>
-- Medir el FP con un analizador en un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento. Para practicar los cálculos, usa la calculadora.
+- <Revision id="m1-l08-r07" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Advertencia general sobre mediciones en tableros con tensión; el procedimiento, el EPP y las fronteras de aproximación se tratan en el módulo 6.">Medir el FP con un analizador en un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento; el trabajo en tensión no es la forma normal de trabajar.</Revision> Para practicar los cálculos, usa la calculadora.
 </Seguridad>
 
 ## Errores comunes

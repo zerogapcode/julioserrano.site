@@ -26,7 +26,7 @@ fichas: []
 normas: ["IEC 60050-121", "IEC 60947-4-1"]
 seguridadCritica: false
 estado: generado
-actualizado: 2026-11-19
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -41,7 +41,7 @@ En el tablero de una planta de Guayana, un contactor zumba como un panal de abej
 
 ## El campo magnético de una corriente
 
-Toda corriente crea a su alrededor un campo magnético: una región donde aparecen fuerzas sobre imanes, sobre el hierro y sobre otras corrientes. Lo descubrió Ørsted en 1820, al ver que la aguja de una brújula se movía cerca de un cable.
+Toda corriente crea a su alrededor un campo magnético: una región donde aparecen fuerzas sobre imanes, sobre el hierro y sobre otras corrientes. Ørsted lo descubrió en 1820 con una brújula.
 
 El campo se dibuja con líneas cerradas. Alrededor de un conductor recto son círculos, más juntos cerca del cable, donde el campo es más intenso. Su sentido lo da la regla de la mano derecha: agarra el conductor con el pulgar en el sentido de la corriente y los demás dedos te indican hacia dónde gira el campo.
 
@@ -55,7 +55,7 @@ $$
 
 </Formula>
 
-Si enrollas el conductor en una bobina, los campos de todas las espiras se suman en el interior. La bobina se comporta como un imán: tiene un polo norte por donde salen las líneas y un polo sur por donde entran. Con la mano derecha: los dedos siguen la corriente en las espiras y el pulgar apunta al norte. Más corriente o más espiras dan más campo.
+Si enrollas el conductor en una bobina, los campos de todas las espiras se suman en el interior. La bobina se comporta como un imán: tiene un polo norte por donde salen las líneas y un polo sur por donde entran. Con la mano derecha: los dedos siguen la corriente y el pulgar apunta al norte. Más corriente o más espiras dan más campo.
 
 <Figura src="./img/m1-l05-f01.svg" alt="A la izquierda, un conductor en corte con la corriente saliendo hacia el lector y su campo en círculos antihorarios. A la derecha, una bobina en corte: arriba las corrientes salen y abajo entran; el campo se suma en el interior, sale por el polo N y vuelve por fuera al polo S." pie="El campo rodea al conductor; en la bobina se concentra adentro y forma un imán con polos N y S." />
 
@@ -83,7 +83,7 @@ Con la armadura abierta, el entrehierro grande hace que la bobina de CA se opong
 
 ## Inducción: leyes de Faraday y Lenz
 
-Si una corriente crea un campo, ¿puede un campo crear tensión? Faraday descubrió en 1831 que sí, siempre que el flujo cambie. Es la inducción electromagnética: un flujo que cambia induce una tensión en cualquier conductor o bobina que atraviese. Da igual cómo cambie: un imán que se acerca, una bobina que se mueve o una corriente alterna que sube y baja. Con flujo constante no hay tensión inducida, por fuerte que sea el campo.
+Si una corriente crea un campo, ¿puede un campo crear tensión? Faraday descubrió en 1831 que sí, siempre que el flujo cambie. Es la inducción electromagnética: un flujo que cambia induce una tensión en cualquier conductor o bobina que atraviese. Da igual cómo cambie: un imán que se mueve, una bobina que se desplaza o una corriente alterna. Con flujo constante no hay tensión, por fuerte que sea el campo.
 
 <Formula nombre="Ley de Faraday (valor medio)" variables={[{s:'e', d:'tensión inducida media', u:'V'}, {s:'N', d:'número de espiras', u:'—'}, {s:'\\Delta \\Phi', d:'cambio del flujo', u:'Wb'}, {s:'\\Delta t', d:'tiempo que tarda el cambio', u:'s'}]}>
 
@@ -93,11 +93,11 @@ $$
 
 </Formula>
 
-Más espiras y un cambio más rápido dan más tensión. En el generador más simple, una espira gira dentro de un campo. Cuando sus lados se mueven a lo largo de las líneas, no cortan el campo y la tensión es cero; cuando lo cortan de frente, es máxima. Cada vuelta produce un ciclo de onda senoidal.
+Más espiras y un cambio más rápido dan más tensión. En el generador más simple, una espira gira dentro de un campo. Cuando sus lados se mueven a lo largo de las líneas, no cortan el campo y la tensión es cero; cuando lo cortan de frente, es máxima. 
 
 <Figura src="./img/m1-l05-f04.svg" alt="Una espira gira en sentido antihorario dentro de un campo dirigido de izquierda a derecha. A 0° y 180° sus lados a y b se mueven a lo largo del campo y la tensión e vale cero; a 90° el lado a lleva la corriente hacia el lector y e es máxima positiva; a 270° los lados cambiaron de sitio y e es máxima negativa. La curva de e es una onda senoidal de un ciclo por vuelta." pie="Una vuelta de la espira produce un ciclo completo: la tensión cambia de signo cada media vuelta." />
 
-En los alternadores reales suele girar el campo y quedar fijas las bobinas: lo que cuenta es el movimiento entre los dos. En una máquina de 2 polos, girar a 3600 rpm da 60 ciclos por segundo: los 60 Hz de la red, que estudiarás en M1-L06.
+En los alternadores reales suele girar el campo: lo que cuenta es el movimiento relativo. En una máquina de 2 polos, girar a 3600 rpm da 60 ciclos por segundo: los 60 Hz de la red, que estudiarás en M1-L06.
 
 La ley de Lenz da el sentido: la tensión inducida empuja una corriente que se opone al cambio que la produce. Si el flujo aumenta, la corriente inducida crea un flujo contrario; si disminuye, trata de mantenerlo. Por eso una bobina frena los cambios de su propia corriente: al conectarla, la corriente sube poco a poco, y al abrir su circuito aparece una tensión alta que intenta mantenerla. La chispa en un contacto que abre una bobina es la ley de Lenz en acción.
 
@@ -167,10 +167,10 @@ Si un contactor sano zumba solo cuando baja la tensión, el problema está en la
 ## Seguridad
 
 <Seguridad nivel="advertencia" titulo="Tensiones inducidas">
-- Al abrir el circuito de una bobina (contactor, relé, freno o válvula solenoide) puede aparecer un pico de cientos de voltios, aunque el mando sea de 24 V CC. No sujetes con los dedos los extremos de una bobina mientras abres su circuito.
+- <Revision id="m1-l05-r06" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Orden de magnitud del pico de apertura (depende de la bobina y de la rapidez del corte) y precaución general de manipulación.">Al abrir el circuito de una bobina (contactor, relé, freno o válvula solenoide) puede aparecer un pico de cientos de voltios, aunque el mando sea de 24 V CC. No sujetes con los dedos los extremos de una bobina mientras abres su circuito.</Revision>
 - <Revision id="m1-l05-r04" tipo="fabricante" severidad="baja" confianza="alta" estado="pendiente" motivo="El tipo de supresor y su conexión dependen del fabricante del contactor o del relé.">Ese pico quema contactos y daña salidas de PLC y sensores. Por eso las bobinas llevan supresores: un diodo en CC, o un módulo RC o un varistor en CA, según el fabricante.</Revision>
 - <Revision id="m1-l05-r05" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general del transformador de corriente; el procedimiento completo de conexión y desconexión se trata en M2-L03.">Un transformador de corriente (TC) con corriente en el primario nunca debe quedar con el secundario abierto: sin la corriente del secundario que lo compense, el flujo del núcleo crece y en el secundario, de muchas espiras, se induce una tensión peligrosa. Antes de desconectar su instrumento, cortocircuita los bornes del secundario (M2-L03).</Revision>
-- Medir en un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento. Para practicar, usa un mando de 24 V con instructor.
+- <Revision id="m1-l05-r07" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Advertencia general; el procedimiento y el EPP se tratan en las lecciones de seguridad.">Medir en un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento. Para practicar, usa un mando de 24 V con instructor.</Revision>
 </Seguridad>
 
 ## Errores comunes

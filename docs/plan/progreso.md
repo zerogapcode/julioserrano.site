@@ -13,3 +13,5 @@
 - FICHAS: F01–F20 TODAS redactadas; PENDIENTE: build + PDFs de fichas; añadir F20 a M6-L07
 - CÓDIGO: astro check 0 errores; build 585 páginas; qa:html/enlaces/katex/peso en verde (cambios: <section> en Onda/Fasores/TrianguloPotencias/CurvaDisparo/CajaBornes y calculadoras; ids únicos por serie con rehype-ids-serie.ts; calculadoras sin CSS de simuladores vía mdx/sin-simulador.ts).
 - PENDIENTE código: vitest falla 1 test (tests/contenido/consistencia.test.ts): sinónimo «electrodos auxiliares» duplicado en electrodo-auxiliar.md y pica-de-prueba.md (probable obra del agente de términos nuevos en curso). Gaceta Oficial: https falla (SSL), se deja http.
+- BUILD: compila con 585+ páginas tras corregir CI-01 (verificar con tol 0,01). PDFs de fichas medidos: F07 8 pág., F09 6, F02/F03/F17 3, F01 2 → agente ajustando impresión (print.css con aviso único en cabecera + recorte de fichas).
+- REVISIÓN INDEPENDIENTE: hechas M5-L04 y M1 COMPLETO (9); en curso M2-L01..L08, L08, L09, M2-L01; pendientes M2..M6 y 20 prácticas; luego 7 sims + 14 calcs.

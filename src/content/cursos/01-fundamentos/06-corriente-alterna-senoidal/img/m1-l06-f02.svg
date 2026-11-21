@@ -53,7 +53,7 @@
 <text x="386" y="116" fill="var(--muted)">60 Hz</text>
 <text x="386" y="218" fill="var(--accent)">pico 3000 W</text>
 <text x="386" y="260" fill="var(--ok)">media 1500 W</text>
-<text x="386" y="276" fill="var(--ok)">= 120 V de CC</text>
+<text x="386" y="276" fill="var(--ok)">= 120 V CC</text>
 <text x="386" y="292" fill="var(--ok)">en 9,6 Ω</text>
 </g>
 <text x="70" y="185.0" font-size="12" fill="var(--fg-2)">p = v²/R con R = 9,6 Ω: los dos semiciclos calientan</text>

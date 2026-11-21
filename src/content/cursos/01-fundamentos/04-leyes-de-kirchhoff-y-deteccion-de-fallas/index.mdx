@@ -27,7 +27,7 @@ fichas: [F16]
 normas: ["IEC 60050-131", "IEC 60617", "IEC 60947-5-1"]
 seguridadCritica: false
 estado: generado
-actualizado: 2026-11-19
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -42,7 +42,7 @@ Son las 6:40 en una estación de bombeo de Lara y la bomba del pozo no arranca. 
 
 ## Nodos y la ley de corrientes
 
-Para aplicar las leyes de Kirchhoff necesitas tres palabras. Un **nodo** es un punto donde se unen dos o más elementos; interesan los que reciben tres o más conductores, porque ahí la corriente se reparte: una barra, un borne con dos cables, un empalme. Una **rama** es el tramo entre dos nodos. Una <Termino slug="malla">malla</Termino> es un camino cerrado que sale de un punto y vuelve a él.
+Para aplicar las leyes de Kirchhoff necesitas tres palabras. Un <Termino slug="nodo">nodo</Termino> es un punto donde se unen dos o más elementos; interesan los que reciben tres o más conductores, porque ahí la corriente se reparte: una barra, un borne con dos cables, un empalme. Una **rama** es el tramo entre dos nodos. Una <Termino slug="malla">malla</Termino> es un camino cerrado que sale de un punto y vuelve a él.
 
 La primera ley de Kirchhoff, o ley de corrientes, dice que la carga eléctrica no se acumula ni se pierde en un nodo: toda la corriente que entra, sale.
 
@@ -204,7 +204,7 @@ Por eso, ante un contactor que vibra, se compara la tensión del tablero con la 
 ## Seguridad
 
 <Seguridad nivel="advertencia" titulo="Medir con tensión es trabajo de personal calificado">
-- Las lecturas de esta lección se toman con el mando energizado. En un tablero real, esa medición la hace solo personal calificado, con EPP y procedimiento. Para practicar, usa el simulador o un mando de 24 V con instructor.
+- <Revision id="m1-l04-r05" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Las lecturas con el mando energizado exigen personal calificado, EPP y procedimiento; confirmar el nivel de advertencia con el responsable de seguridad.">Las lecturas de esta lección se toman con el mando energizado. En un tablero real, esa medición la hace solo personal calificado, con EPP y procedimiento. Para practicar, usa el simulador o un mando de 24 V con instructor.</Revision>
 - Un motor parado, un contacto abierto o un fusible fundido no significan ausencia de tensión.
 - <Revision id="m1-l04-r03" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Práctica de medición: conexión del voltímetro y bornes de entrada del multímetro; el procedimiento completo se trata en M2-L01 y M2-L02.">El voltímetro se conecta en paralelo, entre dos puntos. Nunca toques dos puntos con tensión con una punta en la entrada de corriente (A o mA): ahí el multímetro tiene una resistencia casi nula y provoca un cortocircuito.</Revision>
 - <Revision id="m1-l04-r04" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de medición sin tensión; el bloqueo y la verificación de ausencia de tensión se tratan en el módulo 6.">La continuidad y la resistencia se miden solo sin tensión, con el circuito bloqueado y la ausencia de tensión verificada, como verás en el módulo 6.</Revision>
@@ -243,7 +243,7 @@ Por eso, ante un contactor que vibra, se compara la tensión del tablero con la 
 
 ## Normas y fuentes
 
-- Gustav R. Kirchhoff, 1845: formulación original de las leyes de corrientes y de tensiones (Annalen der Physik und Chemie).
+- Gustav R. Kirchhoff: leyes de corrientes y de tensiones, formuladas en 1845 y publicadas en 1847 (Annalen der Physik und Chemie).
 - IEC 60050-131: Vocabulario Electrotécnico Internacional, teoría de circuitos (nodo, rama, malla).
 - IEC 60617: símbolos gráficos para esquemas (equivalente a DIN EN 60617).
 - IEC 60947-5-1: contactos auxiliares y marcado de bornes (11-12 NC, 13-14 NA).

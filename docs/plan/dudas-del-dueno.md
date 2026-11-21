@@ -369,3 +369,28 @@
 - F09: porcentajes de 430.32 (125/115/140/130 %) sin tabla para cotejar.
 - F08: usa R en c.c. de Tabla 8; desde 1/0 AWG o FP bajo remite a Tabla 9.
 - Tablas anchas escritas como <table> HTML con align="right" (prose.css impone min-width 6em); marcas de revisión en línea para ahorrar espacio. Altura medida: F06 251 mm, F07 249 mm (límite 255 mm).
+## Revisión independiente
+### M1-L02 (revisada; 2 correcciones menores: orden de respuestas del quiz y fecha)
+- «NTF 159» (tensiones normalizadas) viene de guia-estilo.md y no se pudo verificar: podría ser COVENIN 159. Aparece también en M1-L02 (m1-l02-r01) y en el glosario (`tension-normalizada`). VERIFICAR Y UNIFICAR en todo el sitio.
+- «7,5 HP = 5,5 kW» es equivalencia comercial (exacto ≈ 5,59 kW).
+### M1-L06 (revisada: cálculos correctos; 2 correcciones menores: fecha y rótulo de f02)
+- Datos de «En Venezuela» (60 Hz y deslastre de carga por baja frecuencia): confirmar con el operador del sistema.
+### M1-L04 (revisada: números correctos; se añadió marca m1-l04-r05 de seguridad media, se corrigió «Kirchhoff, 1845» → formuladas en 1845 y publicadas en 1847, y se reubicaron respuestas del quiz)
+- Regionalismo «bajón»: confirmar que se usa en todo el país.
+- IEC 60947-5-1 para el marcado 11-12/13-14; también EN 50005 y EN 50012: confirmar la cita.
+### M1-L08 (revisada: números correctos; añadida marca m1-l08-r07 seguridad media; fecha)
+- Numeración 460.6(A) y 460.9 contra CEN 2009; ¿CORPOELEC aplica hoy recargo por FP bajo y desde qué valor? (r04 cita 0,90).
+### M1-L03 (revisada: todo correcto; se recortó prosa redundante; fecha)
+- Regionalismo «serie» para luces de Navidad; datos de las series de bombillitos (50 bombillitos, derivación interna).
+### M1-L05 (revisada: física y números correctos; añadidas marcas m1-l05-r06 y r07 seguridad media; se recortó prosa; fecha)
+- Confirmar apartado y valores 85–110 % de IEC 60947-4-1 en la edición vigente.
+- El quiz comprueba F = B·I·L solo con una pregunta de relacionar (el cálculo está en el ejemplo guiado).
+### M1-L01 (revisada: correcta; añadida marca m1-l01-r09 seguridad media; frase de resistividad más exacta; fecha)
+- Cotejar con CEN 2009 resistividades y coeficientes de temperatura (r01) y Tabla 8 (transcrita desde NEC 2008 y CEN 2004).
+- Extensión 2369 palabras (por encima de 1400–1900; el validador no avisa): decidir si es aceptable.
+### M1-L09 (revisada: números correctos; recortada a 1882 palabras; eliminada marca r04 sobre media tensión de 12,47 kV en Caracas sin fuente; quitado el año «:2004» de IEC 60050-141)
+- NTF 159:2008: no se encontró su texto; se presenta como base de ANSI C84.1 (ver duda global NTF vs COVENIN 159).
+- Secciones 200.6 y 250.119 en CEN 2009 (el texto asume la numeración del NEC 2005).
+- Niveles de distribución 13,8 y 34,5 kV y tensión que usa cada tipo de usuario: confirmar con CORPOELEC.
+### M1-L07 (revisada: números correctos; recortada de 2297 a 2185 palabras (el validador exige un <Comprueba> por bloque); reordenadas respuestas del quiz; fecha)
+- Valores R y L de la bobina del contactor didácticos. Descarga de capacitores remitida a M6-L03. La anécdota de Puerto Ordaz es ilustrativa.
