@@ -1,7 +1,81 @@
 ---
 codigo: F14
 titulo: "EPP eléctrico y fronteras"
-modulo: general
-estado: borrador
-actualizado: 2026-11-18
+descripcion: "Guantes dieléctricos (clases, inspección y ensayo), categorías de EPP contra relámpago de arco y fronteras de aproximación según la tensión del sistema."
+modulo: seguridad
+lecciones: [M6-L05, M6-L06]
+paginas: 2
+orientacion: vertical
+estado: generado
+actualizado: 2026-11-21
 ---
+
+<Seguridad nivel="peligro" titulo="El EPP no autoriza el trabajo en tensión">
+<Revision id="f14-r01" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), Art. 120 y 130" confianza="alta" estado="pendiente" motivo="Principio general: el EPP es la última barrera y no sustituye la condición de trabajo sin tensión (F13). Debe coincidir con m6-l05-r13.">
+El EPP es la última barrera: primero se bloquea y se verifica la ausencia de tensión (F13). El trabajo en tensión es la excepción, con personal calificado, permiso y procedimiento. El EPP se pone antes de abrir el tablero. Una pieza con un defecto sale de servicio: no se repara con cinta.
+</Revision>
+</Seguridad>
+
+## Guantes aislantes de caucho
+
+<Revision id="f14-r02" tipo="tabla" severidad="alta" ref="ASTM D120; OSHA 29 CFR 1910.137, Tablas I-1, I-4 y I-5" confianza="media" estado="pendiente" motivo="Valores de la tabla astm-d120-guantes (verificado: false); cotejar con el texto vigente de la OSHA y con la ASTM D120. Debe coincidir con m6-l05-r04, m6-l05-r05 y m6-l05-r06.">
+<Tabla titulo="Clases de guantes aislantes de caucho" fuente="ASTM D120; OSHA 29 CFR 1910.137">
+
+| Clase | Uso máximo (V CA) | Ensayo (V CA) | Etiqueta |
+|---|---|---|---|
+| 00 | <ValorTabla tabla="astm-d120-guantes" fila="00" columna="tension_max_uso_ca_v" /> | <ValorTabla tabla="astm-d120-guantes" fila="00" columna="tension_ensayo_ca_v" /> | <ValorTabla tabla="astm-d120-guantes" fila="00" columna="color_etiqueta" /> |
+| 0 | <ValorTabla tabla="astm-d120-guantes" fila="0" columna="tension_max_uso_ca_v" /> | <ValorTabla tabla="astm-d120-guantes" fila="0" columna="tension_ensayo_ca_v" /> | <ValorTabla tabla="astm-d120-guantes" fila="0" columna="color_etiqueta" /> |
+| 1 | <ValorTabla tabla="astm-d120-guantes" fila="1" columna="tension_max_uso_ca_v" /> | <ValorTabla tabla="astm-d120-guantes" fila="1" columna="tension_ensayo_ca_v" /> | <ValorTabla tabla="astm-d120-guantes" fila="1" columna="color_etiqueta" /> |
+| 2 | <ValorTabla tabla="astm-d120-guantes" fila="2" columna="tension_max_uso_ca_v" /> | <ValorTabla tabla="astm-d120-guantes" fila="2" columna="tension_ensayo_ca_v" /> | <ValorTabla tabla="astm-d120-guantes" fila="2" columna="color_etiqueta" /> |
+| 3 | <ValorTabla tabla="astm-d120-guantes" fila="3" columna="tension_max_uso_ca_v" /> | <ValorTabla tabla="astm-d120-guantes" fila="3" columna="tension_ensayo_ca_v" /> | <ValorTabla tabla="astm-d120-guantes" fila="3" columna="color_etiqueta" /> |
+| 4 | <ValorTabla tabla="astm-d120-guantes" fila="4" columna="tension_max_uso_ca_v" /> | <ValorTabla tabla="astm-d120-guantes" fila="4" columna="tension_ensayo_ca_v" /> | <ValorTabla tabla="astm-d120-guantes" fila="4" columna="color_etiqueta" /> |
+
+</Tabla>
+
+**Elige la clase** cuya tensión máxima de uso sea igual o mayor que la tensión **entre fases** (208Y/120 V: 208 V; 480 V: 480 V). Lee la palabra «clase» en la etiqueta: el color no basta. **Ensayo en laboratorio:** <ValorTabla tabla="astm-d120-guantes" fila="0" columna="intervalo_ensayo" />.
+</Revision>
+
+<Revision id="f14-r03" tipo="seguridad" severidad="alta" ref="OSHA 29 CFR 1910.137; ASTM F496" confianza="media" estado="pendiente" motivo="Secuencia de inspección y prueba de aire resumida de la práctica internacional; el procedimiento exacto lo define el fabricante y la empresa. Debe coincidir con m6-l05-r05 y p20.">
+**Inspección antes de cada uso** (2 minutos; nunca infles con la boca): ☐ **Etiqueta:** clase correcta para la tensión y fecha de ensayo vigente. ☐ **Vista**, por fuera y por dentro: cortes, grietas, agujeros, abrasión, hinchazón, aceite o disolvente. ☐ **Prueba de aire:** enrolla el puño hacia los dedos y presiona. ☐ **Escucha y siente** cerca del oído y la mejilla: no debe escaparse aire. ☐ **Protectores de cuero** sanos, sobre el caucho; guarda los guantes sin doblar, lejos del calor, el sol y el aceite.
+
+Cualquier defecto, o un ensayo vencido, saca el guante de servicio. La prueba de aire detecta fugas; no mide el aislamiento.
+</Revision>
+
+## Categorías de EPP contra relámpago de arco
+
+<Revision id="f14-r04" tipo="tabla" severidad="alta" ref="NFPA 70E (2024), Tabla 130.7(C)(15)(c)" confianza="media" estado="pendiente" motivo="Valores de la tabla nfpa-70e-2024-categorias-epp (verificado: false) y resumen de su columna de EPP; cotejar con el texto de la NFPA 70E 2024 y con la edición 2027. Debe coincidir con m6-l05-r07, m6-l05-r08 y m6-l05-r09.">
+<Tabla titulo="Clasificación de arco mínima y EPP por categoría" fuente="NFPA 70E (2024)">
+
+| Cat. | Mínimo (cal/cm²) | Mínimo (J/cm²) | EPP, en resumen |
+|---|---|---|---|
+| 1 | <ValorTabla tabla="nfpa-70e-2024-categorias-epp" fila="1" columna="arco_minimo_cal_cm2" /> | <ValorTabla tabla="nfpa-70e-2024-categorias-epp" fila="1" columna="arco_minimo_j_cm2" /> | Ropa con clasificación de arco; careta envolvente o capucha; casco; gafas; tapones; guantes. |
+| 2 | <ValorTabla tabla="nfpa-70e-2024-categorias-epp" fila="2" columna="arco_minimo_cal_cm2" /> | <ValorTabla tabla="nfpa-70e-2024-categorias-epp" fila="2" columna="arco_minimo_j_cm2" /> | Igual que la 1, más pasamontañas con clasificación de arco bajo la careta. |
+| 3 | <ValorTabla tabla="nfpa-70e-2024-categorias-epp" fila="3" columna="arco_minimo_cal_cm2" /> | <ValorTabla tabla="nfpa-70e-2024-categorias-epp" fila="3" columna="arco_minimo_j_cm2" /> | Ropa en capas hasta alcanzar el mínimo, con capucha de traje de arco; casco; gafas; tapones; guantes. |
+| 4 | <ValorTabla tabla="nfpa-70e-2024-categorias-epp" fila="4" columna="arco_minimo_cal_cm2" /> | <ValorTabla tabla="nfpa-70e-2024-categorias-epp" fila="4" columna="arco_minimo_j_cm2" /> | Igual que la 3, con el mínimo de esta categoría. |
+
+</Tabla>
+
+La clasificación de arco (ATPV o EBT, el menor) debe estar impresa en la etiqueta: «ignífugo» no basta. Debajo, solo algodón u otra fibra natural: el nailon, el poliéster, la licra y el acetato se funden sobre la piel. Sin joyas, reloj ni objetos metálicos. Casco clase E, calzado dieléctrico (EH) y herramientas aisladas de 1000 V (IEC 60900).
+</Revision>
+
+## Fronteras de aproximación por choque
+
+<Figura src="./img/f14-f01.svg" alt="Vista en planta: anillos concéntricos alrededor de partes vivas expuestas, con la frontera restringida en el centro, la limitada alrededor y, en trazo discontinuo, la frontera de relámpago de arco, que se calcula aparte." pie="Las fronteras de choque dependen de la tensión; la de arco sale del estudio del equipo." />
+
+<Revision id="f14-r05" tipo="tabla" severidad="alta" ref="NFPA 70E (2024), Tabla 130.4(E)(a)" confianza="media" estado="pendiente" motivo="Valores de la tabla nfpa-70e-2024-fronteras-ca (verificado: false); cotejar con la edición 2024 y con la 2027. Debe coincidir con m6-l06 (fronteras de choque) y con el acceso por frontera de m6-l06-r02. La referencia numérica de la tabla 130.4(E)(a) debe confirmarse.">
+<Tabla titulo="Fronteras para sistemas de corriente alterna (tensión nominal fase a fase)" fuente="NFPA 70E (2024)">
+
+| Tensión del sistema | Limitada, conductor móvil (m) | Limitada, parte fija (m) | Restringida (m) |
+|---|---|---|---|
+| <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="50 V–150 V" columna="rango_tension" /> | <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="50 V–150 V" columna="limitada_movil_m" /> | <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="50 V–150 V" columna="limitada_fija_m" /> | <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="50 V–150 V" columna="restringida_m" /> |
+| <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="151 V–750 V" columna="rango_tension" /> | <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="151 V–750 V" columna="limitada_movil_m" /> | <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="151 V–750 V" columna="limitada_fija_m" /> | <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="151 V–750 V" columna="restringida_m" /> |
+| <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="751 V–5 kV" columna="rango_tension" /> | <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="751 V–5 kV" columna="limitada_movil_m" /> | <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="751 V–5 kV" columna="limitada_fija_m" /> | <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="751 V–5 kV" columna="restringida_m" /> |
+| <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="5.1 kV–15 kV" columna="rango_tension" /> | <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="5.1 kV–15 kV" columna="limitada_movil_m" /> | <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="5.1 kV–15 kV" columna="limitada_fija_m" /> | <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="5.1 kV–15 kV" columna="restringida_m" /> |
+| <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="15.1 kV–36 kV" columna="rango_tension" /> | <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="15.1 kV–36 kV" columna="limitada_movil_m" /> | <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="15.1 kV–36 kV" columna="limitada_fija_m" /> | <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="15.1 kV–36 kV" columna="restringida_m" /> |
+
+</Tabla>
+</Revision>
+
+<Revision id="f14-r06" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), 130.4 y 130.5" confianza="media" estado="pendiente" motivo="Reglas de acceso por frontera y umbral de la frontera de arco, resumidas de la NFPA 70E; confirmar con 130.4 y 130.5 y con la definición de persona calificada (Art. 100). Debe coincidir con m6-l06-r02 y m6-l06-r06.">
+Dentro de la **limitada**, una persona no calificada solo entra acompañada por una persona calificada. Dentro de la **restringida**, solo personal calificado, con plan de trabajo, protección contra choque y herramientas aisladas. La **frontera de arco** es la distancia a la que se reciben 1,2 cal/cm²; dentro de ella se necesita EPP de arco. La tabla de choque supone una altitud de hasta 900 m: en instalaciones andinas, consulta al responsable de seguridad. Lee siempre la etiqueta del equipo; si el estudio es viejo o el equipo cambió, no te fíes de ella.
+</Revision>

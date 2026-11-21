@@ -1,7 +1,64 @@
 ---
 codigo: F07
 titulo: "Conductores: calibres y ampacidad"
+descripcion: "Calibres AWG y kcmil con su sección en mm², ampacidad del cobre a 60, 75 y 90 °C, factores de temperatura y agrupamiento, y límites de 240.4(D) y 110.14(C)."
 modulo: general
-estado: borrador
-actualizado: 2026-11-18
+lecciones: [M3-L04, M3-L07]
+paginas: 1
+orientacion: vertical
+estado: generado
+actualizado: 2026-11-21
 ---
+
+## Ampacidad del cobre
+
+<Revision id="f07-r01" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.16; Capítulo 9, Tabla 8" confianza="media" estado="pendiente" motivo="Valores de cen-310-16 y cen-cap9-tabla-8 (NEC 2008 cotejado con el CEN 2004), sin verificar contra el CEN 2009. La ficha muestra un extracto de calibres.">Hasta 3 conductores portadores, ambiente de 30 °C; de 250 en adelante, kcmil.</Revision>
+
+<Tabla titulo="Extracto de la Tabla 310.16 (A) y sección de la Tabla 8 (mm²)">
+
+<table><tbody>
+<tr><th scope="col" align="left">Calibre</th><th scope="col" align="right">14</th><th scope="col" align="right">12</th><th scope="col" align="right">10</th><th scope="col" align="right">8</th><th scope="col" align="right">6</th><th scope="col" align="right">4</th><th scope="col" align="right">2</th><th scope="col" align="right">1/0</th><th scope="col" align="right">2/0</th><th scope="col" align="right">3/0</th><th scope="col" align="right">4/0</th><th scope="col" align="right">250</th><th scope="col" align="right">350</th><th scope="col" align="right">500</th></tr>
+<tr><th scope="row" align="left">Sección, mm²</th><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="14" columna="area_mm2" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="area_mm2" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="10" columna="area_mm2" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="8" columna="area_mm2" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="6" columna="area_mm2" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="4" columna="area_mm2" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="2" columna="area_mm2" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="1/0" columna="area_mm2" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="2/0" columna="area_mm2" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="3/0" columna="area_mm2" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="4/0" columna="area_mm2" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="250" columna="area_mm2" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="350" columna="area_mm2" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="500" columna="area_mm2" /></td></tr>
+<tr><th scope="row" align="left">Cu 60 °C, A</th><td align="right"><ValorTabla tabla="cen-310-16" fila="14 AWG" columna="cu60" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu60" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu60" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="8 AWG" columna="cu60" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="6 AWG" columna="cu60" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="4 AWG" columna="cu60" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="2 AWG" columna="cu60" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="1/0 AWG" columna="cu60" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="2/0 AWG" columna="cu60" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="3/0 AWG" columna="cu60" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="4/0 AWG" columna="cu60" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="250 kcmil" columna="cu60" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="350 kcmil" columna="cu60" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="500 kcmil" columna="cu60" /></td></tr>
+<tr><th scope="row" align="left">Cu 75 °C, A</th><td align="right"><ValorTabla tabla="cen-310-16" fila="14 AWG" columna="cu75" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu75" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu75" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="8 AWG" columna="cu75" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="6 AWG" columna="cu75" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="4 AWG" columna="cu75" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="2 AWG" columna="cu75" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="1/0 AWG" columna="cu75" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="2/0 AWG" columna="cu75" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="3/0 AWG" columna="cu75" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="4/0 AWG" columna="cu75" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="250 kcmil" columna="cu75" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="350 kcmil" columna="cu75" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="500 kcmil" columna="cu75" /></td></tr>
+<tr><th scope="row" align="left">Cu 90 °C, A</th><td align="right"><ValorTabla tabla="cen-310-16" fila="14 AWG" columna="cu90" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu90" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu90" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="8 AWG" columna="cu90" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="6 AWG" columna="cu90" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="4 AWG" columna="cu90" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="2 AWG" columna="cu90" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="1/0 AWG" columna="cu90" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="2/0 AWG" columna="cu90" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="3/0 AWG" columna="cu90" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="4/0 AWG" columna="cu90" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="250 kcmil" columna="cu90" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="350 kcmil" columna="cu90" /></td><td align="right"><ValorTabla tabla="cen-310-16" fila="500 kcmil" columna="cu90" /></td></tr>
+</tbody></table>
+
+</Tabla>
+
+## Qué columna usar y qué límites respetar
+
+- **Columna según los terminales.** <Revision id="f07-r02" tipo="normativa" severidad="alta" ref="CEN, Sección 110.14(C)" confianza="media" estado="pendiente" motivo="Resumen de 110.14(C)(1) del NEC 2005/2008; confirmar texto y excepciones en el CEN 2009.">100 A o menos, o 14 a 1 AWG: columna de 60 °C, salvo equipo marcado para 75 °C. Más de 100 A o más de 1 AWG: 75 °C. La de 90 °C solo sirve para partir al aplicar factores, sin pasar de la columna de los terminales.</Revision>
+- **Protección máxima, cobre (240.4(D)).** <Revision id="f07-r03" tipo="tabla" severidad="alta" ref="CEN, Sección 240.4(D)" confianza="media" estado="pendiente" motivo="Valores de cen-240-4-d (CEN 2009 leído en imagen; errata de 30 A para el 12 AWG corregida a 20 A), sin verificar contra el impreso.">14 AWG: <ValorTabla tabla="cen-240-4-d" fila={['14 AWG', 'cobre']} columna="maximo_a" /> A · 12 AWG: <ValorTabla tabla="cen-240-4-d" fila={['12 AWG', 'cobre']} columna="maximo_a" /> A · 10 AWG: <ValorTabla tabla="cen-240-4-d" fila={['10 AWG', 'cobre']} columna="maximo_a" /> A. Los motores (Sección 430) tienen sus propias reglas.</Revision>
+
+## Factores de corrección y de ajuste
+
+<Revision id="f07-r04" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.16 (factores); Sección 310.15(B)(2)(a)" confianza="media" estado="pendiente" motivo="Valores de cen-310-16-correccion-temperatura y cen-310-15-b-2-a, sin verificar contra el CEN 2009. A 26–30 °C el factor es 1; la tabla no da valor donde aparece un guion.">Multiplica la ampacidad por el factor de temperatura (a 26–30 °C vale 1) y por el porcentaje de agrupamiento.</Revision>
+
+<Tabla titulo="Temperatura ambiente distinta de 30 °C: factor por columna">
+
+<table><tbody>
+<tr><th scope="col" align="left">Ambiente, °C</th><th scope="col" align="right">21–25</th><th scope="col" align="right">31–35</th><th scope="col" align="right">36–40</th><th scope="col" align="right">41–45</th><th scope="col" align="right">46–50</th><th scope="col" align="right">51–55</th><th scope="col" align="right">56–60</th><th scope="col" align="right">61–70</th><th scope="col" align="right">71–80</th></tr>
+<tr><th scope="row" align="left">Cu 60 °C</th><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="21–25" columna="f60" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="31–35" columna="f60" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="36–40" columna="f60" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="41–45" columna="f60" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="46–50" columna="f60" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="51–55" columna="f60" /></td><td align="right">—</td><td align="right">—</td><td align="right">—</td></tr>
+<tr><th scope="row" align="left">Cu 75 °C</th><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="21–25" columna="f75" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="31–35" columna="f75" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="36–40" columna="f75" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="41–45" columna="f75" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="46–50" columna="f75" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="51–55" columna="f75" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="56–60" columna="f75" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="61–70" columna="f75" /></td><td align="right">—</td></tr>
+<tr><th scope="row" align="left">Cu 90 °C</th><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="21–25" columna="f90" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="31–35" columna="f90" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="36–40" columna="f90" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="41–45" columna="f90" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="46–50" columna="f90" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="51–55" columna="f90" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="56–60" columna="f90" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="61–70" columna="f90" /></td><td align="right"><ValorTabla tabla="cen-310-16-correccion-temperatura" fila="71–80" columna="f90" /></td></tr>
+</tbody></table>
+
+</Tabla>
+
+<Tabla titulo="Más de 3 conductores portadores en la misma canalización: % de la ampacidad">
+
+<table><tbody>
+<tr><th scope="col" align="left">Conductores</th><th scope="col" align="right">4–6</th><th scope="col" align="right">7–9</th><th scope="col" align="right">10–20</th><th scope="col" align="right">21–30</th><th scope="col" align="right">31–40</th><th scope="col" align="right">41 y más</th></tr>
+<tr><th scope="row" align="left">Porcentaje</th><td align="right"><ValorTabla tabla="cen-310-15-b-2-a" fila="4–6" columna="porcentaje" /> %</td><td align="right"><ValorTabla tabla="cen-310-15-b-2-a" fila="7–9" columna="porcentaje" /> %</td><td align="right"><ValorTabla tabla="cen-310-15-b-2-a" fila="10–20" columna="porcentaje" /> %</td><td align="right"><ValorTabla tabla="cen-310-15-b-2-a" fila="21–30" columna="porcentaje" /> %</td><td align="right"><ValorTabla tabla="cen-310-15-b-2-a" fila="31–40" columna="porcentaje" /> %</td><td align="right"><ValorTabla tabla="cen-310-15-b-2-a" fila="41 y más" columna="porcentaje" /> %</td></tr>
+</tbody></table>
+
+</Tabla>
+
+<Formula nombre="Ampacidad corregida" variables={[{s:'I_{90}', d:'ampacidad de la columna de 90 °C', u:'A'}, {s:'f_t,\ f_a', d:'factores de temperatura y de agrupamiento (porcentaje entre 100)'}]}>
+
+$$
+I_c = I_{90} \cdot f_t \cdot f_a \le I_{\text{terminales}}
+$$
+
+</Formula>

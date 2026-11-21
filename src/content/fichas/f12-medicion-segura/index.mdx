@@ -1,7 +1,88 @@
 ---
 codigo: F12
 titulo: "Medición segura"
-modulo: general
-estado: borrador
-actualizado: 2026-11-18
+descripcion: "Categorías de medición CAT, prueba vivo–muerto–vivo, conexión del multímetro y prueba de aislamiento con megóhmetro: tensiones de prueba, criterios de IR e IP y descarga."
+modulo: medicion
+lecciones: [M2-L01, M2-L02, M2-L05, M6-L03]
+paginas: 2
+orientacion: vertical
+estado: generado
+actualizado: 2026-11-21
 ---
+
+## Categoría del instrumento
+
+<Revision id="f12-r01" tipo="normativa" severidad="media" ref="IEC 61010-2-030" confianza="media" estado="pendiente" motivo="Resumen de las categorías CAT II, III y IV con ejemplos de planta; cotejar la redacción con la norma. Debe coincidir con m2-l01-r02.">
+<Tabla titulo="Categorías de medición en una planta" fuente="IEC 61010-2-030">
+
+| Categoría | Zona | Ejemplos |
+|---|---|---|
+| CAT IV | Origen de la instalación | Acometida, medidor y protección principal |
+| CAT III | Distribución fija | Tableros, CCM, barras, alimentadores y motores fijos |
+| CAT II | Puntos de uso | Tomacorrientes y equipos que se enchufan |
+
+</Tabla>
+</Revision>
+
+<Revision id="f12-r02" tipo="seguridad" severidad="alta" ref="IEC 61010-2-030; IEC 61010-031" confianza="alta" estado="pendiente" motivo="Criterio de selección del instrumento; debe coincidir con m2-l01-r03. La norma expresa la tensión de la categoría respecto a tierra o neutro; el curso pide cubrir la mayor tensión entre puntas (fase–fase), criterio conservador.">
+1. **Categoría igual o mayor** que la del punto: un CAT II no sirve en un tablero. Ante la duda, la más alta.
+2. **Tensión nominal igual o mayor** que la mayor tensión entre las puntas: en 480 V cuentan los 480 V entre fases.
+3. **El conjunto vale lo que su parte más débil:** un multímetro CAT IV con puntas CAT II es CAT II.
+</Revision>
+
+## Vivo–muerto–vivo
+
+<Revision id="f12-r03" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6(7); IEC 61243-3" confianza="alta" estado="pendiente" motivo="Procedimiento de verificación de ausencia de tensión; debe coincidir con m2-l01-r07, m6-l03-r05 y f13-r04. Numeración 120.6 de la edición 2024 (cotejar con 2027).">
+<Pasos>
+1. **Vivo:** el probador de dos polos indica tensión en una fuente conocida y parecida.
+2. **Muerto:** 0 V entre cada par de fases, de cada fase al neutro y de cada conductor a tierra, en el punto de trabajo y tras abrir y bloquear (F13).
+3. **Vivo otra vez:** vuelve a la fuente conocida. Si no indica, la prueba no vale: repite todo con otro probador.
+</Pasos>
+El detector sin contacto nunca declara un circuito sin tensión: si no suena, no demuestra nada.
+</Revision>
+
+## Conexión del multímetro
+
+<Figura src="./img/f12-f01.svg" alt="Tres circuitos: el voltímetro conectado en paralelo con la carga energizada, el amperímetro intercalado en serie en el conductor abierto y el óhmetro sobre la carga con la fuente desconectada." pie="Tensión en paralelo, corriente en serie, resistencia sin tensión." />
+
+<Revision id="f12-r04" tipo="fabricante" severidad="media" ref="Manuales de multímetros digitales" confianza="media" estado="pendiente" motivo="Distribución típica de bornes y fusibles; varía según el modelo. Debe coincidir con m2-l02-r01.">
+La punta negra va en COM. La roja va en V Ω para tensión, resistencia y continuidad; en mA o A solo para medir corriente. Cada borne de corriente tiene su fusible HRC, del valor y tipo que fija el fabricante.
+</Revision>
+
+<Revision id="f12-r05" tipo="seguridad" severidad="media" ref="Manuales de multímetros digitales; M2-L02" confianza="alta" estado="pendiente" motivo="Riesgo del borne de corriente y límites de la medición en serie y del óhmetro; el procedimiento sin tensión está en F13. Debe coincidir con m2-l02-r03, m2-l02-r05 y m2-l02-r13.">
+**Antes de apoyar las puntas, mira el selector y los bornes.** Con la punta roja en A sobre una fuente, el multímetro es un cortocircuito que solo detiene su fusible. Mide corriente en serie solo en circuitos de poca energía; para motores y alimentadores usa la pinza. No midas resistencia ni continuidad con tensión: abre, bloquea y verifica antes.
+</Revision>
+
+## Megóhmetro: aislamiento de un motor
+
+<Revision id="f12-r06" tipo="seguridad" severidad="alta" ref="IEEE 43-2013; NFPA 70E-2024" confianza="media" estado="pendiente" motivo="Preparación de la prueba (trabajo sin tensión y equipos que se desconectan); debe coincidir con m2-l05-r02 y m2-l05-r09. Cotejar con IEEE 43-2013 y con el procedimiento de la planta.">
+**Antes:** abre, bloquea y verifica (F13). Suelta los cables de alimentación y desconecta variadores, arrancadores suaves, capacitores y supresores. L a los bornes unidos del devanado, E a la carcasa. Anota la temperatura. En un cable, el extremo lejano también recibe la tensión de prueba: sepáralo, ponle barrera y aviso, y deja a alguien vigilando.
+</Revision>
+
+<Revision id="f12-r07" tipo="tabla" severidad="alta" ref="IEEE 43-2013, Tablas 1, 3 y 4" confianza="media" estado="pendiente" motivo="Valores de la tabla ieee-43-aislamiento (verificado: false), reconstruida de fuentes secundarias; cotejar con el texto de IEEE 43-2013. Debe coincidir con m2-l05-r01, m2-l05-r04 y m2-l05-r06.">
+<Tabla titulo="Tensión continua de prueba del devanado" fuente="IEEE 43-2013, Tabla 1">
+
+| Tensión nominal del devanado | Tensión de prueba (V c.c.) |
+|---|---|
+| Menos de 1000 V (208, 230, 460 V) | <ValorTabla tabla="ieee-43-aislamiento" fila="tp-menor-1000" columna="valor" /> |
+| 1000 a 2500 V | <ValorTabla tabla="ieee-43-aislamiento" fila="tp-1000-2500" columna="valor" /> |
+| 2501 a 5000 V | <ValorTabla tabla="ieee-43-aislamiento" fila="tp-2501-5000" columna="valor" /> |
+| 5001 a 12 000 V | <ValorTabla tabla="ieee-43-aislamiento" fila="tp-5001-12000" columna="valor" /> |
+| Más de 12 000 V | <ValorTabla tabla="ieee-43-aislamiento" fila="tp-mayor-12000" columna="valor" /> |
+
+</Tabla>
+
+**IR mínimo a 40 °C** (lectura a 1 minuto): <ValorTabla tabla="ieee-43-aislamiento" fila="ir-aleatorio-bt" columna="valor" /> MΩ en devanado aleatorio o preformado de menos de 1 kV; <ValorTabla tabla="ieee-43-aislamiento" fila="ir-preformadas-ca" columna="valor" /> MΩ en devanados de c.a. preformados posteriores a 1970; <ValorTabla tabla="ieee-43-aislamiento" fila="ir-antes-1970" columna="valor" /> MΩ (kV = tensión nominal) en los anteriores. **IP mínimo** por clase térmica: <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-a" columna="valor" /> (105 A), <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-b" columna="valor" /> (130 B), <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-f" columna="valor" /> (155 F) y <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-h" columna="valor" /> (180 H). Si $R_{40}$ pasa de 5000 MΩ, el IP no se usa. Por debajo del mínimo, no energices: limpia, seca y mide de nuevo.
+</Revision>
+
+<Formula nombre="Corrección a 40 °C e índice de polarización" variables={[{s:'K_T', d:'factor de corrección'}, {s:'T', d:'temperatura del devanado', u:'°C'}, {s:'R_1', d:'lectura a 1 minuto', u:'MΩ'}, {s:'R_{10}', d:'lectura a 10 minutos', u:'MΩ'}]}>
+
+$$
+K_T = 0{,}5^{(40 - T)/10} \qquad R_{40} = K_T \cdot R_1 \qquad IP = \frac{R_{10}}{R_1}
+$$
+
+</Formula>
+
+<Revision id="f12-r08" tipo="seguridad" severidad="alta" ref="IEEE 43-2013" confianza="media" estado="pendiente" motivo="Descarga después de la prueba (cuatro veces el tiempo de aplicación) según fuentes secundarias sobre IEEE 43; cotejar con la norma y con el manual del instrumento. Debe coincidir con m2-l05-r11.">
+☐ **Descarga:** no sueltes las puntas hasta que el instrumento marque casi 0 V. ☐ Une el conductor a tierra con un puente de descarga al menos cuatro veces el tiempo que duró la prueba. ☐ Verifica con el probador antes de tocar.
+</Revision>

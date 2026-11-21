@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 118" role="img" font-family="Barlow, sans-serif">
+<title>Tres conexiones del multímetro: voltímetro en paralelo con la carga energizada, amperímetro en serie en el conductor abierto y óhmetro sobre la carga aislada y sin fuente</title>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<!-- panel a: tensión en paralelo -->
+<path d="M14 18 H130 V32 M130 56 V70 H14 M14 18 V34 M14 58 V70"/>
+<circle cx="14" cy="46" r="12"/>
+<rect x="116" y="32" width="28" height="24"/>
+<path d="M84 18 V34 M84 58 V70"/>
+<circle cx="84" cy="46" r="11"/>
+<!-- panel b: corriente en serie -->
+<path d="M174 18 H222 M242 18 H280 V32 M280 56 V70 H174 M174 18 V34 M174 58 V70"/>
+<circle cx="174" cy="46" r="12"/>
+<circle cx="232" cy="18" r="11"/>
+<rect x="266" y="32" width="28" height="24"/>
+<!-- panel c: resistencia sin fuente -->
+<path d="M324 18 H440 V32 M440 56 V70 H324 M324 18 V36 M324 70 V58"/>
+<path d="M324 36 L334 50"/>
+<rect x="426" y="32" width="28" height="24"/>
+<path d="M394 18 V34 M394 58 V70"/>
+<circle cx="394" cy="46" r="11"/>
+</g>
+<g font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--fg)" text-anchor="middle">
+<text x="14" y="50">~</text>
+<text x="84" y="50">V</text>
+<text x="174" y="50">~</text>
+<text x="232" y="22">A</text>
+<text x="394" y="50">Ω</text>
+</g>
+<g fill="var(--fg)"><circle cx="84" cy="18" r="2.6"/><circle cx="84" cy="70" r="2.6"/><circle cx="394" cy="18" r="2.6"/><circle cx="394" cy="70" r="2.6"/></g>
+<g font-size="12" fill="var(--fg)" text-anchor="middle">
+<text x="75" y="95" font-weight="700">Tensión: en paralelo</text>
+<text x="75" y="109">con el circuito energizado</text>
+<text x="233" y="95" font-weight="700">Corriente: en serie</text>
+<text x="233" y="109">abriendo el circuito</text>
+<text x="380" y="95" font-weight="700">Resistencia: sin tensión</text>
+<text x="380" y="109">y con el elemento aislado</text>
+</g>
+</svg>

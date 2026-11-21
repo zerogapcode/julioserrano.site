@@ -10,62 +10,50 @@ estado: generado
 actualizado: 2026-11-21
 ---
 
-<Seguridad nivel="peligro" titulo="Esta ficha no te habilita a trabajar solo">
+<Seguridad nivel="peligro" titulo="Solo personal calificado, con procedimiento escrito y EPP">
 <Revision id="f13-r01" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6; OSHA 29 CFR 1910.147" confianza="alta" estado="pendiente" motivo="Advertencia general de seguridad crítica; debe coincidir con m6-l03-r09 y remitir al procedimiento escrito de la empresa.">
-Bloquear y verificar es trabajo de personal calificado, con formación, EPP y el procedimiento escrito de su empresa. Si el de tu empresa es más estricto, sigue ese. Mientras no verifiques, el equipo está energizado. Para practicar, usa 24 V y un instructor (P19).
+Mientras no verifiques, está energizado. Para practicar, usa 24 V e instructor (P19).
 </Revision>
 </Seguridad>
 
-<Figura src="./img/f13-f01.svg" alt="Las cinco reglas de oro en orden, cada una con su ícono: seccionador abierto para desconectar, candado para bloquear y etiquetar, probador con 0 V para verificar, símbolo de tierra para poner a tierra y en cortocircuito, y una barrera para proteger lo cercano." pie="Cinco reglas de oro (M6-L03). El orden no se cambia." />
+**Cinco reglas de oro, en este orden:** **1** Desconectar · **2** Bloquear y etiquetar · **3** Verificar la ausencia de tensión · **4** Poner a tierra y en cortocircuito · **5** Proteger lo cercano.
 
 ## Ocho pasos del bloqueo individual
 
 <Revision id="f13-r02" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6; OSHA 29 CFR 1910.147" confianza="media" estado="pendiente" motivo="Secuencia de bloqueo y etiquetado y su correspondencia con las cinco reglas; debe coincidir con m6-l03-r02, m6-l04-r02 y p19-r03. Revisar el orden y el alcance de cada paso.">
-<Tabla titulo="Marca cada paso cuando lo cumplas">
+<Tabla titulo="Marca cada paso; entre paréntesis, la regla de oro">
 
-| ☐ | Paso | Qué haces | Regla |
-|---|---|---|---|
-| ☐ | 1. Prepara | Procedimiento escrito, esquema e inventario de energías: eléctrica, mecánica, neumática, hidráulica, gravedad y térmica. | |
-| ☐ | 2. Avisa | Informa a operación y a todo el que pueda verse afectado. | |
-| ☐ | 3. Para | Detén con el mando normal. No abras un seccionador con carga. | |
-| ☐ | 4. Aísla | Abre -Q1 y todas las fuentes: mando (-F3), retornos, planta eléctrica. | 1 |
-| ☐ | 5. Bloquea | Tu candado y tu tarjeta en cada punto; la llave, contigo. | 2 |
-| ☐ | 6. Descarga | Condensadores, resortes, presión; calza las cargas elevadas. | |
-| ☐ | 7. Verifica | Intento de arranque y medición con probador. Una no sustituye a la otra. | 3 |
-| ☐ | 8. Trabaja | Solo si todo se cumplió y el responsable lo permite. | |
+| ☐ | Paso | Qué haces |
+|---|---|---|
+| ☐ | 1. Prepara | Procedimiento, esquema e inventario de energías. |
+| ☐ | 2. Avisa | Informa a operación y a todo el que pueda verse afectado. |
+| ☐ | 3. Para | Con el mando normal; no abras un seccionador con carga. |
+| ☐ | 4. Aísla (1) | Abre -Q1 y todas las fuentes: mando -F3, retornos, planta eléctrica. |
+| ☐ | 5. Bloquea (2) | Tu candado y tu tarjeta en cada punto; la llave, contigo. |
+| ☐ | 6. Descarga | Condensadores, resortes, presión; calza las cargas elevadas. |
+| ☐ | 7. Verifica (3) | Intento de arranque y medición con probador; una no sustituye a la otra. |
+| ☐ | 8. Trabaja | Solo si todo se cumplió y el responsable lo permite. |
 
 </Tabla>
 </Revision>
 
-<Revision id="f13-r03" tipo="seguridad" severidad="alta" ref="IEC 61230; NFPA 70E-2024, 120.6" confianza="media" estado="pendiente" motivo="Reglas 4 y 5: orden de la puesta a tierra temporal y delimitación; dependen de la instalación y del procedimiento de la empresa. Debe coincidir con m6-l03-r07.">
-**Reglas 4 y 5, donde corresponda:** la tierra y el cortocircuito van **después** de verificar; primero se conecta a tierra y luego cada fase, y se retiran al revés. Delimita el área y cubre las partes que sigan con tensión.
-</Revision>
-
-## Verificación vivo–muerto–vivo
+## Verificar y poner a tierra
 
 <Revision id="f13-r04" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6; IEC 61243-3" confianza="alta" estado="pendiente" motivo="Procedimiento de verificación; debe coincidir con m6-l03-r05, m2-l01-r07 y p19-r04. Numeración 120.6 de la edición 2024 (cotejar con 2027).">
-<Pasos>
-1. **Vivo.** Comprueba el probador de dos polos en una fuente conocida con tensión parecida: debe indicarla.
-2. **Muerto.** Mide entre cada par de fases, de cada fase al neutro (si existe) y de cada conductor a tierra: todo debe dar 0 V. Con 3 fases y tierra son 6 mediciones.
-3. **Vivo otra vez.** Vuelve a la fuente conocida. Si el probador no indica, la prueba no vale: repáralo o cámbialo y repite todo.
-</Pasos>
+☐ **Vivo:** el probador de dos polos indica tensión en una fuente conocida y parecida. ☐ **Muerto:** 0 V entre cada par de fases, de cada fase al neutro (si existe) y de cada conductor a tierra; con 3 fases y tierra, 6 mediciones. ☐ **Vivo otra vez:** si el probador no indica, la prueba no vale: repite con otro. Una lectura distinta de cero detiene el trabajo.
 </Revision>
 
-Una lectura distinta de cero detiene el trabajo: busca la fuente y vuelve a la regla 1. El detector sin contacto nunca declara un circuito sin tensión.
-
-## Bloqueo grupal, relevo y candado ajeno
-
-<Revision id="f13-r05" tipo="seguridad" severidad="alta" ref="OSHA 29 CFR 1910.147(f)(3)" confianza="media" estado="pendiente" motivo="Reglas de bloqueo grupal, cambio de turno y retiro de un candado ajeno, tomadas de la práctica de OSHA; debe coincidir con m6-l04-r03. Confirmar con el procedimiento de la empresa y con un instructor certificado.">
-
-- **Un trabajador, un candado, una llave.** Si el punto no admite candado, una tarjeta sola no es bloqueo: pide medidas adicionales al responsable.
-- **Grupal:** candados del grupo en cada punto, llaves en la caja de bloqueo grupal y cada trabajador la cierra con su candado. Un responsable lleva el registro y retira el suyo al final.
-- **Relevo:** el que entra pone su candado y su tarjeta antes de que el que sale retire los suyos. El equipo nunca queda sin bloqueo.
-- **Candado ajeno:** nunca lo retires «porque ya se fue». Solo con el procedimiento de la empresa: confirmar que no está en la instalación, intentar localizarlo, que el responsable compruebe que el equipo está seguro, dejar constancia escrita y avisarle antes de que vuelva a trabajar.
-
+<Revision id="f13-r03" tipo="seguridad" severidad="alta" ref="IEC 61230; NFPA 70E-2024, 120.6" confianza="media" estado="pendiente" motivo="Reglas 4 y 5: orden de la puesta a tierra temporal y delimitación; dependen de la instalación y del procedimiento de la empresa. Debe coincidir con m6-l03-r07.">
+**Reglas 4 y 5, donde corresponda:** tierra y cortocircuito **después** de verificar: primero a tierra, luego cada fase; se retiran al revés. Delimita el área y cubre lo que siga con tensión.
 </Revision>
 
-## Retiro del bloqueo y reenergización
+## Bloqueo grupal, relevo y retiro
 
-<Revision id="f13-r06" tipo="seguridad" severidad="alta" ref="OSHA 29 CFR 1910.147; M6-L04" confianza="media" estado="pendiente" motivo="Orden de retiro del bloqueo y reenergización; debe coincidir con m6-l04 y p19-r05.">
-☐ Retira herramientas y materiales y repón tapas y protecciones. ☐ Aleja al personal a zona segura y cuéntalo. ☐ Cada quien retira su candado y su tarjeta; el responsable, el último. ☐ Avisa a operación. ☐ Energiza solo cuando el responsable lo autorice, con todos fuera de las partes vivas.
+<Revision id="f13-r05" tipo="seguridad" severidad="alta" ref="OSHA 29 CFR 1910.147(f)(3)" confianza="media" estado="pendiente" motivo="Reglas de bloqueo grupal, cambio de turno, retiro de un candado ajeno y retiro del bloqueo, tomadas de la práctica de OSHA; debe coincidir con m6-l04-r03 y p19-r05. Confirmar con el procedimiento de la empresa y con un instructor certificado.">
+
+- **Un trabajador, un candado, una llave.** Sin orejas para candado, una tarjeta sola no es bloqueo: consulta al responsable.
+- **Grupal y relevo:** llaves en la caja de bloqueo grupal, cerrada con el candado de cada trabajador; el responsable lleva el registro y retira el suyo al final. El que entra pone su candado antes de que el que sale retire el suyo.
+- **Candado ajeno:** nunca «porque ya se fue». Solo con el procedimiento de la empresa: confirma que no está en la instalación, intenta localizarlo, que el responsable compruebe que el equipo es seguro, deja constancia escrita y avísale antes de que vuelva.
+- **Retiro:** ☐ herramientas fuera y tapas puestas ☐ personal a zona segura ☐ cada quien retira su candado y tarjeta ☐ aviso a operación ☐ energiza solo con autorización del responsable.
+
 </Revision>

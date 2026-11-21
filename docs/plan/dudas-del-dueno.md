@@ -351,3 +351,21 @@
 - Las 176 definiciones nuevas salen casi tal cual de las lecciones y no tienen `fuente`: revisar a fondo.
 - `desbalance-de-tension` tiene un sinónimo raro, «desclasificacion» (ya existía).
 - Slugs de `terminosClave` de las lecciones que no existan fuera de las propuestas: no comprobados globalmente.
+## Fichas F01–F05 (ninguna retenida; todas con insignia)
+- F03: orientación del arco de contactos temporizados; símbolos del seccionador y del guardamotor: cotejar con IEC 60617 vigente (confianza baja en una marca).
+- F05: sin el texto de NTF 398 ni NTF 391; símbolos de uso común (base ANSI Y32.9); los más dudosos: GFCI, WP, timbre, voz/datos, TV.
+- F02: lectura fase-tierra en delta sin tierra «inestable»; usos típicos de 13,8 y 34,5 kV por confirmar con CORPOELEC.
+- Texto de SVG ≥ 12 unidades implica 8,5–10 pt impresos; F03 y F05 (dos figuras de 72–80 mm) pueden no caber en 1 página: comprobar con fichas-pdf.
+- Plataforma (opcional): permitir texto < 12 unidades en hojas de símbolos; renderizar `[ ]` como casilla (se usaron tareas GFM).
+## Fichas F11–F15 (RETENIDAS: F12, F13, F14, F15; F11 se publica)
+- Cinco reglas: M6-L04 («desconectar, impedir la reconexión, verificar, tierra, señalizar») vs M6-L03 (termina en «proteger lo cercano»): se siguió M6-L03. Unificar redacción.
+- F12 queda retenida por seguridad alta (vivo–muerto–vivo y selección CAT), como M2-L01; el plan la daba S/T sin alta.
+- «Tabla 130.4(E)(a)» de fronteras, NFPA 70E 2027 y valores IEEE 43 por cotejar. VEN 911, teléfonos locales y artículos de LOPCYMAT sin número.
+- F11, F12, F14, F15 declaran 2 páginas; F13 cabe en 1 (246 de 255 mm).
+- PLATAFORMA (decisión): en impresión, cada ValorTabla con verificado:false imprime «[Valor pendiente de verificación…]» y cada <Revision> pendiente imprime borde/insignia. Ocultarlos en print.css quitaría el aviso al lector: preferible un único aviso «En revisión técnica» en la cabecera de la ficha y ocultar el resto. Hacerlo tras el build.
+## Fichas F06–F10 (ninguna retenida; F07 y F09 con marcas altas de tabla/normativa que no retienen)
+- F10: filas de 12 puntas en triángulo (alta y baja) y estrella en paralelo (unión 4-5-6-10-11-12) deducidas de la topología, no de tabla fuente: cotejar con NEMA MG 1.
+- F06: negro/rojo/azul (208Y/120 V) y marrón/naranja/amarillo (480Y/277 V) = práctica estadounidense (dato local, confianza baja); colores de hilo IEC 60204-1 13.2 y BN/BU/BK/WH sin tabla (marca de confianza media). Patrones con trazos (el validador rechaza fill="url(#…)").
+- F09: porcentajes de 430.32 (125/115/140/130 %) sin tabla para cotejar.
+- F08: usa R en c.c. de Tabla 8; desde 1/0 AWG o FP bajo remite a Tabla 9.
+- Tablas anchas escritas como <table> HTML con align="right" (prose.css impone min-width 6em); marcas de revisión en línea para ahorrar espacio. Altura medida: F06 251 mm, F07 249 mm (límite 255 mm).

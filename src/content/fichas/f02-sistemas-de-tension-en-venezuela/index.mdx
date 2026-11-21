@@ -1,7 +1,73 @@
 ---
 codigo: F02
 titulo: "Sistemas de tensión en Venezuela"
+descripcion: "Esquemas de 120/240 V, 208Y/120 V, 480Y/277 V y 480 V en delta con las lecturas esperadas del voltímetro, más 13,8 y 34,5 kV y los nombres de las fases."
 modulo: general
-estado: borrador
-actualizado: 2026-11-18
+lecciones: [M1-L09, M2-L03, M3-L03]
+paginas: 1
+orientacion: vertical
+estado: generado
+actualizado: 2026-11-21
 ---
+
+## Qué debe marcar el voltímetro
+
+<Figura src="./img/f02-f01.svg" alt="Cuatro sistemas con su esquema y sus lecturas. 120/240 V monofásico de tres hilos: fase-neutro 120 V, entre fases 240 V, fase-tierra 120 V y neutro-tierra casi 0 V. 208Y/120 V: 120, 208, 120 y casi 0 V. 480Y/277 V: 277, 480, 277 y casi 0 V. 480 V en delta sin neutro: 480 V entre fases y lectura fase-tierra inestable." />
+
+<Seguridad nivel="advertencia">
+<Revision id="f02-r01" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Recordatorio general de que toda medición con tensión exige personal calificado; el procedimiento completo está en F12.">
+Medir en un tablero energizado es trabajo solo para personal calificado, con EPP y procedimiento (F12, F14). Estas lecturas son nominales: en un sistema sano, la tensión entre fases es 1,73 veces la de fase a neutro.
+</Revision>
+</Seguridad>
+
+<Tabla titulo="Dónde está cada sistema y qué alimenta">
+
+| Sistema | Dónde lo encuentras | Cargas típicas |
+|---|---|---|
+| 120/240 V monofásico | Viviendas y locales pequeños | Alumbrado y tomas a 120 V; cocina, secadora y aire a 240 V |
+| 208Y/120 V | Edificios, comercios y talleres | Tomas y alumbrado a 120 V; motores y aires a 208 V |
+| 480Y/277 V | Industria | Alumbrado de naves a 277 V; motores a 480 V |
+| 480 V en delta | Plantas sin neutro | Motores a 480 V; el mando de 120 V sale de un transformador |
+
+</Tabla>
+
+<Revision id="f02-r02" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Usos típicos según fuentes secundarias (trabajos de grado y manuales de la antigua EDC); confirmar con las normas de servicio vigentes de CORPOELEC.">
+La red venezolana trabaja a 60 Hz. En el taller oirás «la 110» para los 120 V y «la 220» para los 208 V o 240 V: son nombres de uso. Antes de conectar un equipo, mide y lee su placa.
+</Revision>
+
+## Media tensión y nombres de las fases
+
+<Tabla titulo="Distribución en media tensión (tensión entre fases)">
+
+| Nivel | Entre fases | Fase-neutro | Uso |
+|---|---|---|---|
+| 13,8 kV | 13 800 V | 7,97 kV | Red de distribución; plantas grandes |
+| 34,5 kV | 34 500 V | 19,92 kV | Alimentadores largos, zonas rurales |
+
+</Tabla>
+
+<Revision id="f02-r03" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Niveles de distribución de CORPOELEC tomados de fuentes secundarias; los usos por zona son orientativos.">
+Los 13,8 y 34,5 kV son tensiones entre fases; los transformadores de distribución las bajan a los sistemas de arriba. En media tensión no se mide con instrumento de taller.
+</Revision>
+
+<Revision id="f02-r04" tipo="normativa" severidad="media" ref="CEN, Secciones 200.6 y 250.119" confianza="media" estado="pendiente" motivo="Requisitos de identificación verificados en el texto de 2004; confirmar la redacción y la numeración del CEN 2009.">
+Fases: L1, L2, L3, también llamadas R-S-T o A-B-C. El neutro es blanco o gris y la puesta a tierra de equipos, verde o verde con franjas amarillas; el CEN no fija colores de fase (F06) <Norma ref="CEN, Secciones 200.6 y 250.119" />.
+</Revision>
+
+<EjemploResuelto titulo="De tensión de línea a tensión de fase" verificar={[{expr:'480/sqrt(3)', esperado:277.1}, {expr:'208/sqrt(3)', esperado:120.1}, {expr:'13800/sqrt(3)', esperado:7967}, {expr:'34500/sqrt(3)', esperado:19919}]}>
+  <Datos>Tensión entre fases $V_L$ de cada red.</Datos>
+  <Paso n="1" titulo="Baja tensión">$V_F = V_L / \sqrt{3}$: $480 / \sqrt{3} \approx 277{,}1\ \text{V}$ y $208 / \sqrt{3} \approx 120{,}1\ \text{V}$</Paso>
+  <Paso n="2" titulo="Media tensión">$13\,800 / \sqrt{3} \approx 7967\ \text{V}$ y $34\,500 / \sqrt{3} \approx 19\,919\ \text{V}$</Paso>
+  <Resultado>277 V · 120 V · 7,97 kV · 19,92 kV</Resultado>
+  <Comprobacion>Cada resultado multiplicado por $\sqrt{3}$ devuelve la tensión entre fases.</Comprobacion>
+</EjemploResuelto>
+
+## Cuándo desconfiar
+
+<ErroresComunes>
+
+- **Una fase marca mucho menos que las otras** → busca un fusible abierto o un conductor flojo aguas arriba.
+- **Neutro-tierra con varios voltios** → neutro desconectado o desbalance fuerte: avisa al responsable, no lo ignores.
+- <Revision id="f02-r05" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="En delta sin conexión a tierra la lectura fase-tierra depende de la fuga y de la impedancia del instrumento; criterio general de detección de una fase a tierra.">**En delta, fase-tierra inestable** → es normal con voltímetro de alta impedancia. Si una fase marca cerca de 0 V y las otras dos cerca de 480 V, hay una fase a tierra.</Revision>
+
+</ErroresComunes>
