@@ -7,12 +7,12 @@ preguntas:
     tipo: ordenar
     enunciado: "Ordena las cinco reglas de oro, desde la primera hasta la última."
     elementos:
-      - "Desconecta: abre todas las fuentes de tensión."
-      - "Bloquea y etiqueta cada punto abierto."
+      - "Desconecta (secciona): abre todas las fuentes de tensión."
+      - "Impide la reconexión: bloquea y etiqueta cada punto abierto."
       - "Verifica la ausencia de tensión con un probador."
       - "Pon a tierra y en cortocircuito, donde corresponda."
-      - "Protege lo cercano: delimita el área y cubre lo que siga con tensión."
-    explicacion: "Primero se corta la energía, después se impide que alguien la restablezca. Solo entonces se demuestra que no hay tensión, y únicamente con esa prueba hecha se pone a tierra: si hubiera tensión, la tierra causaría un cortocircuito con arco. La última regla protege de las partes vecinas que no se pudieron desconectar."
+      - "Protege frente a elementos próximos en tensión y delimita la zona de trabajo."
+    explicacion: "Primero se corta la energía, después se impide que alguien la restablezca. Solo entonces se demuestra que no hay tensión, y únicamente con esa prueba hecha se pone a tierra: si hubiera tensión, la tierra causaría un cortocircuito con arco. La última regla protege de los elementos próximos que no se pudieron desconectar."
     dificultad: 1
 
   - id: p02

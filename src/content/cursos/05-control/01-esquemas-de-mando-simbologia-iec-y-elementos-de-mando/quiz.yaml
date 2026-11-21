@@ -33,8 +33,8 @@ preguntas:
       - { texto: "Negro", correcta: true, retro: "Sí: es el color preferente para el paro." }
       - { texto: "Gris", correcta: true, retro: "Sí: está admitido para el paro." }
       - { texto: "Blanco", correcta: true, retro: "Sí: está admitido, aunque para el paro se prefiere el negro." }
-      - { texto: "Verde", retro: "No: el verde no debe usarse para el paro; se asocia con la marcha y las condiciones normales." }
-    explicacion: "Paro en negro, gris o blanco, con preferencia por el negro, y nunca en verde. El rojo sobre fondo amarillo queda para la parada de emergencia. Este resumen está en revisión técnica contra la edición vigente de la norma."
+      - { texto: "Verde", retro: "No: el verde no figura entre los colores de paro; se asocia con la marcha y las condiciones normales." }
+    explicacion: "Paro en negro (preferente), gris o blanco; el verde es de marcha. El rojo sobre fondo amarillo queda para la parada de emergencia. Es lo que da la tabla de colores de la IEC 60204-1."
     dificultad: 2
 
   - id: p04

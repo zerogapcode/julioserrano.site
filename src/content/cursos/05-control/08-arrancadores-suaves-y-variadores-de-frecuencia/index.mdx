@@ -25,7 +25,7 @@ herramientas:
 practicas: [P16]
 fichas: []
 normas: ["CEN, Sección 430.122", "IEC 61800-5-1", "IEC 60947-4-2", "IEEE 519"]
-seguridadCritica: false
+seguridadCritica: true
 estado: generado
 actualizado: 2026-11-21
 ---
@@ -116,7 +116,7 @@ Por encima de 60 Hz la tensión ya no puede subir: el motor gira más rápido pe
 
 ## Conexión, parámetros y fallas típicas
 
-La red entra por L1-L2-L3 y el motor sale por U-V-W, con el conductor de puesta a tierra de equipos (PE) en los dos lados. Si conectas la red a U-V-W, al energizar dañas el inversor. Para invertir el giro no se cruzan fases: se cambia el sentido con un parámetro o con la entrada de «atrás».
+La red entra por L1-L2-L3 y el motor sale por U-V-W, con el conductor de puesta a tierra de equipos (PE) en los dos lados. Si conectas la red a U-V-W, al energizar dañas el inversor. Para invertir el giro lo normal es usar la entrada de «atrás» o el parámetro de sentido; cruzar dos fases de salida también lo invierte, pero solo con el variador sin tensión y bloqueado, nunca con la red conectada a U-V-W.
 
 <Revision id="m5-l08-r03" tipo="normativa" severidad="media" ref="CEN, Sección 430.122(A)" confianza="media" estado="pendiente" motivo="Requisito del NEC 2005/2008, Artículo 430 Parte X (sistemas de accionamiento de velocidad ajustable); confirmar numeración y texto en el CEN 2009.">
 El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) pide que los conductores que alimentan el variador tengan una ampacidad de al menos 125 % de su corriente nominal de entrada <Norma ref="CEN, Sección 430.122(A)" />. La corriente de entrada sale de la placa del variador, no de la del motor.

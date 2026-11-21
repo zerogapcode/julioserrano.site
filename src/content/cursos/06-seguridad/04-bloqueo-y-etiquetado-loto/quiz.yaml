@@ -42,12 +42,12 @@ preguntas:
 
   - id: p04
     tipo: verdadero-falso
-    enunciado: "Si el intento de arranque desde el mando normal no hace girar el motor, ya no es necesario medir la ausencia de tensión."
+    enunciado: "Un compañero de otro turno se fue sin retirar su candado de la caja de bloqueo y el equipo debe volver a servicio. Como urge, el responsable puede cortar el candado sin más trámite."
     respuesta: false
-    retroVerdadero: "Es falso: el intento prueba que el mando no arranca el motor, pero no demuestra que los bornes estén sin tensión."
-    retroFalso: "Correcto: un fusible de mando abierto también impide el arranque y los bornes de potencia pueden seguir con tensión. Hay que medir."
-    explicacion: "El intento de arranque y la medición con probador son dos comprobaciones distintas y ninguna sustituye a la otra."
-    dificultad: 1
+    retroVerdadero: "Es falso: el candado de un trabajador ausente solo se retira con el procedimiento de la empresa, con constancia escrita y avisando después a su dueño."
+    retroFalso: "Correcto: hay que verificar que la persona ya no está en la instalación, intentar localizarla, comprobar que el equipo está seguro, dejar constancia escrita y avisarle antes de que vuelva a trabajar."
+    explicacion: "La urgencia no autoriza a saltarse el procedimiento. En el cambio de turno, quien entra coloca su candado antes de que quien sale retire el suyo, para que el equipo nunca quede sin bloqueo."
+    dificultad: 2
 
   - id: p05
     tipo: numerica

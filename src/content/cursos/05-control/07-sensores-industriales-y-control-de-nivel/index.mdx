@@ -91,7 +91,7 @@ Revisa en la hoja de datos la corriente de fuga y la corriente mínima de carga,
 
 La instalación típica de un edificio tiene dos depósitos. Abajo, la **cisterna** recibe el agua de la calle; arriba, el **tanque elevado** reparte por gravedad. La bomba saca de la cisterna y llena el tanque. Hay que vigilar los dos: arriba, para parar cuando el tanque se llena; abajo, para parar cuando la cisterna se vacía.
 
-En el tanque elevado se usa un interruptor de flotador. La boya se inclina con el nivel y conmuta un contacto con retención mecánica. Para llenado se usa el contacto que **abre con el tanque lleno**; en el esquema, -B2 (11-12). Para vaciado, como un pozo de achique, se usa el otro. La distancia entre arranque y parada la fija el largo libre del cable: es la histéresis.
+En el tanque elevado se usa un interruptor de flotador. La boya se inclina con el nivel y conmuta un contacto de acción brusca, sin retención eléctrica. Para llenado se usa el contacto que **abre con el tanque lleno**; en el esquema, -B2 (11-12). Para vaciado, como un pozo de achique, se usa el otro. La distancia entre arranque y parada la fija el largo libre del cable: es la histéresis.
 
 En la cisterna se usa un relé de nivel por electrodos -K5. Tres varillas cuelgan a distinta altura: E3 es la referencia, E2 marca el nivel bajo y E1 el alto. El relé aplica una tensión alterna baja entre ellas y detecta si el agua las une.
 
@@ -179,7 +179,7 @@ La recomendación NAMUR NE 43 trata como falla una señal menor de 3,6 mA o mayo
   <Paso n="2" oculto respuesta="20" unidad="psi" tolerancia="0.1">¿Cuál es el diferencial del presostato?</Paso>
   <Paso n="3" oculto respuesta="1.38" unidad="bar" tolerancia="0.02">Pásalo a bar (1 psi = 0,06895 bar).</Paso>
   <Paso n="4" oculto respuesta="28" unidad="psi" tolerancia="0.1"><Revision id="m5-l07-r09" tipo="fabricante" severidad="media" ref="Instrucciones del tanque hidroneumático" confianza="media" estado="pendiente" motivo="Criterio de precarga típico de tanques de membrana; confirmar con el fabricante del tanque.">Muchos fabricantes de tanques de membrana piden una precarga de aire 2 psi por debajo de la presión de arranque, medida con el tanque sin agua.</Revision> ¿Qué precarga pondrías?</Paso>
-  <Paso n="5" oculto pregunta="Con los meses, el tanque pierde el aire y se llena de agua. ¿Qué notarás en la bomba?">Arranca y para cada pocos segundos: sin colchón de aire, el tanque no guarda agua a presión y la banda entre 30 y 50 psi se recorre casi al instante. Hay que restituir la precarga, con la bomba bloqueada y el tanque sin agua.</Paso>
+  <Paso n="5" oculto pregunta="Con los meses, el tanque pierde el aire y se llena de agua. ¿Qué notarás en la bomba?">Arranca y para cada pocos segundos: sin colchón de aire, el tanque no guarda agua a presión y la banda entre 30 y 50 psi se recorre casi al instante. Hay que restituir la precarga con la bomba bloqueada y etiquetada, el tanque despresurizado y sin agua.</Paso>
 </EjemploGuiado>
 
 ## En Venezuela

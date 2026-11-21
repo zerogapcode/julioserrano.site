@@ -11,7 +11,7 @@ preguntas:
       - { texto: "Prohibición: no se puede entrar bajo ninguna circunstancia.", retro: "Las prohibiciones son círculos rojos con una barra. El triángulo avisa de un riesgo; quien está autorizado y sigue el procedimiento puede entrar." }
       - { texto: "Obligación: debes usar casco y guantes.", retro: "Las obligaciones son círculos azules con el equipo o la acción que debes realizar." }
       - { texto: "Condición segura: la instalación está sin tensión.", retro: "Las condiciones seguras son cuadrados o rectángulos verdes. Ninguna señal indica que no haya tensión: eso solo se comprueba con un instrumento." }
-    explicacion: "El color y la forma dicen el tipo de mensaje: el triángulo amarillo advierte de un peligro. La señal informa, pero no protege ni indica el estado de la instalación. Esta clasificación está en revisión técnica contra la NVF 187:2003."
+    explicacion: "El color y la forma dicen el tipo de mensaje: el triángulo amarillo advierte de un peligro. La señal informa, pero no protege ni indica el estado de la instalación."
     dificultad: 1
 
   - id: p02
@@ -41,13 +41,13 @@ preguntas:
     tipo: ordenar
     enunciado: "Ordena los pasos para entrar a una bóveda de transformadores, desde el primero hasta la entrada."
     elementos:
-      - "Evaluar los peligros y emitir el permiso de entrada firmado."
+      - "Evaluar los peligros y preparar el permiso de entrada."
       - "Aislar las energías con bloqueo y delimitar la zona."
       - "Medir la atmósfera desde afuera: oxígeno, inflamables y tóxicos."
       - "Ventilar y repetir las mediciones hasta que estén en rango."
-      - "Dejar al vigía afuera, con comunicación y el plan de rescate listo."
+      - "Dejar al vigía afuera, con comunicación y el plan de rescate listo, y firmar el permiso."
       - "Entrar, midiendo la atmósfera de forma continua."
-    explicacion: "Primero se evalúa y se autoriza. Luego se aísla la energía y se mide desde afuera, antes de que nadie respire ese aire; si hace falta, se ventila y se mide otra vez. Con el vigía y el rescate en su sitio se entra, y la medición continúa mientras dura el trabajo. Este orden está en revisión técnica."
+    explicacion: "Primero se evalúa y se prepara el permiso. Luego se aísla la energía y se mide desde afuera, antes de que nadie respire ese aire; si hace falta, se ventila y se mide otra vez. Con el vigía y el rescate en su sitio y el permiso firmado se entra, y la medición continúa mientras dura el trabajo."
     dificultad: 2
 
   - id: p05
@@ -93,5 +93,5 @@ preguntas:
       - { texto: "Entras con la linterna encendida y sales si te mareas.", retro: "La falta de oxígeno puede hacerte perder el conocimiento sin aviso; la linterna no mide nada." }
       - { texto: "Entras con una mascarilla de tela o quirúrgica.", retro: "Una mascarilla de tela no aporta oxígeno: solo un equipo de respiración autónomo o de aire suministrado, con formación, lo haría." }
       - { texto: "Metes oxígeno puro para subir el porcentaje.", retro: "El oxígeno puro aumenta el riesgo de incendio y no es ventilación; se ventila con aire." }
-    explicacion: "Como referencia, el oxígeno debe estar entre 19,5 % y 23,5 %. Con 18,0 % la atmósfera es deficiente: se ventila con aire forzado y se mide de nuevo; mientras tanto, nadie entra. Estos límites están en revisión técnica."
+    explicacion: "Como referencia, el oxígeno debe estar entre 19,5 % y 23,5 %. Con 18,0 % la atmósfera es deficiente: se ventila con aire forzado y se mide de nuevo; mientras tanto, nadie entra."
     dificultad: 2

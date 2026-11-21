@@ -113,7 +113,7 @@ Para practicar sin comprar un PLC tienes OpenPLC, de código abierto, y el entor
   <Paso n="3" titulo="Añade el contactor">$t_{\text{total}} = 29\ \text{ms} + 20\ \text{ms} = 49\ \text{ms}$ <Porque>Hasta que -K1 abre sus contactos principales, el motor sigue recibiendo corriente.</Porque></Paso>
   <Paso n="4" titulo="Pulso más corto que se garantiza ver">$t_{\text{pulso}} = 8\ \text{ms} + 3\ \text{ms} = 11\ \text{ms}$ <Porque>Un pulso que dure al menos un ciclo más el filtro coincide siempre con una lectura.</Porque></Paso>
   <Resultado>Peor caso: 29 ms hasta que abre el relé de salida y 49 ms hasta que -K1 suelta. Cualquier pulso de 11 ms o más se detecta.</Resultado>
-  <Comprobacion>Un dedo mantiene un pulsador más de 100 ms, unas diez veces 11 ms ✓. Y 49 ms es menos que un parpadeo: para un motor la respuesta es inmediata.</Comprobacion>
+  <Comprobacion>Un dedo mantiene un pulsador más de 100 ms, casi diez veces 11 ms ✓. Y 49 ms es menos que un parpadeo: para un motor la respuesta es inmediata.</Comprobacion>
 </EjemploResuelto>
 
 <Revision id="m5-l09-r04" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Tiempos de filtro, de relé de salida y de apertura del contactor elegidos como valores ilustrativos; dependen del fabricante.">
@@ -136,7 +136,7 @@ Los retardos del filtro, del relé de salida y del contactor salen de las hojas 
 Muchas plantas del país mezclan tableros de relés de hace décadas con PLC nuevos, y es común que el técnico tenga que migrar uno al otro. Con los cortes y las transferencias a la planta eléctrica, el PLC se reinicia a menudo.
 </Revision>
 
-Al volver la red, el PLC arranca con las salidas en 0 y la retención perdida: el motor queda parado, como un mando de tres hilos. Eso es lo correcto. Pero si alguien guarda la retención en una variable remanente (RETAIN) para «no perder el estado», el motor arrancará solo tras el corte. Revisa eso antes de poner en marcha un tablero ajeno.
+Al volver la red, el PLC arranca con las salidas en 0 y la retención perdida: el motor queda parado, como un mando de tres hilos. Eso es lo correcto. Pero en algunos equipos, si alguien guarda la retención en una variable remanente (RETAIN) para «no perder el estado», el motor arrancará solo tras el corte. Revisa eso antes de poner en marcha un tablero ajeno.
 </EnVenezuela>
 
 ## Seguridad
@@ -147,8 +147,8 @@ Un relé de salida puede soldarse y un programa puede tener errores: en ese caso
 </Revision>
 
 <Revision id="m5-l09-r07" tipo="seguridad" severidad="baja" confianza="alta" estado="pendiente" motivo="Recomendación general de práctica; el bloqueo y etiquetado se trata en el módulo 6.">
-- Las salidas a relé manejan 120 V CA y los bornes del PLC siguen con tensión con la CPU en STOP: el STOP no es un medio de seccionamiento. Para cablear, abre -Q1 y el interruptor del mando, y aplica bloqueo y etiquetado.
-- Tus primeras prácticas con un PLC real, con entradas y salidas a 24 V y con instructor.
+- Las salidas a relé manejan 120 V CA y los bornes del PLC siguen con tensión con la CPU en STOP: el STOP no es un medio de seccionamiento. Para cablear, abre el seccionador -Q1 y el interruptor del mando, y aplica bloqueo y etiquetado.
+- Haz tus primeras prácticas con un PLC real solo con entradas y salidas a 24 V y con un instructor presente.
 </Revision>
 </Seguridad>
 

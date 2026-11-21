@@ -28,7 +28,7 @@ fichas: [F04]
 normas: ["IEC 60947-4-1", "IEC 60947-5-1", "IEC 60617", "IEC 61812-1"]
 seguridadCritica: false
 estado: generado
-actualizado: 2026-11-20
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -58,6 +58,8 @@ Según la IEC 60947-4-1, un contactor debe cerrar bien con cualquier tensión de
 Por debajo de ese margen, la armadura puede quedar a medio camino: la bobina de CA sigue pidiendo su corriente de cierre y se recalienta.
 
 <Comprueba pregunta="Un contactor de 120 V CA tiene la bobina alimentada a 120 V, pero la armadura no cierra del todo y la bobina se calienta mucho. ¿Por qué se calienta?">Con la armadura abierta, la impedancia de la bobina es baja y la corriente se queda en el valor de cierre, varias veces la de mantenimiento. Revisa que nada trabe la armadura y mide la tensión real en A1-A2 al pulsar la marcha.</Comprueba>
+
+Para saber si la bobina está sana, se mide su resistencia con el óhmetro y sin tensión (los pasos de seguridad están en la sección Seguridad). Una bobina sana da una resistencia baja pero medible, de decenas o cientos de ohmios según su tensión; el valor exacto lo da el fabricante o una bobina igual en buen estado.
 
 ## Bornes, contactos auxiliares y relés
 
@@ -182,9 +184,9 @@ Antes de instalar un repuesto, lee la tensión y la frecuencia en la bobina y co
 ## Seguridad
 
 <Seguridad nivel="advertencia" titulo="El contactor no es un seccionador">
-- Un contactor con los contactos soldados no abre aunque su bobina pierda tensión: el motor sigue en marcha. Por eso el paro de emergencia y el seccionamiento no pueden depender solo de él.
+- <Revision id="m5-l02-r09" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de seguridad de maquinaria; el diseño del paro de emergencia está en otros módulos.">Un contactor con los contactos soldados no abre aunque su bobina pierda tensión: el motor sigue en marcha. Por eso el paro de emergencia y el seccionamiento no pueden depender solo de él.</Revision>
 - <Revision id="m5-l02-r07" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de seccionamiento antes de medir resistencia; el procedimiento completo de bloqueo y etiquetado está en el módulo 6.">Para probar una bobina con el óhmetro, abre -Q1 y el fusible del mando, aplica bloqueo y etiquetado (módulo 6), verifica ausencia de tensión y suelta un cable de A1 o A2 para no medir otros circuitos en paralelo.</Revision>
-- El mando de 120 V es igual de peligroso que la potencia. Medir con tensión es trabajo de personal calificado, con EPP y procedimiento; para practicar, usa el simulador o un mando de 24 V con instructor.
+- El mando de 120 V también es peligroso, aunque lleve poca corriente. Medir con tensión es trabajo de personal calificado, con EPP y procedimiento; para practicar, usa el simulador o un mando de 24 V con instructor.
 </Seguridad>
 
 ## Errores comunes

@@ -58,15 +58,15 @@
 </g>
 <g font-size="14" font-weight="700" fill="var(--fg)">
 <text x="150" y="38">Desconectar</text>
-<text x="150" y="124">Bloquear y etiquetar</text>
+<text x="150" y="124">Impedir reconexión</text>
 <text x="150" y="210">Verificar ausencia</text>
 <text x="150" y="296">Poner a tierra</text>
-<text x="150" y="382">Proteger lo cercano</text>
+<text x="150" y="382">Proteger y delimitar</text>
 </g>
 <g font-size="12" fill="var(--fg-2)">
 <text x="150" y="58">Abre todas las fuentes</text>
 <text x="150" y="76">de tensión.</text>
-<text x="150" y="144">Candado y tarjeta en cada</text>
+<text x="150" y="144">Bloqueo y etiqueta en cada</text>
 <text x="150" y="162">punto abierto.</text>
 <text x="150" y="230">Probador de dos polos:</text>
 <text x="150" y="248">vivo, muerto, vivo.</text>

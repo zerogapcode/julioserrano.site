@@ -47,7 +47,7 @@ Es lunes en una planta de bebidas de Aragua. El mecánico entra a destrabar un t
 
 El bloqueo y etiquetado (en inglés, lockout/tagout, LOTO) es un procedimiento escrito que mantiene una máquina aislada de toda energía peligrosa mientras alguien trabaja en ella. Bloquear significa colocar un candado que impide operar el dispositivo de aislamiento. Etiquetar significa añadir una tarjeta que dice quién trabaja, desde cuándo y por qué.
 
-Las cinco reglas de oro de M6-L03 dicen qué hay que lograr: desconectar, impedir la reconexión, verificar, poner a tierra y señalizar. Esta lección desarrolla la segunda: cómo se impide la reconexión de manera que dependa de ti y no de la memoria de otros. Un solo seccionador no basta.
+Las cinco reglas de oro de M6-L03 dicen qué hay que lograr, en este orden: 1) desconectar o seccionar, 2) impedir la reconexión (bloqueo y etiquetado), 3) verificar la ausencia de tensión, 4) poner a tierra y en cortocircuito, y 5) proteger frente a elementos próximos en tensión y delimitar la zona. Esta lección desarrolla la segunda y la integra con la primera y la tercera: cómo se impide la reconexión de manera que dependa de ti y no de la memoria de otros. Un solo seccionador no basta.
 
 Antes de tocar nada, haz el inventario de energías de la máquina. Una bomba con variador, por ejemplo, tiene energía eléctrica (red, planta, circuito de mando, condensadores del variador), mecánica (volante, acople, resorte de freno), hidráulica (la columna de agua que puede devolverse), gravedad (una compuerta o carga elevada) y térmica (fluido caliente).
 
@@ -93,6 +93,8 @@ El procedimiento es escrito, específico de cada máquina y conocido por quien l
 7. **Verifica.** Haz el intento de arranque desde el mando normal y mide la ausencia de tensión con un probador, comprobado antes y después.
 8. **Trabaja bajo bloqueo.** Solo si todo lo anterior se cumplió y el responsable lo permite.
 </Revision>
+
+Los ocho pasos cubren las reglas 1, 2 y 3. Las reglas 4 y 5 (puesta a tierra y en cortocircuito, y protección frente a elementos próximos en tensión con delimitación de la zona) se aplican cuando el trabajo y el nivel de tensión lo exigen, según M6-L03 y el procedimiento de la empresa; el bloqueo no las sustituye.
 
 El paso 7 tiene dos partes que no se sustituyen. El intento de arranque (en inglés, try-start) consiste en pulsar «Marcha» desde el mando normal, con todos a distancia segura, y comprobar que nada se mueve. Después se devuelve el mando a la posición de paro. Ese intento prueba el bloqueo, pero no prueba ausencia de tensión: un fusible de mando abierto, por ejemplo, también impediría el arranque.
 
@@ -149,7 +151,7 @@ Los valores del ejemplo no son de ningún equipo. Antes de abrir un variador, le
 
 <EnVenezuela>
 <Revision id="m6-l04-r05" tipo="dato-local" severidad="media" ref="LOPCYMAT; NT-04-2023" confianza="media" estado="pendiente" motivo="Relación general entre el procedimiento de bloqueo y las obligaciones de formación y programa de seguridad; confirmar artículos exactos en M6-L02.">
-En Venezuela no hay una norma técnica dedicada solo al bloqueo y etiquetado. Se aplica como parte del programa de seguridad y salud en el trabajo de cada empresa y del deber del patrono de formar e informar al trabajador (M6-L02). OSHA 1910.147 y la NFPA 70E son referencia internacional usada en la industria venezolana, no leyes del país.
+En este curso no se ha identificado una norma técnica venezolana dedicada solo al bloqueo y etiquetado; confirma con tu servicio de seguridad y salud si existe alguna aplicable a tu empresa. Se aplica como parte del programa de seguridad y salud en el trabajo de cada empresa y del deber del patrono de formar e informar al trabajador (M6-L02). OSHA 1910.147 y la NFPA 70E son referencia internacional usada en la industria venezolana, no leyes del país.
 </Revision>
 
 En plantas con grupo electrógeno (planta eléctrica), el seccionador de la red y el de la planta son puntos de aislamiento distintos: si abres uno y no el otro, la planta puede energizar de vuelta el tablero (energización inversa). Pon candado a los dos, o al interruptor de transferencia, según el procedimiento.
@@ -201,5 +203,5 @@ En el taller, con instructor, practicas el procedimiento completo en la práctic
 - Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Secciones 110.25 y 430.102, medio de desconexión con candado y a la vista del motor.
 - LOPCYMAT y NT-04-2023: programa de seguridad y salud en el trabajo y formación del trabajador (ver M6-L02).
 - OSHA 29 CFR 1910.147, control de energía peligrosa (bloqueo y etiquetado). Referencia internacional usada en la industria venezolana.
-- NFPA 70E (2024), Artículo 120, condición de trabajo eléctricamente segura. Referencia internacional; cotejar con la edición 2027.
+- NFPA 70E (2024), Artículo 120, condición de trabajo eléctricamente segura. Referencia internacional; cotejar con la edición vigente.
 - Simulador «Diagnóstico de fallas con multímetro» del sitio: modelo didáctico con valores aproximados.

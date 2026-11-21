@@ -1,7 +1,7 @@
 ---
 codigo: M6-L03
 titulo: "Trabajo sin tensión: las cinco reglas de oro"
-descripcion: "La secuencia que deja un circuito sin tensión y seguro para trabajar: abrir todas las fuentes, bloquear, verificar con el probador, poner a tierra y proteger lo cercano."
+descripcion: "Las cinco reglas de oro en su orden: desconectar, impedir la reconexión, verificar la ausencia de tensión, poner a tierra y proteger lo próximo."
 nivel: intermedio
 duracionMin: 40
 lecturaMin: 14
@@ -12,7 +12,7 @@ objetivos:
   - "Calcular la energía almacenada en el bus de un variador y explicar por qué no basta con esperar."
   - "Explicar cuándo y cómo se coloca una puesta a tierra temporal."
 terminosClave:
-  - { slug: cinco-reglas-de-oro, definicion: "Secuencia fija para trabajar sin tensión: desconectar, bloquear, verificar la ausencia de tensión, poner a tierra y en cortocircuito, y proteger lo cercano." }
+  - { slug: cinco-reglas-de-oro, definicion: "Secuencia fija para trabajar sin tensión: desconectar, impedir la reconexión, verificar la ausencia de tensión, poner a tierra y en cortocircuito, y proteger lo próximo." }
   - { slug: condicion-de-trabajo-electricamente-segura, definicion: "Estado en el que el equipo se desconectó de toda fuente, se bloqueó, se verificó sin tensión y se descargó o puso a tierra lo necesario." }
   - { slug: verificacion-de-ausencia-de-tension, definicion: "Prueba, con un instrumento adecuado comprobado antes y después, de que cada conductor del punto de trabajo no tiene tensión." }
   - { slug: energia-almacenada, definicion: "Energía que queda en un equipo aunque esté desconectado: capacitores, resortes, masas en giro, presión o altura." }
@@ -24,7 +24,7 @@ herramientas:
   - { tipo: simulador, id: diagnostico, retos: [r2] }
 practicas: []
 fichas: [F13]
-normas: ["NFPA 70E-2024, 120.6", "OSHA 29 CFR 1910.333(b)", "EN 50110-1", "IEC 61243-3", "IEC 61230"]
+normas: ["NFPA 70E-2024, Art. 120", "OSHA 29 CFR 1910.333(b)", "EN 50110-1", "IEC 61243-3", "IEC 61230"]
 seguridadCritica: true
 estado: generado
 actualizado: 2026-11-21
@@ -42,23 +42,23 @@ Un viernes, en una planta de alimentos de Anzoátegui, un electricista abre el i
 
 ## Las cinco reglas de oro
 
-El trabajo en tensión es la excepción: exige un permiso, un análisis de riesgo y equipo de protección personal (M6-L06). La forma normal de trabajar es sin tensión, y eso se consigue con una secuencia fija. En la industria se enseña como las cinco reglas de oro, de origen europeo. <Revision id="m6-l03-r01" tipo="normativa" severidad="alta" ref="NFPA 70E-2024, 120.6; EN 50110-1" confianza="media" estado="pendiente" motivo="La NFPA 70E llama «condición de trabajo eléctricamente segura» a este proceso; en la edición 2024 se ubica en 120.6 (cotejar con la edición 2027). Las cinco reglas son la formulación de EN 50110-1; confirmar redacción y numeración.">La NFPA 70E, referencia internacional usada en la industria venezolana, describe el mismo proceso como establecer una condición de trabajo eléctricamente segura <Norma ref="NFPA 70E-2024, 120.6" />.</Revision>
+El trabajo en tensión es la excepción: exige un permiso, un análisis de riesgo y equipo de protección personal (M6-L06). La forma normal de trabajar es sin tensión, y eso se consigue con una secuencia fija. En la industria se enseña como las cinco reglas de oro, de origen europeo. <Revision id="m6-l03-r01" tipo="normativa" severidad="alta" ref="NFPA 70E-2024, Art. 120; EN 50110-1" confianza="media" estado="pendiente" motivo="La NFPA 70E llama «condición de trabajo eléctricamente segura» a este proceso; en la edición 2024 se desarrolla en el Artículo 120 (no se cita apartado; cotejar con la edición vigente). Las cinco reglas son la formulación de EN 50110-1; confirmar redacción y numeración.">La NFPA 70E, referencia internacional usada en la industria venezolana, describe el mismo proceso como establecer una condición de trabajo eléctricamente segura <Norma ref="NFPA 70E-2024, Art. 120" />.</Revision>
 
-<Revision id="m6-l03-r02" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6; EN 50110-1" confianza="alta" estado="pendiente" motivo="Procedimiento de trabajo sin tensión; debe coincidir con M2-L01, M6-L04 y la ficha F13. Revisar el orden y el alcance de cada regla.">
+<Revision id="m6-l03-r02" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, Art. 120; EN 50110-1" confianza="alta" estado="pendiente" motivo="Procedimiento de trabajo sin tensión; debe coincidir con M2-L01, M6-L04 y la ficha F13. Revisar el orden y el alcance de cada regla.">
 <Pasos>
-1. **Desconecta.** Abre todas las fuentes de tensión que llegan al punto de trabajo, no solo la más evidente.
-2. **Bloquea y etiqueta.** Pon un candado y una tarjeta en cada punto abierto para que nadie lo cierre (M6-L04).
+1. **Desconecta (secciona).** Abre todas las fuentes de tensión que llegan al punto de trabajo, no solo la más evidente.
+2. **Impide la reconexión: bloquea y etiqueta.** Pon un candado y una tarjeta en cada punto abierto para que nadie lo cierre (M6-L04).
 3. **Verifica la ausencia de tensión** en el punto de trabajo con un probador adecuado, con la prueba vivo–muerto–vivo.
 4. **Pon a tierra y en cortocircuito** los conductores, donde corresponda, para protegerte si se energizan.
-5. **Protege lo cercano.** Delimita el área y cubre o separa las partes que sigan con tensión.
+5. **Protege frente a elementos próximos en tensión y delimita la zona de trabajo.** Cubre o separa las partes que sigan con tensión y señaliza el área.
 </Pasos>
 </Revision>
 
-<Figura src="./img/m6-l03-f01.svg" alt="Las cinco reglas de oro en orden, cada una con su ícono: seccionador abierto para desconectar, candado para bloquear y etiquetar, probador con 0 V para verificar, símbolo de tierra para poner a tierra y en cortocircuito, y una barrera para proteger lo cercano." pie="Las cinco reglas de oro. El orden no se cambia." />
+<Figura src="./img/m6-l03-f01.svg" alt="Las cinco reglas de oro en orden, cada una con su ícono: seccionador abierto para desconectar, candado para impedir la reconexión, probador con 0 V para verificar, símbolo de tierra para poner a tierra y en cortocircuito, y una barrera para proteger frente a elementos próximos en tensión y delimitar la zona." pie="Las cinco reglas de oro. El orden no se cambia." />
 
-El orden importa. Hasta terminar la regla 3, trata todo como energizado. La regla 4 va después de verificar: si pones un cable de tierra sobre un conductor que sí tiene tensión, creas un cortocircuito con arco. La regla 5 protege de lo que no pudiste desconectar, como las barras vecinas de un tablero.
+El orden importa. Hasta terminar la regla 3, trata todo como energizado. La regla 4 va después de verificar: si pones un cable de tierra sobre un conductor que sí tiene tensión, creas un cortocircuito con arco. La regla 5 protege de los elementos próximos que no pudiste desconectar, como las barras vecinas de un tablero.
 
-Al desconectar, interrumpe primero la carga con el mando normal (el arrancador o el contactor) y después abre el seccionador. Un seccionador no siempre está hecho para cortar corriente de carga, y abrirlo con carga puede producir un arco. <Revision id="m6-l03-r03" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6" confianza="media" estado="pendiente" motivo="Práctica de maniobra de desconexión; los detalles (EPP al operar, puerta cerrada, indicación de posición) dependen del equipo y del procedimiento de la empresa.">Mira que cada polo quede realmente abierto, por una ventana de inspección o por un indicador de posición fiable, y opera el equipo con el EPP que fije tu procedimiento.</Revision>
+Al desconectar, interrumpe primero la carga con el mando normal (el arrancador o el contactor) y después abre el seccionador. Un seccionador no siempre está hecho para cortar corriente de carga, y abrirlo con carga puede producir un arco. <Revision id="m6-l03-r03" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, Art. 120" confianza="media" estado="pendiente" motivo="Práctica de maniobra de desconexión; los detalles (EPP al operar, puerta cerrada, indicación de posición) dependen del equipo y del procedimiento de la empresa.">Mira que cada polo quede realmente abierto, por una ventana de inspección o por un indicador de posición fiable, y opera el equipo con el EPP que fije tu procedimiento.</Revision>
 
 <Comprueba pregunta="¿Por qué la puesta a tierra va después de verificar y no antes?">Si algún conductor tuviera tensión, el cable de tierra lo pondría en cortocircuito y habría un arco. Ya verificada la ausencia de tensión, la tierra solo protege contra una energización accidental.</Comprueba>
 
@@ -76,7 +76,7 @@ Un tablero casi nunca tiene una sola fuente. Antes de tocar nada, haz una lista 
 
 Fíjate en el caso de la figura. Si abres solo -Q1, el motor queda sin tensión, pero los fusibles de -T1 siguen conectados a la barra: la bobina de -K1 y los contactos auxiliares conservan 120 V. Para trabajar en el arrancador, abre ③ y ④. Para trabajar en la barra o en la transferencia, abre ① y ②, y además el arranque del grupo: selector en «Fuera», con la batería de arranque desconectada y bloqueado.
 
-<Revision id="m6-l03-r04" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6" confianza="media" estado="pendiente" motivo="Alcance de la identificación de fuentes y de las realimentaciones; los puntos concretos dependen de cada instalación y de su procedimiento escrito.">Un grupo electrógeno con arranque automático es una fuente que aparece sola. Una planta portátil conectada a un tomacorriente sin transferencia energiza hacia la red: puede dejar con tensión una línea que la distribuidora dio por muerta.</Revision>
+<Revision id="m6-l03-r04" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, Art. 120" confianza="media" estado="pendiente" motivo="Alcance de la identificación de fuentes y de las realimentaciones; los puntos concretos dependen de cada instalación y de su procedimiento escrito.">Un grupo electrógeno con arranque automático es una fuente que aparece sola. Una planta portátil conectada a un tomacorriente sin transferencia energiza hacia la red: puede dejar con tensión una línea que la distribuidora dio por muerta.</Revision>
 
 <Comprueba pregunta="Abres -Q1 y la bobina de -K1 sigue con 120 V. ¿Qué puede estar pasando?">El mando tiene otra fuente: un transformador conectado antes de -Q1, otro tablero o un controlador. Hay que identificarla y abrirla también, o no hay condición segura.</Comprueba>
 
@@ -84,7 +84,7 @@ Fíjate en el caso de la figura. Si abres solo -Q1, el motor queda sin tensión,
 
 La verificación es la regla 3 y es la que demuestra que las anteriores funcionaron. Se hace en el punto de trabajo, del lado de la carga del equipo que abriste. Usa un probador de tensión de dos polos con la categoría y la tensión del punto (M2-L01). El detector sin contacto no sirve para declarar un circuito sin tensión, y el multímetro puede engañarte: en V CC, en Ω o con las puntas mal puestas marca 0 V, y su alta impedancia da tensiones fantasma (M2-L02).
 
-<Revision id="m6-l03-r05" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6; IEC 61243-3" confianza="alta" estado="pendiente" motivo="Procedimiento de verificación; debe coincidir con m2-l01-r07. La numeración 120.6 es de la edición 2024 (cotejar con 2027).">
+<Revision id="m6-l03-r05" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, Art. 120; IEC 61243-3" confianza="alta" estado="pendiente" motivo="Procedimiento de verificación; debe coincidir con m2-l01-r07. No se cita número de apartado dentro del Artículo 120 porque la numeración cambia entre ediciones.">
 <Pasos>
 1. **Vivo.** Comprueba el probador en una fuente conocida con tensión parecida. Debe indicarla.
 2. **Muerto.** Mide entre cada par de fases, entre cada fase y el neutro, si existe, y entre cada conductor y tierra. Todo debe dar 0 V.
@@ -108,7 +108,7 @@ Sin tensión no quiere decir sin energía. Un variador conserva carga en sus cap
 
 La puesta a tierra temporal protege contra lo que la verificación no puede detectar: una energización accidental, una realimentación o la tensión inducida por líneas vecinas. Es frecuente en media tensión y en líneas, y en baja tensión se decide con el análisis de riesgo.
 
-<Revision id="m6-l03-r07" tipo="seguridad" severidad="alta" ref="IEC 61230; NFPA 70E-2024, 120.6" confianza="media" estado="pendiente" motivo="Procedimiento de puesta a tierra temporal; el equipo debe estar dimensionado para la corriente de cortocircuito disponible, dato que depende de la instalación. Confirmar orden y alcance con la IEC 61230 y el procedimiento de la empresa.">El conjunto de puesta a tierra se dimensiona para la corriente de cortocircuito del punto. Se coloca solo después de verificar la ausencia de tensión, lo más cerca posible del trabajo. Se conecta primero a tierra y después a cada conductor; se retira al revés. En media tensión se maneja con pértiga aislante y EPP.</Revision>
+<Revision id="m6-l03-r07" tipo="seguridad" severidad="alta" ref="IEC 61230; NFPA 70E-2024, Art. 120" confianza="media" estado="pendiente" motivo="Procedimiento de puesta a tierra temporal; el equipo debe estar dimensionado para la corriente de cortocircuito disponible, dato que depende de la instalación. Confirmar orden y alcance con la IEC 61230 y el procedimiento de la empresa.">El conjunto de puesta a tierra se dimensiona para la corriente de cortocircuito del punto. Se coloca solo después de verificar la ausencia de tensión, lo más cerca posible del trabajo. Se conecta primero a tierra y después a cada conductor; se retira al revés. En media tensión se maneja con pértiga aislante y EPP.</Revision>
 
 <Figura src="./img/m6-l03-f04.svg" alt="Tres fases L1, L2 y L3 unidas por ramales a una conexión común, que va a tierra. El paso 1 es conectar el cable de tierra; el paso 2, conectar cada fase. Se retira en orden inverso. Una zona de trabajo punteada queda a un lado. Se coloca solo tras verificar la ausencia de tensión." pie="Puesta a tierra temporal: primero la tierra, después las fases; al retirar, al revés." />
 
@@ -147,7 +147,7 @@ Otro problema habitual es el tablero sin unifilar actualizado, con circuitos agr
 ## Seguridad
 
 <Seguridad nivel="peligro" titulo="Esta lección no te habilita a trabajar sola">
-<Revision id="m6-l03-r09" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6" confianza="alta" estado="pendiente" motivo="Advertencia general de seguridad crítica; confirmar que remite a formación y procedimiento escrito de la empresa.">
+<Revision id="m6-l03-r09" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, Art. 120" confianza="alta" estado="pendiente" motivo="Advertencia general de seguridad crítica; confirmar que remite a formación y procedimiento escrito de la empresa.">
 Establecer una condición de trabajo eléctricamente segura y verificar la ausencia de tensión es trabajo de personal calificado, con formación, EPP y un procedimiento escrito de su empresa. Si tu empresa tiene un procedimiento más estricto, sigue ese. Para practicar, usa el simulador o un mando de 24 V con instructor.
 </Revision>
 </Seguridad>
@@ -180,7 +180,7 @@ En el taller, con instructor, practicarás el bloqueo completo en la práctica P
 
 <Resumen>
 - El trabajo normal es sin tensión; el trabajo en tensión es la excepción y exige permiso y análisis de riesgo.
-- Las cinco reglas de oro, en orden: desconectar, bloquear y etiquetar, verificar la ausencia de tensión, poner a tierra y en cortocircuito, y proteger lo cercano.
+- Las cinco reglas de oro, en orden: desconectar, impedir la reconexión (bloqueo y etiquetado), verificar la ausencia de tensión, poner a tierra y en cortocircuito, y proteger frente a elementos próximos en tensión y delimitar la zona.
 - Identifica todas las fuentes, incluidos el grupo electrógeno, las realimentaciones y el mando externo; abre -Q1 no basta.
 - Verifica con un probador de dos polos: vivo, muerto en todas las combinaciones, vivo otra vez. Una lectura distinta de cero detiene el trabajo.
 - Sin tensión no es sin energía: descarga y mide los capacitores, y pon a tierra donde haya riesgo de energización o de tensión inducida.
@@ -190,7 +190,7 @@ En el taller, con instructor, practicarás el bloqueo completo en la práctica P
 
 ## Normas y fuentes
 
-- NFPA 70E-2024, Artículo 120, proceso para establecer una condición de trabajo eléctricamente segura (120.6). Referencia internacional usada en la industria venezolana, no ley venezolana; cotejar con la edición 2027.
+- NFPA 70E-2024, Artículo 120, proceso para establecer y verificar una condición de trabajo eléctricamente segura (sin citar apartado; la numeración cambia entre ediciones). Referencia internacional usada en la industria venezolana, no ley venezolana.
 - OSHA 29 CFR 1910.333(b), trabajo sobre equipos desenergizados. Referencia internacional.
 - EN 50110-1, operación de instalaciones eléctricas: origen de las cinco reglas de oro. Referencia internacional.
 - IEC 61243-3, detectores de tensión de dos polos para baja tensión; IEC 61230, equipos portátiles de puesta a tierra y en cortocircuito.

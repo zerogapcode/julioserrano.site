@@ -124,7 +124,7 @@
   /* En papel no hay <details> que abrir: fuera el resumen plegado del esquema (el dibujo ya está). */
   .esquema-descripcion { display: none !important; }
   .hoja .prose table { font-size: 8.5pt !important; width: 100%; border-collapse: collapse; }
-  .hoja .prose th, .hoja .prose td { padding: 0.8mm 1.5mm !important; border: 0.25mm solid #5C5C5C !important; color: #000000 !important; background: #FFFFFF !important; }
+  .hoja .prose th, .hoja .prose td { padding: 0.4mm 1.5mm !important; border: 0.25mm solid #5C5C5C !important; color: #000000 !important; background: #FFFFFF !important; }
   /* Los grosores de trazo se conservan tal cual vienen en cada SVG (jerarquía potencia/mando/energizado). */
   .hoja .prose svg { max-height: 80mm; }
 
@@ -161,7 +161,8 @@
   .hoja .prose hr { margin: 2mm 0 !important; }
 
   /* Tablas y matemáticas más densas. */
-  .hoja .prose :is(th, td) { font-size: 8.5pt !important; line-height: 1.2 !important; }
+  .hoja .prose :is(th, td) { font-size: 8.5pt !important; line-height: 1.1 !important; }
+  .hoja .prose td .katex, .hoja .prose th .katex { line-height: 1.1 !important; }
   .hoja .prose th { font-family: inherit; letter-spacing: 0; text-transform: none; }
   .hoja .prose .katex { font-size: 1em !important; }
   .hoja .prose .katex-display { margin: 1mm 0 !important; }
@@ -191,4 +192,11 @@
   .hoja .prose .mx-figura-lienzo { padding: 1mm !important; }
   .hoja .prose .mx-figura-pie { font-size: 8.5pt !important; margin: 0.5mm 0 0 !important; }
   .hoja .prose :is(.mx-herramienta, .mx-ficha) { padding: 1.5mm 2.5mm !important; margin: 2mm 0 !important; }
+
+  .hoja .prose .mx-comprobacion { padding: 0.8mm 2mm !important; gap: 0 2mm !important; font-size: 9pt !important; border-left-width: 0.8mm !important; }
+  .hoja .prose .mx-comprobacion-cuerpo { font-size: 9pt !important; }
+  .hoja .prose .mx-formula-donde { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 4mm; }
+  .hoja .prose .mx-donde-titulo { margin: 0 !important; }
+  .hoja .prose .mx-donde { display: flex !important; flex-wrap: wrap; gap: 0 5mm !important; }
+  .hoja .prose .mx-donde-fila { gap: 2mm !important; }
 }

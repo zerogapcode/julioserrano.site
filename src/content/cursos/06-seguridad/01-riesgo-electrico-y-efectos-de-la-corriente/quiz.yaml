@@ -33,8 +33,8 @@ preguntas:
       - { texto: "Que la piel esté sudada o mojada.", correcta: true, retro: "Sí: baja la resistencia del cuerpo y sube la corriente." }
       - { texto: "Que el contacto dure más tiempo.", correcta: true, retro: "Sí: a igual corriente, el riesgo de fibrilación aumenta con la duración." }
       - { texto: "Que el aislamiento del conductor sea de color negro.", retro: "El color del aislamiento no cambia nada en el efecto sobre el cuerpo." }
-      - { texto: "Que la tensión sea de 60 Hz y no de c.c., sin ninguna otra diferencia, no tiene efecto sobre el corazón.", retro: "Falso: la frecuencia de la red, 60 Hz, está entre las más peligrosas para el corazón; no es un factor sin efecto." }
-    explicacion: "Agravan el choque la corriente alta, el tiempo largo, el trayecto por el tórax y la piel mojada (menor resistencia). El color del aislamiento no influye, y la frecuencia de 60 Hz es de las más peligrosas."
+      - { texto: "Que el equipo sea nuevo y de marca conocida, porque eso evita cualquier choque.", retro: "Ninguna marca ni antigüedad elimina el riesgo: una falla de aislamiento o un mal contacto pueden energizar cualquier equipo." }
+    explicacion: "Agravan el choque la corriente alta, el tiempo largo, el trayecto por el tórax y la piel mojada (menor resistencia). El color del aislamiento y la marca del equipo no influyen."
     dificultad: 2
 
   - id: p04

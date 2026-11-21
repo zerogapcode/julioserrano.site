@@ -43,7 +43,7 @@ preguntas:
     respuesta: false
     retroVerdadero: "Es falso: si el relé de la salida se suelda o el programa falla, ningún renglón puede parar el motor. La emergencia tiene que cortar fuera del PLC estándar."
     retroFalso: "Correcto: la seta corta la energía fuera del PLC, por ejemplo en serie con la bobina de -K1, o se usa un equipo de seguridad. El PLC puede recibir además un contacto, solo para saber lo que pasó."
-    explicacion: "Un relé de salida soldado mantiene -K1 energizado aunque el programa abra la salida, y hasta con la CPU en STOP. Por eso IEC 60204-1 pide que la parada de emergencia no dependa solo de un PLC estándar."
+    explicacion: "Un relé de salida soldado mantiene -K1 energizado aunque el programa abra la salida, y hasta con la CPU en STOP. Por eso la parada de emergencia no debe depender solo de un PLC estándar (ver IEC 60204-1)."
     dificultad: 1
 
   - id: p05
@@ -87,7 +87,7 @@ preguntas:
     repasoDe: M5-L06
     enunciado: "En el estrella–triángulo con relés, -K4 es un temporizador a la conexión de 6 s. En el PLC lo reemplazas por un bloque TON. ¿Qué valor pones en PT?"
     opciones:
-      - { texto: "`T#6s`: el tiempo que IN debe estar en 1 para que Q pase a 1.", correcta: true, retro: "Correcto: PT es el tiempo preseleccionado; Q sube cuando IN lleva PT en 1, igual que el 15-18 de -K4 cierra a los 6 s." }
+      - { texto: "`T#6s`, el tiempo preseleccionado.", correcta: true, retro: "Correcto: PT es el tiempo preseleccionado; Q sube cuando IN lleva PT en 1, igual que el 15-18 de -K4 cierra a los 6 s." }
       - { texto: "El tiempo transcurrido, que se lee en ET.", retro: "ET es una salida del bloque: muestra cuánto lleva contando. El tiempo que fijas es PT." }
       - { texto: "0, porque el TON cuenta hasta que se le quite la entrada.", retro: "Con PT en 0, Q subiría de inmediato y el motor pasaría a triángulo sin esperar." }
     explicacion: "El TON tiene IN (entrada), PT (tiempo preseleccionado), Q (salida) y ET (tiempo transcurrido). Con PT = T#6s hace lo que el temporizador -K4: espera 6 s con la entrada activa y luego conmuta."
