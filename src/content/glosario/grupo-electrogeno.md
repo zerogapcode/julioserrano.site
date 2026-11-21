@@ -11,6 +11,9 @@ regionalismos:
     nota: "nombre habitual en Venezuela del grupo electrógeno"
 relacionados:
   - "generador-sincrono"
+definicion: "Conjunto formado por un motor de combustión y un generador acoplado, con su tablero de control, que produce energía eléctrica propia. En Venezuela respalda edificios y plantas industriales durante las fallas del servicio de la red."
+fuente:
+  norma: "ISO 8528-1"
 autoenlace: true
-estado: "borrador"
+estado: "generado"
 ---

@@ -7,5 +7,6 @@ sinonimos:
 relacionados:
   - "cinco-reglas-de-oro"
 autoenlace: true
-estado: "borrador"
+definicion: "Estado en el que el equipo se ha desconectado de toda fuente, bloqueado, verificado y puesto a tierra cuando corresponde, de modo que se puede intervenir sin riesgo eléctrico. Se logra con un procedimiento completo, no solo abriendo un interruptor."
+estado: "generado"
 ---

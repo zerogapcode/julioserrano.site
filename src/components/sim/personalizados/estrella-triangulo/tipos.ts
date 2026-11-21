@@ -1,6 +1,8 @@
 /** Datos que <sim-estrella-triangulo> recibe del build (JSON en <script type="application/json">). */
 import type { FaultKind, Netlist } from '../../../../lib/ladder/types.ts';
 
+export type { EtapaET } from '../../../../lib/sims/estrella-triangulo/modelo.ts';
+
 export type ModoET = 'libre' | 'guiado' | 'diagnostico';
 export type NivelET = 'basico' | 'intermedio' | 'avanzado';
 

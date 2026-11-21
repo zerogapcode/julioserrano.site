@@ -14,5 +14,8 @@ relacionados:
   - "kilovatio-hora"
   - "demanda-electrica"
 autoenlace: true
-estado: "borrador"
+definicion: "Instrumento que acumula la energía eléctrica consumida por una instalación en un periodo, en kWh. Puede registrar también demanda. Ejemplo: el medidor instalado por la empresa eléctrica en la acometida, que sirve de base para facturar."
+unidad: "kilovatio-hora"
+simboloUnidad: "kWh"
+estado: "generado"
 ---

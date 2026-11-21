@@ -8,5 +8,6 @@ sinonimos:
 relacionados:
   - "telurometro"
 autoenlace: true
-estado: "borrador"
+definicion: "Instrumento con dos mordazas que mide la resistencia de un electrodo sin picas auxiliares ni desconectarlo. Funciona solo si el electrodo forma parte de un bucle cerrado con otras puestas a tierra en paralelo. Ejemplo: medir un electrodo de un poste dentro de una red de tierras."
+estado: "generado"
 ---

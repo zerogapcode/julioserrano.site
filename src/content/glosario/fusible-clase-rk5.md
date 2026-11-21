@@ -8,5 +8,9 @@ relacionados:
   - "clase-de-fusible"
   - "fusible-clase-j"
 autoenlace: true
-estado: "borrador"
+estado: "generado"
+definicion: "Fusible limitador de corriente, normalmente de acción retardada, con alta capacidad de interrupción y cuerpo cilíndrico con férulas o cuchillas. Por ejemplo, protege circuitos de motores que toleran el pico del arranque."
+fuente:
+  norma: "CEN"
+  ref: "Sección 240"
 ---

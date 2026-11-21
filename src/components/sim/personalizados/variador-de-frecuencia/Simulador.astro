@@ -173,10 +173,10 @@ const I_MAX = 32;
             <button type="button" class="sim-btn sim-sw" data-ctl="s2" aria-pressed="false"><span>Atrás</span><span class="sim-tag">-S2 · DI2</span><span class="sim-pos" data-pos aria-hidden="true">0</span></button>
             <button type="button" class="sim-btn" data-ctl="s3"><span>Rearme</span><span class="sim-tag">-S3 · DI3</span></button>
           </div>
-          <label class="vf-pot">
-            <span class="vf-pot-tit">Potenciómetro -R1 → AI1: <output data-vf-pot-val>0,0 V</output></span>
-            <input type="range" min="0" max="10" step="0.1" value="0" data-ctl="pot" aria-valuetext="0,0 V" />
-          </label>
+          <div class="vf-pot">
+            <span class="vf-pot-tit" id={`${uid}-pot-tit`}>Potenciómetro -R1 → AI1: <output data-vf-pot-val>0,0 V</output></span>
+            <input type="range" min="0" max="10" step="0.1" value="0" data-ctl="pot" aria-labelledby={`${uid}-pot-tit`} aria-valuetext="0,0 V" />
+          </div>
         </div>
 
         {!compacto && (

@@ -220,7 +220,7 @@ const textoInicial = 'Bomba -M1 detenida: -S5 en 0. Gira -S5 a Automático para 
           <text class="bn-txt bn-lectura" x="400" y="140" text-anchor="middle" data-txt="tanque">Tanque {pct(PARTIDA.tanque)}</text>
         </g>
 
-        <g data-ver="hidroneumatico" hidden>
+        <g data-ver="hidroneumatico" {...{ hidden: true }}>
           <path class="bn-tubo" data-flujo="bomba" d="M266 84 H300 V109 H330" />
           <g clip-path={`url(#${uid}-clip-hid)`}>
             <rect class="bn-agua" data-agua="presion" data-fondo="139" data-alto="60" x="331" y="110" width="128" height="30" />

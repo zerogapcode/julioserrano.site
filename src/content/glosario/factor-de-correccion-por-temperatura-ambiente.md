@@ -9,5 +9,10 @@ sinonimos:
 relacionados:
   - "ampacidad"
 autoenlace: true
-estado: "borrador"
+estado: "generado"
+definicion: "Factor que se aplica a la ampacidad de un conductor cuando la temperatura ambiente difiere de la de referencia de las tablas. Por ejemplo, en una azotea de Maracaibo el conductor admite menos corriente que en un local acondicionado."
+simbolo: "F_{t}"
+fuente:
+  norma: "CEN"
+  ref: "Sección 310.15"
 ---

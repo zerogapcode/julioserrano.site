@@ -9,5 +9,6 @@ sinonimos:
 relacionados:
   - "permiso-de-trabajo-energizado"
 autoenlace: true
-estado: "borrador"
+definicion: "Labor que se hace sobre conductores o equipos energizados, o dentro de su zona de peligro. Solo se justifica de forma excepcional, con autorización escrita, personal calificado, herramientas aisladas y protección personal adecuada."
+estado: "generado"
 ---

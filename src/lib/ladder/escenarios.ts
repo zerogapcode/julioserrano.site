@@ -31,8 +31,8 @@ export type Valor = boolean | string | number;
 
 export interface PasoEscenario {
   accion: string;
-  espera?: Readonly<Record<string, Valor>>;
-  texto?: string;
+  espera?: Readonly<Record<string, Valor>> | undefined;
+  texto?: string | undefined;
 }
 
 export interface FallaCatalogo {

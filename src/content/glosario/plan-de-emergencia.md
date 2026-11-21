@@ -7,5 +7,6 @@ sinonimos:
 relacionados:
   - "ven-911"
 autoenlace: true
-estado: "borrador"
+definicion: "Documento que define cómo actuar ante un incidente grave: quién da la alarma, cómo se evacúa, dónde se reúne el personal y a quién se llama. Por ejemplo, la ruta de salida de una planta y los contactos de auxilio."
+estado: "generado"
 ---

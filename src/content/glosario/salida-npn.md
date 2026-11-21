@@ -7,5 +7,6 @@ sinonimos:
 relacionados:
   - "salida-pnp"
 autoenlace: true
-estado: "borrador"
+definicion: "Salida de un sensor o PLC con transistor que conecta la carga al común negativo (0 V) cuando se activa. Por ejemplo, el sensor cierra el camino a 0 V y por la entrada del PLC circula la corriente."
+estado: "generado"
 ---

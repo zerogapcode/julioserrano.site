@@ -10,5 +10,9 @@ sinonimos:
 relacionados:
   - "canalizacion"
 autoenlace: true
-estado: "borrador"
+estado: "generado"
+definicion: "Canalización rígida de cloruro de polivinilo, no metálica, liviana y resistente a la corrosión. Por ejemplo, se usa empotrada en concreto o enterrada para llevar los conductores de un tablero a otro edificio."
+fuente:
+  norma: "CEN"
+  ref: "Sección 352"
 ---

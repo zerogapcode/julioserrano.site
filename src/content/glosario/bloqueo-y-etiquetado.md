@@ -11,5 +11,6 @@ relacionados:
   - "tarjeta-de-peligro"
   - "bloqueo-grupal"
 autoenlace: true
-estado: "borrador"
+definicion: "Procedimiento que impide la energización de un equipo mientras se trabaja en él: cada fuente de energía se abre, se asegura con un candado personal y se señala con una tarjeta. Por ejemplo, el seccionador de un motor queda bloqueado hasta terminar la reparación."
+estado: "generado"
 ---

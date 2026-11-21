@@ -163,7 +163,7 @@ const motores = [
   <div class="c13-res" data-res hidden>
     <div class="c13-cifras" data-cifras></div>
     <ul class="c13-avisos" data-avisos hidden></ul>
-    <div class="c13-tabla" data-comparacion role="region" tabindex="0" aria-label="Comparación del motor actual y el nuevo"></div>
+    <section class="c13-tabla" data-comparacion tabindex="0" aria-label="Comparación del motor actual y el nuevo"></section>
     <p class="c13-nota" data-nota-rev hidden>
       <span class="c13-rev">En revisión técnica</span> Estos valores usan la tabla de clases IE de la IEC 60034-30-1,
       transcrita y aún sin cotejar con la norma impresa.
@@ -176,7 +176,7 @@ const motores = [
 
   <details class="c13-ref">
     <summary>Ver la tabla de clases IE</summary>
-    <div class="c13-tabla" role="region" tabindex="0" aria-labelledby={`${id}-cap-ie`}>
+    <section class="c13-tabla" tabindex="0" aria-labelledby={`${id}-cap-ie`}>
       <table>
         <caption id={`${id}-cap-ie`}>
           Eficiencia mínima a plena carga (%), 4 polos, 60 Hz. {datos.norma}{!datos.verificado && <span class="c13-rev">En revisión técnica</span>}
@@ -196,7 +196,7 @@ const motores = [
           ))}
         </tbody>
       </table>
-    </div>
+    </section>
     <p class="c13-ayuda">
       Un motor pertenece a la clase más alta cuyo mínimo alcanza su eficiencia de placa. Si su potencia queda entre dos
       filas, desde el punto medio hacia arriba vale la fila mayor y por debajo, la menor. La fila resaltada es la que se

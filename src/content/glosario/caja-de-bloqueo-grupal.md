@@ -9,5 +9,6 @@ sinonimos:
 relacionados:
   - "bloqueo-grupal"
 autoenlace: true
-estado: "borrador"
+definicion: "Caja con tapa y ranuras donde se guardan las llaves de los dispositivos bloqueados en un bloqueo grupal. Cada trabajador cierra en ella su propio candado, así la llave solo se libera cuando todos han terminado y retirado el suyo."
+estado: "generado"
 ---

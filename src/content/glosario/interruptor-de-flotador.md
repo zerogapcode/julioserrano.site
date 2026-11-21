@@ -11,5 +11,6 @@ regionalismos:
 relacionados:
   - "rele-de-nivel-por-electrodos"
 autoenlace: true
-estado: "borrador"
+definicion: "Dispositivo que abre o cierra un contacto según el nivel de un líquido, mediante un flotador que se inclina o se desplaza. Por ejemplo, arranca la bomba cuando el tanque baja y la detiene cuando se llena."
+estado: "generado"
 ---

@@ -9,5 +9,6 @@ sinonimos:
 relacionados:
   - "equipo-de-proteccion-personal"
 autoenlace: true
-estado: "borrador"
+definicion: "Guante de caucho o material elastomérico aislante que protege las manos del contacto con partes energizadas. Se usa con un guante de cuero encima y se revisa e infla antes de cada uso para descartar fugas."
+estado: "generado"
 ---

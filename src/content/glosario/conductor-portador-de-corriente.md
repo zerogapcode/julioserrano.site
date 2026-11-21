@@ -7,5 +7,9 @@ sinonimos:
 relacionados:
   - "factor-de-ajuste-por-agrupamiento"
 autoenlace: true
-estado: "borrador"
+estado: "generado"
+definicion: "Conductor que transporta corriente en condiciones normales de operación y cuenta para aplicar los factores de ajuste por agrupamiento. Por ejemplo, las tres fases de un circuito trifásico dentro de una misma tubería."
+fuente:
+  norma: "CEN"
+  ref: "Sección 310"
 ---

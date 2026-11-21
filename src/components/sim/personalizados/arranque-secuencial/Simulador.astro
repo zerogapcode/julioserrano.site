@@ -317,10 +317,10 @@ const etiquetaMotor: Record<string, string> = { M1: 'Cinta de descarga', [R.moto
       <div class="sim-potencia">
         {dibujadas.map((x, i) => (
           <div class="sim-variante ss-potencias" data-variante={String(i)} data-dibujos hidden={i !== 0}>
-            <section class="sim-lienzo" data-lienzo="potencia" data-motor="M1" tabindex="0" aria-label="Circuito de potencia de -M1 (cinta de descarga)">
+            <section class="sim-lienzo" data-lienzo="potencia" data-motor="M1" tabindex="0" aria-label={`Circuito de potencia de -M1 (cinta de descarga), ${x.r.titulo}`}>
               <Fragment set:html={x.r.svgPotencia} />
             </section>
-            <section class="sim-lienzo" data-lienzo="potencia" data-motor={R.motor} tabindex="0" aria-label={`Circuito de potencia de -${R.motor} (cinta de alimentación)`}>
+            <section class="sim-lienzo" data-lienzo="potencia" data-motor={R.motor} tabindex="0" aria-label={`Circuito de potencia de -${R.motor} (cinta de alimentación), ${x.r.titulo}`}>
               <Fragment set:html={x.r2.svgPotencia} />
             </section>
           </div>

@@ -8,5 +8,6 @@ sinonimos:
 relacionados:
   - "choque-electrico"
 autoenlace: true
-estado: "borrador"
+definicion: "Oposición que el cuerpo ofrece al paso de la corriente. No es un valor fijo: cambia con la humedad de la piel, el área y la firmeza del contacto y la trayectoria. Por eso un contacto con manos mojadas es mucho más peligroso."
+estado: "generado"
 ---

@@ -8,5 +8,6 @@ sinonimos:
 relacionados:
   - "energia-incidente"
 autoenlace: true
-estado: "borrador"
+definicion: "Nivel de un esquema que agrupa el equipo de protección contra arco según la energía a la que puede exponerse la persona. Cada categoría indica la ropa y accesorios mínimos para la tarea; la que corresponde se determina con la norma aplicable."
+estado: "generado"
 ---

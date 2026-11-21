@@ -190,15 +190,15 @@ const carriles = [
       {!compacto && (
         <div class="sim-grupo et-ajustes" role="group" aria-labelledby={`${uid}-g-aj`}>
           <span class="sim-grupo-tit" id={`${uid}-g-aj`}>Ajustes</span>
-          <label class="et-rango">
-            <span class="et-rango-tit">Temporizador -{roles.temporizador} <output data-out="k4">{coma(k4)} s</output></span>
-            <input type="range" data-ctl="k4" min={TEMPORIZADOR.minMs / 1000} max={TEMPORIZADOR.maxMs / 1000} step={TEMPORIZADOR.pasoMs / 1000} value={k4} aria-valuetext={`${coma(k4)} segundos`} />
-          </label>
-          <label class="et-rango">
-            <span class="et-rango-tit">Ajuste de -{roles.termico} <output data-out="f2">{coma(ajusteF2)} A</output></span>
-            <input type="range" data-ctl="f2" min={AJUSTE_F2.min} max={AJUSTE_F2.max} step={AJUSTE_F2.paso} value={ajusteF2} aria-valuetext={`${coma(ajusteF2)} amperios`} aria-describedby={`${uid}-f2-ayuda`} />
+          <div class="et-rango">
+            <span class="et-rango-tit" id={`${uid}-k4-tit`}>Temporizador -{roles.temporizador} <output data-out="k4">{coma(k4)} s</output></span>
+            <input type="range" data-ctl="k4" aria-labelledby={`${uid}-k4-tit`} min={TEMPORIZADOR.minMs / 1000} max={TEMPORIZADOR.maxMs / 1000} step={TEMPORIZADOR.pasoMs / 1000} value={k4} aria-valuetext={`${coma(k4)} segundos`} />
+          </div>
+          <div class="et-rango">
+            <span class="et-rango-tit" id={`${uid}-f2-tit`}>Ajuste de -{roles.termico} <output data-out="f2">{coma(ajusteF2)} A</output></span>
+            <input type="range" data-ctl="f2" aria-labelledby={`${uid}-f2-tit`} min={AJUSTE_F2.min} max={AJUSTE_F2.max} step={AJUSTE_F2.paso} value={ajusteF2} aria-valuetext={`${coma(ajusteF2)} amperios`} aria-describedby={`${uid}-f2-ayuda`} />
             <span class="sim-nota" id={`${uid}-f2-ayuda`}>-{roles.termico} está en los devanados: por él pasa la corriente de un devanado, no la de línea.</span>
-          </label>
+          </div>
           <fieldset class="sim-opciones">
             <legend>Carga mecánica</legend>
             {CARGAS.map((c) => (

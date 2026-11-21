@@ -8,5 +8,6 @@ sinonimos:
 relacionados:
   - "arco-electrico"
 autoenlace: true
-estado: "borrador"
+definicion: "Efecto de presión y proyección de material causado por la expansión violenta del aire y de los metales que se vaporizan en un arco eléctrico. Genera una onda de choque y fragmentos que pueden lanzar a la persona y dañar el equipo."
+estado: "generado"
 ---

@@ -7,5 +7,6 @@ sinonimos:
   - "analizador de calidad de energía"
   - "analizador de energía"
 autoenlace: true
-estado: "borrador"
+definicion: "Instrumento que registra a lo largo del tiempo tensión, corriente, potencias, factor de potencia, armónicos y eventos de una instalación. Ejemplo: se deja conectado varios días en el tablero general para hallar picos de demanda o huecos de tensión."
+estado: "generado"
 ---

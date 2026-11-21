@@ -7,5 +7,6 @@ sinonimos:
 relacionados:
   - "escalera-de-fibra-de-vidrio"
 autoenlace: true
-estado: "borrador"
+definicion: "Criterio para colocar una escalera de mano en ángulo seguro: por cada cuatro unidades de altura hasta el apoyo, la base se separa una unidad de la pared. Evita que la escalera resbale hacia atrás o se vuelque."
+estado: "generado"
 ---

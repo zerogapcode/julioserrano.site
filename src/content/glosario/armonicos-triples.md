@@ -9,5 +9,6 @@ relacionados:
   - "armonico"
   - "conductor-neutro"
 autoenlace: true
-estado: "borrador"
+definicion: "Armónicos cuyo orden es múltiplo de tres (3.º, 9.º, 15.º). En un sistema trifásico con neutro se suman en el conductor neutro en lugar de cancelarse, y pueden sobrecargarlo aunque las fases estén equilibradas. Ejemplo: oficinas con muchas fuentes de computadoras."
+estado: "generado"
 ---

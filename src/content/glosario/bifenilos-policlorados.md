@@ -7,5 +7,6 @@ sinonimos: []
 relacionados:
   - "askarel"
 autoenlace: true
-estado: "borrador"
+definicion: "Compuestos químicos sintéticos, estables y tóxicos, empleados antes como aislante y refrigerante en transformadores y capacitores. No se degradan con facilidad y se acumulan en el ambiente, por lo que los equipos que los contienen requieren manejo especializado."
+estado: "generado"
 ---

@@ -7,5 +7,9 @@ sinonimos:
 relacionados:
   - "electrodo-de-puesta-a-tierra"
 autoenlace: true
-estado: "borrador"
+estado: "generado"
+definicion: "Conductor que une el electrodo de puesta a tierra con el conductor puesto a tierra del sistema, con el de equipos o con ambos, en el servicio. Por ejemplo, el cable desnudo que baja del tablero general hasta la varilla."
+fuente:
+  norma: "CEN"
+  ref: "Sección 250.66"
 ---

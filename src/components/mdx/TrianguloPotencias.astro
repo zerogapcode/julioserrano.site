@@ -19,7 +19,7 @@ const id = siguienteId('triangulo-potencias', Astro.locals);
 const svg = svgTrianguloPotencias(opciones, id);
 ---
 <figure class="mx-figura grafico" data-grafico="triangulo-potencias">
-  <div class="mx-figura-lienzo grafico-lienzo" role="region" tabindex="0" aria-labelledby={`${id}-t`} data-pagefind-ignore set:html={svg} />
+  <section class="mx-figura-lienzo grafico-lienzo" tabindex="0" aria-labelledby={`${id}-t`} data-pagefind-ignore set:html={svg} />
   {pie && <figcaption class="mx-figura-pie">{pie}</figcaption>}
 </figure>
 

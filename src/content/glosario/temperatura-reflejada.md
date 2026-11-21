@@ -7,5 +7,8 @@ sinonimos:
 relacionados:
   - "emisividad"
 autoenlace: true
-estado: "borrador"
+definicion: "Temperatura aparente de la radiación del entorno que se refleja en la superficie observada y llega a la cámara termográfica junto con la propia. Con baja emisividad el efecto es mayor. Se introduce en la cámara para corregir la medición."
+unidad: "grado Celsius"
+simboloUnidad: "°C"
+estado: "generado"
 ---

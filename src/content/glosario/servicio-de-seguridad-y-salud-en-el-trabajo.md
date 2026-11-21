@@ -9,5 +9,6 @@ relacionados:
   - "seguridad-y-salud-en-el-trabajo"
   - "programa-de-seguridad-y-salud-en-el-trabajo"
 autoenlace: true
-estado: "borrador"
+definicion: "Unidad de la empresa, propia o compartida, encargada de asesorar y ejecutar la prevención de riesgos laborales y de vigilar la salud de los trabajadores. Cuenta con profesionales de seguridad y de medicina ocupacional."
+estado: "generado"
 ---

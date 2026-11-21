@@ -9,5 +9,6 @@ sinonimos:
 relacionados:
   - "esquema-multifilar"
 autoenlace: true
-estado: "borrador"
+estado: "generado"
+definicion: "Diagrama que representa un circuito trifásico o de varios conductores con una sola línea, mostrando equipos, protecciones y conductores. Por ejemplo, el plano de un tablero general con su interruptor principal y sus alimentadores."
 ---

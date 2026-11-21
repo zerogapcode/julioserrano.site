@@ -8,5 +8,6 @@ relacionados:
   - "accidente-de-trabajo"
   - "inpsasel"
 autoenlace: true
-estado: "borrador"
+definicion: "Notificación formal que el patrono debe presentar ante el ente competente cuando ocurre un accidente de trabajo, dentro del plazo que fija la ley. Registra qué pasó, a quién afectó y en qué circunstancias, y activa la investigación y la atención correspondientes."
+estado: "generado"
 ---

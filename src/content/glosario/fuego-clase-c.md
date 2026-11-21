@@ -11,5 +11,6 @@ relacionados:
   - "extintor-de-polvo-quimico-seco"
   - "extintor-de-dioxido-de-carbono"
 autoenlace: true
-estado: "borrador"
+definicion: "Fuego que involucra equipos eléctricos energizados. Mientras haya tensión no debe combatirse con agua ni espuma, porque conducen la corriente. Lo ideal es cortar primero la energía y usar un agente no conductor; después se trata como un fuego común."
+estado: "generado"
 ---

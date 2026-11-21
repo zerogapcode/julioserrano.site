@@ -8,5 +8,6 @@ sinonimos:
 relacionados:
   - "orden-y-limpieza"
 autoenlace: true
-estado: "borrador"
+definicion: "Método de organización del puesto de trabajo basado en cinco pasos: clasificar, ordenar, limpiar, estandarizar y mantener la disciplina. En un taller eléctrico reduce tropiezos, pérdida de herramientas y errores al intervenir tableros."
+estado: "generado"
 ---

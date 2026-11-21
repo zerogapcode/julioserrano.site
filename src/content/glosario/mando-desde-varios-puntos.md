@@ -9,5 +9,8 @@ sinonimos:
 relacionados:
   - "arranque-directo"
 autoenlace: true
-estado: "borrador"
+definicion: "Disposición de control en la que se puede arrancar o detener un mismo motor desde estaciones distintas. Por ejemplo, una banda transportadora con botoneras en ambos extremos."
+estado: "generado"
 ---
+
+Los pulsadores de arranque se conectan en paralelo, de modo que basta uno para energizar la bobina; los de parada se conectan en serie, de modo que cualquiera interrumpe el circuito.

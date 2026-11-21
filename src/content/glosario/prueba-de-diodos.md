@@ -8,5 +8,6 @@ sinonimos:
 relacionados:
   - "multimetro"
 autoenlace: true
-estado: "borrador"
+definicion: "Función del multímetro que aplica una pequeña corriente a un diodo y muestra su caída de tensión directa, o señala circuito abierto en sentido inverso. Ejemplo: comprobar un diodo de un rectificador. Un diodo sano conduce en un sentido y bloquea en el otro."
+estado: "generado"
 ---

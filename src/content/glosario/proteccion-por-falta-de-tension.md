@@ -6,5 +6,6 @@ sinonimos:
   - "liberación por falta de tensión"
   - "desconexión por falta de tensión"
 autoenlace: true
-estado: "borrador"
+definicion: "Protección que desconecta un equipo cuando la tensión desaparece o baja demasiado, e impide su rearranque automático al regresar. Por ejemplo, un contactor con retención deja de mantenerse y el motor no vuelve a arrancar solo."
+estado: "generado"
 ---

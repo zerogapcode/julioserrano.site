@@ -276,3 +276,50 @@
 - Direcciones %IX/%QX deben coincidir con el entorno de programación real.
 - Requiere PLC, fuente y bobina de 24 V CC en el taller; si el mando es 120 V CA, cambiar bobina, lámparas y común de salidas.
 - Motor de ejemplo 1 HP a 460 V, 1,9 A. 1839 palabras.
+## Glosario – seguridad B
+- `peligro-inminente`: la definición dice que el trabajador puede detener la labor y retirarse sin sanción (concepto LOPCYMAT): revisar redacción jurídica.
+- `ropa-resistente-al-arco`: «sobre ropa interior no sintética» es práctica común sin norma citada.
+- `puesta-a-tierra-temporal`: cuerpo dice que se coloca tras bloquear y verificar ausencia de tensión (secuencia estándar, sin cifras).
+## Glosario – seguridad A
+- `declaracion-de-accidente`: «plazo que fija la ley» sin cifra ni ente concreto.
+- `categoria-de-epp`: genérica, sin citar norma.
+- `escalera-de-fibra-de-vidrio`: aislamiento depende de que esté limpia, seca y sin grietas.
+- `extintor-de-polvo-quimico-seco`: sirve para varios fuegos; en equipos eléctricos se reserva por el residuo.
+- `electrocucion`: definida como muerte por corriente (revisar criterio).
+## Glosario – control A
+- `espejo-de-contactos`: definido como tabla de referencias cruzadas bajo la bobina (según semilla); el cuerpo aclara que no es el «contacto espejo» de seguridad de IEC 60947-4-1. Confirmar que ese uso es el deseado.
+- Clases de disparo 10/20/30: solo tiempo máximo (10/20/30 s); sin múltiplo de corriente ni tiempos mínimos.
+- Regionalismos no verificados: «arrancador magnético», «bornera», «limit».
+- Sinónimos de la semilla repetidos con `ingles`: frenado-por-contracorriente («plugging»), arrancador-suave («soft starter»).
+## Glosario – medición
+- `categoria-de-medicion`: dice que un tablero principal exige CAT III o IV: revisar.
+- `criterio-de-severidad`: sin umbrales de ΔT; `delta-t` usa 15 °C solo como ejemplo.
+- `regla-del-62`: ejemplo con pica de corriente a 50 m y de tensión a 31 m.
+- DAR = R60 s / R30 s; IP = R10 min / R1 min.
+- Fuentes citadas sin `ref`: IEC 61010-1, IEEE 519, IEEE 43.
+## Glosario – control B
+- `parada-de-emergencia` y `pulsador-de-parada-de-emergencia`: criterio general de IEC 60204-1 e ISO 13850 (un solo accionamiento, enclavada, no reinicia; NC de apertura positiva), sin cláusula.
+- `selector`, `sensor-de-proximidad`, `presostato`, `lazo-de-corriente-de-4-20-ma`, `rele-de-nivel-por-electrodos`: contenido general, sin cifras de fabricante.
+- `transicion-abierta` menciona «transición cerrada» sin enlace (no existe slug): proponer término.
+## Glosario – fundamentos
+- `tension-normalizada`: cita `fuente: NTF 159` sin `ref` (contenido no verificado); valores 120, 208, 240, 480 V y 13,8 kV de la guía de estilo.
+- `potencia-activa`: fórmula monofásica P = V·I·cosφ. `kilovatio-hora`: símbolo «E», unidad «kilovatio-hora».
+- `resistividad`: LaTeX en `simboloUnidad` (`\Omega \cdot \text{m}`); comprobar que renderiza bien en la página del término.
+## Glosario – instalaciones
+- Referencias CEN con `ref` exacta (verificar contra CEN 2009): 110.9, 110.14(C), 110.26, 210.8, 210.12, 250.4, 250.28, 250.30, 250.52, 250.53, 250.66, 285, 310.15, 408.4, 408.36. Otras con solo la sección general (200, 210, 215, 230, 240, 250, 285, 310, 314, 352, 392, 406, 408); «Capítulo 9» y «Capítulo 9, Tabla 1».
+- Normas no CEN: IEC 60898-1 (curvas B/C/D con 3–5×, 5–10×, 10–20× In: dato más cuantitativo del lote), IEC 60529 (IP) y NTF 599:2013 (rayos), sin `ref`.
+- `fusible-clase-rk5`: «normalmente de acción retardada»; `fusible-gg`: «uso general según IEC».
+- Fórmulas: `caida-de-tension` (ΔV = I·R_t genérica), `porcentaje-de-llenado` (cociente de áreas), `corriente-residual` (suma vectorial, sin `simbolo`).
+- `medio-de-desconexion` y `tuberia-flexible` sin `ref`.
+## Glosario – normativa y siglas
+- `TTU`: no hay certeza del significado de la sigla; descrita genéricamente (cable termoplástico de baja tensión para canalizaciones y bandejas). Revisar.
+- Temperaturas de cables de memoria (THW 75 °C; THHN 90 °C seco; THWN 75 °C mojado; THWN-2 y XHHW-2 90 °C; XHHW 75 °C mojado/90 °C seco): cotejar con la tabla del CEN.
+- NTF 391 (símbolos de sistemas de potencia) y NTF 398 (símbolos para inmuebles) según la investigación del repo; NVF 734 (código de seguridad de instalaciones de suministro, base ANSI C2) según docs/plan/investigacion-normativa.md.
+- CORPOELEC, CIV, INPSASEL, COVENIN definidos en términos generales, sin fechas ni artículos. NT-04-2023 reemplaza a NT-01-2008 (derogada).
+## Glosario – máquinas
+- `ref` del CEN puestos de memoria (equivalencia con la numeración del NEC): `corriente-de-placa` 430.6(A)(2), `corriente-de-plena-carga` 430.6(A)(1), `letra-de-codigo` 430.7(B), `placa-de-datos` 430.7, `transformador-de-control` 430.72(C), sobrecarga (Sección 430, Parte III), cortocircuito y falla a tierra (Parte IV), `circuito-ramal-de-motor` (Sección 430). Confirmar contra CEN 200:2009.
+- Secciones 702 (`energizacion-inversa`, `interruptor-de-transferencia`) y 690 (`sistema-fotovoltaico`, `modulo-fotovoltaico`): sin verificar.
+- IEC 60034-1, IEC 60034-30-1, ISO 8528-1 y NEMA MG 1 solo como norma, sin `ref`.
+- Constantes: 1 HP ≈ 746 W; 1 CV ≈ 735,5 W. `delta-abierto` ≈ 58 %; `interruptor-centrifugo` ≈ tres cuartas partes de la velocidad.
+- Cuerpos de `polaridad-aditiva`/`sustractiva`: prueba con tensión reducida, reservada a personal calificado.
+- Regionalismos no confirmados: «chapa», «caballaje», «torque», «el térmico», «bobinado», «switch centrífugo».

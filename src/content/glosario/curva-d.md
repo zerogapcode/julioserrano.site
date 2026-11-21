@@ -9,5 +9,8 @@ relacionados:
   - "curva-tiempo-corriente"
   - "curva-c"
 autoenlace: true
-estado: "borrador"
+estado: "generado"
+definicion: "Característica de disparo magnético de un interruptor automático que actúa instantáneamente entre 10 y 20 veces su corriente nominal. Por ejemplo, protege circuitos con transformadores o motores de arranque violento sin disparos intempestivos."
+fuente:
+  norma: "IEC 60898-1"
 ---

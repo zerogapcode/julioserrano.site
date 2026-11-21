@@ -7,5 +7,6 @@ sinonimos:
 relacionados:
   - "arrancador-suave"
 autoenlace: true
-estado: "borrador"
+definicion: "Semiconductor de potencia de cuatro capas que se activa con un pulso en su compuerta y sigue conduciendo hasta que la corriente cae a cero. Por ejemplo, los arrancadores suaves lo usan para elevar la tensión del motor de forma gradual."
+estado: "generado"
 ---

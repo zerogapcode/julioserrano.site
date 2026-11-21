@@ -7,5 +7,6 @@ sinonimos:
 relacionados:
   - "comite-de-seguridad-y-salud-laboral"
 autoenlace: true
-estado: "borrador"
+definicion: "Trabajador elegido por sus compañeros para representarlos en materia de seguridad y salud en el trabajo. Vigila el cumplimiento de las normas, participa en el comité de seguridad y puede plantear al patrono condiciones inseguras que observe."
+estado: "generado"
 ---

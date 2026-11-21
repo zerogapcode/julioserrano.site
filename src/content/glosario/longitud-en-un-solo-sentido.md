@@ -8,5 +8,9 @@ sinonimos:
 relacionados:
   - "caida-de-tension"
 autoenlace: true
-estado: "borrador"
+estado: "generado"
+definicion: "Distancia medida desde el origen del circuito hasta la carga, sin duplicarla por el camino de retorno. Por ejemplo, 30 m de tablero a motor, aunque el recorrido de la corriente total sea 60 m, con ida y vuelta."
+simbolo: "L"
+unidad: "metro"
+simboloUnidad: "m"
 ---

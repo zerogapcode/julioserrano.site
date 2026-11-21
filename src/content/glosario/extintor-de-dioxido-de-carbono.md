@@ -9,5 +9,6 @@ sinonimos:
 relacionados:
   - "fuego-clase-c"
 autoenlace: true
-estado: "borrador"
+definicion: "Extintor que descarga dióxido de carbono, un gas que desplaza el oxígeno y enfría sin dejar residuo. Es adecuado para fuegos en equipos eléctricos energizados y electrónicos. En espacios cerrados exige cuidado, porque el gas desplaza el aire respirable."
+estado: "generado"
 ---

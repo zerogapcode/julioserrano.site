@@ -231,7 +231,7 @@ const nb = (s: string): string => s.replace(/ /g, ' ');
   {/* Tablas de referencia (se muestra la del modo elegido; se resaltan las filas del resultado) */}
   <details class="c04-ref" data-ref="calibre" hidden>
     <summary>Ver la tabla de calibres</summary>
-    <div class="c04-tabla" role="region" tabindex="0" aria-labelledby={`${id}-cap-cal`}>
+    <section class="c04-tabla" tabindex="0" aria-labelledby={`${id}-cap-cal`}>
       <table>
         <caption id={`${id}-cap-cal`}>CEN, {datos.calibres.seccion}{!datos.calibres.verificado && <span class="c04-rev">En revisión técnica</span>}</caption>
         <thead>
@@ -247,7 +247,7 @@ const nb = (s: string): string => s.replace(/ /g, ' ');
           ))}
         </tbody>
       </table>
-    </div>
+    </section>
     <p class="c04-ayuda">En los calibres en kcmil, los circular mils son el calibre × 1000 (la tabla deja esa celda vacía). Los renglones resaltados son los de tu resultado.</p>
   </details>
   <details class="c04-ref" data-ref="tuberia" hidden>
@@ -256,7 +256,7 @@ const nb = (s: string): string => s.replace(/ /g, ' ');
       const d = datos.tubos[t];
       return (
         <div data-tubo={t} hidden={t !== ej.tuberia['tub-tipo']}>
-          <div class="c04-tabla" role="region" tabindex="0" aria-labelledby={`${id}-cap-${t}`}>
+          <section class="c04-tabla" tabindex="0" aria-labelledby={`${id}-cap-${t}`}>
             <table>
               <caption id={`${id}-cap-${t}`}>{CORTO_TUBO[t]}: CEN, {d.seccion}{!d.verificado && <span class="c04-rev">En revisión técnica</span>}</caption>
               <thead>
@@ -273,7 +273,7 @@ const nb = (s: string): string => s.replace(/ /g, ' ');
                 ))}
               </tbody>
             </table>
-          </div>
+          </section>
           <p class="c04-ayuda">Dimensiones de {NOMBRE_TUBO[t]}. Área interna total (100 %).</p>
         </div>
       );

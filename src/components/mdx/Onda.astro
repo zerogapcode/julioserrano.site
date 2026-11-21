@@ -20,7 +20,7 @@ const id = siguienteId('onda', Astro.locals);
 const svg = svgOnda(opciones, id);
 ---
 <figure class="mx-figura grafico" data-grafico="onda">
-  <div class="mx-figura-lienzo grafico-lienzo" role="region" tabindex="0" aria-labelledby={`${id}-t`} data-pagefind-ignore set:html={svg} />
+  <section class="mx-figura-lienzo grafico-lienzo" tabindex="0" aria-labelledby={`${id}-t`} data-pagefind-ignore set:html={svg} />
   {pie && <figcaption class="mx-figura-pie">{pie}</figcaption>}
 </figure>
 

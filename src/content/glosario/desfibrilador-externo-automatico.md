@@ -8,5 +8,6 @@ sinonimos:
 relacionados:
   - "reanimacion-cardiopulmonar"
 autoenlace: true
-estado: "borrador"
+definicion: "Equipo portátil que analiza el ritmo del corazón de una persona en paro y, si detecta un ritmo tratable, administra una descarga eléctrica controlada. Guía al rescatista con instrucciones de voz y se usa junto con la reanimación cardiopulmonar."
+estado: "generado"
 ---

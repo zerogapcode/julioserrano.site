@@ -9,5 +9,6 @@ sinonimos:
 relacionados:
   - "fuego-clase-c"
 autoenlace: true
-estado: "borrador"
+definicion: "Extintor que proyecta un polvo fino que interrumpe la combustión y sirve para varios tipos de fuego. Se usa en equipos eléctricos, pero deja un residuo que puede dañar tableros y electrónica, así que se reserva cuando no hay otra opción."
+estado: "generado"
 ---

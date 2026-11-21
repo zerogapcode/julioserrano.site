@@ -9,5 +9,9 @@ sinonimos:
 relacionados:
   - "arco-electrico"
 autoenlace: true
-estado: "borrador"
+estado: "generado"
+definicion: "Dispositivo que reconoce las señales características de un arco eléctrico peligroso en el circuito y lo desconecta para reducir el riesgo de incendio. Por ejemplo, protege contra un cable dañado detrás de una pared."
+fuente:
+  norma: "CEN"
+  ref: "Sección 210.12"
 ---

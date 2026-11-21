@@ -8,5 +8,6 @@ relacionados:
   - "desfibrilador-externo-automatico"
   - "primeros-auxilios"
 autoenlace: true
-estado: "borrador"
+definicion: "Maniobra de emergencia con compresiones en el pecho y, si se está capacitado, ventilaciones, que mantiene la circulación de una persona sin respuesta ni respiración normal. Se aplica tras un choque eléctrico mientras llega el desfibrilador o la ayuda médica."
+estado: "generado"
 ---

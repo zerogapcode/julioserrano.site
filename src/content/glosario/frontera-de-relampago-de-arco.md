@@ -8,5 +8,6 @@ sinonimos:
 relacionados:
   - "energia-incidente"
 autoenlace: true
-estado: "borrador"
+definicion: "Distancia a la fuente de un arco eléctrico a la cual una persona sin protección recibiría una energía capaz de causar quemaduras curables. Dentro de ella hay que usar EPP contra arco; se calcula en el estudio de arco."
+estado: "generado"
 ---

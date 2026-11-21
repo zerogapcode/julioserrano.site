@@ -9,5 +9,9 @@ relacionados:
   - "conductor-neutro"
   - "tablero"
 autoenlace: true
-estado: "borrador"
+estado: "generado"
+definicion: "Barra metálica de un tablero a la que se conectan los conductores neutros de los circuitos y el neutro de entrada. Por ejemplo, la barra aislada del tablero donde llegan los conductores blancos de cada circuito."
+fuente:
+  norma: "CEN"
+  ref: "Sección 408"
 ---

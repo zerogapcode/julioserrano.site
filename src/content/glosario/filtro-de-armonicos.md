@@ -9,5 +9,6 @@ relacionados:
   - "armonico"
   - "reactor-de-linea"
 autoenlace: true
-estado: "borrador"
+definicion: "Equipo que reduce los armónicos de una instalación, sea desviándolos con circuitos resonantes (filtro pasivo) o inyectando corrientes que los compensan (filtro activo). Ejemplo: se instala en la entrada de un grupo de variadores para bajar la distorsión de corriente."
+estado: "generado"
 ---

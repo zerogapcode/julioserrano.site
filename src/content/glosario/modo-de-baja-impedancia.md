@@ -9,5 +9,6 @@ relacionados:
   - "tension-fantasma"
   - "multimetro"
 autoenlace: true
-estado: "borrador"
+definicion: "Función de algunos multímetros que carga el circuito con una impedancia baja al medir tensión, para descargar las tensiones fantasma inducidas. Si la tensión desaparece, era fantasma; si se mantiene, es real. Ejemplo: comprobar un cable largo sin carga conectada."
+estado: "generado"
 ---

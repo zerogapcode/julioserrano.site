@@ -8,6 +8,10 @@ sinonimos:
 relacionados:
   - "rele-termico"
   - "guardamotor"
+definicion: "Protección que desconecta el motor cuando la corriente, mantenida un tiempo, supera el valor seguro y recalentaría los devanados. La dan un relé térmico, un guardamotor o un protector térmico, y se ajusta con la corriente de placa."
+fuente:
+  norma: "Código Eléctrico Nacional (CEN)"
+  ref: "Sección 430, Parte III"
 autoenlace: true
-estado: "borrador"
+estado: "generado"
 ---

@@ -8,5 +8,6 @@ sinonimos:
 relacionados:
   - "multimetro"
 autoenlace: true
-estado: "borrador"
+definicion: "Comprobación de que existe un camino eléctrico cerrado, con resistencia muy baja, entre dos puntos. El multímetro suele emitir un pitido. Ejemplo: verificar un fusible, un cable o un contacto cerrado. Se hace siempre sin tensión en el circuito."
+estado: "generado"
 ---

@@ -10,5 +10,7 @@ sinonimos:
 relacionados:
   - "temporizador"
 autoenlace: true
-estado: "borrador"
+definicion: "Temporizador que empieza a contar al energizarse la bobina y cambia sus contactos al terminar el tiempo; al desenergizarse, vuelven de inmediato. Por ejemplo, retarda el arranque de un segundo motor 5 s tras el primero."
+simboloIec: "bobina-retardo-on"
+estado: "generado"
 ---

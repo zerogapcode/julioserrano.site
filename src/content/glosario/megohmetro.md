@@ -11,5 +11,8 @@ regionalismos:
 relacionados:
   - "resistencia-de-aislamiento"
 autoenlace: true
-estado: "borrador"
+definicion: "Instrumento que aplica una tensión continua alta (por ejemplo 500 V o 1000 V) y mide resistencias muy grandes, en megaohmios. Se usa para comprobar el aislamiento de cables y motores, siempre desenergizados. Ejemplo: medir cada bobinado del motor contra la carcasa."
+unidad: "ohmio"
+simboloUnidad: "Ω"
+estado: "generado"
 ---

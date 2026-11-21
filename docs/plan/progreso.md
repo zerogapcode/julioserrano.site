@@ -8,3 +8,4 @@
 - W5b pendiente: glosario (504 semilla + terminos-propuestos), fichas F01–F20, casos CI-01..04, modulo.mdx ×6
 - Plataforma pendiente: campo revision por pregunta de quiz; tablas 310.13 y 314.16(B)
 - PLATAFORMA/HERRAMIENTAS: unificar -K3 en plantilla DSL estrella-triangulo, SIM-04 y C07 (ver dudas M5-L06); unificar finales de carrera -S4/-S5 vs -B3/-B4 (ejercicios serie B)
+- GLOSARIO: 504 definiciones completas; pendiente cosechar terminos-propuestos.yaml

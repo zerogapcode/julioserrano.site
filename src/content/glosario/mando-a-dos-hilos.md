@@ -9,5 +9,8 @@ sinonimos:
 relacionados:
   - "mando-a-tres-hilos"
 autoenlace: true
-estado: "borrador"
+definicion: "Circuito de control que usa un solo contacto mantenido, como un selector, un presostato o un flotador, para arrancar y detener un motor. Por ejemplo, el presostato cierra y la bomba arranca; al abrirse, se detiene."
+estado: "generado"
 ---
+
+Como no hay retención, al regresar la tensión tras un corte el motor arranca solo si el contacto sigue cerrado. Esto puede ser peligroso en máquinas con operarios cerca; en ese caso se prefiere el mando a tres hilos.

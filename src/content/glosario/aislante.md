@@ -7,5 +7,9 @@ sinonimos:
   - "material aislante"
   - "materiales aislantes"
 autoenlace: true
-estado: "borrador"
+estado: "generado"
+definicion: "Material que casi no permite el paso de la corriente eléctrica. Se usa para recubrir conductores y separar partes con tensión diferente; por ejemplo, el PVC que envuelve un cable de un circuito de alumbrado."
+relacionados:
+  - "conductor"
+  - "semiconductor"
 ---

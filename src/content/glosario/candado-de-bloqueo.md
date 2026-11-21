@@ -9,5 +9,6 @@ sinonimos:
 relacionados:
   - "bloqueo-y-etiquetado"
 autoenlace: true
-estado: "borrador"
+definicion: "Candado de uso exclusivo para bloqueo de energía, identificado con el nombre de su dueño y con una sola llave en poder de esa persona. Se coloca en el seccionador o en el dispositivo de aislamiento y solo lo retira quien lo puso."
+estado: "generado"
 ---

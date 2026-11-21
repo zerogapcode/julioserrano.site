@@ -14,5 +14,10 @@ relacionados:
   - "sobretension"
   - "transitorio"
 autoenlace: true
-estado: "borrador"
+estado: "generado"
+definicion: "Dispositivo que limita las sobretensiones transitorias y desvía la corriente de impulso hacia tierra, protegiendo los equipos conectados. Por ejemplo, el que se instala en el tablero general para proteger equipos electrónicos de las descargas atmosféricas."
+fuente:
+  norma: "CEN"
+  ref: "Sección 285"
+simboloIec: "dps"
 ---

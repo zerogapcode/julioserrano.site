@@ -9,5 +9,6 @@ sinonimos:
 relacionados:
   - "rele-de-interfaz"
 autoenlace: true
-estado: "borrador"
+definicion: "Relé de baja potencia cuyos contactos conmutan circuitos de mando y señalización, no la carga principal. Por ejemplo, multiplica los contactos de una señal o aísla la salida de un PLC de un circuito a otra tensión."
+estado: "generado"
 ---

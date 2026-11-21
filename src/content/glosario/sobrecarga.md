@@ -7,5 +7,6 @@ sinonimos:
 relacionados:
   - "sobrecorriente"
 autoenlace: true
-estado: "borrador"
+estado: "generado"
+definicion: "Funcionamiento de un equipo o circuito con una corriente superior a la nominal, que de mantenerse produce un calentamiento dañino. Por ejemplo, un motor que arrastra una carga mayor que la prevista."
 ---

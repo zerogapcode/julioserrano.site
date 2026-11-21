@@ -9,5 +9,6 @@ sinonimos:
 relacionados:
   - "canalizacion"
 autoenlace: true
-estado: "borrador"
+estado: "generado"
+definicion: "Canalización flexible, metálica o no metálica, que permite cambios de dirección y absorbe vibraciones. Por ejemplo, el tramo corto que conecta la caja de conexiones con un motor para permitir su movimiento."
 ---

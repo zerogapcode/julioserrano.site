@@ -7,5 +7,6 @@ sinonimos:
   - "personal calificado"
   - "trabajador calificado"
 autoenlace: true
-estado: "borrador"
+definicion: "Persona que, por formación y experiencia demostrables, conoce la construcción y operación de un equipo eléctrico y reconoce y evita los peligros asociados. Por ejemplo, el electricista capacitado para intervenir un tablero de distribución."
+estado: "generado"
 ---

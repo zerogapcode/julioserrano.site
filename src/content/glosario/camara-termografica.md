@@ -10,5 +10,6 @@ relacionados:
   - "termografia-infrarroja"
   - "emisividad"
 autoenlace: true
-estado: "borrador"
+definicion: "Cámara que capta la radiación infrarroja de una superficie y la muestra como imagen de temperaturas aparentes. Ejemplo: revisar un tablero en servicio para detectar una conexión floja que se calienta más que las demás. Exige configurar bien la emisividad."
+estado: "generado"
 ---

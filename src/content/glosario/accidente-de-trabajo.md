@@ -8,5 +8,6 @@ sinonimos:
 relacionados:
   - "declaracion-de-accidente"
 autoenlace: true
-estado: "borrador"
+definicion: "Suceso repentino, ligado a la labor, que causa a la persona trabajadora una lesión, una enfermedad o la muerte. Por ejemplo, una quemadura sufrida al operar un tablero durante la jornada es un accidente de trabajo, aunque la lesión sea leve."
+estado: "generado"
 ---

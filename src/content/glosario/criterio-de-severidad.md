@@ -7,5 +7,6 @@ sinonimos:
 relacionados:
   - "delta-t"
 autoenlace: true
-estado: "borrador"
+definicion: "Regla que clasifica un hallazgo termográfico según el aumento de temperatura sobre una referencia, para decidir la urgencia de la corrección. Ejemplo: según la tabla adoptada, un punto con poca diferencia se vigila y uno con diferencia alta se repara de inmediato."
+estado: "generado"
 ---
