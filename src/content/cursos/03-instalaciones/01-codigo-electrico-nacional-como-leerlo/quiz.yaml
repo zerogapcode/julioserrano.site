@@ -71,7 +71,7 @@ preguntas:
     respuesta: false
     retroVerdadero: "Es falso: el CEN fija el color del neutro y el del conductor de puesta a tierra de equipos, pero no el de las fases. Los colores de fase son costumbre, no requisito."
     retroFalso: "Correcto: el CEN no fija colores de fase. Por eso, antes de trabajar, mides y no te guías por el color."
-    explicacion: "El CEN fija el neutro blanco o gris (Sección 200.6) y el conductor de puesta a tierra de equipos verde o verde con franjas amarillas (Sección 250.119). Para las fases no fija colores: el color no te dice a qué sistema ni a qué fase pertenece un conductor (M1-L09)."
+    explicacion: "El CEN fija el neutro blanco o gris (Sección 200.6) y el conductor de puesta a tierra de equipos verde o verde con franjas amarillas (Sección 250.119). Para las fases no fija un color en cada una (solo exige identificar la fase de mayor tensión en un sistema delta de cuatro hilos): el color no te dice a qué sistema ni a qué fase pertenece un conductor (M1-L09)."
     dificultad: 1
 
   - id: p07

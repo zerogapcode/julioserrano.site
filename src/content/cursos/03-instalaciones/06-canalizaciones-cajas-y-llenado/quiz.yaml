@@ -33,7 +33,6 @@ preguntas:
     verificar: { expr: "8*2" }
     erroresComunes:
       - { valor: 12, tolerancia: { abs: 0.1 }, retro: "Usaste el factor 6, que es para halados en ángulo o en U. En halado recto el factor es 8." }
-      - { valor: 14, tolerancia: { abs: 0.1 }, retro: "Aplicaste la regla del halado en ángulo (6 veces el mayor más los demás). En halado recto es 8 veces el diámetro comercial del tubo mayor." }
     explicacion: "En halado recto con conductores de 4 AWG o mayores, la caja mide por lo menos 8 veces el diámetro comercial del tubo mayor: 8 × 2 pulg = 16 pulg (unos 406 mm). Este factor está en revisión técnica contra el texto del CEN 2009."
     dificultad: 2
 

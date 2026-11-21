@@ -418,3 +418,25 @@
 ### M2-L03 (revisada: números correctos; sustituida p05 por pregunta numérica del neutro (10,4 A) para evaluar el objetivo sin pregunta; reescrito el «sensor tipo A» de IEC 61010-2-032 (no se pudo confirmar); aclarada la frase del fusible del multímetro; corregido «va sobrecargada»; no retenida)
 - NEMA MG 1 (14.36): relación «calentamiento ≈ 2 × desbalance²» (r07) y factores de la curva; la tabla nema-mg1-desbalance se leyó de una reproducción de la figura (2,5 % da 0,92 y no 0,925 como cita el DOE).
 - Convención de giro IEC 60034-8 (r03); clasificación de sensores IEC 61010-2-032; bancos en delta abierto y práctica local de relés de supervisión (r11, r12); ventana de la función Inrush (~100 ms) según fabricante.
+### M3-L02 (revisada: cálculos correctos; corregido alt de f05 (3 posiciones libres, no 2) y el «porque» del paso 4; no retenida)
+- Decisión tuya: las marcas de seguridad m3-l02-r11 y r12 (verificación de ausencia de tensión y trabajo dentro del tablero) están en media; si las consideras procedimiento de trabajo sin tensión pasarían a alta y retendrían la página.
+- La marca de tabla alta m3-l02-r02 no retiene. Valores de 310.16 y 250.122 y números de NTF 398/391 sin cotejar.
+### M3-L01 (revisada: correcta; solo fecha y un matiz en p06: el CEN no fija colores de fase salvo la fase de mayor tensión en un delta de cuatro hilos; no retenida)
+- Numeración y redacción de la Nota 4 de 210.19(A) y de la Nota 2 de 215.2; alcance de NVF 734 y bases legales (art. 18 de la ley de ingeniería); quién revisa proyectos en la práctica (alcaldías, CORPOELEC).
+### M3-L04 (revisada: números correctos; fecha y una frase del Resumen)
+- NOTA: los revisores de M3-L04, M3-L05 y M3-L06 dicen que «la página queda retenida» por marcas de tabla/normativa alta. Es incorrecto: la regla solo retiene seguridad/médico/legal alta sin aprobar. Esas tres lecciones SÍ se publican (comprobado en dist/cursos/instalaciones) con la insignia «En revisión técnica».
+- TTU y numeración CEN 2009 vs NEC 2008 (310.5, 310.15(B)(2)(c), (B)(4)/(5)); 125 % de carga continua contra ampacidad ya corregida (criterio conservador); errata 12 AWG Cu en 240.4(D). Prosa ~2571 palabras.
+### M3-L05 (revisada: números correctos; añadidas marcas m3-l05-r14 y r15 seguridad media)
+- Tablas 9, 310.16, 240.4(D), 430.250 transcritas del NEC 2008 y CEN 2004 sin verificar contra CEN 2009. Numeración: 210.19(A) Nota 4, 215.2 Nota 2, 695.7, 250.122(B); NEMA MG 1 12.44.
+### M3-L06 (revisada: números correctos; quitado distractor «14 pulg» de p03 con retroalimentación falsa; aclaraciones menores)
+- Tablas cen-cap9-* verificado:false; numeración tomada del NEC (300.9 y los factores 8 y 6 de 314.28). SVG no renderizados en PNG. 2479 palabras.
+### M3-L03 (revisada: cálculos correctos; corregido «el principal es CAT IV» → lo es el origen de la instalación (bornes de entrada), en texto, seguridad y quiz p08; añadidas marcas de seguridad media y dato local baja; rótulo N de f03; no retenida)
+- Numeración 230.24, 230.54, 230.70/71, 408.4, 408.41 y 625.21 (base NEC 2005/2008); normas de servicio de CORPOELEC (punto de entrega, propiedad del medidor, límite de medición directa); ¿NVF 734:2004 es la referencia correcta para la red hasta el punto de entrega? 2505 palabras.
+### M3-L08 (revisada: cálculos correctos; corregida la apertura (la nevera se salva porque el protector la desconectó durante el bajón posterior, no por frenar el rayo, lo que contradecía la lección); corregido el motivo de m3-l08-r05 (la ampliación del AFCI vino en ediciones posteriores al NEC 2008); no retenida)
+- Confirmar con CEN 2009: lista de 210.8, numeración 285/285.12 y 406.3(D)(3), alcance del AFCI en 210.12, título de la NTF 599:2013; apartado 531.3.2 de IEC 60364-5-53 (fuga permanente ≤ 30 % de IΔn).
+### M3-L07 (revisada: números correctos; precisado que los fusibles limitadores solo abren antes del primer pico dentro de su rango limitador; 1,13 y 1,45 In en 1 h valen hasta 63 A (en mayores el plazo es de 2 h); no retenida)
+- Verificar en CEN 2009: 240.4(B), 210.20(A), 215.3, 110.9; coordinación selectiva 620.62, 700.27, 701.18. Tablas cen-240-4-d, cen-240-6-a y cen-310-16 verificado:false.
+- La anécdota de la carpintería de Barquisimeto es inventada: decide si se mantiene.
+### M3-L09 (revisada: cálculos correctos; RETENIDA: seguridad alta r09, r16; corregidos alt de f01 y p01 (el conductor del electrodo sale de la barra de tierra, no del neutro), añadido desconectar circuitos ramales de la barra en la medición con óhmetro (neutros de cargas dan continuidad falsa), «se une» → «puede quedar unida» para la tubería de gas)
+- Confirmar en CEN 2009 impreso: 250.4(A)(5), 250.24(A)(5), 250.30(A), 250.50–250.53, 250.54, 250.104; colores de identificación (blanco o gris, verde con franjas).
+- Confirmar con una curva real que 15,4× In dispara el magnético (con curva D 10–20× podría no hacerlo de inmediato); el texto lo deja a la curva del fabricante (r11).

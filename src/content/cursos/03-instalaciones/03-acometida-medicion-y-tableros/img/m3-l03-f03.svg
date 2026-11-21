@@ -67,7 +67,7 @@
 <text x="90" y="354">11</text>
 <text x="180" y="154">2</text><text x="180" y="194">4</text><text x="180" y="234">6</text><text x="180" y="274">8</text><text x="180" y="314">10</text><text x="180" y="354">12</text>
 <text x="125" y="382">L1</text><text x="147" y="382">L2</text>
-<text x="41" y="152" font-size="12">N</text>
+<text x="50" y="152" font-size="12">N</text>
 <text x="257" y="152">T</text>
 <text x="378" y="62">PUERTA</text>
 <text x="378" y="168">DIRECTORIO</text>

@@ -26,7 +26,7 @@ fichas: []
 normas: ["CEN, Secciones 300 y 314", "CEN, Secciones 342, 344, 348, 350, 352 y 358", "CEN, Sección 392", "CEN, Sección 250.118", "CEN, Capítulo 9, Tablas 1, 4 y 5"]
 seguridadCritica: false
 estado: generado
-actualizado: 2026-11-20
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -117,7 +117,7 @@ El procedimiento tiene tres pasos:
 </Revision>
 
 <Revision id="m3-l06-r11" tipo="tabla" severidad="alta" ref="CEN, Capítulo 9, Tabla 5" confianza="media" estado="pendiente" motivo="Áreas de cen-cap9-tabla-5 (NEC 2008 cotejado con el CEN 2004). Si cambian, recalcula el 36 %.">
-El aislamiento pesa: un THW de 12 AWG ocupa <ValorTabla tabla="cen-cap9-tabla-5" fila="THW · 12" columna="area_mm2" /> mm² y un THHN del mismo calibre, <ValorTabla tabla="cen-cap9-tabla-5" fila="THHN/THWN-2 · 12" columna="area_mm2" /> mm²: un 36 % más.
+El aislamiento pesa: un THW de 12 AWG ocupa <ValorTabla tabla="cen-cap9-tabla-5" fila="THW · 12" columna="area_mm2" /> mm² y un THHN del mismo calibre, <ValorTabla tabla="cen-cap9-tabla-5" fila="THHN/THWN-2 · 12" columna="area_mm2" /> mm²: el THW ocupa un 36 % más de área que el THHN.
 </Revision>
 
 El llenado no reemplaza el ajuste de ampacidad. Si en el tubo van más de tres conductores portadores de corriente, aplicas el factor de agrupamiento de M3-L04, aunque el tubo cumpla la Tabla 1.
@@ -162,7 +162,7 @@ Con conductores de 4 AWG o mayores, la caja de paso tiene tamaño mínimo. En un
   <Paso n="4" titulo="Sube a 1 pulg">En 1 pulg caben <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1" columna="area_40_mm2" /> mm², de un área interna de <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1" columna="area_total_mm2" /> mm². $\dfrac{144{,}45}{A_{tubo}} \cdot 100 = 26{,}0\ \%$. <Porque>Es el primer tamaño cuya área permitida no queda por debajo de $A_c$.</Porque></Paso>
   <Paso n="5" titulo="Revisa curvas y ampacidad">Dos curvas de 90° suman 180°: no hace falta caja de paso. <Revision id="m3-l06-r22" tipo="normativa" severidad="media" ref="CEN, Sección 310.15(B)(4)" confianza="media" estado="pendiente" motivo="Criterio de conteo del neutro tomado del NEC 2005/2008, 310.15(B)(4)(a) y (c); confirmar numeración y texto en el CEN 2009.">Si las cargas son sobre todo lineales, el neutro solo lleva el desbalance y no cuenta como portador: quedan tres portadores de corriente y no hay ajuste por agrupamiento. Con cargas no lineales importantes, el neutro sí cuenta.</Revision> <Porque>El llenado y la ampacidad (M3-L04) se revisan por separado.</Porque></Paso>
   <Resultado>EMT de 1 pulg (designación métrica <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1" columna="designador_metrico" />), con 26,0 % de llenado.</Resultado>
-  <Comprobacion>El 40 % del área interna de 1 pulg es 222,4 mm², mayor que 144,45 mm² ✓. Y 26,0 % queda por debajo del límite, mientras que 3/4 pulg lo pasaba ✓</Comprobacion>
+  <Comprobacion>El 40 % del área interna de 1 pulg es 222,4 mm², mayor que 144,45 mm² (la tabla lo redondea a 222 mm²) ✓. Y 26,0 % queda por debajo del límite, mientras que 3/4 pulg lo pasaba ✓</Comprobacion>
 </EjemploResuelto>
 
 ## Ahora tú
@@ -182,7 +182,7 @@ En viviendas y edificios, lo habitual es la tubería de PVC embutida en paredes 
 </Revision>
 
 <Revision id="m3-l06-r20" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Riesgos locales frecuentes: corrosión salina costera y uso de tubería sanitaria; confirmar con la experiencia del revisor.">
-En la costa, como el Zulia, Falcón, Anzoátegui o La Guaira, el salitre corroe en pocos años la EMT y la tornillería común: allí conviene PVC o tubería metálica con protección contra la corrosión. Ojo también con usar tubo de PVC sanitario o de agua como canalización eléctrica: no está identificado para ese uso.
+En la costa (Zulia, Falcón, Anzoátegui o La Guaira), el salitre corroe en pocos años la EMT y la tornillería común: allí conviene PVC o tubería metálica con protección contra la corrosión. Ojo también con usar tubo de PVC sanitario o de agua como canalización eléctrica: no está identificado para ese uso.
 
 Sobre techos de lámina al sol, la temperatura puede pasar de 50 °C: revisa si el PVC es apropiado o si conviene llevar la tubería por debajo del techo.
 </Revision>

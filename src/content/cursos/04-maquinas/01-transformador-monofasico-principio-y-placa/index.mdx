@@ -27,7 +27,7 @@ fichas: []
 normas: ["IEC 60076-1", "IEEE C57.12.00", "IEEE C57.12.90", "CEN, Sección 110.9"]
 seguridadCritica: false
 estado: generado
-actualizado: 2026-11-20
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -44,7 +44,7 @@ En una urbanización de Barquisimeto, el transformador del poste se quema por se
 
 Un transformador tiene dos bobinas de cobre, o de aluminio, sobre un mismo núcleo de chapas de acero al silicio. La que recibe la energía es el devanado primario; la que alimenta la carga, el devanado secundario. No hay conexión eléctrica entre ellos: los une el flujo magnético que circula por el núcleo.
 
-La tensión alterna del primario hace circular una corriente pequeña, la corriente de excitación, que crea en el núcleo un flujo que cambia 60 veces por segundo. Ese flujo atraviesa las espiras del secundario y, por la ley de Faraday, induce en cada una la misma tensión que en cada espira del primario. Por eso la tensión total de cada devanado es proporcional a su número de espiras.
+La tensión alterna del primario hace circular una corriente pequeña, la corriente de excitación, que crea en el núcleo un flujo alterno que completa 60 ciclos por segundo. Ese flujo atraviesa las espiras del secundario y, por la ley de Faraday, induce en cada una la misma tensión que en cada espira del primario. Por eso la tensión total de cada devanado es proporcional a su número de espiras.
 
 Cuando conectas una carga, circula corriente por el secundario. Esa corriente crea su propio flujo, que según la ley de Lenz se opone al del primario. El primario responde tomando más corriente de la red, justo la necesaria para que el flujo del núcleo siga casi igual. Así pasa la energía de un lado al otro, sin piezas en movimiento.
 
@@ -134,7 +134,7 @@ La polaridad indica cómo están orientados los devanados. En la polaridad sustr
 Según la IEEE C57.12.00, referencia internacional usada en la industria venezolana, los monofásicos de hasta 200 kVA con alta de hasta 8660 V son de polaridad aditiva, y los demás, sustractiva. Uno de 13 800 V sería sustractivo. Aun así, la placa manda.
 </Revision>
 
-La prueba se hace con el transformador desconectado de la red. Unes H1 con el borne de baja que tiene al lado, aplicas una tensión reducida entre H1 y H2 y mides entre H2 y el otro borne de baja. Si el voltímetro marca menos que la tensión aplicada, la polaridad es sustractiva; si marca más, es aditiva.
+La prueba se hace con el transformador desconectado de la red. Unes H1 con el borne de baja que tiene al lado, aplicas una tensión reducida entre H1 y H2 y mides entre H2 y el otro extremo del devanado de baja (X3 en un 120/240 V). Si el voltímetro marca menos que la tensión aplicada, la polaridad es sustractiva; si marca más, es aditiva.
 
 <Figura src="./img/m4-l01-f05.svg" alt="Prueba de polaridad de un transformador de 240/120 V: puente entre H1 y el borne de baja de al lado, 120 V aplicados entre H1 y H2 y voltímetro entre H2 y el otro borne de baja. Si marca 60 V, la polaridad es sustractiva; si marca 180 V, aditiva." pie="Prueba de polaridad: la lectura es la diferencia o la suma de las tensiones de los dos devanados." />
 
@@ -158,7 +158,7 @@ La prueba se hace con el transformador desconectado de la red. Unes H1 con el bo
   <Paso n="1" visible>El nuevo transformador es de 50 kVA, 13 800 V en alta y 120/240 V en baja, con 2 % de impedancia. La relación no cambia: a = 57,5. El primario toma 50 000 / 13 800 = 3,62 A.</Paso>
   <Paso n="2" oculto respuesta="208.3" unidad="A" tolerancia="0.5">Calcula la corriente nominal del secundario: $I_2 = S / V_2$.</Paso>
   <Paso n="3" oculto respuesta="10.4" unidad="kA" tolerancia="0.1">Calcula la corriente de cortocircuito máxima en bornes de baja, en kA: $I_{cc} \approx I_2 / (\%Z/100)$.</Paso>
-  <Paso n="4" oculto pregunta="El tablero principal tiene interruptores con capacidad de interrupción de 10 kA. ¿Sirven?">Con este cálculo no puedes asegurarlo: 10,4 kA supera los 10 kA. Hay que calcular la falla real en el tablero, sumando la impedancia de la acometida, o usar interruptores de mayor capacidad. Un interruptor que no puede abrir la falla puede estallar (M3-L07).</Paso>
+  <Paso n="4" oculto pregunta="El tablero principal tiene interruptores con capacidad de interrupción de 10 kA. ¿Sirven?">No puedes darlos por buenos: 10,4 kA supera los 10 kA. Hay que calcular la falla real en el tablero, sumando la impedancia de la acometida, o usar interruptores de mayor capacidad. Un interruptor que no puede abrir la falla puede estallar (M3-L07).</Paso>
 </EjemploGuiado>
 
 <Revision id="m4-l01-r05" tipo="normativa" severidad="media" ref="CEN, Sección 110.9" confianza="media" estado="pendiente" motivo="Requisito de capacidad de interrupción resumido del NEC 2005/2008; confirmar redacción en el CEN 2009.">

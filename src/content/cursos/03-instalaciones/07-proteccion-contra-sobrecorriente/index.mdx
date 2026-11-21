@@ -27,7 +27,7 @@ fichas: [F07]
 normas: ["CEN, Sección 110.9", "CEN, Sección 240.4", "CEN, Sección 240.6(A)", "IEC 60898-1", "IEC 60269-1", "UL 489", "UL 248"]
 seguridadCritica: false
 estado: generado
-actualizado: 2026-11-20
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -81,7 +81,7 @@ Al separarse los contactos se forma un arco, que la cámara de extinción divide
 La **curva tiempo-corriente** dice cuánto tarda en abrir para cada corriente. Las dos escalas son logarítmicas: la corriente, en múltiplos de la nominal (In); el tiempo, de milésimas de segundo a horas. No es una línea sino una banda: a la izquierda nunca dispara; a la derecha, siempre.
 
 <Revision id="m3-l07-r03" tipo="normativa" severidad="media" ref="IEC 60898-1:2015, apartados 3.5 y 8.6" confianza="media" estado="pendiente" motivo="Corrientes convencionales (1,13 y 1,45 In) y umbrales de disparo instantáneo B, C y D tomados de IEC 60898-1; confirmar apartados y edición.">
-En los interruptores de la IEC 60898-1 (riel DIN), la zona térmica no dispara en 1 h con 1,13 In y sí dispara antes de 1 h con 1,45 In. El escalón magnético depende de la letra: curva B, de 3 a 5 In; curva C, de 5 a 10 In; curva D, de 10 a 20 In. Entre esos dos valores puede o no disparar al instante.
+En los interruptores de la IEC 60898-1 (riel DIN), en los de hasta 63 A la zona térmica no dispara en 1 h con 1,13 In y sí dispara antes de 1 h con 1,45 In (en los mayores, el plazo es de 2 h). El escalón magnético depende de la letra: curva B, de 3 a 5 In; curva C, de 5 a 10 In; curva D, de 10 a 20 In. Entre esos dos valores puede o no disparar al instante.
 </Revision>
 
 La B sirve para cables largos y cargas resistivas; la C, para alumbrado y tomacorrientes; la D, para cargas con gran corriente de arranque, como transformadores y motores.
@@ -98,7 +98,7 @@ Los interruptores norteamericanos de los tableros enchufables (UL 489, NEMA AB 1
 
 Un fusible es una lámina calibrada, con estrechamientos, dentro de un cuerpo lleno de arena de sílice. Con una sobrecarga, la lámina se calienta y se funde: también es de tiempo inverso. Con un cortocircuito, los estrechamientos se funden casi a la vez y la arena absorbe la energía del arco. Actúa una sola vez y se reemplaza por otro de la misma clase y corriente.
 
-Los fusibles limitadores abren antes del primer pico de la corriente, en menos de medio ciclo (8,3 ms a 60 Hz). La corriente de falla nunca llega al valor que tendría sin fusible, la corriente presunta. Pasa mucha menos energía y los cables y aparatos aguas abajo sufren menos.
+Dentro de su rango limitador, los fusibles limitadores abren antes del primer pico de la corriente, en menos de medio ciclo (8,3 ms a 60 Hz). La corriente de falla no llega al valor que tendría sin fusible, la corriente presunta. Pasa mucha menos energía y los cables y aparatos aguas abajo sufren menos.
 
 <Figura src="./img/m3-l07-f03.svg" alt="Gráfico de corriente contra tiempo durante un cortocircuito. La corriente presunta, en línea discontinua, es una senoidal que alcanzaría su pico a los 4,2 ms. La corriente real a través del fusible limitador sube siguiendo esa curva hasta que la lámina se funde, hacia 1,2 ms; durante el arco sube un poco más y cae a cero antes de los 4 ms. El pico cortado es mucho menor que el pico presunto y todo ocurre antes del medio ciclo de 8,3 ms." pie="Un fusible limitador corta la corriente de cortocircuito antes de su primer pico." />
 

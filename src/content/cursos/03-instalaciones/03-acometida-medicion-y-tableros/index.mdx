@@ -27,7 +27,7 @@ fichas: [F02]
 normas: ["CEN, Sección 110.26", "CEN, Sección 230", "CEN, Sección 408", "CEN, Sección 625", "IEC 60529", "NEMA 250"]
 seguridadCritica: false
 estado: generado
-actualizado: 2026-11-20
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -42,7 +42,7 @@ En una panadería de Maracay, el interruptor del horno se dispara de vez en cuan
 
 ## Del transformador al medidor: la acometida
 
-La energía viaja en media tensión, en Venezuela casi siempre de 13,8 kV o 34,5 kV, y un transformador de distribución la baja a la tensión de uso. En viviendas y comercios pequeños, un transformador monofásico de poste da 120/240 V; en edificios, un banco de tres transformadores o uno trifásico tipo pedestal da 208Y/120 V.
+<Revision id="m3-l03-r19" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Tensiones de distribución en media tensión de CORPOELEC (13,8 kV y 34,5 kV); no se verificaron las normas de servicio vigentes.">La energía viaja en media tensión, en Venezuela casi siempre de 13,8 kV o 34,5 kV,</Revision> y un transformador de distribución la baja a la tensión de uso. En viviendas y comercios pequeños, un transformador monofásico de poste da 120/240 V; en edificios, un banco de tres transformadores o uno trifásico tipo pedestal da 208Y/120 V.
 
 La acometida son los conductores que unen la red de la empresa eléctrica con la instalación del inmueble. En la acometida aérea bajan del poste hasta una cabeza de acometida (capacete) al final de la tubería. En la subterránea van enterrados en ductos, con tanquillas de paso, desde un poste con bajante o desde un transformador tipo pedestal.
 
@@ -70,7 +70,7 @@ El CEN pide que el medio de desconexión de la acometida esté en un lugar fáci
 
 Mira el unifilar con el principal abierto. Las barras y los circuitos ramales quedan sin tensión, pero los bornes de entrada del principal, el medidor y la acometida siguen energizados. Entre el transformador y el principal no hay ningún interruptor que tú puedas abrir: solo el fusible de media tensión de la empresa, en el poste.
 
-Además, en ese tramo la corriente de cortocircuito es la mayor de la instalación: solo la limitan la impedancia del transformador y la de la acometida (M4-L01). Por eso la acometida y el principal son CAT IV para tus instrumentos (M2-L01), y un arco eléctrico allí es el más violento.
+Además, en ese tramo la corriente de cortocircuito es la mayor de la instalación: solo la limitan la impedancia del transformador y la de la acometida (M4-L01). Por eso la acometida y los bornes de entrada del principal son CAT IV para tus instrumentos (M2-L01), y un arco eléctrico allí es el más violento.
 
 <Revision id="m3-l03-r04" tipo="normativa" severidad="alta" ref="CEN, Secciones 250.24 y 250.142(B)" confianza="media" estado="pendiente" motivo="Unión del neutro con el gabinete solo en el equipo de acometida (y en sistemas derivados separadamente), según el NEC 2005/2008; confirmar en el CEN 2009. Se desarrolla en M3-L09.">
 En el equipo de acometida, y solo allí, el neutro se une al gabinete y a la barra de puesta a tierra con el puente de unión principal. Aguas abajo, en cada subtablero, el neutro y la tierra van separados. Lo estudiarás a fondo en M3-L09.
@@ -194,7 +194,7 @@ Son frecuentes las acometidas improvisadas, los tableros sin tapa y los interrup
 <Seguridad nivel="peligro" titulo="El lado de la acometida no se apaga con el principal">
 - <Revision id="m3-l03-r16" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general: la acometida no tiene medio de desconexión del lado del usuario; la desenergización la hace la empresa eléctrica.">La acometida, el medidor y los bornes de entrada del principal tienen tensión aunque abras el principal. Solo la empresa eléctrica puede desenergizarlos: no abras la base del medidor ni retires el medidor.</Revision>
 - <Revision id="m3-l03-r17" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de trabajo sin tensión; el bloqueo y etiquetado y el EPP se tratan en el módulo 6.">Quitar la tapa de un tablero con tensión te expone al contacto directo y al arco eléctrico. Revisa, aprieta y cambia interruptores sin tensión, con bloqueo y etiquetado y verificación de ausencia de tensión (M2-L01 y módulo 6).</Revision>
-- Medir dentro de un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento. En la acometida y el principal, el multímetro y sus puntas deben ser CAT IV (M2-L01).
+- <Revision id="m3-l03-r20" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general: el trabajo en tensión es excepcional y de personal calificado (NFPA 70E como referencia); categoría de medición según IEC 61010 (M2-L01).">Medir dentro de un tablero con tensión es excepcional y trabajo de personal calificado, con EPP y procedimiento. En la acometida y en los bornes de entrada del principal, el multímetro y sus puntas deben ser CAT IV (M2-L01).</Revision>
 - Mantén libre el espacio de trabajo: en una emergencia hay que llegar al principal sin apartar nada.
 </Seguridad>
 

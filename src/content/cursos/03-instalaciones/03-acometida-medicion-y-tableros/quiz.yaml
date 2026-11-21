@@ -93,9 +93,9 @@ preguntas:
     repasoDe: M2-L01
     enunciado: "Un electricista calificado, con EPP y procedimiento, debe medir la tensión en los bornes de entrada del interruptor principal, junto al medidor. ¿Qué categoría mínima debe tener el conjunto de multímetro y puntas?"
     opciones:
-      - { texto: "CAT IV.", correcta: true, retro: "Correcto: la acometida, el medidor y la protección principal son el origen de la instalación, CAT IV." }
+      - { texto: "CAT IV.", correcta: true, retro: "Correcto: la acometida, el medidor y los bornes de entrada del principal son el origen de la instalación, CAT IV." }
       - { texto: "CAT III.", retro: "CAT III es para tableros de distribución y equipos fijos, aguas abajo del principal; no para el origen de la instalación." }
       - { texto: "CAT II.", retro: "CAT II es para tomacorrientes y equipos enchufados: muy por debajo de lo que exige la acometida." }
       - { texto: "Cualquiera, si es de 1000 V.", retro: "La tensión nominal no reemplaza a la categoría: un CAT II 1000 V aguanta transitorios de menos energía que un CAT IV 600 V." }
-    explicacion: "Cuanto más cerca de la fuente, más energía tienen los transitorios y las fallas. La acometida, el medidor y la protección principal son CAT IV, y el conjunto vale lo que su parte más débil (M2-L01)."
+    explicacion: "Cuanto más cerca de la fuente, más energía tienen los transitorios y las fallas. La acometida, el medidor y los bornes de entrada del principal son CAT IV, y el conjunto vale lo que su parte más débil (M2-L01)."
     dificultad: 1

@@ -25,7 +25,7 @@ fichas: [F05]
 normas: ["CEN, Sección 100", "CEN, Sección 210", "CEN, Sección 215", "CEN, Sección 220.14(I)", "NTF 398:2011", "NTF 391:2011", "IEC 60617"]
 seguridadCritica: false
 estado: generado
-actualizado: 2026-11-20
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -129,7 +129,7 @@ En 120/240 V, un circuito de 120 V carga una sola fase. Uno de 240 V (2P) toma l
 La fase de cada circuito depende de su posición en el tablero. En la mayoría de los de 120/240 V, las filas se alternan entre L1 y L2, y un 2P ocupa dos filas seguidas, una de cada fase. Confírmalo en la etiqueta del tablero.
 </Revision>
 
-<Figura src="./img/m3-l02-f05.svg" alt="Posiciones del subtablero ST-1 con la asignación original. Las filas se alternan entre las barras L1 y L2. Los interruptores de 2P del compresor C5 (3000 VA) y de la sierra C6 (2280 VA) ocupan una fila de L1 y otra de L2, con 1500 VA y 1140 VA por fase. En filas de L1 están C1 alumbrado (600 VA), C2 tomacorrientes del banco (720 VA) y C3 tomacorrientes de pared (900 VA); en una fila de L2 está C4 esmeril (660 VA). Quedan cuatro posiciones libres, dos de ellas en L2. Abajo, las sumas: L1 = 4860 VA, 40,5 A; L2 = 3300 VA, 27,5 A." pie="El cuadro de cargas dibujado sobre el tablero: cada circuito carga la fase de su fila; un 2P, las dos." />
+<Figura src="./img/m3-l02-f05.svg" alt="Posiciones del subtablero ST-1 con la asignación original. Las filas se alternan entre las barras L1 y L2. Los interruptores de 2P del compresor C5 (3000 VA) y de la sierra C6 (2280 VA) ocupan una fila de L1 y otra de L2, con 1500 VA y 1140 VA por fase. En filas de L1 están C1 alumbrado (600 VA), C2 tomacorrientes del banco (720 VA) y C3 tomacorrientes de pared (900 VA); en una fila de L2 está C4 esmeril (660 VA). Quedan cuatro posiciones libres, tres de ellas en L2. Abajo, las sumas: L1 = 4860 VA, 40,5 A; L2 = 3300 VA, 27,5 A." pie="El cuadro de cargas dibujado sobre el tablero: cada circuito carga la fase de su fila; un 2P, las dos." />
 
 Balancear es repartir los circuitos de 120 V para que las fases sumen parecido. Así el alimentador y el transformador se aprovechan por igual, el neutro lleva menos corriente y las tensiones de las dos mitades se mantienen parejas. El desbalance se mide con la misma idea que el de tensión de M2-L03:
 
@@ -154,7 +154,7 @@ El CEN no fija un desbalance máximo entre fases: dejarlo bajo es buena práctic
   <Paso n="1" titulo="Corriente de cada fase">$I_{L1} = \dfrac{4860\ \text{VA}}{120\ \text{V}} = 40{,}5\ \text{A}$ · $I_{L2} = \dfrac{3300\ \text{VA}}{120\ \text{V}} = 27{,}5\ \text{A}$ <Porque>Cada fase está a 120 V del neutro y el cuadro ya repartió las cargas de 240 V en mitades. Los 1500 VA del compresor en L1 dan $1500 / 120 = 12{,}5\ \text{A}$: su corriente de placa.</Porque></Paso>
   <Paso n="2" titulo="Desbalance">$S_{\text{prom}} = \dfrac{(4860 + 3300)\ \text{VA}}{2} = 4080\ \text{VA}$ · $\Delta S_{\text{máx}} = 4860 - 4080 = 780\ \text{VA}$ · $D = \dfrac{780}{4080} \cdot 100 = 19{,}1\ \%$ <Porque>Casi 20 %: L1 trabaja mucho más que L2 sin necesidad.</Porque></Paso>
   <Paso n="3" titulo="Corriente del neutro">$I_N = \dfrac{(2220 - 660)\ \text{VA}}{120\ \text{V}} = 13{,}0\ \text{A}$ <Porque>Por el neutro vuelve solo la diferencia entre las corrientes de 120 V de las dos fases; las cargas de 240 V no lo usan. Se supone que todas las cargas tienen un factor de potencia parecido.</Porque></Paso>
-  <Paso n="4" titulo="Elige qué circuito mover">Para igualar, L1 debe ceder $\dfrac{(4860 - 3300)\ \text{VA}}{2} = 780\ \text{VA}$. El circuito de 120 V de L1 más cercano a ese valor es C2, con 720 VA: pásalo a una posición libre de L2. <Porque>Solo se mueven circuitos de 120 V: los de 240 V ya cargan las dos fases por igual. En la figura del tablero hay dos posiciones libres en filas de L2.</Porque></Paso>
+  <Paso n="4" titulo="Elige qué circuito mover">Para igualar, L1 debe ceder $\dfrac{(4860 - 3300)\ \text{VA}}{2} = 780\ \text{VA}$. El circuito de 120 V de L1 más cercano a ese valor es C2, con 720 VA: pásalo a una posición libre de L2. <Porque>Solo se mueven circuitos de 120 V: los de 240 V ya cargan las dos fases por igual. En la figura del tablero hay tres posiciones libres en filas de L2.</Porque></Paso>
   <Paso n="5" titulo="Nuevo reparto">L1 = 4860 − 720 = 4140 VA y L2 = 3300 + 720 = 4020 VA, así que $I_{L1} = 34{,}5\ \text{A}$ e $I_{L2} = 33{,}5\ \text{A}$. $D = \dfrac{4140 - 4080}{4080} \cdot 100 = 1{,}5\ \%$ e $I_N = \dfrac{(1500 - 1380)\ \text{VA}}{120\ \text{V}} = 1{,}0\ \text{A}$. <Porque>Ahora quedan en L1 los circuitos C1 y C3 (600 + 900 = 1500 VA de 120 V) y en L2, C2 y C4 (720 + 660 = 1380 VA).</Porque></Paso>
   <Resultado>Pasa C2 a L2: L1 = 4140 VA (34,5 A), L2 = 4020 VA (33,5 A), desbalance de 1,5 % y unos 1,0 A en el neutro.</Resultado>
   <Comprobacion>La carga total no cambia: 4140 VA + 4020 VA = 8160 VA ✓. Solo cambió su reparto, y la fase más cargada bajó de 40,5 A a 34,5 A.</Comprobacion>

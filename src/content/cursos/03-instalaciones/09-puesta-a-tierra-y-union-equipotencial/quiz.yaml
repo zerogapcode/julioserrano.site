@@ -5,7 +5,7 @@ aprobacion: 0.8
 preguntas:
   - id: p01
     tipo: opcion-unica
-    enunciado: "En el tablero principal de una acometida, ¿qué conductor va de la barra de neutro al electrodo enterrado?"
+    enunciado: "En el tablero principal de una acometida, ¿qué conductor va del equipo de acometida al electrodo enterrado?"
     opciones:
       - { texto: "El conductor del electrodo de puesta a tierra.", correcta: true, retro: "Correcto: conecta el sistema con el electrodo (varilla, cabilla de la fundación, estructura) y se dimensiona con la Tabla 250.66." }
       - { texto: "El conductor de puesta a tierra de equipos.", retro: "Ese conductor va del tablero hacia las cargas: une carcasas y gabinetes y lleva la corriente de falla de vuelta al tablero." }
@@ -54,7 +54,7 @@ preguntas:
       - { texto: "La cabilla de la fundación, empotrada en concreto.", correcta: true, retro: "Sí: es el electrodo empotrado en concreto, y suele ser de los mejores." }
       - { texto: "Una varilla con al menos 2,44 m en contacto con el suelo.", correcta: true, retro: "Sí: es el electrodo de varilla. Si sola mide más de 25 Ω, se le añade otro electrodo." }
       - { texto: "La estructura metálica del edificio, con conexión a tierra.", correcta: true, retro: "Sí: la estructura metálica es uno de los electrodos que se unen al sistema." }
-      - { texto: "La tubería metálica de gas enterrada.", retro: "No: la tubería de gas no se acepta como electrodo, aunque sí se une a la puesta a tierra por la unión equipotencial." }
+      - { texto: "La tubería metálica de gas enterrada.", retro: "No: la tubería de gas no se acepta como electrodo, aunque puede quedar unida a la puesta a tierra por la unión equipotencial." }
       - { texto: "Una barra de aluminio enterrada.", retro: "No: el aluminio no se acepta como electrodo, porque se corroe en contacto con el suelo." }
     explicacion: "Todos los electrodos presentes en el edificio (tubería metálica de agua, estructura metálica, electrodo empotrado en concreto, anillo, varillas, tubos o placas) se unen en un solo sistema. La tubería de gas y el aluminio no se aceptan como electrodos."
     dificultad: 2
