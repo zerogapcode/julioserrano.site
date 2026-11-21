@@ -27,14 +27,14 @@ preguntas:
 
   - id: p03
     tipo: numerica
-    enunciado: "Un transformador de control de 150 VA, 480/120 V, se protege solo en el primario según la Tabla 450.3(B). Su corriente de primario es menor de 2 A, así que el máximo es 300 %. ¿Cuál es el valor máximo del fusible del primario?"
+    enunciado: "Un transformador de control de 150 VA, 480/120 V, se protege solo en el primario según la Tabla 450.3(B). ¿Cuál es el valor máximo del fusible del primario?"
     respuesta: { valor: 0.94, unidad: "A", tolerancia: { abs: 0.01 }, decimales: 2 }
     verificar: { expr: "3*150/480" }
     erroresComunes:
       - { valor: 0.39, tolerancia: { abs: 0.01 }, retro: "Usaste 125 %, que es para un primario de 9 A o más." }
       - { valor: 1.56, tolerancia: { abs: 0.01 }, retro: "Usaste 500 %, el límite de la Sección 430.72(C)(4); la pregunta pide la Tabla 450.3(B)." }
       - { valor: 3.75, tolerancia: { abs: 0.02 }, retro: "Usaste la corriente del secundario (150 VA / 120 V = 1,25 A). La protección del primario se calcula con la corriente del primario." }
-    explicacion: "I1 = 150 VA / 480 V = 0,3125 A, menor de 2 A: la Tabla 450.3(B) permite hasta 300 %, es decir 3 · 0,3125 A = 0,94 A. Este porcentaje no permite subir al valor normalizado siguiente. Los porcentajes de la tabla están en revisión técnica contra el texto del CEN 2009."
+    explicacion: "I1 = 150 VA / 480 V = 0,3125 A, menor de 2 A: con solo protección en el primario la Tabla 450.3(B) permite hasta 300 %, es decir 3 · 0,3125 A = 0,94 A. Este porcentaje no permite subir al valor normalizado siguiente. Los porcentajes de la tabla están en revisión técnica contra el texto del CEN 2009."
     dificultad: 2
 
   - id: p04

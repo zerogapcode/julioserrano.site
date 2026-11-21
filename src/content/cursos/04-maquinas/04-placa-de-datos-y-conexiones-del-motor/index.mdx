@@ -1,6 +1,6 @@
 ---
 codigo: M4-L04
-titulo: "Placa de datos y conexiones del motor: 6, 9 y 12 puntas"
+titulo: "Placa y conexiones del motor: 6, 9 y 12 puntas"
 descripcion: "Lee la placa NEMA e IEC de un motor trifásico y conéctalo en estrella o triángulo, a 230 o 460 V, con 6, 9 o 12 puntas."
 nivel: intermedio
 duracionMin: 35
@@ -28,7 +28,7 @@ fichas: [F10]
 normas: ["CEN, Sección 430.7", "NEMA MG 1", "IEC 60034-1", "IEC 60034-8", "IEC 60034-5"]
 seguridadCritica: false
 estado: generado
-actualizado: 2026-11-20
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -112,7 +112,7 @@ En la caja de bornes IEC, la fila de arriba tiene U1, V1 y W1, y la de abajo W2,
 
 <CajaBornes conexion="triangulo" tipo="iec" pie="Triángulo: tres puentes verticales unen el final de cada devanado con el principio del siguiente." />
 
-La regla para escoger sale de la placa. La tensión menor es la del triángulo y es la que aguanta cada devanado; la mayor es la de la estrella, √3 veces más. Un motor «230/400 V Δ/Y» va en triángulo en una red de 240 V y en estrella en una de 400 V. El de la figura anterior, «265/460 V Δ/Y», va en estrella en una red de 480 V.
+La regla para escoger sale de la placa. La tensión menor es la del triángulo y es la que aguanta cada devanado; la mayor es la de la estrella, √3 veces más. Un motor «230/400 V Δ/Y» va en triángulo en una red de 240 V y en estrella en una de 400 V. El de la placa IEC de arriba, «265/460 V Δ/Y», va en estrella en una red de 480 V.
 
 <Revision id="m4-l04-r08" tipo="normativa" severidad="media" ref="NEMA MG 1; IEC 60034-1" confianza="media" estado="pendiente" motivo="Tolerancia general de tensión de los motores; confirmar apartados y límites vigentes de NEMA MG 1 e IEC 60034-1.">
 Como regla general, la tensión de la red no debe apartarse más de 10 % de la tensión de placa de la conexión elegida.
@@ -128,7 +128,7 @@ El motor NEMA de doble tensión más común tiene 9 puntas. Cada fase está part
 
 <Figura src="./img/m4-l04-f03.svg" alt="Esquema interno de un motor de 9 puntas en estrella: tres mitades interiores unidas por dentro en un punto común y terminadas en T7, T8 y T9; tres mitades exteriores con sus dos extremos fuera, T1-T4, T2-T5 y T3-T6." pie="Motor de 9 puntas en estrella: la unión de T7, T8 y T9 está dentro y no se puede abrir." />
 
-Para 460 V se ponen las dos mitades de cada fase en serie; para 230 V, en paralelo. En paralelo, cada mitad sigue recibiendo la misma tensión que en serie, unos 133 V por fase en los dos casos.
+Para 460 V se ponen las dos mitades de cada fase en serie; para 230 V, en paralelo. En paralelo, cada mitad sigue recibiendo la misma tensión que en serie, unos 133 V por cada mitad de devanado en los dos casos, y por eso el motor rinde igual.
 
 <Revision id="m4-l04-r09" tipo="fabricante" severidad="media" ref="NEMA MG 1, parte 2" confianza="media" estado="pendiente" motivo="Conexiones normalizadas del motor de 9 puntas en estrella; los motores de 9 puntas en triángulo se conectan distinto en baja tensión. Siempre manda el diagrama de la placa.">
 
@@ -180,7 +180,7 @@ La continuidad solo separa los grupos. No dice cuál extremo es el principio ni 
 <EjemploGuiado titulo="Motor IEC de 11 kW en una red de 480 V">
   <Paso n="1" visible>Usa la placa IEC de la figura: 265/460 V Δ/Y, 31,6/18,2 A. Cada devanado aguanta 265 V, la tensión del triángulo.</Paso>
   <Paso n="2" oculto respuesta="277" unidad="V" tolerancia="1">Calcula la tensión que recibe cada devanado si lo conectas en estrella a 480 V: $V_{dev} = 480 / \sqrt{3}$.</Paso>
-  <Paso n="3" oculto pregunta="¿Estrella o triángulo? ¿Qué corriente esperas a plena carga?">Estrella: cada devanado recibe 277 V, 4,5 % por encima de 265 V. La corriente de placa en estrella es 18,2 A. En triángulo recibiría 480 V y se quemaría.</Paso>
+  <Paso n="3" oculto pregunta="¿Estrella o triángulo? ¿Qué corriente esperas a plena carga?">Estrella: cada devanado recibe 277 V, 4,6 % por encima de 265 V. La corriente de placa en estrella es 18,2 A. En triángulo recibiría 480 V y se quemaría.</Paso>
   <Paso n="4" oculto pregunta="¿Sirve este motor para arranque estrella-triángulo en esa red?">No. En 480 V debe marchar en estrella. Para ese arranque necesitas un motor cuya tensión de triángulo sea 460 V, por ejemplo uno marcado 460/800 V Δ/Y.</Paso>
 </EjemploGuiado>
 
@@ -194,7 +194,7 @@ En el taller se habla de «puntas» para los cables del motor y de «bornera» p
 En edificios con red de 208Y/120 V, un motor de 230 V trabaja 9,6 % por debajo de su tensión: queda justo en el límite y toma más corriente. Busca placas marcadas «208-230/460 V».
 
 <Revision id="m4-l04-r12" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Altitudes aproximadas de ciudades andinas; la reducción de potencia por altitud la fija cada fabricante.">
-En Mérida, San Cristóbal y otras ciudades andinas se pasa de 1000 m de altitud. El aire es menos denso y enfría menos: consulta al fabricante cuánto reducir la potencia.
+En Mérida, Los Teques y otras poblaciones de montaña se pasa de 1000 m de altitud. El aire es menos denso y enfría menos: consulta al fabricante cuánto reducir la potencia.
 </Revision>
 </EnVenezuela>
 

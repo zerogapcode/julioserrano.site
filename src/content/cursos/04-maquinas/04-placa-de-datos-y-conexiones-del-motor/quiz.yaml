@@ -1,4 +1,4 @@
-# Autoevaluación de M4-L04 · Placa de datos y conexiones del motor: 6, 9 y 12 puntas
+# Autoevaluación de M4-L04 · Placa y conexiones del motor: 6, 9 y 12 puntas
 # 8 preguntas; p07 y p08 son de repaso espaciado (repasoDe).
 # Números de máquina con punto decimal; el texto visible usa coma.
 aprobacion: 0.8
@@ -7,7 +7,7 @@ preguntas:
     tipo: opcion-unica
     enunciado: "Un motor IEC marca «265/460 V Δ/Y». ¿Cómo lo conectas en una red trifásica de 480 V?"
     opciones:
-      - { texto: "En estrella: cada devanado recibe unos 277 V.", correcta: true, retro: "Correcto: 480 V / √3 ≈ 277 V, cerca de los 265 V que aguanta cada devanado (4,5 % por encima)." }
+      - { texto: "En estrella: cada devanado recibe unos 277 V.", correcta: true, retro: "Correcto: 480 V / √3 ≈ 277 V, cerca de los 265 V que aguanta cada devanado (4,6 % por encima)." }
       - { texto: "En triángulo: cada devanado recibe 480 V.", retro: "Cada devanado está hecho para 265 V, la tensión del triángulo. Con 480 V recibiría casi el doble y se quemaría." }
       - { texto: "En estrella o en triángulo, da igual: el motor admite las dos tensiones.", retro: "Admite dos redes distintas, no dos conexiones en la misma red: 265 V en triángulo o 460 V en estrella." }
       - { texto: "No se puede usar: 480 V no aparece en la placa.", retro: "480 V está a 4,3 % de los 460 V de la estrella, dentro del margen general de 10 %." }

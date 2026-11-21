@@ -25,12 +25,12 @@ fichas: []
 normas: ["IEC 60034-30-1", "IEC 60034-2-1", "IEC 60034-23", "ANSI/EASA AR100", "CEN, Sección 430.32"]
 seguridadCritica: false
 estado: generado
-actualizado: 2026-11-20
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
 
-En una planta de bebidas de Valencia se quema el motor de 30 kW del compresor de amoníaco. El taller ofrece rebobinarlo por 1500 USD; uno nuevo IE3 cuesta 4200 USD. El jefe de mantenimiento elige lo barato. Pero ese motor trabaja 7200 horas al año: en energía gasta cada año casi cuatro veces lo que vale nuevo. Con tres cuentas sencillas se decide mejor, y eso aprendes aquí.
+En una planta de bebidas de Valencia se quema el motor de 30 kW del compresor de amoníaco. El taller ofrece rebobinarlo por 1500 USD; uno nuevo IE3 cuesta 4200 USD. El jefe de mantenimiento elige lo barato. Pero ese motor trabaja 7200 horas al año: con la energía a 0,08 USD/kWh gasta cada año casi cuatro veces lo que vale nuevo. Con tres cuentas sencillas se decide mejor, y eso aprendes aquí.
 
 ## Antes de empezar
 
@@ -192,8 +192,8 @@ Pide al taller el informe de la reparación: resistencia de los devanados, aisla
 ## Seguridad
 
 <Seguridad nivel="advertencia" titulo="Cambiar un motor no es solo atornillarlo">
-- <Revision id="m4-l06-r12" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de seccionamiento; el procedimiento completo de bloqueo y etiquetado se trata en el módulo 6.">Antes de desconectar el motor viejo, abre el seccionador o el interruptor del circuito y aplica bloqueo y etiquetado. El pulsador de paro no aísla. Lo verás en detalle en el módulo 6.</Revision>
-- <Revision id="m4-l06-r13" tipo="normativa" severidad="media" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Criterio del NEC 2005/2008 (protección contra sobrecarga con la corriente de placa); confirmar contra el texto del CEN 2009.">El motor nuevo tiene otra corriente de placa: reajusta el relé térmico con ese valor, como pide el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) <Norma ref="CEN, Sección 430.32(A)(1)" />.</Revision>
+- <Revision id="m4-l06-r12" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de seccionamiento; el procedimiento completo de bloqueo y etiquetado se trata en el módulo 6.">Antes de desconectar el motor viejo, abre el seccionador o el interruptor del circuito aplica bloqueo y etiquetado y comprueba con un detector que no hay tensión en los bornes. El pulsador de paro no aísla. Lo verás en detalle en el módulo 6.</Revision>
+- <Revision id="m4-l06-r13" tipo="normativa" severidad="media" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Criterio del NEC 2005/2008 (protección contra sobrecarga con la corriente de placa); confirmar contra el texto del CEN 2009.">El motor nuevo tiene otra corriente de placa: reajusta el relé térmico a partir de ese valor, dentro de los límites que fija el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) <Norma ref="CEN, Sección 430.32(A)(1)" />.</Revision>
 - <Revision id="m4-l06-r14" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Tendencia general de los motores IE3 e IE4 a mayor corriente de arranque; el valor real está en la letra de código y en la hoja del fabricante.">Los motores IE3 e IE4 suelen tener mayor corriente de arranque. Revisa que el guardamotor o el interruptor no disparen al arrancar.</Revision>
 - Un motor de 30 kW pesa varios cientos de kilos: muévelo con equipo de izaje, nunca a mano. Antes de la prueba de giro, coloca las guardas del acople.
 - Medir corriente o potencia en un tablero energizado es trabajo de personal calificado, con EPP y procedimiento.

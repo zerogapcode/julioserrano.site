@@ -440,3 +440,26 @@
 ### M3-L09 (revisada: cálculos correctos; RETENIDA: seguridad alta r09, r16; corregidos alt de f01 y p01 (el conductor del electrodo sale de la barra de tierra, no del neutro), añadido desconectar circuitos ramales de la barra en la medición con óhmetro (neutros de cargas dan continuidad falsa), «se une» → «puede quedar unida» para la tubería de gas)
 - Confirmar en CEN 2009 impreso: 250.4(A)(5), 250.24(A)(5), 250.30(A), 250.50–250.53, 250.54, 250.104; colores de identificación (blanco o gris, verde con franjas).
 - Confirmar con una curva real que 15,4× In dispara el magnético (con curva D 10–20× podría no hacerlo de inmediato); el texto lo deja a la curva del fabricante (r11).
+### M4-L03 (revisada: números y física correctos; marca r04 (tabla de letras NEMA) bajada de alta a media; no retenida (ya no lo estaba: solo seguridad/médico/legal alta retienen); fecha)
+- Convención de giro IEC 60034-8; límites de deslizamiento de letras NEMA (MG 1); uso coloquial de «embobinado».
+### M4-L01 (revisada: números correctos; reordenadas respuestas de p03, p04 y p06; precisado «60 ciclos por segundo» y el borne X3 de un 120/240 V; no retenida)
+- Conexión de transformadores de poste de 13,8 kV con CORPOELEC (fase-fase o fase-neutro ~7970 V); criterio de polaridad IEEE C57.12.00 (aditiva hasta 200 kVA y 8660 V en alta) con la edición vigente.
+### M4-L06 (revisada: números correctos; añadido comprobar ausencia de tensión tras el bloqueo; «reajusta el relé con el valor de placa como pide el CEN 430.32» → «a partir de ese valor, dentro de los límites que fija»; añadida la tarifa 0,08 USD/kWh al gancho; no retenida)
+- Valores de IEC 60034-30-1 sin verificar; no consta clase mínima de eficiencia obligatoria en Venezuela; estructura de tarifas CORPOELEC; 430.32 del CEN 2009.
+- El quiz tiene solo 2 preguntas de repaso aunque `repasoDe` incluye también M4-L03.
+### M4-L05 (revisada: cálculos con tablas del repo correctos; esquema del guardamotor revisado en PNG; «menos de 1200 rpm» → «1200 rpm o menos» (430.6(A)(1)); no retenida)
+- Citas 430.32 (sin transcripción en src/data), 430.6(A), 430.52(C), 430.102/110 contra el CEN 2009.
+- Comprobar que la calculadora corriente-de-motor-y-protecciones dé lo que anuncia la lección: 10 HP/460 V → 14 AWG, 15,5 A, 35 A, 16,1 A, tierra 14 AWG; 5 HP/208 V → 12 AWG, 17,0 A, 30 A, tierra 12 AWG (se hará en la revisión de calculadoras).
+### M4-L04 (revisada; errores corregidos: «133 V por fase» → 133 V por cada mitad de devanado (la fase recibe 265 V a 460 V); San Cristóbal (~820 m) citada como ciudad de más de 1000 m → Los Teques; 277/265 V = 4,6 % y no 4,5 % (lección y p01); título acortado a «Placa y conexiones del motor: 6, 9 y 12 puntas»; no retenida)
+- Clases térmicas B 130 °C, F 155 °C, H 180 °C (IEC 60085): sin tabla transcrita (r03).
+- Los objetivos no incluyen el motor de 12 puntas aunque el título lo menciona (no se desarrolló esa sección por extensión): decidir si se añade.
+- Numeración 430.7(A)/(B) y 430.6(A) en CEN 2009.
+### M4-L09 (revisada: cálculos correctos; RETENIDA: seguridad alta r02, r12; reescrito el motivo de r03 (la numeración 702.5/702.6 no está confirmada); la regla de 3 y 4 polos y puente neutro-tierra pasa de obligación a criterio de diseño (viene de una nota informativa); añadidos primeros auxilios limitados por CO (aire libre, apagar la planta, 911))
+- Confirmar en CEN 2009: numeración 702.5/702.6 y alcances de 250.30, 480 y 690; autorización de CORPOELEC para conectar inversores a la red (r10). En f04 el rótulo «de CC» del seccionador queda fuera de la caja (estético).
+### M4-L07 (revisada: cálculos correctos; RETENIDA: seguridad alta r06; descarga del capacitor «espera unos segundos» → «al menos cinco veces R × C, más con capacitores grandes»; aclarado que el campo pulsante nunca se prueba empujando el eje con tensión; repasoDe de p04 con M2-L02)
+- 430.32(A)(2)/(B)(2) (tabla 430.248 transcrita del NEC 2008); sentido de giro T5/T8 (NEMA MG 1); resistencia de descarga 20 kΩ/5 W con el procedimiento del módulo 6.
+### M4-L02 (revisada: cálculos correctos; matizado 450.4(A) (valor normalizado inmediato superior; reglas propias bajo 9 A); quitado el 300 % del enunciado de p03 (pista involuntaria))
+- NOTA: el revisor dice «retenida» por marcas de tabla/normativa alta: NO lo está (solo seguridad/médico/legal alta retienen); se publica con insignia.
+- Cotejar CEN 2009: Tabla 450.3(B) y su Nota 1, 430.72(C)(4) (500 %), 450.4(A) y 210.9 (125 %), naranja de fase alta en 110.15; grupos de desfase Dyn1/Dyn11 en equipos de CORPOELEC; normativa venezolana de askarel/PCB.
+### M4-L08 (revisada: cálculos correctos (letras G, H, J de cen-430-7-b), sin errores; solo fecha; RETENIDA: seguridad alta r06 y r09, médico alta r07)
+- Confirmar CEN 2009: 445.11–445.18, 445.13 y 702; distancia de 6 m para planta portátil y redacción de la advertencia de CO; X'd típica 0,20 y caída admisible 30 %. 2024 palabras.

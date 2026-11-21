@@ -27,7 +27,7 @@ fichas: []
 normas: ["CEN, Sección 700", "CEN, Sección 701", "CEN, Sección 702", "CEN, Sección 690", "CEN, Sección 480", "CEN, Sección 250.30", "IEC 62040-3"]
 seguridadCritica: true
 estado: generado
-actualizado: 2026-11-20
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -64,7 +64,7 @@ No alimentes una instalación desde una planta o un inversor por un tomacorrient
 
 ## Transferencia manual, automática y el neutro
 
-El interruptor de transferencia tiene tres posiciones: «Red», «0» y «Planta». Su mecanismo impide que las dos fuentes queden conectadas a la vez. <Revision id="m4-l09-r03" tipo="normativa" severidad="media" ref="CEN, Sección 702.5" confianza="media" estado="pendiente" motivo="Requisito del equipo de transferencia tomado del NEC 2008 (702.5; 702.6 en el NEC 2005); confirmar numeración y texto en FONDONORMA 200:2009.">El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) pide que el equipo de transferencia de un sistema de reserva impida la interconexión accidental de la fuente normal y la alternativa <Norma ref="CEN, Sección 702.5" />.</Revision>
+El interruptor de transferencia tiene tres posiciones: «Red», «0» y «Planta». Su mecanismo impide que las dos fuentes queden conectadas a la vez. <Revision id="m4-l09-r03" tipo="normativa" severidad="media" ref="CEN, Sección 702.5" confianza="media" estado="pendiente" motivo="Requisito del equipo de transferencia tomado del NEC 2005/2008 (la numeración, 702.5 o 702.6, cambia entre ediciones); confirmar numeración y texto en FONDONORMA 200:2009.">El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) pide que el equipo de transferencia de un sistema de reserva impida la interconexión accidental de la fuente normal y la alternativa <Norma ref="CEN, Sección 702.5" />.</Revision>
 
 En la transferencia manual, una persona arranca la planta, espera que estabilice y pasa la palanca. En la automática (ATS), un controlador vigila la red: si falta, da la orden de arranque y transfiere cuando la planta tiene tensión y frecuencia correctas; al volver la red, espera un tiempo, retransfiere y deja la planta enfriándose sin carga.
 
@@ -75,7 +75,7 @@ El CEN distingue tres tipos de respaldo. Los sistemas de emergencia (Sección 70
 En un sistema trifásico de 4 hilos, la transferencia de 3 polos conmuta las fases y deja el neutro unido de forma sólida. La de 4 polos conmuta también el neutro. La diferencia decide dónde va el puente entre neutro y tierra.
 
 <Revision id="m4-l09-r05" tipo="normativa" severidad="media" ref="CEN, Secciones 250.20(D) y 250.30" confianza="media" estado="pendiente" motivo="Criterio tomado de la Nota de 250.20(D) y de 250.30 del NEC 2005/2008; confirmar texto y numeración en el CEN 2009.">
-Con 3 polos, la planta no es un sistema derivado separadamente: su neutro no se une a tierra en la planta, porque ya está unido en el tablero de acometida. Con 4 polos sí lo es, y la planta lleva su propio puente de unión y su conexión a tierra <Norma ref="CEN, Sección 250.30" />. Unir el neutro en los dos sitios con 3 polos crea corrientes por los conductores de tierra.
+Como criterio de diseño (según el CEN y su nota informativa), con 3 polos la planta no es un sistema derivado separadamente: su neutro no se une a tierra en la planta, porque ya está unido en el tablero de acometida. Con 4 polos sí lo es, y la planta lleva su propio puente de unión y su conexión a tierra <Norma ref="CEN, Sección 250.30" />. Unir el neutro en los dos sitios con 3 polos crea corrientes por los conductores de tierra.
 </Revision>
 
 <Figura src="./img/m4-l09-f02.svg" alt="Unifilar: la red llega por el medidor y el interruptor principal a la posición Red del interruptor de transferencia; la planta llega con su interruptor a la posición Planta; la salida común alimenta el tablero de cargas. Una nota indica que con 3 polos el neutro es sólido y se une a tierra solo en la acometida, y con 4 polos el neutro se conmuta y la planta lleva su propio puente." pie="Unifilar de una planta con interruptor de transferencia: las cargas ven una sola fuente a la vez." />
@@ -160,7 +160,7 @@ Las baterías de plomo-ácido sufren con el calor de la costa y de los Llanos: g
 
 <Seguridad nivel="advertencia" titulo="Hidrógeno y monóxido de carbono">
 <Revision id="m4-l09-r13" tipo="seguridad" severidad="media" ref="CEN, Sección 480" confianza="media" estado="pendiente" motivo="Ventilación de baterías (480.9 en el NEC 2005/2008) y ubicación de la planta; confirmar en el CEN 2009 y en las instrucciones del fabricante.">
-Las baterías de plomo-ácido desprenden hidrógeno al cargarse: el local debe estar ventilado y sin chispas cerca <Norma ref="CEN, Sección 480" />. La planta produce monóxido de carbono, un gas sin olor que mata: nunca la pongas dentro de la casa, en un garaje cerrado ni junto a ventanas.
+Las baterías de plomo-ácido desprenden hidrógeno al cargarse: el local debe estar ventilado y sin chispas cerca <Norma ref="CEN, Sección 480" />. La planta produce monóxido de carbono, un gas sin olor que mata: nunca la pongas dentro de la casa, en un garaje cerrado ni junto a ventanas. Si alguien tiene dolor de cabeza, mareo o náuseas cerca de una planta encendida, sácalo al aire libre, apaga la planta y llama al 911; la atención de intoxicación la da personal de salud.
 </Revision>
 </Seguridad>
 

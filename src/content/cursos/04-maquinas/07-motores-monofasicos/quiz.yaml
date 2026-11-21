@@ -1,5 +1,5 @@
 # Autoevaluación de M4-L07 · Motores monofásicos: fase partida, capacitor y usos
-# 8 preguntas; p06, p07 y p08 son de repaso espaciado (repasoDe).
+# 8 preguntas; p04, p07 y p08 son de repaso espaciado (repasoDe).
 # Números de máquina con punto decimal; el texto visible usa coma.
 aprobacion: 0.8
 preguntas:
@@ -39,6 +39,7 @@ preguntas:
 
   - id: p04
     tipo: ordenar
+    repasoDe: M2-L02
     enunciado: "Ordena los pasos para probar el capacitor de marcha de una bomba monofásica."
     elementos:
       - "Abre el interruptor del circuito, bloquéalo y etiquétalo."

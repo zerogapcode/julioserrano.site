@@ -27,7 +27,7 @@ fichas: []
 normas: ["CEN, Sección 450.3", "CEN, Tabla 450.3(B)", "CEN, Sección 450.4", "CEN, Sección 430.72(C)", "IEC 60076-1"]
 seguridadCritica: false
 estado: generado
-actualizado: 2026-11-20
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -152,7 +152,7 @@ El autotransformador tiene un solo devanado común a la entrada y a la salida. E
 Su ventaja es que solo transforma la tensión que suma. Para dar 40 A a 230 V, el devanado en serie lleva 40 A con 22 V: $22 \cdot 40 = 880$ VA, aunque la carga recibe 9,2 kVA.
 
 <Revision id="m4-l02-r07" tipo="normativa" severidad="alta" ref="CEN, Secciones 450.4(A) y 210.9" confianza="media" estado="pendiente" motivo="Límite de 125 % (y 167 % por debajo de 9 A) y restricción de circuitos ramales desde autotransformadores con su excepción de 208/240 V, tomados del NEC 2005/2008 y de las notas de la tabla cen-450-3-b; confirmar en el CEN 2009.">
-La protección de un autotransformador de 600 V o menos no puede pasar de 125 % de su corriente nominal de entrada <Norma ref="CEN, Sección 450.4(A)" />. Además, un circuito ramal solo puede salir de un autotransformador si conserva el conductor puesto a tierra de la red, salvo el paso de 208 V a 240 V o al revés <Norma ref="CEN, Sección 210.9" />.
+La protección de un autotransformador de 600 V o menos no puede pasar de 125 % de su corriente nominal de entrada (con el valor normalizado inmediato superior si 125 % no coincide con uno, y reglas propias por debajo de 9 A) <Norma ref="CEN, Sección 450.4(A)" />. Además, un circuito ramal solo puede salir de un autotransformador si conserva el conductor puesto a tierra de la red, salvo el paso de 208 V a 240 V o al revés <Norma ref="CEN, Sección 210.9" />.
 </Revision>
 
 <Comprueba pregunta="¿Sirve un autotransformador para aislar de la red un circuito de 120 V de herramientas portátiles?">No. Entrada y salida comparten el devanado y un conductor: una persona que toque la salida y tierra queda expuesta igual que en la red. Para aislar se usa un transformador de dos devanados separados.</Comprueba>

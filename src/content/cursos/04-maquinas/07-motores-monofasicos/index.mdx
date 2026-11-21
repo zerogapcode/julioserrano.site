@@ -27,7 +27,7 @@ fichas: []
 normas: ["CEN, Sección 430.32", "CEN, Tabla 430.248", "NEMA MG 1", "IEC 60034-8", "IEC 60252-1", "IEC 60252-2"]
 seguridadCritica: false
 estado: generado
-actualizado: 2026-11-20
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -44,7 +44,7 @@ Un sábado en un edificio de Maracay, la bomba del hidroneumático zumba, no arr
 
 En el motor trifásico, tres devanados desfasados crean un campo que gira solo (M4-L03). Con una sola fase y un solo devanado, el campo no gira: crece, se anula y se invierte en el mismo eje, 60 veces por segundo. Es un campo pulsante. Con el rotor quieto empuja igual hacia los dos lados y el par neto es cero: el motor zumba, se calienta y no arranca.
 
-Si empujas el eje a mano, el motor sigue girando hacia donde lo empujaste. Una vez en marcha, el propio rotor completa el campo giratorio. El problema es solo el arranque, y todos los tipos de motor monofásico se distinguen por cómo lo resuelven.
+Si el eje se empuja a mano, el motor sigue girando hacia donde se empujó (esto explica el principio; nunca es un procedimiento: con tensión no se toca el eje). Una vez en marcha, el propio rotor completa el campo giratorio. El problema es solo el arranque, y todos los tipos de motor monofásico se distinguen por cómo lo resuelven.
 
 La solución es un segundo devanado, el devanado auxiliar (de arranque), colocado a 90° eléctricos del devanado principal (de marcha). Si sus corrientes están desfasadas en el tiempo, los dos campos se combinan en uno que gira. Cuanto más se acerca el desfase a 90°, más redondo es el campo y mayor el par de arranque.
 
@@ -156,7 +156,7 @@ Al reemplazar un capacitor, el repuesto debe tener la capacitancia de la etiquet
 ## Seguridad
 
 <Seguridad nivel="advertencia" titulo="El capacitor guarda carga y el protector rearma solo">
-- <Revision id="m4-l07-r06" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Procedimiento de descarga de capacitores de motor (resistencia, tiempo de espera y verificación de 0 V); confirmar valores y redacción con el procedimiento del módulo 6 y las instrucciones del fabricante.">Antes de tocar un capacitor: desconecta y bloquea el circuito, verifica ausencia de tensión, descarga el capacitor con una resistencia de unos 20 kΩ y 5 W con pinzas aisladas, espera unos segundos y mide 0 V entre sus bornes con un voltímetro probado. Nunca lo descargues con un destornillador ni con los dedos.</Revision>
+- <Revision id="m4-l07-r06" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Procedimiento de descarga de capacitores de motor (resistencia, tiempo de espera y verificación de 0 V); confirmar valores y redacción con el procedimiento del módulo 6 y las instrucciones del fabricante.">Antes de tocar un capacitor: desconecta y bloquea el circuito, verifica ausencia de tensión, descarga el capacitor con una resistencia de unos 20 kΩ y 5 W con pinzas aisladas, espera al menos cinco veces R × C (más tiempo con capacitores grandes de arranque) y mide 0 V entre sus bornes con un voltímetro probado. Nunca lo descargues con un destornillador ni con los dedos.</Revision>
 - <Revision id="m4-l07-r07" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Riesgo de rearranque por protector térmico de rearme automático; principio general de bloqueo y etiquetado.">Un motor parado por su protector térmico de rearme automático puede arrancar solo en cuanto se enfría. Abre y bloquea el interruptor antes de meter las manos en la bomba, el ventilador o la correa.</Revision>
 - Nunca empujes el eje ni el aspa de un motor energizado para «ayudarlo» a arrancar. Medir en un tablero o equipo con tensión es trabajo de personal calificado, con EPP y procedimiento; para practicar, trabaja sin tensión y con instructor.
 </Seguridad>

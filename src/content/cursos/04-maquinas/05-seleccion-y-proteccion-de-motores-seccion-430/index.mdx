@@ -27,7 +27,7 @@ fichas: [F09]
 normas: ["CEN, Sección 430", "CEN, Sección 240.4(G)", "CEN, Sección 250.122", "CEN, Tabla 310.16", "IEC 60947-2", "IEC 60947-4-1"]
 seguridadCritica: false
 estado: generado
-actualizado: 2026-11-20
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -61,7 +61,7 @@ La clave es la división del trabajo. Al arrancar, el motor toma de 6 a 8 veces 
 Un motor tiene dos corrientes que importan, y cada una tiene su uso. La corriente de plena carga de tabla, $I_t$, sale de la Tabla 430.248 (motores monofásicos) o de la Tabla 430.250 (trifásicos), según la potencia en HP y la tensión. La corriente de placa, $I_p$, es la que el fabricante midió en ese motor concreto.
 
 <Revision id="m4-l05-r02" tipo="normativa" severidad="alta" ref="CEN, Sección 430.6(A)(1) y (2)" confianza="media" estado="pendiente" motivo="Redacción tomada del NEC 2005/2008 y de las notas de las tablas cen-430-248 y cen-430-250; confirmar en el CEN 2009, incluida la excepción de baja velocidad, alto par y varias velocidades.">
-Para los conductores, la protección contra cortocircuito y falla a tierra y el desconectador, el CEN pide la corriente de tabla, no la de placa. La protección contra sobrecarga sí se calcula con la corriente de placa. En motores de baja velocidad (menos de 1200 rpm), de alto par o de varias velocidades se usa la placa también para lo demás.
+Para los conductores, la protección contra cortocircuito y falla a tierra y el desconectador, el CEN pide la corriente de tabla, no la de placa. La protección contra sobrecarga sí se calcula con la corriente de placa. En motores de baja velocidad (1200 rpm o menos), de alto par o de varias velocidades se usa la placa también para lo demás.
 </Revision>
 
 ¿Por qué la tabla? Porque el circuito debe servir para cualquier motor de esa potencia y tensión. Si mañana ponen otro de distinta marca, o el mismo rebobinado, con algo más de corriente, los conductores y las protecciones siguen siendo correctos. En motores modernos, la tabla suele dar un poco más que la placa: queda del lado seguro.
