@@ -1,0 +1,388 @@
+---
+/**
+ * SIM-04 «estrella-triangulo» (motor: personalizado).
+ *
+ * Build: dibuja el mando del frontmatter con renderEsquema (IEC 60617, igual que SIM-01) y la potencia
+ * con -F2 EN LOS DEVANADOS (src/lib/sims/estrella-triangulo/potencia.ts: -K3 se deriva aguas arriba
+ * de -F2), y deja la netlist, las fallas y los escenarios en <script type="application/json">.
+ * Navegador: <sim-estrella-triangulo> (sim-et.ts) se carga en diferido cuando el panel se acerca a la
+ * pantalla (o al primer toque); el modelo es src/lib/sims/estrella-triangulo/modelo.ts (motor ladder +
+ * ajuste del temporizador, carga, ajuste de -F2 en amperios, imagen térmica de los devanados).
+ *
+ * Reutiliza los estilos de <SimPanel> (sim.css, iec.css); lo propio va en et.css bajo `.et`.
+ * Props: `id` (slug del simulador) y `compacto` (solo mando, estado, pulsadores y gráfica).
+ */
+import { getEntry } from 'astro:content';
+import '../../../../styles/iec.css';
+import '../../sim.css';
+import './et.css';
+import { renderEsquema, textoErrores } from '../../../../lib/ladder/index.ts';
+import { describirFalla } from '../../../../lib/ladder/faults.ts';
+import { svgPotenciaET } from '../../../../lib/sims/estrella-triangulo/potencia.ts';
+import {
+  AJUSTE_CORRECTO_A, AJUSTE_F2, CARGAS, MOTOR, NOMBRE_CARGA, NOMBRE_ETAPA, TEMPORIZADOR, coma, rolesDeNetlist,
+} from '../../../../lib/sims/estrella-triangulo/modelo.ts';
+import type { ConfigET, EtapaET, FallaET, ModoET } from './tipos.ts';
+
+interface Props {
+  id: string;
+  compacto?: boolean;
+}
+
+const { id, compacto = false } = Astro.props;
+const entrada = await getEntry('simuladores', id);
+if (!entrada) throw new Error(`<Simulador id="${id}">: no existe src/content/simuladores/${id}.mdx`);
+const d = entrada.data;
+if (!d.circuito) throw new Error(`<Simulador id="${id}">: falta el circuito (DSL) del mando.`);
+
+// Id único en la página (como <SimPanel>).
+const locals = Astro.locals as Record<string, unknown>;
+const usados = (locals['__simIds'] as Set<string> | undefined) ?? new Set<string>();
+try {
+  locals['__simIds'] = usados;
+} catch {
+  /* locals congelado */
+}
+let uid = `sim-${id}${compacto ? '-c' : ''}`;
+for (let k = 2; usados.has(uid); k++) uid = `sim-${id}${compacto ? '-c' : ''}-${k}`;
+usados.add(uid);
+
+const r = renderEsquema(d.circuito, { id: `${uid}-m`, tituloPorDefecto: d.titulo });
+if (r.errores.length) throw new Error(`<Simulador id="${id}">: el circuito no es válido — ${textoErrores(r.errores)}`);
+if (r.netlist.power?.plantilla !== 'estrella-triangulo') throw new Error(`<Simulador id="${id}">: el circuito necesita «potencia: estrella-triangulo …».`);
+const roles = rolesDeNetlist(r.netlist);
+const pot = svgPotenciaET(r.programa, { id: `${uid}-p`, titulo: `${r.titulo}: circuito de potencia con -${roles.termico} en los devanados` });
+
+const fallas: FallaET[] = compacto
+  ? []
+  : d.fallas.map((f) => ({
+      id: f.id,
+      nivel: f.nivel,
+      tipo: f.tipo,
+      objetivo: f.objetivo,
+      etiqueta: describirFalla(f.objetivo, f.tipo),
+      sintoma: f.sintoma,
+      explicacion: f.explicacion,
+      ...(f.medicionClave ? { medicionClave: f.medicionClave } : {}),
+    }));
+const escenarios = compacto
+  ? []
+  : d.escenarios.map((e) => ({ id: e.id, titulo: e.titulo, pasos: e.pasos.map((p) => ({ accion: p.accion, espera: p.espera, ...(p.texto ? { texto: p.texto } : {}) })) }));
+const modos: ModoET[] = compacto
+  ? ['libre']
+  : (d.modos as ModoET[]).filter((m) => (m !== 'guiado' || escenarios.length > 0) && (m !== 'diagnostico' || fallas.length > 0));
+if (!modos.includes('libre')) modos.unshift('libre');
+
+const config: ConfigET = { id, codigo: d.codigo, titulo: d.titulo, compacto, modos, netlist: r.netlist, fallas, escenarios };
+const json = JSON.stringify(config).replace(/</g, '\\u003c');
+const MODOS: Record<ModoET, string> = { libre: 'Libre', guiado: 'Guiado', diagnostico: 'Diagnóstico' };
+const NIVEL: Record<FallaET['nivel'], string> = { basico: 'Básico', intermedio: 'Intermedio', avanzado: 'Avanzado' };
+const ETAPAS: { e: EtapaET; sub: string }[] = [
+  { e: 'detenido', sub: 'todo abierto' },
+  { e: 'estrella', sub: `-${roles.linea} + -${roles.estrella}` },
+  { e: 'conmutacion', sub: `solo -${roles.linea}` },
+  { e: 'triangulo', sub: `-${roles.linea} + -${roles.triangulo}` },
+  { e: 'falla', sub: 'protección' },
+];
+const s1 = Object.entries(r.netlist.devices).find(([, x]) => x.kind === 'pulsador' && /paro/i.test(x.label ?? ''))?.[0] ?? 'S1';
+const s2 = Object.entries(r.netlist.devices).find(([, x]) => x.kind === 'pulsador' && /marcha/i.test(x.label ?? ''))?.[0] ?? 'S2';
+const ajusteF2 = Math.round(AJUSTE_CORRECTO_A * 10) / 10;
+const k4 = (r.netlist.devices[roles.temporizador]?.presetMs ?? TEMPORIZADOR.defectoMs) / 1000;
+// Gráfica: 20 s de ventana, 0…7 × In.
+const G = { x0: 44, x1: 588, y0: 12, y1: 148, max: 7 };
+const yI = (i: number) => G.y1 - (i / G.max) * (G.y1 - G.y0);
+const carriles = [
+  { tag: roles.estrella, nombre: 'Y', y: 162 },
+  { tag: roles.linea, nombre: 'L', y: 180 },
+  { tag: roles.triangulo, nombre: 'Δ', y: 198 },
+];
+---
+<sim-estrella-triangulo class:list={['sim', 'et', { 'sim-compacto': compacto }]} id={uid} data-sim={id} data-estado="parado" data-modo="libre" data-etapa="detenido">
+  <div class="sim-cab">
+    <span class="sim-cab-tit">{d.codigo} · {d.titulo}</span>
+    <span class="sim-cab-meta"><span data-sim-reloj>t = 00:00,0</span> · IEC 60617 · modelo didáctico</span>
+  </div>
+
+  {!compacto && (
+    <div class="sim-barra">
+      {modos.length > 1 && (
+        <fieldset class="sim-opciones">
+          <legend>Modo</legend>
+          {modos.map((m, i) => (
+            <label class="sim-radio"><input type="radio" name={`${uid}-modo`} value={m} data-ctl="modo" checked={i === 0} /> {MODOS[m]}</label>
+          ))}
+        </fieldset>
+      )}
+      <fieldset class="sim-opciones">
+        <legend>Vista</legend>
+        <label class="sim-radio"><input type="radio" name={`${uid}-vista`} value="potencial" data-ctl="vista" checked /> Potencial</label>
+        <label class="sim-radio"><input type="radio" name={`${uid}-vista`} value="corriente" data-ctl="vista" /> Corriente</label>
+      </fieldset>
+      <label class="sim-check"><input type="checkbox" data-ctl="lenta" /> Cámara lenta (×10)</label>
+    </div>
+  )}
+
+  <ol class="et-etapas" aria-label="Secuencia del arranque">
+    {ETAPAS.map((x) => (
+      <li data-et-etapa={x.e}><span class="et-etapa-nom">{NOMBRE_ETAPA[x.e].replace('Conmutación', 'Conmuta\u00ADción')}</span> <span class="et-etapa-sub">{x.sub}</span><span class="visually-hidden" data-et-actual></span></li>
+    ))}
+  </ol>
+
+  <div class="sim-cuerpo">
+    <div class="sim-mando">
+      <section class="sim-lienzo" data-lienzo="mando" tabindex="0" aria-label={`Esquema de mando: ${r.titulo}`}>
+        <Fragment set:html={r.svg} />
+      </section>
+      <details class="sim-desc">
+        <summary>Descripción del esquema</summary>
+        <ul>{r.lineasDescripcion.filter((l) => !l.startsWith('Circuito de potencia')).map((l) => <li>{l}</li>)}<li>{pot.descripcion}</li></ul>
+      </details>
+    </div>
+
+    <div class="sim-lateral">
+      <div class="et-motor" data-et-motor>
+        <p class="sim-motor-estado" data-motor-estado>-{roles.motor} detenido</p>
+        <p class="et-placa">Motor: {MOTOR.hp} HP ({coma(MOTOR.kw)} kW), {MOTOR.tension} V en triángulo, In = {MOTOR.In} A (placa)</p>
+        <div class="et-medida-fila">
+          <span class="et-medida-tit">Velocidad</span>
+          <span class="et-barra et-barra-vel" aria-hidden="true"><span class="et-barra-relleno" data-barra-vel></span><span class="et-marca" style="left:90%" title="90 %"></span></span>
+          <span class="et-medida-val" data-motor-rpm>0 r/min (0 %)</span>
+        </div>
+        <dl class="et-datos">
+          <div><dt>Corriente de línea</dt><dd data-i-linea>0,0 A (0,0 × In)</dd></div>
+          <div><dt>Por cada polo de -{roles.termico}</dt><dd data-i-f2>0,0 A</dd></div>
+          <div><dt>Temporizador -{roles.temporizador}</dt><dd data-k4>en reposo ({coma(k4)} s)</dd></div>
+        </dl>
+        <p class="sim-nota">Modelo didáctico, valores aproximados.</p>
+      </div>
+
+      <p class="sim-estado" role="status" aria-live="polite">
+        <span class="sim-estado-punto" aria-hidden="true"></span>
+        <span data-sim-estado-texto>Motor -{roles.motor} detenido. Lámparas apagadas.</span>
+      </p>
+
+      <div class="sim-controles">
+        <div class="sim-grupo" role="group" aria-labelledby={`${uid}-g-mando`}>
+          <span class="sim-grupo-tit" id={`${uid}-g-mando`}>Mando</span>
+          <div class="sim-botones">
+            <button type="button" class="sim-btn sim-pb" data-ctl="pulsador" data-dev={s2} data-rol="marcha"><span class="sim-led" aria-hidden="true"></span><span>Marcha</span><span class="sim-tag">-{s2}</span></button>
+            <button type="button" class="sim-btn sim-pb" data-ctl="pulsador" data-dev={s1} data-rol="paro"><span class="sim-led" aria-hidden="true"></span><span>Paro</span><span class="sim-tag">-{s1}</span></button>
+          </div>
+        </div>
+        <div class="sim-grupo" role="group" aria-labelledby={`${uid}-g-prot`}>
+          <span class="sim-grupo-tit" id={`${uid}-g-prot`}>Protecciones</span>
+          <div class="sim-botones">
+            <button type="button" class="sim-btn sim-sw" data-ctl="interruptor" data-dev={roles.interruptor} aria-pressed="true"><span>Interruptor</span><span class="sim-tag">-{roles.interruptor}</span><span class="sim-pos" data-pos aria-hidden="true">I</span></button>
+            <button type="button" class="sim-btn" data-ctl="rearmar" data-dev={roles.interruptor} hidden>Rearmar -{roles.interruptor}</button>
+            <button type="button" class="sim-btn" data-ctl="rearmar" data-dev={roles.termico} aria-disabled="true">Rearmar -{roles.termico}</button>
+          </div>
+          <div class="sim-indicador" data-calor="f2" data-nivel="normal">
+            <span class="sim-indicador-tit">Relé térmico -{roles.termico}:</span> <span data-valor>frío</span>
+            <span class="sim-medida" aria-hidden="true"><span class="sim-medida-barra" data-barra></span></span>
+          </div>
+          <div class="sim-indicador" data-calor="dev" data-nivel="normal">
+            <span class="sim-indicador-tit">Devanados de -{roles.motor}:</span> <span data-valor>temperatura normal</span>
+            <span class="sim-medida et-medida-dev" aria-hidden="true"><span class="sim-medida-barra" data-barra></span><span class="et-marca" style="left:50%"></span></span>
+          </div>
+        </div>
+      </div>
+
+      {!compacto && (
+        <div class="sim-grupo et-ajustes" role="group" aria-labelledby={`${uid}-g-aj`}>
+          <span class="sim-grupo-tit" id={`${uid}-g-aj`}>Ajustes</span>
+          <label class="et-rango">
+            <span class="et-rango-tit">Temporizador -{roles.temporizador} <output data-out="k4">{coma(k4)} s</output></span>
+            <input type="range" data-ctl="k4" min={TEMPORIZADOR.minMs / 1000} max={TEMPORIZADOR.maxMs / 1000} step={TEMPORIZADOR.pasoMs / 1000} value={k4} aria-valuetext={`${coma(k4)} segundos`} />
+          </label>
+          <label class="et-rango">
+            <span class="et-rango-tit">Ajuste de -{roles.termico} <output data-out="f2">{coma(ajusteF2)} A</output></span>
+            <input type="range" data-ctl="f2" min={AJUSTE_F2.min} max={AJUSTE_F2.max} step={AJUSTE_F2.paso} value={ajusteF2} aria-valuetext={`${coma(ajusteF2)} amperios`} aria-describedby={`${uid}-f2-ayuda`} />
+            <span class="sim-nota" id={`${uid}-f2-ayuda`}>-{roles.termico} está en los devanados: por él pasa la corriente de un devanado, no la de línea.</span>
+          </label>
+          <fieldset class="sim-opciones">
+            <legend>Carga mecánica</legend>
+            {CARGAS.map((c) => (
+              <label class="sim-radio"><input type="radio" name={`${uid}-carga`} value={c} data-ctl="carga" checked={c === 'nominal'} /> {NOMBRE_CARGA[c]}</label>
+            ))}
+          </fieldset>
+        </div>
+      )}
+
+      <div class="sim-grupo" role="group" aria-labelledby={`${uid}-g-red`}>
+        <span class="sim-grupo-tit" id={`${uid}-g-red`}>{compacto ? 'Prueba' : 'Red y carga'}</span>
+        <div class="sim-botones">
+          <button type="button" class="sim-btn sim-sw sim-btn-falla" data-ctl="sobrecarga" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z" /><path d="M12 10v5M12 18v.01" /></svg>
+            <span>Sobrecarga</span>
+          </button>
+          {!compacto && (
+            <Fragment>
+              <button type="button" class="sim-btn sim-sw" data-ctl="red" aria-pressed="false">Corte de red</button>
+              <span class="sim-fases" role="group" aria-label="Pérdida de fase aguas arriba">
+                <span class="sim-fases-tit" aria-hidden="true">Pérdida de fase</span>
+                {['L1', 'L2', 'L3'].map((f) => (
+                  <button type="button" class="sim-btn sim-sw sim-fase" data-ctl="fase" data-fase={f} aria-pressed="false" aria-label={`Pérdida de fase ${f}`}>{f}</button>
+                ))}
+              </span>
+            </Fragment>
+          )}
+        </div>
+      </div>
+
+      {!compacto && fallas.length > 0 && (
+        <div class="sim-grupo et-averia" data-solo-libre>
+          <label class="sim-campo">
+            <span>Avería (a la vista)</span>
+            <select data-ctl="averia">
+              <option value="">Ninguna</option>
+              {fallas.map((f, i) => <option value={String(i)}>{f.id} · {f.etiqueta}</option>)}
+            </select>
+          </label>
+          <p class="sim-nota" data-averia-nota></p>
+        </div>
+      )}
+
+      {!compacto && (
+        <div class="sim-grupo sim-ajustes">
+          <label class="sim-check"><input type="checkbox" data-ctl="retener" /> Mantener pulsado con un clic (para pulsar dos botones a la vez)</label>
+          <button type="button" class="sim-btn sim-btn-sec" data-ctl="reiniciar">Reiniciar</button>
+        </div>
+      )}
+    </div>
+
+    <div class="sim-potencia">
+      <figure class="et-grafica">
+        <figcaption class="sim-grupo-tit">Corriente de línea (× In) y contactores</figcaption>
+        <div class="et-grafica-caja" tabindex="0" role="group" aria-label="Gráfica de corriente (en pantallas angostas se desplaza de lado)">
+        <svg viewBox="0 0 600 230" role="img" aria-labelledby={`${uid}-g-t`} data-grafica>
+          <title id={`${uid}-g-t`}>Corriente de línea en múltiplos de In durante los últimos 20 s, con la referencia del arranque directo y el estado de -{roles.estrella}, -{roles.linea} y -{roles.triangulo}</title>
+          {[0, 1, 2, 4, 6].map((v) => (
+            <g class="et-rejilla"><line x1={G.x0} x2={G.x1} y1={yI(v)} y2={yI(v)} /><text x={G.x0 - 6} y={yI(v) + 4} text-anchor="end">{v}</text></g>
+          ))}
+          <line class="et-ref" x1={G.x0} x2={G.x1} y1={yI(6)} y2={yI(6)} />
+          <text class="et-ref-txt" x={G.x1} y={yI(6) - 5} text-anchor="end">arranque directo ≈ 6 × In</text>
+          <text class="et-ref-txt" x={G.x0 + 4} y={G.y0 + 2}>× In</text>
+          <polyline class="et-traza" points="" data-traza />
+          {carriles.map((c) => (
+            <g class="et-carril" data-carril={c.tag}>
+              <text x={G.x0 - 6} y={c.y + 10} text-anchor="end">-{c.tag} {c.nombre}</text>
+              <rect class="et-carril-fondo" x={G.x0} y={c.y} width={G.x1 - G.x0} height="12" />
+              <path class="et-carril-on" d="" data-carril-on />
+            </g>
+          ))}
+          <g class="et-ejes" data-ejes></g>
+        </svg>
+        </div>
+        <p class="sim-nota" data-pico>Pulsa Marcha para ver la secuencia. La línea discontinua es la corriente de un arranque directo.</p>
+      </figure>
+      {!compacto && (
+        <section class="sim-lienzo" data-lienzo="potencia" tabindex="0" aria-label={`Circuito de potencia: -${roles.termico} en los devanados`}>
+          <Fragment set:html={pot.svg} />
+        </section>
+      )}
+    </div>
+  </div>
+
+  {!compacto && escenarios.length > 0 && (
+    <section class="sim-modo-panel" data-panel-modo="guiado" aria-labelledby={`${uid}-guia-t`} hidden>
+      <div class="sim-panel-cab">
+        <span class="sim-grupo-tit" id={`${uid}-guia-t`}>Práctica guiada</span>
+        {escenarios.length > 1 && (
+          <label class="sim-campo">
+            <span>Escenario</span>
+            <select data-ctl="escenario">{escenarios.map((e, i) => <option value={String(i)}>{e.titulo}</option>)}</select>
+          </label>
+        )}
+        <button type="button" class="sim-btn sim-btn-sec" data-ctl="paso-auto">Hazlo por mí</button>
+        <button type="button" class="sim-btn sim-btn-sec" data-ctl="reiniciar-guia">Empezar de nuevo</button>
+      </div>
+      <p class="sim-guia-msg" aria-live="polite" data-guia-msg></p>
+      <ol class="sim-pasos" data-guia-pasos></ol>
+    </section>
+  )}
+
+  {!compacto && fallas.length > 0 && (
+    <section class="sim-modo-panel sim-diag" data-panel-modo="diagnostico" aria-labelledby={`${uid}-diag-t`} hidden>
+      <div class="sim-panel-cab">
+        <span class="sim-grupo-tit" id={`${uid}-diag-t`}>Diagnóstico</span>
+        <label class="sim-campo">
+          <span>Nivel</span>
+          <select data-diag="nivel">
+            <option value="">Cualquiera</option>
+            {(['basico', 'intermedio', 'avanzado'] as const).map((n) => <option value={n}>{NIVEL[n]}</option>)}
+          </select>
+        </label>
+        <button type="button" class="sim-btn sim-btn-sec" data-diag="nueva">Otra avería</button>
+        <span class="sim-nota">Semilla <code data-diag="semilla"></code> · <a data-diag="enlace" href="?semilla=">enlace para compartir</a></span>
+      </div>
+      <p class="sim-sintoma"><strong>El operador reporta:</strong> <span data-diag="sintoma"></span> <span class="sim-nota">(nivel <span data-diag="nivel-actual"></span>)</span></p>
+      <p class="sim-nota">Arranca, para, cambia la carga y mira la gráfica y el registro. En este modo el esquema no colorea la tensión: solo ves lo que verías en el tablero (contactores, lámparas y el motor).</p>
+      <form class="sim-dx" data-diag="form">
+        <span class="sim-grupo-tit">Tu diagnóstico</span>
+        <label class="sim-campo">
+          <span>¿Qué está fallando?</span>
+          <select data-diag="eleccion">
+            <option value="">Elige una causa…</option>
+            {fallas.map((f, i) => <option value={String(i)}>{f.etiqueta}</option>)}
+          </select>
+        </label>
+        <div class="sim-botones">
+          <button type="submit" class="sim-btn sim-btn-pri">Diagnosticar</button>
+          <button type="button" class="sim-btn sim-btn-sec" data-diag="revelar" hidden>Ver la solución</button>
+        </div>
+      </form>
+      <div class="sim-resultado" aria-live="polite" data-diag="resultado"></div>
+    </section>
+  )}
+
+  {!compacto && (
+    <div class="sim-detalles">
+      <details class="sim-det" open>
+        <summary>Registro de eventos</summary>
+        <section class="sim-log-caja" tabindex="0" aria-label="Registro de eventos">
+          <ol class="sim-log" data-sim-log></ol>
+        </section>
+        <button type="button" class="sim-btn sim-btn-sec" data-ctl="limpiar-log">Limpiar registro</button>
+      </details>
+    </div>
+  )}
+
+  <noscript><p class="sim-nojs">Activa JavaScript para usar el simulador. Mientras tanto puedes estudiar el esquema y su descripción.</p></noscript>
+  <script type="application/json" is:inline data-sim-datos set:html={json}></script>
+</sim-estrella-triangulo>
+
+<script>
+  // Cargador diferido: el modelo (sim-et.ts) se descarga cuando el panel está en pantalla (o cerca),
+  // o al primer toque. Las interacciones previas se guardan y se repiten al cargar.
+  type ConCola = HTMLElement & { __cola?: Event[] };
+  let promesa: Promise<unknown> | null = null;
+  const cargar = () => (promesa ??= import('./sim-et.ts'));
+  const paneles = Array.from(document.querySelectorAll<ConCola>('sim-estrella-triangulo'));
+  const TIPOS = ['pointerdown', 'pointerup', 'pointercancel', 'keydown', 'keyup', 'click', 'change', 'input'];
+  for (const p of paneles) {
+    const cola: Event[] = (p.__cola ??= []);
+    const guardar = (e: Event) => {
+      if (customElements.get('sim-estrella-triangulo')) return;
+      if ((e.target as Element | null)?.closest?.('[data-ctl], [data-diag]')) cola.push(e);
+      void cargar();
+    };
+    for (const t of TIPOS) p.addEventListener(t, guardar, true);
+  }
+  const cerca = (p: HTMLElement) => {
+    const r = p.getBoundingClientRect();
+    return r.bottom > -200 && r.top < innerHeight + 200;
+  };
+  if (paneles.some(cerca) || !('IntersectionObserver' in window)) void cargar();
+  else {
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          void cargar();
+        }
+      },
+      { rootMargin: '300px 0px' },
+    );
+    for (const p of paneles) io.observe(p);
+  }
+</script>

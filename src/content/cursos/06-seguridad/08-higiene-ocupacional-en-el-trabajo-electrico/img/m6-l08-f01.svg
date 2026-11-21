@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 480 280" font-family="JetBrains Mono, monospace" font-size="12">
+  <title>Medición de iluminancia: el luxómetro se coloca sobre el plano de la tarea con el sensor hacia arriba, bajo la luminaria</title>
+  <rect x="170" y="30" width="140" height="14" rx="3" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <line x1="240" y1="14" x2="240" y2="30" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="330" y="42" fill="var(--fg)">Luminaria</text>
+  <line x1="190" y1="48" x2="130" y2="190" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="240" y1="48" x2="240" y2="178" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="290" y1="48" x2="350" y2="190" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="204" y="178" width="72" height="26" rx="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <circle cx="240" cy="178" r="7" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="240" y="196" text-anchor="middle" fill="var(--fg)">lx</text>
+  <line x1="60" y1="210" x2="420" y2="210" stroke="var(--fg)" stroke-width="2"/>
+  <line x1="90" y1="210" x2="90" y2="262" stroke="var(--fg-2)" stroke-width="2"/>
+  <line x1="390" y1="210" x2="390" y2="262" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="240" y="232" text-anchor="middle" fill="var(--fg-2)">Plano de la tarea (banco, mesa)</text>
+  <text x="24" y="120" fill="var(--fg-2)">Luz que llega</text>
+  <text x="24" y="136" fill="var(--fg-2)">a la tarea</text>
+  <text x="240" y="270" text-anchor="middle" fill="var(--muted)">Sensor hacia arriba, sin tapar con tu cuerpo</text>
+</svg>

@@ -1,7 +1,262 @@
 ---
 codigo: P02
 titulo: "Corrientes, secuencia de fases y desbalance de un motor"
+descripcion: "Mide con pinza y secuencímetro las corrientes, la secuencia de fases y las tensiones de un motor trifásico, y calcula su desbalance, con instructor."
 modulo: medicion
-estado: borrador
-actualizado: 2026-11-18
+nivel: intermedio
+duracionMin: 120
+estado: generado
+actualizado: 2026-11-21
+modo: taller-supervisado
+prerrequisitos: [M2-L01, M2-L02, M2-L03, M6-L03, M6-L04, M6-L05, P01]
+lecciones: [M2-L03, M2-L01, M2-L02]
+simuladores: [arranque-directo]
+fichas: [F12, F10]
+seguridadCritica: true
 ---
+
+## Datos de la práctica
+
+<Tabla titulo="Datos">
+
+| Dato | Valor |
+|---|---|
+| Código y módulo | P02, Medición |
+| Nivel y duración | Intermedio, unas 2 h |
+| Modo | Taller supervisado: los pasos con tensión de red solo con instructor |
+| Grupo | 2 o 3 personas; una mide y otra anota |
+
+</Tabla>
+
+## Objetivo y competencias
+
+Al terminar, habrás medido la corriente de las tres fases, la secuencia y las tres tensiones de un motor trifásico en marcha, y habrás calculado su desbalance con la definición de NEMA MG 1 (referencia internacional usada en la industria venezolana).
+
+- Usar la pinza abrazando un solo conductor.
+- Comprobar la secuencia con el secuencímetro antes de arrancar.
+- Calcular el desbalance de tensión y de corriente, y decidir si el motor necesita reducir su carga.
+- Anotar lo medido en una hoja de registro.
+
+## Requisitos previos
+
+Antes de entrar al taller debes haber cursado M2-L01, M2-L02 y M2-L03, y M6-L03, M6-L04 y M6-L05 (trabajo sin tensión, bloqueo y EPP), y haber hecho la práctica P01. Sin eso, no mides con tensión.
+
+## Simúlalo primero
+
+<Herramienta tipo="calculadora" id="desbalance-de-tension">Escribe las tensiones 196 V, 200 V y 204 V, y 1 HP. Resultado esperado: promedio 200 V, desviación máxima 4 V, desbalance de 2,0 % y potencia admisible de 0,95 HP.</Herramienta>
+
+<Herramienta tipo="simulador" id="arranque-directo" reto="r1">Arranca y para el motor, y provoca una pérdida de fase para ver qué hace -F2. Anota qué luz enciende y qué contacto la manda.</Herramienta>
+
+## Materiales, equipos y herramientas
+
+<Tabla titulo="Lista de materiales">
+
+| Elemento | Valor nominal |
+|---|---|
+| Arrancador directo del taller (-Q1, -K1, -F2) | Ya armado y probado; mando a 24 V CA con -T1 |
+| Motor trifásico -M1 | Ejemplo: 1 HP (0,75 kW), 3,4 A de placa; usa tus datos de placa |
+| Pinza amperimétrica de verdadero valor eficaz | CAT III o superior, según M2-L01 |
+| Multímetro | Misma categoría; puntas con barrera |
+| Secuencímetro | Para la tensión del taller |
+| Destornilladores aislados, etiquetas, candado y tarjeta | Para bloqueo (M6-L04) |
+
+</Tabla>
+
+<Revision id="p02-r01" tipo="fabricante" severidad="baja" confianza="alta" estado="pendiente" motivo="Alcance, categoría y funciones dependen del modelo de cada instrumento.">
+Lee el manual de tu pinza y de tu secuencímetro: su categoría de medición y sus funciones son las que dice el fabricante.
+</Revision>
+
+## EPP requerido
+
+<Revision id="p02-r02" tipo="seguridad" severidad="alta" ref="M6-L05; COVENIN 2237-89" confianza="media" estado="pendiente" motivo="EPP mínimo para medir con tensión en un tablero de baja tensión; la clase de guante y la ropa los define la evaluación de riesgos del taller.">
+Gafas de seguridad, guantes aislantes de la clase que defina el instructor (inspeccionados antes de usarlos), ropa de algodón de manga larga, sin cadenas ni relojes, y calzado de seguridad dieléctrico.
+</Revision>
+
+## Análisis de riesgo (ART)
+
+<Seguridad nivel="peligro" titulo="Tensión de red">
+El arrancador trabaja con tensión de red: los pasos energizados solo se hacen con el instructor presente.
+</Seguridad>
+
+<Tabla titulo="Análisis de riesgo de la práctica">
+
+| Peligro | Consecuencia | Control |
+|---|---|---|
+| Partes vivas del tablero al medir | Choque eléctrico, quemadura | Instructor presente, EPP, mano detrás de la barrera de la pinza |
+| Cortocircuito con la punta del multímetro | Arco eléctrico | Instrumento de la categoría correcta, puntas con barrera, un solo punto de contacto a la vez |
+| Medir con la pinza mal ubicada | Lectura errónea, decisión equivocada | Un conductor por vez; comprobar con la placa |
+| Arranque inesperado al trabajar en bornes | Atrapamiento, golpe | Bloqueo y etiquetado antes de tocar conexiones |
+| Giro del eje o acople sin guarda | Atrapamiento | Guardas puestas, nadie junto al eje |
+
+</Tabla>
+
+## Esquemas y lista de cables
+
+Mando a 24 V CA desde -T1 (recomendado para iniciarse) y potencia del arrancador. Si el instructor usa mando a 120 V CA, se cambia solo la alimentación.
+
+```esquema titulo="Arrancador directo del taller: mando a 24 V y potencia" id="p02-f02"
+alimentacion: 24 V CA, T1, F3
+T1 = transformador
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+potencia: directo Q1 K1 F2 M1
+```
+
+<Figura src="./img/p02-f01.svg" alt="Puntos de medición en el arrancador directo: secuencia en los bornes 1, 3 y 5 de -K1 con el motor parado, corriente con la pinza en los conductores 41, 42 y 43, y tensión entre los bornes U1, V1 y W1 del motor." pie="Los tres puntos de medición de la práctica." />
+
+<Tabla titulo="Lista de cables">
+
+| De | A | Conductor |
+|---|---|---|
+| -Q1 (2, 4, 6) | -K1 (1, 3, 5) | 21, 22, 23 |
+| -K1 (2, 4, 6) | -F2 (1, 3, 5) | 31, 32, 33 |
+| -F2 (2, 4, 6) | -M1 (U1, V1, W1) | 41, 42, 43 |
+| Carcasa de -M1 | Barra de tierra | 50 (verde) |
+| -F3 (salida) | -F2 (95), -K1 (43), -F2 (97) | 1 |
+| -F2 (96) | -S1 (11) | 2 |
+| -S1 (12) | -S2 (13), -K1 (13) | 3 |
+| -S2 (14), -K1 (14) | -K1 (A1) | 4 |
+| -K1 (A2), -H1 (X2), -H2 (X2) | Común de -T1 | 0 |
+
+</Tabla>
+
+El arrancador ya viene cableado. Tu trabajo es medirlo: revisa que cada conductor lleve su número.
+
+## Montaje paso a paso
+
+<Pasos>
+
+1. Revisa el tablero: tapas, guardas y estado de los cables. **Verifica:** ningún cable pelado ni borne flojo; si lo ves, avisa al instructor.
+2. Anota la placa del motor: tensión, corriente, potencia y conexión. **Verifica:** la conexión de los bornes corresponde a la tensión del taller (ficha F10).
+3. Con el instructor, abre -Q1 y aplica el bloqueo de M6-L04.
+4. Prepara la pinza y el secuencímetro; elige el rango y la categoría. **Verifica:** ponla en CA y comprueba la pantalla con un conductor de prueba conocido.
+5. Etiqueta los conductores 41, 42 y 43 en el cable a la salida de -F2. **Verifica:** cada número coincide con la lista de cables.
+
+</Pasos>
+
+<Revision id="p02-r03" tipo="seguridad" severidad="alta" ref="M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Resumen del procedimiento de trabajo sin tensión; el procedimiento completo y vigente es el de M6-L03 y M6-L04.">
+Para conectar o tocar bornes, el trabajo es sin tensión: abre, bloquea y etiqueta, verifica la ausencia de tensión con un instrumento que antes y después probaste en una fuente conocida, y solo entonces trabaja.
+</Revision>
+
+## Prueba en frío
+
+Con -Q1 abierto, bloqueado y sin tensión verificada, mide continuidad.
+
+<Tabla titulo="Valores esperados en frío">
+
+| Medición | Esperado |
+|---|---|
+| -Q1 (1-2, 3-4, 5-6) cerrado | Continuidad (cerca de 0 Ω) |
+| -K1 (1-2, 3-4, 5-6) en reposo | Abierto |
+| -F2 (1-2, 3-4, 5-6) | Continuidad |
+| Bobina -K1 (A1-A2) | Resistencia según el fabricante |
+| Entre fases de bornes de -M1 | Tres valores casi iguales |
+| Carcasa de -M1 a la barra de tierra | Continuidad |
+
+</Tabla>
+
+Si algún valor no coincide, no sigas: avisa al instructor.
+
+## Puesta en servicio
+
+Primero el mando, luego la potencia, siempre con el instructor.
+
+<Pasos>
+
+1. Con el instructor, retira el bloqueo y cierra -Q1 con -K1 en reposo. **Verifica:** -H1 apagada, motor parado.
+2. Conecta el secuencímetro a los bornes 1, 3 y 5 de -K1. **Verifica:** indica L1-L2-L3 y fases presentes. Si marca inversa, no arranques: avisa al instructor.
+3. Pulsa -S2 para arrancar. **Verifica:** -K1 cierra, -H1 enciende y el motor gira sin ruido anormal.
+4. Mide con la pinza, un conductor por vez, el 41, el 42 y el 43. **Verifica:** las tres lecturas son cercanas a la de placa.
+5. Mide entre U1-V1, V1-W1 y W1-U1. **Verifica:** el valor es cercano a la tensión del taller.
+6. Pulsa -S1 y abre -Q1.
+
+</Pasos>
+
+<Revision id="p02-r04" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Procedimiento de medición con tensión de red; solo personal calificado con EPP.">
+Las mediciones con tensión son trabajo de personal calificado, con EPP y procedimiento. El trabajo en tensión no es la norma: si puedes medir con el circuito sin tensión, hazlo así. Nunca midas solo.
+</Revision>
+
+## Hoja de registro
+
+<Tabla titulo="Hoja de registro">
+
+| Magnitud | L1 | L2 | L3 |
+|---|---|---|---|
+| Corriente (A) | | | |
+| Tensión entre fases (V) | | | |
+| Secuencia observada | | | |
+
+</Tabla>
+
+Escribe también fecha, motor y placa, y firma de tu instructor.
+
+<EjemploResuelto titulo="Ejemplo de registro" verificar={[{expr:'(196+200+204)/3', esperado:200}, {expr:'100*4/200', esperado:2}, {expr:'(3.2+3.5+3.8)/3', esperado:3.5}, {expr:'100*0.3/3.5', esperado:8.57}, {expr:'0.95*1', esperado:0.95}]}>
+  <Datos>Tensiones 196 V, 200 V, 204 V; corrientes 3,2 A, 3,5 A, 3,8 A; motor de 1 HP.</Datos>
+  <Paso n="1" titulo="Tensión">$V_{\text{prom}} = 200\ \text{V}$, desviación máxima 4 V, $D_V = 100 \cdot 4/200 = 2{,}0\ \%$.</Paso>
+  <Paso n="2" titulo="Corriente">$I_{\text{prom}} = 3{,}5\ \text{A}$, desviación máxima 0,3 A, $D_I = 8{,}6\ \%$.</Paso>
+  <Resultado>
+    <Revision id="p02-r05" tipo="tabla" severidad="media" ref="NEMA MG 1, 14.36" confianza="media" estado="pendiente" motivo="Factor leído de la tabla nema-mg1-desbalance, sin verificar.">
+    Con 2,0 % el factor es <ValorTabla tabla="nema-mg1-desbalance" fila="2" columna="factor" />: 0,95 HP admisibles.
+    </Revision>
+  </Resultado>
+  <Comprobacion>El 2 % de 200 V son 4 V ✓</Comprobacion>
+</EjemploResuelto>
+
+<Revision id="p02-r06" tipo="normativa" severidad="media" ref="NEMA MG 1, 12.45 y 14.36" confianza="media" estado="pendiente" motivo="Umbral de 1 % y límite de 5 % tomados de NEMA MG 1; cotejar con el texto.">
+Hasta 1 % de desbalance de tensión no hay reducción de potencia; por encima de 5 %, NEMA no recomienda operar el motor.
+</Revision>
+
+## Fallas comunes y cómo encontrarlas
+
+<ErroresComunes>
+- **La pinza marca casi 0 A** → abrazaste varios conductores a la vez. Abraza uno solo.
+- **Una corriente muy distinta de las otras** → revisa conexiones flojas y los contactos de -K1, con el circuito sin tensión y bloqueado.
+- **El secuencímetro marca secuencia inversa** → no arranques. Avisa al instructor: se corrige con el circuito bloqueado.
+- **El desbalance sale distinto al calculado a mano** → usaste la diferencia mayor-menor o la tensión nominal; usa la mayor desviación respecto del promedio.
+- **El motor no arranca y -H2 enciende** → disparó -F2; busca la causa antes de rearmar.
+</ErroresComunes>
+
+## Preguntas de cierre
+
+<Comprueba pregunta="¿Por qué se abraza un solo conductor con la pinza?">Porque la ida y la vuelta se anulan: con más de uno dentro, la lectura es casi cero.</Comprueba>
+
+<Comprueba pregunta="Con tensiones de 410 V, 415 V y 425 V, ¿cuánto vale el desbalance?">El promedio es 416,7 V, la mayor desviación 8,3 V y el desbalance 2,0 %.</Comprueba>
+
+<Comprueba pregunta="¿Qué haces si el secuencímetro marca secuencia inversa?">No arrancas el motor y avisas al instructor; se corrige con el circuito bloqueado.</Comprueba>
+
+<Comprueba pregunta="¿Por qué reducir la carga no resuelve el desbalance?">Solo protege el motor mientras tanto; hay que hallar y corregir la causa.</Comprueba>
+
+## Rúbrica
+
+<Tabla titulo="Rúbrica de evaluación">
+
+| Criterio | Cumple |
+|---|---|
+| Usa el EPP indicado | Sí / No |
+| Aplica bloqueo y etiquetado con instructor | Sí / No |
+| Verifica ausencia de tensión | Sí / No |
+| Hace la prueba en frío | Sí / No |
+| Comprueba la secuencia antes de arrancar | Sí / No |
+| Abraza un solo conductor | Sí / No |
+| Mide las tres corrientes y tensiones | Sí / No |
+| Calcula bien el desbalance | Sí / No |
+| Mantiene el área ordenada | Sí / No |
+| Entrega la hoja de registro completa | Sí / No |
+
+</Tabla>
+
+## Variante sin taller
+
+Usa la calculadora «Desbalance de tensión» con las medidas de la hoja de registro o con las de la lección M2-L03, y el simulador «Arranque directo» para practicar la lógica del mando.
+
+<Revision id="p02-r07" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Práctica local en tableros de bombas.">
+En Venezuela, muchos tableros de bombas llevan un relé de supervisión de fases que impide el arranque con secuencia inversa (ver P14).
+</Revision>

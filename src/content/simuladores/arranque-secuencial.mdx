@@ -1,9 +1,343 @@
 ---
 codigo: SIM-07
-titulo: "Arranque secuencial"
-descripcion: "Próximamente."
+titulo: "Arranque secuencial de dos cintas transportadoras"
+descripcion: "Arranca dos cintas en orden, páralas en orden inverso o con paro temporizado, prueba la emergencia y los térmicos, y encuentra fallas midiendo."
 nivel: intermedio
 modulo: control
-motor: ladder
-estado: borrador
+lecciones: [M5-L04, M5-L02, M5-L03, M5-L01]
+motor: personalizado
+componente: arranque-secuencial
+modos: [libre, guiado, diagnostico]
+# Mando y cinta de descarga -M1. La cinta de alimentación -M2 (-Q2 → -K2 → -F5 → -M2) la añade el
+# componente personalizado (src/lib/sims/arranque-secuencial/linea.ts).
+circuito: |
+  titulo: Arranque secuencial con paro en orden inverso
+  alimentacion: 120 V CA, F3
+  F3 = fusible
+  S0 = pulsador-emergencia "Emergencia"
+  F2 = rele-termico
+  F5 = rele-termico
+  S1 = pulsador "Paro M1"
+  S2 = pulsador "Marcha M1"
+  S3 = pulsador "Paro M2"
+  S4 = pulsador "Marcha M2"
+  K1 = contactor "Cinta de descarga"
+  K2 = contactor "Cinta de alimentación"
+  H1 = lampara verde "M1 en marcha"
+  H3 = lampara verde "M2 en marcha"
+  H2 = lampara ambar "Falla"
+  via: S0[11-12] {2} F2[95-96] {3} ( S1[11-12] | K2[23-24] ) {4} ( S2[13-14] | K1[13-14] ) {5} K1
+  via: {2} F5[95-96] {6} S3[11-12] {7} ( S4[13-14] | K2[13-14] ) {8} K1[23-24] {9} K2
+  via: K1[43-44] H1
+  via: K2[43-44] H3
+  via: ( F2[97-98] | F5[97-98] ) H2
+  potencia: directo Q1 K1 F2 M1
+variantes:
+  - id: paro-temporizado
+    titulo: "Paro temporizado de la línea"
+    circuito: |
+      titulo: Arranque secuencial con paro temporizado
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      S0 = pulsador-emergencia "Emergencia"
+      F2 = rele-termico
+      F5 = rele-termico
+      S1 = pulsador "Paro de la línea"
+      S2 = pulsador "Marcha M1"
+      S4 = pulsador "Marcha M2"
+      K1 = contactor "Cinta de descarga"
+      K2 = contactor "Cinta de alimentación"
+      K4 = rele "Paro en curso"
+      K3 = temporizador-on "Vaciado"
+      H1 = lampara verde "M1 en marcha"
+      H3 = lampara verde "M2 en marcha"
+      H2 = lampara ambar "Falla"
+      retardo: K3 6s
+      via: S0[11-12] {2} F2[95-96] {3} K3[15-16] {4} ( S2[13-14] | K1[13-14] ) {5} K1
+      via: {3} F5[95-96] {6} K4[21-22] {7} ( S4[13-14] | K2[13-14] ) {8} K1[23-24] {9} K2
+      via: {3} ( S1[13-14] | K4[13-14] ) {10} K1[33-34] {11} K4
+      via: {11} K4[23-24] K3
+      via: K1[43-44] H1
+      via: K2[43-44] H3
+      via: ( F2[97-98] | F5[97-98] ) H2
+      potencia: directo Q1 K1 F2 M1
+fallas:
+  - id: D01
+    nivel: basico
+    tipo: contacto-abierto
+    objetivo: "K1:23-24"
+    sintoma: "La cinta de descarga -M1 arranca y -H1 enciende, pero Marcha M2 (-S4) no hace nada: -M2 no arranca y -H3 sigue apagada."
+    explicacion: "El contacto 23-24 de -K1, el que da permiso a -M2, no cierra (bloque auxiliar suelto o contactos gastados). Con -K1 energizado, su borne 24 debería tener la misma tensión que el 23. La falla deja la línea del lado seguro, pero sin alimentación de material."
+    medicionClave: "Con -M1 en marcha y -S4 pulsado: K1:23 a N = 120 V; K1:24 a N = 0 V"
+  - id: D02
+    nivel: intermedio
+    tipo: contacto-abierto
+    objetivo: "S3:11-12"
+    sintoma: "La cinta de descarga -M1 funciona, pero -M2 no arranca con -S4 y -H3 sigue apagada."
+    explicacion: "El contacto NC 11-12 del paro de -M2 (-S3) no cierra (contactos sucios o el pulsador trabado hacia adentro). El síntoma es igual al de un 23-24 de -K1 abierto: solo la medición dice cuál de los dos es."
+    medicionClave: "S3:11 a N = 120 V; S3:12 a N = 0 V"
+  - id: D03
+    nivel: intermedio
+    tipo: bobina-abierta
+    objetivo: K2
+    sintoma: "Con -M1 en marcha, al pulsar -S4 -K2 no se mueve: -M2 no arranca y -H3 sigue apagada."
+    explicacion: "La bobina de -K2 está abierta (quemada o con un hilo cortado): con -S4 pulsado le llegan 120 V, pero no circula corriente y el contactor no cierra. Bajo bloqueo, una bobina sana mide unos 80 Ω en este modelo; la abierta marca OL."
+    medicionClave: "Con -M1 en marcha y -S4 pulsado: K2:A1 a N = 120 V; bajo bloqueo, K2:A1 a K2:A2 = OL"
+  - id: D04
+    nivel: basico
+    tipo: contacto-abierto
+    objetivo: "K2:13-14"
+    sintoma: "La cinta de alimentación -M2 solo funciona mientras se mantiene pulsado -S4; al soltarlo se para, y -M1 sigue en marcha."
+    explicacion: "El contacto de retención 13-14 de -K2 no cierra: al soltar -S4 la bobina se queda sin camino. Revisa el bloque auxiliar de -K2 y los dos conductores de la retención."
+    medicionClave: "Con -M1 en marcha y -S4 recién soltado: K2:13 a N = 120 V; K2:14 a N = 0 V"
+  - id: D05
+    nivel: intermedio
+    tipo: termico-disparado
+    objetivo: F5
+    sintoma: "La cinta de descarga -M1 funciona, pero -M2 no arranca y la lámpara de falla -H2 está encendida."
+    explicacion: "-F5, el relé térmico de -M2, está disparado: su 95-96 abre la vía de -K2 y su 97-98 enciende -H2. Como -H2 la encienden -F2 y -F5, la lámpara no dice cuál disparó: lo dicen la medición y la mirilla del relé. Antes de rearmar, busca la causa en la cinta de alimentación (material atascado, rodillo trabado)."
+    medicionClave: "F5:95 a N = 120 V; F5:96 a N = 0 V; F2:96 a N = 120 V"
+  - id: D06
+    nivel: avanzado
+    tipo: contacto-soldado
+    objetivo: "K2:23-24"
+    sintoma: "Con la cinta de alimentación -M2 parada, Paro M1 (-S1) no detiene la cinta de descarga: solo se para con la emergencia."
+    explicacion: "El contacto 23-24 de -K2, que puentea a -S1 mientras -M2 funciona, quedó soldado. Por eso -S1 nunca corta la vía de -K1. La emergencia y el térmico -F2 siguen actuando porque están antes del puente. Con un contacto soldado no se confía en el paro: se para con la emergencia, se abre -Q1, se bloquea y se cambia el bloque auxiliar."
+    medicionClave: "Con -K2 desenergizado y -S1 pulsado: K2:23 a N = 120 V; K2:24 a N = 120 V"
+  - id: D07
+    nivel: avanzado
+    tipo: error-de-cableado
+    objetivo: "K1:23-24"
+    sintoma: "Con las dos cintas en marcha, una sobrecarga de -M1 hace disparar a -F2 y se para la cinta de descarga, pero -M2 sigue echando material sobre ella."
+    explicacion: "Error de cableado: el 23-24 de -K1 quedó en serie solo con -S4, dentro de la rama de marcha, y no después de la retención 13-14 de -K2. Impide arrancar -M2 con -M1 parada, pero una vez retenida, -K2 ya no depende de -K1. El permiso va en serie con toda la vía de -K2, después del paralelo."
+    medicionClave: "Con -F2 disparado y -K2 todavía energizado: K1:24 a N = 120 V aunque -K1 está desenergizado"
+    cableado: |
+      titulo: Arranque secuencial con el permiso de -K1 mal cableado
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      S0 = pulsador-emergencia "Emergencia"
+      F2 = rele-termico
+      F5 = rele-termico
+      S1 = pulsador "Paro M1"
+      S2 = pulsador "Marcha M1"
+      S3 = pulsador "Paro M2"
+      S4 = pulsador "Marcha M2"
+      K1 = contactor "Cinta de descarga"
+      K2 = contactor "Cinta de alimentación"
+      H1 = lampara verde "M1 en marcha"
+      H3 = lampara verde "M2 en marcha"
+      H2 = lampara ambar "Falla"
+      via: S0[11-12] {2} F2[95-96] {3} ( S1[11-12] | K2[23-24] ) {4} ( S2[13-14] | K1[13-14] ) {5} K1
+      via: {2} F5[95-96] {6} S3[11-12] {7} ( S4[13-14] {8} K1[23-24] | K2[13-14] ) {9} K2
+      via: K1[43-44] H1
+      via: K2[43-44] H3
+      via: ( F2[97-98] | F5[97-98] ) H2
+      potencia: directo Q1 K1 F2 M1
+  - id: D08
+    nivel: avanzado
+    tipo: error-de-cableado
+    objetivo: "K2:23-24"
+    sintoma: "Con las dos cintas en marcha, una sobrecarga de -M1 hace disparar a -F2 y enciende -H2, pero -M1 sigue girando."
+    explicacion: "Error de cableado: el puente 23-24 de -K2 quedó en paralelo con -F2 y -S1 juntos, no solo con -S1. Mientras -M2 funciona, el 95-96 del térmico de -M1 queda puenteado y el motor sigue con la sobrecarga hasta dañarse. El puente del paro en orden inverso va solo en paralelo con -S1: las protecciones y la emergencia nunca se puentean."
+    medicionClave: "Con -F2 disparado: F2:95 a N = 120 V y F2:96 a N = 120 V (el puente de -K2 alimenta el borne 96)"
+    cableado: |
+      titulo: Arranque secuencial con el puente de -K2 mal cableado
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      S0 = pulsador-emergencia "Emergencia"
+      F2 = rele-termico
+      F5 = rele-termico
+      S1 = pulsador "Paro M1"
+      S2 = pulsador "Marcha M1"
+      S3 = pulsador "Paro M2"
+      S4 = pulsador "Marcha M2"
+      K1 = contactor "Cinta de descarga"
+      K2 = contactor "Cinta de alimentación"
+      H1 = lampara verde "M1 en marcha"
+      H3 = lampara verde "M2 en marcha"
+      H2 = lampara ambar "Falla"
+      via: S0[11-12] {2} ( F2[95-96] {3} S1[11-12] | K2[23-24] ) {4} ( S2[13-14] | K1[13-14] ) {5} K1
+      via: {2} F5[95-96] {6} S3[11-12] {7} ( S4[13-14] | K2[13-14] ) {8} K1[23-24] {9} K2
+      via: K1[43-44] H1
+      via: K2[43-44] H3
+      via: ( F2[97-98] | F5[97-98] ) H2
+      potencia: directo Q1 K1 F2 M1
+escenarios:
+  - id: orden-de-arranque
+    titulo: "Arranque en orden: primero la cinta de descarga"
+    pasos:
+      - accion: "pulsar y soltar S4"
+        espera: { K2: false, H3: false }
+        texto: "Con -M1 parada, Marcha M2 no hace nada: el 23-24 de -K1 está abierto."
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, H1: true, motor: marcha }
+        texto: "-K1 entra y se retiene con su 13-14; -H1 enciende."
+      - accion: "esperar 2s"
+        espera: { motor: marcha, "K1:23-24": true }
+        texto: "El 23-24 de -K1 ya está cerrado: -M2 tiene permiso."
+      - accion: "pulsar y soltar S4"
+        espera: { K2: true, H3: true, K1: true }
+        texto: "Ahora sí: -K2 entra y se retiene con su 13-14."
+  - id: paro-orden-inverso
+    titulo: "Paro en orden inverso"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true }
+      - accion: "pulsar y soltar S4"
+        espera: { K2: true }
+      - accion: "pulsar y soltar S1"
+        espera: { K1: true, K2: true, motor: marcha }
+        texto: "-S1 no para a -M1: el 23-24 de -K2 lo puentea mientras la cinta de alimentación funciona."
+      - accion: "pulsar y soltar S3"
+        espera: { K2: false, H3: false, K1: true }
+        texto: "Primero se para la cinta de alimentación; la de descarga sigue y se vacía."
+      - accion: "esperar 3s"
+        espera: { motor: marcha }
+      - accion: "pulsar y soltar S1"
+        espera: { K1: false, H1: false, motor: parado }
+        texto: "Con -K2 abierto, -S1 ya corta la vía de -K1."
+  - id: emergencia
+    titulo: "La emergencia para toda la línea"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true }
+      - accion: "pulsar y soltar S4"
+        espera: { K2: true }
+      - accion: "enclavar S0"
+        espera: { K1: false, K2: false, H1: false, H3: false }
+        texto: "La seta corta antes de cualquier puente: caen las dos bobinas a la vez."
+      - accion: "pulsar y soltar S2"
+        espera: { K1: false }
+        texto: "Con la seta enclavada no arranca nada."
+      - accion: "desenclavar S0"
+        espera: { K1: false, K2: false }
+        texto: "Al liberar la seta no arranca nada solo: hay que dar marcha otra vez, en orden."
+  - id: termico-m1
+    titulo: "Sobrecarga de la cinta de descarga: se para la línea"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true }
+      - accion: "pulsar y soltar S4"
+        espera: { K2: true }
+      - accion: "sobrecarga"
+        espera: { F2: normal, motor: marcha }
+        texto: "-M1 trabaja con más carga de la que puede: -F2 se calienta."
+      - accion: "esperar 3s"
+        espera: { F2: normal, K1: true, K2: true }
+      - accion: "esperar 1,5 s"
+        espera: { F2: disparado, K1: false, K2: false, H2: true, motor: parado }
+        texto: "-F2 abre la vía de -K1; al caer -K1 se abre su 23-24 y cae también -K2."
+      - accion: "fin-sobrecarga"
+        espera: { F2: disparado }
+        texto: "Quita la causa de la sobrecarga antes de rearmar."
+      - accion: "esperar 5,5 s"
+        espera: { F2: rearmable }
+      - accion: "rearmar F2"
+        espera: { F2: normal, H2: false, K1: false, K2: false }
+        texto: "Después del rearme no arranca nada solo."
+  - id: termico-m2
+    titulo: "Disparo del térmico de la cinta de alimentación"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true }
+      - accion: "pulsar y soltar S4"
+        espera: { K2: true }
+      - accion: "falla F5 termico-disparado"
+        espera: { K2: false, H3: false, K1: true, H2: true }
+        texto: "Dispara -F5: cae solo -K2 y la cinta de descarga sigue vaciándose."
+      - accion: "pulsar y soltar S1"
+        espera: { K1: false, motor: parado }
+        texto: "Con -K2 abierto, el paro de -M1 ya funciona."
+      - accion: "reparar F5"
+        espera: { F5: normal, H2: false }
+  - id: perdida-l3
+    titulo: "Pérdida de L3 con la línea en marcha"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true }
+      - accion: "pulsar y soltar S4"
+        espera: { K2: true }
+      - accion: "perder L3"
+        espera: { K1: true, K2: true, motor: dos-fases }
+        texto: "El mando sigue vivo (L1-N), pero los motores quedan en dos fases."
+      - accion: "esperar 3,5 s"
+        espera: { F2: disparado, K1: false, K2: false, H2: true, motor: parado }
+        texto: "La corriente alta hace disparar el térmico y la línea se para."
+      - accion: "restaurar L3"
+        espera: { K1: false, K2: false }
+  - id: corte-de-red
+    titulo: "Corte de red: la línea no arranca sola"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true }
+      - accion: "pulsar y soltar S4"
+        espera: { K2: true }
+      - accion: "corte"
+        espera: { K1: false, K2: false, H1: false, H3: false }
+        texto: "Sin tensión caen las dos bobinas y se abren las retenciones."
+      - accion: "retorno"
+        espera: { K1: false, K2: false, motor: parado }
+        texto: "Vuelve la red, pero no arranca nada: es un mando de 3 hilos."
+retos:
+  - id: r1
+    titulo: "¿Quién arranca primero?"
+    enunciado: "Con todo parado, pulsa Marcha M2 (-S4). ¿Por qué no arranca la cinta de alimentación? Señala en el esquema el contacto que lo impide y explica qué pasaría con el material si -M2 pudiera arrancar primero."
+  - id: r2
+    titulo: "El paro que no para"
+    enunciado: "Con las dos cintas en marcha, pulsa Paro M1 (-S1). ¿Por qué -M1 sigue girando? Para la línea en el orden correcto y explica qué contacto de -K2 puentea a -S1."
+  - id: r3
+    titulo: "Sobrecarga en una cinta o en la otra"
+    enunciado: "Con la línea en marcha, aplica la sobrecarga a -M1 y espera el disparo. Rearma, arranca otra vez y aplica la sobrecarga a -M2. ¿Qué se para en cada caso y por qué la línea reacciona distinto?"
+  - id: r4
+    titulo: "Lo que nunca se puentea"
+    enunciado: "Con las dos cintas en marcha, acciona la emergencia -S0. ¿Por qué el puente 23-24 de -K2 no impide este paro? ¿Qué pasaría si ese puente abarcara también al 95-96 de -F2?"
+  - id: r5
+    titulo: "Paro temporizado"
+    enunciado: "Elige el circuito «Paro temporizado de la línea», arranca las dos cintas y pulsa Paro de la línea (-S1). Con el registro de eventos, mide cuánto tarda en pararse -M1 y explica qué hacen -K4 y -K3."
+  - id: r6
+    titulo: "Emergencia durante el vaciado"
+    enunciado: "En el circuito con paro temporizado, pulsa Paro de la línea y, mientras -K3 cuenta, acciona la emergencia. ¿Espera la emergencia a que termine el vaciado? ¿Por qué?"
+estado: generado
 ---
+
+## Cómo usar
+
+El simulador representa dos cintas transportadoras de una planta de agregados o de alimentos balanceados: la cinta de alimentación -M2 descarga sobre la cinta de descarga -M1, que lleva el material a la tolva. Todo arranca en reposo: red presente, -Q1 y -Q2 cerrados, motores detenidos y lámparas apagadas.
+
+Los pulsadores son momentáneos, como en el tablero: mantenlos con el dedo, el ratón o la barra espaciadora. La seta de emergencia -S0 queda enclavada hasta que la liberas. En la vista **Potencial** se colorea todo lo que está unido a L1 a través de elementos cerrados; en la vista **Corriente**, solo el camino completo de L1 a N.
+
+Con los controles de **Red y carga** aplicas una sobrecarga a cada cinta por separado, cortas la red o pierdes una fase; en **Protecciones** abres -Q2, el interruptor del ramal de -M2, y rearmas los térmicos. La línea de estado y el registro de eventos describen cada cambio con su tiempo; la **cámara lenta** estira el tiempo diez veces.
+
+Los tiempos son de un modelo didáctico y aproximado: cada térmico dispara a los 4 s de sobrecarga y el vaciado de la variante temporizada dura 6 s.
+
+## Modos de práctica
+
+- **Libre:** eliges el circuito: el principal, con paro en orden inverso, o la variante con paro temporizado de la línea.
+- **Guiado:** sigues una práctica paso a paso; el paso se marca cuando el circuito responde como debe.
+- **Diagnóstico:** el simulador esconde una avería y te da el síntoma. El esquema no muestra la tensión: mide con el voltímetro entre cada borne y N. Para medir resistencia, primero abre -Q1, coloca el candado y verifica que no hay tensión.
+
+## Qué aprenderás
+
+- Por qué el contacto 23-24 de -K1 en serie con la bobina de -K2 impide arrancar -M2 si -M1 no está en marcha.
+- Por qué ese permiso va después de la retención de -K2: si -M1 se para por cualquier causa, -M2 se para con ella.
+- Cómo el 23-24 de -K2 en paralelo con -S1 obliga a parar en orden inverso, y por qué nunca debe puentear la emergencia ni un térmico.
+- Cómo un relé auxiliar y un temporizador a la conexión vacían la cinta antes de pararla.
+- Que la lámpara -H3 indica que -K2 cerró, no que -M2 gire: abre -Q2 y compruébalo.
+
+<Nota tipo="en-campo">
+En una línea real de cintas, cada motor lleva su protección y su paro local con enclavamiento; el arranque en orden contrario al flujo del material evita derrames y atascos en los puntos de transferencia.
+</Nota>
+
+## Retos
+
+Los seis retos de la columna lateral recorren la secuencia, los térmicos, la emergencia y el vaciado. Antes de pulsar, escribe qué esperas que pase; después compruébalo con la línea de estado y el registro.
+
+<Seguridad nivel="advertencia" titulo="Esto es un modelo">
+El simulador ayuda a entender el circuito, pero no reemplaza la práctica supervisada. En una línea real, toda medición con tensión la hace solo personal calificado, con equipo de protección y procedimiento; para iniciarte conviene un mando de 24 V.
+</Seguridad>
+
+## El esquema en papel
+
+Imprime la ficha de esquemas básicos de mando y repasa con el lápiz la vía de -K1 y la de -K2 mientras usas el simulador.
+
+<FichaDescarga id="f11-esquemas-basicos-de-mando" />

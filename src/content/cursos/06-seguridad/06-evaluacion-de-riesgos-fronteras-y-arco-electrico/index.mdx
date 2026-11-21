@@ -1,6 +1,215 @@
 ---
 codigo: M6-L06
-titulo: "Evaluación de riesgos eléctricos: fronteras de aproximación y arco eléctrico"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Evaluación de riesgos: fronteras y arco eléctrico"
+descripcion: "Evalúa el riesgo de choque y de arco antes de acercarte a un equipo energizado: fronteras de aproximación, energía incidente, etiqueta de arco y permiso de trabajo."
+nivel: intermedio
+duracionMin: 40
+lecturaMin: 14
+objetivos:
+  - "Determinar las fronteras de aproximación limitada y restringida de un equipo según su tensión nominal."
+  - "Distinguir a la persona calificada de la no calificada y decir quién puede cruzar cada frontera."
+  - "Leer una etiqueta de arco: tensión, frontera, energía incidente y distancia de trabajo."
+  - "Comparar el método de la energía incidente con el de las categorías de EPP."
+  - "Recorrer el árbol de decisión del trabajo energizado y reconocer qué exige el permiso."
+terminosClave:
+  - { slug: frontera-de-aproximacion-limitada, definicion: "Distancia a las partes vivas expuestas dentro de la cual solo puede entrar una persona calificada o quien ella acompañe." }
+  - { slug: frontera-de-aproximacion-restringida, definicion: "Distancia más cercana a las partes vivas: allí solo entra una persona calificada, con plan, EPP y herramientas aisladas." }
+  - { slug: persona-calificada, definicion: "Quien demostró habilidades y conocimientos sobre el equipo y recibió formación en seguridad para identificar peligros y reducir el riesgo." }
+  - { slug: energia-incidente, definicion: "Energía térmica que llega a una superficie a una distancia de trabajo dada durante un arco; se expresa en cal/cm²." }
+  - { slug: frontera-de-relampago-de-arco, definicion: "Distancia a la que una persona sin protección recibiría la energía incidente que inicia una quemadura de segundo grado." }
+  - { slug: permiso-de-trabajo-energizado, definicion: "Documento firmado que autoriza un trabajo con partes vivas y recoge justificación, riesgos, fronteras y EPP." }
+prerrequisitos: [M6-L01, M6-L03]
+repasoDe: [M6-L01, M6-L03, M6-L05]
+herramientas: []
+practicas: []
+fichas: []
+normas: ["NFPA 70E (2024), Sección 130", "NT-04-2023", "CEN, Sección 110.16"]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-21
 ---
+
+## ¿Por qué importa?
+
+Un supervisor de una planta en Anzoátegui pide «solo abrir el tablero y medir» antes de la guardia de la noche. Nadie revisa la etiqueta del equipo, nadie marca distancias. Entre el primer acercamiento y el último hay una pregunta que casi nunca se hace: ¿qué pasa si algo falla mientras estoy aquí? Evaluar el riesgo es contestarla antes, por escrito y con números.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿En qué se diferencian el choque eléctrico y el relámpago de arco?">El choque ocurre cuando la corriente pasa por tu cuerpo. El relámpago de arco es una descarga entre conductores que libera calor, luz y presión sin que la corriente te atraviese (M6-L01).</Comprueba>
+
+<Comprueba pregunta="¿Qué deberías haber intentado antes de aceptar un trabajo con tensión?">Dejar el equipo sin tensión, bloqueado y verificado con las cinco reglas de oro (M6-L03). Solo si eso no es posible se evalúa trabajar energizado.</Comprueba>
+
+## Choque eléctrico: quién entra y hasta dónde
+
+La evaluación de riesgo de choque, en NFPA 70E, está en la Sección 130.4. Responde tres preguntas: qué tensión hay, qué fronteras de aproximación corresponden y qué protección exige cada una. Es una referencia internacional usada en la industria venezolana, no una ley del país.
+
+<Revision id="m6-l06-r01" tipo="normativa" severidad="media" ref="NFPA 70E (2024), 130.4" confianza="media" estado="pendiente" motivo="Resumen del alcance de la evaluación de riesgo de choque; confirmar numeración y redacción en la edición vigente.">
+La evaluación de riesgo de choque determina la tensión a la que estará expuesta la persona, las fronteras de aproximación y la protección contra choque necesaria.
+</Revision>
+
+Hay dos fronteras que miden distancia a las partes vivas expuestas, y las dos dependen de la tensión nominal entre fases. La **frontera de aproximación limitada** marca el límite exterior: más allá, nadie corre riesgo de choque por cercanía. La **frontera de aproximación restringida** es la más cercana: allí un movimiento involuntario puede significar contacto.
+
+<Revision id="m6-l06-r02" tipo="seguridad" severidad="media" ref="NFPA 70E (2024), 130.4" confianza="media" estado="pendiente" motivo="Reglas de acceso por frontera resumidas; confirmar con el texto de 130.4 y la definición de persona calificada del Art. 100.">
+Dentro de la frontera limitada, una persona no calificada solo puede estar acompañada por una persona calificada. Dentro de la restringida, solo entra una persona calificada, con un plan de trabajo, protección contra choque y herramientas aisladas.
+</Revision>
+
+Una **persona calificada** no es quien «sabe mucho»: es quien demostró habilidades y conocimientos sobre ese equipo y recibió formación para identificar los peligros y reducir el riesgo. Si no puedes demostrarlo para ese tablero, para el trabajo eres una persona no calificada. La calificación es por tarea y por equipo, no un título para toda la vida.
+
+<Revision id="m6-l06-r03" tipo="normativa" severidad="media" ref="NFPA 70E (2024), Art. 100, persona calificada" confianza="media" estado="pendiente" motivo="Definición parafraseada; confirmar contra el Artículo 100.">
+La calificación la da la demostración de habilidades y la formación en seguridad, y la reconoce quien dirige el trabajo.
+</Revision>
+
+La figura muestra los anillos. Fíjate en el de relámpago de arco: se calcula aparte, en el estudio de arco, y puede ser menor o mayor que los de choque.
+
+<Figura src="./img/m6-l06-f01.svg" alt="Vista en planta de anillos concéntricos alrededor de partes vivas expuestas: restringida en el centro, limitada alrededor y, en trazo discontinuo, la frontera de relámpago de arco calculada aparte." pie="Fronteras concéntricas. La de arco no sigue a las de choque: su tamaño sale del estudio del equipo." />
+
+Los valores de la tabla de NFPA 70E dependen de la tensión nominal entre fases. Cuando el sistema monofásico supera 250 V, la tabla indica elegir el rango según la tensión máxima de fase a tierra multiplicada por 1,732.
+
+<Revision id="m6-l06-r04" tipo="tabla" severidad="alta" ref="NFPA 70E (2024), Tabla 130.4(E)(a)" confianza="media" estado="pendiente" motivo="Valores transcritos de reproducciones secundarias; la tabla del sitio aún no está verificada contra la edición impresa.">
+En un tablero de 208Y/120 V o de 480Y/277 V (rango <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="151 V–750 V" columna="rango_tension" />) la frontera limitada de una parte fija expuesta es de <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="151 V–750 V" columna="limitada_fija_m" /> m y la restringida, de <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="151 V–750 V" columna="restringida_m" /> m. En una celda de 13,8 kV (rango <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="5.1 kV–15 kV" columna="rango_tension" />) son <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="5.1 kV–15 kV" columna="limitada_fija_m" /> m y <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="5.1 kV–15 kV" columna="restringida_m" /> m.
+</Revision>
+
+<Nota tipo="dato">
+La edición 2024 aclara que la frontera restringida de la tabla supone una altitud de hasta 900 m. En los Andes venezolanos hay instalaciones por encima de esa cota: pregunta al responsable de seguridad si hay que ajustarla.
+</Nota>
+
+<Comprueba pregunta="Un ayudante sin calificación debe entregarte una herramienta en un tablero abierto. ¿Qué condición debe cumplirse para que se acerque dentro de la frontera limitada?">Que lo acompañe una persona calificada. Dentro de la restringida no puede entrar bajo ninguna circunstancia.</Comprueba>
+
+## Relámpago de arco: energía, frontera y etiqueta
+
+El choque depende de dónde pones el cuerpo. El arco ocurre aunque no toques nada: una herramienta que cae, un conductor flojo o un aislamiento deteriorado bastan. Lo que importa es cuánta energía te alcanza y durante cuánto tiempo.
+
+La evaluación de riesgo de arco está en la Sección 130.5. Primero decide si existe peligro de arco; si existe, determina la frontera de relámpago de arco, la energía incidente a la distancia de trabajo y el EPP.
+
+<Revision id="m6-l06-r05" tipo="normativa" severidad="media" ref="NFPA 70E (2024), 130.5" confianza="media" estado="pendiente" motivo="Resumen de la evaluación de riesgo de arco; confirmar numeración y redacción en la edición vigente.">
+La evaluación de riesgo de arco determina si hay peligro de arco y, si lo hay, la frontera de relámpago de arco, la energía incidente a la distancia de trabajo y el EPP necesario.
+</Revision>
+
+La **energía incidente** se mide en cal/cm² y depende de la corriente de cortocircuito disponible, de la distancia y, sobre todo, del tiempo que tarda la protección en abrir. Una protección lenta multiplica la energía. Por eso el estudio no es solo del tablero: depende también de los interruptores aguas arriba.
+
+La **frontera de relámpago de arco** es la distancia a la que una persona sin protección recibiría 1,2 cal/cm², la energía que inicia una quemadura de segundo grado.
+
+<Revision id="m6-l06-r06" tipo="normativa" severidad="media" ref="NFPA 70E (2024), Art. 100 y 130.5" confianza="media" estado="pendiente" motivo="Valor umbral de 1,2 cal/cm² (5 J/cm²) tomado de la definición de frontera de relámpago de arco; confirmar.">
+Dentro de esa frontera necesitas EPP de arco; fuera de ella, la energía es menor que 1,2 cal/cm².
+</Revision>
+
+Hay dos métodos para escoger la protección. En el de **energía incidente** un estudio calcula el valor del equipo y eliges ropa con clasificación de arco igual o mayor. En el de **categorías de EPP** buscas el equipo en las tablas de NFPA 70E y obtienes una categoría de 1 a 4. Esas tablas solo valen si el equipo cumple sus límites de corriente de cortocircuito y de tiempo de despeje; fuera de ellos hace falta el estudio.
+
+<Revision id="m6-l06-r07" tipo="normativa" severidad="media" ref="NFPA 70E (2024), 130.5(G) y 130.7(C)(15)" confianza="media" estado="pendiente" motivo="Condiciones de uso de ambos métodos y regla de no combinarlos en un mismo equipo; confirmar.">
+Para un mismo equipo no se mezclan los dos métodos: o usas el estudio de energía incidente o usas las categorías.
+</Revision>
+
+El CEN pide marcar los equipos de potencia donde se trabaja energizado para advertir del riesgo de arco (Sección 110.16, numeración por verificar); la etiqueta del estudio va más allá y resume sus resultados. Debe indicar al menos la tensión nominal, la frontera de relámpago de arco y, o bien la energía incidente con su distancia de trabajo, o bien la categoría de EPP. Si el estudio es viejo o el equipo cambió, la etiqueta puede mentir: se revisa con una periodicidad que no pasa de cinco años.
+
+<Revision id="m6-l06-r08" tipo="normativa" severidad="media" ref="NFPA 70E (2024), 130.5(H)" confianza="media" estado="pendiente" motivo="Contenido mínimo de la etiqueta y plazo de revisión de cinco años; confirmar en la edición vigente.">
+La etiqueta debe incluir la tensión nominal, la frontera de relámpago de arco y la energía incidente con la distancia de trabajo o la categoría de EPP.
+</Revision>
+
+<Figura src="./img/m6-l06-f02.svg" alt="Etiqueta de relámpago de arco de ejemplo con cinco campos señalados de la A a la E: tensión, frontera, energía incidente, distancia de trabajo y fecha del estudio." pie="Etiqueta de ejemplo, con datos inventados para practicar la lectura. Cada letra remite a una pregunta que debes poder contestar." />
+
+Las categorías de EPP dan la clasificación de arco mínima de la ropa. Compara con lo que viste en la lección anterior.
+
+<Revision id="m6-l06-r09" tipo="tabla" severidad="alta" ref="NFPA 70E (2024), Tabla 130.7(C)(15)(c)" confianza="media" estado="pendiente" motivo="Valores transcritos de informes del comité técnico; la tabla del sitio aún no está verificada contra la edición impresa.">
+Las clasificaciones de arco mínimas son: categoría 1, <ValorTabla tabla="nfpa-70e-2024-categorias-epp" fila="1" columna="arco_minimo_cal_cm2" /> cal/cm²; categoría 2, <ValorTabla tabla="nfpa-70e-2024-categorias-epp" fila="2" columna="arco_minimo_cal_cm2" /> cal/cm²; categoría 3, <ValorTabla tabla="nfpa-70e-2024-categorias-epp" fila="3" columna="arco_minimo_cal_cm2" /> cal/cm²; categoría 4, <ValorTabla tabla="nfpa-70e-2024-categorias-epp" fila="4" columna="arco_minimo_cal_cm2" /> cal/cm².
+</Revision>
+
+<Comprueba pregunta="La etiqueta indica 3,0 cal/cm² a 455 mm y frontera de arco de 1,2 m. Estás a 1 m del equipo. ¿Puedes prescindir de la protección de arco?">No. Estás dentro de la frontera de 1,2 m, así que la energía que recibes aún supera 1,2 cal/cm². Además, el valor de 3,0 cal/cm² solo vale a la distancia de trabajo de 455 mm. Compara siempre con la frontera de arco.</Comprueba>
+
+## El trabajo energizado: justificación y permiso
+
+Trabajar con tensión no es una opción de comodidad. NFPA 70E parte de que las partes vivas se llevan a una condición eléctricamente segura antes de que alguien trabaje cerca. La excepción exige justificación.
+
+<Revision id="m6-l06-r10" tipo="normativa" severidad="media" ref="NFPA 70E (2024), 130.2(A)" confianza="media" estado="pendiente" motivo="Justificaciones admitidas para trabajo energizado; confirmar redacción exacta.">
+Solo se justifica el trabajo energizado si desenergizar crea un riesgo mayor, si es inviable por el diseño o las limitaciones de operación, o si la tensión es menor que 50 V. El costo o la prisa no cuentan.
+</Revision>
+
+<Seguridad nivel="peligro" titulo="Producción no es justificación">
+Frases como «solo será un momento» o «parar la línea cuesta mucho» no justifican trabajar energizado. Ante una orden así, detén la tarea y avisa al supervisor y al delegado de prevención. <Revision id="m6-l06-r15" tipo="legal" severidad="media" ref="LOPCYMAT" confianza="media" estado="pendiente" motivo="Derecho a negarse ante peligro inminente; confirmar artículo (M6-L02).">La ley venezolana reconoce el derecho a negarse a trabajar ante un peligro inminente (ver M6-L02).</Revision>
+</Seguridad>
+
+Cuando el trabajo está justificado, el **permiso de trabajo energizado** lo respalda por escrito. Recoge la justificación, la descripción de la tarea, las fronteras, la evaluación de choque y de arco, el EPP, los métodos de seguridad y la firma de quien autoriza.
+
+<Revision id="m6-l06-r11" tipo="normativa" severidad="media" ref="NFPA 70E (2024), 130.2(B)" confianza="baja" estado="pendiente" motivo="Condición exacta que obliga al permiso y sus excepciones (pruebas, localización de fallas y mediciones por persona calificada); confirmar contra el texto.">
+El permiso se exige para trabajar dentro de la frontera restringida o donde hay mayor riesgo de arco, con excepciones para la persona calificada que solo prueba, mide o localiza fallas con procedimientos y EPP adecuados.
+</Revision>
+
+<Revision id="m6-l06-r12" tipo="normativa" severidad="baja" ref="NFPA 70E, ciclo hacia la edición 2027" confianza="baja" estado="pendiente" motivo="Se tiene noticia de una propuesta sobre una segunda persona; no se verificó el texto. No presentar como requisito vigente.">
+Se discute para la edición 2027 una exigencia de segunda persona; hasta cotejar el texto, trátala como buena práctica y no como obligación.
+</Revision>
+
+<Figura src="./img/m6-l06-f03.svg" alt="Árbol de decisión del trabajo energizado: primero intentar dejar sin tensión; si no se puede, exigir justificación, evaluar choque y arco, y solo con permiso y análisis de riesgo firmados ejecutar con persona calificada." pie="Árbol de decisión. Cada «No» te lleva a detener la tarea o a trabajar sin tensión." />
+
+En la industria venezolana se habla de **análisis de riesgo del trabajo (ART)** y de **permiso de trabajo**. El ART se llena antes de la tarea, con quienes la ejecutan; el permiso autoriza el trabajo y lo cierra al terminar. Ambos documentos se apoyan en el Programa de Seguridad y Salud en el Trabajo que exige la NT-04-2023.
+
+<Revision id="m6-l06-r13" tipo="dato-local" severidad="baja" ref="Uso en la industria venezolana" confianza="baja" estado="pendiente" motivo="Nombres y formatos varían entre empresas; confirmar el uso con una empresa del sector.">
+Muchas empresas usan formatos propios con los nombres ART y permiso de trabajo; el nombre y el formato cambian, pero la idea es la misma.
+</Revision>
+
+<Comprueba pregunta="¿Quién debe aprobar el permiso: el electricista que hará el trabajo o alguien con autoridad sobre la instalación?">La gerencia o el responsable de la instalación, distinto de quien ejecuta. El que ejecuta lo lee, lo entiende y lo firma como conforme.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Leer la etiqueta de un tablero de 480 V" verificar={[{expr:'6.2*4.184', esperado:25.94}, {expr:'6.2/1.2', esperado:5.17}, {expr:'8-6.2', esperado:1.8}, {expr:'1.4-1.0', esperado:0.4}]}>
+  <Datos>Etiqueta: 480 V · frontera de arco 1,4 m · 6,2 cal/cm² a 455 mm. Frontera limitada de parte fija: 1,0 m (tabla).</Datos>
+  <Paso n="1" titulo="Pasa la energía a J/cm²">$6{,}2\ \text{cal/cm}^2 \times 4{,}184 = 25{,}9\ \text{J/cm}^2$ <Porque>1 cal equivale a 4,184 J.</Porque></Paso>
+  <Paso n="2" titulo="Compara con el umbral de quemadura">$\dfrac{6{,}2}{1{,}2} = 5{,}2$ <Porque>La energía es unas 5 veces la que inicia una quemadura de segundo grado.</Porque></Paso>
+  <Paso n="3" titulo="Elige la ropa">Necesitas una clasificación de arco igual o mayor que 6,2 cal/cm². Una prenda de 8 cal/cm² cumple, con margen de $8 - 6{,}2 = 1{,}8\ \text{cal/cm}^2$.</Paso>
+  <Paso n="4" titulo="Compara las fronteras">La frontera de arco (1,4 m) supera a la limitada (1,0 m) por $1{,}4 - 1{,}0 = 0{,}4\ \text{m}$: el anillo de arco manda y define dónde empieza el EPP de arco.</Paso>
+  <Resultado>25,9 J/cm²; unas 5,2 veces el umbral; ropa de al menos 6,2 cal/cm² (por ejemplo 8); EPP de arco desde 1,4 m</Resultado>
+  <Comprobacion>25,9 J/cm² ÷ 4,184 = 6,2 cal/cm² ✓</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Distancia al borde de la frontera restringida">
+  <Paso n="1" visible>Un tablero de 480 V tiene frontera restringida de 0,31 m. Un técnico calificado se detiene a 0,50 m de las barras.</Paso>
+  <Paso n="2" oculto respuesta="19" unidad="cm" tolerancia="0.5">¿Cuántos centímetros le faltan para llegar a la frontera restringida?</Paso>
+  <Paso n="3" oculto respuesta="33.5" unidad="J/cm²" tolerancia="0.1">El tablero tiene categoría de EPP 2 (8 cal/cm²). ¿A cuántos J/cm² equivale? Multiplica por 4,184.</Paso>
+  <Paso n="4" oculto pregunta="¿Basta una careta sola para esa categoría?">No. La categoría 2 exige capucha de traje de arco, o careta con clasificación de arco más pasamontañas con clasificación de arco.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+Muchos tableros antiguos de planta no tienen etiqueta de arco ni estudio. Sin estudio no hay energía incidente: solo queda el método de categorías si el equipo cumple sus límites, o abstenerse. En contratos con empresas grandes se pide ART y permiso firmados antes de entrar; en talleres pequeños se omiten, y ahí está el riesgo. La NT-04-2023 obliga a las empresas a identificar y evaluar los riesgos en su programa de seguridad.
+</EnVenezuela>
+
+<Revision id="m6-l06-r14" tipo="legal" severidad="media" ref="NT-04-2023" confianza="media" estado="pendiente" motivo="Relación general entre la norma técnica y la evaluación de riesgos; confirmar el apartado exacto.">
+La NT-04-2023 vincula el programa de seguridad y salud en el trabajo con la identificación y evaluación de los riesgos.
+</Revision>
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="Sin etiqueta no hay permiso para acercarte">
+Si un equipo no tiene etiqueta ni estudio, trátalo como de mayor riesgo y no abras ni operes con tensión. Solo personal calificado, con el procedimiento aprobado y el EPP adecuado, puede intervenir equipos energizados, y nunca como práctica habitual. Para el entrenamiento en rescate y primeros auxilios, acude a formación certificada, por ejemplo de la Cruz Roja Venezolana; en una emergencia llama al 911.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Creer que ser electricista ya te hace persona calificada** → la calificación es por equipo y tarea, y se demuestra.
+- **Medir las fronteras a ojo** → toma la tensión nominal y consulta la tabla; luego marca el piso o instala barreras.
+- **Leer la energía incidente sin la distancia de trabajo** → el valor solo vale a esa distancia.
+- **Mezclar categorías y energía incidente en un mismo equipo** → escoge un método y úsalo completo.
+- **Dar por buena una etiqueta antigua** → si el equipo cambió o pasó el plazo, el estudio ya no sirve.
+</ErroresComunes>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- La evaluación de choque define dos fronteras según la tensión; la restringida es solo para personas calificadas.
+- La evaluación de arco da la energía incidente a una distancia de trabajo y la frontera de relámpago de arco.
+- Se elige la protección por energía incidente o por categorías de EPP, sin mezclar métodos en un mismo equipo.
+- La etiqueta resume el estudio: léela completa y desconfía de las vencidas.
+- El trabajo energizado exige justificación, ART, permiso firmado y persona calificada; la prisa no lo justifica.
+</Resumen>
+
+## Normas y fuentes
+
+- NFPA 70E (2024), Artículo 130: Secciones 130.2, 130.4, 130.5 y 130.7. Referencia internacional usada en la industria venezolana, no ley venezolana.
+- NFPA 70E (2024), Tabla 130.4(E)(a) y Tabla 130.7(C)(15)(c), vía los datos transcritos del sitio (sin verificar).
+- CEN (FONDONORMA 200:2009), Sección 110.16: marcado de equipos con riesgo de arco (verificar numeración).
+- NT-04-2023: programa de seguridad y salud en el trabajo.
+- OSHA 29 CFR 1910.269, Tablas R-6 y R-7: distancias mínimas de aproximación (referencia internacional).

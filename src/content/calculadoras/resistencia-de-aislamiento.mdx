@@ -1,7 +1,80 @@
 ---
 codigo: C10
-titulo: "Resistencia de aislamiento"
-descripcion: "Próximamente."
+titulo: "Resistencia de aislamiento e índice de polarización"
+descripcion: "Corrige a 40 °C la lectura del megóhmetro, calcula el índice de polarización y compara ambos con los mínimos recomendados por IEEE 43 para motores."
 categoria: mantenimiento
-estado: borrador
+lecciones: [M2-L05]
+normas: ["IEEE 43-2013", "IEC 60085"]
+tablas: [ieee-43-aislamiento]
+advertencia: "Usa una tabla de IEEE 43-2013 transcrita de fuentes secundarias y aún sin verificar. La corrección a 40 °C es aproximada. Solo para máquinas rotativas de 750 W o más."
+estado: generado
 ---
+
+## Para qué sirve
+
+Con las lecturas del megóhmetro, esta calculadora corrige a 40 °C la resistencia de aislamiento de un motor o generador, calcula el índice de polarización (IP), los compara con los mínimos de IEEE 43-2013 y revisa la tensión de prueba. IEEE 43 es una referencia internacional usada en la industria venezolana; no forma parte del Código Eléctrico Nacional (CEN, FONDONORMA 200:2009).
+
+<Seguridad nivel="advertencia" titulo="La prueba aplica alta tensión continua">
+<Revision id="c10-r01" tipo="seguridad" severidad="alta" ref="IEEE 43-2013" confianza="media" estado="pendiente" motivo="Precauciones generales de la prueba de aislamiento; cotejar con IEEE 43-2013 y con el manual del instrumento.">
+Solo personal calificado, con la máquina desenergizada, bloqueada y etiquetada. Desconecta antes variadores, capacitores y toda electrónica. Al terminar, descarga el devanado a tierra el tiempo que indique el fabricante del instrumento.
+</Revision>
+</Seguridad>
+
+## Cómo usarla
+
+<Pasos>
+
+1. Escribe la tensión nominal del devanado y elige su clase térmica y su tipo.
+2. Anota la tensión de prueba aplicada y la temperatura del devanado.
+3. Escribe la lectura a 1 minuto y, si la tienes, la de 10 minutos, en MΩ o GΩ.
+
+</Pasos>
+
+«Cómo se calculó» cita la fila de la tabla en cada paso.
+
+## Cómo se calcula
+
+<Revision id="c10-r02" tipo="normativa" severidad="media" ref="IEEE 43-2013" confianza="media" estado="pendiente" motivo="Regla de IEEE 43-2000 tomada de las notas de la tabla ieee-43-aislamiento (fuentes secundarias). La edición 2013 da otros factores (su Tabla 2, no transcrita) para aislamientos termoestables.">
+La resistencia de aislamiento baja cuando el devanado se calienta, y los mínimos están referidos a 40 °C. Se usa la regla de IEEE 43-2000: la lectura se reduce a la mitad por cada 10 °C de aumento. La edición 2013 solo la conserva para aislamientos termoplásticos; en los de epoxi o poliéster es una aproximación.
+</Revision>
+
+<Formula nombre="Corrección a 40 °C e índice de polarización" variables={[{s:'T', d:'temperatura del devanado', u:'°C'}, {s:'K_T', d:'factor de corrección'}, {s:'IR_1', d:'lectura a 1 minuto', u:'MΩ'}, {s:'IR_{10}', d:'lectura a 10 minutos', u:'MΩ'}, {s:'R_{40}', d:'lectura a 1 minuto corregida a 40 °C', u:'MΩ'}, {s:'IP', d:'índice de polarización'}]}>
+
+$$
+K_T = 0{,}5^{(40 - T)/10} \qquad R_{40} = K_T \cdot IR_1 \qquad IP = \frac{IR_{10}}{IR_1}
+$$
+
+</Formula>
+
+El IP no se corrige: ambas lecturas están a la misma temperatura. Los mínimos son:
+
+- <Revision id="c10-r03" tipo="tabla" severidad="alta" ref="IEEE 43-2013, Tabla 4" confianza="media" estado="pendiente" motivo="Tabla ieee-43-aislamiento reconstruida de fuentes secundarias; los inducidos de c.c. cambian de fila entre las ediciones 2000 y 2013.">**$R_{40}$**: <ValorTabla tabla="ieee-43-aislamiento" fila="ir-aleatorio-bt" columna="valor" /> MΩ en devanados de alambre redondo y preformados de menos de 1 kV; <ValorTabla tabla="ieee-43-aislamiento" fila="ir-preformadas-ca" columna="valor" /> MΩ en bobinas preformadas de c.a. posteriores a 1970; <ValorTabla tabla="ieee-43-aislamiento" fila="ir-antes-1970" columna="valor" /> MΩ en los anteriores y en devanados de campo.</Revision>
+- <Revision id="c10-r04" tipo="tabla" severidad="alta" ref="IEEE 43-2013, Tabla 3" confianza="media" estado="pendiente" motivo="Tabla ieee-43-aislamiento reconstruida de fuentes secundarias; el rótulo literal de las clases en la edición 2013 no se confirmó.">**IP**: <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-a" columna="valor" /> en la clase 105 (A); <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-b" columna="valor" /> en la 130 (B); <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-f" columna="valor" /> en la 155 (F); <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-h" columna="valor" /> en la 180 (H).</Revision>
+- <Revision id="c10-r05" tipo="tabla" severidad="alta" ref="IEEE 43-2013, cláusula 12.2.2" confianza="media" estado="pendiente" motivo="Límite tomado de una nota de la tabla ieee-43-aislamiento (fuentes secundarias), no de una fila.">Si $R_{40}$ supera 5000 MΩ, el IP no se usa como criterio.</Revision>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Bomba de pozo en una finca de Portuguesa" verificar={[{expr:'0.5^((40-30)/10)', esperado:0.5}, {expr:'0.5*120', esperado:60}, {expr:'290/120', esperado:2.42}]}>
+  <Datos>Motor trifásico de 25 HP (18,6 kW) y 460 V, alambre redondo, clase 155 (F), parado desde anoche · prueba a 500 V c.c. con el devanado a 30 °C · $IR_1$ = 120 MΩ · $IR_{10}$ = 290 MΩ.</Datos>
+  <Paso n="1" titulo="Revisa la tensión de prueba">Con menos de 1000 V nominales se recomiendan <ValorTabla tabla="ieee-43-aislamiento" fila="tp-menor-1000" columna="valor" /> V c.c.: correcto.</Paso>
+  <Paso n="2" titulo="Corrige a 40 °C">$K_T = 0{,}5^{(40 - 30)/10} = 0{,}5$, así que $R_{40} = 0{,}5 \cdot 120 = 60\ \text{M}\Omega$. <Porque>Más caliente, el aislamiento conduce más: a 40 °C leerías la mitad.</Porque></Paso>
+  <Paso n="3" titulo="Compara con el mínimo">Alambre redondo: mínimo <ValorTabla tabla="ieee-43-aislamiento" fila="ir-aleatorio-bt" columna="valor" /> MΩ; 60 MΩ lo supera.</Paso>
+  <Paso n="4" titulo="Calcula el IP">$IP = 290 / 120 = 2{,}42$. El mínimo de la clase 155 (F) es <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-f" columna="valor" />.</Paso>
+  <Resultado>$R_{40}$ = 60 MΩ e IP = 2,42: cumple ambos mínimos.</Resultado>
+  <Comprobacion>Si $IR_{10}$ fuera menor que $IR_1$, el IP quedaría por debajo de 1: señal típica de humedad o suciedad.</Comprobacion>
+</EjemploResuelto>
+
+## Limitaciones
+
+- <Revision id="c10-r06" tipo="normativa" severidad="media" ref="IEEE 43-2013" confianza="media" estado="pendiente" motivo="Recomendaciones de la edición 2013 leídas en fuentes secundarias (notas de la tabla ieee-43-aislamiento).">Para seguir la tendencia de un motor, mide siempre a una temperatura parecida. No corrijas lecturas con el devanado por debajo del punto de rocío.</Revision>
+- <Revision id="c10-r07" tipo="normativa" severidad="media" ref="IEEE 43, cláusula 12.3" confianza="baja" estado="pendiente" motivo="Regla del doble o triple para pruebas por fase, leída en fuentes secundarias sobre la edición 2000.">Los mínimos valen para el devanado completo contra la carcasa. Si pruebas una fase sola, el mínimo es mayor.</Revision>
+- Solo para máquinas rotativas de 750 W o más; no evalúa cables, transformadores ni la relación de absorción dieléctrica (DAR).
+- Cumplir no garantiza un aislamiento sano: compara con las pruebas anteriores.
+
+**Herramienta educativa; no reemplaza el diseño profesional ni la consulta del CEN.**
+
+## Referencias
+
+- IEEE 43-2013, Tablas 1, 3 y 4 <Norma ref="IEEE 43-2013" />.
+- IEC 60085, clases térmicas del aislamiento.
+- Lección M2-L05 y práctica P03.

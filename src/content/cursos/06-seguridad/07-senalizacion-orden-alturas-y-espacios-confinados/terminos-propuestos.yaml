@@ -1,0 +1,33 @@
+# Términos que usa M6-L07 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: vigia-de-espacio-confinado
+    termino: "vigía de espacio confinado"
+    ingles: "attendant"
+    categoria: seguridad
+    definicion: "Persona que permanece fuera del espacio confinado, vigila a quien entra, mantiene la comunicación y pide ayuda; nunca entra a rescatar."
+    sinonimos: ["vigía", "acompañante de entrada"]
+    relacionados: [espacio-confinado, permiso-de-trabajo]
+    leccion: M6-L07
+  - slug: permiso-de-entrada
+    termino: "permiso de entrada"
+    ingles: "entry permit"
+    categoria: seguridad
+    definicion: "Documento escrito que autoriza entrar a un espacio confinado y registra sus peligros, mediciones, aislamientos, ventilación, EPP, comunicación y plan de rescate."
+    relacionados: [espacio-confinado, permiso-de-trabajo, bloqueo-y-etiquetado]
+    leccion: M6-L07
+  - slug: limite-inferior-de-explosividad
+    termino: "límite inferior de explosividad"
+    ingles: "lower explosive limit"
+    categoria: seguridad
+    definicion: "Concentración mínima de un gas o vapor inflamable en el aire por debajo de la cual no se produce la combustión; se mide como porcentaje y se abrevia LIE."
+    sinonimos: ["LIE"]
+    relacionados: [espacio-confinado]
+    leccion: M6-L07
+  - slug: distancia-libre-de-caida
+    termino: "distancia libre de caída"
+    ingles: "fall clearance"
+    categoria: seguridad
+    definicion: "Espacio libre necesario bajo los pies de quien trabaja en altura para que el sistema de detención de caídas lo frene antes de chocar con el piso o un obstáculo."
+    relacionados: [arnes-de-seguridad, punto-de-anclaje, trabajo-en-altura]
+    leccion: M6-L07

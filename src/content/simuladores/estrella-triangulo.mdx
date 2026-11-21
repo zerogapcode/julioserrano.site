@@ -1,9 +1,230 @@
 ---
 codigo: SIM-04
-titulo: "Estrella triangulo"
-descripcion: "Próximamente."
+titulo: "Arranque estrella–triángulo"
+descripcion: "Sigue la secuencia estrella, conmutación y triángulo, ajusta el temporizador y el relé térmico, cambia la carga y mira la corriente que pide el motor en cada paso."
 nivel: intermedio
 modulo: control
-motor: ladder
-estado: borrador
+lecciones: [M5-L06, M5-L02, M5-L03, M4-L04, M4-L03]
+motor: personalizado
+componente: estrella-triangulo
+modos: [libre, guiado, diagnostico]
+# Mando del simulador (el mismo DSL de los esquemas). La potencia la dibuja el componente con -F2 en
+# los devanados (-K3 se deriva aguas arriba de -F2) para que el ajuste correcto sea In/√3.
+circuito: |
+  titulo: Arranque estrella-triángulo
+  alimentacion: 120 V CA, F3
+  F3 = fusible
+  F2 = rele-termico
+  S1 = pulsador "Paro"
+  S2 = pulsador "Marcha"
+  K1 = contactor "Línea"
+  K2 = contactor "Estrella"
+  K3 = contactor "Triángulo"
+  K4 = temporizador-on
+  H1 = lampara verde "Marcha"
+  H3 = lampara blanco "Estrella"
+  H2 = lampara ambar "Falla"
+  retardo: K4 6s
+  via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K4
+  via: {4} K4[15-16] K3[21-22] K2
+  via: {4} ( K2[13-14] | K1[43-44] ) K1
+  via: {4} K4[15-18] K2[21-22] K3
+  via: K2[43-44] H3
+  via: K3[43-44] H1
+  via: F2[97-98] H2
+  potencia: estrella-triangulo Q1 K1 K2 K3 F2 M1
+fallas:
+  - id: E01
+    nivel: basico
+    tipo: bobina-abierta
+    objetivo: K4
+    sintoma: "El motor arranca suave, pero nunca pasa a triángulo: la lámpara blanca -H3 (estrella) sigue encendida y la verde -H1 no enciende."
+    explicacion: "La bobina del temporizador -K4 está abierta: le llega tensión, pero no cuenta. Su 15-16 sigue cerrado y mantiene la estrella -K2; su 15-18 nunca cierra, así que -K3 no recibe la orden. El motor se queda en estrella con un tercio del par; con carga pesada se calienta y -F2 termina disparando."
+    medicionClave: "Con el motor en estrella: K4:A1 a N = 120 V y K4:A2 a N = 0 V; bajo bloqueo, K4:A1 a K4:A2 = OL"
+  - id: E02
+    nivel: basico
+    tipo: contacto-abierto
+    objetivo: "K1:13-14"
+    sintoma: "El motor arranca en estrella solo mientras mantienes pulsado Marcha; al soltarlo se apaga todo."
+    explicacion: "El contacto de retención 13-14 de -K1 no cierra. Todo lo que cuelga del conductor 4 (-K4, -K2, -K1 y -K3) se alimenta a través de -S2 o de esa retención; al soltar -S2 se queda sin camino y cae."
+    medicionClave: "Bajo bloqueo, con el portacontactos de -K1 hundido a mano: K1:13 a K1:14 = OL (sano marcaría casi 0 Ω)"
+  - id: E03
+    nivel: intermedio
+    tipo: contacto-abierto
+    objetivo: "K2:13-14"
+    sintoma: "Mientras mantienes Marcha solo entra el contactor de estrella (lámpara blanca) y el motor no gira. Si sigues pulsando, a los 6 s se apaga la blanca, enciende la verde y el motor sigue quieto; al soltar, todo cae."
+    explicacion: "-K1 entra a través del 13-14 de -K2: así la estrella cierra antes que la línea y -K2 nunca conecta con carga. Con ese contacto abierto, -K1 no recibe tensión, el motor no se conecta a la red y la retención 13-14 de -K1 tampoco cierra. El temporizador sí cuenta y conmuta -K2 y -K3, por eso cambian las lámparas aunque el motor esté quieto."
+    medicionClave: "Con -S2 pulsado y -K2 energizado: K2:13 a N = 120 V; K2:14 a N = 0 V"
+  - id: E04
+    nivel: intermedio
+    tipo: contacto-abierto
+    objetivo: "K4:15-18"
+    sintoma: "Arranca bien en estrella, pero al cumplirse el tiempo se apaga la lámpara blanca, la verde no enciende y el motor se va frenando sin fuerza."
+    explicacion: "El contacto temporizado 15-18 de -K4 no cierra: al cumplirse el tiempo, 15-16 abre y -K2 cae, pero -K3 nunca recibe tensión. -K1 sigue cerrado (se mantiene por su 43-44), así que los devanados quedan abiertos por un extremo y el motor gira por inercia, sin corriente, hasta pararse."
+    medicionClave: "Con el tiempo de -K4 cumplido: K4:15 a N = 120 V; K4:18 a N = 0 V"
+  - id: E05
+    nivel: avanzado
+    tipo: contacto-soldado
+    objetivo: K2
+    sintoma: "Arranca en estrella; al pasar a triángulo se oye un golpe seco, dispara -Q1 y todo queda sin tensión."
+    explicacion: "Los contactos principales de -K2 quedaron soldados. Al cumplirse el tiempo la bobina de -K2 cae, pero la estrella sigue cerrada; en este modelo su auxiliar 21-22 vuelve a cerrar, -K3 entra y estrella y triángulo quedan cerrados a la vez: es un cortocircuito entre fases y -Q1 dispara. En un arrancador real lo evitan los contactos espejo de -K2 (su NC no cierra si los polos están soldados) y el enclavamiento mecánico entre -K2 y -K3. Antes de rearmar -Q1, bloquea y cambia el contactor."
+  - id: E06
+    nivel: avanzado
+    tipo: error-de-cableado
+    objetivo: K3
+    sintoma: "Arranca en estrella; al conmutar, el motor frena de golpe en vez de acelerar y dispara -Q1."
+    explicacion: "Los conductores de salida del contactor de triángulo -K3 quedaron en los bornes equivocados del motor. Al cerrar -K3 no se forma el triángulo U1–W2, V1–U2, W1–V2, sino un lazo en el que las tensiones no se compensan: circula una corriente muy alta, el motor frena y -Q1 dispara. Compara la conexión de -K3 con el esquema y con la caja de bornes antes de volver a probar."
+  - id: E07
+    nivel: intermedio
+    tipo: perdida-de-fase
+    objetivo: L3
+    sintoma: "Al arrancar, el motor zumba y casi no acelera; a los pocos segundos se apaga todo y enciende la lámpara de falla -H2."
+    explicacion: "Falta la fase L3 aguas arriba. El mando sigue vivo porque se alimenta de L1 y N, pero el motor queda en dos fases: no tiene par de arranque, consume una corriente alta y el relé térmico -F2 dispara. Un relé de supervisión de fases habría impedido el arranque."
+    medicionClave: "Salida de -Q1, con el motor parado: tensión normal entre L1 y L2; 0 V entre L2 y L3 y entre L3 y L1"
+escenarios:
+  - id: secuencia
+    titulo: "Secuencia completa: estrella, conmutación y triángulo"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K2: true, K1: true, K3: false, K4: contando, H3: true, motor: estrella }
+        texto: "-K2 cierra primero y -K1 entra por el 13-14 de -K2; -K4 empieza a contar 6 s."
+      - accion: "esperar 4 s"
+        espera: { motor: estrella, K4: contando, H1: false }
+        texto: "El motor acelera en estrella con un tercio de la corriente del arranque directo."
+      - accion: "esperar 2 s"
+        espera: { K2: false, K3: true, K1: true, H1: true, H3: false, motor: triangulo, evento: "pico" }
+        texto: "-K4 abre 15-16 (cae -K2), hay una pausa breve sin corriente y su 15-18 cierra -K3: pico de conmutación."
+      - accion: "esperar 2 s"
+        espera: { motor: triangulo, K4: cumplido }
+        texto: "En triángulo el motor llega a su velocidad de régimen."
+      - accion: "pulsar y soltar S1"
+        espera: { K1: false, K3: false, K4: false, H1: false, motor: parado }
+        texto: "El paro abre el conductor 3 y cae todo el mando."
+  - id: termico
+    titulo: "Sobrecarga en triángulo y rearme de -F2"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { motor: estrella }
+      - accion: "esperar 8 s"
+        espera: { motor: triangulo, F2: normal }
+        texto: "Espera a que el motor trabaje en triángulo."
+      - accion: "sobrecarga"
+        espera: { F2: normal, motor: triangulo }
+        texto: "Aplica la sobrecarga: la corriente de los devanados pasa del ajuste de -F2 y el relé se calienta."
+      - accion: "esperar 4,5 s"
+        espera: { F2: disparado, K1: false, K3: false, H2: true, H1: false, motor: parado }
+        texto: "-F2 dispara: su 95-96 abre el mando y su 97-98 enciende -H2."
+      - accion: "fin-sobrecarga"
+        espera: { F2: disparado }
+        texto: "Quita la causa antes de rearmar."
+      - accion: "esperar 5,5 s"
+        espera: { F2: rearmable }
+        texto: "El relé necesita enfriarse antes de poder rearmarlo."
+      - accion: "rearmar F2"
+        espera: { F2: normal, H2: false, K1: false, motor: parado }
+        texto: "Después del rearme el motor no arranca solo: hay que pulsar Marcha."
+  - id: falta-de-fase
+    titulo: "Pérdida de L3 durante el arranque"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { motor: estrella, K1: true }
+      - accion: "perder L3"
+        espera: { motor: dos-fases, K1: true, K2: true }
+        texto: "El mando sigue vivo (L1-N), pero el motor queda en dos fases: zumba y no acelera."
+      - accion: "esperar 3,5 s"
+        espera: { F2: disparado, K1: false, K2: false, H2: true, motor: parado }
+        texto: "La corriente alta hace disparar a -F2."
+      - accion: "restaurar L3"
+        espera: { K1: false, motor: parado }
+  - id: temporizador-abierto
+    titulo: "Avería: la bobina de -K4 está abierta"
+    pasos:
+      - accion: "falla E01"
+        espera: { K4: false }
+      - accion: "pulsar y soltar S2"
+        espera: { K2: true, K1: true, K4: false, motor: estrella }
+        texto: "Arranca en estrella, pero -K4 no empieza a contar."
+      - accion: "esperar 8 s"
+        espera: { motor: estrella, K3: false, H3: true, H1: false }
+        texto: "Pasan los 6 s y sigue en estrella: el 15-16 de -K4 nunca abre."
+      - accion: "pulsar y soltar S1"
+        espera: { K1: false, K2: false, motor: parado }
+      - accion: "sin fallas"
+        espera: {}
+  - id: estrella-soldada
+    titulo: "Avería: -K2 soldado provoca un cortocircuito al conmutar"
+    pasos:
+      - accion: "falla E05"
+        espera: {}
+      - accion: "pulsar y soltar S2"
+        espera: { motor: estrella }
+      - accion: "esperar 7 s"
+        espera: { Q1: disparado, K1: false, corto: true, evento: "Cortocircuito entre fases" }
+        texto: "Al cerrar -K3 con la estrella soldada, las fases quedan en cortocircuito y -Q1 dispara."
+      - accion: "sin fallas"
+        espera: {}
+        texto: "El contactor dañado se cambia con el circuito bloqueado."
+      - accion: "rearmar Q1"
+        espera: { Q1: cerrado, motor: parado }
+retos:
+  - id: r1
+    titulo: "Un tercio de la corriente"
+    enunciado: "Arranca con carga nominal y lee en la gráfica la corriente en estrella. Compárala con la línea discontinua del arranque directo (≈ 6 × In). ¿Qué relación hay y por qué el par también baja a un tercio?"
+  - id: r2
+    titulo: "El momento de conmutar"
+    enunciado: "Con carga nominal, prueba el temporizador -K4 en 1 s, 3 s y 6 s. Anota el pico de cada conmutación y la velocidad a la que ocurrió. ¿Cuál es el ajuste más corto que conmuta por encima del 90 % de velocidad?"
+  - id: r3
+    titulo: "Carga pesada"
+    enunciado: "Pon la carga pesada y busca un tiempo de -K4 que no dé un pico grande ni haga disparar -F2. ¿Lo encuentras? ¿Qué te dice eso sobre cuándo no conviene el estrella–triángulo?"
+  - id: r4
+    titulo: "El ajuste de 0,58 · In"
+    enunciado: "Ajusta -F2 a 28 A (la corriente de placa), arranca y aplica la sobrecarga en triángulo. Mira la corriente que pasa por -F2 y la temperatura de los devanados. Repite con 16,2 A. ¿Por qué -F2 en los devanados se ajusta a In/√3?"
+  - id: r5
+    titulo: "Estrella soldada"
+    enunciado: "Elige la avería «-K2: contacto soldado» y arranca. ¿Qué queda cerrado a la vez al conmutar, qué protección actúa y qué dos medidas de un arrancador real lo impiden?"
+estado: generado
 ---
+
+## Cómo usar
+
+El simulador empieza en reposo: red presente, -Q1 cerrado, motor detenido y lámparas apagadas. Pulsa Marcha (-S2) y sigue la franja de etapas: primero cierra la estrella -K2, enseguida la línea -K1 y el temporizador -K4 empieza a contar. Al cumplirse el tiempo, -K2 abre, hay una pausa breve sin corriente y cierra el triángulo -K3. Paro (-S1) lo detiene todo.
+
+En **Ajustes** cambias tres cosas, también con el motor en marcha: el tiempo de -K4 (de 1 a 15 s), la carga mecánica (ligera, nominal o pesada) y el ajuste de -F2 en amperios. El motor del ejemplo es de 10 HP (7,5 kW), 230 V en triángulo y 28 A de placa, el mismo valor que da la Tabla 430.250 del CEN para ese motor: <ValorTabla tabla="cen-430-250" fila="10" columna="v230" /> A.
+
+La gráfica muestra la corriente de línea en múltiplos de In, con la referencia del arranque directo (≈ 6 × In), y debajo cuándo está cerrado cada contactor. Las vistas Potencial y Corriente, la cámara lenta (×10) y el registro de eventos funcionan como en el simulador de arranque directo; con la cámara lenta se ve la pausa de la conmutación. Los tiempos y las corrientes son de un modelo didáctico, con valores aproximados.
+
+## Modos de práctica
+
+- **Libre:** pruebas lo que quieras, y en «Avería» puedes poner a la vista una falla del catálogo para ver qué hace.
+- **Guiado:** sigues una práctica paso a paso y el paso se marca cuando el circuito responde como debe. «Hazlo por mí» ejecuta el paso actual.
+- **Diagnóstico:** el simulador esconde una avería y te cuenta el síntoma. El esquema no colorea la tensión: arranca, para, cambia la carga, mira lámparas, contactores y gráfica, y elige la causa.
+
+## Qué aprenderás
+
+- Por qué en estrella cada devanado recibe la tensión de línea dividida entre √3, y la corriente de línea y el par bajan a un tercio de los del arranque directo.
+- Por qué -K2 cierra antes que -K1, y por qué los contactos 21-22 de -K2 y -K3 impiden que estrella y triángulo cierren a la vez.
+- Cómo elegir el tiempo de -K4: si conmutas cerca de la velocidad de régimen, el pico es pequeño; si conmutas temprano, el pico se parece al de un arranque directo.
+- Por qué este arranque no sirve para cargas que piden mucho par al arrancar: el motor no llega a acelerar en estrella.
+- Por qué -F2, colocado en los devanados, se ajusta a la corriente de un devanado, In/√3 ≈ 0,58 · In (28 A / √3 ≈ 16,2 A), y qué pasa si lo ajustas a la corriente de placa.
+
+<Revision id="sim-04-r01" tipo="fabricante" severidad="media" ref="Notas de aplicación de fabricantes" confianza="media" estado="pendiente" motivo="Circuito canónico de SIM-04: confirmar con una nota de aplicación de fabricante la secuencia (-K2 antes que -K1), la pausa de conmutación de unos 50 ms y la ubicación de -F2 en los devanados con ajuste a 0,58 · In.">
+El circuito del simulador sigue la secuencia clásica: -K2 (estrella) cierra antes que -K1 (línea), la conmutación tiene una pausa de unos 50 ms sin corriente y el relé térmico -F2 va en los conductores de los devanados, ajustado a 0,58 · In.
+</Revision>
+
+## Retos
+
+Los cinco retos de la columna lateral llevan el arranque al límite. Antes de pulsar, escribe qué esperas ver en la gráfica y por qué; después compruébalo con la franja de etapas, la línea de estado y el registro de eventos.
+
+## Lecciones relacionadas
+
+La lección de arranque estrella–triángulo (M5-L06) explica la secuencia y el ajuste del térmico paso a paso. La de contactores, relés y temporizadores (M5-L02) detalla los contactos 15-16 y 15-18, y la de protección del motor (M5-L03), cómo trabaja el relé térmico. Para la caja de bornes y los puentes de estrella y triángulo, repasa la de placa y conexiones del motor (M4-L04).
+
+<Seguridad nivel="advertencia" titulo="Esto es un modelo">
+El simulador ayuda a entender el circuito, pero no reemplaza la práctica supervisada. En un tablero real, toda medición con tensión la hace solo personal calificado, con equipo de protección y procedimiento, y para iniciarte conviene un mando de 24 V.
+</Seguridad>
+
+## El esquema en papel
+
+Imprime la ficha de esquemas básicos de mando y sigue con el lápiz cada vía mientras usas el simulador.
+
+<FichaDescarga id="f11-esquemas-basicos-de-mando" />

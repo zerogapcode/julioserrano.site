@@ -1,0 +1,237 @@
+---
+/**
+ * C11 · Respaldo con baterías y planta. Sin props.
+ * Lógica pura: src/lib/calc/respaldo-baterias-y-planta.ts. Elemento: ./calc-respaldo.ts. Filas: ./filas.ts.
+ * La Tabla 430.7(B) se importa aquí (en el build) desde src/data/tablas y viaja al navegador compacta
+ * (data-datos), sin notas ni metadatos. Viene cargada con el ejemplo de la página (corte de 4 h, banco de 24 V,
+ * bomba de 1 HP con letra K). El contenido dinámico se escribe dentro de .c11 (estilos :global con ámbito en ese nodo).
+ */
+import t4307b from '../../../data/tablas/cen-430-7-b.json';
+import { prepararDatos, type TablaFuente } from '../../../lib/calc/respaldo-baterias-y-planta.ts';
+import { filaCargaHtml, INSIGNIA, type ValoresFila } from './filas.ts';
+
+const datos = prepararDatos(t4307b as TablaFuente);
+const revision = !datos.verificado;
+
+const id = 'c11';
+const cargas: ValoresFila[] = [
+  { nombre: 'Bombillos LED', cantidad: '8', potencia: '10', fp: '0,9', horas: '' },
+  { nombre: 'Nevera', cantidad: '1', potencia: '150', fp: '0,8', horas: '2' },
+  { nombre: 'TV y módem', cantidad: '1', potencia: '120', fp: '0,9', horas: '' },
+  { nombre: 'Bomba de agua', cantidad: '1', potencia: '1000', fp: '0,8', horas: '1', motor: true, hp: '1', letra: 'K', multiplicador: '' },
+];
+const ej = {
+  autonomia: '4',
+  tension: '24',
+  dod: '50',
+  eta: '90',
+  bateriaV: '12',
+  bateriaAh: '100',
+  sobrecarga: '2',
+  xd: '0,20',
+  caida: '30',
+  cargas,
+};
+const filas = cargas.map((c, i) => filaCargaHtml(i, i + 1, c, datos.letras, revision)).join('');
+
+interface Campo {
+  nombre: keyof Omit<typeof ej, 'cargas'>;
+  etiqueta: string;
+  /** Símbolo (HTML fijo de este archivo): no se pasa a mayúsculas. */
+  simbolo?: string;
+  unidad: string;
+  ayuda: string;
+}
+const banco: Campo[] = [
+  { nombre: 'autonomia', etiqueta: 'Autonomía', unidad: 'h', ayuda: 'Horas que debe durar el respaldo: el corte más largo que esperas.' },
+  { nombre: 'tension', etiqueta: 'Tensión del banco', unidad: 'V', ayuda: '12, 24 o 48 V, según el inversor.' },
+  { nombre: 'dod', etiqueta: 'Profundidad de descarga (DoD)', unidad: '%', ayuda: 'Plomo-ácido: 50 %. Litio (LiFePO4): 80 %. Según el fabricante.' },
+  { nombre: 'eta', etiqueta: 'Rendimiento del inversor', simbolo: '<i>η</i>', unidad: '%', ayuda: 'Vacío: 90 %.' },
+  { nombre: 'bateriaV', etiqueta: 'Tensión de cada batería', unidad: 'V', ayuda: 'Opcional, para contar las baterías.' },
+  { nombre: 'bateriaAh', etiqueta: 'Capacidad de cada batería', unidad: 'Ah', ayuda: 'Opcional. La de la hoja del fabricante (C10 o C20).' },
+];
+const equipos: Campo[] = [
+  { nombre: 'sobrecarga', etiqueta: 'Sobrecarga del inversor', unidad: '×', ayuda: 'Veces su potencia nominal que da durante unos segundos. Vacío: 2.' },
+  { nombre: 'xd', etiqueta: 'Reactancia transitoria', simbolo: '<i>X\'</i><sub>d</sub>', unidad: 'p. u.', ayuda: 'De la hoja del alternador; suele estar entre 0,15 y 0,30. Vacío: 0,20.' },
+  { nombre: 'caida', etiqueta: 'Caída admisible al arrancar', unidad: '%', ayuda: 'Vacío: 30 %. Con equipos sensibles, 15 a 20 %.' },
+];
+---
+<calc-respaldo class="c11" data-datos={JSON.stringify(datos)} data-ejemplo={JSON.stringify(ej)}>
+  <form class="c11-form" novalidate aria-describedby={`${id}-intro`}>
+    <p class="c11-intro" id={`${id}-intro`}>
+      Escribe los datos con coma o punto decimal. El resultado se actualiza mientras escribes.
+    </p>
+
+    <fieldset class="c11-bloque">
+      <legend>Cargas que quieres respaldar</legend>
+      <p class="c11-ayuda c11-ayuda-bloque" id={`${id}-cargas-a`}>
+        Potencia eléctrica de cada unidad (placa en W, o V × I × FP). FP vacío: 1; en motores, 0,8. Horas vacías: toda
+        la autonomía. En un motor sin letra de código, el multiplicador estima el arranque (vacío: 6 veces).
+      </p>
+      <div class="c11-lista" data-lista set:html={filas} />
+      <button type="button" class="btn c11-agregar" data-accion="agregar">Añadir carga</button>
+    </fieldset>
+
+    <fieldset class="c11-bloque">
+      <legend>Banco de baterías</legend>
+      <div class="c11-campos">
+        {banco.map((c) => (
+          <div class="c11-campo">
+            <label for={`${id}-${c.nombre}`}>{c.etiqueta}{c.simbolo && <Fragment set:html={` ${c.simbolo}`} />}</label>
+            <span class="c11-entrada">
+              <input id={`${id}-${c.nombre}`} name={c.nombre} type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej[c.nombre]} aria-describedby={`${id}-${c.nombre}-a ${id}-${c.nombre}-e`} />
+              <span class="c11-u" aria-hidden="true">{c.unidad}</span>
+            </span>
+            <p class="c11-ayuda" id={`${id}-${c.nombre}-a`}>{c.ayuda}</p>
+            <p class="c11-error" id={`${id}-${c.nombre}-e`} data-error-g={c.nombre}></p>
+          </div>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="c11-bloque">
+      <legend>Inversor y planta (datos del fabricante)</legend>
+      <div class="c11-campos">
+        {equipos.map((c) => (
+          <div class="c11-campo">
+            <label for={`${id}-${c.nombre}`}>{c.etiqueta}{c.simbolo && <Fragment set:html={` ${c.simbolo}`} />}</label>
+            <span class="c11-entrada">
+              <input id={`${id}-${c.nombre}`} name={c.nombre} type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej[c.nombre]} aria-describedby={`${id}-${c.nombre}-a ${id}-${c.nombre}-e`} />
+              <span class="c11-u" aria-hidden="true">{c.unidad}</span>
+            </span>
+            <p class="c11-ayuda" id={`${id}-${c.nombre}-a`}>{c.ayuda}</p>
+            <p class="c11-error" id={`${id}-${c.nombre}-e`} data-error-g={c.nombre}></p>
+          </div>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="c11-acciones">
+      <button type="submit" class="btn btn-primary">Calcular</button>
+      <button type="button" class="btn" data-accion="ejemplo">Ejemplo</button>
+      <button type="button" class="btn" data-accion="limpiar">Limpiar</button>
+    </div>
+  </form>
+
+  <output class="c11-resumen" id={`${id}-resumen`} aria-live="polite" aria-atomic="true">
+    Necesitas JavaScript activo para usar esta calculadora.
+  </output>
+
+  <div class="c11-res" data-res hidden>
+    <div class="c11-cifras" data-cifras></div>
+    {revision && (
+      <p class="c11-nota-rev" data-nota-rev hidden>
+        <Fragment set:html={INSIGNIA} /> Los valores marcados dependen de la letra de código de la {datos.seccion} del
+        CEN, transcrita y aún no cotejada con la norma impresa.
+      </p>
+    )}
+    <ul class="c11-avisos" data-avisos hidden></ul>
+    <details class="c11-pasos">
+      <summary>Cómo se calculó</summary>
+      <ol data-pasos></ol>
+    </details>
+  </div>
+</calc-respaldo>
+
+<script>
+  import { definirCalculadoraC11 } from './calc-respaldo.ts';
+  definirCalculadoraC11();
+</script>
+
+<style>
+  .c11 { display: block; background: var(--panel); border: 1px solid var(--line-2); padding: 20px; }
+  .c11-form { display: grid; gap: 18px; }
+  .c11-intro { margin: 0; font-size: 16px; color: var(--muted); }
+  .c11-bloque { margin: 0; padding: 14px; border: 1px solid var(--line-2); min-width: 0; display: grid; gap: 14px; }
+  .c11-bloque > legend {
+    padding: 0 6px; font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--fg);
+  }
+  .c11-lista { display: grid; gap: 12px; min-width: 0; }
+  .c11 :global(.c11-campos) { display: grid; gap: 14px 18px; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
+  .c11 :global(.c11-campos[hidden]), .c11 :global(.c11-mult[hidden]) { display: none; }
+  .c11 :global(.c11-campo) { display: flex; flex-direction: column; min-width: 0; }
+  .c11 :global(.c11-campo label) {
+    display: block; padding: 0; margin-bottom: 6px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--fg-2);
+  }
+  .c11 :global(.c11-campo label i), .c11 :global(.c11-campo label sub) { text-transform: none; }
+  .c11 :global(.c11-entrada) { display: flex; align-items: center; gap: 8px; }
+  .c11 :global(.c11-entrada input), .c11 :global(.c11-sel) {
+    height: 46px; border-radius: 0; background: var(--input); border: 1px solid var(--field-border); color: var(--fg);
+    font-family: var(--mono); font-size: 17px; min-width: 0; width: 100%;
+  }
+  .c11 :global(.c11-entrada input) { flex: 1 1 auto; padding: 0 12px; }
+  .c11 :global(.c11-sel) { flex: 1 1 auto; padding: 0 8px; font-size: 15px; }
+  .c11 :global(.c11-entrada input:focus-visible), .c11 :global(.c11-sel:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .c11 :global(.c11-entrada [aria-invalid="true"]) { border-color: var(--fault); }
+  .c11 :global(.c11-u) { flex: 0 0 3em; font-family: var(--mono); font-size: 15px; color: var(--fg-2); white-space: nowrap; }
+  .c11 :global(.c11-ayuda) { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted-2); }
+  .c11-ayuda-bloque { margin: 0; }
+  .c11 :global(.c11-error) { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--fault); }
+  .c11 :global(.c11-error:empty) { display: none; }
+  .c11 :global(.c11-rev) {
+    display: inline-block; margin: 0 0 0 .4em; padding: 0 .45em; border: 1px dashed var(--accent);
+    color: var(--accent); font-family: var(--mono); font-size: 11px; font-weight: 500; line-height: 20px;
+    letter-spacing: .04em; text-transform: uppercase; vertical-align: .15em; white-space: nowrap;
+  }
+
+  .c11 :global(.c11-carga) {
+    margin: 0; padding: 12px 14px; border: 1px solid var(--line-2); background: var(--card); min-width: 0;
+    display: grid; gap: 12px;
+  }
+  .c11 :global(.c11-carga > legend) { padding: 0 6px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .c11 :global(.c11-nombre) { grid-column: 1 / -1; }
+  .c11 :global(.c11-chk) {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; cursor: pointer; justify-self: start;
+  }
+  .c11 :global(.c11-chk input) { accent-color: var(--accent); width: 20px; height: 20px; margin: 0; }
+  .c11 :global(.c11-chk input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .c11 :global(.c11-motor) { padding: 12px; border-left: 3px solid var(--accent); background: var(--bg); }
+  .c11 :global(.c11-quitar), .c11-agregar { justify-self: start; min-height: 44px; font-size: 16px; padding: 0 18px; }
+
+  .c11-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+  .c11-acciones .btn { min-height: 44px; font-size: 16px; padding: 0 18px; }
+
+  .c11-resumen {
+    display: block; margin: 20px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent);
+    background: var(--card); font-size: 17px; line-height: 1.5;
+  }
+  .c11-resumen[data-estado="incompleto"] { border-left-color: var(--line-3); color: var(--fg-2); }
+  .c11-resumen[data-estado="error"] { border-left-color: var(--fault); }
+  .c11-res { display: grid; gap: 18px; margin-top: 18px; min-width: 0; }
+  .c11-form > *, .c11-res > * { min-width: 0; }
+
+  .c11-cifras { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  .c11-cifras :global(.c11-cifra) { margin: 0; padding: 12px 14px; background: var(--card); border: 1px solid var(--line-2); min-width: 0; }
+  .c11-cifras :global(.c11-cifra.principal) { border-color: var(--accent); }
+  .c11-cifras :global(dt) { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); }
+  .c11-cifras :global(dd) { margin: 0; }
+  .c11-cifras :global(.valor) { display: block; font-family: var(--mono); font-size: 22px; line-height: 1.3; color: var(--fg); }
+  .c11-cifras :global(.principal .valor) { color: var(--accent); }
+  .c11-cifras :global(.detalle) { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .c11-nota-rev { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+  .c11-avisos { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .c11-avisos :global(li) { padding: 8px 12px; border-left: 3px solid var(--fault); background: var(--card); font-size: 15px; line-height: 1.5; }
+  .c11-avisos :global(li)::before { content: 'Atención: '; font-weight: 600; color: var(--fault); }
+
+  .c11-pasos { border: 1px solid var(--line-2); background: var(--card); padding: 0 14px; }
+  .c11-pasos[open] { padding-bottom: 12px; }
+  .c11-pasos > summary {
+    min-height: 44px; display: flex; align-items: center; cursor: pointer;
+    font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .c11-pasos ol { margin: 4px 0 0; padding-left: 1.5em; display: grid; gap: 12px; }
+  .c11-pasos :global(li) { font-size: 16px; line-height: 1.55; }
+  .c11-pasos :global(li)::marker { font-family: var(--mono); color: var(--accent); }
+  .c11-pasos :global(.tit) { display: block; font-weight: 600; color: var(--fg); }
+  .c11-pasos :global(.f) { display: block; font-family: var(--mono); font-size: 14.5px; color: var(--fg-2); overflow-wrap: anywhere; }
+  .c11-pasos :global(.f strong) { color: var(--accent); font-weight: 500; }
+  .c11-pasos :global(.n) { display: block; font-size: 14.5px; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .c11 { padding: 14px; }
+    .c11-bloque { padding: 10px; }
+  }
+</style>

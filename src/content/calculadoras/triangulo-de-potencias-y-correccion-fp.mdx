@@ -1,7 +1,89 @@
 ---
 codigo: C03
-titulo: "Triangulo de potencias y correccion fp"
-descripcion: "Próximamente."
+titulo: "Triángulo de potencias y corrección del FP"
+descripcion: "Calcula P, Q y S de una carga, los kVAR del banco de capacitores que lleva el FP al valor deseado, la capacitancia por fase y cuánto baja la corriente."
 categoria: potencia
-estado: borrador
+lecciones: [M1-L08, M2-L04]
+normas: ["CEN, Sección 460", "IEEE 1036", "IEC 60831-1"]
+tablas: []
+advertencia: "Supone carga inductiva y tensiones y corrientes senoidales. Si hay variadores o mucha carga no lineal, estudia los armónicos antes de instalar un banco."
+estado: generado
 ---
+
+## Para qué sirve
+
+Una carga con factor de potencia bajo toma más corriente de la necesaria para hacer el mismo trabajo: calienta conductores y transformadores y ocupa capacidad que podrías usar en otras cargas.
+
+Con esta calculadora armas el triángulo de potencias de la carga (P, Q y S) y obtienes los kVAR (la IEC escribe «kvar») del banco de capacitores que lleva el FP al valor que buscas, la capacitancia por fase y la corriente antes y después.
+
+<Revision id="c03-r01" tipo="dato-local" severidad="baja" confianza="baja" estado="pendiente" motivo="Confirmar si las tarifas vigentes de CORPOELEC penalizan el FP bajo, desde qué valor y en qué tipo de contrato.">
+Algunas tarifas industriales cobran un recargo cuando el FP baja de cierto valor; revisa las condiciones de tu contrato con CORPOELEC.
+</Revision>
+
+## Cómo usarla
+
+<Pasos>
+
+1. Elige el sistema y qué datos tienes: la potencia activa en kW, o la tensión, la corriente y el FP medidos con un analizador de redes.
+2. Escribe el FP actual y el deseado (lo usual es 0,95). Sin FP deseado, solo ves el triángulo actual.
+3. Escribe la tensión entre fases para obtener corrientes y µF, y elige la conexión del banco.
+4. Opcional: en «Comprobar un banco comercial», escribe los datos de placa de un banco y verás el FP que deja.
+
+</Pasos>
+
+«Cómo se calculó» muestra cada paso con tus datos.
+
+## Cómo se calcula
+
+Del FP sale el ángulo $\varphi = \arccos \text{FP}$. Con él, $Q = P \cdot \tan\varphi$ y $S = P / \text{FP}$. El banco aporta la reactiva que sobra; P no cambia.
+
+<Formula nombre="Potencia del banco de capacitores" variables={[{s:'Q_c', d:'potencia reactiva del banco', u:'kVAR'}, {s:'P', d:'potencia activa de la carga', u:'kW'}, {s:'\\varphi_1,\\ \\varphi_2', d:'ángulos con el FP actual y con el deseado', u:'°'}]}>
+
+$$
+Q_c = P \cdot (\tan\varphi_1 - \tan\varphi_2)
+$$
+
+</Formula>
+
+<Formula nombre="Capacitancia por fase de un banco trifásico" variables={[{s:'C', d:'capacitancia de cada capacitor', u:'F'}, {s:'Q_c', d:'potencia del banco, en VAR (kVAR × 1000)', u:'VAR'}, {s:'f', d:'frecuencia', u:'Hz'}, {s:'V_L', d:'tensión entre fases', u:'V'}]}>
+
+$$
+C_{\Delta} = \frac{Q_c}{3 \cdot 2\pi f \cdot V_L^2} \qquad C_{Y} = \frac{Q_c}{2\pi f \cdot V_L^2}
+$$
+
+</Formula>
+
+En estrella cada capacitor ve solo $V_L/\sqrt{3}$, y la potencia de un capacitor crece con el cuadrado de su tensión: por eso necesita el triple de µF. La corriente de línea es $I = P / (\sqrt{3} \cdot V_L \cdot \text{FP})$; con P constante, baja en la misma proporción en que sube el FP.
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Banco para la sala de compresores de una planta" verificar={[{expr:'tan(acos(0.70))', esperado:1.0202}, {expr:'tan(acos(0.95))', esperado:0.3287}, {expr:'50*(tan(acos(0.70))-tan(acos(0.95)))', esperado:34.6}, {expr:'34576/(3*2*pi*60*480^2)*1000000', esperado:132.7}, {expr:'34576/(2*pi*60*480^2)*1000000', esperado:398.1}, {expr:'50000/(sqrt(3)*480*0.70)', esperado:85.9}, {expr:'50000/(sqrt(3)*480*0.95)', esperado:63.3}, {expr:'50/sqrt(50^2+16.43^2)', esperado:0.95}]}>
+  <Datos>Carga trifásica de 50 kW a 480 V, 60 Hz · FP actual 0,70 · FP deseado 0,95 · banco en triángulo.</Datos>
+  <Paso n="1" titulo="Saca las tangentes">$\tan\varphi_1 = \tan(\arccos 0,70) = 1,0202$ y $\tan\varphi_2 = \tan(\arccos 0,95) = 0,3287$</Paso>
+  <Paso n="2" titulo="Calcula la potencia del banco">$Q_c = 50\ \text{kW} \cdot (1,0202 - 0,3287) = 34,6\ \text{kVAR}$ <Porque>Es la reactiva que hay que restar para pasar de $Q_1 = 51,01\ \text{kVAR}$ a $Q_2 = 16,43\ \text{kVAR}$.</Porque></Paso>
+  <Paso n="3" titulo="Pasa a microfaradios">$C_{\Delta} = \dfrac{34\,576\ \text{VAR}}{3 \cdot 2\pi \cdot 60\ \text{Hz} \cdot (480\ \text{V})^2} = 132,7\ \mu\text{F}$ <Porque>En estrella harían falta 398,1 µF por fase, con cada capacitor a 277 V.</Porque></Paso>
+  <Paso n="4" titulo="Compara las corrientes">$I_1 = \dfrac{50\,000\ \text{W}}{\sqrt{3} \cdot 480\ \text{V} \cdot 0,70} = 85,9\ \text{A}$ y $I_2 = 63,3\ \text{A}$</Paso>
+  <Resultado>Banco de 34,6 kVAR (unos 11,5 kVAR por fase) en triángulo, 132,7 µF por fase a 480 V. La corriente de línea baja de 85,9 A a 63,3 A.</Resultado>
+  <Comprobacion>$\text{FP}_2 = 50 / \sqrt{50^2 + 16,43^2} = 0,95$ ✓</Comprobacion>
+</EjemploResuelto>
+
+## Limitaciones
+
+- Supone carga inductiva y ondas senoidales. Con armónicos, el FP real es menor que $\cos\varphi$ y el banco puede entrar en resonancia.
+- Un banco fijo calculado a plena carga sobrecorrige cuando la carga baja; para cargas variables se usa un banco automático.
+- <Revision id="c03-r02" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Escalones de potencia y tensiones nominales de catálogo varían según el fabricante.">Los bancos comerciales vienen en potencias escalonadas, y su potencia de placa vale solo a su tensión nominal: uno de 480 V conectado a 460 V entrega cerca del 92 % de sus kVAR. Consulta el catálogo del fabricante.</Revision>
+- <Revision id="c03-r03" tipo="normativa" severidad="media" ref="CEN, Sección 460" confianza="media" estado="pendiente" motivo="Remisión general al capítulo de capacitores; confirmar numeración en FONDONORMA 200:2009.">No dimensiona conductores, protecciones ni medio de desconexión del banco: eso lo fija el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009), Sección 460 <Norma ref="CEN, Sección 460" />.</Revision>
+
+<Seguridad nivel="advertencia">
+<Revision id="c03-r04" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Advertencia general sobre energía almacenada; el procedimiento completo de trabajo sin tensión está en el módulo de seguridad.">
+Un capacitor desconectado puede guardar una carga peligrosa: trátalo como energizado hasta descargarlo y comprobar la ausencia de tensión según el procedimiento de trabajo sin tensión.
+</Revision>
+</Seguridad>
+
+**Herramienta educativa; no reemplaza el diseño profesional ni la consulta del CEN.**
+
+## Referencias
+
+- CEN, Sección 460: capacitores.
+- IEEE 1036 e IEC 60831-1: referencias internacionales sobre aplicación de capacitores de potencia.
+- Lecciones M1-L08 y M2-L04.

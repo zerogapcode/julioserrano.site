@@ -1,7 +1,94 @@
 ---
 codigo: C02
-titulo: "Resistencias serie paralelo"
-descripcion: "Próximamente."
+titulo: "Resistencias en serie, paralelo y mixtas"
+descripcion: "Halla la resistencia equivalente de un circuito serie, paralelo o mixto y, con la tensión aplicada, la corriente, la caída de tensión y la potencia de cada resistencia."
 categoria: basicos
-estado: borrador
+lecciones: [M1-L03, M1-L04]
+normas: ["IEC 60062"]
+tablas: []
+advertencia: "Modelo ideal: resistencias fijas, en corriente continua o en CA con cargas puramente resistivas y valores eficaces."
+estado: generado
 ---
+
+## Para qué sirve
+
+Reduce un circuito de resistencias, por enredado que sea, a una sola resistencia equivalente. Con la tensión aplicada, te da además la corriente total y la tensión, la corriente y la potencia de cada resistencia, paso a paso. Úsala para revisar ejercicios de circuitos serie, paralelo y mixtos o comprobar un banco de resistencias de calefacción.
+
+## Cómo usarla
+
+<Pasos>
+
+1. Elige cómo se une el circuito completo: en serie o en paralelo.
+2. Escribe cada resistencia en ohmios. Acepta coma o punto y los prefijos k y M: «4,7k», «4k7» y «4700» valen lo mismo.
+3. Para un tramo con otra conexión, pulsa «Añadir grupo» y elige su tipo. Un grupo puede ir dentro de otro, hasta cuatro niveles.
+4. Escribe la tensión de la fuente. Si la dejas vacía, solo obtienes la resistencia equivalente.
+5. Lee la tabla y abre «Cómo se calculó» para ver cada paso.
+
+</Pasos>
+
+También puedes escribir el circuito como expresión: `+` une en serie, `//` en paralelo y los paréntesis agrupan. Como en los libros, el paralelo va primero: `4 + 6 // 12` es `4 + (6 // 12)`.
+
+<Revision id="c02-r01" tipo="normativa" severidad="baja" ref="IEC 60062" confianza="media" estado="pendiente" motivo="Identificación de la norma del código de marcado de resistencias (código RKM); confirmar edición vigente.">
+«4k7» y «2R2» siguen el código de marcado de la IEC 60062: la letra hace de coma.
+</Revision>
+
+## Cómo se calcula
+
+En serie, la misma corriente recorre todas las resistencias y la equivalente es la suma:
+
+<Formula nombre="Resistencia equivalente en serie" variables={[{s:'R_{eq}', d:'resistencia equivalente', u:'Ω'}, {s:'R_1 \\dots R_n', d:'resistencias del grupo', u:'Ω'}]}>
+
+$$
+R_{eq} = R_1 + R_2 + \dots + R_n
+$$
+
+</Formula>
+
+En paralelo, todas las ramas tienen la misma tensión y se suman los inversos (conductancias, en siemens). Con dos ramas basta el producto entre la suma:
+
+<Formula nombre="Resistencia equivalente en paralelo" variables={[{s:'R_{eq}', d:'resistencia equivalente', u:'Ω'}, {s:'R_1 \\dots R_n', d:'resistencias de las ramas', u:'Ω'}]}>
+
+$$
+\frac{1}{R_{eq}} = \frac{1}{R_1} + \frac{1}{R_2} + \dots + \frac{1}{R_n} \qquad R_{eq} = \frac{R_1 \cdot R_2}{R_1 + R_2}
+$$
+
+</Formula>
+
+En un circuito mixto se reducen primero los grupos más internos. Con la tensión, aplica la ley de Ohm y reparte de afuera hacia adentro: divisor de tensión en serie, divisor de corriente en paralelo.
+
+<Formula nombre="Reparto de tensiones y corrientes" variables={[{s:'V,\\ I', d:'tensión aplicada y corriente total', u:'V, A'}, {s:'V_g,\\ I_g', d:'tensión y corriente del grupo que contiene a la resistencia', u:'V, A'}, {s:'V_k,\\ I_k,\\ P_k', d:'tensión, corriente y potencia de la resistencia k', u:'V, A, W'}]}>
+
+$$
+I = \frac{V}{R_{eq}} \qquad V_k = I_g \cdot R_k \ \text{(serie)} \qquad I_k = \frac{V_g}{R_k} \ \text{(paralelo)} \qquad P_k = I_k^2 \cdot R_k
+$$
+
+</Formula>
+
+Al final comprueba las dos leyes de Kirchhoff y que la suma de potencias sea igual a $V \cdot I$.
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Circuito mixto en un banco de pruebas de 48 V CC" verificar={[{expr:'20*30/(20+30)', esperado:12}, {expr:'12+12', esperado:24}, {expr:'48/24', esperado:2}, {expr:'2*12', esperado:24}, {expr:'48-24', esperado:24}, {expr:'24/20', esperado:1.2}, {expr:'24/30', esperado:0.8}, {expr:'1.2+0.8', esperado:2}, {expr:'2^2*12', esperado:48}, {expr:'24*1.2', esperado:28.8}, {expr:'24*0.8', esperado:19.2}, {expr:'48+28.8+19.2', esperado:96}, {expr:'48*2', esperado:96}]}>
+  <Datos>$V = 48\ \text{V}$ CC · $R_1 = 12\ \Omega$ en serie con el paralelo de $R_2 = 20\ \Omega$ y $R_3 = 30\ \Omega$. En la calculadora: `12 + (20 // 30)` y 48 V.</Datos>
+  <Paso n="1" titulo="Reduce el paralelo">$R_A = \dfrac{20 \cdot 30}{20 + 30} = 12\ \Omega$ <Porque>Con dos ramas equivale a sumar los inversos.</Porque></Paso>
+  <Paso n="2" titulo="Suma la serie">$R_{eq} = R_1 + R_A = 12\ \Omega + 12\ \Omega = 24\ \Omega$</Paso>
+  <Paso n="3" titulo="Corriente total">$I = \dfrac{48\ \text{V}}{24\ \Omega} = 2\ \text{A}$</Paso>
+  <Paso n="4" titulo="Caídas de tensión">$V_1 = 2\ \text{A} \cdot 12\ \Omega = 24\ \text{V}$ y $V_A = 48\ \text{V} - 24\ \text{V} = 24\ \text{V}$ <Porque>En serie, las caídas suman la tensión de la fuente.</Porque></Paso>
+  <Paso n="5" titulo="Corrientes de las ramas">$I_2 = \dfrac{24\ \text{V}}{20\ \Omega} = 1{,}2\ \text{A}$ e $I_3 = \dfrac{24\ \text{V}}{30\ \Omega} = 0{,}8\ \text{A}$ <Porque>Las dos ramas tienen la misma tensión; la de menor resistencia lleva más corriente.</Porque></Paso>
+  <Resultado>$R_{eq} = 24\ \Omega$; $I = 2\ \text{A}$; $V_1 = V_A = 24\ \text{V}$; $I_2 = 1{,}2\ \text{A}$; $I_3 = 0{,}8\ \text{A}$.</Resultado>
+  <Comprobacion>1,2 A + 0,8 A = 2 A ✓. Potencias: 48 W + 28,8 W + 19,2 W = 96 W = 48 V × 2 A ✓</Comprobacion>
+</EjemploResuelto>
+
+## Limitaciones
+
+- Resistencias ideales y fijas, sin tolerancia. En CA vale solo con cargas resistivas puras y valores eficaces; con motores o bobinas manda la impedancia.
+- Solo resuelve redes que se reducen a serie y paralelo; un puente o una red en estrella o triángulo necesita las leyes de Kirchhoff por mallas.
+- La resistencia de un calefactor o de un bombillo sube con la temperatura: la que mides en frío es menor que la de trabajo.
+- <Revision id="c02-r02" tipo="fabricante" severidad="media" ref="Hojas de datos del fabricante" confianza="media" estado="pendiente" motivo="El margen de potencia y la reducción por temperatura ambiente dependen del fabricante y del tipo de resistencia.">La potencia calculada es la que disipa cada resistencia: elige una de potencia nominal mayor, con el margen que indique el fabricante.</Revision>
+
+**Herramienta educativa; no reemplaza el diseño profesional ni la consulta del CEN.**
+
+## Referencias
+
+- Lecciones «Circuitos serie, paralelo y mixtos» (M1-L03) y «Leyes de Kirchhoff aplicadas a la detección de fallas» (M1-L04).
+- Calculadora «Ley de Ohm y potencia» (C01), para un solo elemento.

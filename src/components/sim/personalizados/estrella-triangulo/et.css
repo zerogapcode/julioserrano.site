@@ -1,0 +1,102 @@
+/*
+ * SIM-04: lo que <sim-estrella-triangulo> añade a sim.css (todo bajo .et para no tocar otros simuladores).
+ * Nada depende solo del color: la etapa actual también se marca con texto y la línea de estado lo dice.
+ */
+
+/* Franja de etapas: Detenido → Estrella → Conmutación → Triángulo (y Falla). */
+.et .et-etapas {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 12px 16px 0;
+  list-style: none;
+}
+.et .et-etapas li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-top-width: 3px;
+  background: var(--bg);
+  color: var(--muted);
+  min-width: 0;
+}
+.et .et-etapa-nom { font: 600 15px/1.1 var(--display); letter-spacing: .04em; text-transform: uppercase; }
+.et .et-etapa-sub { font: 11.5px/1.3 var(--mono); color: var(--muted-2); overflow-wrap: anywhere; }
+.et .et-etapas li[aria-current='step'] { color: var(--fg); border-color: var(--accent); background: var(--accent-soft); }
+.et .et-etapas li[aria-current='step'] .et-etapa-nom::before { content: '▶ '; color: var(--accent); }
+.et .et-etapas li[data-et-etapa='falla'][aria-current='step'] { border-color: var(--fault); background: rgba(255, 138, 101, .1); }
+.et .et-etapas li[data-et-etapa='falla'][aria-current='step'] .et-etapa-nom::before { content: '⚠ '; color: var(--fault); }
+@media (max-width: 600px) {
+  .et .et-etapas { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 10px 12px 0; }
+  .et .et-etapas li { padding: 6px; }
+  .et .et-etapa-nom { font-size: 13px; letter-spacing: .01em; hyphens: manual; }
+}
+
+/* Motor: velocidad y corrientes. */
+.et .et-motor { order: -1; padding: 12px; border: 1px solid var(--line); background: var(--bg); }
+@container (min-width: 880px) {
+  .et:not(.sim-compacto) .sim-lateral > .et-motor { order: -4; }
+}
+.et .et-placa { margin: 4px 0 10px; font: 12.5px/1.4 var(--mono); color: var(--muted); }
+.et .et-medida-fila { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; align-items: center; }
+.et .et-medida-tit { font: 12px/1.3 var(--mono); color: var(--muted); }
+.et .et-medida-val { grid-column: 1 / -1; font: 13px/1.4 var(--mono); color: var(--fg-2); }
+.et .et-barra { position: relative; display: block; height: 10px; background: var(--line-2); overflow: hidden; }
+.et .et-barra-relleno {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(var(--v, 0));
+  transition: transform .1s linear;
+}
+.et .et-marca { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--fg); }
+.et .et-datos { display: grid; gap: 2px; margin: 10px 0 0; font: 13px/1.4 var(--mono); }
+.et .et-datos > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; }
+.et .et-datos dt { color: var(--muted); }
+.et .et-datos dd { margin: 0; color: var(--fg); }
+.et .et-medida-dev { overflow: visible; }
+
+/* Ajustes: rangos con su valor. */
+.et .et-ajustes { display: flex; flex-direction: column; gap: 12px; }
+.et .et-rango { display: flex; flex-direction: column; gap: 4px; font: 13px/1.4 var(--mono); color: var(--fg-2); }
+.et .et-rango-tit { display: flex; justify-content: space-between; gap: 8px; }
+.et .et-rango output { color: var(--fg); font-weight: 600; }
+.et .et-rango input[type='range'] { width: 100%; min-height: 32px; margin: 0; accent-color: var(--accent); }
+.et .et-rango input[type='range']:focus-visible { outline: var(--focus); outline-offset: 2px; }
+
+/* Gráfica de corriente y contactores. */
+.et .et-grafica { margin: 0 0 16px; padding: 10px 12px; border: 1px solid var(--line); background: var(--bg); }
+.et .et-grafica figcaption { margin-bottom: 4px; }
+.et .et-grafica-caja { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line-3) transparent; }
+.et .et-grafica-caja:focus-visible { outline: var(--focus); outline-offset: 2px; }
+/* En pantallas angostas la gráfica conserva un ancho legible y se desplaza de lado. */
+.et .et-grafica svg { display: block; width: 100%; min-width: 500px; height: auto; overflow: visible; font: 11px var(--mono); }
+.et .et-grafica text { fill: var(--muted-2); }
+.et .et-rejilla line { stroke: var(--line-2); stroke-width: 1; }
+.et .et-ref { stroke: var(--fault); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.et .et-ref-txt { fill: var(--fault) !important; }
+.et .et-traza { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.et .et-carril-fondo { fill: var(--line); }
+.et .et-carril-on { fill: var(--accent); fill-opacity: .75; }
+.et .et-grafica .sim-nota { margin-top: 6px; }
+
+/* Averías a la vista y diagnóstico. */
+.et .et-averia .sim-campo select { width: 100%; }
+.et .et-averia [data-averia-nota]:not(:empty) { margin-top: 6px; }
+.et[data-modo='diagnostico'] .sim-potencia .sim-lienzo { opacity: .85; }
+
+@media (forced-colors: active) {
+  .et .et-etapas li[aria-current='step'] { outline: 3px solid Highlight; }
+  .et .et-traza { stroke: Highlight; }
+  .et .et-barra-relleno, .et .et-carril-on { fill: Highlight; background: Highlight; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .et .et-barra-relleno { transition: none; }
+}
+@media print {
+  .et .et-etapas, .et .et-grafica { display: none; }
+}

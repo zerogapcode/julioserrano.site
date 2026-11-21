@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 436" role="img" font-family="JetBrains Mono, monospace">
+<title>Potencia y bornes de mando del variador con números de conductor</title>
+<desc>Potencia: L1, L2 y L3 pasan por -Q1 (conductores 21, 22, 23) a los bornes L1, L2 y L3 de -T1; de U, V y W salen los conductores 31, 32 y 33 al motor -M1 (U1, V1, W1) con cable apantallado y PE. Mando: -S1 une +24 V con DI1 por 11, -S2 con DI2 por 12 y -S3 con DI3 por 13, con el común 10; el potenciómetro -R1 va entre +10 V (14) y GND (16) y su cursor llega a AI1 por 15.</desc>
+<text x="70" y="16" font-size="12" text-anchor="middle" fill="var(--fg)" font-weight="600">L1</text>
+<line x1="70" y1="22" x2="70" y2="50" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<line x1="70" y1="50" x2="60" y2="76" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<line x1="70" y1="80" x2="70" y2="150" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<text x="74" y="104" font-size="12" text-anchor="start" fill="var(--accent)" font-weight="600">21</text>
+<line x1="70" y1="226" x2="70" y2="300" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<text x="74" y="262" font-size="12" text-anchor="start" fill="var(--accent)" font-weight="600">31</text>
+<text x="66" y="240" font-size="12" text-anchor="end" fill="var(--muted)">U</text>
+<text x="66" y="170" font-size="12" text-anchor="end" fill="var(--muted)">L1</text>
+<text x="100" y="16" font-size="12" text-anchor="middle" fill="var(--fg)" font-weight="600">L2</text>
+<line x1="100" y1="22" x2="100" y2="50" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<line x1="100" y1="50" x2="90" y2="76" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<line x1="100" y1="80" x2="100" y2="150" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<text x="104" y="104" font-size="12" text-anchor="start" fill="var(--accent)" font-weight="600">22</text>
+<line x1="100" y1="226" x2="100" y2="300" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<text x="104" y="262" font-size="12" text-anchor="start" fill="var(--accent)" font-weight="600">32</text>
+<text x="96" y="240" font-size="12" text-anchor="end" fill="var(--muted)">V</text>
+<text x="96" y="170" font-size="12" text-anchor="end" fill="var(--muted)">L2</text>
+<text x="130" y="16" font-size="12" text-anchor="middle" fill="var(--fg)" font-weight="600">L3</text>
+<line x1="130" y1="22" x2="130" y2="50" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<line x1="130" y1="50" x2="120" y2="76" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<line x1="130" y1="80" x2="130" y2="150" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<text x="134" y="104" font-size="12" text-anchor="start" fill="var(--accent)" font-weight="600">23</text>
+<line x1="130" y1="226" x2="130" y2="300" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<text x="134" y="262" font-size="12" text-anchor="start" fill="var(--accent)" font-weight="600">33</text>
+<text x="126" y="240" font-size="12" text-anchor="end" fill="var(--muted)">W</text>
+<text x="126" y="170" font-size="12" text-anchor="end" fill="var(--muted)">L3</text>
+<line x1="58" y1="64" x2="130" y2="64" stroke="var(--fg-2)" stroke-width="2" fill="none" stroke-dasharray="4 3" stroke-width="1.5"/>
+<text x="152" y="68" font-size="12" text-anchor="start" fill="var(--fg)" font-weight="600">-Q1</text>
+<rect x="54" y="150" width="104" height="76" stroke="var(--fg-2)" stroke-width="2" fill="none"/>
+<text x="106" y="194" font-size="12" text-anchor="middle" fill="var(--fg)" font-weight="600">-T1</text>
+<text x="106" y="210" font-size="12" text-anchor="middle" fill="var(--muted)">variador</text>
+<line x1="150" y1="226" x2="150" y2="250" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<text x="154" y="246" font-size="12" text-anchor="start" fill="var(--muted)">PE</text>
+<circle cx="100" cy="345" r="30" stroke="var(--fg-2)" stroke-width="2" fill="none"/>
+<text x="100" y="343" font-size="12" text-anchor="middle" fill="var(--fg)" font-weight="600">M</text>
+<text x="100" y="359" font-size="12" text-anchor="middle" fill="var(--fg)">3~</text>
+<text x="142" y="349" font-size="12" text-anchor="start" fill="var(--fg)" font-weight="600">-M1</text>
+<line x1="70" y1="300" x2="70" y2="310" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<line x1="70" y1="310" x2="84" y2="321" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<line x1="130" y1="300" x2="130" y2="310" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<line x1="130" y1="310" x2="116" y2="321" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<line x1="100" y1="300" x2="100" y2="315" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<text x="66" y="312" font-size="12" text-anchor="end" fill="var(--muted)">U1</text>
+<text x="96" y="300" font-size="12" text-anchor="start" fill="var(--fg)"></text>
+<text x="134" y="312" font-size="12" text-anchor="start" fill="var(--muted)">W1</text>
+<text x="104" y="312" font-size="12" text-anchor="start" fill="var(--muted)">V1</text>
+<text x="8" y="396" font-size="12" text-anchor="start" fill="var(--muted)">Cable apantallado, pantalla a tierra</text>
+<text x="8" y="412" font-size="12" text-anchor="start" fill="var(--muted)">en los dos extremos. PE a la carcasa</text>
+<text x="8" y="428" font-size="12" text-anchor="start" fill="var(--muted)">de -M1, a -T1 y al panel.</text>
+<rect x="214" y="30" width="236" height="248" stroke="var(--fg-2)" stroke-width="2" fill="none" stroke-dasharray="6 4" stroke-width="1.5"/>
+<text x="222" y="48" font-size="12" text-anchor="start" fill="var(--fg)" font-weight="600">Regleta de mando de -T1</text>
+<circle cx="232" cy="70" r="3.5" fill="var(--fg-2)"/>
+<text x="240" y="74" font-size="12" text-anchor="start" fill="var(--fg)">+24 V</text>
+<line x1="290" y1="70" x2="420" y2="70" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<line x1="420" y1="70" x2="420" y2="152" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<text x="350" y="64" font-size="12" text-anchor="start" fill="var(--accent)" font-weight="600">10</text>
+<circle cx="232" cy="104" r="3.5" fill="var(--fg-2)"/>
+<text x="240" y="108" font-size="12" text-anchor="start" fill="var(--fg)">DI1</text>
+<line x1="290" y1="104" x2="330" y2="104" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<text x="296" y="99" font-size="12" text-anchor="start" fill="var(--accent)" font-weight="600">11</text>
+<line x1="330" y1="104" x2="352" y2="92" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<line x1="352" y1="104" x2="420" y2="104" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<text x="358" y="96" font-size="12" text-anchor="start" fill="var(--muted)">-S1</text>
+<circle cx="420" cy="104" r="3.5" fill="var(--fg-2)"/>
+<circle cx="232" cy="128" r="3.5" fill="var(--fg-2)"/>
+<text x="240" y="132" font-size="12" text-anchor="start" fill="var(--fg)">DI2</text>
+<line x1="290" y1="128" x2="330" y2="128" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<text x="296" y="123" font-size="12" text-anchor="start" fill="var(--accent)" font-weight="600">12</text>
+<line x1="330" y1="128" x2="352" y2="116" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<line x1="352" y1="128" x2="420" y2="128" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<text x="358" y="120" font-size="12" text-anchor="start" fill="var(--muted)">-S2</text>
+<circle cx="420" cy="128" r="3.5" fill="var(--fg-2)"/>
+<circle cx="232" cy="152" r="3.5" fill="var(--fg-2)"/>
+<text x="240" y="156" font-size="12" text-anchor="start" fill="var(--fg)">DI3</text>
+<line x1="290" y1="152" x2="330" y2="152" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<text x="296" y="147" font-size="12" text-anchor="start" fill="var(--accent)" font-weight="600">13</text>
+<line x1="330" y1="152" x2="352" y2="140" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<line x1="352" y1="152" x2="420" y2="152" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<text x="358" y="144" font-size="12" text-anchor="start" fill="var(--muted)">-S3</text>
+<circle cx="420" cy="152" r="3.5" fill="var(--fg-2)"/>
+<circle cx="232" cy="192" r="3.5" fill="var(--fg-2)"/>
+<text x="240" y="196" font-size="12" text-anchor="start" fill="var(--fg)">+10 V</text>
+<circle cx="232" cy="216" r="3.5" fill="var(--fg-2)"/>
+<text x="240" y="220" font-size="12" text-anchor="start" fill="var(--fg)">AI1</text>
+<circle cx="232" cy="240" r="3.5" fill="var(--fg-2)"/>
+<text x="240" y="244" font-size="12" text-anchor="start" fill="var(--fg)">GND</text>
+<rect x="330" y="182" width="80" height="20" stroke="var(--fg-2)" stroke-width="2" fill="none"/>
+<text x="370" y="176" font-size="12" text-anchor="middle" fill="var(--fg)" font-weight="600">-R1</text>
+<line x1="290" y1="192" x2="330" y2="192" stroke="var(--fg-2)" stroke-width="2" fill="none" />
+<text x="296" y="186" font-size="12" text-anchor="start" fill="var(--accent)" font-weight="600">14</text>
+<path d="M 290 216 H 370 V 204" stroke="var(--fg-2)" stroke-width="2" fill="none"/>
+<path d="M 364 211 L 370 204 L 376 211" stroke="var(--fg-2)" stroke-width="2" fill="none"/>
+<text x="296" y="210" font-size="12" text-anchor="start" fill="var(--accent)" font-weight="600">15</text>
+<path d="M 290 240 H 430 V 192 H 410" stroke="var(--fg-2)" stroke-width="2" fill="none"/>
+<text x="296" y="234" font-size="12" text-anchor="start" fill="var(--accent)" font-weight="600">16</text>
+<text x="222" y="298" font-size="12" text-anchor="start" fill="var(--muted)">Mando a 24 V CC del variador.</text>
+<text x="222" y="314" font-size="12" text-anchor="start" fill="var(--muted)">Números de conductor = lista</text>
+<text x="222" y="330" font-size="12" text-anchor="start" fill="var(--muted)">de cables.</text>
+</svg>

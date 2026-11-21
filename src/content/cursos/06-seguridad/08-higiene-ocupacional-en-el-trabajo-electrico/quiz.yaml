@@ -1,0 +1,91 @@
+# Autoevaluación de M6-L08 · Higiene ocupacional: luz, ruido, calor y químicos
+# 8 preguntas; p06 y p07 son de repaso espaciado (repasoDe).
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "¿Cómo colocas el luxómetro para comprobar la iluminación de un banco de trabajo?"
+    opciones:
+      - { texto: "Sobre el banco, en el plano de la tarea, con el sensor hacia arriba.", correcta: true, retro: "Correcto: mides la luz que llega a la tarea, y repites en varios puntos sin tapar el sensor con el cuerpo." }
+      - { texto: "Pegado a la luminaria, con el sensor hacia ella.", retro: "Ahí hay mucha más luz que la que recibe tu tarea; el valor no sirve para compararlo con la norma." }
+      - { texto: "En el piso, apuntando hacia el techo.", retro: "El piso no es el plano de la tarea; la lectura no representa lo que ves al trabajar." }
+      - { texto: "Colgado de tu cuello, con el sensor hacia ti.", retro: "Tu cuerpo tapa el sensor y la lectura sale baja y falsa." }
+    explicacion: "La iluminancia se mide donde se hace la tarea, con el sensor orientado hacia la luz y en varios puntos, para comparar con los valores de la COVENIN 2249-93."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Con el criterio de 85 dBA para 8 horas y cambio de 3 dB, ¿cuántas horas al día puedes estar expuesto a 94 dBA?"
+    respuesta: { valor: 1.0, unidad: "h", tolerancia: { rel: 0.02 }, decimales: 1 }
+    verificar: { expr: "8/2^((94-85)/3)" }
+    erroresComunes:
+      - { valor: 3.0, tolerancia: { abs: 0.1 }, retro: "Dividiste los 9 dB entre 3 y lo tomaste como horas. Son 3 escalones de 3 dB: el tiempo se divide entre 2 tres veces." }
+      - { valor: 4.0, tolerancia: { abs: 0.1 }, retro: "4 h es el tiempo a 88 dBA, un solo escalón de 3 dB." }
+    explicacion: "De 85 a 94 dBA hay 9 dB, es decir, 3 escalones de 3 dB. T = 8 h / 2^3 = 1 h."
+    dificultad: 2
+
+  - id: p03
+    tipo: numerica
+    enunciado: "Una jornada tiene 4 h a 88 dBA y 2 h a 91 dBA (con criterio de 85 dBA y 3 dB). ¿Cuál es la dosis de ruido, en porcentaje?"
+    respuesta: { valor: 200, unidad: "%", tolerancia: { rel: 0.02 }, decimales: 0 }
+    verificar: { expr: "100*(4/(8/2^((88-85)/3))+2/(8/2^((91-85)/3)))" }
+    erroresComunes:
+      - { valor: 100, tolerancia: { abs: 2 }, retro: "Solo contaste una de las dos exposiciones. Las dos fracciones se suman." }
+    explicacion: "Tiempo permitido: 4 h a 88 dBA y 2 h a 91 dBA. Fracciones: 4/4 = 1 y 2/2 = 1. La dosis es 100 × (1 + 1) = 200 %: duplica el límite."
+    dificultad: 2
+
+  - id: p04
+    tipo: verdadero-falso
+    enunciado: "El SF6 es más pesado que el aire, no tiene olor y puede acumularse en fosas y sótanos."
+    respuesta: true
+    retroVerdadero: "Correcto: por eso no basta con «oler» y hay que medir y ventilar antes de entrar."
+    retroFalso: "Es verdadero: el SF6 es incoloro, inodoro y unas cinco veces más denso que el aire."
+    explicacion: "Al ser inodoro y más denso que el aire, el SF6 se acumula abajo, desplaza el oxígeno y no avisa. Por eso se mide la atmósfera antes de entrar a espacios bajos."
+    dificultad: 1
+
+  - id: p05
+    tipo: opcion-unica
+    enunciado: "Encuentras en un cuarto un transformador antiguo en aceite, sin placa legible. ¿Qué haces?"
+    opciones:
+      - { texto: "Lo tratas como posible PCB: no lo abres ni lo mueves y avisas al supervisor.", correcta: true, retro: "Correcto: sin placa que lo descarte, se asume sospechoso y lo gestiona personal especializado." }
+      - { texto: "Lo abres para ver el aceite y decidir.", retro: "Abrirlo expone a una sustancia tóxica que se absorbe por la piel." }
+      - { texto: "Tomas una muestra de aceite a mano y la llevas al taller.", retro: "El muestreo lo hace personal especializado y autorizado, con protección adecuada." }
+      - { texto: "Lo limpias con solvente para leer la placa.", retro: "Puedes esparcir contaminación y añades un riesgo químico; avisa primero." }
+    explicacion: "Los equipos antiguos sin etiqueta de «libre de PCB» se asumen con PCB hasta demostrar lo contrario. No se abren, se mueven ni se muestrean sin autorización."
+    dificultad: 1
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M6-L05
+    enunciado: "Un grupo electrógeno hace demasiado ruido en el cuarto. Según la jerarquía de controles, ¿qué haces primero?"
+    opciones:
+      - { texto: "Reducir el ruido en la fuente (encapsulado, silenciador, mantenimiento).", correcta: true, retro: "Correcto: actuar sobre la fuente va antes que el protector." }
+      - { texto: "Entregar protectores auditivos a todos y seguir igual.", retro: "El protector es la última barrera, no la primera." }
+      - { texto: "Poner un letrero que diga «Zona ruidosa» y nada más.", retro: "La señal avisa pero no reduce el ruido; es un control mínimo." }
+      - { texto: "Pedir que nadie se acerque nunca, sin medir.", retro: "Limitar el acceso puede ayudar, pero primero hay que medir y reducir en la fuente." }
+    explicacion: "La jerarquía de controles pide eliminar o reducir el peligro en la fuente antes de recurrir a controles administrativos y, al final, al EPP."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-multiple
+    repasoDe: M6-L07
+    enunciado: "Antes de entrar a una fosa de celdas con SF6, ¿qué es correcto? Marca todas las que apliquen."
+    opciones:
+      - { texto: "Medir la atmósfera (oxígeno y gases) antes de entrar.", correcta: true, retro: "Sí: el SF6 no se ve ni se huele." }
+      - { texto: "Ventilar el espacio.", correcta: true, retro: "Sí: reduce la acumulación de gas." }
+      - { texto: "Dejar a una persona afuera, atenta, en comunicación con quien entra.", correcta: true, retro: "Sí: es la persona que pide ayuda sin entrar." }
+      - { texto: "Entrar rápido, conteniendo la respiración.", retro: "No: no hay forma segura de entrar así y es una causa clásica de víctimas." }
+      - { texto: "Entrar si no hueles nada.", retro: "No: el SF6 no tiene olor." }
+    explicacion: "Una fosa con posible SF6 es un espacio confinado: se mide, se ventila, se autoriza y se deja un vigía afuera. No hay atajos."
+    dificultad: 2
+
+  - id: p08
+    tipo: opcion-unica
+    enunciado: "Un compañero que trabajó al sol en una azotea está confuso y con la piel caliente. ¿Qué haces primero?"
+    opciones:
+      - { texto: "Llamar al 911, llevarlo a la sombra y enfriarlo mientras llega la ayuda.", correcta: true, retro: "Correcto: es un golpe de calor, una emergencia médica." }
+      - { texto: "Dejarlo descansar un rato y ver si mejora.", retro: "El golpe de calor puede empeorar rápido: no esperes." }
+      - { texto: "Darle de beber agua a la fuerza.", retro: "Si no está plenamente consciente, no se le da de beber." }
+      - { texto: "Ponerle una chaqueta para que sude.", retro: "Más abrigo aumenta el calor del cuerpo." }
+    explicacion: "La confusión y la piel caliente indican golpe de calor. Se llama al 911, se lleva a la sombra y se enfría. Para saber más, haz un curso de primeros auxilios certificado."
+    dificultad: 1

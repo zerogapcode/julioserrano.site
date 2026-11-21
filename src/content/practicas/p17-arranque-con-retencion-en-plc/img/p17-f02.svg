@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 326" role="img" aria-labelledby="t2" font-family="JetBrains Mono, monospace" font-size="12" fill="none" stroke="currentColor" stroke-width="2">
+<title id="t2">Programa ladder de la práctica P17: tres renglones</title>
+<line x1="30" y1="20" x2="30" y2="306" stroke="var(--fg-2)"/>
+<line x1="450" y1="20" x2="450" y2="306" stroke="var(--fg-2)"/>
+<!-- renglón 1 -->
+<path d="M30 60H70M106 60H150M186 60H216M216 60V110M216 60H250M286 60H330M216 110H250M286 110H330M330 60V110M330 85H382M412 85H450"/>
+<path d="M70 48V72M106 48V72M150 48V72M186 48V72M250 48V72M286 48V72M250 98V122M286 98V122" stroke="var(--accent)"/>
+<path d="M388 70Q378 85 388 100M406 70Q416 85 406 100" stroke="var(--ok)"/>
+<g fill="var(--fg-2)" stroke="none" text-anchor="middle">
+<text x="88" y="40">%IX0.0</text><text x="88" y="90">Paro</text>
+<text x="168" y="40">%IX0.2</text><text x="168" y="90">Térmico</text>
+<text x="268" y="40">%IX0.1</text><text x="268" y="82">Marcha</text>
+<text x="268" y="146">Retención</text><text x="397" y="62">%QX0.0</text><text x="397" y="118">-K1</text>
+</g>
+<!-- renglón 2 -->
+<path d="M30 190H70M106 190H382M412 190H450"/>
+<path d="M70 178V202M106 178V202" stroke="var(--accent)"/>
+<path d="M388 175Q378 190 388 205M406 175Q416 190 406 205" stroke="var(--ok)"/>
+<g fill="var(--fg-2)" stroke="none" text-anchor="middle">
+<text x="88" y="166">%QX0.0</text><text x="88" y="222">Retención</text>
+<text x="397" y="166">%QX0.1</text><text x="397" y="222">-H1</text>
+</g>
+<g transform="translate(0 16)">
+<path d="M30 260H70M106 260H382M412 260H450"/>
+<path d="M70 248V272M106 248V272M68 274L108 246" stroke="var(--fault)"/>
+<path d="M388 245Q378 260 388 275M406 245Q416 260 406 275" stroke="var(--ok)"/>
+<g fill="var(--fg-2)" stroke="none" text-anchor="middle">
+<text x="88" y="236">%IX0.2</text>
+<text x="397" y="236">%QX0.2</text><text x="397" y="292">-H2</text>
+</g>
+</g>
+</svg>

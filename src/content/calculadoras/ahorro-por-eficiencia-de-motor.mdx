@@ -1,7 +1,84 @@
 ---
 codigo: C13
 titulo: "Ahorro por eficiencia de motor"
-descripcion: "Próximamente."
+descripcion: "Calcula los kW, los kWh y el dinero que ahorras al año al cambiar un motor por otro más eficiente, y en cuánto tiempo recuperas la inversión."
 categoria: motores
-estado: borrador
+lecciones: [M4-L06, M4-L04]
+normas: ["IEC 60034-30-1", "IEC 60034-2-1"]
+tablas: []
+advertencia: "Usa eficiencias de placa o de ensayo siempre que puedas. La tabla de clases IE da el mínimo de cada clase a plena carga, no la eficiencia real de tu motor, y un motor rebobinado puede quedar por debajo."
+estado: generado
 ---
+
+## Para qué sirve
+
+Un motor que trabaja muchas horas puede gastar en energía, en un solo año, varias veces lo que costó. Por eso, cuando se quema, no basta con preguntar cuánto cuesta rebobinarlo.
+
+Esta calculadora compara tu motor con uno más eficiente que haga el mismo trabajo: potencia, energía y dinero ahorrados, y en cuánto tiempo recuperas la inversión.
+
+## Cómo usarla
+
+<Pasos>
+
+1. Escribe la potencia de placa (kW o HP), la carga y las horas al año. Con la carga vacía se toma 100 %, que da el ahorro máximo.
+2. Escribe la eficiencia de placa o de ensayo de cada motor, o elige una clase IE para tomar su mínimo.
+3. Opcional: el costo del kWh y la inversión. Frente a rebobinar, la inversión es la diferencia de precio.
+4. «Cómo se calculó» muestra cada paso con tus números.
+
+</Pasos>
+
+## Cómo se calcula
+
+La eficiencia $\eta$ es la fracción de la potencia eléctrica que sale como potencia mecánica; el resto se pierde en calor. Para entregar la misma potencia en el eje, el motor menos eficiente toma más de la red.
+
+<Formula nombre="Potencia que se deja de tomar" variables={[{s:'\\Delta P', d:'potencia que se deja de tomar de la red', u:'kW'}, {s:'P_{\\text{eje}}', d:'potencia en el eje: potencia de placa × carga', u:'kW'}, {s:'\\eta_1,\\ \\eta_2', d:'eficiencias del motor actual y del nuevo, en fracción'}]}>
+
+$$
+\Delta P = P_{\text{eje}} \cdot \left( \frac{1}{\eta_1} - \frac{1}{\eta_2} \right)
+$$
+
+</Formula>
+
+<Formula nombre="Energía, dinero y retorno" variables={[{s:'\\Delta E', d:'energía ahorrada en un año', u:'kWh'}, {s:'h', d:'horas de trabajo al año', u:'h'}, {s:'C', d:'costo de la energía', u:'USD/kWh o Bs./kWh'}, {s:'A', d:'ahorro anual', u:'USD o Bs.'}, {s:'R', d:'retorno simple de la inversión', u:'años'}]}>
+
+$$
+\Delta E = \Delta P \cdot h \qquad A = \Delta E \cdot C \qquad R = \frac{\text{inversión}}{A}
+$$
+
+</Formula>
+
+<Revision id="c13-r01" tipo="tabla" severidad="media" ref="IEC 60034-30-1:2014, tablas de 60 Hz" confianza="media" estado="pendiente" motivo="Eficiencias mínimas de 4 polos a 60 Hz transcritas de una reproducción de la IEC 60034-30-1:2014; falta cotejarlas con el texto oficial.">
+Sin dato de placa, se toma el mínimo de la clase según la IEC 60034-30-1, referencia internacional, para 4 polos a 60 Hz. Para 15 kW, IE1 exige <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="15" columna="ie1" /> % e IE3, <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="15" columna="ie3" /> %. Entre dos filas, desde el punto medio hacia arriba vale la mayor.
+</Revision>
+
+<Revision id="c13-r02" tipo="normativa" severidad="media" ref="IEC 60034-30-1:2014" confianza="media" estado="pendiente" motivo="Equivalencia tomada de las notas de la tabla transcrita (10 CFR 431.25); confirmar con la norma.">
+En algunas placas verás «NEMA Premium»: a 60 Hz y desde 1,1 kW coincide con IE3.
+</Revision>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="¿Rebobinar o cambiar el motor de una bomba?" verificar={[{expr:'15*0.80', esperado:12}, {expr:'12/0.88', esperado:13.64}, {expr:'12/0.936', esperado:12.82}, {expr:'12/0.88-12', esperado:1.6364}, {expr:'12/0.936-12', esperado:0.8205}, {expr:'12*(1/0.88-1/0.936)', esperado:0.8159}, {expr:'12*(1/0.88-1/0.936)*6000', esperado:4895.1}, {expr:'12*(1/0.88-1/0.936)*6000*0.10', esperado:489.51}, {expr:'1200/(12*(1/0.88-1/0.936)*6000*0.10)', esperado:2.45}, {expr:'1800-600', esperado:1200}]}>
+  <Datos>Bomba con motor de 15 kW (unos 20 HP) al 80 % de carga, 6000 h al año. Motor actual rebobinado: 88,0 % (ensayo del taller). Nuevo: 93,6 % de placa. Rebobinar: 600 USD; motor nuevo: 1800 USD. Energía: 0,10 USD/kWh. Precios supuestos.</Datos>
+  <Paso n="1" titulo="Calcula la potencia en el eje">$P_{\text{eje}} = 15\ \text{kW} \cdot 0{,}80 = 12\ \text{kW}$ <Porque>Los dos moverían la misma bomba.</Porque></Paso>
+  <Paso n="2" titulo="Calcula lo que cada uno toma de la red">$12 / 0{,}88 = 13{,}64\ \text{kW}$ y $12 / 0{,}936 = 12{,}82\ \text{kW}$ <Porque>Lo que pasa de 12 kW son pérdidas: 1,6364 kW contra 0,8205 kW.</Porque></Paso>
+  <Paso n="3" titulo="Saca la diferencia">$\Delta P = 12 \cdot \left( \dfrac{1}{0{,}88} - \dfrac{1}{0{,}936} \right) = 0{,}8159\ \text{kW}$</Paso>
+  <Paso n="4" titulo="Pasa a energía y a dinero">$\Delta E = 0{,}8159\ \text{kW} \cdot 6000\ \text{h} = 4895{,}1\ \text{kWh}$ y $A = 4895{,}1 \cdot 0{,}10 = 489{,}51\ \text{USD}$ al año</Paso>
+  <Paso n="5" titulo="Calcula el retorno">$R = \dfrac{1800 - 600}{489{,}51} = 2{,}45$ años <Porque>Se recupera lo que cuesta de más el motor nuevo.</Porque></Paso>
+  <Resultado>0,8159 kW menos; 4895 kWh y 489,51 USD ahorrados al año; los 1200 USD de diferencia se recuperan en unos 2,5 años.</Resultado>
+  <Comprobacion>ΔP es la diferencia de pérdidas: 1,6364 − 0,8205 = 0,8159 kW ✓. El botón «Ejemplo» carga estos datos.</Comprobacion>
+</EjemploResuelto>
+
+## Limitaciones
+
+- <Revision id="c13-r03" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="La variación de la eficiencia con la carga depende del diseño de cada motor.">La eficiencia de placa es a plena carga. A carga parcial depende del diseño (curva del fabricante) y por debajo de 50 % suele bajar.</Revision>
+- Supone la misma velocidad. Un motor más eficiente suele deslizar menos: en bombas y ventiladores gira algo más rápido y se come parte del ahorro.
+- <Revision id="c13-r04" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Confirmar la estructura de las tarifas industriales vigentes de CORPOELEC (cargo por energía y por demanda) y la moneda de facturación.">Solo cuenta la energía: la factura industrial de CORPOELEC suele cobrar aparte la demanda. Usa solo el cargo por energía.</Revision>
+- El retorno es simple: sin intereses, inflación ni mantenimiento.
+- La tabla IE cubre 4 polos a 60 Hz, de 0,75 a 200 kW.
+
+**Herramienta educativa; no reemplaza el diseño profesional ni la consulta del CEN.**
+
+## Referencias
+
+- IEC 60034-30-1:2014, clases de eficiencia <Norma ref="IEC 60034-30-1" />, e IEC 60034-2-1, ensayos de pérdidas y eficiencia <Norma ref="IEC 60034-2-1" />: referencias internacionales.
+- Lecciones M4-L04 (placa de datos) y M4-L06 (eficiencia de motores y rebobinado).

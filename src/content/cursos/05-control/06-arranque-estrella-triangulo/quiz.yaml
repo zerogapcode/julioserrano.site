@@ -1,0 +1,120 @@
+# Autoevaluación de M5-L06 · Arranque estrella–triángulo y ajuste del térmico
+# 8 preguntas; p06, p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: ordenar
+    enunciado: "Ordena la secuencia del arranque estrella-triángulo desde que pulsas -S2."
+    elementos:
+      - "-K4 empieza a contar y, por su 15-16 cerrado, entra la estrella -K2."
+      - "El 13-14 de -K2 da paso a -K1, que se retiene con su 43-44: el motor arranca en estrella."
+      - "Se cumple el tiempo: el 15-16 de -K4 se abre y cae -K2."
+      - "El 21-22 de -K2 vuelve a cerrar y, con el 15-18 de -K4 cerrado, entra -K3."
+      - "El motor trabaja en triángulo con -K1 y -K3 cerrados."
+    explicacion: "La estrella cierra primero y sin corriente; -K1 entra por el 13-14 de -K2 y establece la corriente. Al cumplirse el tiempo de -K4, cae -K2 y solo cuando su 21-22 vuelve a cerrar puede entrar -K3: esa espera es la pausa de la transición abierta."
+    dificultad: 2
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Un motor tiene 42 A de corriente de placa y el relé térmico -F2 va en los devanados, después de la derivación de -K3. ¿En cuántos amperios ajustas -F2?"
+    respuesta: { valor: 24.2, unidad: "A", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "42/sqrt(3)" }
+    erroresComunes:
+      - { valor: 42, tolerancia: { abs: 0.2 }, retro: "42 A es la corriente de línea. Por -F2, en los devanados, pasa la corriente de un devanado: In/√3." }
+      - { valor: 14, tolerancia: { abs: 0.2 }, retro: "Dividiste entre 3. El tercio es la relación entre la corriente de arranque en estrella y la directa; la de un devanado en triángulo es In/√3." }
+      - { valor: 72.7, tolerancia: { abs: 0.3 }, retro: "Multiplicaste por √3. La corriente de un devanado en triángulo es menor que la de línea: se divide." }
+    explicacion: "En triángulo, la corriente de línea es √3 veces la de un devanado. -F2 en los devanados lleva In/√3 = 42 A / 1,732 = 24,2 A, unas 0,58 veces la corriente de placa."
+    dificultad: 2
+
+  - id: p03
+    tipo: opcion-unica
+    enunciado: "La red es de 480 V. ¿Cuál de estos motores admite arranque estrella-triángulo?"
+    opciones:
+      - { texto: "6 puntas, 460/800 V Δ/Y.", correcta: true, retro: "Correcto: en 480 V trabaja en triángulo (460 V, dentro de la tolerancia) y tiene los seis extremos libres." }
+      - { texto: "6 puntas, 265/460 V Δ/Y.", retro: "En 480 V este motor debe trabajar en estrella. En triángulo cada devanado recibiría 480 V en vez de 265 V y se quemaría." }
+      - { texto: "9 puntas, 230/460 V.", retro: "El motor de 9 puntas trae tres extremos unidos por dentro: no se puede abrir su estrella para pasar a triángulo." }
+      - { texto: "6 puntas, 380/660 V Δ/Y.", retro: "Su tensión de triángulo es 380 V: en 480 V cada devanado recibiría 26 % más, fuera de la tolerancia." }
+    explicacion: "Hacen falta dos condiciones: seis extremos libres (6 o 12 puntas) y una tensión de placa en triángulo igual a la de la red, dentro de la tolerancia usual de ±10 %."
+    dificultad: 2
+
+  - id: p04
+    tipo: encontrar-falla
+    enunciado: "Revisa el esquema y el síntoma. ¿Cuál es el elemento defectuoso más probable?"
+    esquema: |
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F2 = rele-termico
+      S1 = pulsador "Paro"
+      S2 = pulsador "Marcha"
+      K1 = contactor "Línea"
+      K2 = contactor "Estrella"
+      K3 = contactor "Triángulo"
+      K4 = temporizador-on
+      H1 = lampara verde "Marcha"
+      H3 = lampara blanco "Estrella"
+      H2 = lampara ambar "Falla"
+      retardo: K4 6s
+      via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K4
+      via: {4} K4[15-16] K3[21-22] K2
+      via: {4} ( K2[13-14] | K1[43-44] ) K1
+      via: {4} K4[15-18] K2[21-22] K3
+      via: K2[43-44] H3
+      via: K3[43-44] H1
+      via: F2[97-98] H2
+    sintoma: "El motor arranca en estrella y se queda así: pasan 20 s, la lámpara blanca -H3 sigue encendida y la verde -H1 nunca enciende."
+    candidatos:
+      - { id: "K4", etiqueta: "Bobina de -K4", correcta: true, retro: "Correcto: con la bobina abierta, -K4 nunca cuenta. Su 15-16 sigue cerrado y mantiene -K2, y su 15-18 nunca cierra -K3." }
+      - { id: "K4:15-18", etiqueta: "-K4 (15-18)", retro: "Si solo fallara el 15-18, al cumplirse el tiempo el 15-16 abriría y -K2 caería: -H3 se apagaría y el motor se iría frenando." }
+      - { id: "K3", etiqueta: "Bobina de -K3", retro: "Con la bobina de -K3 abierta, -K2 caería igual a los 6 s y -H3 se apagaría; el motor quedaría sin triángulo." }
+      - { id: "K3:21-22", etiqueta: "-K3 (21-22)", retro: "Ese contacto está en la vía de -K2: si estuviera abierto, la estrella no entraría y -K1 tampoco, porque entra por el 13-14 de -K2." }
+      - { id: "K1:13-14", etiqueta: "-K1 (13-14)", retro: "Sin la retención, todo caería al soltar -S2. Aquí el motor sigue en estrella sin pulsar nada." }
+    explicacion: "Si la estrella se mantiene indefinidamente, el 15-16 de -K4 nunca se abrió: el temporizador no contó. Como -K2 y -K1 funcionan, el conductor 4 tiene tensión; lo que falla es la bobina de -K4 (o su temporizador interno)."
+    dificultad: 2
+
+  - id: p05
+    tipo: verdadero-falso
+    enunciado: "En estrella, el par de arranque del motor baja a la mitad del par de arranque directo."
+    respuesta: false
+    retroVerdadero: "Es falso: el par crece con el cuadrado de la tensión del devanado. Con V/√3, el par queda en (1/√3)² = 1/3."
+    retroFalso: "Correcto: baja a un tercio, no a la mitad, porque el par depende del cuadrado de la tensión del devanado."
+    explicacion: "En estrella cada devanado recibe V/√3. El par es proporcional al cuadrado de esa tensión: (1/√3)² = 1/3. Por eso este arranque no sirve para cargas que piden mucho par al arrancar."
+    dificultad: 1
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M5-L02
+    enunciado: "En un temporizador a la conexión, ¿qué hace el contacto 15-18 cuando su bobina recibe tensión?"
+    opciones:
+      - { texto: "Se cierra cuando pasa el tiempo ajustado.", correcta: true, retro: "Correcto: 15-18 es un NA temporizado; en el estrella-triángulo da paso a -K3." }
+      - { texto: "Se cierra en el acto y se abre cuando pasa el tiempo.", retro: "Así no trabaja el 15-18 a la conexión: espera el tiempo con el contacto abierto y luego cierra." }
+      - { texto: "Se abre cuando pasa el tiempo ajustado.", retro: "Ese es el 15-16, NC temporizado: en el estrella-triángulo es el que hace caer -K2." }
+      - { texto: "No cambia: es un contacto instantáneo.", retro: "Los instantáneos son x1-x2 y x3-x4 (11-12, 13-14). Las cifras 5-8 indican un contacto temporizado." }
+    explicacion: "En un temporizador a la conexión, los contactos temporizados conmutan cuando se cumple el tiempo desde que la bobina recibe tensión: el 15-16 (NC) se abre y el 15-18 (NA) se cierra."
+    dificultad: 1
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M1-L09
+    enunciado: "Un motor está conectado en estrella a una red de 480 V. ¿Qué tensión recibe cada devanado?"
+    respuesta: { valor: 277, unidad: "V", tolerancia: { abs: 1 }, decimales: 0 }
+    verificar: { expr: "480/sqrt(3)" }
+    erroresComunes:
+      - { valor: 480, tolerancia: { abs: 1 }, retro: "480 V es lo que recibe cada devanado en triángulo. En estrella se divide entre √3." }
+      - { valor: 831, tolerancia: { abs: 2 }, retro: "Multiplicaste por √3. En estrella la tensión del devanado es menor que la de línea." }
+      - { valor: 160, tolerancia: { abs: 1 }, retro: "Dividiste entre 3. La relación entre tensión de línea y de fase en estrella es √3, no 3." }
+    explicacion: "En estrella, la tensión de cada devanado es la tensión de línea entre √3: 480 V / 1,732 = 277 V."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-multiple
+    repasoDe: M5-L05
+    enunciado: "¿Qué impide que -K2 (estrella) y -K3 (triángulo) cierren a la vez? Marca todas las correctas."
+    opciones:
+      - { texto: "El 21-22 de -K3 en serie con la bobina de -K2.", correcta: true, retro: "Sí: es la mitad del enclavamiento eléctrico; -K2 no entra si -K3 está cerrado." }
+      - { texto: "El 21-22 de -K2 en serie con la bobina de -K3.", correcta: true, retro: "Sí: -K3 no entra hasta que -K2 haya abierto y su 21-22 vuelva a cerrar." }
+      - { texto: "Un enclavamiento mecánico entre -K2 y -K3, si el arrancador lo trae.", correcta: true, retro: "Sí: bloquea físicamente el cierre de uno mientras el otro está cerrado, aunque falle el mando." }
+      - { texto: "El relé térmico -F2.", retro: "-F2 protege contra sobrecarga; no evita que estrella y triángulo cierren juntos." }
+      - { texto: "El 13-14 de -K1.", retro: "Es la retención del mando: mantiene la marcha al soltar -S2, no enclava -K2 con -K3." }
+    explicacion: "Como en la inversión de giro, los NC 21-22 cruzados forman el enclavamiento eléctrico, y el enclavamiento mecánico lo respalda si un contacto se suelda. Estrella y triángulo cerrados a la vez son un cortocircuito entre fases."
+    dificultad: 1

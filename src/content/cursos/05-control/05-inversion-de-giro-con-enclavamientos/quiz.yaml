@@ -1,0 +1,115 @@
+# Autoevaluación de M5-L05 · Inversión de giro con enclavamiento eléctrico y mecánico
+# 8 preguntas: p06, p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "En un arrancador inversor sin enclavamientos, -K1 y -K2 cierran a la vez. ¿Qué ocurre?"
+    opciones:
+      - { texto: "Un cortocircuito entre L1 y L3 a través de los bornes U1 y W1; -Q1 dispara.", correcta: true, retro: "Correcto: -K1 une U1 con L1 y -K2 une U1 con L3. Las dos fases quedan unidas sin el motor de por medio." }
+      - { texto: "El motor se queda quieto porque recibe dos secuencias opuestas.", retro: "El motor no llega a «ver» dos secuencias: antes, L1 y L3 quedan unidas en sus bornes y hay un cortocircuito franco." }
+      - { texto: "El relé térmico -F2 dispara por sobrecarga y protege el circuito.", retro: "-F2 está después del punto donde se unen las salidas de -K1 y -K2: el cortocircuito no pasa por él. Actúa -Q1, y antes ya hubo un arco en los contactos." }
+      - { texto: "Un cortocircuito entre L1 y L2.", retro: "L2 va a V1 por los dos contactores: no cambia de borne. Las fases que se cruzan son L1 y L3." }
+    explicacion: "-K1 conecta L1-L2-L3 con U1-V1-W1 y -K2 conecta L3-L2-L1. Con los dos cerrados, U1 y W1 unen L1 con L3: un cortocircuito entre fases que solo limita la red. Por eso existen los enclavamientos."
+    dificultad: 1
+
+  - id: p02
+    tipo: encontrar-falla
+    enunciado: "Revisa el esquema y el síntoma. ¿Cuál es el elemento defectuoso más probable?"
+    esquema: |
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F2 = rele-termico
+      S1 = pulsador "Paro"
+      S2 = pulsador "Adelante"
+      S3 = pulsador "Atrás"
+      K1 = contactor "Adelante"
+      K2 = contactor "Atrás"
+      H1 = lampara verde "Adelante"
+      H3 = lampara blanco "Atrás"
+      H2 = lampara ambar "Falla"
+      via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K2[21-22] K1
+      via: {3} ( S3[13-14] | K2[13-14] ) {5} K1[21-22] K2
+      via: K1[43-44] H1
+      via: K2[43-44] H3
+      via: F2[97-98] H2
+      enclavamiento: K1 K2
+    sintoma: "Adelante funciona bien. Con el motor parado y -S3 pulsado, -K2 no se mueve. El voltímetro marca 120 V entre K1:21 y N, y 0 V entre K1:22 y N."
+    candidatos:
+      - { id: "K1:21-22", etiqueta: "-K1 (21-22)", correcta: true, retro: "Correcto: con -K1 en reposo ese NC debería estar cerrado. Hay tensión a su entrada y no a su salida: está abierto (sucio, mal encajado o con un cable suelto)." }
+      - { id: "K2", etiqueta: "Bobina de -K2", retro: "Si la bobina estuviera abierta, el borne 22 de -K1 tendría 120 V, porque el 21-22 sí conduciría. La tensión se pierde antes de la bobina." }
+      - { id: "S3:13-14", etiqueta: "-S3 (13-14)", retro: "Si -S3 no cerrara, el borne 21 de -K1 marcaría 0 V. Marca 120 V: la tensión pasa por -S3 y por el conductor 5." }
+      - { id: "S1:11-12", etiqueta: "-S1 (11-12)", retro: "El paro está en la parte común: si estuviera abierto, adelante tampoco funcionaría." }
+      - { id: "F3", etiqueta: "Fusible -F3", retro: "Con el fusible abierto no funcionaría ningún sentido, y no habría 120 V en K1:21." }
+    explicacion: "Se busca dónde se pierde la tensión: 120 V a la entrada del 21-22 de -K1 y 0 V a su salida, con -K1 en reposo, señalan ese contacto. Adelante funciona porque su vía no pasa por él. Con el tablero sin tensión y bloqueado, se confirma con el óhmetro."
+    dificultad: 2
+
+  - id: p03
+    tipo: ordenar
+    enunciado: "Con los tres enclavamientos y el motor hacia adelante, pulsas -S3 sin pasar por paro. Ordena lo que ocurre."
+    elementos:
+      - "Se abre el NC 21-22 de -S3, en la vía de -K1."
+      - "-K1 suelta y abre sus contactos principales y su retención."
+      - "El NC 21-22 de -K1 vuelve a cerrar en la vía de -K2."
+      - "El NA 13-14 de -S3 alimenta la bobina de -K2, que cierra y se retiene."
+      - "El motor frena por contracorriente, pasa por cero y acelera hacia atrás."
+    explicacion: "El NC del pulsador abre antes de que cierre su NA. -K1 cae, su 21-22 se cierra y solo entonces -K2 puede recibir tensión. La secuencia invertida llega con el motor girando: frenado por contracorriente, con pico de corriente y golpe mecánico."
+    dificultad: 2
+
+  - id: p04
+    tipo: numerica
+    enunciado: "Un portón se mueve a 0,2 m/s y, según el fabricante, tarda 0,4 s en detenerse después de que abre el final de carrera. Con desaceleración uniforme, ¿cuántos milímetros recorre hasta parar?"
+    respuesta: { valor: 40, unidad: "mm", tolerancia: { abs: 1 }, decimales: 0 }
+    verificar: { expr: "0.2*0.4/2*1000" }
+    erroresComunes:
+      - { valor: 80, tolerancia: { abs: 1 }, retro: "Multiplicaste la velocidad inicial por el tiempo. Mientras frena, la velocidad media es la mitad: divide entre 2." }
+      - { valor: 0.04, tolerancia: { abs: 0.005 }, retro: "Ese es el resultado en metros; la pregunta pide milímetros (× 1000)." }
+    explicacion: "d = v·t/2 = 0,2 m/s × 0,4 s / 2 = 0,04 m = 40 mm. La leva del final se coloca al menos esa distancia antes del tope, con margen."
+    dificultad: 2
+
+  - id: p05
+    tipo: verdadero-falso
+    enunciado: "El enclavamiento mecánico corta la tensión de la bobina del otro contactor, así que puede reemplazar al eléctrico."
+    respuesta: false
+    retroVerdadero: "Es falso: el enclavamiento mecánico solo frena la armadura. La bobina sigue recibiendo tensión, consume mucha corriente con la armadura abierta y se quema."
+    retroFalso: "Correcto: no corta nada eléctrico; solo impide el cierre. Por eso va siempre junto con el enclavamiento eléctrico (21-22)."
+    explicacion: "El mecánico es un respaldo contra fallas del eléctrico (contacto pegado, cable puenteado). El eléctrico evita que la bobina reciba tensión. Juntos impiden el cortocircuito sin quemar bobinas."
+    dificultad: 1
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M4-L03
+    enunciado: "Un motor gira hacia adelante con L1-U1, L2-V1, L3-W1. ¿Qué conexión lo hace girar al revés?"
+    opciones:
+      - { texto: "L3-U1, L2-V1, L1-W1.", correcta: true, retro: "Correcto: se intercambian dos fases (L1 y L3) y la secuencia se invierte. Es lo que hace -K2." }
+      - { texto: "L2-U1, L3-V1, L1-W1.", retro: "Es una rotación de las tres fases: la secuencia sigue siendo la misma y el motor gira igual." }
+      - { texto: "L3-U1, L1-V1, L2-W1.", retro: "También es una rotación de las tres fases; no cambia el sentido del campo." }
+      - { texto: "Ninguna: para invertir hay que cambiar las conexiones de la caja de bornes de estrella a triángulo.", retro: "Estrella o triángulo cambian la tensión en cada devanado, no el sentido de giro." }
+    explicacion: "El campo giratorio sigue la secuencia de fases. Intercambiar dos cualesquiera la invierte; rotar las tres la deja igual."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M5-L04
+    enunciado: "En el mando de inversión, ¿dónde va el pulsador de paro -S1?"
+    opciones:
+      - { texto: "En la parte común, en serie antes de que el mando se divida en las vías de -K1 y -K2.", correcta: true, retro: "Correcto: un solo NC detiene el motor en cualquier sentido, con prioridad sobre las marchas." }
+      - { texto: "En paralelo con cada pulsador de marcha.", retro: "En paralelo, el paro cerraría un camino en vez de abrirlo: el motor arrancaría al pulsarlo." }
+      - { texto: "Solo en la vía de -K1, porque atrás se para con el final de carrera.", retro: "Entonces no habría forma de parar el motor girando hacia atrás antes de llegar al extremo." }
+      - { texto: "En serie con la retención 13-14 de cada contactor, dentro del paralelo.", retro: "Así el paro no tendría prioridad: con la marcha pulsada, el motor seguiría por la otra rama." }
+    explicacion: "Como en el arranque directo, el paro es un NC en serie y antes del paralelo. En la inversión, esa parte común (con -F2 95-96) alimenta las dos vías, así que un solo paro sirve para los dos sentidos."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-multiple
+    repasoDe: M5-L02
+    enunciado: "¿Qué contactos auxiliares de -K2 puedes usar como enclavamiento eléctrico en la vía de -K1? Marca todos los correctos."
+    opciones:
+      - { texto: "21-22", correcta: true, retro: "Sí: cifras de función 1-2, NC. Es el que se usa normalmente." }
+      - { texto: "11-12", correcta: true, retro: "Sí: también es NC (cifras 1-2); sirve si está libre." }
+      - { texto: "13-14", retro: "No: es NA; cerraría la vía de -K1 justo cuando -K2 está cerrado." }
+      - { texto: "43-44", retro: "No: es NA, el que usamos para la lámpara -H3." }
+      - { texto: "95-96", retro: "No: 95-96 es el NC del relé térmico, no un auxiliar del contactor." }
+    explicacion: "El enclavamiento necesita un contacto que se abra cuando el otro contactor cierra: un NC auxiliar (x1-x2). Las cifras 3-4 indican NA."
+    dificultad: 1

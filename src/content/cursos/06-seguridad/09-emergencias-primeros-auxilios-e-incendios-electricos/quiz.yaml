@@ -1,0 +1,81 @@
+# Autoevaluación de M6-L09 · Emergencias eléctricas: rescate, RCP y extintores
+# 7 preguntas; p06 y p07 son de repaso espaciado (repasoDe).
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: ordenar
+    enunciado: "Ordena la secuencia de rescate de una persona que quedó en contacto con un equipo energizado."
+    elementos:
+      - "Asegura la escena y no toques a la víctima mientras haya contacto."
+      - "Corta la energía en el interruptor o seccionador más cercano."
+      - "Pide que llamen al 911 y que traigan el DEA."
+      - "Evalúa si la víctima responde y si respira con normalidad."
+      - "Si no responde ni respira con normalidad, inicia la RCP y usa el DEA."
+    explicacion: "Tu seguridad va primero: si tocas a la víctima antes de cortar la energía, puedes convertirte en la segunda. Con la energía cortada, pides ayuda (911 y DEA) y evalúas. Solo entonces, si hace falta, empiezas las compresiones y usas el DEA en cuanto llegue."
+    dificultad: 1
+
+  - id: p02
+    tipo: opcion-unica
+    enunciado: "Un compañero está pegado a una herramienta con la carcasa energizada a 120 V. El interruptor está a pocos pasos. ¿Qué haces primero?"
+    opciones:
+      - { texto: "Cortar la energía en el interruptor y, con la tensión cortada, atenderlo.", correcta: true, retro: "Correcto: cortar la energía elimina el peligro para ti y para la víctima." }
+      - { texto: "Agarrarlo del brazo y jalarlo con fuerza para soltarlo.", retro: "La corriente puede pasar por su cuerpo al tuyo: serían dos víctimas en lugar de una." }
+      - { texto: "Echarle agua a la herramienta para enfriarla.", retro: "El agua conduce la corriente y aumenta el riesgo de choque para todos." }
+      - { texto: "Empujarlo con una barra metálica.", retro: "El metal es conductor: la corriente pasaría por la barra hasta ti." }
+    explicacion: "Si puedes cortar la energía sin riesgo, es lo primero. Solo si no es posible y la tensión es baja, una persona calificada puede apartarlo con un elemento aislante seco; nunca con las manos, metal ni agua."
+    dificultad: 1
+
+  - id: p03
+    tipo: verdadero-falso
+    enunciado: "Si una persona recibe un choque eléctrico y dice sentirse bien, no necesita evaluación médica."
+    respuesta: false
+    retroVerdadero: "Es falso: sentirse bien no descarta lesiones. Pueden aparecer alteraciones del ritmo del corazón u otros daños horas después."
+    retroFalso: "Correcto: toda persona que reciba un choque debe ser evaluada por un médico, aunque no tenga síntomas."
+    explicacion: "La corriente puede alterar el ritmo del corazón o dañar tejidos por dentro sin dejar señales visibles. Por eso toda persona que haya recibido un choque eléctrico debe ser evaluada por personal médico."
+    dificultad: 1
+
+  - id: p04
+    tipo: opcion-multiple
+    enunciado: "Un tablero con tensión empieza a arder. ¿Cuáles de estos agentes son adecuados para apagar el conato? Marca todos los correctos."
+    opciones:
+      - { texto: "Extintor de dióxido de carbono (CO₂).", correcta: true, retro: "Sí: no conduce la corriente y no deja residuo. Cuidado en recintos cerrados." }
+      - { texto: "Extintor de polvo químico seco (PQS).", correcta: true, retro: "Sí: no conduce la corriente, aunque su polvo daña los equipos." }
+      - { texto: "Agua con una manguera.", retro: "No: el agua conduce la corriente y puedes sufrir un choque." }
+      - { texto: "Espuma acuosa.", retro: "No: contiene agua y conduce la corriente." }
+    explicacion: "Con tensión, el fuego es clase C: se usa CO₂ o PQS. El agua y la espuma acuosa conducen la corriente. Lo ideal, si es seguro, es cortar la energía, y el extintor solo sirve para un fuego pequeño y reciente."
+    dificultad: 2
+
+  - id: p05
+    tipo: numerica
+    enunciado: "Haces compresiones a 110 por minuto. ¿Cuántos segundos tardas en dar 30 compresiones?"
+    respuesta: { valor: 16.4, unidad: "s", tolerancia: { rel: 0.02 }, decimales: 1 }
+    verificar: { expr: "30/110*60" }
+    erroresComunes:
+      - { valor: 0.27, tolerancia: { abs: 0.02 }, retro: "Ese resultado está en minutos (30/110). Multiplícalo por 60 para pasarlo a segundos." }
+      - { valor: 3.67, tolerancia: { abs: 0.1 }, retro: "Dividiste 110 entre 30. Se pide el tiempo de 30 compresiones: 30 entre 110 compresiones por minuto, por 60." }
+    explicacion: "110 compresiones por minuto: 30 compresiones tardan 30/110 min = 0,27 min, es decir, 0,27 × 60 = 16,4 s. Las pausas para ventilar o analizar con el DEA se suman a ese tiempo."
+    dificultad: 2
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M6-L01
+    enunciado: "¿Qué efecto de la corriente en el cuerpo se corrige con un DEA?"
+    opciones:
+      - { texto: "La fibrilación ventricular.", correcta: true, retro: "Correcto: el corazón tiembla sin bombear y la descarga puede devolverle un ritmo organizado." }
+      - { texto: "Una quemadura en la mano.", retro: "Las quemaduras no se tratan con descarga: requieren cubrir la herida y atención médica." }
+      - { texto: "El dolor muscular por una contracción.", retro: "Las contracciones musculares no necesitan descarga; son efecto de la corriente que cede al cortarla." }
+      - { texto: "La percepción de un hormigueo.", retro: "La simple percepción no es un paro del corazón: no requiere DEA." }
+    explicacion: "La fibrilación ventricular es la causa principal de muerte por choque eléctrico (M6-L01). El DEA detecta ese ritmo y da la descarga que puede corregirlo, mientras la RCP mantiene algo de circulación."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M6-L02
+    enunciado: "Tras un accidente grave de trabajo y una vez atendida la víctima, ¿qué debe hacer además la empresa?"
+    opciones:
+      - { texto: "Declararlo ante el INPSASEL en el plazo que fija la ley y analizar sus causas.", correcta: true, retro: "Correcto: la declaración es obligatoria y el análisis evita que se repita." }
+      - { texto: "Limpiar y reparar todo enseguida para volver a producir.", retro: "Alterar la escena borra la evidencia de la causa y retrasa la investigación." }
+      - { texto: "Esperar a que la víctima presente una denuncia.", retro: "La declaración es una obligación del empleador, no depende de que alguien reclame." }
+      - { texto: "Dejar un aviso interno y no informar a ningún ente.", retro: "El aviso interno no cumple con la declaración que exige la ley (M6-L02)." }
+    explicacion: "Después de la atención y de asegurar la escena, el empleador declara el accidente ante el INPSASEL en los plazos de ley (ver M6-L02) y analiza sus causas con un plan de acción."
+    dificultad: 1

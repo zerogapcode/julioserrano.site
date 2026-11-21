@@ -1,0 +1,242 @@
+---
+/**
+ * C12 · Llenado de tubería. Sin props.
+ * Lógica pura: src/lib/calc/llenado-de-tuberia.ts. Elemento: ./calc-llenado.ts.
+ * Las tablas se leen de src/data/tablas en el build; al navegador llegan solo los datos que usa (data-tablas).
+ * Viene cargada con el ejemplo de la página (4 × 1/0 AWG + 1 × 6 AWG THHN/THWN-2 en EMT → 1 1/2 pulg, 38,9 %).
+ * Todo el contenido dinámico se escribe dentro de .c12 (estilos :global con ámbito en ese nodo).
+ */
+import tabla1 from '../../../data/tablas/cen-cap9-tabla-1.json';
+import tabla4emt from '../../../data/tablas/cen-cap9-tabla-4-emt.json';
+import tabla4pvc from '../../../data/tablas/cen-cap9-tabla-4-pvc40.json';
+import tabla4rmc from '../../../data/tablas/cen-cap9-tabla-4-rmc.json';
+import tabla5 from '../../../data/tablas/cen-cap9-tabla-5.json';
+import { CANALIZACIONES, compactarTablas, type Canalizacion, type TablaCruda } from '../../../lib/calc/llenado-de-tuberia.ts';
+
+const datos = compactarTablas({
+  porcentajes: tabla1 as TablaCruda,
+  emt: tabla4emt as TablaCruda,
+  pvc40: tabla4pvc as TablaCruda,
+  rmc: tabla4rmc as TablaCruda,
+  conductores: tabla5 as TablaCruda,
+});
+const id = 'c12';
+/** Filas de grupos que se dibujan (las que pasan de los del ejemplo quedan ocultas). */
+const MAX_GRUPOS = 6;
+const tipo0 = datos.tipos[0] ?? '';
+const ej = {
+  canalizacion: 'emt',
+  grupos: [
+    { cantidad: '4', tipo: tipo0, calibre: '1/0' },
+    { cantidad: '1', tipo: tipo0, calibre: '6' },
+  ],
+  tamano: '',
+};
+/** Calibres en el orden de la Tabla 5 (unión de los tipos). */
+const calibres: Array<{ calibre: string; nombre: string }> = [];
+for (const c of datos.conductores) if (!calibres.some((x) => x.calibre === c.calibre)) calibres.push({ calibre: c.calibre, nombre: c.nombre });
+/** Tamaños comerciales (unión de las tres canalizaciones, de menor a mayor). */
+const tamanos: Array<{ comercial: string; metrico: number }> = [];
+for (const c of CANALIZACIONES)
+  for (const t of datos.canalizaciones[c]) if (!tamanos.some((x) => x.comercial === t.comercial)) tamanos.push({ comercial: t.comercial, metrico: t.metrico });
+tamanos.sort((a, b) => a.metrico - b.metrico);
+const filas = Array.from({ length: MAX_GRUPOS }, (_, i) => ({ i, v: ej.grupos[i] }));
+const ETIQUETA_CANAL: Record<Canalizacion, string> = { emt: 'EMT', pvc40: 'PVC cédula 40', rmc: 'RMC' };
+---
+<calc-llenado-tuberia class="c12" data-ejemplo={JSON.stringify(ej)} data-tablas={JSON.stringify(datos)}>
+  <form class="c12-form" novalidate aria-describedby={`${id}-intro`}>
+    <p class="c12-intro" id={`${id}-intro`}>
+      Anota cada grupo de conductores iguales: cantidad, aislamiento y calibre. Cuenta también el neutro y el conductor de puesta a tierra. El resultado se actualiza mientras escribes.
+    </p>
+
+    <fieldset class="c12-bloque">
+      <legend>Canalización</legend>
+      <div class="c12-opciones">
+        {CANALIZACIONES.map((c) => (
+          <label class="c12-op"><input type="radio" name="canalizacion" value={c} checked={c === ej.canalizacion} /> {ETIQUETA_CANAL[c]}</label>
+        ))}
+      </div>
+      <p class="c12-ayuda">EMT: tubería eléctrica metálica. RMC: tubo metálico rígido (conduit galvanizado). El PVC cédula 80 tiene otras medidas.</p>
+    </fieldset>
+
+    <div class="c12-grupos">
+      {filas.map(({ i, v }) => (
+        <fieldset class="c12-grupo" data-grupo={i} hidden={v === undefined} disabled={v === undefined}>
+          <legend>Grupo {i + 1}</legend>
+          <div class="c12-g">
+            <div class="c12-campo c12-cant">
+              <label for={`${id}-cantidad-${i}`}>Cantidad</label>
+              <input
+                id={`${id}-cantidad-${i}`} name={`cantidad-${i}`} data-campo="cantidad" type="text" inputmode="numeric"
+                autocomplete="off" spellcheck="false" value={v?.cantidad ?? ''} aria-describedby={`${id}-cantidad-${i}-e`}
+              />
+            </div>
+            <div class="c12-campo">
+              <label for={`${id}-tipo-${i}`}>Aislamiento</label>
+              <select id={`${id}-tipo-${i}`} name={`tipo-${i}`} data-campo="tipo" class="c12-sel">
+                {datos.tipos.map((t) => <option value={t} selected={(v?.tipo ?? tipo0) === t}>{t}</option>)}
+              </select>
+            </div>
+            <div class="c12-campo">
+              <label for={`${id}-calibre-${i}`}>Calibre</label>
+              <select id={`${id}-calibre-${i}`} name={`calibre-${i}`} data-campo="calibre" class="c12-sel" aria-describedby={`${id}-calibre-${i}-e`}>
+                {calibres.map((c) => <option value={c.calibre} selected={(v?.calibre ?? '12') === c.calibre}>{c.nombre}</option>)}
+              </select>
+            </div>
+            <button type="button" class="btn c12-quitar" data-quitar={i} aria-label={`Quitar el grupo ${i + 1}`}>Quitar</button>
+          </div>
+          <p class="c12-error" id={`${id}-cantidad-${i}-e`} data-campo="cantidad-error"></p>
+          <p class="c12-error" id={`${id}-calibre-${i}-e`} data-campo="calibre-error"></p>
+        </fieldset>
+      ))}
+      <div class="c12-agregar">
+        <button type="button" class="btn" data-accion="agregar">Agregar otro grupo</button>
+        <span class="c12-ayuda">Hasta {MAX_GRUPOS} grupos. Áreas de la Tabla 5 del Capítulo 9: THHN/THWN-2 vale también para THWN; THW, para TW, THHW y THW-2.</span>
+      </div>
+    </div>
+
+    <details class="c12-mas">
+      <summary>Comprobar un tamaño (opcional)</summary>
+      <div class="c12-campo">
+        <label for={`${id}-tamano`}>Tamaño instalado o propuesto</label>
+        <select id={`${id}-tamano`} name="tamano" class="c12-sel c12-sel-ancho" aria-describedby={`${id}-tamano-a ${id}-tamano-e`}>
+          <option value="">Ninguno: solo el mínimo</option>
+          {tamanos.map((t) => <option value={t.comercial}>{t.comercial} pulg (designación {t.metrico})</option>)}
+        </select>
+        <p class="c12-ayuda" id={`${id}-tamano-a`}>Muestra su porcentaje de llenado y si cumple, junto al tamaño mínimo.</p>
+        <p class="c12-error" id={`${id}-tamano-e`} data-error="tamano"></p>
+      </div>
+    </details>
+
+    <div class="c12-acciones">
+      <button type="submit" class="btn btn-primary">Calcular</button>
+      <button type="button" class="btn" data-accion="ejemplo">Ejemplo</button>
+      <button type="button" class="btn" data-accion="limpiar">Limpiar</button>
+    </div>
+  </form>
+
+  <output class="c12-resumen" id={`${id}-resumen`} aria-live="polite" aria-atomic="true">
+    Necesitas JavaScript activo para usar esta calculadora.
+  </output>
+
+  <div class="c12-res" data-res hidden>
+    <div class="c12-cifras" data-cifras></div>
+    <ul class="c12-avisos" data-avisos hidden></ul>
+    <section class="c12-tabla" data-tabla tabindex="0" aria-label="Tamaños comerciales cercanos al mínimo"></section>
+    <details class="c12-pasos">
+      <summary>Cómo se calculó</summary>
+      <ol data-pasos></ol>
+    </details>
+  </div>
+</calc-llenado-tuberia>
+
+<script>
+  import { definirCalculadoraLlenado } from './calc-llenado.ts';
+  definirCalculadoraLlenado();
+</script>
+
+<style>
+  .c12 { display: block; background: var(--panel); border: 1px solid var(--line-2); padding: 20px; }
+  .c12-form { display: grid; gap: 18px; }
+  .c12-intro { margin: 0; font-size: 16px; color: var(--muted); }
+  .c12-bloque, .c12-grupo { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .c12-bloque legend, .c12-grupo legend, .c12-campo label {
+    padding: 0; margin-bottom: 6px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--fg-2);
+  }
+  .c12-opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .c12-op {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+    border: 1px solid var(--line-3); background: var(--card); font-size: 16px; cursor: pointer;
+  }
+  .c12-op:has(:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .c12-op:has(:focus-visible) { outline: var(--focus); outline-offset: 2px; }
+  .c12-op input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; flex: 0 0 auto; }
+  .c12-op input:focus-visible { outline: none; }
+
+  .c12-grupos { display: grid; gap: 12px; }
+  .c12-grupo { padding: 12px 14px; border: 1px solid var(--line-2); background: var(--card); }
+  .c12-grupo legend { float: left; width: 100%; margin-bottom: 8px; color: var(--accent); }
+  .c12-g { clear: both; display: grid; gap: 10px 14px; grid-template-columns: 6.5rem minmax(0, 1.4fr) minmax(0, 1fr) auto; align-items: end; }
+  .c12-campo { display: flex; flex-direction: column; min-width: 0; }
+  .c12-campo label { display: block; }
+  .c12-campo input, .c12-sel {
+    height: 46px; padding: 0 12px; border-radius: 0; width: 100%; min-width: 0;
+    background: var(--input); border: 1px solid var(--field-border); color: var(--fg);
+    font-family: var(--mono); font-size: 17px;
+  }
+  .c12-sel { padding: 0 8px; font-size: 16px; }
+  .c12-sel-ancho { max-width: 22rem; }
+  .c12-campo input:focus-visible, .c12-sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .c12-campo [aria-invalid="true"], .c12-sel[aria-invalid="true"] { border-color: var(--fault); }
+  .c12-quitar { min-height: 46px; font-size: 15px; padding: 0 14px; }
+  .c12-agregar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .c12-agregar .btn { min-height: 44px; font-size: 16px; padding: 0 18px; }
+  .c12-ayuda { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted-2); }
+  .c12-agregar .c12-ayuda { margin: 0; }
+  .c12-error { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--fault); }
+  .c12-error:empty { display: none; }
+  .c12-mas { border: 1px solid var(--line-2); background: var(--card); padding: 0 14px; }
+  .c12-mas[open] { padding-bottom: 14px; }
+  .c12-mas > summary, .c12-pasos > summary {
+    min-height: 44px; display: flex; align-items: center; cursor: pointer;
+    font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .c12-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+  .c12-acciones .btn { min-height: 44px; font-size: 16px; padding: 0 18px; }
+
+  .c12-resumen {
+    display: block; margin: 20px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent);
+    background: var(--card); font-size: 17px; line-height: 1.5;
+  }
+  .c12-resumen[data-estado="incompleto"] { border-left-color: var(--line-3); color: var(--fg-2); }
+  .c12-resumen[data-estado="error"] { border-left-color: var(--fault); }
+  .c12-res { display: grid; gap: 18px; margin-top: 18px; min-width: 0; }
+  .c12-form > *, .c12-res > * { min-width: 0; }
+
+  .c12-cifras { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); }
+  .c12-cifras :global(.c12-cifra) { margin: 0; padding: 12px 14px; background: var(--card); border: 1px solid var(--line-2); min-width: 0; }
+  .c12-cifras :global(.c12-cifra.principal) { border-color: var(--accent); }
+  .c12-cifras :global(dt) { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); }
+  .c12-cifras :global(dd) { margin: 0; }
+  .c12-cifras :global(.valor) { display: block; font-family: var(--mono); font-size: 22px; line-height: 1.3; color: var(--fg); white-space: nowrap; }
+  .c12-cifras :global(.principal .valor) { color: var(--accent); }
+  .c12-cifras :global(.detalle) { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+  .c12-avisos { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .c12-avisos :global(li) { padding: 8px 12px; border-left: 3px solid var(--fault); background: var(--card); font-size: 15px; line-height: 1.5; }
+  .c12-avisos :global(li)::before { content: 'Atención: '; font-weight: 600; color: var(--fault); }
+
+  .c12-tabla { overflow-x: auto; min-width: 0; }
+  .c12-tabla :global(table) { width: 100%; max-width: 48rem; border-collapse: collapse; font-size: 15px; }
+  .c12-tabla :global(caption) { text-align: left; padding-bottom: 8px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .c12-tabla :global(th), .c12-tabla :global(td) { padding: 7px 10px; border-bottom: 1px solid var(--line-2); text-align: right; white-space: nowrap; }
+  .c12-tabla :global(thead th) { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--fg-2); white-space: normal; }
+  .c12-tabla :global(th:first-child), .c12-tabla :global(td.txt) { text-align: left; }
+  .c12-tabla :global(tbody th) { font-weight: 500; color: var(--fg-2); font-family: var(--mono); }
+  .c12-tabla :global(td) { font-family: var(--mono); }
+  .c12-tabla :global(td.txt) { font-family: inherit; }
+  .c12-tabla :global(tr.minimo th), .c12-tabla :global(tr.minimo td) { color: var(--accent); }
+  .c12-tabla :global(.et) { display: inline-block; margin-left: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+
+  .c12-pasos { border: 1px solid var(--line-2); background: var(--card); padding: 0 14px; }
+  .c12-pasos[open] { padding-bottom: 12px; }
+  .c12-pasos ol { margin: 4px 0 0; padding-left: 1.5em; display: grid; gap: 12px; }
+  .c12-pasos :global(li) { font-size: 16px; line-height: 1.55; }
+  .c12-pasos :global(li)::marker { font-family: var(--mono); color: var(--accent); }
+  .c12-pasos :global(.tit) { display: block; font-weight: 600; color: var(--fg); }
+  .c12-pasos :global(.f) { display: block; font-family: var(--mono); font-size: 14.5px; color: var(--fg-2); overflow-wrap: anywhere; }
+  .c12-pasos :global(.f strong) { color: var(--accent); font-weight: 500; }
+  .c12-pasos :global(.n) { display: block; font-size: 14.5px; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .c12 { padding: 14px; }
+    .c12-g { grid-template-columns: 5.5rem minmax(0, 1fr); }
+    .c12-g > .c12-campo:nth-child(2) { grid-column: 2; }
+    .c12-g > .c12-campo:nth-child(3) { grid-column: 1 / span 2; }
+    .c12-quitar { grid-column: 1 / span 2; justify-self: start; }
+    .c12-tabla :global(th), .c12-tabla :global(td) { padding: 7px 5px; font-size: 14px; }
+    .c12-tabla :global(thead th) { font-size: 11px; letter-spacing: .02em; }
+    .c12-tabla :global(.et) { display: block; margin-left: 0; }
+  }
+</style>

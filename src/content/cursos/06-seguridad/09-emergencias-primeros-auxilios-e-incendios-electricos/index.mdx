@@ -1,6 +1,207 @@
 ---
 codigo: M6-L09
-titulo: "Respuesta a emergencias: rescate, primeros auxilios e incendios eléctricos"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Emergencias eléctricas: rescate, RCP y extintores"
+descripcion: "Cómo actuar ante un accidente eléctrico sin convertirte en otra víctima: cortar la energía, llamar al 911, RCP y DEA, quemaduras y extintores para fuego eléctrico."
+nivel: basico
+duracionMin: 40
+lecturaMin: 13
+objetivos:
+  - "Ordenar la secuencia de rescate de una persona en contacto con la electricidad sin exponerte."
+  - "Explicar los eslabones de la cadena de supervivencia y cuáles te corresponden a ti."
+  - "Elegir el extintor adecuado para un fuego en equipo con tensión y descartar los que no lo son."
+  - "Calcular el tiempo de las compresiones y el efecto de las pausas durante la RCP."
+  - "Describir el reporte y la declaración que siguen a un accidente de trabajo."
+terminosClave:
+  - { slug: pertiga-de-rescate, definicion: "Gancho o pértiga aislante que permite apartar a una víctima de un conductor energizado de baja tensión sin tocarla." }
+  - { slug: reanimacion-cardiopulmonar, definicion: "Compresiones del pecho, con o sin ventilaciones, que mantienen algo de circulación mientras llega la desfibrilación." }
+  - { slug: desfibrilador-externo-automatico, definicion: "Equipo portátil que analiza el ritmo del corazón y, si hace falta, da una descarga guiada por voz." }
+  - { slug: fuego-clase-c, definicion: "Fuego en equipos eléctricos con tensión; se apaga con un agente que no conduzca la corriente." }
+  - { slug: plan-de-emergencia, definicion: "Documento y organización que fijan quién hace qué, y cómo se avisa y se evacúa, ante una emergencia." }
+  - { slug: ven-911, definicion: "Número único de atención de emergencias en Venezuela." }
+prerrequisitos: [M6-L01, M6-L02]
+repasoDe: [M6-L01, M6-L02]
+herramientas: []
+practicas: []
+fichas: [F15]
+normas: ["LOPCYMAT, G.O. 38.236", "NT-04-2023", "COVENIN 1040", "NFPA 10", "IEC 60479-1"]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-21
 ---
+
+## ¿Por qué importa?
+
+Un técnico de una planta embotelladora de Zulia queda pegado a un cable de un motor con la carcasa energizada. Su compañero, con buena intención, lo agarra por el brazo y también recibe la descarga. En segundos hay dos víctimas y nadie que corte la energía. La mayoría de los rescates fallidos empieza así: con prisa y sin orden. Aquí aprendes la secuencia que evita la segunda víctima.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿Qué efecto de la corriente en el cuerpo es el que más mata y obliga a usar un desfibrilador?">La fibrilación ventricular: el corazón tiembla sin bombear sangre. Lo viste en M6-L01.</Comprueba>
+
+<Comprueba pregunta="¿Qué debe hacer la empresa después de un accidente grave de trabajo, además de atender al herido?">Declararlo ante el INPSASEL y analizar sus causas. Lo viste en M6-L02.</Comprueba>
+
+## Rescate sin convertirte en segunda víctima
+
+Tu seguridad va primero. Una víctima que sigue en contacto con un conductor energizado puede pasarte la corriente a ti si la tocas. Antes de acercarte, mira: ¿hay un cable caído?, ¿el piso está mojado?, ¿hay humo o chispas? Si no puedes asegurar la escena, aléjate, avisa y espera a quien sí pueda.
+
+<Revision id="m6-l09-r01" tipo="seguridad" severidad="alta" ref="Procedimiento de rescate ante contacto eléctrico" confianza="media" estado="pendiente" motivo="Procedimiento de seguridad y rescate: cotejar con la guía de primeros auxilios por electrocución de una fuente reconocida (por ejemplo Cruz Roja) y con el procedimiento de la empresa.">
+El primer paso es cortar la energía: abre el interruptor, el seccionador o el tablero, o desconecta la toma, siempre que puedas hacerlo sin riesgo. Solo cuando la tensión esté cortada, o la víctima ya no esté en contacto, puedes tocarla.
+</Revision>
+
+<Pasos>
+1. Asegura la escena y no toques a la víctima mientras haya contacto.
+2. Corta la energía en el punto más cercano y accesible.
+3. Pide que llamen al 911 y que traigan el DEA, si hay.
+4. Evalúa a la víctima: si responde y si respira con normalidad.
+5. Si no responde y no respira con normalidad, inicia la RCP y usa el DEA.
+</Pasos>
+
+<Figura src="./img/m6-l09-f01.svg" alt="Cinco pasos en orden vertical: asegurar la escena, cortar la energía, llamar al 911, evaluar a la víctima y dar RCP con DEA si hace falta." pie="Secuencia de rescate. El orden importa: la energía se corta antes de tocar a la víctima." />
+
+Si no puedes cortar la energía y la tensión es baja, la persona calificada con un gancho o pértiga de rescate aislante puede apartarla del conductor. En su defecto, solo un elemento seco y no conductor, como una madera seca, sin tocar a la víctima ni parte metálica alguna.
+
+<Revision id="m6-l09-r02" tipo="seguridad" severidad="alta" ref="Rescate con pértiga aislante, solo baja tensión" confianza="media" estado="pendiente" motivo="Limitar el uso de gancho o elementos secos a baja tensión; confirmar la tensión máxima y las condiciones con el procedimiento del empleador.">
+El gancho aislante vale solo para baja tensión, con el equipo dentro de su fecha de prueba y las manos secas. En alta tensión no te acerques: llama a la compañía eléctrica y espera. Un cable caído puede energizar el suelo y causar la tensión de paso.
+</Revision>
+
+<Seguridad nivel="peligro" titulo="Nunca toques ni arrastres a la víctima con tensión">
+No uses las manos, una barra metálica, un cable ni un trapo húmedo. Tampoco arrojes agua. Si dudas de si hay tensión, trata la instalación como energizada.
+</Seguridad>
+
+<Comprueba pregunta="Tu compañero queda pegado a un equipo de 120 V. ¿Qué haces antes de tocarlo?">Cortar la energía (interruptor o toma) o, si no es posible, apartarlo con un elemento aislante seco y solo en baja tensión. Nunca agarrarlo con la mano desnuda.</Comprueba>
+
+## Primeros auxilios y cadena de supervivencia
+
+Los primeros auxilios son la ayuda básica y temporal que das hasta que llegue personal de salud. No sustituyen la formación: aprende RCP y el uso del DEA en un curso certificado, por ejemplo con la Cruz Roja Venezolana. Esta lección te da el orden, no el entrenamiento práctico.
+
+La cadena de supervivencia tiene cinco eslabones: reconocer el paro y llamar, RCP inmediata, descarga con DEA, atención avanzada y cuidados posteriores. Los tres primeros los haces tú, en el sitio. Cada minuto de demora disminuye las probabilidades de sobrevivir.
+
+<Figura src="./img/m6-l09-f02.svg" alt="Cadena de cinco eslabones: reconocer y llamar al 911, RCP inmediata, descarga con DEA, atención avanzada y cuidados posteriores. Los tres primeros los hace el testigo." pie="Cadena de supervivencia: los eslabones 1 a 3 dependen de quien está presente." />
+
+<Revision id="m6-l09-r03" tipo="medico" severidad="alta" ref="Guías de reanimación (AHA / ERC)" confianza="media" estado="pendiente" motivo="Cotejar con las guías vigentes de reanimación y con el contenido del curso certificado: frecuencia, profundidad, relación compresiones-ventilaciones y tiempos.">
+Si la víctima no responde y no respira con normalidad, comprime el centro del pecho fuerte y rápido, con una frecuencia de 100 a 120 compresiones por minuto, y deja que el pecho vuelva a subir entre una y otra. Si no estás entrenado, haz solo compresiones. Si estás entrenado, alterna 30 compresiones con 2 ventilaciones.
+</Revision>
+
+<Revision id="m6-l09-r04" tipo="medico" severidad="alta" ref="Uso del DEA" confianza="media" estado="pendiente" motivo="Confirmar los pasos del DEA con el manual del fabricante y con el curso certificado.">
+Enciende el DEA en cuanto llegue y sigue sus indicaciones de voz: colocas los parches en el pecho desnudo y seco, nadie toca a la víctima durante el análisis y la descarga. Interrumpe las compresiones lo mínimo posible.
+</Revision>
+
+La corriente eléctrica puede causar fibrilación ventricular, y el DEA es el equipo que la corrige. Con el cuerpo mojado seca el pecho antes de pegar los parches. Mientras el DEA no llega, no dejes las compresiones.
+
+Las quemaduras eléctricas engañan: la piel puede verse poco dañada y el daño interno ser grande. Cuando la víctima esté a salvo y sin tensión, cubre la quemadura con un apósito limpio y seco.
+
+<Revision id="m6-l09-r05" tipo="medico" severidad="alta" ref="Atención básica de quemaduras eléctricas" confianza="media" estado="pendiente" motivo="Verificar con una guía de primeros auxilios la conducta ante quemaduras (enfriamiento, apósitos, ampollas).">
+No apliques cremas, pasta dental ni remedios caseros, no revientes ampollas y no retires la ropa pegada a la piel. Quita anillos o relojes de la zona antes de que se hinche.
+</Revision>
+
+<Revision id="m6-l09-r06" tipo="medico" severidad="alta" ref="Evaluación médica tras un choque eléctrico" confianza="media" estado="pendiente" motivo="Confirmar que toda persona que reciba un choque debe ser evaluada por personal médico, aun sin síntomas.">
+Toda persona que haya recibido un choque eléctrico debe ser evaluada por un médico, aunque se sienta bien: pueden aparecer alteraciones del ritmo del corazón u otras lesiones internas horas después.
+</Revision>
+
+<Comprueba pregunta="Un compañero recibió un choque, se levantó solo y dice que «no es nada». ¿Qué haces?">Lo acompañas a una evaluación médica. Sentirse bien no descarta alteraciones del ritmo del corazón ni lesiones internas.</Comprueba>
+
+## Incendios eléctricos y extintores
+
+Un fuego en un tablero, un motor o un cable con tensión se llama fuego clase C. Mientras haya tensión, el agua es un peligro: conduce la corriente y puedes sufrir un choque. Lo primero, si es seguro, es cortar la energía; sin tensión, el fuego pasa a quemar el material (plástico, aislamiento, aceite) y se trata según ese material.
+
+<Revision id="m6-l09-r07" tipo="normativa" severidad="media" ref="NFPA 10; COVENIN 1040" confianza="baja" estado="pendiente" motivo="Confirmar la clasificación de fuegos usada en Venezuela, el número y la vigencia de COVENIN 1040 y los requisitos de extintores portátiles.">
+El extintor adecuado para un fuego clase C es el de dióxido de carbono (CO₂) o el de polvo químico seco (PQS). No uses agua ni espuma acuosa sobre equipo con tensión. Los extintores deben estar señalizados, inspeccionados y con la carga vigente.
+</Revision>
+
+El CO₂ no deja residuo, pero en un cuarto cerrado desplaza el oxígeno y su boquilla se enfría mucho. El PQS apaga con rapidez, pero su polvo daña y corroe tableros y equipos electrónicos. Elige según el sitio y revisa el rótulo del extintor.
+
+<Figura src="./img/m6-l09-f03.svg" alt="Cuatro agentes extintores para fuego en equipo con tensión: CO₂ y polvo químico seco sí; agua y espuma acuosa no." pie="Selección de extintor para un fuego clase C. El agua y la espuma acuosa quedan descartadas." />
+
+Un extintor sirve solo para un conato, es decir, un fuego pequeño y reciente. Colócate entre el fuego y tu salida, jala el pasador, apunta a la base, aprieta la palanca y barre. Si el humo te rodea, el fuego crece o se acaba la carga, sal, cierra la puerta y avisa a los bomberos.
+
+<Comprueba pregunta="Un tablero de 480 V arde con tensión. ¿Qué extintor usas: agua, CO₂ o espuma acuosa?">CO₂ (o PQS). El agua y la espuma acuosa conducen la corriente y pueden electrocutarte.</Comprueba>
+
+## El plan de emergencia y el reporte
+
+Un buen rescate se prepara antes. El plan de emergencia dice quién da la alarma, quién corta la energía, quién llama al 911, dónde están los extintores y el DEA y cuál es el punto de reunión. Se practica con simulacros, no solo se archiva.
+
+<Revision id="m6-l09-r08" tipo="legal" severidad="media" ref="LOPCYMAT; NT-04-2023" confianza="media" estado="pendiente" motivo="Confirmar el artículo y la exigencia de contar con un plan de emergencia dentro del programa de SST y de capacitar al personal.">
+La LOPCYMAT y la NT-04-2023 obligan al empleador a contar con un programa de seguridad y salud que incluya la preparación para emergencias y la formación de los trabajadores.
+</Revision>
+
+Después de la emergencia viene lo que muchos olvidan. Mantén la energía cortada hasta que alguien autorizado decida reenergizar. Protege la escena, anota la hora, el equipo y los testigos, y declara el accidente ante el INPSASEL, como viste en M6-L02. Un accidente que no se investiga se repite.
+
+<Figura src="./img/m6-l09-f04.svg" alt="Cuatro pasos después de la emergencia: entregar a la víctima, mantener la energía cortada, proteger la escena y anotar, y declarar y analizar la causa." pie="Después de la emergencia: atención, energía cortada, registro y declaración." />
+
+<Comprueba pregunta="¿Por qué conviene no mover los equipos ni limpiar la escena después de un accidente?">Porque la escena es evidencia para encontrar la causa. Solo se interviene lo necesario para rescatar y evitar otro daño.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Las pausas en la RCP: ritmo de 110 compresiones por minuto" verificar={[{expr:'30/110*60', esperado:16.36}, {expr:'30/110*60+5', esperado:21.36}, {expr:'30*60/(30/110*60+5)', esperado:84.26}, {expr:'(30/110*60)/(30/110*60+5)', esperado:0.766}]}>
+  <Datos>Ritmo 110 compresiones/min · 30 compresiones por ciclo · pausa de 5 s para las 2 ventilaciones</Datos>
+  <Paso n="1" titulo="Tiempo de las 30 compresiones">$t_c = \dfrac{30}{110}\cdot 60 = 16{,}4\ \text{s}$ <Porque>110 por minuto son 110/60 compresiones cada segundo.</Porque></Paso>
+  <Paso n="2" titulo="Duración del ciclo">$t = 16{,}4\ \text{s} + 5\ \text{s} = 21{,}4\ \text{s}$</Paso>
+  <Paso n="3" titulo="Compresiones efectivas por minuto">$\dfrac{30\cdot 60}{21{,}4} = 84{,}3\ \text{min}^{-1}$ <Porque>Las pausas bajan el ritmo real aunque comprimas a 110.</Porque></Paso>
+  <Paso n="4" titulo="Fracción de tiempo comprimiendo">$\dfrac{16{,}4}{21{,}4} = 0{,}766 = 76{,}6\ \%$</Paso>
+  <Resultado>16,4 s por 30 compresiones; ciclo de 21,4 s; 84,3 compresiones por minuto efectivas; 76,6 % del tiempo comprimiendo</Resultado>
+  <Comprobacion>84,3 compresiones/min es menor que 110: cada segundo de pausa cuenta ✓</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="El mismo ciclo a 120 compresiones por minuto">
+  <Paso n="1" visible>Ahora comprimes a 120 por minuto, con 30 compresiones por ciclo y 5 s de pausa.</Paso>
+  <Paso n="2" oculto respuesta="15" unidad="s" tolerancia="0.1">Calcula el tiempo de las 30 compresiones: $30/120 \cdot 60$.</Paso>
+  <Paso n="3" oculto respuesta="90" unidad="compresiones/min" tolerancia="0.5">Con la pausa, el ciclo dura 20 s. ¿Cuántas compresiones efectivas haces por minuto?</Paso>
+  <Paso n="4" oculto pregunta="¿Qué conclusión sacas sobre las pausas?">Aunque comprimas más rápido, cada pausa baja el ritmo efectivo. Por eso se interrumpen las compresiones lo mínimo, también con el DEA.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m6-l09-r09" tipo="dato-local" severidad="alta" ref="VEN 911; Cruz Roja Venezolana; cuerpos de bomberos" confianza="media" estado="pendiente" motivo="Confirmar el número 911, su cobertura por estado y los teléfonos locales de bomberos y Cruz Roja; no hay números propios inventados.">
+El número de emergencias es el 911 (VEN 911), pero su cobertura puede variar según la zona. Anota en el tablero y en el plan de emergencia también los teléfonos locales de bomberos, protección civil y el centro de salud más cercano.
+</Revision>
+
+Muchas plantas y talleres no tienen DEA, y una ambulancia puede tardar. Por eso la RCP temprana de quien está presente vale tanto. Pide a tu empresa un curso certificado, por ejemplo con la Cruz Roja Venezolana, y un simulacro con el equipo de mantenimiento. Un apagón no es un corte seguro: la energía puede volver sola, y un grupo electrógeno puede retroalimentar la red. Corta y verifica antes de tocar.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Tu seguridad y la de la víctima">
+<Revision id="m6-l09-r10" tipo="seguridad" severidad="alta" ref="Medidas generales de seguridad en rescate" confianza="media" estado="pendiente" motivo="Cotejar con el procedimiento de emergencias de la empresa y con una guía de primeros auxilios.">
+No muevas a una persona que cayó o fue lanzada por un arco, salvo que haya peligro inmediato: puede tener lesiones de columna. No retomes el trabajo ni reenergices hasta que se autorice. Después de usar un extintor, hazlo revisar y recargar.
+</Revision>
+</Seguridad>
+
+El trabajo con tensión nunca es la norma: lo mejor es que no haya rescate porque se aplicaron las cinco reglas de oro y el bloqueo. Esta lección es el último recurso.
+
+## Errores comunes
+
+<ErroresComunes>
+- **Agarrar a la víctima con las manos** → corta la energía primero; si no puedes, usa un elemento aislante seco solo en baja tensión.
+- **Echar agua a un tablero con tensión** → usa CO₂ o PQS, o corta la energía y llama a los bomberos.
+- **Dejar que la víctima «se recupere sola»** → cualquier choque exige evaluación médica, aunque no haya síntomas.
+- **Dejar las compresiones para buscar el DEA** → pide a otro que lo traiga y sigue comprimiendo.
+- **Reenergizar de inmediato para «ver qué falló»** → nadie reenergiza sin autorización y sin investigar la causa.
+</ErroresComunes>
+
+<Nota tipo="en-campo">
+Haz en tu centro de trabajo un recorrido de cinco minutos: ubica los interruptores generales, los extintores, el botiquín y el DEA, y anota los teléfonos de emergencia. Practica la secuencia de rescate en voz alta con tus compañeros, sin manipular equipos con tensión.
+</Nota>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- Antes de tocar a una víctima, asegura la escena y corta la energía; nunca la agarres con la mano desnuda.
+- Llama al 911 (VEN 911) y activa el plan de emergencia; pide el DEA.
+- Si no responde ni respira con normalidad: RCP sin demora y DEA; aprende la técnica en un curso certificado.
+- Tras cualquier choque, evaluación médica, aunque la persona se sienta bien.
+- En un fuego con tensión usa CO₂ o PQS, nunca agua; después, reporte y declaración ante el INPSASEL.
+</Resumen>
+
+<FichaDescarga id="f15-emergencia-por-choque-electrico" />
+
+## Normas y fuentes
+
+- LOPCYMAT (G.O. 38.236) y NT-04-2023: preparación para emergencias y declaración de accidentes (ver M6-L02).
+- COVENIN 1040: extintores portátiles (cotejar número y vigencia).
+- NFPA 10: extintores portátiles, referencia internacional.
+- IEC 60479-1: efectos de la corriente en el cuerpo, referencia internacional.
+- Guías de reanimación vigentes y curso certificado (por ejemplo, Cruz Roja Venezolana).

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 396" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="JetBrains Mono, monospace" font-size="12">
+  <title>Unifilar del subtablero: principal de 30 A, circuito con GFCI, alumbrado y DPS con respaldo</title>
+  <g fill="currentColor" stroke="none">
+    <text x="12" y="16">Alimentador 120/240 V en -X1</text>
+  </g>
+  <!-- alimentador y principal -->
+  <path d="M210 24V54M210 80V122M250 24V54M250 80V140"/>
+  <path d="M210 54l10 22M250 54l10 22" />
+  <rect x="190" y="46" width="90" height="42" rx="3" stroke="var(--muted)" stroke-dasharray="4 3"/>
+  <text x="286" y="72" fill="currentColor" stroke="none">-Q1</text>
+  <text x="286" y="86" fill="currentColor" stroke="none">2P 30 A</text>
+  <!-- barras de fase -->
+  <path d="M44 122H400" stroke="var(--accent)"/>
+  <path d="M44 140H400" stroke="var(--accent)"/>
+  <g fill="currentColor" stroke="none">
+    <text x="406" y="126">L1 -X4</text>
+    <text x="406" y="144">L2 -X5</text>
+  </g>
+  <!-- Q2 GFCI y tomacorriente -->
+  <path d="M80 122V168M80 192V250"/>
+  <path d="M80 168l10 22"/>
+  <rect x="55" y="250" width="50" height="28" rx="3"/>
+  <g fill="currentColor" stroke="none">
+    <text x="94" y="162">-Q2</text>
+    <text x="94" y="214">GFCI</text>
+    <text x="94" y="228">20 A</text>
+    <text x="60" y="269">-XS1</text>
+  </g>
+  <!-- Q3 alumbrado -->
+  <path d="M190 122V168M190 192V212M190 234V251"/>
+  <path d="M190 168l10 22M190 212l10 22"/>
+  <circle cx="190" cy="265" r="14"/>
+  <path d="M180 255l20 20M200 255l-20 20"/>
+  <g fill="currentColor" stroke="none">
+    <text x="206" y="162">-Q3 15 A</text>
+    <text x="206" y="226">-S1</text>
+    <text x="210" y="268">-E2</text>
+  </g>
+  <!-- Q4 y DPS -->
+  <path d="M322 122V168M322 192V240M398 140V168M398 192V240"/>
+  <path d="M322 168l10 22M398 168l10 22"/>
+  <rect x="304" y="160" width="112" height="70" rx="3" stroke="var(--muted)" stroke-dasharray="4 3"/>
+  <rect x="306" y="240" width="108" height="38" rx="3"/>
+  <g fill="currentColor" stroke="none">
+    <text x="337" y="214">-Q4</text>
+    <text x="337" y="228">2P 20 A</text>
+    <text x="336" y="263">-F1 DPS</text>
+  </g>
+  <!-- neutro y tierra -->
+  <path d="M44 312H400" stroke="var(--fg-2)"/>
+  <path d="M44 336H400" stroke="var(--ok)"/>
+  <g fill="currentColor" stroke="none">
+    <text x="406" y="316">N -X2</text>
+    <text x="406" y="340">PE -X3</text>
+  </g>
+  <path d="M68 278V312M184 277V312M330 278V312" stroke="var(--fg-2)"/>
+  <path d="M92 278V336M198 276V336M390 278V336" stroke="var(--ok)"/>
+  <g fill="currentColor" stroke="none">
+    <circle cx="80" cy="122" r="3"/><circle cx="190" cy="122" r="3"/><circle cx="322" cy="122" r="3"/><circle cx="398" cy="140" r="3"/>
+    <circle cx="68" cy="312" r="3"/><circle cx="184" cy="312" r="3"/><circle cx="330" cy="312" r="3"/>
+    <circle cx="92" cy="336" r="3"/><circle cx="198" cy="336" r="3"/><circle cx="390" cy="336" r="3"/>
+    <text x="12" y="370">Neutro (gris) y tierra (verde) se unen</text>
+    <text x="12" y="386">solo en la acometida, no en este tablero.</text>
+  </g>
+</svg>

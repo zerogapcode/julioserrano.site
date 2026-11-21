@@ -1,6 +1,209 @@
 ---
 codigo: M6-L08
-titulo: "Higiene ocupacional: iluminación, ruido, calor y agentes químicos"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Higiene ocupacional: luz, ruido, calor y químicos"
+descripcion: "Reconoce los agentes físicos, químicos y ergonómicos del trabajo eléctrico (luz, ruido, calor, baterías, PCB, SF6, solventes) y cómo controlarlos."
+nivel: basico
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Medir la iluminancia con un luxómetro y compararla con los valores de la COVENIN 2249-93."
+  - "Calcular el tiempo permitido y la dosis de ruido de una jornada con el criterio de 3 dB."
+  - "Identificar los síntomas de la enfermedad por calor y la acción que corresponde en cada nivel."
+  - "Describir los controles en una sala de baterías, ante un transformador con PCB y en equipos con SF6."
+  - "Aplicar la jerarquía de controles a un agente de higiene ocupacional del taller."
+terminosClave:
+  - { slug: higiene-ocupacional, definicion: "Disciplina que reconoce, evalúa y controla los agentes del ambiente de trabajo que pueden enfermar a quien trabaja." }
+  - { slug: iluminancia, definicion: "Flujo luminoso que llega a una superficie por unidad de área; se mide en lux (lx) con un luxómetro." }
+  - { slug: exposicion-al-ruido, definicion: "Nivel de ruido en dBA y tiempo durante el cual una persona lo soporta en su jornada." }
+  - { slug: estres-termico, definicion: "Carga de calor sobre el cuerpo por ambiente, esfuerzo y ropa; si supera lo que el cuerpo disipa, causa enfermedad por calor." }
+  - { slug: bifenilos-policlorados, definicion: "Compuestos tóxicos y persistentes (PCB) que contuvo el askarel de transformadores y condensadores antiguos." }
+prerrequisitos: [M6-L05, M6-L07]
+repasoDe: [M6-L05, M6-L07]
+herramientas: []
+practicas: []
+fichas: []
+normas: ["COVENIN 2249-93", "COVENIN 1565 (ruido ocupacional)", "COVENIN 2254 (calor y frío)", "LOPCYMAT", "IEEE 484", "Criterio NIOSH de ruido"]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-21
 ---
+
+## ¿Por qué importa?
+
+Un técnico de mantenimiento lleva doce años en la sala de máquinas de un hotel de Margarita, junto a dos grupos electrógenos y un cuarto de baterías sin extractor. Nunca se electrocutó, pero hoy no oye bien el teléfono, siente la cabeza pesada al terminar el turno y revisa los tableros con una linterna porque la luz es mala. Los daños lentos también son riesgos del oficio, y también se previenen.
+
+## Antes de empezar
+
+<Comprueba pregunta="Según la jerarquía de controles, ¿qué va primero: eliminar el peligro o dar un equipo de protección?">Eliminar o sustituir el peligro. El EPP es la última barrera, no la primera (ver M6-L05).</Comprueba>
+
+<Comprueba pregunta="¿Por qué hay que medir la atmósfera antes de entrar a una fosa o a un sótano de transformadores?">Porque puede faltar oxígeno o haber gases que no se ven ni se huelen. Ver M6-L07.</Comprueba>
+
+## Iluminación: ver bien también es seguridad
+
+La higiene ocupacional estudia los agentes del ambiente de trabajo que enferman poco a poco: luz, ruido, calor, sustancias químicas y esfuerzo. En un tablero, la mala luz no solo cansa la vista: te hace confundir un 13-14 con un 31-41, leer mal una placa o no ver un conductor pelado.
+
+La magnitud es la <Termino slug="iluminancia">iluminancia</Termino>, en lux (lx): cuánta luz llega a la superficie donde trabajas. Se mide con un <Termino slug="luxometro">luxómetro</Termino>, con el sensor mirando hacia arriba, en el plano de la tarea y sin taparlo con tu cuerpo. Mide en varios puntos y compara contra la <Termino slug="covenin-2249-93">COVENIN 2249-93</Termino>.
+
+<Figura src="./img/m6-l08-f01.svg" alt="Luminaria sobre un banco de trabajo y un luxómetro colocado sobre el plano de la tarea con el sensor hacia arriba para medir la luz que llega a la tarea." pie="El luxómetro mide donde se hace la tarea, no en el techo ni en el aire." />
+
+La norma da tres valores por actividad: A (inferior, por debajo el desempeño visual puede verse afectado), B (media recomendada) y C (superior, para tareas muy exigentes).
+
+<Revision id="m6-l08-r01" tipo="tabla" severidad="media" ref="COVENIN 2249-93" confianza="baja" estado="pendiente" motivo="Tabla transcrita de fuente secundaria (no se obtuvo el texto primario) y parcial; no incluye renglones de salas de tableros o subestaciones. Cotejar con la norma antes de aprobar.">
+Estos son los valores de la tabla transcrita; para una sala de tableros o una subestación, consulta el renglón específico de la norma, que aquí no está.
+</Revision>
+
+<Tabla titulo="Iluminancias de la COVENIN 2249-93 (selección)" fuente="COVENIN 2249-93">
+
+| Actividad | A (lx) | B (lx) | C (lx) |
+|---|---|---|---|
+| Tareas visuales solo ocasionales | <ValorTabla tabla="covenin-2249-iluminancias" fila="actividad-3" columna="lux_min" /> | <ValorTabla tabla="covenin-2249-iluminancias" fila="actividad-3" columna="lux_recomendado" /> | <ValorTabla tabla="covenin-2249-iluminancias" fila="actividad-3" columna="lux_max" /> |
+| Objetos grandes o de contraste elevado | <ValorTabla tabla="covenin-2249-iluminancias" fila="actividad-4" columna="lux_min" /> | <ValorTabla tabla="covenin-2249-iluminancias" fila="actividad-4" columna="lux_recomendado" /> | <ValorTabla tabla="covenin-2249-iluminancias" fila="actividad-4" columna="lux_max" /> |
+| Objetos pequeños o de contraste medio | <ValorTabla tabla="covenin-2249-iluminancias" fila="actividad-5" columna="lux_min" /> | <ValorTabla tabla="covenin-2249-iluminancias" fila="actividad-5" columna="lux_recomendado" /> | <ValorTabla tabla="covenin-2249-iluminancias" fila="actividad-5" columna="lux_max" /> |
+| Trabajo medio de banco o máquina | <ValorTabla tabla="covenin-2249-iluminancias" fila="taller-trabajo-medio-banco" columna="lux_min" /> | <ValorTabla tabla="covenin-2249-iluminancias" fila="taller-trabajo-medio-banco" columna="lux_recomendado" /> | <ValorTabla tabla="covenin-2249-iluminancias" fila="taller-trabajo-medio-banco" columna="lux_max" /> |
+
+</Tabla>
+
+Dentro de un tablero tu propio cuerpo hace sombra. Lleva una lámpara frontal o portátil con carcasa aislante, nunca una de carcasa metálica con cable pelado.
+
+<Comprueba pregunta="¿Dónde colocas el sensor del luxómetro para medir la luz de un banco de trabajo?">Sobre el plano de la tarea (la superficie del banco), con el sensor hacia arriba y sin tapar con el cuerpo. Mide varios puntos.</Comprueba>
+
+## Ruido: el daño que no duele
+
+El ruido de grupos electrógenos, compresores y transformadores grandes daña el oído sin dolor. La pérdida de audición es gradual e irreversible. Se mide en decibelios con ponderación A (dBA) y el daño depende de dos cosas: el nivel y las horas de exposición. A más nivel, menos tiempo tolerable.
+
+<Revision id="m6-l08-r02" tipo="normativa" severidad="media" ref="COVENIN 1565; criterio NIOSH" confianza="baja" estado="pendiente" motivo="El límite legal venezolano (norma COVENIN de ruido ocupacional, número y valores) no se pudo verificar. Aquí se usa el criterio NIOSH como referencia internacional: 85 dBA durante 8 h y cambio de 3 dB.">
+Como referencia internacional, el criterio NIOSH fija 85 dBA para 8 horas y reduce el tiempo a la mitad por cada 3 dB que sube el nivel. El límite exigible en Venezuela lo fija la norma COVENIN de ruido ocupacional vigente (COVENIN 1565); consúltala antes de aplicar valores.
+</Revision>
+
+<Formula nombre="Tiempo permitido y dosis de ruido" variables={[{s:'T', d:'tiempo permitido al nivel L', u:'h'}, {s:'L', d:'nivel de ruido', u:'dBA'}, {s:'C', d:'tiempo real de exposición a ese nivel', u:'h'}, {s:'D', d:'dosis diaria (100 % es el límite)', u:'%'}]}>
+
+$$
+T = \frac{8}{2^{(L-85)/3}} \qquad D = 100 \cdot \sum \frac{C_i}{T_i}
+$$
+
+</Formula>
+
+<Figura src="./img/m6-l08-f02.svg" alt="Barras horizontales del tiempo diario máximo: 8 horas a 85 dBA, 4 horas a 88, 2 horas a 91, 1 hora a 94 y 30 minutos a 97; cada 3 dB sube, el tiempo se reduce a la mitad." pie="Tiempo diario máximo según el criterio NIOSH (referencia internacional)." />
+
+Si la dosis pasa de 100 %, hay que actuar. La jerarquía de controles manda aquí: primero reducir el ruido en la fuente (silenciador, encapsulado, mantenimiento del grupo), luego alejar o limitar el tiempo, y al final el protector auditivo. Un programa de conservación auditiva incluye medición y audiometrías periódicas.
+
+<Comprueba pregunta="Si el nivel sube de 85 a 91 dBA, ¿cuánto baja el tiempo diario permitido?">Sube 6 dB: dos veces la mitad. De 8 h pasa a 2 h.</Comprueba>
+
+## Calor, esfuerzo y fatiga
+
+En una sala de tableros sin aire, una azotea con sol o junto a un horno, el cuerpo gana más calor del que pierde. Eso es <Termino slug="estres-termico">estrés térmico</Termino>. Lo agravan el esfuerzo, la humedad, la falta de agua, la falta de aclimatación (los primeros días de calor) y la ropa que no deja sudar, como la de protección contra arco, necesaria en algunos trabajos.
+
+<Revision id="m6-l08-r03" tipo="normativa" severidad="media" ref="COVENIN 2254" confianza="baja" estado="pendiente" motivo="Número de la norma venezolana de calor y frío tomado de memoria; verificar título y límites de exposición.">
+La norma venezolana de calor y frío (COVENIN 2254) fija los límites de exposición en el lugar de trabajo. Aquí aprendes a reconocer el problema; los valores límite consúltalos en la norma.
+</Revision>
+
+El control empieza en el trabajo, no en el cuerpo: ventilar o enfriar el local, programar las tareas pesadas para las horas frescas, rotar al personal, dar pausas a la sombra y agua fresca al alcance. Beber poco y de vez en cuando es mejor que esperar a tener sed.
+
+<Figura src="./img/m6-l08-f03.svg" alt="Escala de tres niveles de enfermedad por calor: calambres, agotamiento y golpe de calor, con la acción de cada nivel; el golpe de calor es una emergencia que exige llamar al 911." pie="Calambres y agotamiento se atienden en el sitio; el golpe de calor es una emergencia." />
+
+<Seguridad nivel="peligro" titulo="Golpe de calor">
+<Revision id="m6-l08-r04" tipo="medico" severidad="alta" ref="Primeros auxilios: golpe de calor" confianza="media" estado="pendiente" motivo="Primeros auxilios; cotejar con una fuente médica o de Cruz Roja y con la formación certificada.">
+Confusión, piel caliente o desmayo son una emergencia médica. Llama al 911 (VEN 911), lleva a la persona a la sombra y empieza a enfriarla con agua mientras llega la ayuda. No le des de beber si no está plenamente consciente. Esto no sustituye un curso de primeros auxilios certificado.
+</Revision>
+</Seguridad>
+
+La fatiga y el esfuerzo también cuentan. Las jornadas largas, el trabajo nocturno y los turnos rotativos aumentan los errores, y un error en un tablero puede ser grave. Respeta los descansos y no hagas maniobras críticas al final de una guardia agotadora. En la ergonomía, evita cargar más de lo que tu espalda soporta: pide ayuda o usa un carro para cajas, bobinas y baterías, y no trabajes por mucho tiempo con el cuello torcido en un tablero bajo.
+
+<Comprueba pregunta="Un compañero está confuso, con la piel caliente y seca tras trabajar en una azotea. ¿Qué haces primero?">Es una emergencia: llama al 911, llévalo a la sombra y empieza a enfriarlo mientras llega la ayuda.</Comprueba>
+
+## Agentes químicos: baterías, PCB, SF6 y solventes
+
+**Baterías.** Un banco de baterías de plomo y ácido contiene ácido sulfúrico diluido (electrolito) que quema la piel y los ojos. Al cargarse libera hidrógeno, un gas inflamable más liviano que el aire cuyo límite inferior de explosividad es 4 % en volumen. Por eso la sala se ventila y no admite llama, chispas ni cigarrillos.
+
+<Revision id="m6-l08-r05" tipo="seguridad" severidad="media" ref="IEEE 484; ficha de seguridad del fabricante" confianza="media" estado="pendiente" motivo="Medidas habituales de sala de baterías; el criterio de ventilación y el EPP exactos dependen del proyecto y de la ficha de datos de seguridad del fabricante.">
+Usa careta, guantes y delantal resistentes al ácido, y ten un lavaojos cerca. Quítate anillos y relojes y no apoyes herramientas metálicas sobre los bornes: un banco de baterías también da choque y cortocircuito (ver M6-L06). Muchas guías piden mantener el hidrógeno por debajo del 1 % en el aire de la sala.
+</Revision>
+
+<Figura src="./img/m6-l08-f05.svg" alt="Sala de baterías con aire que entra por abajo, extractor en la parte alta para evacuar el hidrógeno que sube, lavaojos junto a la puerta y prohibición de chispas y fuego." pie="Sala de baterías: ventilación cruzada y el hidrógeno sube." />
+
+**PCB y askarel.** El askarel era un aceite aislante no inflamable que se usó en transformadores y condensadores antiguos. Contiene <Termino slug="bifenilos-policlorados">bifenilos policlorados</Termino> (PCB), tóxicos y persistentes, que se absorben por la piel y se acumulan en el cuerpo. Si un transformador viejo no tiene una placa que diga que no los contiene, trátalo como sospechoso.
+
+<Figura src="./img/m6-l08-f04.svg" alt="Transformador antiguo junto a una placa de advertencia que dice: atención, contiene askarel con PCB, no abrir ni derramar, y avisar al supervisor ante una fuga." pie="Ejemplo de placa en un transformador con askarel (ilustrativo)." />
+
+<Revision id="m6-l08-r06" tipo="seguridad" severidad="media" ref="Manejo de PCB" confianza="media" estado="pendiente" motivo="El manejo, muestreo y disposición de PCB depende de la normativa ambiental venezolana vigente, que no se verificó aquí.">
+No abras, muevas ni tomes muestras de un equipo con PCB sin autorización. Ante una fuga, aísla la zona, evita el contacto y avisa. El muestreo y la disposición los hace personal especializado.
+</Revision>
+
+**SF6.** El hexafluoruro de azufre (SF6) aísla y apaga el arco en interruptores y celdas de media y alta tensión. Es incoloro, inodoro y unas cinco veces más denso que el aire: se acumula en fosas y sótanos y desplaza el oxígeno. Tras un arco, sus productos de descomposición son tóxicos. Además es un potente gas de efecto invernadero.
+
+<Revision id="m6-l08-r07" tipo="fabricante" severidad="media" ref="SF6: manual del fabricante" confianza="media" estado="pendiente" motivo="Datos de riesgo del SF6 (densidad, descomposición) y procedimientos de recuperación y apertura dependen del fabricante del equipo.">
+No abras compartimentos de gas ni fugues el SF6 a la atmósfera; la recuperación la hace personal capacitado, siguiendo el manual del fabricante. Para entrar a un espacio bajo con posible fuga, aplica lo de M6-L07: mide la atmósfera, ventila y deja a alguien afuera.
+</Revision>
+
+**Solventes.** Los limpiadores de contactos y desengrasantes sueltan vapores inflamables y mareantes. Úsalos con buena ventilación, sin fuentes de ignición y con los guantes que indique la ficha de datos de seguridad del producto. Solo se aplican en equipos sin tensión, salvo que la etiqueta diga lo contrario.
+
+<Comprueba pregunta="¿Por qué hay que medir antes de entrar a un sótano con celdas de SF6, si no huele a nada?">Porque el SF6 es inodoro e incoloro y, al ser más pesado que el aire, se acumula abajo y puede dejar sin oxígeno.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Dosis de ruido de una jornada de 8 horas en una sala de máquinas" verificar={[{expr:'8/2^((82-85)/3)', esperado:16}, {expr:'8/2^((88-85)/3)', esperado:4}, {expr:'8/2^((91-85)/3)', esperado:2}, {expr:'100*(6/16+1/4+1/2)', esperado:112.5}, {expr:'85+10*log10(1.125)', esperado:85.51}]}>
+  <Datos>6 h a 82 dBA (sala) · 1 h a 88 dBA (ronda) · 1 h a 91 dBA (junto al grupo electrógeno)</Datos>
+  <Paso n="1" titulo="Tiempo permitido en cada nivel">$T = \dfrac{8}{2^{(L-85)/3}}$: a 82 dBA, 16 h; a 88 dBA, 4 h; a 91 dBA, 2 h. <Porque>Cada 3 dB el tiempo permitido se duplica o se reduce a la mitad respecto a 85 dBA durante 8 h.</Porque></Paso>
+  <Paso n="2" titulo="Fracción de cada exposición">$\dfrac{6}{16} = 0{,}375$; $\dfrac{1}{4} = 0{,}25$; $\dfrac{1}{2} = 0{,}5$. <Porque>Cada fracción dice qué parte de su límite consumes en ese nivel.</Porque></Paso>
+  <Paso n="3" titulo="Dosis total">$D = 100 \cdot (0{,}375 + 0{,}25 + 0{,}5) = 112{,}5\ \%$ <Porque>Las fracciones se suman, porque el oído acumula la exposición de toda la jornada.</Porque></Paso>
+  <Paso n="4" titulo="Nivel equivalente de la jornada">$85 + 10 \cdot \log_{10}(1{,}125) \approx 85{,}5\ \text{dBA}$</Paso>
+  <Resultado>Dosis de 112,5 %: supera el límite. Nivel equivalente de 85,5 dBA.</Resultado>
+  <Comprobacion>Con 1 h menos a 91 dBA la dosis baja a 62,5 %: la hora junto al grupo es la que más pesa. Atácala primero en la fuente.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Un compresor: 2 h a 91 dBA y 6 h a 79 dBA">
+  <Paso n="1" visible>Para 91 dBA el tiempo permitido es 2 h, así que esa exposición consume 2/2 = 1 (100 %) por sí sola.</Paso>
+  <Paso n="2" oculto respuesta="32" unidad="h" tolerancia="0.1">¿Cuál es el tiempo permitido a 79 dBA? Usa $T = 8/2^{(L-85)/3}$.</Paso>
+  <Paso n="3" oculto respuesta="118.75" unidad="%" tolerancia="0.5">Calcula la dosis total: $D = 100 \cdot (2/2 + 6/T)$.</Paso>
+  <Paso n="4" oculto pregunta="¿Qué control aplicas primero?">Reducir el ruido del compresor en la fuente (encapsularlo, mantenerlo, aislarlo). Luego limitar el tiempo en la zona y, al final, el protector auditivo.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m6-l08-r08" tipo="dato-local" severidad="baja" ref="Contexto local" confianza="media" estado="pendiente" motivo="Afirmaciones sobre prácticas y equipos habituales en el país; confirmar con experiencia local.">
+Es común ver salas de tableros sin climatización, grupos electrógenos (plantas) en cuartos cerrados y bancos de baterías en el mismo local, por los cortes del servicio. Aún quedan transformadores antiguos en edificios e industrias: revisa su placa antes de moverlos. La LOPCYMAT obliga al empleador a evaluar y controlar los agentes del ambiente de trabajo; consulta con el Servicio de SST y los delegados de prevención.
+</Revision>
+</EnVenezuela>
+
+<Nota tipo="en-campo">Haz un recorrido de higiene en tu taller, sin tocar nada con tensión: mide la luz en el banco con un luxómetro y compárala con la tabla, nota dónde debes alzar la voz para hablar a un metro (ruido alto), revisa la ventilación del cuarto de baterías y lee las placas de los transformadores. Entrega la lista a tu supervisor o al delegado de prevención.</Nota>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Gases, ácido y fuego en el mismo cuarto">
+Antes de trabajar en un cuarto de baterías, una celda de SF6 o una fosa, confirma la ventilación y que la atmósfera sea respirable, quita toda fuente de chispa y ten a mano el lavaojos. Nunca entres solo a un espacio con gas: avisa y deja a alguien afuera. Todo trabajo cerca de partes con tensión sigue las reglas de M6-L03 y M6-L06.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Pensar que el ruido «ya no molesta» cuando te acostumbras** → te acostumbras tú, pero el oído se sigue dañando.
+- **Dar el protector auditivo y dar el problema por resuelto** → primero reduce el ruido en la fuente; el protector es la última barrera.
+- **Medir los lux con el luxómetro en la mano, sin plano ni puntos** → mide en la tarea, con el sensor hacia arriba y en varios puntos.
+- **Cargar baterías en un cuarto cerrado «un rato»** → el hidrógeno se acumula; sin ventilación hay riesgo de explosión.
+- **Tratar un transformador viejo sin placa como si fuera seguro** → asúmelo con PCB hasta que se demuestre lo contrario.
+</ErroresComunes>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- La higiene ocupacional controla agentes que enferman poco a poco: luz, ruido, calor, químicos y esfuerzo.
+- El luxómetro se coloca en el plano de la tarea; compara contra la COVENIN 2249-93.
+- Por cada 3 dB que sube el ruido, el tiempo permitido se reduce a la mitad; si la dosis pasa de 100 %, actúa en la fuente primero.
+- El golpe de calor es una emergencia: llama al 911 y enfría a la persona.
+- Baterías (ácido e hidrógeno), PCB y SF6 exigen ventilación, personal capacitado y no abrir lo que no te corresponde.
+</Resumen>
+
+## Normas y fuentes
+
+- COVENIN 2249-93, «Iluminancias en tareas y áreas de trabajo» (valores vía la tabla transcrita del sitio).
+- COVENIN 1565, ruido ocupacional (número y límites por verificar).
+- COVENIN 2254, calor y frío (número y límites por verificar).
+- LOPCYMAT (G.O. 38.236): obligación de controlar los agentes del ambiente de trabajo.
+- NIOSH, criterio de ruido (85 dBA y cambio de 3 dB): referencia internacional.
+- IEEE 484, baterías de plomo y ácido ventiladas: referencia internacional.
+- Ficha de datos de seguridad del fabricante de cada producto químico y manual de cada equipo.

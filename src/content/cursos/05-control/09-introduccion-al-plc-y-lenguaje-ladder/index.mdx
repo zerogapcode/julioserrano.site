@@ -1,6 +1,197 @@
 ---
 codigo: M5-L09
-titulo: "Introducción al PLC: del esquema de relés al lenguaje ladder"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Introducción al PLC: de los relés al lenguaje ladder"
+descripcion: "Qué partes tiene un PLC, cómo trabaja su ciclo de barrido y cómo pasar el arranque con retención a ladder con el paro bien cableado."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Identificar la fuente, la CPU y los módulos de entradas y salidas de un PLC y lo que hace cada uno."
+  - "Explicar las tres fases del ciclo de barrido y calcular el tiempo de respuesta en el peor caso."
+  - "Cablear el paro -S1 con su contacto NC a una entrada y programarlo con un contacto NA en ladder."
+  - "Traducir el arranque directo con retención a un programa ladder según IEC 61131-3."
+  - "Verificar en el simulador por qué la parada de emergencia no debe depender solo del PLC."
+terminosClave:
+  - { slug: controlador-logico-programable, definicion: "Computador industrial que lee entradas, ejecuta un programa y manda salidas para controlar una máquina o un proceso." }
+  - { slug: entradas-y-salidas-del-plc, definicion: "Bornes por donde el PLC recibe las señales de pulsadores y sensores y entrega las órdenes a contactores y lámparas." }
+  - { slug: ciclo-de-barrido, definicion: "Repetición continua de leer entradas, ejecutar el programa y escribir salidas; su duración se mide en milisegundos." }
+  - { slug: lenguaje-ladder, definicion: "Lenguaje gráfico de IEC 61131-3 que dibuja el programa como renglones de contactos y bobinas entre dos barras." }
+  - { slug: logica-a-prueba-de-fallas, definicion: "Diseño en el que un cable roto o una pérdida de señal lleva la máquina a la condición segura, normalmente parada." }
+  - { slug: iec-61131-3, definicion: "Norma internacional que define los lenguajes de programación de los PLC: LD, FBD, ST y SFC." }
+prerrequisitos: [M5-L04, M5-L02, M5-L07]
+repasoDe: [M5-L04, M5-L02, M5-L06]
+herramientas:
+  - { tipo: simulador, id: ladder-plc, retos: [r1, r2, r4, r5] }
+practicas: [P17]
+fichas: [F11]
+normas: ["IEC 61131-3", "IEC 61131-2", "IEC 60204-1", "ISO 13850"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
 ---
+
+## ¿Por qué importa?
+
+En una embotelladora de Lara, el tablero de la llenadora tenía cuarenta relés, temporizadores y un mazo de cables que nadie se atrevía a tocar. Hoy cabe en un PLC del tamaño de un libro. El motor, el contactor y los pulsadores siguen siendo los mismos; lo que cambió es dónde vive la lógica. Si sabes leer un esquema de relés, ya tienes la mitad del camino hecho: en esta lección haces la otra mitad.
+
+## Antes de empezar
+
+<Comprueba pregunta="En el arranque directo, ¿qué contacto mantiene energizada la bobina de -K1 al soltar -S2, y dónde está conectado?">El NA 13-14 de -K1, en paralelo con la marcha -S2 (13-14). El paro -S1 (11-12) va en serie y antes de ese paralelo, por eso tiene prioridad.</Comprueba>
+
+<Comprueba pregunta="Un temporizador a la conexión de 6 s recibe tensión en su bobina. ¿Cuándo cierra su contacto 15-18?">A los 6 s de recibir tensión, si la bobina sigue alimentada. Si la bobina pierde tensión antes, el conteo se reinicia y el contacto no cambia.</Comprueba>
+
+## Qué es un PLC y cómo está hecho
+
+Un controlador lógico programable (PLC) es un computador hecho para vivir en un tablero: aguanta calor, vibración y ruido eléctrico, y se programa con lenguajes pensados para electricistas. Hace el trabajo de los relés auxiliares y los temporizadores del mando, pero la lógica está en un programa y no en el cableado.
+
+Tiene tres partes. La **fuente** convierte la red (por ejemplo 120 V CA) en 24 V CC para la electrónica y, a menudo, para las entradas. La **CPU** guarda y ejecuta el programa y lleva la memoria de datos. Los **módulos de entradas y salidas (E/S)** son la frontera con el tablero: cada borne tiene su dirección y su LED.
+
+Las entradas digitales reciben contactos secos o sensores, casi siempre a 24 V CC; los sensores PNP de la lección M5-L07 se conectan aquí. Las salidas pueden ser a relé, que manejan 120 V CA o 24 V CC y bobinas de contactor, o a transistor, solo para corriente continua y conmutación rápida.
+
+<Revision id="m5-l09-r01" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="La notación de direcciones depende del fabricante y del entorno de programación; confirmar que la forma %IX/%QX es la que usa el simulador y la práctica P17.">
+En este curso usamos las direcciones directas de IEC 61131-3: %IX0.0 es la entrada 0 del byte 0 y %QX0.0 es la salida 0. Cada fabricante tiene su propia forma de escribirlas (I0.0, X0, I:0/0…), según su manual.
+</Revision>
+
+<Figura src="./img/m5-l09-f01.svg" alt="Diagrama de bloques del PLC: la fuente toma 120 V CA y entrega 24 V CC a la CPU y a las entradas. Los pulsadores -S1, -S2 y el contacto de -F2 llegan al módulo de entradas; la CPU, con programa y memoria, lee las entradas y manda el módulo de salidas, que alimenta -K1, -H1 y -H2." pie="Arquitectura de un PLC compacto: fuente, CPU y módulos de entradas y salidas. Las flechas muestran el sentido de las señales." />
+
+<Comprueba pregunta="Una salida del PLC tiene que energizar la bobina de un contactor de 120 V CA. ¿Qué tipo de salida eliges?">Una salida a relé: su contacto conmuta corriente alterna. Una salida a transistor trabaja solo en corriente continua; para una bobina de CA haría falta un relé de interfaz.</Comprueba>
+
+## El ciclo de barrido
+
+El PLC no mira los bornes todo el tiempo. Trabaja en un ciclo de barrido que repite sin parar. Primero **lee** todas las entradas y copia su estado en una tabla de memoria, la imagen de proceso. Después **ejecuta** el programa de arriba abajo, renglón por renglón, usando solo esa imagen. Al final **escribe** las salidas y vuelve a empezar, tras unas tareas internas de diagnóstico y comunicación.
+
+Dentro de un ciclo, las entradas quedan «congeladas»: si sueltas -S2 mientras el programa corre, el PLC no se entera hasta la próxima lectura. Y una salida calculada en el renglón 1 no cambia en el borne hasta la fase de escritura.
+
+Un ciclo típico dura entre 1 ms y unas decenas de milisegundos, según el tamaño del programa y la CPU. Para un motor es instantáneo. Pero un pulso más corto que un ciclo puede caer entre dos lecturas y perderse; por eso los contadores rápidos y los encoders usan entradas especiales.
+
+<Figura src="./img/m5-l09-f02.svg" alt="Ciclo de barrido en cuatro fases en círculo: 1, leer entradas a la imagen de proceso; 2, ejecutar el programa renglón por renglón; 3, escribir salidas; 4, diagnóstico y comunicación; y vuelta a la fase 1. Al centro, tiempo de ciclo de 1 a 50 ms." pie="El ciclo de barrido. El programa trabaja con la imagen de proceso, no con los bornes: lo que cambia en un borne a mitad del ciclo se ve en el ciclo siguiente." />
+
+<Comprueba pregunta="El LED de la entrada de -S2 ya encendió, pero -K1 todavía no entra. ¿Es una falla?">No necesariamente. El LED muestra el borne al instante, pero el PLC lo copia a la imagen en la próxima lectura y cambia la salida en la siguiente escritura. Si -K1 tarda más de unos ciclos, entonces sí hay que buscar.</Comprueba>
+
+## Cableado de entradas y salidas: el paro NC
+
+Las señales del arranque directo llegan así: -S1 (paro) a %IX0.0, -S2 (marcha) a %IX0.1 y el 95-96 de -F2 a %IX0.2, todas desde el +24 V CC de la fuente. Las salidas a relé toman L1: %QX0.0 alimenta la bobina de -K1, %QX0.1 la lámpara verde -H1 y %QX0.2 la ámbar -H2, con retorno por N.
+
+El paro se sigue cableando con su contacto **NC 11-12**, igual que en el mando de relés. Con -S1 en reposo, la entrada recibe 24 V y %IX0.0 vale 1. Si alguien pulsa paro, o si se corta el cable, %IX0.0 cae a 0 y el programa para el motor. Es lógica a prueba de fallas: la avería se nota porque la máquina no arranca.
+
+Si cablearas -S1 con un contacto NA, el paro funcionaría en el banco de pruebas. Pero un cable flojo dejaría la entrada siempre en 0, como un paro que nadie pulsa: el motor seguiría andando y nada avisaría hasta el día en que hiciera falta parar.
+
+El 95-96 de -F2 sigue la misma regla: es NC y a prueba de fallas. Un cable roto en %IX0.2 se ve como un disparo del térmico y para el motor.
+
+<Figura src="./img/m5-l09-f03.svg" alt="Cableado de E/S: a la izquierda, desde +24 V CC, -S1 con su NC 11-12 a la entrada %IX0.0, -S2 con su NA 13-14 a %IX0.1 y -F2 con su NC 95-96 a %IX0.2; el común de entradas va a M, 0 V. A la derecha, desde L1, las salidas a relé %QX0.0, %QX0.1 y %QX0.2 alimentan la bobina de -K1 (A1-A2), -H1 verde y -H2 ámbar, con retorno a N." pie="Cableado de entradas a 24 V CC y salidas a relé a 120 V CA. El paro y el térmico entran con contactos NC: con todo en reposo, sus entradas valen 1." />
+
+<Comprueba pregunta="Con el motor parado y todo en reposo, ¿qué LED de entrada deberían estar encendidos?">Los de %IX0.0 (-S1, NC cerrado) y %IX0.2 (-F2 95-96, NC cerrado). El de %IX0.1 (-S2, NA abierto) está apagado. Si el de %IX0.0 está apagado sin que nadie pulse, busca un cable cortado o un fusible abierto.</Comprueba>
+
+## El arranque con retención en ladder
+
+El lenguaje ladder (LD) dibuja el programa como un esquema de relés acostado: la barra izquierda hace de L1, la derecha de N, y cada renglón es una vía. Hay dos contactos básicos. El NA `| |` conduce cuando su variable vale 1. El NC `|/|` conduce cuando vale 0. La bobina `( )` escribe 1 en su variable si el renglón conduce.
+
+La clave de la traducción: el contacto del programa no copia el dibujo del pulsador, pregunta si el borne tiene tensión. Como -S1 está cableado NC, su entrada vale 1 en reposo, y el paro se programa con un **contacto NA** `| |` de %IX0.0. Si lo programaras `|/|`, la máquina solo arrancaría con el paro pulsado.
+
+El renglón 1 queda así: %IX0.0 `| |` en serie con %IX0.2 `| |`, luego %IX0.1 `| |` en paralelo con %QX0.0 `| |` (la retención, el equivalente del 13-14 de -K1) y la bobina %QX0.0. El renglón 2 copia %QX0.0 en %QX0.1 para -H1. El renglón 3 enciende -H2 con %IX0.2 `|/|`: aquí sí va NC, porque la lámpara debe encender cuando la entrada cae a 0.
+
+<Figura src="./img/m5-l09-f04.svg" alt="Programa ladder de tres renglones. Renglón 1: contacto NA %IX0.0 Paro, contacto NA %IX0.2 Térmico, y en paralelo contacto NA %IX0.1 Marcha y contacto NA %QX0.0 retención, hasta la bobina %QX0.0 -K1. Renglón 2: contacto NA %QX0.0 a la bobina %QX0.1 -H1. Renglón 3: contacto NC %IX0.2 a la bobina %QX0.2 -H2." pie="El arranque directo con retención en ladder. El paro y el térmico, cableados NC, se programan con contactos NA; solo la lámpara de falla usa un contacto NC." />
+
+Los temporizadores son bloques de función. El **TON** (a la conexión) tiene la entrada IN, el tiempo preseleccionado PT (por ejemplo `T#6s`), la salida Q y el tiempo transcurrido ET. Q pasa a 1 cuando IN lleva PT en 1, y vuelve a 0 en cuanto IN cae. Es el -K4 del estrella–triángulo de la lección M5-L06, sin bobina ni dial.
+
+<Revision id="m5-l09-r02" tipo="normativa" severidad="baja" ref="IEC 61131-3" confianza="media" estado="pendiente" motivo="Confirmar la edición vigente de IEC 61131-3 (2013 o 2025) y el tratamiento de la lista de instrucciones (IL) en ella.">
+IEC 61131-3 define, además de LD, el diagrama de bloques de funciones (FBD), el texto estructurado (ST), parecido a un lenguaje de computación, y el diagrama funcional secuencial (SFC), para máquinas que trabajan por etapas. La lista de instrucciones (IL) quedó obsoleta.
+</Revision>
+
+<Revision id="m5-l09-r03" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Condiciones de licencia y plataformas de OpenPLC y CODESYS; pueden cambiar.">
+Para practicar sin comprar un PLC tienes OpenPLC, de código abierto, y el entorno de CODESYS, de descarga gratuita; los dos programan en los lenguajes de IEC 61131-3.
+</Revision>
+
+<Comprueba pregunta="Te piden una segunda estación de mando con el paro -S3 (cableado NC, en %IX0.3) y la marcha -S4 (NA, en %IX0.4). ¿Cómo cambia el renglón 1?">Añades %IX0.3 `| |` en serie con %IX0.0, antes del paralelo, y %IX0.4 `| |` como una rama más en paralelo con %IX0.1 y %QX0.0. Es la misma regla de los relés: paros en serie, marchas en paralelo.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Tiempo de respuesta de un PLC al pulsar Paro" verificar={[{expr:'3+2*8+10', esperado:29}, {expr:'8+3', esperado:11}, {expr:'29+20', esperado:49}]}>
+  <Datos>Tiempo de ciclo: 8 ms · retardo del filtro de entrada: 3 ms · tiempo de apertura del relé de salida: 10 ms · tiempo de apertura de -K1: 20 ms.</Datos>
+  <Paso n="1" titulo="Piensa en el peor caso">El paro se pulsa justo después de la fase de lectura. <Porque>El PLC no lo ve hasta la próxima lectura: casi un ciclo perdido. Luego necesita otro ciclo para ejecutar y escribir.</Porque></Paso>
+  <Paso n="2" titulo="Suma los retardos del PLC">$t_{\text{PLC}} = 3\ \text{ms} + 2 \cdot 8\ \text{ms} + 10\ \text{ms} = 29\ \text{ms}$ <Porque>El filtro retrasa la señal en el borne, los dos ciclos cubren la espera y el cálculo, y el relé de salida tarda en abrir su contacto.</Porque></Paso>
+  <Paso n="3" titulo="Añade el contactor">$t_{\text{total}} = 29\ \text{ms} + 20\ \text{ms} = 49\ \text{ms}$ <Porque>Hasta que -K1 abre sus contactos principales, el motor sigue recibiendo corriente.</Porque></Paso>
+  <Paso n="4" titulo="Pulso más corto que se garantiza ver">$t_{\text{pulso}} = 8\ \text{ms} + 3\ \text{ms} = 11\ \text{ms}$ <Porque>Un pulso que dure al menos un ciclo más el filtro coincide siempre con una lectura.</Porque></Paso>
+  <Resultado>Peor caso: 29 ms hasta que abre el relé de salida y 49 ms hasta que -K1 suelta. Cualquier pulso de 11 ms o más se detecta.</Resultado>
+  <Comprobacion>Un dedo mantiene un pulsador más de 100 ms, unas diez veces 11 ms ✓. Y 49 ms es menos que un parpadeo: para un motor la respuesta es inmediata.</Comprobacion>
+</EjemploResuelto>
+
+<Revision id="m5-l09-r04" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Tiempos de filtro, de relé de salida y de apertura del contactor elegidos como valores ilustrativos; dependen del fabricante.">
+Los retardos del filtro, del relé de salida y del contactor salen de las hojas de datos de cada equipo; los de este ejemplo son ilustrativos.
+</Revision>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Un PLC con un programa más largo">
+  <Paso n="1" visible>Ahora el ciclo es de 20 ms, el filtro de entrada de 5 ms y el relé de salida tarda 10 ms en abrir.</Paso>
+  <Paso n="2" oculto respuesta="25" unidad="ms" tolerancia="0.5">¿Cuánto debe durar como mínimo un pulso para que el PLC lo vea siempre? $t_{\text{pulso}} = t_{\text{ciclo}} + t_{\text{filtro}}$.</Paso>
+  <Paso n="3" oculto respuesta="55" unidad="ms" tolerancia="0.5">Calcula el peor caso desde que pulsas Paro hasta que abre el relé de salida: $t = t_{\text{filtro}} + 2 \cdot t_{\text{ciclo}} + t_{\text{relé}}$.</Paso>
+  <Paso n="4" oculto pregunta="Un compañero programó %IX0.0 con un contacto NC porque «el paro es NC». ¿Qué pasa al pulsar Marcha?">No arranca: con -S1 en reposo, %IX0.0 vale 1 y el contacto `|/|` está abierto. Solo arrancaría con el paro pulsado. El contacto del programa pregunta por la tensión en el borne: va `| |`.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m5-l09-r05" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Descripción general de prácticas en plantas venezolanas y de la frecuencia de cortes.">
+Muchas plantas del país mezclan tableros de relés de hace décadas con PLC nuevos, y es común que el técnico tenga que migrar uno al otro. Con los cortes y las transferencias a la planta eléctrica, el PLC se reinicia a menudo.
+</Revision>
+
+Al volver la red, el PLC arranca con las salidas en 0 y la retención perdida: el motor queda parado, como un mando de tres hilos. Eso es lo correcto. Pero si alguien guarda la retención en una variable remanente (RETAIN) para «no perder el estado», el motor arrancará solo tras el corte. Revisa eso antes de poner en marcha un tablero ajeno.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="La parada de emergencia no depende solo del PLC">
+<Revision id="m5-l09-r06" tipo="normativa" severidad="media" ref="IEC 60204-1:2016, 9.2.3.4.2; ISO 13850" confianza="media" estado="pendiente" motivo="Confirmar numeral y redacción de IEC 60204-1 sobre la función de parada de emergencia con componentes electromecánicos o equipos de seguridad.">
+Un relé de salida puede soldarse y un programa puede tener errores: en ese caso ningún renglón detiene el motor. Por eso la seta de emergencia -S0 se cablea para cortar la energía fuera del PLC, por ejemplo en serie con la bobina de -K1, o con un relé o PLC de seguridad diseñado para esa función <Norma ref="IEC 60204-1, 9.2.3.4.2" />. Al PLC estándar le puede llegar además un contacto de la seta, solo para que sepa lo que pasó.
+</Revision>
+
+<Revision id="m5-l09-r07" tipo="seguridad" severidad="baja" confianza="alta" estado="pendiente" motivo="Recomendación general de práctica; el bloqueo y etiquetado se trata en el módulo 6.">
+- Las salidas a relé manejan 120 V CA y los bornes del PLC siguen con tensión con la CPU en STOP: el STOP no es un medio de seccionamiento. Para cablear, abre -Q1 y el interruptor del mando, y aplica bloqueo y etiquetado.
+- Tus primeras prácticas con un PLC real, con entradas y salidas a 24 V y con instructor.
+</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Programar el paro con `|/|` porque «el pulsador es NC»** → el contacto del programa pregunta si el borne tiene tensión: -S1 cableado NC se programa `| |`.
+- **Cablear el paro con un contacto NA para que «se vea igual» en el programa** → un cable roto deja la máquina sin paro y sin aviso. Cablea NC y programa NA.
+- **Creer que el LED de salida prueba que -K1 entró** → el LED muestra la orden del PLC; un cable cortado o una bobina abierta no lo apagan. Mide en A1-A2 o mira el contactor.
+- **Conectar la seta de emergencia solo a una entrada del PLC** → con un relé de salida soldado, el programa no puede parar el motor. La emergencia corta fuera del PLC.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="simulador" id="ladder-plc" reto="r1">Elige «Paso a paso», deja pulsado -S2 y avanza fase por fase. Resultado esperado: el LED de %IX0.1 enciende al instante, %IX0.1 cambia en la fase de lectura y -K1 entra en la fase de escritura.</Herramienta>
+
+<Herramienta tipo="simulador" id="ladder-plc" reto="r2">Con el motor en marcha, aplica la falla F01 con -S1 cableado NC y luego cableado NA. Resultado esperado: con NC el motor se para y no rearranca; con NA sigue andando y el paro ya no funciona.</Herramienta>
+
+<Herramienta tipo="simulador" id="ladder-plc" reto="r4">Cambia la instrucción de %IX0.0 a `|/|`. Resultado esperado: el motor solo arranca con el paro pulsado y se detiene al soltarlo.</Herramienta>
+
+<Herramienta tipo="simulador" id="ladder-plc" reto="r5">Aplica la falla F05 (relé de salida soldado) y pulsa Paro, luego STOP del PLC. Resultado esperado: el motor sigue; solo un corte de red lo detiene.</Herramienta>
+
+En el taller, con instructor, programas y cableas este arranque en la práctica P17.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- Un PLC tiene fuente, CPU y módulos de E/S; cada borne tiene una dirección (%IX, %QX) y un LED.
+- El ciclo de barrido lee entradas a la imagen de proceso, ejecuta los renglones de arriba abajo y escribe salidas; un pulso más corto que un ciclo puede perderse.
+- El paro y el 95-96 del térmico se cablean NC (a prueba de fallas) y se programan con contactos NA `| |`.
+- La retención del ladder es un contacto %QX0.0 en paralelo con la marcha, igual que el 13-14 de -K1.
+- La parada de emergencia corta fuera del PLC estándar: un relé soldado o un error de programa no pueden anularla.
+</Resumen>
+
+<FichaDescarga id="f11-esquemas-basicos-de-mando" />
+
+## Normas y fuentes
+
+- IEC 61131-3: lenguajes de programación de los PLC (LD, FBD, ST, SFC) y direcciones directas. Referencia internacional usada en la industria venezolana.
+- IEC 61131-2: requisitos de equipos de PLC, incluidas las entradas y salidas digitales.
+- IEC 60204-1:2016, equipo eléctrico de las máquinas: parada de emergencia y funciones de parada.
+- ISO 13850: seguridad de las máquinas, función de parada de emergencia.
+- IEC 60617: símbolos gráficos para esquemas (equivalente a DIN EN 60617).
+- Simulador «Del esquema de relés al PLC en lenguaje ladder» del sitio: modelo didáctico con tiempos aproximados.

@@ -1,0 +1,101 @@
+/*
+ * SIM-08 «ladder-plc»: lo propio del simulador de PLC. Botones, estado, registro y tablas vienen de
+ * sim.css; los estados de los esquemas (.is-live, .is-current, .is-actuated, .is-on, .has-fault), de iec.css.
+ * Todo va bajo plc-sim: este CSS llega a todas las páginas de /simuladores/ (ver SimPersonalizados.ts).
+ */
+plc-sim .plc-cuerpo { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+/* En pantallas angostas las filas se deshacen y el orden pone primero el programa y los pulsadores. */
+plc-sim .plc-fila { display: contents; }
+plc-sim [data-area='ladder'] { order: 1; }
+plc-sim [data-area='mando'] { order: 2; }
+plc-sim [data-area='ciclo'] { order: 3; }
+plc-sim [data-area='cableado'] { order: 4; }
+plc-sim [data-area='lateral'] { order: 5; }
+plc-sim [data-area='reles'] { order: 6; }
+@container (min-width: 880px) {
+  plc-sim:not(.sim-compacto) .plc-fila { display: grid; gap: 16px; align-items: start; }
+  plc-sim .plc-fila > * { order: 0; }
+  plc-sim .plc-fila-1, plc-sim .plc-fila-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  plc-sim .plc-fila-3 { grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); }
+}
+
+plc-sim .plc-panel { min-width: 0; display: flex; flex-direction: column; }
+/* sim.css da a .sim-lateral un área con nombre de su propia rejilla: aquí no aplica. */
+plc-sim .plc-lateral { grid-area: auto; }
+plc-sim .plc-lienzo > svg.iec { max-width: calc(var(--esq-ancho, 580px) * 1.1); min-width: calc(var(--esq-ancho, 580px) * .6); }
+plc-sim .plc-mando, plc-sim .plc-ciclo { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+plc-sim .plc-mando .sim-grupo-tit, plc-sim .plc-ciclo .sim-grupo-tit { margin-bottom: 0; }
+plc-sim .plc-mando .sim-grupo-tit { margin-bottom: 8px; }
+
+/* ── Programa ladder ─────────────────────────────────────── */
+plc-sim .plc-ld .plc-riel { stroke-width: 3; }
+plc-sim .plc-ld .plc-ct .plc-barra,
+plc-sim .plc-ld .plc-bobina .plc-barra { stroke: var(--wire); transition: stroke .2s ease; }
+/* Contacto en 1 lógico (deja pasar el flujo): trazo de color y más grueso; el valor «= 1» lo dice en texto. */
+plc-sim .plc-ld .plc-ct.plc-true .plc-barra { stroke: var(--wire-live); stroke-width: 3; }
+plc-sim .plc-ld .plc-bobina.is-on .plc-barra { stroke: var(--wire-live); stroke-width: 3; }
+plc-sim .plc-ld .plc-val { fill: var(--term); }
+plc-sim .plc-ld .plc-ct.plc-val-1 .plc-val { fill: var(--wire-live); font-weight: 600; }
+plc-sim .plc-ld .plc-num { fill: var(--muted); }
+plc-sim .plc-ld .plc-coment { fill: var(--muted); font-style: italic; }
+plc-sim[data-instr='na'] [data-instr-nc] { display: none; }
+plc-sim .plc-ld .plc-cursor { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; opacity: 0; }
+plc-sim .plc-ld .plc-cursor.is-activo { opacity: 1; }
+plc-sim .plc-ld .plc-union { fill: var(--wire); }
+plc-sim .plc-ld .plc-union.is-current { fill: var(--wire-live); }
+
+/* ── Cableado de E/S ─────────────────────────────────────── */
+plc-sim[data-s1='nc'] .plc-io [data-cableado='na'],
+plc-sim[data-s1='na'] .plc-io [data-cableado='nc'] { display: none; }
+plc-sim .plc-io .plc-caja { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+plc-sim .plc-io .plc-borne { fill: var(--bg); }
+plc-sim .plc-io .plc-led { fill: var(--off); stroke: var(--line-3); stroke-width: 1; }
+plc-sim .plc-io .plc-led.is-on { fill: var(--ok); stroke: var(--ok); }
+plc-sim .plc-io .plc-rotura { display: none; }
+plc-sim .plc-io .plc-rotura.is-roto { display: inline; }
+plc-sim .plc-io .plc-rotura-trazo { stroke: var(--wire-fault); stroke-width: 2.5; }
+plc-sim .plc-io .plc-rotura-txt { fill: var(--wire-fault); }
+
+/* ── Ciclo de barrido ────────────────────────────────────── */
+plc-sim .plc-fases { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+plc-sim .plc-fases li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-2);
+  background: var(--card);
+  font: 13px/1.3 var(--mono);
+  color: var(--muted);
+}
+plc-sim .plc-fase-n { font-weight: 600; color: var(--fg-2); }
+plc-sim .plc-fases li[aria-current='step'] { border-color: var(--accent); color: var(--fg); background: var(--accent-soft); }
+plc-sim .plc-fases li[aria-current='step'] .plc-fase-n::before { content: '▶ '; color: var(--accent); }
+plc-sim[data-ejecucion='continua'] .plc-fases li[aria-current='step'] { border-color: var(--line-2); background: var(--card); color: var(--muted); }
+plc-sim[data-ejecucion='continua'] .plc-fases li[aria-current='step'] .plc-fase-n::before { content: none; }
+plc-sim .plc-ciclo-txt { margin: 0; font: 13px/1.5 var(--mono); color: var(--fg-2); min-height: 3em; }
+plc-sim .plc-ciclo .sim-btn { flex: 0 1 auto; }
+
+/* ── Columna lateral ─────────────────────────────────────── */
+plc-sim .plc-lateral .sim-grupo + .sim-grupo { border-top: 1px solid var(--line); padding-top: 12px; }
+plc-sim .plc-instr { flex-wrap: wrap; justify-content: flex-start; gap: 4px 8px; min-width: 0; max-width: 100%; text-align: left; font-family: var(--mono); font-size: 14px; letter-spacing: 0; text-transform: none; }
+plc-sim .plc-instr [data-instr-texto] { white-space: nowrap; }
+plc-sim .plc-instr[aria-pressed='true'] { border-color: var(--fault); }
+plc-sim .plc-falla { margin-top: 10px; }
+plc-sim [data-falla-texto] { margin-top: 6px; }
+plc-sim .plc-tabla td[data-imagen] { font-weight: 600; }
+plc-sim .plc-tabla tr.is-1 td[data-imagen] { color: var(--accent); }
+plc-sim .sim-motor-estado { font-size: 18px; }
+plc-sim .sim-motor[data-giro='horario'] .plc-aspas { animation: plc-giro .9s linear infinite; transform-box: view-box; transform-origin: 0 0; }
+@keyframes plc-giro { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  plc-sim .plc-aspas { animation: none !important; }
+}
+@media (forced-colors: active) {
+  plc-sim .plc-io .plc-led.is-on { fill: Highlight; stroke: Highlight; }
+  plc-sim .plc-fases li[aria-current='step'] { outline: 2px solid Highlight; }
+}
+@media print {
+  plc-sim .plc-mando, plc-sim .plc-ciclo { display: none; }
+}

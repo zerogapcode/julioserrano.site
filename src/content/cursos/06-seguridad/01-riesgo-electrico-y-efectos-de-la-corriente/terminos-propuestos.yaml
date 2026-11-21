@@ -1,0 +1,17 @@
+# Términos que usa M6-L01 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: zonas-tiempo-corriente
+    termino: "zonas tiempo/corriente"
+    ingles: "time/current zones"
+    categoria: seguridad
+    definicion: "Regiones del plano corriente–tiempo de la IEC 60479-1 (AC-1 a AC-4) que resumen los efectos de la corriente alterna sobre el cuerpo."
+    relacionados: [iec-60479-1, fibrilacion-ventricular, choque-electrico]
+    leccion: M6-L01
+  - slug: lesion-secundaria
+    termino: "lesión secundaria"
+    ingles: "secondary injury"
+    categoria: seguridad
+    definicion: "Daño que no causa directamente la corriente o el arco, como una caída desde una escalera tras el choque o una quemadura por ropa que se funde."
+    relacionados: [choque-electrico, relampago-de-arco, explosion-de-arco]
+    leccion: M6-L01

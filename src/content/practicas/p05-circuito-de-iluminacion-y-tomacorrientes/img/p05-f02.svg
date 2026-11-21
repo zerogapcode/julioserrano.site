@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 290" role="img" font-family="JetBrains Mono, monospace">
+<title>Cableado físico de dos interruptores de tres vías: la fase entra al común del primero, dos viajeros unen los dos interruptores y el común del segundo va a la lámpara</title>
+<g fill="none" stroke-width="2">
+<!-- fase al común de S1 -->
+<line x1="10" y1="125" x2="90" y2="125" stroke="var(--accent)"/>
+<!-- viajeros -->
+<line x1="170" y1="100" x2="290" y2="100" stroke="var(--fg-2)"/>
+<line x1="170" y1="150" x2="290" y2="150" stroke="var(--fg-2)"/>
+<!-- común de S2 a lámpara -->
+<polyline points="370,125 420,125 420,196" stroke="var(--accent)"/>
+<line x1="420" y1="234" x2="420" y2="262" stroke="var(--fg-2)"/>
+<line x1="10" y1="262" x2="450" y2="262" stroke="var(--fg-2)"/>
+<rect x="90" y="75" width="80" height="100" stroke="var(--fg)"/>
+<rect x="290" y="75" width="80" height="100" stroke="var(--fg)"/>
+<circle cx="420" cy="215" r="19" stroke="var(--fg)"/>
+<line x1="407" y1="202" x2="433" y2="228" stroke="var(--fg)"/>
+<line x1="433" y1="202" x2="407" y2="228" stroke="var(--fg)"/>
+</g>
+<g font-size="12" fill="var(--fg)">
+<text x="130" y="68" text-anchor="middle">-S1</text>
+<text x="330" y="68" text-anchor="middle">-S2</text>
+<text x="388" y="219" text-anchor="end">-H2</text>
+<text x="10" y="114">Fase</text>
+<text x="10" y="278" fill="var(--muted)">N</text>
+</g>
+<g font-size="12" fill="var(--fg-2)">
+<text x="96" y="129">COM</text>
+<text x="164" y="104" text-anchor="end">V1</text>
+<text x="164" y="154" text-anchor="end">V2</text>
+<text x="296" y="104">V1</text>
+<text x="296" y="154">V2</text>
+<text x="364" y="129" text-anchor="end">COM</text>
+</g>
+<g font-size="12" fill="var(--muted)">
+<text x="50" y="142" text-anchor="middle">3</text>
+<text x="230" y="92" text-anchor="middle">4</text>
+<text x="230" y="142" text-anchor="middle">5</text>
+<text x="404" y="160" text-anchor="end">6</text>
+<text x="10" y="210">El COM no es un viajero:</text>
+<text x="10" y="226">distínguelo con el probador</text>
+<text x="10" y="242">de continuidad.</text>
+</g>
+</svg>

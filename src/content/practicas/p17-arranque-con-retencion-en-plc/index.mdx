@@ -1,7 +1,254 @@
 ---
 codigo: P17
 titulo: "Arranque con retención programado en PLC"
+descripcion: "Cablea el paro y la marcha a un PLC, programa la retención en ladder, pruébala en frío y en servicio con el instructor y comprueba que el paro sea a prueba de fallas."
 modulo: control
-estado: borrador
-actualizado: 2026-11-18
+nivel: intermedio
+duracionMin: 180
+estado: generado
+actualizado: 2026-11-21
+modo: taller-supervisado
+prerrequisitos: [M2-L01, M5-L04, M5-L09, M6-L03, M6-L04, M6-L05]
+lecciones: [M5-L09, M5-L04, M5-L02, M2-L01, M6-L03, M6-L04, M6-L05]
+simuladores: [ladder-plc]
+fichas: [F11, F04, F13, F14]
+seguridadCritica: true
 ---
+
+<Seguridad nivel="peligro" titulo="Tensión de red: solo con instructor">
+<Revision id="p17-r01" tipo="seguridad" severidad="alta" confianza="alta" estado="pendiente" motivo="Frontera de la práctica: qué se hace solo y qué con instructor; debe coincidir con M5-L09 y M6-L03.">
+El cableado de entradas y salidas a 24 V CC puedes armarlo y probarlo tú. La fuente de 24 V, que se conecta a la red, y el circuito de potencia del motor se energizan solo con el instructor presente. Hasta verificar la ausencia de tensión, trata cada borne como energizado.
+</Revision>
+</Seguridad>
+
+## Datos de la práctica
+
+- **Código:** P17 · **Nivel:** intermedio · **Duración:** 180 min · **Modo:** taller supervisado (con variante sin taller).
+- **Grupo:** parejas; una persona cablea y programa, la otra lee el esquema y anota. Se rotan los papeles.
+- **Producto:** arranque con retención funcionando en PLC, con hoja de registro firmada por el instructor.
+
+## Objetivo y competencias
+
+Al terminar podrás:
+
+- Cablear -S1 (paro, NC), -S2 (marcha, NA) y el 95-96 de -F2 a las entradas de un PLC.
+- Programar en ladder la retención con el paro como contacto NA, como en la lección M5-L09.
+- Cablear la seta de emergencia -S0 fuera del PLC, en serie con la bobina de -K1.
+- Probar en frío y en servicio, y comprobar que un cable roto en el paro detiene el motor.
+
+## Requisitos previos
+
+Lecciones M5-L09, M5-L04, M2-L01 y M6-L03 a M6-L05 aprobadas. Lleva impresa la ficha F11 (esquemas básicos de mando) y revisa la F04 (numeración de bornes).
+
+## Simúlalo primero
+
+<Herramienta tipo="simulador" id="ladder-plc" reto="r2">Con el motor en marcha, aplica la falla F01 con -S1 cableado NC y luego cableado NA. Resultado esperado: con NC el motor se para y no rearranca; con NA sigue andando y el paro ya no funciona.</Herramienta>
+
+<Herramienta tipo="simulador" id="ladder-plc" reto="r4">Cambia la instrucción de %IX0.0 a `|/|`. Resultado esperado: el motor solo arranca con el paro pulsado y se detiene al soltarlo.</Herramienta>
+
+<Herramienta tipo="simulador" id="ladder-plc" reto="r5">Aplica la falla F05 (relé de salida soldado) y pulsa Paro. Resultado esperado: el motor sigue; por eso la emergencia corta fuera del PLC.</Herramienta>
+
+## Materiales, equipos y herramientas
+
+<Tabla titulo="Por pareja">
+
+| Elemento | Valor nominal | Cantidad |
+|---|---|---|
+| PLC compacto | Alimentación 24 V CC, 3 entradas a 24 V CC, 3 salidas a relé | 1 |
+| Fuente -G1 con fusible -F3 | 24 V CC, 2,5 A (según el fabricante) | 1 |
+| Interruptor automático o guardamotor -Q1 | 3 polos, para motor de 1 HP | 1 |
+| Contactor -K1 | AC-3, bobina 24 V CC, contactos 1-2, 3-4, 5-6 | 1 |
+| Relé térmico -F2 | Rango que incluya 1,9 A; contacto 95-96 | 1 |
+| Pulsadores -S1 (NC) y -S2 (NA) | 11-12 y 13-14 | 1 de cada uno |
+| Seta de emergencia -S0 | Un contacto NC 11-12 | 1 |
+| Lámparas -H1 verde y -H2 ámbar | 24 V CC, LED | 1 de cada una |
+| Motor -M1 | 1 HP (0,75 kW), corriente de placa 1,9 A, FS 1,15 (valores de ejemplo) | 1 |
+| Conductores | 14 AWG (2,08 mm²) en potencia; 18 AWG (0,82 mm²) en mando | según lista |
+| Computador con el entorno de programación del PLC, cable de comunicación | Según el fabricante | 1 |
+| Multímetro | CAT III 600 V, continuidad | 1 |
+
+</Tabla>
+
+<Revision id="p17-r02" tipo="fabricante" severidad="media" ref="Manual del PLC, de -G1 y de -K1" confianza="media" estado="pendiente" motivo="Corriente de entrada, contacto de salida y consumo de la bobina dependen del fabricante.">
+Comprueba en el manual que el contacto de la salida a relé soporta la corriente de la bobina de -K1 a 24 V CC y que el común de las salidas admite esa tensión. Las direcciones %IX y %QX se leen según el manual de tu PLC.
+</Revision>
+
+La corriente a plena carga de la tabla para 1 HP a 460 V es <ValorTabla tabla="cen-430-250" fila="1" columna="v460" /> A. Se usa para conductores y protecciones; el relé térmico se ajusta con la placa.
+
+## EPP requerido
+
+<Revision id="p17-r03" tipo="seguridad" severidad="alta" ref="COVENIN 2237-89; M6-L05" confianza="media" estado="pendiente" motivo="EPP mínimo de taller; el EPP adicional lo define el instructor según el análisis de riesgo.">
+Gafas de seguridad, calzado de seguridad dieléctrico, ropa de algodón de mangas largas, sin anillos, cadenas ni relojes. En la puesta en servicio con tensión de red, el instructor define el EPP adicional, como guantes dieléctricos ya inspeccionados (P20).
+</Revision>
+
+## Análisis de riesgo (ART)
+
+<Tabla titulo="ART de la práctica P17">
+
+| Peligro | Consecuencia | Control |
+|---|---|---|
+| Tensión de red en -G1, -Q1 y -K1 | Choque eléctrico | Armar con -Q1 y la fuente desconectados y bloqueados; energizar solo con el instructor |
+| Rearranque inesperado al cargar el programa | Atrapamiento, golpes | Motor desconectado de -F2 durante las pruebas de mando; paro a la mano |
+| Salida soldada o error de programa | El motor no se detiene | Seta -S0 fuera del PLC; el instructor prueba la seta antes de cada arranque |
+| Paro cableado NA por error | Paro inútil si se corta el cable | Paro con NC 11-12; verificar en frío |
+| Eje o acople girando | Enganche de ropa o cabello | Cubierta; cabello recogido y ropa ajustada |
+| Cable suelto o mal apretado | Calentamiento, falsos contactos | Torque del fabricante y tirón suave a cada borne |
+
+</Tabla>
+
+## Esquemas y lista de cables
+
+Las entradas se cablean como en la figura; las salidas a relé alimentan la bobina de -K1 y las lámparas. La vía de -K1 pasa por la seta -S0, fuera del PLC.
+
+<Figura src="./img/p17-f01.svg" alt="Cableado de entradas y salidas: desde +24 V CC, -S1 con NC 11-12 a %IX0.0, -S2 con NA 13-14 a %IX0.1 y -F2 con NC 95-96 a %IX0.2; el común M va a 0 V. El común de salidas 1L va a +24 V CC; %QX0.0 alimenta -S0 NC y la bobina de -K1, %QX0.1 -H1 y %QX0.2 -H2, con retorno a 0 V." pie="Cableado de la práctica P17. Paro y térmico entran con contactos NC; la seta -S0 corta la bobina de -K1 sin pasar por el programa." />
+
+```esquema titulo="P17: vía de -K1 con seta de emergencia y potencia del motor" id="p17-f03"
+alimentacion: 24 V CC, F3
+F3 = fusible
+F2 = rele-termico
+S0 = pulsador-emergencia "Emergencia"
+K1 = contactor
+via: S0[11-12] {6} K1
+potencia: directo Q1 K1 F2 M1
+```
+
+<Tabla titulo="Lista de cables de mando (conductor 18 AWG)">
+
+| N.º | De | A |
+|---|---|---|
+| 1 | +24 V CC tras -F3 | -S1 (11), -S2 (13), -F2 (95) y 1L |
+| 2 | -S1 (12) | %IX0.0 |
+| 3 | -S2 (14) | %IX0.1 |
+| 4 | -F2 (96) | %IX0.2 |
+| 5 | %QX0.0 | -S0 (11) |
+| 6 | -S0 (12) | -K1 (A1) |
+| 7 | %QX0.1 | -H1 (X1) |
+| 8 | %QX0.2 | -H2 (X1) |
+| 0 | 0 V | M, -K1 (A2), -H1 (X2), -H2 (X2) |
+
+</Tabla>
+
+La potencia es la del arranque directo: -Q1 (2, 4, 6) a -K1 (1, 3, 5), -K1 (2, 4, 6) a -F2 (1, 3, 5), -F2 (2, 4, 6) a -M1 (U1, V1, W1), con la tierra a la carcasa del motor y el panel. Programa de 3 renglones:
+
+<Figura src="./img/p17-f02.svg" alt="Programa ladder: renglón 1 con %IX0.0 y %IX0.2 en serie, %IX0.1 en paralelo con %QX0.0 y la bobina %QX0.0 de -K1; renglón 2 con %QX0.0 a la bobina %QX0.1 de -H1; renglón 3 con %IX0.2 en contacto NC a la bobina %QX0.2 de -H2." pie="Programa ladder de P17. Los contactos %IX0.0 y %IX0.2 son NA porque -S1 y -F2 están cableados NC; solo la lámpara de falla usa un contacto NC." />
+
+## Montaje paso a paso
+
+<Pasos>
+1. Con -Q1 y la fuente desconectados, fija los aparatos según el esquema y rotúlalos. **Verifica:** cada aparato lleva su rótulo (-G1, -F3, -Q1, -K1, -F2, -S0).
+2. Cablea las entradas con los conductores 1 a 4 y el común M. **Verifica:** -S1 y -F2 usan sus bornes NC (11-12 y 95-96), y cada número aparece igual en sus dos extremos.
+3. Cablea las salidas con los conductores 5 a 8, el común 1L y el retorno 0. **Verifica:** -S0 queda en serie entre %QX0.0 y -K1 (A1).
+4. Cablea la potencia y la tierra. **Verifica:** la secuencia 1-3-5 / 2-4-6 se respeta de punta a punta.
+5. Fija el dial de -F2 en la corriente de placa, 1,9 A. **Verifica:** el dial no pasa del tope de 2,4 A.
+6. Aprieta los bornes y tira suavemente de cada conductor. **Verifica:** ninguno se mueve ni deja cobre expuesto.
+7. Pide la revisión al instructor. **Verifica:** firma en la hoja de registro.
+</Pasos>
+
+<Revision id="p17-r04" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Porcentajes tomados del NEC 2005/2008; confirmar contra el texto del CEN 2009.">
+Con factor de servicio de 1,15, el relé de sobrecarga se ajusta a no más de 125 % de la corriente de placa: 1,25 × 1,9 A = 2,4 A <Norma ref="CEN, Sección 430.32(A)(1)" />. El dial en 1,9 A queda por debajo del tope.
+</Revision>
+
+## Prueba en frío
+
+<Revision id="p17-r05" tipo="seguridad" severidad="alta" ref="M6-L03; M2-L01" confianza="alta" estado="pendiente" motivo="Procedimiento de trabajo sin tensión y verificación de ausencia de tensión; debe coincidir con las cinco reglas de oro de M6-L03.">
+<Pasos>
+1. Abre -Q1, desconecta la fuente -G1 de la red y desconecta el PLC. **Verifica:** el seccionador queda abierto.
+2. Aplica tu candado y tu etiqueta de bloqueo (M6-L04). **Verifica:** -Q1 no se puede cerrar.
+3. Verifica ausencia de tensión con el probador de dos polos, con la prueba vivo–muerto–vivo (M2-L01). **Verifica:** cero tensión en los bornes de entrada y a tierra.
+</Pasos>
+</Revision>
+
+Con el multímetro en continuidad y el PLC sin alimentación, mide desde el conductor 1.
+
+<Tabla titulo="Valores esperados en frío">
+
+| Medición | Condición | Esperado |
+|---|---|---|
+| Conductor 1 a %IX0.0 (por -S1) | En reposo; -S1 pulsado | Continuidad; abierto |
+| Conductor 1 a %IX0.1 (por -S2) | En reposo; -S2 pulsado | Abierto; continuidad |
+| Conductor 1 a %IX0.2 (por -F2) | En reposo | Continuidad |
+| Conductor 6 a 0 (-K1, A1-A2) | -S0 sin pulsar | Resistencia de la bobina, según el fabricante |
+| Conductor 6 a 0 | -S0 pulsada | Abierto |
+| Entre fases a la salida de -F2 | -K1 en reposo | Sin continuidad |
+
+</Tabla>
+
+**Verifica:** si un valor no coincide, no energices: busca la causa con la sección «Fallas comunes».
+
+## Puesta en servicio
+
+<Revision id="p17-r06" tipo="seguridad" severidad="alta" ref="M5-L09; M6-L03" confianza="media" estado="pendiente" motivo="Secuencia de energización con instructor: primero mando, luego potencia; criterios de aceptación y de parada.">
+<Pasos>
+1. Con el instructor, retira candados y etiquetas, solo cuando todos se aparten del tablero. **Verifica:** sin herramientas ni cables sueltos dentro.
+2. Primero el mando, con -Q1 abierto: energiza -G1 y el PLC en STOP. **Verifica:** 24 V entre el conductor 1 y 0, y encendidos los LED de %IX0.0 y %IX0.2, no el de %IX0.1.
+3. Carga el programa y pasa a RUN. Pulsa -S2 y suéltalo. **Verifica:** -K1 se retiene y -H1 se enciende.
+4. Pulsa -S1. **Verifica:** -K1 suelta y -H1 se apaga.
+5. Mantén -S1 pulsado y pulsa -S2. **Verifica:** -K1 no cierra: el paro tiene prioridad.
+6. Con -K1 retenido, el instructor suelta el conductor 2. **Verifica:** -K1 suelta, -S2 no rearranca y el LED de %IX0.0 se apaga: la falla se nota.
+7. Con -K1 retenido, pulsa -S0. **Verifica:** -K1 suelta aunque el programa siga en RUN.
+8. Corta la alimentación del mando y devuélvela. **Verifica:** -K1 queda suelto y espera la marcha.
+9. Con el instructor, cierra -Q1 con el motor sin carga y arranca con -S2. **Verifica:** gira en el sentido esperado y la corriente es menor que 1,9 A, medida por el instructor con pinza.
+10. Para con -S1 y abre -Q1. **Verifica:** -H1 apagada y motor detenido.
+</Pasos>
+</Revision>
+
+## Hoja de registro
+
+Anota fecha, integrantes, instructor y firma. Luego:
+
+<Tabla titulo="Registro de la práctica">
+
+| Comprobación | Resultado | Visto bueno |
+|---|---|---|
+| Dial de -F2 (A) y tope (A) | | |
+| Prueba en frío completa | | |
+| LED de entradas en reposo | | |
+| Retención y paro prioritario | | |
+| Cable roto en el paro: resultado | | |
+| Seta -S0 fuera del PLC | | |
+| Parada por falta de tensión | | |
+| Corriente del motor (A) | | |
+
+</Tabla>
+
+## Fallas comunes y cómo encontrarlas
+
+<ErroresComunes>
+- **El motor solo arranca con -S1 pulsado** → programaste %IX0.0 con un contacto NC: cámbialo a NA; el contacto del programa pregunta si el borne tiene tensión.
+- **No arranca y el LED de %IX0.0 está apagado en reposo** → cable 2 o 1 flojo, o -S1 cableado en sus bornes NA: mide en el borne y corrige.
+- **El LED de %QX0.0 enciende pero -K1 no entra** → falla el conductor 5 o 6, o -S0 está enclavada: el LED de salida muestra la orden, no lo que llega a la bobina.
+- **Al soltar -S2 el motor se detiene** → falta el contacto %QX0.0 en paralelo con %IX0.1 o el programa no está en RUN.
+</ErroresComunes>
+
+## Preguntas de cierre
+
+<Comprueba pregunta="¿Por qué -S1 se cablea NC y se programa con un contacto NA?">Con -S1 en reposo, %IX0.0 vale 1 y el contacto NA conduce. Si se corta el cable, %IX0.0 cae a 0 y el motor para: la falla se nota. Con un paro NA, un cable roto lo dejaría inútil sin avisar.</Comprueba>
+
+<Comprueba pregunta="Con un ciclo de 8 ms y un filtro de entrada de 3 ms, ¿cuánto debe durar como mínimo un pulso para que el PLC lo vea siempre?">8 ms + 3 ms = 11 ms. Un dedo mantiene el pulsador mucho más tiempo, por eso la marcha y el paro se leen sin problema.</Comprueba>
+
+<Comprueba pregunta="¿Por qué la seta -S0 no se conecta solo a una entrada del PLC?">Porque un relé de salida soldado o un error de programa impiden que el PLC pare el motor. La seta debe cortar la bobina de -K1 fuera del PLC.</Comprueba>
+
+## Rúbrica
+
+<Tabla titulo="Criterios (cada uno vale 0, 1 o 2 puntos; total 20)">
+
+| Criterio | Evidencia | Máx. |
+|---|---|---|
+| Seguridad: ART y EPP | Revisados antes de empezar | 2 |
+| Seguridad: bloqueo y verificación | Procedimiento completo | 2 |
+| Cableado de entradas | Paro y térmico en NC | 2 |
+| Cableado de salidas y potencia | Bornes y tierra correctos | 2 |
+| Seta fuera del PLC | -S0 en serie con -K1 | 2 |
+| Prueba en frío | Tabla completa | 2 |
+| Programa | Retención y paro con NA | 2 |
+| Función y falla simulada | Cable roto detiene el motor | 2 |
+| Registro | Hoja completa y legible | 2 |
+| Trabajo en equipo | Rota papeles y recoge | 2 |
+
+</Tabla>
+
+Un fallo en los criterios 1, 2 o 5 repite la práctica, sin importar el total.
+
+## Variante sin taller
+
+Usa el simulador «Del esquema de relés al PLC en lenguaje ladder» en modo guiado. Dibuja el esquema de la figura a mano, numera los conductores y resuelve los retos r1, r2, r4 y r5. Si tienes un PLC virtual o un entorno gratuito de programación, escribe los tres renglones y simula los pulsadores. Anota en la hoja de registro qué ocurrió en cada reto.

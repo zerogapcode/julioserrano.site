@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 480 412" font-family="JetBrains Mono, monospace" font-size="13">
+  <title>Arrancador suave con contactor de bypass y rampa de tensión</title>
+  <g fill="none" stroke="var(--fg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Alimentación -->
+    <line x1="100" y1="34" x2="100" y2="62"/>
+        <!-- -Q1: interruptor -->
+    <line x1="100" y1="62" x2="100" y2="72"/>
+    <line x1="100" y1="72" x2="88" y2="98"/>
+    <line x1="95" y1="67" x2="105" y2="77"/><line x1="105" y1="67" x2="95" y2="77"/>
+    <line x1="100" y1="98" x2="100" y2="116"/>
+    <!-- -K1: contacto principal de contactor -->
+    <line x1="100" y1="116" x2="88" y2="142"/>
+    <path d="M94 116 a6 6 0 0 0 12 0"/>
+    <line x1="100" y1="142" x2="100" y2="166"/>
+    <!-- nodo superior y ramas -->
+    <line x1="50" y1="166" x2="160" y2="166"/>
+    <line x1="50" y1="166" x2="50" y2="186"/>
+    <line x1="160" y1="166" x2="160" y2="196"/>
+    <!-- tiristores en antiparalelo (rama izquierda) -->
+    <line x1="30" y1="186" x2="70" y2="186"/>
+    <line x1="30" y1="186" x2="30" y2="246"/>
+    <line x1="70" y1="186" x2="70" y2="246"/>
+    <line x1="30" y1="246" x2="70" y2="246"/>
+    <!-- bypass -K2 (rama derecha) -->
+    <line x1="160" y1="196" x2="148" y2="222"/>
+    <line x1="160" y1="222" x2="160" y2="266"/>
+    <line x1="160" y1="196" x2="160" y2="196"/>
+    <!-- nodo inferior -->
+    <line x1="50" y1="246" x2="50" y2="266"/>
+    <line x1="50" y1="266" x2="160" y2="266"/>
+    <line x1="100" y1="266" x2="100" y2="290"/>
+    <!-- -F2 térmico -->
+    <rect x="86" y="290" width="28" height="30"/>
+    <path d="M100 290 v6 h-6 v8 h12 v8 h-6 v8"/>
+    <line x1="100" y1="320" x2="100" y2="344"/>
+    <!-- -M1 -->
+    <circle cx="100" cy="370" r="24"/>
+  </g>
+  <line x1="160" y1="222" x2="160" y2="226" stroke="var(--fg)" stroke-width="2"/>
+  <!-- símbolos de tiristor: triángulo + barra + compuerta -->
+  <g fill="var(--fg)" stroke="var(--fg)" stroke-width="2">
+    <polygon points="22,204 38,204 30,218"/>
+    <line x1="22" y1="220" x2="38" y2="220"/>
+    <polygon points="62,228 78,228 70,214"/>
+    <line x1="62" y1="212" x2="78" y2="212"/>
+  </g>
+  <g stroke="var(--fg)" stroke-width="2"><line x1="34" y1="220" x2="42" y2="230"/><line x1="66" y1="212" x2="58" y2="202"/></g>
+  <!-- rótulos -->
+  <g fill="var(--fg)">
+    <text x="114" y="40">L1</text>
+    <text x="114" y="88">-Q1</text>
+    <text x="114" y="134">-K1 línea</text>
+    <text x="4" y="270" font-size="12">-T1</text>
+    <text x="172" y="214">-K2</text>
+    <text x="172" y="230" font-size="12">bypass</text>
+    <text x="124" y="310">-F2</text>
+    <text x="88" y="368" font-size="14">M</text>
+    <text x="90" y="384" font-size="12">3~</text>
+    <text x="132" y="374">-M1</text>
+  </g>
+  <text x="4" y="404" fill="var(--muted)" font-size="12">Se dibuja L1; L2 y L3 son iguales</text>
+  <!-- Panel derecho: rampa -->
+  <g stroke="var(--fg-2)" stroke-width="2" fill="none">
+    <line x1="270" y1="60" x2="270" y2="300"/>
+    <line x1="270" y1="300" x2="466" y2="300"/>
+  </g>
+  <g stroke="var(--line-2)" stroke-width="1">
+    <line x1="270" y1="84" x2="466" y2="84"/>
+    <line x1="270" y1="214" x2="466" y2="214"/>
+  </g>
+  <polyline points="270,300 270,214 400,84 466,84" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+  <line x1="400" y1="70" x2="400" y2="300" stroke="var(--fg-2)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <g fill="var(--fg-2)" font-size="12">
+    <text x="262" y="88" text-anchor="end">100</text>
+    <text x="262" y="218" text-anchor="end">40</text>
+    <text x="262" y="304" text-anchor="end">0</text>
+  </g>
+  <text x="262" y="46" fill="var(--fg)" font-size="12">Tensión en el motor (%)</text>
+  <text x="300" y="322" fill="var(--fg)" font-size="12">tiempo</text>
+  <text x="300" y="170" fill="var(--fg)" font-size="12" transform="rotate(-45 300 170)">rampa</text>
+  <text x="404" y="112" fill="var(--fg)" font-size="12">-K2</text>
+  <text x="404" y="128" fill="var(--fg)" font-size="12">cierra</text>
+  <text x="284" y="240" fill="var(--muted)" font-size="12">tensión inicial</text>
+</svg>

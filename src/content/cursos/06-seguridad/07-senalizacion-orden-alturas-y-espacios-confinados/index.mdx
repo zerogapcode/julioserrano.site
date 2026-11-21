@@ -1,6 +1,210 @@
 ---
 codigo: M6-L07
-titulo: "Señalización, orden y limpieza, trabajos en altura y espacios confinados"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Señalización, orden, alturas y espacios confinados"
+descripcion: "Lee y usa las señales de seguridad, mantén ordenada la zona de trabajo, apoya una escalera con la regla 4:1 y reconoce los peligros de una bóveda de transformador."
+nivel: basico
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Identificar el tipo de una señal de seguridad por su color y su forma, incluida la de riesgo eléctrico."
+  - "Aplicar las cinco S y mantener libres los accesos y el espacio de trabajo."
+  - "Calcular la separación de la base de una escalera con la regla 4:1."
+  - "Reconocer cuándo hace falta arnés y qué debe cumplir el punto de anclaje."
+  - "Enumerar los peligros de una bóveda o sótano de transformadores y los requisitos para entrar."
+terminosClave:
+  - { slug: senalizacion-de-seguridad, definicion: "Conjunto de señales de color, forma y símbolo normalizados que advierten, prohíben, obligan o indican una condición segura." }
+  - { slug: metodologia-5s, definicion: "Método de cinco pasos (clasificar, ordenar, limpiar, estandarizar, sostener) para mantener el lugar de trabajo ordenado y seguro." }
+  - { slug: regla-4-1, definicion: "Regla para apoyar una escalera: por cada 4 unidades de altura hasta el apoyo, 1 unidad de separación en la base." }
+  - { slug: arnes-de-seguridad, definicion: "Equipo de cuerpo completo que, unido a un punto de anclaje, detiene una caída y reparte la fuerza por el cuerpo." }
+  - { slug: espacio-confinado, definicion: "Lugar con entrada y salida limitadas, no pensado para estar en él de forma continua, donde puede haber atmósfera peligrosa." }
+prerrequisitos: [M6-L04]
+repasoDe: [M6-L02, M6-L03, M6-L04]
+herramientas: []
+practicas: []
+fichas: []
+normas: ["NVF 187:2003", "CEN, Sección 110.26", "CEN, Sección 450, parte III", "NT-04-2023", "OSHA 1910.146", "OSHA 1910.28"]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-21
 ---
+
+## ¿Por qué importa?
+
+Un técnico baja por la escotilla al sótano de transformadores de un edificio de Caracas para revisar un seccionador. Hay un charco en el piso, una escalera de aluminio oxidada, un cable de extensión tendido entre las botas y nadie esperándolo arriba. Nada parece grave por separado. Juntos reúnen los tres peligros de esta lección: desorden, caída y una atmósfera que nadie midió.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿Qué hace un candado de bloqueo que no hace un cartel de «No operar»?">Impide físicamente que alguien reenergice el equipo. El cartel solo informa y se puede ignorar: por eso no sustituye al bloqueo (M6-L04).</Comprueba>
+
+<Comprueba pregunta="Tu supervisor te manda a una tarea y tienes motivos razonables para creer que pone en riesgo tu vida. ¿Qué te permite hacer la ley?">Rehusarte a continuar y avisar por el canal previsto, sin perder tus derechos. El procedimiento está en M6-L02.</Comprueba>
+
+## Señalización de seguridad: color, forma y símbolo
+
+Una señal de seguridad avisa o manda sin palabras, a distancia y en un segundo. Por eso su color y su forma están normalizados: en Venezuela, por la NVF 187:2003; en el resto del mundo, por normas ISO muy parecidas.
+
+<Revision id="m6-l07-r01" tipo="normativa" severidad="media" ref="NVF 187:2003" confianza="media" estado="pendiente" motivo="Resumen de colores y formas con criterio ISO 3864; confirmar contra el texto de la NVF 187:2003, que no se tuvo a la vista.">
+El color indica el tipo de mensaje: rojo para prohibición, parada y equipos contra incendio; amarillo para advertencia; azul para obligación; verde para condición segura, salidas y primeros auxilios. La forma lo confirma aunque el color se desvanezca con el sol: círculo con barra para prohibir, triángulo para advertir, círculo para obligar y cuadrado o rectángulo para informar.
+</Revision>
+
+<Figura src="./img/m6-l07-f01.svg" alt="Tabla de las cuatro familias de señales: prohibición (rojo, círculo con barra), advertencia (amarillo, triángulo), obligación (azul, círculo) y condición segura (verde, cuadrado), cada una con un ejemplo." pie="Cuatro familias de señales: el color y la forma dicen el tipo de mensaje; el texto dice el detalle." />
+
+La <Termino slug="senal-de-riesgo-electrico">señal de riesgo eléctrico</Termino> es un triángulo amarillo con un rayo. Va en la puerta del cuarto eléctrico, en tableros, bóvedas y cercas de subestaciones, casi siempre con un rótulo como «Peligro: alta tensión» o «Solo personal autorizado». Una señal no protege de nada: informa. La protección sigue siendo el aislamiento, las fronteras de M6-L06 y el bloqueo.
+
+Cuando trabajes en una zona de paso, acordónala con conos, barreras o cinta y un rótulo legible, antes de empezar y a una distancia prudente. Pero recuerda que una cinta avisa y no detiene a nadie, y menos a una persona con prisa.
+
+<Revision id="m6-l07-r02" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de delimitación; las distancias exactas dependen del análisis de riesgos de cada instalación (M6-L06).">
+Delimita un área mayor que la estrictamente necesaria, deja a una persona vigilando el acceso si hay público cerca y retira las señales al terminar, solo tú o quien las puso. Nunca quites la tarjeta o el candado de otra persona.
+</Revision>
+
+<Comprueba pregunta="Ves un triángulo amarillo con un rayo en la puerta de un cuarto. ¿Qué te dice y qué no te dice?">Advierte de un riesgo eléctrico dentro. No te dice si hay tensión en este momento ni te protege: para entrar a trabajar necesitas autorización, procedimiento y, si hay que intervenir, bloqueo.</Comprueba>
+
+## Orden y limpieza: las cinco S
+
+Muchos accidentes «eléctricos» empiezan con un tropiezo: un cable de extensión cruzado, un derrame de aceite, una caja frente a la salida. Un piso resbaloso o un pasillo con cajas no solo provoca caídas, también te lleva a apoyar la mano donde no debes y retrasa la salida en una emergencia.
+
+<Revision id="m6-l07-r03" tipo="normativa" severidad="media" ref="CEN, Sección 110.26(B)" confianza="media" estado="pendiente" motivo="Numeración y texto tomados del NEC 2005/2008; confirmar contra el texto del CEN 2009.">
+El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) exige mantener libre el espacio de trabajo frente a tableros y equipos que se operan con tensión, y prohíbe usarlo como depósito. <Norma ref="CEN, Sección 110.26(B)" />
+</Revision>
+
+La <Termino slug="metodologia-5s">metodología 5S</Termino> convierte el orden en rutina. Primero **clasificas**: sacas lo que no hace falta. Luego **ordenas**: un lugar marcado para cada herramienta, extintor y accesorio. **Limpias**, y de paso inspeccionas. **Estandarizas**: marcas en el piso, rótulos y reglas iguales para todos los turnos. Y **sostienes**: revisas con regularidad hasta que sea hábito.
+
+<Figura src="./img/m6-l07-f02.svg" alt="Las cinco S en orden: clasificar, ordenar, limpiar, estandarizar y sostener, con su nombre japonés y una frase que explica cada paso." pie="Las cinco S forman un ciclo: la quinta mantiene lo logrado con las cuatro primeras." />
+
+En el taller eléctrico significa, por ejemplo: cables de extensión recogidos o protegidos al cruzar un pasillo, absorbente a mano para los derrames, franja libre y señalizada frente a cada tablero, extintores accesibles y puertas de salida despejadas. La iluminación también cuenta: sin luz suficiente no ves el desorden (M6-L08).
+
+<Comprueba pregunta="¿Por qué se dice que limpiar es inspeccionar?">Porque al limpiar un tablero o un motor ves lo que el polvo escondía: fugas de aceite, aislamiento quemado, tornillos flojos, huellas de calentamiento o de arco.</Comprueba>
+
+## Trabajo en altura: escaleras y arnés
+
+Hay <Termino slug="trabajo-en-altura">trabajo en altura</Termino> cuando una caída a otro nivel puede lesionarte. No hace falta que sea una torre: una azotea, una escalera de 3 m o el borde de una fosa bastan.
+
+<Revision id="m6-l07-r04" tipo="normativa" severidad="media" ref="OSHA 1910.28; OSHA 1926.501" confianza="baja" estado="pendiente" motivo="Alturas de referencia de OSHA (1,2 m en industria general y 1,8 m en construcción); no se halló una cifra equivalente en norma venezolana; confirmar con el programa de SST de la empresa.">
+Como referencia internacional, OSHA exige protección contra caídas desde 1,2 m en industria general y desde 1,8 m en construcción. En tu empresa rige la cifra de su programa de SST.
+</Revision>
+
+Antes del arnés, piensa en controles mejores: ¿puedes hacer el trabajo desde el piso?, ¿desde una plataforma o andamio con barandas? Solo cuando no se pueda, usa escalera, y el arnés cuando la caída siga siendo posible.
+
+Para trabajo eléctrico, la <Termino slug="escalera-de-fibra-de-vidrio">escalera de fibra de vidrio</Termino> es la opción: la fibra no conduce si está limpia y seca. Una escalera de aluminio nunca debe acercarse a partes con tensión, y una de madera sucia o mojada tampoco te aísla. Revísala antes de cada uso: peldaños firmes, zapatas antideslizantes, sin rajaduras ni fibra «afelpada» o expuesta. Si dudas, retírala.
+
+Se apoya con la <Termino slug="regla-4-1">regla 4:1</Termino>: por cada 4 unidades de altura hasta el apoyo, 1 de separación en la base, lo que da un ángulo de unos 76° con el piso. Más cerca se vuelca hacia atrás; más tendida, resbala.
+
+<Figura src="./img/m6-l07-f03.svg" alt="Escalera apoyada en el borde de una plataforma: la altura hasta el apoyo mide 4 partes, la separación de la base 1 parte, el ángulo con el piso es de unos 76° y la escalera sobresale al menos 1 m por encima del apoyo." pie="Regla 4:1: separación de la base igual a la cuarta parte de la altura hasta el apoyo." />
+
+<Revision id="m6-l07-r05" tipo="seguridad" severidad="media" ref="OSHA 1910.23; ANSI A14" confianza="media" estado="pendiente" motivo="Prácticas de uso de escaleras portátiles de referencia internacional; confirmar con el procedimiento de la empresa y con el fabricante.">
+Si la escalera sirve para pasar a una plataforma, debe sobresalir al menos 1 m por encima del apoyo. Sube de frente, con tres puntos de contacto, sin cargar objetos en las manos.
+
+No te pares en los dos últimos peldaños, no te inclines fuera de los rieles y sube una persona a la vez. Amarra la escalera arriba o pide a alguien que la sujete abajo.
+</Revision>
+
+El <Termino slug="arnes-de-seguridad">arnés de seguridad</Termino> es de cuerpo completo, con anillo dorsal, y se une por una línea con absorbedor de energía a un <Termino slug="punto-de-anclaje">punto de anclaje</Termino>. El anclaje no es cualquier tubo o baranda: debe estar calculado para detener una caída.
+
+<Revision id="m6-l07-r06" tipo="seguridad" severidad="media" ref="OSHA 1910.140; instrucciones del fabricante" confianza="media" estado="pendiente" motivo="Resistencia de 22 kN (5 000 lbf) por persona tomada de OSHA como referencia; la distancia libre de caída y la vida útil dependen del fabricante.">
+Como referencia internacional, el anclaje debe resistir al menos 22 kN (5 000 lbf) por persona conectada. La distancia libre de caída que necesitas debajo de los pies y la vida útil del arnés dependen del fabricante: revisa su manual y inspecciona costuras, hebillas y el indicador de caída antes de cada uso.
+</Revision>
+
+<Revision id="m6-l07-r07" tipo="medico" severidad="media" ref="Formación en trabajo en altura" confianza="media" estado="pendiente" motivo="Riesgo de la suspensión inmóvil en el arnés; el rescate debe enseñarlo una formación certificada.">
+Quedar colgado e inmóvil en el arnés puede causar pérdida del conocimiento en pocos minutos: trabaja siempre con un plan de rescate rápido, nunca solo, y recibe formación certificada.
+</Revision>
+
+<Comprueba pregunta="El apoyo de una escalera está a 2,0 m del piso. ¿A qué distancia de la pared va la base?">A 0,5 m: 2,0 m ÷ 4. Con 1 m sobre el apoyo se completa la regla.</Comprueba>
+
+## Espacios confinados: bóvedas y sótanos de transformadores
+
+Un <Termino slug="espacio-confinado">espacio confinado</Termino> es suficientemente grande para entrar a trabajar, tiene entradas o salidas limitadas y no se diseñó para estar en él de forma continua. En el trabajo eléctrico son las bóvedas y sótanos de transformadores, las cámaras y registros subterráneos y las fosas de bombas.
+
+El peligro principal no se ve. El aire puede tener poco oxígeno o demasiado, vapores inflamables o gases tóxicos; el hexafluoruro de azufre (SF6) de ciertos equipos y el sulfuro de hidrógeno de un registro cloacal son más pesados que el aire y se acumulan abajo. A eso se suman el agua, la oscuridad, el calor, la dificultad de salir y las partes con tensión.
+
+<Figura src="./img/m6-l07-f04.svg" alt="Corte de una bóveda de transformador: una sola boca de acceso, un trabajador con línea de rescate, gases más pesados que el aire abajo, agua en el piso y un transformador con tensión; el vigía queda siempre afuera." pie="Peligros de una bóveda de transformador: la atmósfera, el agua, la tensión y una salida única." />
+
+<Revision id="m6-l07-r08" tipo="seguridad" severidad="alta" ref="OSHA 1910.146; permiso de entrada de la empresa" confianza="media" estado="pendiente" motivo="Procedimiento crítico de entrada a espacios confinados; los límites de 19,5 % y 23,5 % de oxígeno y de 10 % del límite inferior de explosividad son referencia de OSHA; confirmar con la norma venezolana aplicable y con el programa de SST.">
+Antes de entrar, y mientras trabajas, se mide la atmósfera con un instrumento calibrado, en este orden: oxígeno, gases inflamables y gases tóxicos, a distintas alturas.
+
+Como referencia, el oxígeno debe estar entre 19,5 % y 23,5 %, y los inflamables por debajo de 10 % de su límite inferior de explosividad.
+
+Si algo está fuera de rango, no se entra: se ventila con aire forzado y se mide de nuevo. Nunca ventiles con oxígeno puro ni confíes en el olfato ni en una llama.
+</Revision>
+
+La entrada se autoriza con un permiso escrito: identifica el espacio y la tarea, lista los peligros, las mediciones, el aislamiento de energías con bloqueo (M6-L04), la ventilación, el EPP, la comunicación y el plan de rescate, y lo firma quien supervisa. Antes de que alguien entre, un vigía debe quedar afuera, con comunicación permanente.
+
+<Revision id="m6-l07-r09" tipo="seguridad" severidad="alta" ref="OSHA 1910.146; plan de rescate de la empresa" confianza="media" estado="pendiente" motivo="Papel del vigía y del rescate; la forma de rescate depende del espacio y de la formación del equipo.">
+El vigía no entra jamás a rescatar a nadie: su trabajo es vigilar, mantener la comunicación y pedir ayuda, a su supervisor y al 911 (VEN 911). Entrar a socorrer sin equipo es la forma más frecuente de multiplicar las víctimas.
+</Revision>
+
+<Revision id="m6-l07-r10" tipo="normativa" severidad="baja" ref="CEN, Sección 450, parte III" confianza="baja" estado="pendiente" motivo="Referencia general a las bóvedas de transformadores del CEN; numeración tomada del NEC 2005/2008, confirmar.">
+Las bóvedas de transformadores tienen requisitos propios de construcción, ventilación y acceso en el CEN. <Norma ref="CEN, Sección 450, parte III" />
+</Revision>
+
+<Comprueba pregunta="Tu compañero está dentro de la bóveda y deja de responderte. ¿Qué haces tú, el vigía?">No entras. Avisas al supervisor, activas el plan de rescate y llamas al 911. Entrar sin equipo ni atmósfera medida te convierte en la segunda víctima.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Escalera para llegar al borde de una azotea a 4,8 m" verificar={[{expr:'4.8/4', esperado:1.2}, {expr:'sqrt(4.8^2+1.2^2)', esperado:4.95}, {expr:'sqrt(4.8^2+1.2^2)+1', esperado:5.95}, {expr:'deg(atan(4))', esperado:75.96}, {expr:'5*4/sqrt(17)', esperado:4.85}]}>
+  <Datos>Altura del borde (apoyo) = 4,8 m · la escalera debe sobresalir 1 m por encima del apoyo · piso firme y nivelado.</Datos>
+  <Paso n="1" titulo="Calcula la separación de la base">$d = \dfrac{h}{4} = \dfrac{4{,}8\ \text{m}}{4} = 1{,}2\ \text{m}$ <Porque>La regla 4:1 pide 1 unidad de separación por cada 4 de altura hasta el apoyo.</Porque></Paso>
+  <Paso n="2" titulo="Calcula el largo hasta el apoyo">$L = \sqrt{h^2 + d^2} = \sqrt{(4{,}8\ \text{m})^2 + (1{,}2\ \text{m})^2} = 4{,}95\ \text{m}$ <Porque>La escalera, el piso y la pared forman un triángulo rectángulo: la escalera es la hipotenusa.</Porque></Paso>
+  <Paso n="3" titulo="Suma el tramo que sobresale">$L_{\text{total}} = 4{,}95\ \text{m} + 1\ \text{m} = 5{,}95\ \text{m}$ <Porque>La escalera debe sobresalir 1 m del apoyo para que puedas pasar a la azotea con seguridad.</Porque></Paso>
+  <Paso n="4" titulo="Elige la escalera y verifica el ángulo">Se necesita una escalera de fibra de vidrio de al menos 6 m de largo útil. Su ángulo con el piso es $\arctan(4) = 75{,}96° \approx 76°$.</Paso>
+  <Resultado>Base a 1,2 m de la pared; escalera de fibra de vidrio de al menos 6 m; ángulo de unos 76°.</Resultado>
+  <Comprobacion>Con 6 m, el tramo hasta el apoyo mide 5 m y llega a una altura de 5 × 4 ÷ √17 = 4,85 m, que supera los 4,8 m necesarios ✓. La separación correspondiente es de 1,21 m, cercana a 1,2 m.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Escalera para llegar a una canaleta a 3,2 m">
+  <Paso n="1" visible>Debes llegar a una canaleta portacables que está a 3,2 m de altura, apoyando la escalera en la pared.</Paso>
+  <Paso n="2" oculto respuesta="0.8" unidad="m" tolerancia="0.02">Calcula la separación de la base con la regla 4:1: $d = h/4$.</Paso>
+  <Paso n="3" oculto respuesta="64.9" unidad="°" tolerancia="0.3">Un compañero la coloca con la base a 1,5 m de la pared. Calcula su ángulo con el piso: $\arctan(3{,}2/1{,}5)$.</Paso>
+  <Paso n="4" oculto pregunta="¿Está bien colocada así? ¿Qué riesgo corre quien sube?">No: con 64,9° queda demasiado tendida, mucho menos inclinada que los 76° de la regla 4:1. La base puede deslizarse y quien sube puede caer. La base debe ir a 0,8 m.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m6-l07-r11" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Descripción general de prácticas y condiciones locales; regionalismos «planta eléctrica» y «registro».">
+En edificios y centros comerciales, las bóvedas y sótanos de transformadores suelen estar bajo el nivel de la calle, con filtraciones de agua en época de lluvias y poca ventilación. Es común ver escaleras de aluminio, que no sirven cerca de partes con tensión, y planta eléctrica instalada en sótanos o cuartos cerrados.
+</Revision>
+
+Ese último caso es grave: el escape de un motor de combustión produce monóxido de carbono, un gas sin olor que se acumula en un cuarto cerrado. No entres a un cuarto de plantas sin ventilar y medir.
+
+<Revision id="m6-l07-r12" tipo="legal" severidad="media" ref="LOPCYMAT; NT-04-2023" confianza="baja" estado="pendiente" motivo="Obligación general de identificar riesgos y capacitar; no se cita un artículo concreto; la existencia de una norma venezolana específica sobre espacios confinados y alturas debe confirmarse.">
+Según el marco de M6-L02, el programa de SST de la empresa, regido por la NT-04-2023, debe identificar estos riesgos y capacitarte. Pide por escrito el procedimiento de la empresa para trabajos en altura y espacios confinados.
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="Bóveda o altura: no sin permiso, procedimiento y vigía">
+- No entres a una bóveda, sótano de transformadores o registro sin permiso, atmósfera medida, aislamiento con bloqueo y un vigía afuera.
+- Antes de bajar a una bóveda con equipos eléctricos, aplica las cinco reglas de oro (M6-L03) y el bloqueo (M6-L04): confirma la ausencia de tensión con un instrumento adecuado.
+- Mantén tus escaleras y herramientas lejos de partes con tensión; solo escalera de fibra de vidrio, limpia y seca.
+- Si sientes mareo, olor extraño o dolor de cabeza dentro de un espacio, sal de inmediato y avisa. Sin permiso o sin vigía, tienes motivos para rehusarte (M6-L02).
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Pensar que la cinta de peligro protege** → solo avisa; la protección es aislar, bloquear o poner una barrera física.
+- **Confiar en el olfato para decidir si el aire es respirable** → muchos gases no huelen y la falta de oxígeno no se siente: mide con instrumento calibrado.
+- **Entrar a rescatar a un compañero sin equipo** → llama al rescate y al 911; el vigía no entra jamás.
+- **Apoyar la escalera «a ojo» y más tendida para sentirte seguro** → se resbala; aplica la regla 4:1 y sobresale 1 m del apoyo.
+</ErroresComunes>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El color y la forma de una señal dicen su tipo: rojo prohíbe, amarillo advierte (el rayo, riesgo eléctrico), azul obliga y verde informa; una señal avisa, no protege.
+- Las cinco S (clasificar, ordenar, limpiar, estandarizar, sostener) mantienen libres los accesos y el espacio frente a los tableros.
+- La escalera de fibra de vidrio se apoya a 4:1 (unos 76°), sobresale 1 m del apoyo y se usa con tres puntos de contacto.
+- El arnés va unido a un anclaje que resista una caída; el rescate de quien queda suspendido debe estar planificado.
+- Una bóveda es un espacio confinado: permiso, bloqueo, medir oxígeno e inflamables, ventilar y un vigía afuera que nunca entra.
+</Resumen>
+
+## Normas y fuentes
+
+- NVF 187:2003, colores, símbolos y dimensiones de señales de seguridad (FONDONORMA).
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Sección 110.26, espacio de trabajo alrededor de equipos; Sección 450, parte III, bóvedas de transformadores.
+- NT-04-2023, Programa de Seguridad y Salud en el Trabajo, y LOPCYMAT (ver M6-L02).
+- OSHA 1910.28, 1910.140 y 1910.146, y ANSI A14, sobre protección contra caídas, escaleras y espacios con permiso. Referencia internacional usada en la industria venezolana, no ley venezolana.
+- ISO 3864 e ISO 7010: colores y símbolos de seguridad, como referencia internacional.

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 440" role="img" font-family="Barlow, sans-serif">
+<title>Equipo de protección eléctrica de pies a cabeza: casco clase E, careta y gafas con clasificación de arco, pasamontañas y tapones, ropa con clasificación de arco, guantes dieléctricos con protectores y calzado dieléctrico</title>
+<g fill="none" stroke="var(--fg)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="90" cy="66" r="20"/>
+<path d="M66 62 A24 24 0 0 1 114 62 Z" fill="var(--accent)" fill-opacity="0.25"/>
+<path d="M58 62 H122"/>
+<path d="M66 66 V94 Q90 102 114 94 V66" stroke="var(--accent)"/>
+<path d="M72 86 Q90 100 108 86" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width="1.5"/>
+<rect x="58" y="102" width="64" height="108" rx="6" fill="var(--line-2)" fill-opacity="0.5"/>
+<polygon points="58,106 44,110 24,194 40,198 56,134"/>
+<polygon points="122,106 136,110 156,194 140,198 124,134"/>
+<ellipse cx="31" cy="208" rx="14" ry="12" fill="var(--accent)" fill-opacity="0.35"/>
+<ellipse cx="149" cy="208" rx="14" ry="12" fill="var(--accent)" fill-opacity="0.35"/>
+<rect x="60" y="210" width="28" height="150" fill="var(--line-2)" fill-opacity="0.5"/>
+<rect x="92" y="210" width="28" height="150" fill="var(--line-2)" fill-opacity="0.5"/>
+<path d="M60 360 H88 V384 H44 Q44 368 60 360 Z" fill="var(--fg-2)" fill-opacity="0.35"/>
+<path d="M120 360 H92 V384 H136 Q136 368 120 360 Z" fill="var(--fg-2)" fill-opacity="0.35"/>
+</g>
+<g stroke="var(--muted)" stroke-width="1.5" fill="none">
+<path d="M114 50 L184 38"/>
+<path d="M116 80 L184 92"/>
+<path d="M108 90 L184 146"/>
+<path d="M122 150 L184 200"/>
+<path d="M149 208 L184 256"/>
+<path d="M136 372 L184 352"/>
+</g>
+<g font-size="14" fill="var(--fg)">
+<text x="190" y="36" font-weight="700">1 Casco clase E</text>
+<text x="190" y="52" fill="var(--fg-2)" font-size="13">aislante eléctrico</text>
+<text x="190" y="90" font-weight="700">2 Careta y gafas</text>
+<text x="190" y="106" fill="var(--fg-2)" font-size="13">con clasificación de arco</text>
+<text x="190" y="144" font-weight="700">3 Pasamontañas y tapones</text>
+<text x="190" y="160" fill="var(--fg-2)" font-size="13">según la categoría de EPP</text>
+<text x="190" y="198" font-weight="700">4 Camisa y pantalón u overol</text>
+<text x="190" y="214" fill="var(--fg-2)" font-size="13">con clasificación de arco</text>
+<text x="190" y="254" font-weight="700">5 Guantes dieléctricos</text>
+<text x="190" y="270" fill="var(--fg-2)" font-size="13">con protectores sobre el caucho</text>
+<text x="190" y="350" font-weight="700">6 Calzado dieléctrico</text>
+<text x="190" y="366" fill="var(--fg-2)" font-size="13">sin partes metálicas expuestas</text>
+</g>
+<text x="20" y="424" font-size="13" fill="var(--fault)" font-weight="700">Sin joyas, reloj ni cadenas. Sin ropa sintética.</text>
+</svg>

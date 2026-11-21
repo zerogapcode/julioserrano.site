@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 380" role="img" aria-labelledby="t d" fill="none" stroke="currentColor" stroke-width="2"><title id="t">Actores de la seguridad laboral en una empresa</title><desc id="d">El empleador organiza el Servicio de SST; los trabajadores eligen delegados; el servicio y los delegados alimentan el comité paritario; el comité informa al INPSASEL.</desc>
+<rect x="20" y="16" width="180" height="44" rx="6" stroke="var(--accent)"/>
+<text x="110" y="43" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle" fill="var(--fg)" stroke="none" font-weight="700">Empleador</text>
+<rect x="260" y="16" width="180" height="44" rx="6" stroke="var(--accent)"/>
+<text x="350" y="43" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle" fill="var(--fg)" stroke="none" font-weight="700">Trabajadores</text>
+<line x1="110" y1="60" x2="110" y2="118" stroke="var(--fg-2)"/>
+<polygon points="104,110 116,110 110,118" fill="var(--fg-2)" stroke="var(--fg-2)"/>
+<text x="118" y="94" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start" fill="var(--fg-2)" stroke="none" font-weight="400">organiza</text>
+<line x1="350" y1="60" x2="350" y2="118" stroke="var(--fg-2)"/>
+<polygon points="344,110 356,110 350,118" fill="var(--fg-2)" stroke="var(--fg-2)"/>
+<text x="358" y="94" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start" fill="var(--fg-2)" stroke="none" font-weight="400">eligen</text>
+<rect x="20" y="122" width="180" height="56" rx="6" stroke="var(--line-2)"/>
+<text x="110" y="146" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle" fill="var(--fg)" stroke="none" font-weight="700">Servicio de SST</text>
+<text x="110" y="166" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle" fill="var(--fg-2)" stroke="none" font-weight="400">(art. 39)</text>
+<rect x="260" y="122" width="180" height="56" rx="6" stroke="var(--line-2)"/>
+<text x="350" y="146" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle" fill="var(--fg)" stroke="none" font-weight="700">Delegados de</text>
+<text x="350" y="166" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle" fill="var(--fg-2)" stroke="none" font-weight="400">prevención (art. 41)</text>
+<line x1="110" y1="178" x2="110" y2="226" stroke="var(--fg-2)"/>
+<polygon points="104,218 116,218 110,226" fill="var(--fg-2)" stroke="var(--fg-2)"/>
+<line x1="350" y1="178" x2="350" y2="226" stroke="var(--fg-2)"/>
+<polygon points="344,218 356,218 350,226" fill="var(--fg-2)" stroke="var(--fg-2)"/>
+<rect x="20" y="230" width="420" height="60" rx="6" stroke="var(--ok)"/>
+<text x="230" y="256" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle" fill="var(--fg)" stroke="none" font-weight="700">Comité de Seguridad y Salud Laboral</text>
+<text x="230" y="276" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle" fill="var(--fg-2)" stroke="none" font-weight="400">paritario: igual número de cada lado (art. 46)</text>
+<line x1="230" y1="290" x2="230" y2="334" stroke="var(--fg-2)"/>
+<polygon points="224,326 236,326 230,334" fill="var(--fg-2)" stroke="var(--fg-2)"/>
+<text x="240" y="318" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start" fill="var(--fg-2)" stroke="none" font-weight="400">registra e informa</text>
+<rect x="120" y="338" width="220" height="34" rx="6" stroke="var(--fault)"/>
+<text x="230" y="360" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle" fill="var(--fg)" stroke="none" font-weight="700">INPSASEL</text>
+</svg>

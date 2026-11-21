@@ -1,6 +1,227 @@
 ---
 codigo: M5-L02
 titulo: "Contactores, relés auxiliares y temporizadores"
-estado: borrador
-actualizado: 2026-11-18
+descripcion: "Cómo cierra un contactor, cómo se eligen por categoría de empleo y tensión de bobina, para qué sirven los relés auxiliares y cómo leer un temporizador."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 11
+objetivos:
+  - "Explicar cómo el electroimán y la espira de sombra cierran un contactor y lo mantienen cerrado sin vibrar."
+  - "Identificar en el aparato y en el esquema los bornes A1-A2, los contactos principales y los auxiliares 13-14 y 21-22."
+  - "Seleccionar un contactor por categoría de empleo (AC-1, AC-3, AC-4), corriente nominal de empleo y tensión de bobina."
+  - "Leer el diagrama de tiempos de un temporizador a la conexión y a la desconexión y elegir el adecuado."
+  - "Comprobar la bobina de un contactor con el óhmetro, sin tensión."
+terminosClave:
+  - { slug: contactor, definicion: "Aparato de maniobra que abre y cierra un circuito de potencia mediante un electroimán mandado a distancia." }
+  - { slug: contactos-auxiliares, definicion: "Contactos de poca corriente del contactor, NA o NC, que se usan en el circuito de mando." }
+  - { slug: categoria-de-empleo, definicion: "Clase de servicio (AC-1, AC-3, AC-4…) que indica qué corriente debe cerrar y abrir el contactor." }
+  - { slug: corriente-nominal-de-empleo, definicion: "Corriente Ie que el contactor puede manejar en una categoría de empleo y una tensión dadas." }
+  - { slug: temporizador-a-la-conexion, definicion: "Temporizador cuyos contactos conmutan un tiempo t después de energizar su bobina." }
+  - { slug: temporizador-a-la-desconexion, definicion: "Temporizador cuyos contactos conmutan al energizarlo y vuelven al reposo un tiempo t después de quitarle la tensión." }
+prerrequisitos: [M1-L05, M5-L01]
+repasoDe: [M1-L05, M5-L01, M4-L03]
+herramientas:
+  - { tipo: simulador, id: arranque-directo, retos: [r1] }
+  - { tipo: simulador, id: arranque-secuencial, retos: [r5] }
+practicas: [P10, P15]
+fichas: [F04]
+normas: ["IEC 60947-4-1", "IEC 60947-5-1", "IEC 60617", "IEC 61812-1"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-20
 ---
+
+## ¿Por qué importa?
+
+En un edificio de Maracay, la bomba del hidroneumático arranca y para decenas de veces al día. El contactor original duró años; el de reemplazo, comprado «por amperios» a ojo, se quemó en tres meses, con los contactos soldados y la bomba trabajando sin parar. Elegir bien un contactor, leer sus bornes y entender un temporizador te ahorra esas visitas. Eso es lo que vas a aprender aquí.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿Qué pasa con la fuerza de un electroimán de CA cuando la corriente pasa por cero, y qué pieza lo corrige?">La fuerza cae a cero 120 veces por segundo a 60 Hz y la armadura tiende a vibrar. La espira de sombra, un anillo de cobre en la cara polar, crea un flujo desfasado que mantiene la fuerza.</Comprueba>
+
+<Comprueba pregunta="En un esquema IEC, ¿qué indica la designación -K1 y qué significa un contacto 21-22?">-K1 es un contactor o relé (letra K). En 21-22, el 2 es el número de orden y las cifras 1-2 indican un contacto NC.</Comprueba>
+
+## Cómo funciona un contactor
+
+Un contactor es un interruptor que se acciona con un electroimán. Su bobina (bornes A1-A2) rodea la pata central de un núcleo fijo de chapas. Enfrente está la armadura móvil, que arrastra los puentes de los contactos. Un resorte la mantiene separada mientras la bobina no tiene tensión: es la posición de reposo, la que se dibuja en los esquemas.
+
+Cuando la bobina recibe tensión, el flujo atrae la armadura y todos los puentes se mueven a la vez. Los contactos NA se cierran y los NC se abren. Al quitar la tensión, el resorte devuelve todo a reposo. No hay retención mecánica: el contactor solo está cerrado mientras su bobina tiene tensión.
+
+En una bobina de CA, la fuerza pasa por cero dos veces por ciclo. La espira de sombra mantiene una fuerza mínima y evita el zumbido. Las bobinas de CC no la necesitan, porque su flujo es constante. Al cerrar, una bobina de CA pide varias veces su corriente de mantenimiento: con la armadura abierta, su impedancia es menor.
+
+<Figura src="./img/m5-l02-f01.svg" alt="Contactor en corte simplificado, en reposo y energizado. Sin tensión en A1-A2, el resorte sostiene la armadura arriba: el contacto principal 1/L1-2/T1 y el auxiliar 13-14 están abiertos y el 21-22 está cerrado. Con 120 V CA en A1-A2, la armadura baja contra el núcleo y todos los puentes bajan juntos: 1/L1-2/T1 y 13-14 se cierran y 21-22 se abre." pie="El mismo contactor con la bobina sin tensión y con tensión. Todos los contactos se mueven a la vez con la armadura." />
+
+<Revision id="m5-l02-r01" tipo="normativa" severidad="media" ref="IEC 60947-4-1, apartado 8.2.1.2" confianza="media" estado="pendiente" motivo="Límites de funcionamiento de la bobina resumidos de IEC 60947-4-1; confirmar valores y numeración en la edición vigente.">
+Según la IEC 60947-4-1, un contactor debe cerrar bien con cualquier tensión de bobina entre 85 % y 110 % de su tensión asignada, y debe soltar por completo entre 75 % y 20 % (10 % en CC).
+</Revision>
+
+Por debajo de ese margen, la armadura puede quedar a medio camino: la bobina de CA sigue pidiendo su corriente de cierre y se recalienta.
+
+<Comprueba pregunta="Un contactor de 120 V CA tiene la bobina alimentada a 120 V, pero la armadura no cierra del todo y la bobina se calienta mucho. ¿Por qué se calienta?">Con la armadura abierta, la impedancia de la bobina es baja y la corriente se queda en el valor de cierre, varias veces la de mantenimiento. Revisa que nada trabe la armadura y mide la tensión real en A1-A2 al pulsar la marcha.</Comprueba>
+
+## Bornes, contactos auxiliares y relés
+
+Los contactos principales llevan la corriente del motor y se marcan con números de una cifra: 1/L1, 3/L2 y 5/L3 del lado de la red; 2/T1, 4/T2 y 6/T3 del lado de la carga. Los contactos auxiliares son pequeños y van en el mando. Se marcan con dos cifras: la primera es el número de orden y la segunda, la función (1-2 NC, 3-4 NA).
+
+Muchos contactores traen un auxiliar incorporado, casi siempre 13-14. Si necesitas más, se añade un bloque de contactos auxiliares al frente o al costado, con sus propios bornes (21-22, 43-44…). En el esquema, el símbolo de cada contacto puede estar en una vía distinta de la bobina; la designación -K1 y la línea discontinua dicen que todos los mueve la misma bobina.
+
+<Figura src="./img/m5-l02-f02.svg" alt="A la izquierda, el frente de un contactor -K1 marcado AC-3 18 A, bobina 120 V 60 Hz, con bornes A1, 1/L1, 3/L2, 5/L3 y 13 arriba y A2, 2/T1, 4/T2, 6/T3 y 14 abajo, y un bloque auxiliar frontal con un NC 21-22 y un NA 43-44. A la derecha, el símbolo IEC: bobina A1-A2 unida por una línea discontinua a los contactos principales 1-2, 3-4 y 5-6 y a los auxiliares 13-14 NA, 21-22 NC y 43-44 NA." pie="Lo que lees en el aparato y lo que dibujas en el esquema. Los contactos principales van en la potencia; los auxiliares, en el mando." />
+
+Un relé auxiliar es como un contactor sin contactos principales: solo trae auxiliares. Sirve para multiplicar contactos, combinar señales o separar circuitos. Muchos tienen contactos conmutados: un común 11 con un NC 11-12 y un NA 11-14.
+
+<Revision id="m5-l02-r02" tipo="fabricante" severidad="media" ref="Hojas de datos de relés de interfaz" confianza="media" estado="pendiente" motivo="Valores típicos de salidas de PLC y relés de interfaz; dependen del fabricante.">
+El relé de interfaz es un relé pequeño, montado en un zócalo, que conecta un PLC o un sensor con el mando. Una salida de PLC de 24 V CC suele dar menos de 1 A; con ella energizas el relé, y su contacto maneja la bobina de 120 V CA del contactor.
+</Revision>
+
+Además, separa eléctricamente los dos circuitos: si algo falla del lado de 120 V, la salida del PLC queda protegida.
+
+<Comprueba pregunta="Necesitas cuatro contactos NA de -K1 y el contactor solo trae el 13-14. ¿Qué haces?">Añades un bloque de contactos auxiliares (por ejemplo, con 23-24, 33-34 y 43-44) o, si no cabe, un relé auxiliar mandado por -K1 que te dé los contactos que faltan.</Comprueba>
+
+## Cómo elegir un contactor
+
+Para elegir un contactor necesitas tres datos: la categoría de empleo, la corriente nominal de empleo (Ie) a la tensión de la red y la tensión de la bobina. La categoría describe el servicio. No es lo mismo cerrar un horno de resistencias que arrancar un motor o darle impulsos.
+
+<Revision id="m5-l02-r03" tipo="normativa" severidad="media" ref="IEC 60947-4-1, tabla de categorías de empleo" confianza="media" estado="pendiente" motivo="Múltiplos de Ie de las condiciones de durabilidad eléctrica de IEC 60947-4-1 (AC-1: 1/1; AC-3: 6/1; AC-4: 6/6); confirmar con la edición vigente.">
+- **AC-1:** cargas casi resistivas (FP de 0,95 o más), como hornos y calentadores. Cierra y abre más o menos su corriente nominal.
+- **AC-3:** motores de jaula de ardilla que arrancan y se paran ya en marcha. Cierra unas 6 veces Ie (la corriente de arranque), pero abre solo Ie.
+- **AC-4:** motores con impulsos, frenado por contracorriente o inversión en marcha. Cierra y abre unas 6 veces Ie: es el servicio más duro.
+</Revision>
+
+<Figura src="./img/m5-l02-f03.svg" alt="Barras de la corriente que el contactor cierra y abre, en múltiplos de Ie. AC-1, resistencias: cierra 1 vez Ie y abre 1 vez Ie. AC-3, motor que arranca y se para en marcha: cierra 6 veces Ie y abre 1 vez Ie. AC-4, impulsos o inversión en marcha: cierra 6 veces Ie y abre 6 veces Ie." pie="Por qué un mismo contactor tiene una Ie menor en AC-4 que en AC-3, y mayor en AC-1: lo que lo desgasta es el arco al abrir." />
+
+Por eso el mismo aparato trae varias Ie en su placa o catálogo: la de AC-1 es la mayor y la de AC-4, la menor. Elige con la Ie de la categoría real, a la tensión de tu red, y que sea igual o mayor que la corriente de la carga.
+
+<Tabla titulo="Datos para elegir un contactor (catálogo genérico)" fuente="Valores ilustrativos; usa siempre el catálogo del fabricante">
+
+| Dato | Dónde lo lees | Ejemplo |
+|---|---|---|
+| Categoría de empleo | Tipo de carga y de servicio | Bomba: AC-3 |
+| Ie a la tensión de la red | Placa o catálogo | 18 A en AC-3 a 440 V |
+| Tensión y frecuencia de bobina | Bobina o placa | 120 V CA, 60 Hz |
+| Auxiliares | Frente y bloques | 1 NA incorporado (13-14) |
+
+</Tabla>
+
+<Revision id="m5-l02-r04" tipo="fabricante" severidad="media" ref="Catálogos de contactores" confianza="media" estado="pendiente" motivo="Órdenes de magnitud de durabilidad; dependen del fabricante y del modelo.">
+La durabilidad mecánica (maniobras sin carga) suele ser de millones de maniobras. La eléctrica, con carga, es mucho menor y baja mucho en AC-4: según el fabricante, puede caer a la décima parte o menos.
+</Revision>
+
+<Comprueba pregunta="Un puente grúa trabaja con muchos impulsos para posicionar la carga. ¿Con qué Ie del catálogo eliges el contactor?">Con la Ie en AC-4, que es menor que la de AC-3. Si eliges por AC-3, los contactos se gastan muy rápido y pueden soldarse.</Comprueba>
+
+## Temporizadores a la conexión y a la desconexión
+
+Un temporizador es un relé cuyos contactos temporizados conmutan con retardo. Se marcan 15-16 (NC temporizado) y 15-18 (NA temporizado), con el común 15. En el esquema llevan el símbolo de retardo, y el tiempo t se ajusta con una perilla.
+
+En el temporizador a la conexión (al trabajo), los contactos conmutan un tiempo t después de energizar la bobina. Si le quitas la tensión antes, no pasa nada y el conteo vuelve a cero. Al quitarle la tensión, vuelven al reposo enseguida.
+
+En el temporizador a la desconexión (al reposo), los contactos conmutan en cuanto se energiza la bobina. Al quitarle la tensión, se quedan conmutados durante t y luego vuelven al reposo. Sirve, por ejemplo, para dejar un ventilador enfriando un equipo después de pararlo.
+
+<Figura src="./img/m5-l02-f04.svg" alt="Diagramas de tiempos. A la conexión: la bobina se energiza; pasado t, 15-18 se cierra y 15-16 se abre; al quitar la tensión, ambos vuelven al reposo enseguida; un pulso de bobina más corto que t no los hace conmutar. A la desconexión: al energizar, 15-18 se cierra y 15-16 se abre en el acto; al quitar la tensión, siguen así durante t y luego vuelven al reposo." pie="El retardo está en la conexión en el primero y en la desconexión en el segundo." />
+
+<Revision id="m5-l02-r05" tipo="fabricante" severidad="media" ref="IEC 61812-1; instrucciones del fabricante" confianza="media" estado="pendiente" motivo="Bornes, funciones y alimentación de temporizadores electrónicos varían según el fabricante.">
+Muchos temporizadores electrónicos a la desconexión necesitan tensión permanente en A1-A2 y reciben la orden por otro borne (a menudo B1). Los multifunción eligen la función con un selector, y el de estrella-triángulo trae dos salidas con una pausa de unos 50 ms entre ellas. Revisa siempre el diagrama del fabricante.
+</Revision>
+
+En el esquema de la figura, -K4 arranca a la vez que -K1 y, 10 s después, su 15-18 cierra -K2: las dos bombas no arrancan juntas y la red no recibe dos corrientes de arranque a la vez.
+
+```esquema titulo="Temporizador a la conexión: la bomba 2 arranca 10 s después de la bomba 1" id="m5-l02-f05"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+F5 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Bomba 1"
+K4 = temporizador-on "Retardo"
+K2 = contactor "Bomba 2"
+H1 = lampara verde "Bomba 1"
+H3 = lampara verde "Bomba 2"
+H2 = lampara ambar "Falla"
+retardo: K4 10s
+via: F2[95-96] {2} F5[95-96] {3} S1[11-12] {4} ( S2[13-14] | K1[13-14] ) {5} K1
+via: {5} K4
+via: {5} K4[15-18] {6} K2
+via: K1[43-44] H1
+via: K2[43-44] H3
+via: ( F2[97-98] | F5[97-98] ) H2
+```
+
+<Comprueba pregunta="En ese esquema, pulsas -S1 a los 4 s de haber arrancado. ¿Arranca la bomba 2?">No. -S1 quita la tensión a -K1 y a -K4 antes de cumplirse los 10 s; el temporizador a la conexión vuelve a cero y su 15-18 nunca cierra.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Contactor para la bomba de un hidroneumático" verificar={[{expr:'6*12.4', esperado:74.4}, {expr:'6*18', esperado:108}, {expr:'12.4/18*100', esperado:68.9}]}>
+  <Datos>Motor -M1: 10 HP (7,5 kW), 460 V, corriente de placa 12,4 A · arranque directo · mando a 120 V CA · catálogo con Ie en AC-3 a 440-480 V de 9, 12, 18 y 25 A.</Datos>
+  <Paso n="1" titulo="Define la categoría">AC-3. <Porque>Es un motor de jaula de ardilla que arranca directo y se para cuando ya está en marcha; no trabaja con impulsos ni inversión.</Porque></Paso>
+  <Paso n="2" titulo="Estima la corriente que cierra">$I_{\text{arr}} \approx 6 \cdot 12{,}4\ \text{A} = 74{,}4\ \text{A}$ <Porque>La corriente de arranque de un motor ronda de 5 a 8 veces la de placa; la categoría AC-3 ya contempla cerrar unas 6 veces Ie.</Porque></Paso>
+  <Paso n="3" titulo="Elige la Ie">El de 12 A no alcanza (12 A es menor que 12,4 A). Eliges el de 18 A en AC-3. <Porque>La Ie en AC-3 a la tensión de la red debe ser igual o mayor que la corriente de placa.</Porque></Paso>
+  <Paso n="4" titulo="Elige la bobina">Bobina de 120 V CA, 60 Hz. <Porque>Debe coincidir con la tensión y la frecuencia del mando, no con la de los motores.</Porque></Paso>
+  <Resultado>Contactor de 18 A en AC-3, bobina de 120 V CA 60 Hz, con 13-14 para la retención y un bloque auxiliar si hace falta señalizar.</Resultado>
+  <Comprobacion>El motor carga el contactor al 12,4 / 18 = 68,9 % de su Ie, y 6 × 18 A = 108 A cubre de sobra los 74,4 A de arranque ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Contactor para un horno de 18 kW a 480 V">
+  <Paso n="1" visible>Horno trifásico de resistencias, 18 kW, 480 V, FP = 1. Se conecta y desconecta con un termostato.</Paso>
+  <Paso n="2" oculto pregunta="¿Qué categoría de empleo corresponde?">AC-1: es una carga resistiva, sin corriente de arranque.</Paso>
+  <Paso n="3" oculto respuesta="21.7" unidad="A" tolerancia="0.1">Calcula la corriente de línea: $I = \dfrac{P}{\sqrt{3} \cdot V}$.</Paso>
+  <Paso n="4" oculto pregunta="El catálogo da para un modelo 18 A en AC-3 y 32 A en AC-1. ¿Sirve?">Sí: en AC-1 maneja 32 A, más que los 21,7 A del horno. Si eligieras por AC-3, tomarías un aparato más grande sin necesidad.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m5-l02-r06" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Descripción general de la calidad del servicio y del mercado de repuestos; regionalismo «bajón».">
+En muchas zonas son frecuentes los huecos de tensión («bajones»). Con la tensión baja, el contactor vibra, se abre y cierra solo, o queda a medio cerrar y quema la bobina y los contactos. Además, en el mercado hay equipos importados con bobinas de 220 V o de 50 Hz.
+</Revision>
+
+Antes de instalar un repuesto, lee la tensión y la frecuencia en la bobina y compáralas con tu mando. Contra los bajones, la solución es un relé de supervisión de red (M5-L03), no un contactor más grande.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="El contactor no es un seccionador">
+- Un contactor con los contactos soldados no abre aunque su bobina pierda tensión: el motor sigue en marcha. Por eso el paro de emergencia y el seccionamiento no pueden depender solo de él.
+- <Revision id="m5-l02-r07" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de seccionamiento antes de medir resistencia; el procedimiento completo de bloqueo y etiquetado está en el módulo 6.">Para probar una bobina con el óhmetro, abre -Q1 y el fusible del mando, aplica bloqueo y etiquetado (módulo 6), verifica ausencia de tensión y suelta un cable de A1 o A2 para no medir otros circuitos en paralelo.</Revision>
+- El mando de 120 V es igual de peligroso que la potencia. Medir con tensión es trabajo de personal calificado, con EPP y procedimiento; para practicar, usa el simulador o un mando de 24 V con instructor.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Elegir el contactor por la Ie en AC-1 para un motor** → usa la Ie en AC-3, o en AC-4 si hay impulsos o inversión en marcha.
+- **Instalar una bobina de otra tensión o frecuencia** → la bobina debe coincidir con el mando (por ejemplo, 120 V CA, 60 Hz); una de más tensión no cierra bien y una de menos se quema.
+- **Confundir el temporizador a la conexión con el de la desconexión** → mira el diagrama de tiempos: ¿el retardo debe empezar al energizar o al quitar la tensión?
+- **Dar por buena una bobina porque «mide algo»** → <Revision id="m5-l02-r08" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Criterio de prueba de bobinas; el valor de referencia lo da el fabricante.">OL indica bobina abierta y casi 0 Ω, espiras en corto; compara la lectura con una bobina igual en buen estado o con el dato del fabricante.</Revision>
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="simulador" id="arranque-directo" reto="r1">Activa la cámara lenta y pulsa -S2. Observa que -K1 cierra a la vez sus contactos principales y su 13-14. Luego resuelve el reto: resultado esperado, con -S1 pulsado el motor no arranca.</Herramienta>
+
+<Herramienta tipo="simulador" id="arranque-secuencial" reto="r5">En el circuito «Paro temporizado de la línea», pulsa Paro de la línea y mide en el registro cuánto tarda en pararse -M1. Resultado esperado: unos 6 s, el ajuste del temporizador a la conexión -K3.</Herramienta>
+
+En el taller, con instructor, cableas un contactor en la práctica P10 y un temporizador en la práctica P15.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El contactor es un electroimán con contactos: con tensión en A1-A2, todos los NA cierran y los NC abren a la vez; sin tensión, el resorte los devuelve.
+- Los principales (1/L1-2/T1…) van en la potencia; los auxiliares (13-14 NA, 21-22 NC) van en el mando y se amplían con bloques o relés auxiliares.
+- Se elige por categoría de empleo (AC-1, AC-3, AC-4), por la Ie de esa categoría a la tensión de la red y por la tensión y frecuencia de la bobina.
+- El temporizador a la conexión conmuta t después de energizarlo; el de la desconexión, t después de quitarle la tensión.
+- La bobina se prueba sin tensión y con un cable suelto: OL es bobina abierta y casi 0 Ω es corto.
+</Resumen>
+
+<FichaDescarga id="f04-numeracion-de-bornes" />
+
+## Normas y fuentes
+
+- IEC 60947-4-1: contactores y arrancadores de motor; categorías de empleo y límites de funcionamiento de la bobina. Referencia internacional usada en la industria venezolana.
+- IEC 60947-5-1: aparatos de circuitos de mando y marcado de bornes de contactos auxiliares.
+- IEC 61812-1: relés temporizados para uso industrial.
+- IEC 60617: símbolos gráficos para esquemas (equivalente a DIN EN 60617).
+- Catálogos e instrucciones de los fabricantes para Ie, durabilidad y bornes de temporizadores.

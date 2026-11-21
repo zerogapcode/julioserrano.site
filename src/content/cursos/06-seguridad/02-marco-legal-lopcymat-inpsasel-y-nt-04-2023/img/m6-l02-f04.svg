@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 380" role="img" aria-labelledby="t d" fill="none" stroke="currentColor" stroke-width="2"><title id="t">Notificación de un accidente de trabajo</title><desc id="d">Atender al lesionado y llamar al 911, informar de inmediato al INPSASEL, al comité y al sindicato, y declarar formalmente en 24 horas.</desc>
+<rect x="20" y="20" width="420" height="52" rx="6" stroke="var(--fault)"/>
+<text x="40" y="42" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="start" fill="var(--fg)" stroke="none" font-weight="700">1. Atiende al lesionado y llama al 911</text>
+<text x="40" y="61" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start" fill="var(--fg-2)" stroke="none" font-weight="400">solo si la zona está segura</text>
+<line x1="230" y1="72" x2="230" y2="116" stroke="var(--fg-2)"/>
+<polygon points="224,108 236,108 230,116" fill="var(--fg-2)" stroke="var(--fg-2)"/>
+<rect x="20" y="116" width="420" height="52" rx="6" stroke="var(--accent)"/>
+<text x="40" y="138" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="start" fill="var(--fg)" stroke="none" font-weight="700">2. Informa de inmediato</text>
+<text x="40" y="157" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start" fill="var(--fg-2)" stroke="none" font-weight="400">INPSASEL, comité y sindicato (art. 73)</text>
+<line x1="230" y1="168" x2="230" y2="212" stroke="var(--fg-2)"/>
+<polygon points="224,204 236,204 230,212" fill="var(--fg-2)" stroke="var(--fg-2)"/>
+<rect x="20" y="212" width="420" height="52" rx="6" stroke="var(--accent)"/>
+<text x="40" y="234" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="start" fill="var(--fg)" stroke="none" font-weight="700">3. Declaración formal en 24 horas</text>
+<text x="40" y="253" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start" fill="var(--fg-2)" stroke="none" font-weight="400">desde el accidente o el diagnóstico</text>
+<line x1="230" y1="264" x2="230" y2="308" stroke="var(--fg-2)"/>
+<polygon points="224,300 236,300 230,308" fill="var(--fg-2)" stroke="var(--fg-2)"/>
+<rect x="20" y="308" width="420" height="52" rx="6" stroke="var(--ok)"/>
+<text x="40" y="330" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="start" fill="var(--fg)" stroke="none" font-weight="700">4. Investiga y corrige</text>
+<text x="40" y="349" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start" fill="var(--fg-2)" stroke="none" font-weight="400">el servicio de SST propone los correctivos</text>
+</svg>

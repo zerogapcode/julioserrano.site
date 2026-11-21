@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" font-family="JetBrains Mono, monospace">
+<title>Portón corredizo con finales de carrera -S4 Abierto y -S5 Cerrado antes de sus topes</title>
+<text x="240" y="20" font-size="12" text-anchor="middle" fill="var(--muted)">vista superior</text>
+<line x1="16" y1="150" x2="464" y2="150" stroke="var(--line-2)" stroke-width="2"/>
+<rect x="22" y="112" width="10" height="38" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="448" y="112" width="10" height="38" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="27" y="104" font-size="12" text-anchor="start" fill="var(--fg-2)">tope</text>
+<text x="453" y="104" font-size="12" text-anchor="end" fill="var(--fg-2)">tope</text>
+<rect x="140" y="116" width="240" height="24" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="260" y="133" font-size="13" text-anchor="middle" fill="var(--fg)" font-weight="600">Portón</text>
+<path d="M140 145 L146 145 L152 141 L158 145 L164 141 L170 145 L176 141 L182 145 L188 141 L194 145 L200 141 L206 145 L212 141 L218 145 L224 141 L230 145 L236 141 L242 145 L248 141 L254 145 L260 141 L266 145 L272 141 L278 145 L284 141 L290 145 L296 141 L302 145 L308 141 L314 145 L320 141 L326 145 L332 141 L338 145 L344 141 L350 145 L356 141 L362 145 L368 141 L374 145 L380 141" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="300" y="164" font-size="12" text-anchor="start" fill="var(--fg-2)">cremallera</text>
+<polygon points="146,116 156,104 166,116" fill="var(--accent)" stroke="var(--accent)" stroke-width="1"/>
+<polygon points="354,116 364,104 374,116" fill="var(--accent)" stroke="var(--accent)" stroke-width="1"/>
+<text x="156" y="98" font-size="12" text-anchor="middle" fill="var(--accent)">leva</text>
+<text x="364" y="98" font-size="12" text-anchor="middle" fill="var(--accent)">leva</text>
+<rect x="70" y="72" width="20" height="22" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="80" y1="94" x2="80" y2="104" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="80" cy="108" r="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="56" y="62" font-size="13" text-anchor="start" fill="var(--fg)" font-weight="600">-S4 Abierto</text>
+<rect x="390" y="72" width="20" height="22" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="400" y1="94" x2="400" y2="104" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="400" cy="108" r="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="424" y="62" font-size="13" text-anchor="end" fill="var(--fg)" font-weight="600">-S5 Cerrado</text>
+<line x1="32" y1="176" x2="80" y2="176" stroke="var(--muted)" stroke-width="1.5"/>
+<line x1="32" y1="170" x2="32" y2="182" stroke="var(--muted)" stroke-width="1.5"/>
+<line x1="80" y1="170" x2="80" y2="182" stroke="var(--muted)" stroke-width="1.5"/>
+<text x="56" y="196" font-size="12" text-anchor="middle" fill="var(--muted)">margen</text>
+<line x1="400" y1="176" x2="448" y2="176" stroke="var(--muted)" stroke-width="1.5"/>
+<line x1="400" y1="170" x2="400" y2="182" stroke="var(--muted)" stroke-width="1.5"/>
+<line x1="448" y1="170" x2="448" y2="182" stroke="var(--muted)" stroke-width="1.5"/>
+<text x="424" y="196" font-size="12" text-anchor="middle" fill="var(--muted)">margen</text>
+<rect x="200" y="156" width="56" height="34" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="228" y="178" font-size="13" text-anchor="middle" fill="var(--fg)" font-weight="600">-M1</text>
+<circle cx="228" cy="150" r="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="210" y1="222" x2="120" y2="222" stroke="var(--fg)" stroke-width="2"/>
+<polygon points="112,222 124,216 124,228" fill="var(--fg)"/>
+<text x="166" y="244" font-size="12" text-anchor="middle" fill="var(--fg)">Abrir: -K1</text>
+<line x1="270" y1="222" x2="360" y2="222" stroke="var(--fg)" stroke-width="2"/>
+<polygon points="368,222 356,216 356,228" fill="var(--fg)"/>
+<text x="314" y="244" font-size="12" text-anchor="middle" fill="var(--fg)">Cerrar: -K2</text>
+<text x="240" y="264" font-size="12" text-anchor="middle" fill="var(--muted)">cada final corta solo su sentido</text>
+</svg>

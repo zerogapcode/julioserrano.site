@@ -1,0 +1,18 @@
+# Términos que usa M6-L09 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: cadena-de-supervivencia
+    termino: "cadena de supervivencia"
+    ingles: "chain of survival"
+    categoria: seguridad
+    definicion: "Serie de cinco acciones, desde reconocer el paro y llamar a emergencias hasta los cuidados posteriores, que aumentan las probabilidades de sobrevivir a un paro cardíaco."
+    relacionados: [reanimacion-cardiopulmonar, desfibrilador-externo-automatico, ven-911]
+    leccion: M6-L09
+  - slug: conato-de-incendio
+    termino: "conato de incendio"
+    ingles: "incipient fire"
+    categoria: seguridad
+    definicion: "Fuego pequeño y reciente, que una persona puede apagar con un extintor sin ponerse en peligro."
+    sinonimos: ["conato"]
+    relacionados: [fuego-clase-c, extintor-de-dioxido-de-carbono, extintor-de-polvo-quimico-seco]
+    leccion: M6-L09

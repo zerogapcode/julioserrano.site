@@ -1,7 +1,87 @@
 ---
 codigo: C07
-titulo: "Estrella triangulo"
-descripcion: "Próximamente."
+titulo: "Arranque estrella–triángulo"
+descripcion: "Calcula el ajuste del relé térmico, la corriente mínima de los tres contactores y la corriente de arranque en estrella, y comprueba si el motor admite este arranque."
 categoria: motores
-estado: borrador
+lecciones: [M5-L06, M4-L04, M5-L03]
+normas: ["CEN, Sección 430.6(A)(2)", "CEN, Sección 430.22(C)", "CEN, Sección 430.32", "IEC 60947-4-1"]
+tablas: []
+advertencia: "Los factores 0,58 y 0,33 son reglas generales. Confirma los contactores y el relé con las tablas del fabricante del arrancador, y el motor con su placa."
+estado: generado
 ---
+
+## Para qué sirve
+
+El arranque estrella–triángulo baja a un tercio la corriente y el par de arranque de un motor de jaula. Usa tres contactores (-K1 de línea, -K2 de estrella, -K3 de triángulo) y el relé térmico -F2.
+
+Aquí obtienes el ajuste de -F2, la corriente mínima de cada contactor, la corriente de arranque en estrella frente a la directa y si tu motor sirve.
+
+## Cómo usarla
+
+<Pasos>
+
+1. Escribe la corriente de placa $I_n$ a la tensión de la red. <Revision id="c07-r01" tipo="normativa" severidad="media" ref="CEN, Sección 430.6(A)(2)" confianza="media" estado="pendiente" motivo="Criterio tomado del NEC 2005/2008; confirmar numeración y texto en FONDONORMA 200:2009.">Para la sobrecarga vale la corriente de placa, no la de las tablas del Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) <Norma ref="CEN, Sección 430.6(A)(2)" />.</Revision>
+2. Escribe la tensión de la red, las puntas del motor y su tensión de placa en triángulo, para comprobar el motor.
+3. Elige dónde va -F2; en el esquema del curso, después de -K1, en las fases del devanado.
+4. Opcional: potencia, multiplicador y par de arranque del catálogo.
+
+</Pasos>
+
+## Cómo se calcula
+
+En triángulo, cada devanado lleva $I_n/\sqrt{3}$: es la corriente de -K1 y -K3 en marcha, y la de -F2 en las fases del devanado.
+
+<Formula nombre="Corriente de devanado y ajuste de -F2" variables={[{s:'I_{dev}', d:'corriente de cada devanado en triángulo', u:'A'}, {s:'I_n', d:'corriente de placa del motor', u:'A'}]}>
+
+$$
+I_{dev} = \frac{I_n}{\sqrt{3}} \approx 0{,}58 \cdot I_n
+$$
+
+</Formula>
+
+En estrella, cada devanado recibe $V/\sqrt{3}$: su corriente baja √3 veces y la línea ya no suma dos devanados. Corriente y par de arranque quedan en un tercio.
+
+<Formula nombre="Corriente de arranque en estrella" variables={[{s:'I_Y', d:'corriente de línea al arrancar en estrella', u:'A'}, {s:'k', d:'multiplicador de arranque directo', u:'—'}]}>
+
+$$
+I_Y = \frac{k \cdot I_n}{3}
+$$
+
+</Formula>
+
+<Revision id="c07-r02" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Reglas generales de catálogo; cada fabricante publica sus tablas de combinación estrella–triángulo y sus multiplicadores de arranque.">
+-K2 solo trabaja unos segundos: la regla usual lo elige para 0,33 · $I_n$ en AC-3. El multiplicador $k$ suele estar entre 5 y 8; la calculadora usa 6. Con un arranque largo o pesado, el fabricante puede pedir contactores mayores.
+</Revision>
+
+El motor sirve si tiene 6 o 12 puntas y su tensión de placa en triángulo es la de la red. Uno de 9 puntas no: trae extremos unidos por dentro.
+
+<Revision id="c07-r03" tipo="normativa" severidad="media" ref="NEMA MG 1; IEC 60034-1" confianza="media" estado="pendiente" motivo="Tolerancia general de tensión de los motores; confirmar apartados vigentes de NEMA MG 1 e IEC 60034-1.">
+Se admite hasta 10 % de diferencia, como un motor de 460 V en una red de 480 V.
+</Revision>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Bomba de 10 HP en una red de 240 V" verificar={[{expr:'240/230', esperado:1.043}, {expr:'28/sqrt(3)', esperado:16.2}, {expr:'28/3', esperado:9.33}, {expr:'6*28', esperado:168}, {expr:'6*28/3', esperado:56}, {expr:'16.166*sqrt(3)', esperado:28}]}>
+  <Datos>Motor de 10 HP (7,46 kW), 6 puntas, placa 230/400 V, 28 A · red de 240 V · $k = 6$ · -F2 en el devanado.</Datos>
+  <Paso n="1" titulo="Comprueba el motor">$240\ \text{V} / 230\ \text{V} = 1{,}043$: dentro del 10 %. <Porque>En triángulo, cada devanado recibe la tensión de la red.</Porque></Paso>
+  <Paso n="2" titulo="Ajusta -F2">$I_{F2} = 28\ \text{A} / \sqrt{3} = 16{,}2\ \text{A}$ <Porque>-F2 lleva la corriente de un devanado, no la de línea.</Porque></Paso>
+  <Paso n="3" titulo="Elige los contactores">-K1 y -K3: 16,2 A; -K2: $28\ \text{A} / 3 = 9{,}3\ \text{A}$, mínimos en AC-3.</Paso>
+  <Paso n="4" titulo="Compara los arranques">Directo: $6 \cdot 28\ \text{A} = 168\ \text{A}$. En estrella: $168\ \text{A} / 3 = 56\ \text{A}$.</Paso>
+  <Resultado>-F2 en 16,2 A; -K1 y -K3 de 16,2 A o más; -K2 de 9,3 A o más (AC-3). Arranca con 56 A, no con 168 A.</Resultado>
+  <Comprobacion>$16{,}17\ \text{A} \cdot \sqrt{3} = 28\ \text{A}$, la corriente de línea en marcha ✓</Comprobacion>
+</EjemploResuelto>
+
+## Limitaciones
+
+- <Revision id="c07-r04" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32" confianza="media" estado="pendiente" motivo="Aplicación de los topes de 430.32 a la corriente de devanado tomada de la práctica con NEC 2005/2008; confirmar en FONDONORMA 200:2009.">No aplica los topes de ajuste del CEN: con -F2 en las fases del devanado, se cuentan sobre 0,58 · $I_n$ <Norma ref="CEN, Sección 430.32" />.</Revision>
+- No calcula conductores. <Revision id="c07-r05" tipo="normativa" severidad="media" ref="CEN, Sección 430.22(C)" confianza="baja" estado="pendiente" motivo="Numeración del NEC 2005/2008 (wye-start, delta-run); confirmar en FONDONORMA 200:2009.">El CEN dimensiona los seis conductores entre arrancador y motor con 58 % de la corriente de tabla <Norma ref="CEN, Sección 430.22(C)" />.</Revision>
+- No calcula la punta de corriente al pasar a triángulo: depende de la velocidad alcanzada en estrella.
+- No revisa el mando: temporizador -K4 y enclavamiento entre -K2 y -K3 (lección M5-L06).
+
+**Herramienta educativa; no reemplaza el diseño profesional ni la consulta del CEN.**
+
+## Referencias
+
+- CEN, Secciones 430.6(A), 430.22 y 430.32: corriente, conductores y sobrecarga del motor.
+- IEC 60947-4-1 (contactores, AC-3), NEMA MG 1 e IEC 60034-1: referencias internacionales.
+- Lecciones M5-L06, M4-L04 y M5-L03.

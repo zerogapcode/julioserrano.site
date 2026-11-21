@@ -1,9 +1,359 @@
 ---
 codigo: SIM-05
-titulo: "Diagnostico"
-descripcion: "Próximamente."
+titulo: "Diagnóstico de fallas con multímetro"
+descripcion: "Encuentra la avería oculta de un arranque directo: lee el síntoma, opera el tablero, mide con el multímetro virtual y bloquea antes de usar el óhmetro."
 nivel: intermedio
-modulo: control
-motor: ladder
-estado: borrador
+modulo: medicion
+lecciones: [M2-L02, M1-L04, M5-L04, M6-L03, M6-L04]
+motor: personalizado
+componente: diagnostico
+modos: [diagnostico]
+# Circuito del banco: el mismo arranque directo de SIM-01, con los conductores 2 a 6 numerados
+# para el multímetro. Las fallas se superponen a este circuito, salvo D11 (cableado propio).
+circuito: |
+  titulo: Arranque directo: banco de diagnóstico
+  alimentacion: 120 V CA, F3
+  F3 = fusible
+  F2 = rele-termico
+  S1 = pulsador "Paro"
+  S2 = pulsador "Marcha"
+  K1 = contactor
+  H1 = lampara verde "Marcha"
+  H2 = lampara ambar "Falla"
+  via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+  via: K1[43-44] {5} H1
+  via: F2[97-98] {6} H2
+  potencia: directo Q1 K1 F2 M1
+# Catálogo SIM-05 (docs/plan/contenido.md §7): D01–D11 del plan y D12–D16 propias del banco.
+# La ruta experta de cada falla está en src/lib/sims/diagnostico/rutas.ts.
+fallas:
+  - id: D01
+    nivel: basico
+    tipo: fusible-fundido
+    objetivo: F3
+    sintoma: "No funciona nada: al pulsar Marcha el motor no arranca y no enciende ninguna lámpara, ni siquiera la de falla."
+    explicacion: "El fusible de mando -F3 está fundido: a la entrada hay 120 V y a la salida, 0 V, así que ni la bobina ni las lámparas reciben tensión. Antes de reponerlo, busca qué lo fundió (un cortocircuito, una bobina en corto, un conductor pelado contra la caja) y usa un fusible del mismo valor."
+    medicionClave: "En reposo: F3:1 a N = 120 V; F3:2 a N = 0 V"
+  - id: D02
+    nivel: intermedio
+    tipo: cable-abierto
+    objetivo: "F2:96"
+    sintoma: "El motor no arranca al pulsar Marcha. La lámpara de falla -H2 está apagada: el relé térmico no se ve disparado."
+    explicacion: "El conductor del borne 96 de -F2 está suelto. La tensión llega a 95, pero no sale por 96 hacia el conductor 2. Con el voltímetro no se distingue de un contacto 95-96 que no cierra, y por eso ese diagnóstico también vale. Bajo bloqueo, aprieta el borne y revisa el terminal antes de cambiar el relé."
+    medicionClave: "En reposo: F2:95 a N = 120 V; F2:96 a N = 0 V"
+  - id: D03
+    nivel: basico
+    tipo: contacto-abierto
+    objetivo: "S1:11-12"
+    sintoma: "Al pulsar Marcha no pasa nada: el contactor no se mueve y las lámparas siguen apagadas."
+    explicacion: "El contacto NC 11-12 del pulsador de paro -S1 no cierra (contactos sucios, bloque suelto o el botón trabado hacia adentro). Está en serie con toda la vía de la bobina: mientras esté abierto, Marcha no puede hacer nada."
+    medicionClave: "En reposo: S1:11 a N = 120 V; S1:12 a N = 0 V"
+  - id: D04
+    nivel: intermedio
+    tipo: contacto-abierto
+    objetivo: "S2:13-14"
+    sintoma: "Al pulsar Marcha no pasa nada: el contactor no se mueve y las lámparas siguen apagadas."
+    explicacion: "El contacto NA 13-14 de -S2 no cierra al pulsarlo (bloque de contactos suelto o gastado). Hay que medir con el botón pulsado: su borne 14 debería tener la misma tensión que el 13."
+    medicionClave: "Con -S2 pulsado: S2:13 a N = 120 V; S2:14 a N = 0 V"
+  - id: D05
+    nivel: basico
+    tipo: contacto-abierto
+    objetivo: "K1:13-14"
+    sintoma: "El motor solo funciona mientras se mantiene pulsado Marcha; al soltarlo, se para."
+    explicacion: "El contacto de retención 13-14 de -K1 no cierra: al soltar -S2, la bobina se queda sin camino. El síntoma ya señala la retención. Para confirmarlo, bajo bloqueo acciona -K1 a mano y mide entre 13 y 14: debería marcar 0,1 Ω y marca cientos de ohmios, porque el contacto está abierto y el óhmetro lee el camino en paralelo por -H1 y la bobina."
+    medicionClave: "Con -S2 pulsado: K1:A1 a N = 120 V; bajo bloqueo y con -K1 accionado a mano: K1:13 a K1:14 = 380,3 Ω (sano: 0,1 Ω)"
+  - id: D06
+    nivel: intermedio
+    tipo: bobina-abierta
+    objetivo: K1
+    sintoma: "Al pulsar Marcha el contactor no se mueve, el motor no arranca y -H1 sigue apagada."
+    explicacion: "La bobina de -K1 está abierta (quemada o con un hilo cortado): le llega tensión, pero no circula corriente y el contactor no cierra. Bajo bloqueo, una bobina sana marca unos 80 Ω en este modelo; la abierta marca OL. Antes de cambiarla, averigua por qué se quemó: tensión equivocada, contactor que no cerraba del todo, ambiente muy caliente."
+    medicionClave: "Con -S2 pulsado: K1:A1 a K1:A2 = 120 V; bajo bloqueo: K1:A1 a K1:A2 = OL"
+  - id: D07
+    nivel: avanzado
+    tipo: cable-abierto
+    objetivo: "K1:A2"
+    sintoma: "Al pulsar Marcha no pasa nada: el contactor no se mueve y el motor no arranca."
+    explicacion: "El retorno de la bobina, de A2 al neutro, está suelto. Con Marcha pulsada, A1 tiene 120 V y A2 también, porque una bobina sin corriente no tiene caída de tensión: entre A1 y A2 hay 0 V. No es la bobina, es el neutro. En reposo, A1 y A2 quedan flotando y el voltímetro de alta impedancia puede marcar tensión fantasma."
+    medicionClave: "Con -S2 pulsado: K1:A1 a N = 120 V; K1:A2 a N = 120 V"
+  - id: D08
+    nivel: basico
+    tipo: lampara-fundida
+    objetivo: H1
+    sintoma: "El motor arranca y funciona bien, pero la lámpara verde de marcha -H1 no enciende."
+    explicacion: "La lámpara -H1 está fundida: el contacto 43-44 de -K1 cierra y le llegan 120 V, pero la lámpara está abierta. Cámbiala por una de la misma tensión. Si -H1 no tuviera tensión en sus bornes, el problema estaría en el contacto o en el conductor 5."
+    medicionClave: "Con el motor en marcha: H1:X1 a H1:X2 = 120 V"
+  - id: D09
+    nivel: avanzado
+    tipo: contacto-soldado
+    objetivo: K1
+    sintoma: "Al cerrar -Q1 el motor arranca solo, con -H1 apagada, y Paro no lo detiene: solo se para al abrir -Q1."
+    explicacion: "Los contactos principales de -K1 están soldados: la bobina no tiene tensión, pero el portacontactos quedó retenido y el motor sigue conectado. Es una falla peligrosa: el paro no garantiza que la máquina esté parada. Abre -Q1, bloquea, etiqueta y cambia el contactor; revisa también por qué se soldó (arranques muy seguidos, un cortocircuito, un contactor pequeño para la carga)."
+    medicionClave: "Con -K1 sin tensión: -M1, borne U1 a borne V1 = 208 V"
+  - id: D10
+    nivel: intermedio
+    tipo: perdida-de-fase
+    objetivo: L3
+    sintoma: "Al arrancar, el motor zumba y casi no gira; a los pocos segundos se para y enciende la lámpara de falla -H2."
+    explicacion: "Falta la fase L3 aguas arriba de -Q1. El mando sigue vivo porque se alimenta de L1 y N, pero el motor queda en dos fases, consume corriente alta y el relé térmico -F2 dispara. No lo rearmes para volver a arrancar: busca dónde se pierde la fase (fusible de la acometida, borne flojo, conductor quemado). Un relé de supervisión de fases -F4 habría impedido el arranque."
+    medicionClave: "Salida de -Q1: L1 a L2 = 208 V; L2 a L3 = 0 V. Antes de -Q1: L3 a L1 = 0 V"
+  - id: D11
+    nivel: avanzado
+    tipo: error-de-cableado
+    objetivo: "K1:13-14"
+    sintoma: "El motor arranca con Marcha, pero Paro no lo detiene; solo se para al abrir -Q1 o si dispara el térmico."
+    explicacion: "Error de cableado: la retención 13-14 de -K1 quedó en paralelo con -S1 y -S2 juntos, en vez de solo con -S2. Una vez energizada, la bobina se alimenta por la retención y -S1 queda puenteado. El esquema está bien; el tablero, no. La retención va en paralelo solo con el pulsador de marcha, después del paro."
+    medicionClave: "Con el motor en marcha y -S1 pulsado: S1:12 a N con LoZ = 0 V; K1:13 a N = 120 V"
+    cableado: |
+      titulo: Arranque directo con la retención mal cableada
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F2 = rele-termico
+      S1 = pulsador "Paro"
+      S2 = pulsador "Marcha"
+      K1 = contactor
+      H1 = lampara verde "Marcha"
+      H2 = lampara ambar "Falla"
+      via: F2[95-96] {2} ( S1[11-12] {3} S2[13-14] | K1[13-14] ) {4} K1
+      via: K1[43-44] {5} H1
+      via: F2[97-98] {6} H2
+      potencia: directo Q1 K1 F2 M1
+  - id: D12
+    nivel: intermedio
+    tipo: cable-abierto
+    objetivo: "{5}"
+    sintoma: "El motor arranca y funciona bien, pero la lámpara verde de marcha -H1 no enciende."
+    explicacion: "El conductor 5, que va del borne 44 de -K1 al X1 de -H1, está cortado o suelto. El contacto 43-44 cierra y entrega 120 V, pero la lámpara no recibe nada. Por eso se mide en los bornes de la lámpara antes de cambiarla: aquí una lámpara nueva tampoco encendería."
+    medicionClave: "Con el motor en marcha: H1:X1 a H1:X2 = 0 V; K1:44 a N = 120 V"
+  - id: D13
+    nivel: avanzado
+    tipo: contacto-soldado
+    objetivo: "K1:13-14"
+    sintoma: "Al cerrar -Q1 el motor arranca solo, sin pulsar Marcha. Paro lo detiene mientras lo mantienes pulsado, pero al soltarlo arranca otra vez."
+    explicacion: "El contacto de retención 13-14 de -K1 está soldado: puentea a -S2 todo el tiempo, así que la bobina se energiza en cuanto hay tensión. Es peligroso: la máquina arranca sola al volver la energía. Bajo bloqueo, con -K1 en reposo, su 13-14 marca 0,1 Ω en lugar de OL. El botón de -S2 no se ve hundido: no es el pulsador."
+    medicionClave: "Sin pulsar nada: K1:A1 a N = 120 V; bajo bloqueo: K1:13 a K1:14 = 0,1 Ω"
+  - id: D14
+    nivel: intermedio
+    tipo: pulsador-trabado
+    objetivo: "S1:11-12"
+    sintoma: "El motor arranca con Marcha, pero Paro no lo detiene; solo se para al abrir -Q1 o si dispara el térmico."
+    explicacion: "El bloque de contactos de -S1 está trabado (o su contacto, soldado): el botón se hunde, pero el NC 11-12 no abre. Con Paro pulsado, su borne 12 sigue con 120 V. Cambia el bloque de contactos y prueba el paro antes de devolver la máquina."
+    medicionClave: "Con el motor en marcha y -S1 pulsado: S1:11 a N = 120 V; S1:12 a N = 120 V"
+  - id: D15
+    nivel: basico
+    tipo: termico-disparado
+    objetivo: F2
+    sintoma: "El motor se paró en pleno turno y no vuelve a arrancar. La lámpara ámbar de falla -H2 está encendida."
+    explicacion: "El relé térmico -F2 disparó: su 95-96 abrió el mando y su 97-98 encendió -H2. La lámpara ya lo decía y la medición lo confirma. Antes de rearmar, busca la causa: mide la corriente del motor con la pinza y revisa la carga mecánica, los rodamientos, la tensión de las tres fases y el ajuste del relé."
+    medicionClave: "En reposo: F2:95 a N = 120 V; F2:96 a N = 0 V"
+  - id: D16
+    nivel: avanzado
+    tipo: cable-abierto
+    objetivo: "{3}"
+    sintoma: "Al pulsar Marcha no pasa nada: el contactor no se mueve y las lámparas siguen apagadas."
+    explicacion: "El conductor 3, entre -S1:12 y -S2:13, está cortado. En reposo, el tramo de -S2:13 queda flotando y un voltímetro de alta impedancia marca tensión fantasma (unos 48 V en este modelo), que parece tensión de verdad. Con LoZ la lectura cae a 0 V. Desconfía de cualquier lectura intermedia en un mando de 120 V."
+    medicionClave: "En reposo: S1:12 a N = 120 V; S2:13 a N con LoZ = 0 V (sin LoZ, tensión fantasma)"
+# Escenarios de comprobación (el validador los ejecuta sobre el circuito principal con «falla <id>»).
+escenarios:
+  - id: sano
+    titulo: "Tablero sano: lo que marca un circuito sin fallas"
+    pasos:
+      - accion: "pulsar S2"
+        espera: { K1: true, "K1:A1": 120, "S2:14": 120 }
+      - accion: "soltar S2"
+        espera: { K1: true, H1: true, motor: marcha, "K1:14": 120 }
+        texto: "La retención mantiene la bobina."
+      - accion: "pulsar S1"
+        espera: { K1: false, "S1:11": 120, "S1:12": 0 }
+        texto: "Con Paro pulsado, su 12 queda sin tensión."
+      - accion: "soltar S1"
+        espera: { K1: false, motor: parado }
+  - id: d01-fusible
+    titulo: "D01: fusible de mando fundido"
+    pasos:
+      - accion: "falla D01"
+      - accion: "pulsar S2"
+        espera: { K1: false, H1: false, H2: false, "F3:1": 120, "F3:2": 0 }
+      - accion: "soltar S2"
+  - id: d02-borne-96
+    titulo: "D02: borne 96 de -F2 suelto"
+    pasos:
+      - accion: "falla D02"
+      - accion: "pulsar S2"
+        espera: { K1: false, H2: false, "F2:95": 120, "F2:96": 0, "K1:A1": 0 }
+      - accion: "soltar S2"
+  - id: d03-paro-abierto
+    titulo: "D03: contacto NC del paro abierto"
+    pasos:
+      - accion: "falla D03"
+      - accion: "pulsar S2"
+        espera: { K1: false, "S1:11": 120, "S1:12": 0 }
+      - accion: "soltar S2"
+  - id: d04-marcha-no-cierra
+    titulo: "D04: la marcha no cierra"
+    pasos:
+      - accion: "falla D04"
+      - accion: "pulsar S2"
+        espera: { K1: false, "S2:13": 120, "S2:14": 0 }
+      - accion: "soltar S2"
+  - id: d05-retencion-abierta
+    titulo: "D05: la retención no cierra"
+    pasos:
+      - accion: "falla D05"
+      - accion: "pulsar S2"
+        espera: { K1: true, motor: marcha, "K1:A1": 120 }
+      - accion: "soltar S2"
+        espera: { K1: false, motor: parado, "K1:13": 120, "K1:14": 0 }
+        texto: "Al soltar Marcha, la bobina cae: nada la retiene."
+  - id: d06-bobina-abierta
+    titulo: "D06: bobina de -K1 abierta"
+    pasos:
+      - accion: "falla D06"
+      - accion: "pulsar S2"
+        espera: { K1: false, H1: false, "K1:A1": 120 }
+      - accion: "soltar S2"
+  - id: d07-retorno-abierto
+    titulo: "D07: retorno A2–N abierto"
+    pasos:
+      - accion: "falla D07"
+      - accion: "pulsar S2"
+        espera: { K1: false, "K1:A1": 120, "K1:A2": 120 }
+        texto: "A2 tiene 120 V: el neutro no llega a la bobina."
+      - accion: "soltar S2"
+  - id: d08-lampara-fundida
+    titulo: "D08: lámpara de marcha fundida"
+    pasos:
+      - accion: "falla D08"
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, H1: false, motor: marcha, "H1:X1": 120 }
+  - id: d09-contactor-soldado
+    titulo: "D09: contactos principales soldados"
+    pasos:
+      - accion: "falla D09"
+        espera: { K1: false, H1: false, motor: marcha }
+        texto: "El motor gira con la bobina sin tensión."
+      - accion: "pulsar y soltar S1"
+        espera: { K1: false, motor: marcha }
+        texto: "Paro no lo detiene."
+      - accion: "abrir Q1"
+        espera: { motor: parado }
+  - id: d10-perdida-l3
+    titulo: "D10: falta L3 aguas arriba"
+    pasos:
+      - accion: "falla D10"
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, motor: dos-fases }
+      - accion: "esperar 3,5 s"
+        espera: { F2: disparado, K1: false, H2: true, motor: parado }
+        texto: "La corriente alta en dos fases hace disparar a -F2."
+  - id: d12-conductor-5
+    titulo: "D12: conductor 5 cortado"
+    pasos:
+      - accion: "falla D12"
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, H1: false, "K1:44": 120, "{5}": 0, "H1:X1": 0 }
+  - id: d13-retencion-soldada
+    titulo: "D13: retención soldada"
+    pasos:
+      - accion: "falla D13"
+        espera: { K1: true, motor: marcha }
+        texto: "La bobina se energiza sin pulsar Marcha."
+      - accion: "pulsar S1"
+        espera: { K1: false }
+      - accion: "soltar S1"
+        espera: { K1: true, motor: marcha }
+        texto: "Al soltar Paro, arranca otra vez."
+  - id: d14-paro-trabado
+    titulo: "D14: contacto del paro trabado"
+    pasos:
+      - accion: "falla D14"
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, motor: marcha }
+      - accion: "pulsar S1"
+        espera: { K1: true, "S1:12": 120 }
+      - accion: "soltar S1"
+  - id: d15-termico-disparado
+    titulo: "D15: relé térmico disparado"
+    pasos:
+      - accion: "falla D15"
+        espera: { F2: disparado, H2: true, "F2:95": 120, "F2:96": 0 }
+      - accion: "pulsar y soltar S2"
+        espera: { K1: false, motor: parado }
+      - accion: "rearmar F2"
+        espera: { F2: disparado }
+        texto: "No rearma: la causa sigue presente."
+  - id: d16-conductor-3
+    titulo: "D16: conductor 3 cortado"
+    pasos:
+      - accion: "falla D16"
+      - accion: "pulsar S2"
+        espera: { K1: false, "S1:12": 120, "S2:13": 0, "K1:A1": 0 }
+      - accion: "soltar S2"
+retos:
+  - id: r1
+    titulo: "Sigue la tensión"
+    enunciado: "En nivel básico, antes de cada medición di en voz alta qué esperas leer. Resuelve tres averías con el método de la ruta experta: primero comprueba si llega tensión a la bobina y después sigue la vía hasta donde se pierde."
+  - id: r2
+    titulo: "Bloqueo antes del óhmetro"
+    enunciado: "En nivel intermedio, confirma una bobina abierta o una retención que no cierra con el óhmetro sin perder puntos: abre -Q1, coloca el candado, verifica la ausencia de tensión y mide. ¿Qué marca una bobina sana y qué marca una abierta?"
+  - id: r3
+    titulo: "Tensión fantasma"
+    enunciado: "En nivel avanzado, cuando el voltímetro marque una lectura intermedia (ni 0 V ni 120 V), repítela con LoZ. Explica por qué cambia y qué te dice del conductor que estás midiendo."
+  - id: r4
+    titulo: "El paro que no para"
+    enunciado: "Dos averías distintas dan el mismo síntoma: Paro no detiene el motor. Con el motor en marcha y -S1 pulsado, ¿qué medición te dice si falla el pulsador o el cableado de la retención?"
+  - id: r5
+    titulo: "¿Lámpara o conductor?"
+    enunciado: "Si -H1 no enciende con el motor en marcha, ¿la cambias o mides primero? Encuentra la medición que separa una lámpara fundida de un conductor cortado."
+  - id: r6
+    titulo: "El motor que no se detiene"
+    enunciado: "Resuelve la avería en la que el motor sigue girando con la bobina sin tensión. ¿Por qué es la más peligrosa del catálogo y qué haces antes de tocar el motor?"
+estado: generado
 ---
+
+## Cómo usar
+
+Cada caso esconde una avería en un arranque directo con retención y empieza con el reporte del operador. El tablero está como lo encuentras al llegar: con -Q1 abierto. Elige el nivel, lee el síntoma y trabaja como en un tablero real:
+
+<Pasos>
+1. **Observa.** Cierra -Q1 y opera Marcha y Paro. Mira el motor, las lámparas y el relé térmico. El esquema no muestra dónde hay tensión: eso solo lo sabes midiendo.
+2. **Mide tensión.** La punta negra empieza en N; mueve la roja con la lista o con un clic en un borne del esquema. Para medir con un pulsador mantenido, activa «Mantener pulsado con un clic».
+3. **Bloquea antes del óhmetro.** Abre -Q1, coloca el candado y la etiqueta y verifica la ausencia de tensión. Medir resistencia sin hacerlo cuesta 15 puntos.
+4. **Diagnostica.** Elige el elemento y el modo de falla. Un diagnóstico equivocado cuesta puntos; una pista, también.
+5. **Compara.** El informe pone tus mediciones al lado de la ruta de un técnico con experiencia y explica la avería.
+</Pasos>
+
+En el nivel básico, el síntoma casi señala la avería. En el intermedio tienes que medir con un pulsador mantenido o bajo bloqueo. En el avanzado aparecen la tensión fantasma, los errores de cableado y las averías que hacen peligroso el paro.
+
+Los valores son de un modelo didáctico: 120 V entre L1 y N, 208 V entre fases, unos 80 Ω en la bobina y 0,1 Ω en un contacto cerrado. El óhmetro mide en circuito, así que también lee los caminos en paralelo, como en el tablero.
+
+<Nota tipo="en-campo">
+El enlace con la semilla (por ejemplo, `?semilla=4821`) repite el mismo caso: sirve para que un grupo resuelva la misma avería y compare cuántas mediciones usó cada uno. El instructor puede abrir una avería concreta con `?falla=D07`; el número aparece en la solución.
+</Nota>
+
+## Qué aprenderás
+
+- Seguir la tensión por una vía, punto por punto, hasta encontrar dónde se pierde.
+- Leer bien una medición: 120 V a los dos lados de una bobina quiere decir neutro abierto, no bobina quemada.
+- Reconocer la tensión fantasma y comprobarla con el modo LoZ.
+- Aplicar el bloqueo y etiquetado y la prueba vivo–muerto–vivo antes de usar el óhmetro.
+- Entender por qué un óhmetro en circuito puede leer cientos de ohmios donde esperabas un contacto cerrado.
+- Distinguir una pieza dañada de un error de cableado y reconocer las averías en que el paro deja de ser seguro.
+
+## Retos
+
+Los retos de esta página no se resuelven adivinando. Antes de cada medición, escribe qué lectura esperas en un circuito sano; si la lectura real es distinta, ahí está la pista. Gana el que llega a la avería con menos mediciones y sin saltarse el bloqueo.
+
+## Para repasar
+
+Si una lectura no te cuadra, vuelve a la lección de leyes de Kirchhoff aplicadas a la detección de fallas (M1-L04), que explica dónde cae la tensión en una vía, y a la del multímetro (M2-L02), que trata la tensión fantasma y el LoZ. El circuito completo está en la lección de arranque directo con retención (M5-L04). El procedimiento de bloqueo está en las lecciones de trabajo sin tensión (M6-L03) y de bloqueo y etiquetado (M6-L04).
+
+<Seguridad nivel="advertencia" titulo="Esto es un modelo">
+En el banco puedes medir en cualquier borne sin riesgo. En un tablero real, toda medición con tensión la hace solo personal calificado, con equipo de protección personal, un instrumento de la categoría adecuada y un procedimiento escrito. Para practicar, empieza con un mando de 24 V. <Revision id="sim-05-r01" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" ref="Manual del contactor" motivo="Confirmar que se indica revisar en el manual del fabricante si el contactor admite accionamiento manual de prueba.">Accionar a mano un contactor para probar sus contactos se hace solo sin tensión, bajo bloqueo y si el fabricante lo permite.</Revision>
+</Seguridad>
+
+## El esquema en papel
+
+Imprime la ficha de diagnóstico de fallas y anota en el esquema cada lectura que tomes: al final, el papel te muestra dónde se cortó la tensión.
+
+<FichaDescarga id="f16-diagnostico-de-fallas" />

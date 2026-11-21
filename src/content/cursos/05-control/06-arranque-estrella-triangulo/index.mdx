@@ -1,6 +1,226 @@
 ---
 codigo: M5-L06
-titulo: "Arranque estrella–triángulo: secuencia, temporizador y ajuste del térmico"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Arranque estrella–triángulo y ajuste del térmico"
+descripcion: "Por qué la estrella baja a un tercio la corriente y el par, qué motor sirve, cómo siguen la secuencia -K1, -K2, -K3 y -K4 y cómo se ajusta el relé térmico."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Explicar por qué en estrella la corriente de línea y el par de arranque bajan a un tercio de los del arranque directo."
+  - "Verificar con la placa si un motor admite arranque estrella-triángulo en una red dada."
+  - "Describir la secuencia de -K2, -K1, -K4 y -K3 y la función del enclavamiento entre estrella y triángulo."
+  - "Calcular el ajuste de -F2 colocado en los devanados (In/√3) y su tope según el CEN."
+  - "Elegir el tiempo de -K4 observando la corriente y el pico de conmutación en el simulador."
+terminosClave:
+  - { slug: arranque-estrella-triangulo, definicion: "Arranque que conecta el motor en estrella para acelerar y lo pasa a triángulo para trabajar; baja a un tercio la corriente y el par de arranque." }
+  - { slug: transicion-abierta, definicion: "Paso de estrella a triángulo con una pausa en la que el motor queda sin alimentación; al reconectarlo aparece un pico de corriente." }
+  - { slug: temporizador-a-la-conexion, definicion: "Temporizador cuyos contactos temporizados conmutan cuando pasa el tiempo ajustado desde que su bobina recibe tensión." }
+  - { slug: motor-de-6-puntas, definicion: "Motor que saca los dos extremos de cada uno de sus tres devanados (U1-U2, V1-V2, W1-W2) y se puede conectar en estrella o en triángulo." }
+  - { slug: rele-termico, definicion: "Relé que mide la corriente del motor y, ante una sobrecarga sostenida, abre su contacto 95-96 en el mando." }
+prerrequisitos: [M4-L04, M5-L02, M5-L03, M5-L04, M5-L05]
+repasoDe: [M1-L09, M5-L02, M5-L05]
+herramientas:
+  - { tipo: simulador, id: estrella-triangulo, retos: [r1, r2, r4] }
+  - { tipo: calculadora, id: estrella-triangulo }
+practicas: [P13]
+fichas: [F11]
+normas: ["CEN, Sección 430.6(A)(2)", "CEN, Sección 430.32(A)(1)", "IEC 60617", "IEC 60947-4-1", "IEC 60034-1", "NEMA MG 1"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
 ---
+
+## ¿Por qué importa?
+
+El edificio de una urbanización en Lechería tiene dos bombas de 30 HP y una planta eléctrica justa. Con arranque directo, cada arranque pide más de 200 A: las luces parpadean y la planta se ahoga. El tablero nuevo trae tres contactores y un temporizador por bomba. Bien ajustado, el arranque pide un tercio de esa corriente. Mal ajustado, el relé térmico dispara sin razón o el motor se calienta sin protección.
+
+## Antes de empezar
+
+<Comprueba pregunta="En una red de 480 V, ¿qué tensión recibe cada devanado de un motor en estrella? ¿Y en triángulo?">En estrella, 480 V / √3 ≈ 277 V. En triángulo, la tensión de línea completa: 480 V.</Comprueba>
+
+<Comprueba pregunta="¿Qué hacen los contactos 15-16 y 15-18 de un temporizador a la conexión cuando pasa el tiempo ajustado?">El 15-16 (NC temporizado) se abre y el 15-18 (NA temporizado) se cierra. Antes de cumplirse el tiempo están en reposo: 15-16 cerrado y 15-18 abierto.</Comprueba>
+
+## Por qué la estrella baja a un tercio la corriente y el par
+
+En triángulo, cada devanado recibe la tensión de línea $V$ y la corriente de línea es √3 veces la de un devanado. En estrella, cada devanado recibe $V/\sqrt{3}$: su corriente baja √3 veces, y la línea ya no suma dos devanados, lleva la de uno solo. Las dos reducciones juntas dan un tercio.
+
+<Formula nombre="Corriente de arranque en estrella" variables={[{s:'I_{Y}', d:'corriente de línea al arrancar en estrella', u:'A'}, {s:'I_{\\Delta}', d:'corriente de línea al arrancar directo en triángulo', u:'A'}]}>
+
+$$
+I_{Y} = \frac{1}{\sqrt{3}} \cdot \frac{1}{\sqrt{3}} \cdot I_{\Delta} = \frac{I_{\Delta}}{3}
+$$
+
+</Formula>
+
+El par también baja a un tercio, porque el par de un motor de inducción crece con el cuadrado de la tensión del devanado: $(1/\sqrt{3})^2 = 1/3$. Ese es el precio. Un motor que en directo arranca con el doble del par nominal, en estrella arranca con unas dos terceras partes.
+
+Por eso este arranque sirve para cargas que piden poco par al arrancar: bombas centrífugas, ventiladores, compresores que arrancan descargados. No sirve para una cinta cargada, un molino o una trituradora: el motor no logra acelerar en estrella, se queda lento con corriente alta y, al pasar a triángulo, el pico se parece al de un arranque directo.
+
+<Figura src="./img/m5-l06-f01.svg" alt="Gráficas de corriente y par contra velocidad: la corriente en estrella es un tercio de la del arranque directo; el par en estrella, también un tercio, queda por encima del par de la bomba hasta cerca del 85 % de la velocidad; al conmutar aparecen un pico de corriente y un salto de par, y luego la curva sigue la del directo." pie="Curvas típicas, ilustrativas: corriente de línea y par en estrella frente al arranque directo, con el par resistente de una bomba centrífuga (línea punteada)." />
+
+<Comprueba pregunta="En directo, un motor arranca con 6 veces In. ¿Con cuánto arranca en estrella?">Con unas 2 veces In: un tercio de 6 × In. El par también queda en un tercio del de arranque directo.</Comprueba>
+
+## ¿Sirve tu motor? Puntas y tensión de triángulo
+
+El arranque necesita los seis extremos de los devanados libres: un motor de 6 puntas o uno de 12. El de 9 puntas no sirve, porque trae tres extremos unidos por dentro (M4-L04). En la caja de bornes se quitan todos los puentes: la estrella y el triángulo los hacen los contactores.
+
+La segunda condición está en la placa: el motor tiene que trabajar en triángulo con la tensión de la red. Un motor marcado 460/800 V Δ/Y sirve en una red de 480 V; uno de 265/460 V Δ/Y no, porque en 480 V debe trabajar en estrella. Si lo pasas a triángulo, cada devanado recibe casi el doble de su tensión y se quema.
+
+<Revision id="m5-l06-r01" tipo="normativa" severidad="media" ref="NEMA MG 1; IEC 60034-1" confianza="media" estado="pendiente" motivo="Tolerancia general de tensión de los motores (±10 % de la tensión de placa); confirmar apartados vigentes de NEMA MG 1 e IEC 60034-1.">
+Un motor de 460 V en una red de 480 V trabaja 4,3 % por encima de su placa, dentro de la tolerancia usual de ±10 %.
+</Revision>
+
+Con 12 puntas, uno de 230/460 V se conecta en serie para 460 V; esa conexión serie es la que se arranca en estrella y trabaja en triángulo.
+
+<Figura src="./img/m5-l06-f02.svg" alt="Caja de bornes sin puentes: U1, V1 y W1 van por -F2 al contactor de línea -K1; W2, U2 y V2 van a los contactores de estrella -K2 y de triángulo -K3. Seis cables salen al arrancador." pie="Motor preparado para estrella-triángulo: caja sin puentes y seis cables al arrancador." />
+
+<Comprueba pregunta="Te llega un motor de 9 puntas, 230/460 V, para una bomba en 480 V. ¿Lo puedes arrancar en estrella-triángulo?">No. El de 9 puntas tiene tres extremos unidos por dentro y no se puede abrir su estrella. Pide uno de 6 o de 12 puntas cuya tensión en triángulo sea la de la red, o usa otro método de arranque.</Comprueba>
+
+## El circuito de potencia y el lugar de -F2
+
+El arrancador lleva tres contactores. -K1 (línea) conecta la red a U1, V1 y W1. -K2 (estrella) une W2, U2 y V2 en un punto común. -K3 (triángulo) conecta cada principio con el final de otro devanado: U1 con W2, V1 con U2 y W1 con V2. -K2 y -K3 nunca pueden cerrar a la vez: sería un cortocircuito entre fases.
+
+En el esquema del curso, igual que en el simulador, -K3 se deriva a la salida de -K1, antes de -F2. Así el relé térmico lleva solo la corriente de un devanado, $I_n/\sqrt{3}$, y se ajusta a ese valor, unas 0,58 veces la corriente de placa.
+
+<Formula nombre="Ajuste de -F2 en los devanados" variables={[{s:'I_{F2}', d:'ajuste del relé térmico', u:'A'}, {s:'I_n', d:'corriente de placa a la tensión de la red', u:'A'}]}>
+
+$$
+I_{F2} = \frac{I_n}{\sqrt{3}} \approx 0{,}58 \cdot I_n
+$$
+
+</Formula>
+
+<Revision id="m5-l06-r02" tipo="fabricante" severidad="media" ref="Notas de aplicación de fabricantes; IEC 60947-4-1" confianza="media" estado="pendiente" motivo="Ubicación de -F2 y derivación de -K3 según el esquema del simulador; otros fabricantes derivan -K3 aguas arriba de -K1 o ponen el relé en la línea. El ajuste depende de la corriente que realmente pasa por el relé.">
+Si en tu tablero -F2 está en la línea, antes del punto donde se deriva -K3, lleva la corriente de línea y se ajusta a la corriente de placa. Antes de girar el dial, sigue los cables y mira por dónde pasa la corriente.
+</Revision>
+
+Con -F2 en los devanados, el motor queda protegido también en estrella: en esa etapa la corriente de línea y la de devanado son la misma y pasan por el relé.
+
+<Figura src="./img/m5-l06-f03.svg" alt="Circuito de potencia: L1, L2 y L3 pasan por -Q1 y -K1; a la salida de -K1 se derivan hacia -K3 y siguen por -F2 a U1, V1 y W1 de -M1. -K3 lleva la fase 1 a W2, la 2 a U2 y la 3 a V2; -K2 une W2, U2 y V2. -F2, después de la derivación, lleva la corriente de un devanado." pie="Potencia del arranque estrella-triángulo con -F2 en los devanados: se ajusta a In/√3." />
+
+<Comprueba pregunta="Un motor de 28 A de placa tiene -F2 en los devanados. ¿En cuánto ajustas el relé? ¿Y si estuviera en la línea?">En los devanados: 28 A / √3 ≈ 16,2 A. En la línea, antes de la derivación de -K3: 28 A, la corriente de placa.</Comprueba>
+
+## El mando: secuencia, temporizador y enclavamiento
+
+El mando parte del arranque directo con retención (M5-L04) y agrega el temporizador a la conexión -K4. Las vías 2, 3 y 4 salen del conductor 4, después del paro y de la retención.
+
+```esquema titulo="Arranque estrella-triángulo: circuito de mando" id="m5-l06-f05"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Línea"
+K2 = contactor "Estrella"
+K3 = contactor "Triángulo"
+K4 = temporizador-on
+H1 = lampara verde "Marcha"
+H3 = lampara blanco "Estrella"
+H2 = lampara ambar "Falla"
+retardo: K4 6s
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K4
+via: {4} K4[15-16] K3[21-22] K2
+via: {4} ( K2[13-14] | K1[43-44] ) K1
+via: {4} K4[15-18] K2[21-22] K3
+via: K2[43-44] H3
+via: K3[43-44] H1
+via: F2[97-98] H2
+```
+
+1. Pulsas -S2: -K4 empieza a contar y, por su 15-16 todavía cerrado, entra la estrella -K2.
+2. El 13-14 de -K2 da paso a -K1, que se retiene con su 43-44. Como -K2 cerró primero, conecta sin corriente; la corriente la establece -K1.
+3. Al cumplirse el tiempo, el 15-16 de -K4 se abre y cae -K2. Su 21-22 vuelve a cerrar y, con el 15-18 ya cerrado, entra -K3.
+4. -S1 o el 95-96 de -F2 abren la vía y cae todo.
+
+Los 21-22 cruzados son el enclavamiento eléctrico (M5-L05): -K3 no puede entrar mientras -K2 no haya abierto, y al revés. Muchos arrancadores suman un enclavamiento mecánico entre -K2 y -K3.
+
+<Figura src="./img/m5-l06-f04.svg" alt="Cronograma: al pulsar -S2 cierran -K2 y la bobina de -K4, y enseguida -K1. A los 6 s cae -K2 y, tras una pausa de unos 50 ms, cierra -K3; -K1 y -K4 siguen energizados." pie="Secuencia de contactores. La pausa entre la caída de -K2 y el cierre de -K3 está exagerada en el dibujo." />
+
+Entre la caída de -K2 y el cierre de -K3 el motor queda unos instantes sin alimentación: es una transición abierta. <Revision id="m5-l06-r03" tipo="fabricante" severidad="media" ref="Notas de aplicación de fabricantes de arrancadores" confianza="media" estado="pendiente" motivo="Valor típico de la pausa de conmutación y su justificación; los temporizadores especiales para estrella-triángulo traen una pausa fija que define cada fabricante.">La pausa suele ser de unos 50 ms: basta para que se apague el arco en -K2 antes de que cierre -K3, y es tan corta que el motor casi no pierde velocidad. Hay temporizadores especiales para estrella-triángulo que traen esa pausa fija.</Revision>
+
+Al reconectar en triángulo aparece un pico de corriente. Si el motor ya llegó cerca de su velocidad, el pico es pequeño y dura poco. Si conmutas temprano, se parece al de un arranque directo y pierdes la ventaja. <Revision id="m5-l06-r04" tipo="fabricante" severidad="media" ref="Instrucciones del fabricante del arrancador" confianza="media" estado="pendiente" motivo="Criterio práctico para ajustar el temporizador; el tiempo depende de la carga y del motor.">Por eso -K4 se ajusta al tiempo que tarda el motor en acelerar en estrella, más un margen corto: mide con una pinza amperimétrica y conmuta cuando la corriente en estrella deja de bajar.</Revision>
+
+<Comprueba pregunta="El motor se queda en estrella para siempre: la lámpara blanca -H3 sigue encendida y la verde no enciende. ¿Qué revisas primero?">El temporizador -K4. Si su bobina está abierta, nunca cuenta: el 15-16 sigue cerrado, -K2 no cae y el 15-18 no cierra -K3.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Ajuste de -F2 para una bomba de 30 HP en 480 V" verificar={[{expr:'480/460', esperado:1.043}, {expr:'36/sqrt(3)', esperado:20.8}, {expr:'1.25*36/sqrt(3)', esperado:26.0}, {expr:'6*36', esperado:216}, {expr:'6*36/3', esperado:72}, {expr:'20.78*sqrt(3)', esperado:36}]}>
+  <Datos>Motor -M1: 30 HP (22 kW), 12 puntas, 230/460 V, conexión serie para 460 V · corriente de placa 36 A a 460 V · FS 1,15 · red de 480 V · -F2 en los devanados · arranque directo de 6 × In según el catálogo.</Datos>
+  <Paso n="1" titulo="Comprueba el motor">$480\ \text{V} / 460\ \text{V} = 1{,}043$: un 4,3 % por encima de la placa. <Porque>En triángulo, cada devanado recibe la tensión de la red; tiene 12 puntas y ningún extremo unido por dentro.</Porque></Paso>
+  <Paso n="2" titulo="Ajusta -F2">$I_{F2} = 36\ \text{A} / \sqrt{3} = 20{,}8\ \text{A}$ <Porque><Revision id="m5-l06-r05" tipo="normativa" severidad="media" ref="CEN, Sección 430.6(A)(2)" confianza="alta" estado="pendiente" motivo="Criterio tomado del NEC 2005/2008; confirmar contra el texto del CEN 2009.">El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) pide la corriente de placa para la protección contra sobrecarga, no la de tablas.</Revision> Por -F2 pasa la corriente de un devanado.</Porque></Paso>
+  <Paso n="3" titulo="Revisa el tope del CEN">
+    <Revision id="m5-l06-r06" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Porcentaje del NEC 2005/2008 y su aplicación a la corriente de devanado en estrella-triángulo; confirmar contra el texto del CEN 2009.">Con FS de 1,15, el tope es 125 % de la corriente que pasa por el relé: $1{,}25 \cdot 20{,}8\ \text{A} = 26{,}0\ \text{A}$ <Norma ref="CEN, Sección 430.32(A)(1)" />.</Revision>
+    <Porque>El dial se pone en 20,8 A; el 125 % es el máximo permitido, no el valor de ajuste.</Porque>
+  </Paso>
+  <Paso n="4" titulo="Compara los arranques">Directo: $6 \cdot 36\ \text{A} = 216\ \text{A}$. En estrella: $216\ \text{A} / 3 = 72\ \text{A}$. <Porque>En estrella la corriente de línea es un tercio de la directa.</Porque></Paso>
+  <Resultado>Motor apto. -F2 con el dial en 20,8 A (tope 26,0 A). Arranque con unos 72 A en vez de 216 A.</Resultado>
+  <Comprobacion>$20{,}78\ \text{A} \cdot \sqrt{3} = 36\ \text{A}$: la corriente de devanado por √3 da la corriente de línea en marcha ✓</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Compresor de 40 HP en 480 V">
+  <Paso n="1" visible>Placa: 40 HP (30 kW), 6 puntas, 460/800 V Δ/Y, corriente de placa 48 A a 460 V. -F2 va en los devanados. En la red de 480 V el motor trabaja en triángulo: sirve.</Paso>
+  <Paso n="2" oculto respuesta="27.7" unidad="A" tolerancia="0.2">Calcula el ajuste de -F2: $I_{F2} = 48 / \sqrt{3}$.</Paso>
+  <Paso n="3" oculto respuesta="96" unidad="A" tolerancia="1">Con un arranque directo de 6 × In, ¿cuánta corriente pide en estrella? $I_Y = 6 \cdot 48 / 3$.</Paso>
+  <Paso n="4" oculto pregunta="Al arrancar con el compresor cargado, -F2 dispara en estrella. ¿Le subes el dial?">No. El motor no tiene par suficiente en estrella para esa carga. Arranca el compresor descargado (válvula de alivio) o usa otro método de arranque; el dial sigue en 27,7 A.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m5-l06-r07" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Prácticas locales: bombas de edificios, plantas eléctricas y motores importados con placas 220/380 V o 380/660 V.">
+El estrella-triángulo es común en las bombas de edificios, en hidroneumáticos y en los compresores de las plantas, sobre todo donde una planta eléctrica (grupo electrógeno) respalda la carga. También llegan motores importados con placa 220/380 V Δ/Y o 380/660 V Δ/Y.
+</Revision>
+
+Revisa la placa contra la red real. Un motor de 380/660 V Δ/Y no sirve para estrella-triángulo en 480 V: en triángulo, sus devanados recibirían 26 % más de su tensión. Uno de 220/380 V Δ/Y en 240 V queda a 9 % por encima, al borde de la tolerancia; mide la tensión real antes de decidir.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Cortocircuito al conmutar y tensión en el arrancador">
+- Si los polos de -K2 se sueldan y -K3 cierra, las tres fases quedan en cortocircuito. No anules el enclavamiento entre -K2 y -K3 ni puentees sus 21-22 para «probar».
+- <Revision id="m5-l06-r08" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de seccionamiento; el procedimiento completo de bloqueo y etiquetado se trata en el módulo 6.">Un contactor abierto no es un medio de seccionamiento. Para cambiar un contactor, revisar la caja de bornes o tocar los seis cables del motor, abre -Q1, aplica bloqueo y etiquetado (módulo 6) y comprueba la ausencia de tensión.</Revision>
+- Medir corrientes o tensiones en un tablero energizado es trabajo de personal calificado, con EPP y procedimiento. Para practicar, usa el simulador o la práctica P13 con instructor.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Ajustar -F2 a la corriente de placa cuando está en los devanados** → por el relé pasa In/√3: con el dial en In, el motor puede trabajar con más de un 70 % de sobrecarga sin que dispare.
+- **Usar un motor de 9 puntas, o uno que en esa red debe trabajar en estrella** → hacen falta 6 o 12 puntas libres y una tensión de triángulo igual a la de la red.
+- **Acortar el tiempo de -K4 «para que arranque más rápido»** → si conmuta antes de que el motor acelere, el pico se parece al de un arranque directo.
+- **Elegir estrella-triángulo para una carga pesada** → el par en estrella es un tercio: el motor no acelera, se calienta y -F2 dispara.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="simulador" id="estrella-triangulo" reto="r1">Arranca con carga nominal y lee la corriente en estrella en la gráfica. Resultado esperado: cerca de 2 × In, un tercio de la referencia del arranque directo (≈ 6 × In).</Herramienta>
+
+<Herramienta tipo="simulador" id="estrella-triangulo" reto="r4">Ajusta -F2 a 28 A, aplica la sobrecarga en triángulo y repite con 16,2 A. Resultado esperado: con 16,2 A el relé dispara a tiempo; con 28 A los devanados se calientan de más antes del disparo.</Herramienta>
+
+<Herramienta tipo="calculadora" id="estrella-triangulo">Calcula el ajuste de -F2 en los devanados para un motor de 36 A. Resultado esperado: 20,8 A, y en estrella un tercio de la corriente del arranque directo.</Herramienta>
+
+En el taller, con instructor, armas este arrancador en la práctica P13.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- En estrella cada devanado recibe V/√3: la corriente de línea y el par de arranque bajan a un tercio de los del arranque directo.
+- Sirve un motor de 6 o 12 puntas cuya tensión en triángulo sea la de la red; el de 9 puntas no.
+- -K2 (estrella) cierra antes que -K1 (línea); -K4 conmuta a -K3 (triángulo) tras una pausa breve, y los 21-22 cruzados impiden que estrella y triángulo cierren juntos.
+- -F2 en los devanados se ajusta a In/√3 ≈ 0,58 · In; en la línea, a In.
+- -K4 se ajusta para conmutar cerca de la velocidad de régimen: así el pico de la transición abierta es pequeño.
+</Resumen>
+
+<FichaDescarga id="f11-esquemas-basicos-de-mando" />
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Secciones 430.6(A)(2) y 430.32(A)(1), corriente de placa y protección del motor contra sobrecarga.
+- IEC 60617: símbolos gráficos para esquemas (equivalente a DIN EN 60617).
+- IEC 60947-4-1:2018: contactores, arrancadores y relés de sobrecarga. Referencia internacional usada en la industria venezolana.
+- IEC 60034-1 y NEMA MG 1: valores nominales y tolerancia de tensión de los motores. Referencias internacionales.
+- Simulador «Arranque estrella–triángulo» y calculadora «Arranque estrella–triángulo» del sitio: modelos didácticos con valores aproximados.

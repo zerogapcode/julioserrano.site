@@ -1,9 +1,336 @@
 ---
 codigo: SIM-09
-titulo: "Variador de frecuencia"
-descripcion: "Próximamente."
+titulo: "Variador de frecuencia: parámetros, rampas y fallas"
+descripcion: "Parametriza un variador con su teclado, mándalo por bornes con un potenciómetro de 0-10 V y provoca las fallas OC, OV, UV y OL para entender qué las causa."
 nivel: intermedio
 modulo: control
+lecciones: [M5-L08, M4-L03, M4-L04, M5-L03]
 motor: personalizado
-estado: borrador
+componente: variador-de-frecuencia
+modos: [libre, guiado, diagnostico]
+fallas:
+  - id: D01
+    nivel: basico
+    tipo: cable-abierto
+    objetivo: AI1
+    sintoma: "Con -S1 cerrado el variador indica marcha y -H1 enciende, pero el motor no gira aunque subas el potenciómetro."
+    explicacion: "El conductor del cursor de -R1 al borne AI1 está suelto: el variador lee 0 V, que con P07 = 0 Hz equivale a 0 Hz. Está en marcha, magnetiza el motor (unos 3,7 A), pero no lo hace girar. El monitor «Entrada AI1» lo delata: marca 0,0 V con el potenciómetro al máximo."
+    medicionClave: "Monitor AI1 = 0,0 V con -R1 en 10 V; frecuencia de salida 0,0 Hz"
+  - id: D02
+    nivel: intermedio
+    tipo: contacto-abierto
+    objetivo: "S1:13-14"
+    sintoma: "Al cerrar -S1 (adelante) el variador no arranca; con -S2 (atrás) sí arranca."
+    explicacion: "El contacto 13-14 de -S1 no cierra (bloque de contactos flojo o sucio): DI1 nunca recibe los 24 V. El monitor «Entradas DI1 DI2 DI3» muestra 0 0 0 con -S1 cerrado. Como -S2 sí funciona, el variador, sus parámetros y el motor están bien."
+    medicionClave: "Monitor DI con -S1 cerrado = 0 0 0; con -S2 cerrado = 0 1 0"
+  - id: D03
+    nivel: intermedio
+    tipo: perdida-de-fase
+    objetivo: L3
+    sintoma: "En vacío la cinta arranca bien, pero con carga el variador dispara por subtensión (UV) a los pocos segundos, aunque nadie reporta problemas de red."
+    explicacion: "Falta la fase L3 aguas arriba de -Q1. Con dos fases el rectificador trabaja como monofásico: en vacío el bus de CC parece normal, pero con carga se hunde y el variador dispara por subtensión. Un variador trifásico alimentado con dos fases solo aguanta una fracción de su carga (lo que el fabricante llama desclasificación)."
+    medicionClave: "Entrada de -T1: L1-L2 = 480 V, L2-L3 = 0 V, L3-L1 = 0 V; bus de CC en carga por debajo de 500 V"
+  - id: D04
+    nivel: avanzado
+    tipo: error-de-cableado
+    objetivo: K2
+    sintoma: "Cada vez que el operador da marcha, el variador dispara por sobrecorriente (OC) en el primer par de segundos, con cualquier rampa y con la cinta vacía."
+    explicacion: "El contactor de salida -K2 quedó mandado por la misma orden de marcha, con un retardo: cuando cierra, el variador ya entrega varios hercios y el motor parado recibe tensión de golpe, como en un arranque directo. -K2 debe cerrar antes de dar marcha y abrir después de que el variador se detuvo; nunca se maniobra con el motor en marcha."
+    medicionClave: "En el esquema de potencia -K2 está abierto al dar marcha y cierra cuando la frecuencia ya pasa de 5 Hz"
+  - id: D05
+    nivel: intermedio
+    tipo: termico-disparado
+    objetivo: P02
+    sintoma: "La cinta trabaja con su carga normal y, al poco tiempo de llegar a la velocidad, el variador dispara por sobrecarga del motor (OL)."
+    explicacion: "La corriente nominal del motor quedó mal programada: P02 = 8,0 A, cuando la placa de -M1 dice 12,5 A. El motor toma unos 10 A, menos que su nominal, pero el variador calcula el calentamiento con 8 A y dispara. Corrige P02 con el dato de placa."
+    medicionClave: "Monitor de corriente ≈ 10,2 A (placa 12,5 A); parámetro P02 = 8,0 A"
+  - id: D06
+    nivel: basico
+    tipo: bobina-abierta
+    objetivo: K2
+    sintoma: "El variador indica marcha, la frecuencia sube hasta la referencia y -H1 enciende, pero el motor no se mueve y la corriente es 0,0 A."
+    explicacion: "La bobina del contactor de salida -K2 está abierta: aunque su mando está activo, -K2 no cierra y el motor queda desconectado de U-V-W. El variador entrega tensión, pero no circula corriente."
+    medicionClave: "Monitor de corriente = 0,0 A con 60 Hz de salida; -K2 abierto en el esquema de potencia"
+escenarios:
+  - id: puesta-en-marcha
+    titulo: "Puesta en marcha con los datos de placa"
+    pasos:
+      - accion: "ajustar P02 12,5"
+        espera: { P02: 12.5 }
+        texto: "Copia la corriente de placa de -M1: con ella el variador calcula la protección térmica del motor."
+      - accion: "ajustar P04 1765"
+        espera: { P04: 1765 }
+      - accion: "marcha"
+        espera: { estado: acelerando, H1: true }
+        texto: "La referencia del teclado viene en 30 Hz: la frecuencia sube con la rampa de P05."
+      - accion: "esperar 6 s"
+        espera: { estado: marcha, f: 30, vout: 230, rpm: "865..885" }
+        texto: "A 30 Hz la tensión de salida es la mitad de 460 V: el variador mantiene la relación V/f."
+      - accion: "referencia 60"
+        espera: { estado: acelerando }
+      - accion: "esperar 6 s"
+        espera: { estado: marcha, f: 60, vout: "450..461", I: "9.5..11" }
+      - accion: "paro"
+        espera: { estado: desacelerando, falla: ninguna }
+        texto: "Con P11 = 0 el motor baja por la rampa de desaceleración de P06."
+      - accion: "esperar 10,5 s"
+        espera: { estado: listo, f: 0, H1: false, motor: parado }
+  - id: bornes-y-potenciometro
+    titulo: "Mando por bornes y referencia de 0-10 V"
+    pasos:
+      - accion: "ajustar P09 1"
+        espera: { P09: 1 }
+        texto: "Mando por bornes: DI1 = adelante, DI2 = atrás."
+      - accion: "ajustar P10 1"
+        espera: { P10: 1, ref: 0 }
+        texto: "La referencia llega por AI1: 0 V equivale a P07 y 10 V a P08."
+      - accion: "potenciometro 5"
+        espera: { AI1: 5, ref: 30 }
+      - accion: "cerrar S1"
+        espera: { DI1: true, estado: acelerando }
+      - accion: "esperar 6 s"
+        espera: { estado: marcha, f: 30, sentido: adelante }
+      - accion: "ajustar P07 10"
+        espera: { ref: 35 }
+        texto: "Con P07 = 10 Hz, los mismos 5 V dan 10 + (60 − 10) · 5/10 = 35 Hz."
+      - accion: "esperar 2 s"
+        espera: { f: 35 }
+      - accion: "abrir S1"
+        espera: { estado: desacelerando }
+      - accion: "cerrar S2"
+        espera: { DI2: true }
+        texto: "El variador baja a 0 Hz con la rampa y sube en sentido contrario: no hace falta esperar a que pare."
+      - accion: "esperar 13 s"
+        espera: { estado: marcha, sentido: atras, f: 35, giro: atras }
+      - accion: "abrir S2"
+        espera: { estado: desacelerando }
+      - accion: "esperar 7 s"
+        espera: { estado: listo, motor: parado }
+  - id: sobrecorriente
+    titulo: "Falla OC: aceleración corta con carga pesada"
+    pasos:
+      - accion: "carga pesada"
+      - accion: "ajustar P05 1"
+        espera: { P05: 1 }
+      - accion: "referencia 60"
+      - accion: "marcha"
+        espera: { estado: acelerando }
+      - accion: "esperar 1 s"
+        espera: { estado: falla, falla: OC, H2: true, H1: false }
+        texto: "Subir a 60 Hz en 1 s con la cinta muy cargada pide casi el triple del par nominal: la corriente pasa del límite y el variador dispara."
+      - accion: "esperar 2 s"
+        espera: { motor: parado }
+      - accion: "rearmar"
+        espera: { falla: ninguna, H2: false, estado: listo }
+      - accion: "ajustar P05 5"
+        espera: { P05: 5 }
+      - accion: "marcha"
+        espera: { estado: acelerando }
+      - accion: "esperar 6 s"
+        espera: { estado: marcha, f: 60, falla: ninguna }
+        texto: "Con 5 s el pico de corriente se queda cerca de 1,4 veces la nominal: arranca sin disparar."
+  - id: sobretension
+    titulo: "Falla OV: frenar un ventilador de gran inercia"
+    pasos:
+      - accion: "carga inercia"
+      - accion: "referencia 60"
+      - accion: "marcha"
+      - accion: "esperar 11 s"
+        espera: { estado: marcha, f: 60 }
+      - accion: "ajustar P06 3"
+        espera: { P06: 3 }
+      - accion: "paro"
+        espera: { estado: desacelerando }
+      - accion: "esperar 1 s"
+        espera: { falla: OV, motor: girando }
+        texto: "Al frenar en 3 s, el ventilador devuelve su energía al bus de CC: pasa de 810 V y el variador dispara. El ventilador sigue girando por inercia."
+      - accion: "esperar 2 s"
+        espera: { bus: "<760" }
+      - accion: "rearmar"
+        espera: { falla: ninguna }
+      - accion: "esperar 30 s"
+        espera: { motor: parado }
+        texto: "Por inercia tarda casi medio minuto en parar."
+      - accion: "frenado si"
+      - accion: "marcha"
+      - accion: "esperar 11 s"
+        espera: { estado: marcha, f: 60 }
+      - accion: "paro"
+        espera: { estado: desacelerando }
+      - accion: "esperar 1 s"
+        espera: { chopper: true, falla: ninguna, bus: "755..770" }
+        texto: "Con la resistencia -R2, el chopper quema la energía devuelta y el bus se queda en unos 765 V."
+      - accion: "esperar 2,5 s"
+        espera: { estado: listo, falla: ninguna, motor: parado }
+  - id: hueco-de-tension
+    titulo: "Falla UV: un hueco de tensión de medio segundo"
+    pasos:
+      - accion: "referencia 60"
+      - accion: "marcha"
+      - accion: "esperar 11 s"
+        espera: { estado: marcha, f: 60, bus: "640..660" }
+      - accion: "hueco"
+      - accion: "esperar 0,5 s"
+        espera: { falla: UV, H2: true }
+        texto: "Con carga normal el bus de CC se descarga en pocas décimas de segundo: baja de 440 V y el variador dispara por subtensión."
+      - accion: "esperar 1,5 s"
+        espera: { bus: ">600", motor: parado }
+      - accion: "rearmar"
+        espera: { falla: ninguna }
+      - accion: "carga ligera"
+      - accion: "marcha"
+      - accion: "esperar 11 s"
+        espera: { estado: marcha, f: 60 }
+      - accion: "hueco"
+      - accion: "esperar 1 s"
+        espera: { falla: ninguna, estado: marcha, f: 60 }
+        texto: "Con la cinta vacía el bus baja menos y el variador aguanta el hueco."
+  - id: sobrecarga-del-motor
+    titulo: "Falla OL: sobrecarga del motor y el ajuste de P02"
+    pasos:
+      - accion: "ajustar P02 12,5"
+      - accion: "referencia 60"
+      - accion: "marcha"
+      - accion: "esperar 11 s"
+        espera: { estado: marcha, I: "9.5..11" }
+      - accion: "sobrecarga"
+      - accion: "esperar 5 s"
+        espera: { falla: ninguna, I: "16..19", termico: ">70" }
+        texto: "Con la sobrecarga el motor toma unos 17 A: el térmico electrónico sube."
+      - accion: "esperar 4 s"
+        espera: { falla: OL, H2: true }
+      - accion: "fin-sobrecarga"
+      - accion: "esperar 8 s"
+        espera: { termico: "<70" }
+        texto: "Hay que dejar enfriar el motor antes de rearmar."
+      - accion: "rearmar"
+        espera: { falla: ninguna }
+      - accion: "ajustar P02 20"
+        espera: { P02: 20 }
+        texto: "Ahora P02 queda mal: 20 A en vez de los 12,5 A de la placa."
+      - accion: "marcha"
+      - accion: "esperar 11 s"
+        espera: { estado: marcha }
+      - accion: "sobrecarga"
+      - accion: "esperar 30 s"
+        espera: { falla: ninguna, estado: marcha, devanado: recalentado }
+        texto: "El variador no dispara nunca, pero el devanado se recalienta: la protección solo sirve si P02 tiene el dato de placa."
+  - id: bus-de-cc-al-apagar
+    titulo: "El bus de CC sigue cargado después de apagar"
+    pasos:
+      - accion: "marcha"
+      - accion: "esperar 6 s"
+        espera: { estado: marcha, f: 30 }
+      - accion: "abrir Q1"
+        espera: { cargado: true }
+      - accion: "esperar 1 s"
+        espera: { falla: UV, cargado: true }
+        texto: "Sin red, el motor descarga el bus y el variador dispara por subtensión; el motor para por inercia."
+      - accion: "esperar 15 s"
+        espera: { control: false, cargado: true, bus: ">90" }
+        texto: "La pantalla se apagó, pero el bus todavía tiene más de 90 V."
+      - accion: "esperar 20 s"
+        espera: { cargado: false, bus: "<50" }
+        texto: "Recién ahora el bus bajó de 50 V. En este modelo el tiempo va comprimido: el rótulo del variador pide esperar 5 min."
+      - accion: "cerrar Q1"
+      - accion: "esperar 1 s"
+        espera: { control: true, estado: listo }
+  - id: contactor-de-salida
+    titulo: "El contactor de salida no se maniobra en marcha"
+    pasos:
+      - accion: "marcha"
+      - accion: "esperar 6 s"
+        espera: { estado: marcha, f: 30 }
+      - accion: "abrir K2"
+        espera: { falla: OPL, K2: false }
+        texto: "Abrir -K2 con corriente corta el circuito del motor de golpe: el variador pierde las fases de salida y dispara."
+      - accion: "esperar 3 s"
+        espera: { motor: parado }
+      - accion: "rearmar"
+        espera: { falla: ninguna }
+      - accion: "marcha"
+        espera: { estado: acelerando, I: 0 }
+        texto: "Con -K2 abierto el variador entrega tensión, pero el motor no está conectado."
+      - accion: "esperar 2 s"
+        espera: { f: "10..14" }
+      - accion: "cerrar K2"
+        espera: { falla: OC }
+        texto: "Cerrar -K2 con 12 Hz en la salida equivale a un arranque directo del motor parado: sobrecorriente."
+      - accion: "rearmar"
+        espera: { falla: ninguna, estado: listo }
+retos:
+  - id: r1
+    titulo: "Puesta en marcha con los datos de placa"
+    enunciado: "Carga en P01 a P04 los datos de placa de -M1 y arranca desde el teclado a 30 Hz. ¿Cuánto marcan la tensión de salida y la velocidad estimada? ¿Por qué la tensión no es 460 V?"
+  - id: r2
+    titulo: "Mando por bornes y potenciómetro"
+    enunciado: "Pasa el mando a bornes (P09 = 1) y la referencia a AI1 (P10 = 1). Con -R1 en 5 V, ¿a qué frecuencia gira? Repite con P07 = 10 Hz y calcula antes el resultado."
+  - id: r3
+    titulo: "Rampa corta con carga pesada"
+    enunciado: "Elige la carga pesada, pon P05 = 1 s y arranca. ¿Qué falla aparece y por qué? Encuentra el tiempo de aceleración más corto que no dispara."
+  - id: r4
+    titulo: "Frenar un ventilador de gran inercia"
+    enunciado: "Con la carga de alta inercia a 60 Hz, pon P06 = 3 s y para. ¿Qué pasa con el bus de CC? Prueba tres soluciones: alargar P06, parada libre (P11 = 1) y la resistencia de frenado -R2."
+  - id: r5
+    titulo: "Hueco de tensión"
+    enunciado: "Con el motor a 60 Hz provoca un hueco de 0,5 s, primero con la carga normal y después con la cinta vacía. ¿En cuál dispara el variador y por qué?"
+  - id: r6
+    titulo: "Sobrecarga del motor y P02"
+    enunciado: "Aplica la sobrecarga con P02 = 12,5 A y mide el tiempo hasta el disparo. Repite con P02 = 20 A. ¿Qué le pasa al devanado del motor en cada caso?"
+  - id: r7
+    titulo: "El bus de CC después de apagar"
+    enunciado: "Con el motor en marcha abre -Q1. ¿Cuándo se apaga la pantalla y cuándo baja el bus de 50 V? ¿Por qué no basta con ver la pantalla apagada para tocar los bornes?"
+  - id: r8
+    titulo: "El contactor de salida"
+    enunciado: "Abre -K2 con el motor en marcha y, después, ciérralo con el variador acelerando. ¿Qué falla da cada maniobra? ¿En qué orden se maniobra -K2 respecto de la orden de marcha?"
+estado: generado
 ---
+
+## Cómo usar
+
+El simulador arranca en reposo: red de 480 V, -Q1 y -K2 cerrados, variador -T1 listo y motor -M1 parado. Los parámetros son los de fábrica: mando y referencia por el teclado, rampas de 10 s y P02 con la corriente del variador (14 A), no la de la placa (12,5 A).
+
+En el monitor del teclado, ▲ y ▼ recorren las variables: frecuencia, referencia, corriente, bus de CC, tensión de salida, velocidad, térmico del motor y entradas. **MENÚ** abre los parámetros P01 a P11; **OK** edita y guarda. **I** arranca, **O** para y rearma las fallas, y **⇄** invierte el giro. Con P09 = 1 el mando pasa a los bornes: los selectores -S1 (adelante, DI1) y -S2 (atrás, DI2) y el pulsador -S3 (rearme, DI3). Con P10 = 1, la frecuencia la fija el potenciómetro -R1 en la entrada AI1 de 0-10 V.
+
+Con **Potencia** y **Red y carga** cambias la carga, provocas huecos y pérdidas de fase, abres -Q1 o -K2 y conectas la resistencia de frenado -R2. El esquema de potencia muestra si la energía va al motor o regresa al bus de CC.
+
+<Revision id="sim-09-r01" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Umbrales OC, OV y UV, tiempos de rampa admisibles y descarga del bus elegidos con fines didácticos para un variador genérico de 480 V; cada fabricante fija los suyos.">
+Los umbrales (OC a 28 A, OV a 810 V, UV a 440 V) y los tiempos son de un modelo didáctico. La descarga del bus va comprimida: el rótulo pide esperar 5 min y aquí baja de 50 V en poco más de medio minuto.
+</Revision>
+
+## Modos de práctica
+
+- **Libre:** pruebas lo que quieras con los parámetros de fábrica.
+- **Guiado:** sigues una práctica paso a paso; el paso se marca como hecho cuando el variador responde como debe.
+- **Diagnóstico:** el variador, parametrizado como en una planta, tiene una avería oculta. Lees el síntoma, operas el equipo, recorres los monitores y eliges la causa. Los esquemas no muestran dónde hay tensión: lo deduces de las medidas.
+
+## Qué aprenderás
+
+- Por qué la placa del motor va en P01 a P04 y qué protege P02.
+- Cómo mantiene el variador la relación V/f: a 30 Hz entrega unos 230 V.
+- Cómo se manda por bornes con DI1, DI2 y una referencia de 0-10 V, y cómo P07 y P08 escalan esa referencia.
+- Qué provoca cada falla: OC por acelerar demasiado rápido, OV por frenar una carga de gran inercia, UV por un hueco de tensión y OL por sobrecarga del motor.
+- Por qué el bus de CC queda cargado después de abrir -Q1 y por qué -K2 nunca se maniobra con el motor en marcha.
+
+<EnVenezuela>
+<Revision id="sim-09-r02" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Experiencia de campo; no hay estadística publicada de disparos por huecos en plantas venezolanas.">
+En muchas plantas los huecos de tensión son la causa más frecuente de disparos por subtensión: el motor se para aunque la red «vuelva enseguida». Por eso conviene saber cuánta carga aguanta el variador durante un hueco y si la máquina puede arrancar sola después.
+</Revision>
+</EnVenezuela>
+
+## Retos
+
+Los ocho retos de la columna lateral siguen el orden de una puesta en marcha: datos de placa, mando por bornes, las cuatro fallas típicas, el bus de CC y el contactor de salida. Antes de pulsar, escribe qué esperas; después compruébalo con la pantalla y el registro de eventos.
+
+<Seguridad nivel="peligro" titulo="El bus de CC sigue cargado">
+<Revision id="sim-09-r03" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Tiempo de espera de descarga y tensión residual: dependen del modelo de variador; verificar el rango típico con manuales de fabricantes.">
+Un variador sin red puede tener cientos de voltios en su bus de CC durante varios minutos, aunque la pantalla esté apagada. El tiempo de espera lo indica el fabricante en el rótulo y en el manual (suele estar entre 5 y 15 min).
+</Revision>
+El simulador no enseña a intervenir el equipo: eso se hace solo con personal calificado, equipo de protección y el procedimiento de bloqueo y verificación de ausencia de tensión.
+</Seguridad>
+
+## Para seguir
+
+La lección de arrancadores suaves y variadores de frecuencia explica cada bloque del equipo; las de motor de inducción y placa de datos te ayudan con P01 a P04.
+
+<FichaDescarga id="f10-placa-y-conexiones-de-motores" />

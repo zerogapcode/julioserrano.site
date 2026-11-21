@@ -1,0 +1,275 @@
+---
+/**
+ * C05 · Corriente de motor y protecciones. Sin props.
+ * Lógica pura: src/lib/calc/corriente-de-motor-y-protecciones.ts. Elemento: ./calc-motor.ts.
+ * Las tablas se importan aquí (en el build) desde src/data/tablas y viajan al navegador ya compactadas
+ * (data-datos), sin notas ni metadatos. Viene cargada con el ejemplo de la página (10 HP, 460 V).
+ * Todo el contenido dinámico se escribe dentro de .c05 (estilos :global con ámbito en ese nodo).
+ */
+import t430248 from '../../../data/tablas/cen-430-248.json';
+import t430250 from '../../../data/tablas/cen-430-250.json';
+import t43052 from '../../../data/tablas/cen-430-52.json';
+import t2406a from '../../../data/tablas/cen-240-6-a.json';
+import t31016 from '../../../data/tablas/cen-310-16.json';
+import t250122 from '../../../data/tablas/cen-250-122.json';
+import t4307b from '../../../data/tablas/cen-430-7-b.json';
+import {
+  DISPOSITIVOS,
+  NOMBRE_DISPOSITIVO,
+  etiquetaHP,
+  etiquetaTension,
+  prepararDatos,
+  type TablasFuente,
+} from '../../../lib/calc/corriente-de-motor-y-protecciones.ts';
+
+const fuentes: TablasFuente = {
+  'cen-430-248': t430248,
+  'cen-430-250': t430250,
+  'cen-430-52': t43052,
+  'cen-240-6-a': t2406a,
+  'cen-310-16': t31016,
+  'cen-250-122': t250122,
+  'cen-430-7-b': t4307b,
+};
+const datos = prepararDatos(fuentes);
+
+const id = 'c05';
+const ej = {
+  fases: 'trifasico',
+  hp: '10',
+  tension: '460',
+  fla: '12,8',
+  fs: '1,15',
+  elevacion: '',
+  dispositivo: 'fusible-elemento-dual',
+  tipoMotor: 'jaula',
+  material: 'cobre',
+  terminales: 'sin-marca',
+  letra: '',
+};
+const tri = datos.flc.trifasico;
+const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+---
+<calc-motor-protecciones class="c05" data-datos={JSON.stringify(datos)} data-ejemplo={JSON.stringify(ej)}>
+  <form class="c05-form" novalidate aria-describedby={`${id}-intro`}>
+    <p class="c05-intro" id={`${id}-intro`}>
+      Escribe los datos de placa con coma o punto decimal. El resultado se actualiza mientras escribes.
+    </p>
+
+    <fieldset class="c05-bloque">
+      <legend>Motor</legend>
+      <fieldset class="c05-grupo">
+        <legend class="c05-rotulo">Fases</legend>
+        <div class="c05-opciones">
+          <label class="c05-op"><input type="radio" name="fases" value="trifasico" checked /> Trifásico</label>
+          <label class="c05-op"><input type="radio" name="fases" value="monofasico" /> Monofásico</label>
+        </div>
+      </fieldset>
+      <div class="c05-campos">
+        <div class="c05-campo">
+          <label for={`${id}-hp`}>Potencia</label>
+          <select id={`${id}-hp`} name="hp" aria-describedby={`${id}-hp-e`}>
+            {tri.filas.map((f) => <option value={f.hp} selected={f.hp === ej.hp}>{etiquetaHP(f.hp)}</option>)}
+          </select>
+          <p class="c05-error" id={`${id}-hp-e`} data-error="hp"></p>
+        </div>
+        <div class="c05-campo">
+          <label for={`${id}-tension`}>Tensión nominal del motor</label>
+          <select id={`${id}-tension`} name="tension" aria-describedby={`${id}-tension-a ${id}-tension-e`}>
+            {tri.tensiones.map((v) => <option value={String(v)} selected={String(v) === ej.tension}>{etiquetaTension(v)}</option>)}
+          </select>
+          <p class="c05-ayuda" id={`${id}-tension-a`}>La de la placa: es la columna de la tabla.</p>
+          <p class="c05-error" id={`${id}-tension-e`} data-error="tension"></p>
+        </div>
+        <div class="c05-campo" data-solo="trifasico">
+          <label for={`${id}-tipoMotor`}>Tipo de motor</label>
+          <select id={`${id}-tipoMotor`} name="tipoMotor">
+            <option value="jaula" selected>Jaula de ardilla</option>
+            <option value="diseno-b">Jaula, Diseño B de alta eficiencia</option>
+            <option value="rotor-devanado">Rotor devanado</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="c05-bloque">
+      <legend>Datos de placa</legend>
+      <div class="c05-campos">
+        <div class="c05-campo">
+          <label for={`${id}-fla`}>Corriente de placa</label>
+          <span class="c05-entrada">
+            <input id={`${id}-fla`} name="fla" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.fla} aria-describedby={`${id}-fla-a ${id}-fla-e`} />
+            <span class="c05-u" aria-hidden="true">A</span>
+          </span>
+          <p class="c05-ayuda" id={`${id}-fla-a`}>Solo para la sobrecarga.</p>
+          <p class="c05-error" id={`${id}-fla-e`} data-error="fla"></p>
+        </div>
+        <div class="c05-campo">
+          <label for={`${id}-fs`}>Factor de servicio</label>
+          <span class="c05-entrada">
+            <input id={`${id}-fs`} name="fs" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.fs} aria-describedby={`${id}-fs-a ${id}-fs-e`} />
+          </span>
+          <p class="c05-ayuda" id={`${id}-fs-a`}>«S.F.» en la placa. Vacío si no lo trae.</p>
+          <p class="c05-error" id={`${id}-fs-e`} data-error="fs"></p>
+        </div>
+        <div class="c05-campo">
+          <label for={`${id}-elevacion`}>Elevación de temperatura</label>
+          <span class="c05-entrada">
+            <input id={`${id}-elevacion`} name="elevacion" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.elevacion} aria-describedby={`${id}-elevacion-a ${id}-elevacion-e`} />
+            <span class="c05-u" aria-hidden="true">°C</span>
+          </span>
+          <p class="c05-ayuda" id={`${id}-elevacion-a`}>Opcional («Temp. rise»).</p>
+          <p class="c05-error" id={`${id}-elevacion-e`} data-error="elevacion"></p>
+        </div>
+        <div class="c05-campo">
+          <label for={`${id}-letra`}>Letra de código</label>
+          <select id={`${id}-letra`} name="letra" aria-describedby={`${id}-letra-a ${id}-letra-e`}>
+            <option value="" selected>Sin letra</option>
+            {datos.letras.map((l) => <option value={l.letra}>{l.letra}</option>)}
+          </select>
+          <p class="c05-ayuda" id={`${id}-letra-a`}>Opcional («Code»): estima la corriente de rotor bloqueado.</p>
+          <p class="c05-error" id={`${id}-letra-e`} data-error="letra"></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="c05-bloque">
+      <legend>Instalación</legend>
+      <div class="c05-campos">
+        <div class="c05-campo ancho">
+          <label for={`${id}-dispositivo`}>Protección contra cortocircuito</label>
+          <select id={`${id}-dispositivo`} name="dispositivo">
+            {DISPOSITIVOS.map((d) => <option value={d} selected={d === ej.dispositivo}>{capital(NOMBRE_DISPOSITIVO[d])}</option>)}
+          </select>
+        </div>
+      </div>
+      <div class="c05-fila">
+        <fieldset class="c05-grupo">
+          <legend class="c05-rotulo">Conductores</legend>
+          <div class="c05-opciones">
+            <label class="c05-op"><input type="radio" name="material" value="cobre" checked /> Cobre</label>
+            <label class="c05-op"><input type="radio" name="material" value="aluminio" /> Aluminio</label>
+          </div>
+        </fieldset>
+        <fieldset class="c05-grupo" aria-describedby={`${id}-terminales-a`}>
+          <legend class="c05-rotulo">Terminales del equipo</legend>
+          <div class="c05-opciones">
+            <label class="c05-op"><input type="radio" name="terminales" value="sin-marca" checked /> Sin marca</label>
+            <label class="c05-op"><input type="radio" name="terminales" value="75" /> Marcados 75 °C</label>
+          </div>
+          <p class="c05-ayuda" id={`${id}-terminales-a`}>Sin marca: columna de 60 °C hasta 100 A y de 75 °C por encima.</p>
+        </fieldset>
+      </div>
+    </fieldset>
+
+    <div class="c05-acciones">
+      <button type="submit" class="btn btn-primary">Calcular</button>
+      <button type="button" class="btn" data-accion="ejemplo">Ejemplo</button>
+      <button type="button" class="btn" data-accion="limpiar">Limpiar</button>
+    </div>
+  </form>
+
+  <output class="c05-resumen" id={`${id}-resumen`} aria-live="polite" aria-atomic="true">
+    Necesitas JavaScript activo para usar esta calculadora.
+  </output>
+
+  <div class="c05-res" data-res hidden>
+    <div class="c05-cifras" data-cifras></div>
+    <ul class="c05-avisos" data-avisos hidden></ul>
+    <details class="c05-pasos">
+      <summary>Cómo se calculó</summary>
+      <ol data-pasos></ol>
+    </details>
+  </div>
+</calc-motor-protecciones>
+
+<script>
+  import { definirCalculadoraMotor } from './calc-motor.ts';
+  definirCalculadoraMotor();
+</script>
+
+<style>
+  .c05 { display: block; background: var(--panel); border: 1px solid var(--line-2); padding: 20px; }
+  .c05-form { display: grid; gap: 18px; }
+  .c05-intro { margin: 0; font-size: 16px; color: var(--muted); }
+  .c05-bloque { margin: 0; padding: 14px; border: 1px solid var(--line-2); background: var(--card); min-width: 0; display: grid; gap: 14px; }
+  .c05-bloque > legend {
+    padding: 0 6px; font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--fg);
+  }
+  .c05-fila { display: grid; gap: 14px 18px; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .c05-grupo { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .c05-rotulo, .c05-campo label {
+    display: block; padding: 0; margin-bottom: 6px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--fg-2);
+  }
+  .c05-opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .c05-op {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+    border: 1px solid var(--line-3); background: var(--panel); font-size: 16px; cursor: pointer;
+  }
+  .c05-op:has(:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .c05-op:has(:focus-visible) { outline: var(--focus); outline-offset: 2px; }
+  .c05-op input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+  .c05-op input:focus-visible { outline: none; }
+  .c05-campos { display: grid; gap: 14px 18px; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  .c05-campo { display: flex; flex-direction: column; min-width: 0; }
+  .c05-campo[hidden] { display: none; }
+  .c05-entrada { display: flex; align-items: center; gap: 8px; }
+  .c05-entrada input, .c05-campo select {
+    flex: 1 1 auto; min-width: 0; width: 100%; height: 46px; padding: 0 12px; border-radius: 0;
+    background: var(--input); border: 1px solid var(--field-border); color: var(--fg);
+    font-family: var(--mono); font-size: 17px;
+  }
+  .c05-campo select { flex: none; font-size: 16px; }
+  .c05-campo.ancho { grid-column: 1 / -1; max-width: 30rem; }
+  .c05-entrada input:focus-visible, .c05-campo select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .c05-entrada input[aria-invalid="true"], .c05-campo select[aria-invalid="true"] { border-color: var(--fault); }
+  .c05-u { flex: 0 0 2.4em; font-family: var(--mono); font-size: 15px; color: var(--fg-2); }
+  .c05-ayuda { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted-2); }
+  .c05-error { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--fault); }
+  .c05-error:empty { display: none; }
+  .c05-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+  .c05-acciones .btn { min-height: 44px; font-size: 16px; padding: 0 18px; }
+
+  .c05-resumen {
+    display: block; margin: 20px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent);
+    background: var(--card); font-size: 17px; line-height: 1.5;
+  }
+  .c05-resumen[data-estado="incompleto"] { border-left-color: var(--line-3); color: var(--fg-2); }
+  .c05-resumen[data-estado="error"] { border-left-color: var(--fault); }
+  .c05-res { display: grid; gap: 18px; margin-top: 18px; min-width: 0; }
+  .c05-form > *, .c05-res > * { min-width: 0; }
+
+  .c05-cifras { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+  .c05-cifras :global(.c05-cifra) { margin: 0; padding: 12px 14px; background: var(--card); border: 1px solid var(--line-2); min-width: 0; }
+  .c05-cifras :global(.c05-cifra.principal) { border-color: var(--accent); }
+  .c05-cifras :global(dt) { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); }
+  .c05-cifras :global(dd) { margin: 0; }
+  .c05-cifras :global(.valor) { display: block; font-family: var(--mono); font-size: 22px; line-height: 1.3; color: var(--fg); }
+  .c05-cifras :global(.principal .valor) { color: var(--accent); }
+  .c05-cifras :global(.detalle) { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+  .c05-avisos { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .c05-avisos :global(li) { padding: 8px 12px; border-left: 3px solid var(--fault); background: var(--card); font-size: 15px; line-height: 1.5; }
+  .c05-avisos :global(li)::before { content: 'Atención: '; font-weight: 600; color: var(--fault); }
+
+  .c05-pasos { border: 1px solid var(--line-2); background: var(--card); padding: 0 14px; }
+  .c05-pasos[open] { padding-bottom: 12px; }
+  .c05-pasos > summary {
+    min-height: 44px; display: flex; align-items: center; cursor: pointer;
+    font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .c05-pasos ol { margin: 4px 0 0; padding-left: 1.5em; display: grid; gap: 12px; }
+  .c05-pasos :global(li) { font-size: 16px; line-height: 1.55; }
+  .c05-pasos :global(li)::marker { font-family: var(--mono); color: var(--accent); }
+  .c05-pasos :global(.tit) { display: block; font-weight: 600; color: var(--fg); }
+  .c05-pasos :global(.f) { display: block; font-family: var(--mono); font-size: 14.5px; color: var(--fg-2); overflow-wrap: anywhere; }
+  .c05-pasos :global(.f strong) { color: var(--accent); font-weight: 500; }
+  .c05-pasos :global(.n) { display: block; font-size: 14.5px; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .c05 { padding: 14px; }
+    .c05-bloque { padding: 12px; }
+  }
+</style>

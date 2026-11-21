@@ -1,0 +1,90 @@
+# Autoevaluación de M6-L06 · Evaluación de riesgos: fronteras y arco eléctrico
+# 8 preguntas; p06, p07 y p08 son de repaso espaciado (repasoDe).
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: numerica
+    enunciado: "Una etiqueta indica 6,2 cal/cm² a la distancia de trabajo. El umbral de quemadura de segundo grado es 1,2 cal/cm². ¿Cuántas veces mayor es la energía de la etiqueta que ese umbral?"
+    respuesta: { valor: 5.17, unidad: "veces", tolerancia: { rel: 0.02 }, decimales: 1 }
+    verificar: { expr: "6.2/1.2" }
+    erroresComunes:
+      - { valor: 0.19, retro: "Dividiste el umbral entre la energía de la etiqueta: lo pedido es la energía de la etiqueta entre el umbral." }
+      - { valor: 7.4, retro: "Sumaste los dos valores: para comparar cuántas veces es mayor hay que dividir." }
+    explicacion: "6,2 / 1,2 = 5,17: la energía de la etiqueta es unas 5 veces la que inicia una quemadura de segundo grado."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Una prenda tiene clasificación de arco de 8 cal/cm². ¿A cuántos J/cm² equivale? (1 cal = 4,184 J)"
+    respuesta: { valor: 33.47, unidad: "J/cm²", tolerancia: { rel: 0.01 }, decimales: 1 }
+    verificar: { expr: "8*4.184" }
+    erroresComunes:
+      - { valor: 1.91, retro: "Dividiste entre 4,184: para pasar de calorías a julios se multiplica." }
+    explicacion: "8 cal/cm² × 4,184 J/cal = 33,5 J/cm²."
+    dificultad: 1
+
+  - id: p03
+    tipo: opcion-unica
+    enunciado: "Un ayudante no calificado debe entrar en la frontera de aproximación limitada de un tablero energizado. ¿Qué condición se exige?"
+    opciones:
+      - { texto: "Que lo acompañe una persona calificada.", correcta: true, retro: "Correcto: dentro de la limitada una persona no calificada solo puede estar acompañada por una calificada." }
+      - { texto: "Que use guantes de goma y entre rápido.", retro: "Los guantes no sustituyen la calificación ni el acompañamiento." }
+      - { texto: "Nada: la limitada es zona libre.", retro: "No: la limitada restringe el acceso a personas no calificadas." }
+      - { texto: "Que se acerque hasta la frontera restringida.", retro: "La restringida es aún más cercana y solo es para personas calificadas." }
+    explicacion: "La frontera limitada restringe el acceso: la persona no calificada solo entra acompañada por una persona calificada. La restringida es solo para calificadas."
+    dificultad: 1
+
+  - id: p04
+    tipo: ordenar
+    enunciado: "Ordena el camino de decisión ante una tarea que parece requerir tensión."
+    elementos:
+      - "Intentar dejar el equipo sin tensión, bloqueado y verificado."
+      - "Comprobar que existe una justificación válida para trabajar energizado."
+      - "Evaluar el riesgo de choque y de arco: fronteras, energía y EPP."
+      - "Firmar el análisis de riesgo y el permiso de trabajo energizado."
+      - "Ejecutar con persona calificada, EPP, barreras y acompañante."
+    explicacion: "Lo primero es siempre intentar desenergizar. Solo si no se puede se justifica, se evalúa, se documenta y recién entonces se ejecuta."
+    dificultad: 2
+
+  - id: p05
+    tipo: verdadero-falso
+    enunciado: "Parar la línea de producción es caro, y eso basta para justificar un trabajo energizado."
+    respuesta: false
+    retroVerdadero: "No: el costo o la prisa no justifican trabajar energizado."
+    retroFalso: "Correcto: la justificación exige riesgo mayor al desenergizar, inviabilidad o menos de 50 V; el costo no cuenta."
+    explicacion: "NFPA 70E reconoce la justificación por riesgo adicional, inviabilidad o tensión menor que 50 V. La conveniencia económica no es una justificación."
+    dificultad: 1
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M6-L01
+    enunciado: "Un interruptor explota en un tablero y un técnico a 1 m sufre quemaduras sin haber tocado nada. ¿Qué lo hirió?"
+    opciones:
+      - { texto: "El relámpago de arco: calor y luz de la descarga.", correcta: true, retro: "Correcto: el arco quema sin contacto." }
+      - { texto: "Un choque eléctrico por contacto indirecto.", retro: "El choque requiere que la corriente pase por el cuerpo; aquí no hubo contacto." }
+      - { texto: "Un cortocircuito en su ropa.", retro: "El cortocircuito ocurrió en el equipo, no en su ropa." }
+      - { texto: "Fatiga por trabajo nocturno.", retro: "No explica las quemaduras." }
+    explicacion: "El relámpago de arco libera calor, luz y presión sin que la corriente atraviese a la persona. Por eso existe la frontera de relámpago de arco, aparte de las de choque."
+    dificultad: 1
+
+  - id: p07
+    tipo: verdadero-falso
+    repasoDe: M6-L03
+    enunciado: "Antes y después de verificar la ausencia de tensión debes probar el detector en una fuente conocida."
+    respuesta: true
+    retroVerdadero: "Correcto: así compruebas que el detector funciona antes de confiar en una lectura de cero."
+    retroFalso: "Es verdadero: un detector dañado marcaría cero con tensión presente."
+    explicacion: "La verificación se hace con un detector adecuado probado antes y después en una fuente conocida (M6-L03). Un cero sin esa prueba no es una prueba."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M6-L05
+    enunciado: "El estudio da 6,2 cal/cm² en un tablero. ¿Qué ropa con clasificación de arco es aceptable?"
+    opciones:
+      - { texto: "Clasificación de arco de 8 cal/cm², igual o mayor que 6,2.", correcta: true, retro: "Correcto: la clasificación debe igualar o superar la energía incidente." }
+      - { texto: "Clasificación de arco de 4 cal/cm².", retro: "4 cal/cm² es menor que 6,2: no alcanza." }
+      - { texto: "Algodón de 100 % sin tratamiento.", retro: "Sin clasificación de arco no protege del arco y puede arder." }
+      - { texto: "Poliéster grueso.", retro: "El poliéster se funde sobre la piel y no tiene clasificación de arco." }
+    explicacion: "La clasificación de arco de la ropa debe ser igual o mayor que la energía incidente: 8 cal/cm² es mayor que 6,2. La ropa de 4 cal/cm² no alcanza."
+    dificultad: 2

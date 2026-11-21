@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 340" role="img" font-family="JetBrains Mono, monospace">
+<title>Contacto directo y contacto indirecto</title>
+<defs>
+<marker id="m6l01f01-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+</marker>
+</defs>
+<text x="10" y="18" font-size="13" fill="var(--fg)" font-weight="bold">A. Contacto directo</text>
+<rect x="270" y="46" width="170" height="14" fill="var(--fault)"/>
+<text x="270" y="40" font-size="12" fill="var(--fault)">Parte activa (120 V)</text>
+<circle cx="130" cy="52" r="10" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="130" y1="62" x2="130" y2="108" stroke="var(--fg)" stroke-width="2"/>
+<line x1="130" y1="72" x2="270" y2="56" stroke="var(--fg)" stroke-width="2"/>
+<line x1="130" y1="108" x2="112" y2="140" stroke="var(--fg)" stroke-width="2"/>
+<line x1="130" y1="108" x2="148" y2="140" stroke="var(--fg)" stroke-width="2"/>
+<line x1="90" y1="142" x2="190" y2="142" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="10" y="138" font-size="12" fill="var(--muted)">Suelo</text>
+<path d="M200 64 C225 90 225 120 200 138" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#m6l01f01-fl)"/>
+<text x="232" y="112" font-size="12" fill="var(--accent)">I por el cuerpo</text>
+<text x="10" y="176" font-size="12" fill="var(--fg-2)">Tocas un conductor o borne</text>
+<text x="10" y="192" font-size="12" fill="var(--fg-2)">que normalmente tiene tensión.</text>
+<line x1="10" y1="204" x2="450" y2="204" stroke="var(--line-2)" stroke-width="2"/>
+<text x="10" y="224" font-size="13" fill="var(--fg)" font-weight="bold">B. Contacto indirecto</text>
+<rect x="290" y="236" width="150" height="62" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="365" y="270" font-size="12" fill="var(--fg)" text-anchor="middle">Carcasa</text>
+<text x="365" y="286" font-size="12" fill="var(--fault)" text-anchor="middle">energizada</text>
+<path d="M410 236 l8 -8 l8 8 l-8 8 z" fill="var(--fault)"/>
+<text x="290" y="228" font-size="12" fill="var(--fault)">Falla de aislamiento</text>
+<circle cx="150" cy="248" r="10" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="150" y1="258" x2="150" y2="300" stroke="var(--fg)" stroke-width="2"/>
+<line x1="150" y1="268" x2="290" y2="262" stroke="var(--fg)" stroke-width="2"/>
+<line x1="150" y1="300" x2="134" y2="326" stroke="var(--fg)" stroke-width="2"/>
+<line x1="150" y1="300" x2="166" y2="326" stroke="var(--fg)" stroke-width="2"/>
+<text x="10" y="318" font-size="12" fill="var(--fg-2)">Tocas una masa</text>
+<text x="10" y="334" font-size="12" fill="var(--fg-2)">que se energizó por una falla.</text>
+<path d="M230 266 C250 285 240 310 200 322" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#m6l01f01-fl)"/>
+</svg>

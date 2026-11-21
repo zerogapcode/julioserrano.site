@@ -1,7 +1,247 @@
 ---
 codigo: P05
-titulo: "Circuito ramal: interruptor sencillo, de tres vías y tomacorriente con tierra"
+titulo: "Circuito ramal: sencillo, tres vías y tomacorriente"
+descripcion: "Arma a 24 V un interruptor sencillo y dos de tres vías, y con el instructor un tomacorriente con tierra a 120 V, con prueba en frío, registro y rúbrica."
 modulo: instalaciones
-estado: borrador
-actualizado: 2026-11-18
+nivel: basico
+duracionMin: 150
+estado: generado
+actualizado: 2026-11-21
+modo: taller-supervisado
+prerrequisitos: [M2-L01, M3-L04, M3-L07, M3-L09, M6-L03, M6-L04, M6-L05]
+lecciones: [M3-L04, M3-L06, M3-L07, M3-L09, M6-L03, M6-L04, M6-L05]
+simuladores: []
+fichas: [F06, F12, F13, F18]
+seguridadCritica: true
 ---
+
+<Seguridad nivel="peligro" titulo="Tensión de red: solo con instructor">
+<Revision id="p05-r01" tipo="seguridad" severidad="alta" confianza="alta" estado="pendiente" motivo="Frontera de la práctica: lo que se arma a 24 V y lo que se energiza a 120 V solo con instructor; debe coincidir con M6-L03 y M6-L06.">
+El montaje de los interruptores y las lámparas lo haces tú a 24 V. Todo lo que se conecta o se energiza a 120 V (el tomacorriente y su ramal) lo haces solo con el instructor presente, con el circuito sin tensión mientras trabajas en él y con el procedimiento escrito.
+</Revision>
+</Seguridad>
+
+## Datos de la práctica
+
+- **Código:** P05 · **Nivel:** básico · **Duración:** 150 min · **Modo:** taller supervisado (con variante sin taller).
+- **Producto:** tablero con luz sencilla, luz de tres vías y tomacorriente con tierra, y hoja de registro firmada.
+
+## Objetivo y competencias
+
+Al terminar podrás:
+
+- Cablear un interruptor sencillo cortando la fase, nunca el neutro.
+- Cablear dos interruptores de tres vías e identificar el común y los viajeros.
+- Conectar fase, neutro y tierra en un tomacorriente (M3-L09).
+- Comprobar sin tensión que no hay corto y que cada interruptor hace lo esperado.
+
+## Requisitos previos
+
+Lecciones M2-L01, M3-L04, M3-L07, M3-L09, M6-L03, M6-L04 y M6-L05 aprobadas. Lleva impresas las fichas F06, F12 y F18.
+
+## Simúlalo primero
+
+<Herramienta tipo="calculadora" id="caida-de-tension-y-calibre">Calcula la caída de tensión de un ramal monofásico de 120 V con 15 A y 25 m de longitud, con 14 AWG de cobre, y comprueba si sube el calibre. Resultado esperado: sabrás por qué el ramal de iluminación y el de tomacorrientes no siempre usan el mismo calibre.</Herramienta>
+
+Después, recorre en papel las cuatro posiciones de los interruptores de tres vías del esquema.
+
+## Materiales, equipos y herramientas
+
+<Tabla titulo="Por pareja">
+
+| Elemento | Valor nominal | Cantidad |
+|---|---|---|
+| Transformador -T1, 120/24 V | 50 VA (2,08 A en el secundario) | 1 |
+| Fusibles -F3, -F4 y -F5 con portafusibles | 2 A, 1 A y 1 A | 3 |
+| Interruptor sencillo -S3 | Para 120 V, 15 A | 1 |
+| Interruptores de tres vías -S1 y -S2 | Para 120 V, 15 A, con COM, V1 y V2 | 2 |
+| Lámparas -H1 y -H2 | 24 V CA, 10 W (0,42 A cada una) | 2 |
+| Tomacorriente -XS1 con tierra y -Q1 | 120 V, 15 A; interruptor de 15 A, 1 polo | 1 y 1 |
+| Multímetro con puntas, probador de dos polos | CAT III 600 V o más | 1 y 1 |
+| Probador de tomacorrientes y herramienta aislada | 1000 V | 1 y 1 juego |
+
+</Tabla>
+
+<Revision id="p05-r02" tipo="fabricante" severidad="media" ref="Datos de placa de cada componente" confianza="media" estado="pendiente" motivo="Valores del banco elegidos como ejemplo; confirmar con los datos del fabricante y con el calibre que fije el instructor.">
+Valores de ejemplo coherentes: las dos lámparas suman 0,83 A, que cabe en el secundario de 2,08 A de -T1, y cada fusible de 1 A protege su vía.
+</Revision>
+
+En el ramal de 120 V, un conductor de cobre de 14 AWG se protege como máximo con <ValorTabla tabla="cen-240-4-d" fila="14 AWG" columna="maximo_a" /> A <Norma ref="CEN, Sección 240.4(D)" />, y para ese interruptor la tierra mínima es de <ValorTabla tabla="cen-250-122" fila="15" columna="cobre" /> AWG de cobre <Norma ref="CEN, Tabla 250.122" />. El instructor prepara el ramal de 120 V.
+
+## EPP requerido
+
+<Revision id="p05-r03" tipo="seguridad" severidad="alta" ref="COVENIN 2237-89; M6-L05" confianza="media" estado="pendiente" motivo="EPP mínimo; la clase de guantes y la ropa dependen del análisis de riesgo del instructor (M6-L05, M6-L06).">
+Gafas de seguridad, calzado dieléctrico o de seguridad y ropa de algodón de mangas largas, sin joyas ni relojes. Con el ramal de 120 V, los guantes dieléctricos que fije el instructor, ya inspeccionados (P20).
+</Revision>
+
+## Análisis de riesgo (ART)
+
+<Tabla titulo="ART de la práctica P05">
+
+| Peligro | Consecuencia | Control |
+|---|---|---|
+| Conectar el ramal sin comprobar el corto | Arco y disparo del interruptor | Prueba en frío completa antes de energizar |
+| Interruptor que corta el neutro | Lámpara apagada pero con fase presente | Interruptores siempre en la fase |
+| Fase y neutro invertidos en el tomacorriente | Carcasas de equipos con tensión | Probador de tomacorrientes y medición |
+| Tierra sin conectar o floja | Sin vía para la falla; choque | Continuidad medida y tornillo apretado |
+| Trabajar con el ramal energizado | Choque eléctrico | Abrir, bloquear y verificar ausencia de tensión |
+
+</Tabla>
+
+## Esquemas y lista de cables
+
+Se empieza a 24 V, como recomienda el curso. El tomacorriente se conecta aparte, con el ramal de 120 V y el instructor. Un interruptor de tres vías real tiene un común (COM) y dos viajeros (V1 y V2); en el esquema se dibuja como dos contactos que se alternan, y la lámpara -H2 enciende cuando ambos interruptores están en la misma posición.
+
+```esquema titulo="Banco a 24 V: luz sencilla y luz de tres vías" id="p05-f01"
+alimentacion: 24 V CA, T1, F3
+T1 = transformador
+F3 = fusible
+F4 = fusible
+F5 = fusible
+S3 = selector "Sencillo"
+S1 = selector "Tres vías A"
+S2 = selector "Tres vías B"
+H1 = lampara blanco "Sala"
+H2 = lampara blanco "Pasillo"
+via: F4 {1} S3[13-14] {2} H1
+via: F5 {3} ( S1[11-12] S2[11-12] | S1[13-14] S2[13-14] ) H2
+```
+
+<Figura src="./img/p05-f02.svg" alt="Dos interruptores de tres vías: la fase entra al COM de -S1, los viajeros 4 y 5 unen V1 con V1 y V2 con V2, y el COM de -S2 va a la lámpara -H2." pie="Figura 2. Cableado físico de los dos interruptores de tres vías." />
+
+<Tabla titulo="Lista de cables del banco de 24 V, borne a borne">
+
+| N.º | De | A |
+|---|---|---|
+| 1 | -F4 borne 2 | -S3 borne 1 |
+| 2 | -S3 borne 2 | -H1 borne X1 |
+| 3 | -F5 borne 2 | -S1 COM |
+| 4 | -S1 V1 | -S2 V1 |
+| 5 | -S1 V2 | -S2 V2 |
+| 6 | -S2 COM | -H2 borne X1 |
+| N | -H1 X2 y -H2 X2 | Barra N |
+
+</Tabla>
+
+<Figura src="./img/p05-f03.svg" alt="Tomacorriente -XS1: la fase 7 sale de -Q1 al tornillo de latón, el neutro 8 va de la barra N al tornillo plateado y la tierra 9 va de la barra de tierra al tornillo verde." pie="Figura 3. Ramal de 120 V del tomacorriente, que arma el instructor." />
+
+<Revision id="p05-r04" tipo="dato-local" severidad="media" ref="Ficha F06" confianza="media" estado="pendiente" motivo="Colores de conductores y tornillos del tomacorriente según la práctica habitual en Venezuela; confirmar con el CEN y con el fabricante.">
+En el tomacorriente, el tornillo de latón (dorado) recibe la fase, el plateado el neutro y el verde la tierra. Los colores de los conductores los fija el instructor según la ficha F06; lo que manda es la función, no el color.
+</Revision>
+
+<Tabla titulo="Lista de cables del ramal de 120 V (lo arma el instructor)">
+
+| N.º | De | A |
+|---|---|---|
+| 7 | -Q1 salida | -XS1 tornillo de latón |
+| 8 | Barra N | -XS1 tornillo plateado |
+| 9 | Barra de tierra | -XS1 tornillo verde |
+
+</Tabla>
+
+## Montaje paso a paso
+
+<Pasos>
+1. Con la clavija de -T1 fuera y -F3 abierto, revisa el banco y los componentes. **Verifica:** sin conductores pelados ni daños, y el portafusible -F3 abierto.
+2. Fija y rotula -F4, -F5, -S3, -S1, -S2, -H1 y -H2 como en el esquema. **Verifica:** cada designación coincide con la del esquema.
+3. Con el probador de continuidad, identifica en -S1 y -S2 el COM y los dos viajeros. **Verifica:** el COM conecta con V1 en una posición y con V2 en la otra.
+4. Tiende los conductores 1 y 2 de la luz sencilla, rotulados. **Verifica:** el interruptor -S3 queda en la fase, entre -F4 y -H1.
+5. Tiende el conductor 3 al COM de -S1, y los viajeros 4 y 5, y el 6 del COM de -S2 a -H2. **Verifica:** V1 con V1 y V2 con V2; ningún viajero llega al COM.
+6. Une -H1 X2 y -H2 X2 a la barra N y la salida de -F3 a -F4 y -F5. **Verifica:** tirando suave de cada terminal, ninguno se suelta.
+7. Pide al instructor que revise el banco. **Verifica:** firma de revisión en la hoja de registro.
+</Pasos>
+
+## Prueba en frío
+
+Con la clavija fuera y -F3 abierto, mide continuidad o resistencia.
+
+<Tabla titulo="Valores esperados sin tensión">
+
+| Medición | Condición | Esperado |
+|---|---|---|
+| Entrada de -F4 a N | -S3 abierto | OL |
+| Entrada de -F4 a N | -S3 cerrado | Valor finito de la lámpara, no cercano a 0 Ω |
+| Entrada de -F5 a N | -S1 y -S2 en la misma posición | Valor finito de la lámpara |
+| Entrada de -F5 a N | -S1 y -S2 en posiciones distintas | OL |
+| Barra de tierra a carcasa del tomacorriente | Instructor | Cercano a 0 Ω |
+| Fase a neutro y fase a tierra del ramal | Instructor, -Q1 abierto | OL en ambos |
+
+</Tabla>
+
+**Verifica:** un valor cercano a 0 Ω entre fase y neutro indica un corto: no energices.
+
+## Puesta en servicio
+
+Primero el banco a 24 V, después el ramal de 120 V, con el instructor.
+
+<Revision id="p05-r05" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6(7); M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Procedimiento de energización y de ausencia de tensión del ramal; debe coincidir con M6-L03, M6-L04 y la ficha F13. NFPA 70E es referencia internacional.">
+<Pasos>
+1. **Fase A, 24 V.** El instructor conecta la clavija y cierra -F3. **Verifica:** alrededor de 24 V en la salida de -T1.
+2. Opera -S3. **Verifica:** -H1 enciende y apaga con cada operación.
+3. Opera -S1 y -S2 en las cuatro combinaciones. **Verifica:** -H2 enciende solo con ambos en la misma posición.
+4. **Fase B, 120 V (instructor).** El instructor abre -Q1 del ramal, lo bloquea y lo rotula. **Verifica:** candado y tarjeta con su nombre.
+5. **Vivo.** Comprueba el probador en una fuente conocida de 120 V. **Verifica:** indica 120 V.
+6. **Muerto.** Mide fase a neutro, fase a tierra y neutro a tierra en el tomacorriente. **Verifica:** 0 V en las tres.
+7. **Vivo otra vez.** Vuelve a la fuente conocida. **Verifica:** indica 120 V; si no, repite todo.
+8. El instructor retira el bloqueo y energiza. Conecta el probador de tomacorrientes. **Verifica:** cerca de 120 V de fase a neutro y de fase a tierra, y casi 0 V de neutro a tierra; el probador indica conexión correcta.
+</Pasos>
+</Revision>
+
+<Revision id="p05-r06" tipo="medico" severidad="alta" ref="Ficha F15; Cruz Roja Venezolana" confianza="alta" estado="pendiente" motivo="Conducta ante un choque eléctrico, limitada a lo básico con remisión a formación certificada.">
+Si alguien sufre un choque: no lo toques mientras siga en contacto, corta la energía, llama al 911 y sigue la ficha F15. La reanimación la enseña la formación certificada.
+</Revision>
+
+## Hoja de registro
+
+<Tabla titulo="Registro de mediciones">
+
+| Punto | Esperado | Medido | ¿Cumple? |
+|---|---|---|---|
+| Entrada de -F4 a N, -S3 abierto | OL | | |
+| Entrada de -F5 a N, posiciones distintas | OL | | |
+| Salida de -T1 | Alrededor de 24 V | | |
+| -H2 con las cuatro combinaciones | Enciende en 2 de 4 | | |
+| Tomacorriente: fase a neutro | Cerca de 120 V | | |
+| Tomacorriente: neutro a tierra | Casi 0 V | | |
+
+</Tabla>
+
+## Fallas comunes y cómo encontrarlas
+
+<ErroresComunes>
+- **-H2 solo enciende con una combinación de las cuatro** → un viajero cruzado con el COM; revisa con continuidad cuál terminal es el común.
+- **-H2 no enciende nunca** → el COM de un interruptor está suelto o el conductor 3 o 6 está abierto; mide por tramos sin tensión.
+- **El probador de tomacorrientes marca fase y neutro invertidos** → intercambia los conductores 7 y 8 sin tensión y repite la prueba.
+</ErroresComunes>
+
+## Preguntas de cierre
+
+<Comprueba pregunta="¿Por qué el interruptor sencillo va en la fase y no en el neutro?">Porque con el interruptor en el neutro la lámpara apaga, pero sus bornes y el portalámparas siguen conectados a la fase y pueden dar choque al cambiar el bombillo.</Comprueba>
+
+<Comprueba pregunta="En un circuito de tres vías, ¿qué terminal de cada interruptor recibe la fase y cuál va a la lámpara?">La fase entra al COM del primer interruptor y la lámpara se alimenta desde el COM del segundo; los viajeros van de V1 a V1 y de V2 a V2.</Comprueba>
+
+<Comprueba pregunta="¿Para qué sirve el conductor de tierra del tomacorriente si el circuito funciona sin él?">Da un camino de baja resistencia a la falla para que el interruptor automático dispare y la carcasa no quede con tensión.</Comprueba>
+
+## Rúbrica
+
+<Tabla titulo="Criterios (cada uno vale 0, 1 o 2 puntos; total 18)">
+
+| Criterio | Evidencia | Máx. |
+|---|---|---|
+| Seguridad: EPP y ART | Revisados antes de empezar | 2 |
+| Prueba en frío completa | Tabla llena antes de energizar | 2 |
+| Vivo–muerto–vivo con el instructor | Los tres pasos, en orden | 2 |
+| Interruptor en la fase | -S3 y -S1 correctos | 2 |
+| Tres vías funcional | -H2 enciende en 2 de 4 combinaciones | 2 |
+| Tomacorriente conectado | Fase, neutro y tierra correctos | 2 |
+| Medición en servicio | Con el instructor | 2 |
+| Registro y orden | Hoja completa, conductores rotulados | 2 |
+| Trabajo en equipo | Papeles rotados | 2 |
+
+</Tabla>
+
+Un fallo en los criterios 1 a 3 repite la práctica, sin importar el total.
+
+## Variante sin taller
+
+Dibuja el esquema de la Figura 1 en CADe_SIMU, simula las cuatro combinaciones de los interruptores de tres vías y anota cuándo enciende la lámpara. Con la calculadora de caída de tensión, compara el ramal con 14 AWG y con 12 AWG.

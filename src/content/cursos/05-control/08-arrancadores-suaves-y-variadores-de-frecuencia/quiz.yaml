@@ -1,0 +1,95 @@
+# Autoevaluación de M5-L08 · Arrancadores suaves y variadores de frecuencia
+# 8 preguntas; p06, p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "Vas a conectar un variador nuevo. ¿A qué bornes llevas los tres conductores que vienen de -Q1?"
+    opciones:
+      - { texto: "A L1-L2-L3, con el conductor de puesta a tierra de equipos en PE.", correcta: true, retro: "Correcto: L1-L2-L3 es la entrada al rectificador. U-V-W es la salida del inversor hacia el motor." }
+      - { texto: "A U-V-W, porque son las fases de la red.", retro: "U-V-W es la salida del inversor. Si le llevas la red, el inversor se daña al energizar." }
+      - { texto: "A los bornes + y − del bus de CC.", retro: "El bus de CC es la etapa intermedia; esos bornes sirven para la resistencia de frenado u otros accesorios, nunca para la red alterna." }
+      - { texto: "Da igual: el variador detecta la secuencia y corrige.", retro: "El variador no corrige un error de conexión de potencia: entrada y salida son etapas distintas." }
+    explicacion: "La red entra por L1-L2-L3 al rectificador; el motor se conecta a U-V-W, la salida del inversor, con cable apantallado. Los dos lados llevan el conductor de puesta a tierra de equipos en PE."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Un variador tiene P07 = 10 Hz, P08 = 60 Hz y la referencia por AI1 (0-10 V). El potenciómetro entrega 6 V. ¿A qué frecuencia trabaja el motor?"
+    respuesta: { valor: 40, unidad: "Hz", tolerancia: { abs: 0.5 }, decimales: 0 }
+    verificar: { expr: "10 + (60-10)*6/10" }
+    erroresComunes:
+      - { valor: 36, tolerancia: { abs: 0.5 }, retro: "Calculaste 60 × 6/10: olvidaste que 0 V equivale a P07 = 10 Hz, no a 0 Hz." }
+      - { valor: 30, tolerancia: { abs: 0.5 }, retro: "Usaste 50 × 6/10 sin sumar la frecuencia mínima de 10 Hz." }
+      - { valor: 46, tolerancia: { abs: 0.5 }, retro: "Sumaste 10 Hz a 60 × 6/10: el tramo que se escala es de 10 a 60 Hz, es decir, 50 Hz." }
+    explicacion: "La escala va de P07 a P08: f = 10 Hz + (60 − 10) Hz × 6 V / 10 V = 10 + 30 = 40 Hz."
+    dificultad: 2
+
+  - id: p03
+    tipo: ordenar
+    enunciado: "Ordena el recorrido de la energía dentro del variador, desde la red hasta el motor."
+    elementos:
+      - "La red trifásica de 60 Hz entra por L1-L2-L3."
+      - "El rectificador de diodos la convierte en corriente continua."
+      - "Los condensadores del bus de CC guardan la energía a unos 650 a 680 V."
+      - "Los IGBT del inversor conmutan el bus por PWM."
+      - "El motor recibe por U-V-W una tensión de frecuencia y amplitud variables."
+    explicacion: "Red → rectificador → bus de CC → inversor con IGBT (PWM) → motor. Por eso el bus de CC queda cargado aunque la red se abra: está entre el rectificador y el inversor."
+    dificultad: 1
+
+  - id: p04
+    tipo: relacionar
+    enunciado: "Relaciona cada falla del variador con su causa más probable."
+    pares:
+      - { izquierda: "OC (sobrecorriente)", derecha: "Rampa de aceleración demasiado corta con carga pesada" }
+      - { izquierda: "OV (sobretensión del bus)", derecha: "Desaceleración rápida de un ventilador de gran inercia" }
+      - { izquierda: "UV (subtensión)", derecha: "Hueco de tensión o fase perdida en la red" }
+      - { izquierda: "OL (sobrecarga del motor)", derecha: "Carga mayor que la nominal sostenida, según P02" }
+    explicacion: "Acelerar rápido pide mucha corriente (OC). Frenar rápido una carga de gran inercia devuelve energía al bus y lo sube (OV). Si la red baja o falta una fase, el bus se hunde (UV). La protección térmica electrónica calcula el calentamiento con P02 y dispara por OL."
+    dificultad: 2
+
+  - id: p05
+    tipo: verdadero-falso
+    enunciado: "Si abriste -Q1 y la pantalla del variador ya se apagó, el bus de CC está descargado y puedes tocar los bornes."
+    respuesta: false
+    retroVerdadero: "Es falso: la pantalla se apaga mucho antes de que el bus se descargue. Los condensadores pueden mantener cientos de voltios durante minutos."
+    retroFalso: "Correcto: hay que esperar el tiempo del rótulo del variador y verificar la ausencia de tensión en el bus y en U-V-W."
+    explicacion: "La electrónica de control se apaga cuando el bus baja de cierto valor, pero los condensadores conservan una tensión peligrosa varios minutos. Se bloquea -Q1, se espera el tiempo indicado por el fabricante y se verifica con un instrumento adecuado, solo personal calificado con EPP y procedimiento."
+    dificultad: 1
+
+  - id: p06
+    tipo: numerica
+    repasoDe: M4-L03
+    enunciado: "Un motor de 4 polos a 60 Hz tiene en la placa 1765 rpm. ¿Cuál es su deslizamiento a plena carga, en %?"
+    respuesta: { valor: 1.9, unidad: "%", tolerancia: { abs: 0.06 }, decimales: 1 }
+    verificar: { expr: "(1800-1765)/1800*100" }
+    erroresComunes:
+      - { valor: 35, tolerancia: { abs: 0.5 }, retro: "35 rpm es la diferencia de velocidades; el deslizamiento se expresa como fracción de la velocidad sincrónica." }
+      - { valor: 98.1, tolerancia: { abs: 0.2 }, retro: "Calculaste 1765/1800: esa es la velocidad relativa del rotor. El deslizamiento es lo que le falta para llegar a la sincrónica." }
+    explicacion: "n_s = 120 × 60 / 4 = 1800 rpm; s = (1800 − 1765) / 1800 = 0,0194, es decir, 1,9 %."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M5-L04
+    enunciado: "Un variador se manda por bornes con un selector -S1 en DI1, que se queda en «Marcha». Se va la luz y vuelve. ¿Qué pasa?"
+    opciones:
+      - { texto: "El motor puede arrancar solo: es un mando de dos hilos.", correcta: true, retro: "Correcto: el selector sigue cerrado y DI1 recibe la orden en cuanto el variador se energiza, si el parámetro de arranque lo permite." }
+      - { texto: "El motor queda parado hasta pulsar «Marcha», como en el mando de tres hilos.", retro: "Eso pasa con pulsadores momentáneos y retención. Un selector se queda en su posición: es mando de dos hilos." }
+      - { texto: "El variador siempre queda en falla y no puede arrancar.", retro: "Después de un corte el variador puede indicar UV, pero muchos rearman solos o quedan listos; con DI1 cerrado pueden arrancar." }
+      - { texto: "Arranca directo a 60 Hz, sin rampa.", retro: "Si arranca, lo hace con su rampa de aceleración: el variador no conecta el motor de golpe." }
+    explicacion: "Igual que con un contactor (M5-L04), un contacto mantenido es mando de dos hilos: el motor puede arrancar solo al volver la tensión. Donde haya personas en la máquina se usa mando por pulsos o se programa que el variador exija una nueva orden tras el corte, según el fabricante."
+    dificultad: 2
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M5-L06
+    enunciado: "Con un arranque estrella–triángulo, ¿cuánto vale la corriente de línea en estrella comparada con la del arranque directo?"
+    opciones:
+      - { texto: "Cerca de un tercio.", correcta: true, retro: "Correcto: cada devanado recibe la tensión dividida entre √3 y la corriente de línea queda en un tercio." }
+      - { texto: "Cerca de la mitad.", retro: "La mitad sería con media tensión en un arrancador suave. En estrella la tensión de cada devanado baja a 1/√3 y la corriente de línea a 1/3." }
+      - { texto: "1/√3, cerca de 58 %.", retro: "1/√3 es la reducción de la tensión de cada devanado; la corriente de línea baja más, a un tercio." }
+      - { texto: "Igual: solo cambia el par.", retro: "Corriente y par bajan juntos a un tercio en estrella." }
+    explicacion: "En estrella, cada devanado recibe V/√3: su corriente baja a 1/√3 y, como además la corriente de línea ya no es √3 veces la de fase, la corriente de línea queda en (1/√3)² = 1/3 de la del arranque directo. El par también baja a un tercio."
+    dificultad: 2

@@ -1,0 +1,393 @@
+---
+/**
+ * C04 · Conversor de unidades. Sin props.
+ * Lógica pura: src/lib/calc/conversor-de-unidades.ts. Elemento: ./calc-conversor.ts.
+ * Las tablas normativas se importan AQUÍ (en el servidor) desde src/data/tablas/*.json; al navegador
+ * solo viajan los datos reducidos (data-datos). Las tablas de referencia se pintan en el servidor.
+ * Cada panel arranca con su ejemplo (10 HP; 12 AWG; 75 °C; 100 m; 4 polos a 1750 rpm; EMT 3/4).
+ * Todo el contenido dinámico se escribe dentro de .c04 (estilos :global con ámbito en ese nodo).
+ */
+import tabla8 from '../../../data/tablas/cen-cap9-tabla-8.json';
+import tablaEmt from '../../../data/tablas/cen-cap9-tabla-4-emt.json';
+import tablaRmc from '../../../data/tablas/cen-cap9-tabla-4-rmc.json';
+import tablaPvc40 from '../../../data/tablas/cen-cap9-tabla-4-pvc40.json';
+import { formatearNumero } from '../../../lib/markdown/numeros.ts';
+import {
+  CORTO_TUBO,
+  EJEMPLOS,
+  NOMBRE_TUBO,
+  TIPOS_TUBO,
+  calibresDesdeTabla,
+  tubosDesdeTabla,
+  type DatosConversor,
+  type Modo,
+} from '../../../lib/calc/conversor-de-unidades.ts';
+
+const id = 'c04';
+const datos: DatosConversor = {
+  calibres: calibresDesdeTabla(tabla8),
+  tubos: {
+    emt: tubosDesdeTabla(tablaEmt, 'emt'),
+    rmc: tubosDesdeTabla(tablaRmc, 'rmc'),
+    pvc40: tubosDesdeTabla(tablaPvc40, 'pvc40'),
+  },
+};
+const ej = EJEMPLOS;
+const modos: Array<{ modo: Modo; etiqueta: string }> = [
+  { modo: 'potencia', etiqueta: 'Potencia' },
+  { modo: 'calibre', etiqueta: 'Calibres' },
+  { modo: 'temperatura', etiqueta: 'Temperatura' },
+  { modo: 'longitud', etiqueta: 'Longitud' },
+  { modo: 'velocidad', etiqueta: 'Velocidad de motor' },
+  { modo: 'tuberia', etiqueta: 'Tubería' },
+];
+const polos = ['2', '4', '6', '8', '10', '12'];
+const num = (x: number): string => formatearNumero(x);
+const nb = (s: string): string => s.replace(/ /g, ' ');
+---
+<calc-conversor-unidades class="c04" data-datos={JSON.stringify(datos)}>
+  <form class="c04-form" novalidate aria-describedby={`${id}-intro`}>
+    <p class="c04-intro" id={`${id}-intro`}>
+      Elige qué quieres convertir y escribe el dato con coma o punto decimal. El resultado se actualiza mientras escribes.
+    </p>
+
+    <fieldset class="c04-grupo">
+      <legend>¿Qué quieres convertir?</legend>
+      <div class="c04-opciones">
+        {modos.map((m, i) => (
+          <label class="c04-op"><input type="radio" name="modo" value={m.modo} checked={i === 0} /> {m.etiqueta}</label>
+        ))}
+      </div>
+    </fieldset>
+
+    {/* ------------------------------------------------------------ potencia */}
+    <div class="c04-panel" data-panel="potencia">
+      <div class="c04-campo">
+        <label for={`${id}-pot-valor`}>Potencia</label>
+        <span class="c04-entrada">
+          <input id={`${id}-pot-valor`} name="pot-valor" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.potencia['pot-valor']} aria-describedby={`${id}-pot-valor-a ${id}-pot-valor-e`} />
+          <label class="visually-hidden" for={`${id}-pot-unidad`}>Unidad de la potencia</label>
+          <select id={`${id}-pot-unidad`} name="pot-unidad">
+            <option value="HP" selected>HP</option>
+            <option value="kW">kW</option>
+            <option value="CV">CV</option>
+            <option value="W">W</option>
+          </select>
+        </span>
+        <p class="c04-ayuda" id={`${id}-pot-valor-a`}>HP = caballo de fuerza; CV = caballo de vapor. También puedes escribir la unidad: «7,5 kW».</p>
+        <p class="c04-error" id={`${id}-pot-valor-e`} data-error="pot-valor"></p>
+      </div>
+    </div>
+
+    {/* ------------------------------------------------------------ calibres */}
+    <div class="c04-panel" data-panel="calibre" hidden>
+      <fieldset class="c04-grupo">
+        <legend>Dato que tienes</legend>
+        <div class="c04-opciones">
+          <label class="c04-op"><input type="radio" name="cal-sentido" value="awg" checked /> Calibre AWG o kcmil</label>
+          <label class="c04-op"><input type="radio" name="cal-sentido" value="mm2" /> Sección en mm²</label>
+        </div>
+      </fieldset>
+      <div class="c04-campo" data-sentido="awg">
+        <label for={`${id}-cal-calibre`}>Calibre</label>
+        <span class="c04-entrada">
+          <select id={`${id}-cal-calibre`} name="cal-calibre" class="c04-ancho" aria-describedby={`${id}-cal-calibre-e`}>
+            {datos.calibres.calibres.map((c) => (
+              <option value={c.calibre} selected={c.calibre === ej.calibre['cal-calibre']}>{c.etiqueta}</option>
+            ))}
+          </select>
+        </span>
+        <p class="c04-error" id={`${id}-cal-calibre-e`} data-error="cal-calibre"></p>
+      </div>
+      <div class="c04-campo" data-sentido="mm2" hidden>
+        <label for={`${id}-cal-mm2`}>Sección del conductor</label>
+        <span class="c04-entrada">
+          <input id={`${id}-cal-mm2`} name="cal-mm2" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.calibre['cal-mm2']} aria-describedby={`${id}-cal-mm2-a ${id}-cal-mm2-e`} />
+          <span class="c04-u" aria-hidden="true">mm²</span>
+        </span>
+        <p class="c04-ayuda" id={`${id}-cal-mm2-a`}>Por ejemplo, la de un cable métrico: 4; 6; 10.</p>
+        <p class="c04-error" id={`${id}-cal-mm2-e`} data-error="cal-mm2"></p>
+      </div>
+    </div>
+
+    {/* ------------------------------------------------------------ temperatura */}
+    <div class="c04-panel" data-panel="temperatura" hidden>
+      <div class="c04-campo">
+        <label for={`${id}-tem-valor`}>Temperatura</label>
+        <span class="c04-entrada">
+          <input id={`${id}-tem-valor`} name="tem-valor" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.temperatura['tem-valor']} aria-describedby={`${id}-tem-valor-a ${id}-tem-valor-e`} />
+          <label class="visually-hidden" for={`${id}-tem-unidad`}>Unidad de la temperatura</label>
+          <select id={`${id}-tem-unidad`} name="tem-unidad">
+            <option value="C" selected>°C</option>
+            <option value="F">°F</option>
+            <option value="K">K</option>
+          </select>
+        </span>
+        <p class="c04-ayuda" id={`${id}-tem-valor-a`}>Puede ser negativa: «-40».</p>
+        <p class="c04-error" id={`${id}-tem-valor-e`} data-error="tem-valor"></p>
+      </div>
+    </div>
+
+    {/* ------------------------------------------------------------ longitud */}
+    <div class="c04-panel" data-panel="longitud" hidden>
+      <div class="c04-campo">
+        <label for={`${id}-lon-valor`}>Longitud</label>
+        <span class="c04-entrada">
+          <input id={`${id}-lon-valor`} name="lon-valor" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.longitud['lon-valor']} aria-describedby={`${id}-lon-valor-a ${id}-lon-valor-e`} />
+          <label class="visually-hidden" for={`${id}-lon-unidad`}>Unidad de la longitud</label>
+          <select id={`${id}-lon-unidad`} name="lon-unidad">
+            <option value="m" selected>m</option>
+            <option value="ft">ft</option>
+            <option value="mm">mm</option>
+            <option value="in">pulg</option>
+          </select>
+        </span>
+        <p class="c04-ayuda" id={`${id}-lon-valor-a`}>ft = pies; pulg = pulgadas. También puedes escribir la unidad: «500 ft», «0,75 pulg».</p>
+        <p class="c04-error" id={`${id}-lon-valor-e`} data-error="lon-valor"></p>
+      </div>
+    </div>
+
+    {/* ------------------------------------------------------------ velocidad */}
+    <div class="c04-panel" data-panel="velocidad" hidden>
+      <div class="c04-campos">
+        <div class="c04-campo">
+          <label for={`${id}-vel-f`}>Frecuencia <i>f</i></label>
+          <span class="c04-entrada">
+            <input id={`${id}-vel-f`} name="vel-f" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.velocidad['vel-f']} aria-describedby={`${id}-vel-f-a ${id}-vel-f-e`} />
+            <span class="c04-u" aria-hidden="true">Hz</span>
+          </span>
+          <p class="c04-ayuda" id={`${id}-vel-f-a`}>60 Hz en Venezuela.</p>
+          <p class="c04-error" id={`${id}-vel-f-e`} data-error="vel-f"></p>
+        </div>
+        <div class="c04-campo">
+          <label for={`${id}-vel-polos`}>Número de polos <i>P</i></label>
+          <span class="c04-entrada">
+            <select id={`${id}-vel-polos`} name="vel-polos" class="c04-ancho" aria-describedby={`${id}-vel-polos-a ${id}-vel-polos-e`}>
+              <option value="">Deducirlo de n</option>
+              {polos.map((p) => <option value={p} selected={p === ej.velocidad['vel-polos']}>{p} polos</option>)}
+            </select>
+          </span>
+          <p class="c04-ayuda" id={`${id}-vel-polos-a`}>Polos, no pares de polos.</p>
+          <p class="c04-error" id={`${id}-vel-polos-e`} data-error="vel-polos"></p>
+        </div>
+        <div class="c04-campo">
+          <label for={`${id}-vel-n`}>Velocidad de placa <i>n</i></label>
+          <span class="c04-entrada">
+            <input id={`${id}-vel-n`} name="vel-n" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.velocidad['vel-n']} aria-describedby={`${id}-vel-n-a ${id}-vel-n-e`} />
+            <span class="c04-u" aria-hidden="true">rpm</span>
+          </span>
+          <p class="c04-ayuda" id={`${id}-vel-n-a`}>Opcional si eliges los polos; hace falta para el deslizamiento.</p>
+          <p class="c04-error" id={`${id}-vel-n-e`} data-error="vel-n"></p>
+        </div>
+      </div>
+    </div>
+
+    {/* ------------------------------------------------------------ tubería */}
+    <div class="c04-panel" data-panel="tuberia" hidden>
+      <div class="c04-campos">
+        <div class="c04-campo">
+          <label for={`${id}-tub-tipo`}>Tipo de tubo</label>
+          <span class="c04-entrada">
+            <select id={`${id}-tub-tipo`} name="tub-tipo" class="c04-ancho">
+              {TIPOS_TUBO.map((t) => <option value={t} selected={t === ej.tuberia['tub-tipo']}>{CORTO_TUBO[t]}</option>)}
+            </select>
+          </span>
+        </div>
+        <div class="c04-campo">
+          <label for={`${id}-tub-tamano`}>Tamaño</label>
+          <span class="c04-entrada">
+            <input id={`${id}-tub-tamano`} name="tub-tamano" type="text" autocomplete="off" spellcheck="false" value={ej.tuberia['tub-tamano']} aria-describedby={`${id}-tub-tamano-a ${id}-tub-tamano-e`} />
+          </span>
+          <p class="c04-ayuda" id={`${id}-tub-tamano-a`}>Tamaño comercial (3/4, 1 1/4, 1,5) o designación métrica (21, 35).</p>
+          <p class="c04-error" id={`${id}-tub-tamano-e`} data-error="tub-tamano"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="c04-acciones">
+      <button type="submit" class="btn btn-primary">Calcular</button>
+      <button type="button" class="btn" data-accion="ejemplo">Ejemplo</button>
+      <button type="button" class="btn" data-accion="limpiar">Limpiar</button>
+    </div>
+  </form>
+
+  <output class="c04-resumen" id={`${id}-resumen`} aria-live="polite" aria-atomic="true">
+    Necesitas JavaScript activo para usar esta calculadora.
+  </output>
+
+  <div class="c04-res" data-res hidden>
+    <div class="c04-cifras" data-cifras></div>
+    <p class="c04-nota-rev" data-nota-rev hidden>
+      Los valores marcados «En revisión técnica» vienen de una tabla del CEN transcrita que aún no se ha cotejado con la
+      norma impresa.
+    </p>
+    <ul class="c04-avisos" data-avisos hidden></ul>
+    <details class="c04-pasos">
+      <summary>Cómo se calculó</summary>
+      <ol data-pasos></ol>
+    </details>
+  </div>
+
+  {/* Tablas de referencia (se muestra la del modo elegido; se resaltan las filas del resultado) */}
+  <details class="c04-ref" data-ref="calibre" hidden>
+    <summary>Ver la tabla de calibres</summary>
+    <div class="c04-tabla" role="region" tabindex="0" aria-labelledby={`${id}-cap-cal`}>
+      <table>
+        <caption id={`${id}-cap-cal`}>CEN, {datos.calibres.seccion}{!datos.calibres.verificado && <span class="c04-rev">En revisión técnica</span>}</caption>
+        <thead>
+          <tr><th scope="col">Calibre</th><th scope="col">Sección (mm²)</th><th scope="col">Circular mils</th></tr>
+        </thead>
+        <tbody>
+          {datos.calibres.calibres.map((c) => (
+            <tr data-fila={c.calibre}>
+              <th scope="row">{c.etiqueta}</th>
+              <td>{num(c.mm2)}</td>
+              <td>{c.kcmil ? <span title="calibre × 1000">{num(c.cmil)}</span> : num(c.cmil)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="c04-ayuda">En los calibres en kcmil, los circular mils son el calibre × 1000 (la tabla deja esa celda vacía). Los renglones resaltados son los de tu resultado.</p>
+  </details>
+  <details class="c04-ref" data-ref="tuberia" hidden>
+    <summary>Ver la tabla de tamaños</summary>
+    {TIPOS_TUBO.map((t) => {
+      const d = datos.tubos[t];
+      return (
+        <div data-tubo={t} hidden={t !== ej.tuberia['tub-tipo']}>
+          <div class="c04-tabla" role="region" tabindex="0" aria-labelledby={`${id}-cap-${t}`}>
+            <table>
+              <caption id={`${id}-cap-${t}`}>{CORTO_TUBO[t]}: CEN, {d.seccion}{!d.verificado && <span class="c04-rev">En revisión técnica</span>}</caption>
+              <thead>
+                <tr><th scope="col">Comercial</th><th scope="col">Métrica</th><th scope="col">Ø interno (mm)</th><th scope="col">Área (mm²)</th></tr>
+              </thead>
+              <tbody>
+                {d.tubos.map((x) => (
+                  <tr data-fila={x.comercial}>
+                    <th scope="row">{nb(x.comercial)}</th>
+                    <td>{x.metrico}</td>
+                    <td>{num(x.diametroMm)}</td>
+                    <td>{num(x.areaMm2)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="c04-ayuda">Dimensiones de {NOMBRE_TUBO[t]}. Área interna total (100 %).</p>
+        </div>
+      );
+    })}
+  </details>
+</calc-conversor-unidades>
+
+<script>
+  import { definirConversor } from './calc-conversor.ts';
+  definirConversor();
+</script>
+
+<style>
+  .c04 { display: block; background: var(--panel); border: 1px solid var(--line-2); padding: 20px; }
+  .c04-form { display: grid; gap: 18px; }
+  .c04-form > *, .c04-res > *, .c04-panel > * { min-width: 0; }
+  .c04-intro { margin: 0; font-size: 16px; color: var(--muted); }
+  .c04-panel { display: grid; gap: 16px; }
+  .c04-grupo { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .c04-grupo legend, .c04-campo > label {
+    padding: 0; margin-bottom: 6px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--fg-2);
+  }
+  .c04-campo > label i { text-transform: none; }
+  .c04-opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .c04-op {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+    border: 1px solid var(--line-3); background: var(--card); font-size: 16px; cursor: pointer;
+  }
+  .c04-op:has(:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .c04-op:has(:focus-visible) { outline: var(--focus); outline-offset: 2px; }
+  .c04-op input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+  .c04-op input:focus-visible { outline: none; }
+  .c04-campos { display: grid; gap: 14px 18px; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  .c04-campo { display: flex; flex-direction: column; min-width: 0; max-width: 34rem; }
+  .c04-campo > label { display: block; }
+  .c04-entrada { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .c04-entrada input, .c04-entrada select {
+    height: 46px; border-radius: 0; background: var(--input); border: 1px solid var(--field-border); color: var(--fg);
+    font-family: var(--mono); font-size: 17px;
+  }
+  .c04-entrada input { flex: 1 1 8rem; min-width: 0; width: 100%; padding: 0 12px; }
+  .c04-entrada select { flex: 0 0 auto; min-width: 5.5em; padding: 0 8px; font-size: 16px; }
+  .c04-entrada select.c04-ancho { flex: 1 1 auto; width: 100%; }
+  .c04-entrada input:focus-visible, .c04-entrada select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .c04-entrada [aria-invalid="true"] { border-color: var(--fault); }
+  .c04-u { flex: 0 0 3.2em; font-family: var(--mono); font-size: 15px; color: var(--fg-2); }
+  .c04-ayuda { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted-2); }
+  .c04-error { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--fault); }
+  .c04-error:empty { display: none; }
+  .c04-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+  .c04-acciones .btn { min-height: 44px; font-size: 16px; padding: 0 18px; }
+
+  .c04-rev, .c04 :global(.c04-rev) {
+    display: inline-block; margin: 0 0 0 .5em; padding: 0 .45em; border: 1px dashed var(--accent);
+    color: var(--accent); font-family: var(--mono); font-size: 11px; font-weight: 500; line-height: 20px;
+    letter-spacing: .04em; text-transform: uppercase; vertical-align: .15em; white-space: nowrap;
+  }
+
+  .c04-ref, .c04-pasos { border: 1px solid var(--line-2); background: var(--card); padding: 0 14px; min-width: 0; }
+  .c04-ref { margin-top: 16px; }
+  .c04-ref[open], .c04-pasos[open] { padding-bottom: 12px; }
+  .c04-ref > summary, .c04-pasos > summary {
+    min-height: 44px; display: flex; align-items: center; cursor: pointer;
+    font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .c04-ref > summary:focus-visible, .c04-pasos > summary:focus-visible { outline: var(--focus); outline-offset: 2px; }
+  .c04-tabla { overflow-x: auto; min-width: 0; }
+  .c04-tabla:focus-visible { outline: var(--focus); outline-offset: 2px; }
+  .c04-tabla table { width: 100%; max-width: 40rem; border-collapse: collapse; font-size: 15px; }
+  .c04-tabla caption {
+    text-align: left; padding-bottom: 8px; font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--accent);
+  }
+  .c04-tabla th, .c04-tabla td { padding: 6px 10px; border-bottom: 1px solid var(--line-2); text-align: right; white-space: nowrap; }
+  .c04-tabla thead th { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--fg-2); }
+  .c04-tabla th:first-child { text-align: left; }
+  .c04-tabla tbody th { font-weight: 500; color: var(--fg-2); font-family: var(--mono); }
+  .c04-tabla td { font-family: var(--mono); }
+  .c04-tabla tr.sel th, .c04-tabla tr.sel td { background: var(--accent-soft); color: var(--fg); }
+  .c04-tabla tr.sel th:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+
+  .c04-resumen {
+    display: block; margin: 20px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent);
+    background: var(--card); font-size: 17px; line-height: 1.5;
+  }
+  .c04-resumen[data-estado="incompleto"] { border-left-color: var(--line-3); color: var(--fg-2); }
+  .c04-resumen[data-estado="error"] { border-left-color: var(--fault); }
+  .c04-res { display: grid; gap: 16px; margin-top: 18px; min-width: 0; }
+
+  .c04-cifras { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); }
+  .c04-cifras :global(.c04-cifra) { margin: 0; padding: 12px 14px; background: var(--card); border: 1px solid var(--line-2); min-width: 0; }
+  .c04-cifras :global(.c04-cifra.principal) { border-color: var(--accent); }
+  .c04-cifras :global(dt) { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); }
+  .c04-cifras :global(.sim) { text-transform: none; font-style: italic; letter-spacing: 0; font-size: 13px; color: var(--fg); }
+  .c04-cifras :global(dd) { margin: 0; }
+  .c04-cifras :global(.valor) { font-family: var(--mono); font-size: 22px; line-height: 1.3; color: var(--fg); overflow-wrap: anywhere; }
+  .c04-cifras :global(.principal .valor) { color: var(--accent); }
+  .c04-cifras :global(.detalle) { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+  .c04-nota-rev { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .c04-avisos { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .c04-avisos :global(li) { padding: 8px 12px; border-left: 3px solid var(--fault); background: var(--card); font-size: 15px; line-height: 1.5; }
+  .c04-avisos :global(li)::before { content: 'Ojo: '; font-weight: 600; color: var(--fault); }
+
+  .c04-pasos ol { margin: 4px 0 0; padding-left: 1.5em; display: grid; gap: 12px; }
+  .c04-pasos :global(li) { font-size: 16px; line-height: 1.55; }
+  .c04-pasos :global(li)::marker { font-family: var(--mono); color: var(--accent); }
+  .c04-pasos :global(.tit) { display: block; font-weight: 600; color: var(--fg); }
+  .c04-pasos :global(.f) { display: block; font-family: var(--mono); font-size: 14.5px; color: var(--fg-2); overflow-wrap: anywhere; }
+  .c04-pasos :global(.n) { display: block; font-size: 14.5px; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .c04 { padding: 14px; }
+    .c04-tabla th, .c04-tabla td { padding: 6px 5px; font-size: 14px; }
+    .c04-tabla thead th { font-size: 11px; letter-spacing: .02em; }
+  }
+</style>

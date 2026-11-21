@@ -1,6 +1,197 @@
 ---
 codigo: M6-L03
 titulo: "Trabajo sin tensión: las cinco reglas de oro"
-estado: borrador
-actualizado: 2026-11-18
+descripcion: "La secuencia que deja un circuito sin tensión y seguro para trabajar: abrir todas las fuentes, bloquear, verificar con el probador, poner a tierra y proteger lo cercano."
+nivel: intermedio
+duracionMin: 40
+lecturaMin: 14
+objetivos:
+  - "Aplicar en orden las cinco reglas de oro para establecer una condición de trabajo eléctricamente segura."
+  - "Identificar en un diagrama unifilar todas las fuentes y puntos que hay que abrir, incluidas las realimentaciones."
+  - "Verificar la ausencia de tensión con un probador adecuado, comprobándolo antes y después."
+  - "Calcular la energía almacenada en el bus de un variador y explicar por qué no basta con esperar."
+  - "Explicar cuándo y cómo se coloca una puesta a tierra temporal."
+terminosClave:
+  - { slug: cinco-reglas-de-oro, definicion: "Secuencia fija para trabajar sin tensión: desconectar, bloquear, verificar la ausencia de tensión, poner a tierra y en cortocircuito, y proteger lo cercano." }
+  - { slug: condicion-de-trabajo-electricamente-segura, definicion: "Estado en el que el equipo se desconectó de toda fuente, se bloqueó, se verificó sin tensión y se descargó o puso a tierra lo necesario." }
+  - { slug: verificacion-de-ausencia-de-tension, definicion: "Prueba, con un instrumento adecuado comprobado antes y después, de que cada conductor del punto de trabajo no tiene tensión." }
+  - { slug: energia-almacenada, definicion: "Energía que queda en un equipo aunque esté desconectado: capacitores, resortes, masas en giro, presión o altura." }
+  - { slug: puesta-a-tierra-temporal, definicion: "Conexión provisional de los conductores a tierra y entre sí, que protege si se energizan por error o por tensión inducida." }
+  - { slug: trabajo-en-tension, definicion: "Trabajo sobre partes energizadas; es la excepción, exige permiso y análisis de riesgo, y nunca es la forma normal de trabajar." }
+prerrequisitos: [M2-L01, M2-L02, M6-L01, M6-L02]
+repasoDe: [M2-L01, M2-L02, M6-L01]
+herramientas:
+  - { tipo: simulador, id: diagnostico, retos: [r2] }
+practicas: []
+fichas: [F13]
+normas: ["NFPA 70E-2024, 120.6", "OSHA 29 CFR 1910.333(b)", "EN 50110-1", "IEC 61243-3", "IEC 61230"]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-21
 ---
+
+## ¿Por qué importa?
+
+Un viernes, en una planta de alimentos de Anzoátegui, un electricista abre el interruptor principal para cambiar un contactor del centro de control de motores. Cree que ya no hay tensión. Minutos después falla la red, arranca el grupo electrógeno y la transferencia vuelve a energizar la barra con su mano adentro. No fue mala suerte: fue una fuente que nadie identificó. Esta lección enseña la secuencia que lo evita.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿Por qué no basta ver el motor parado para decir que no hay tensión?">Un polo del contactor puede quedar pegado, puede haber otra fuente o una energización inversa, y un elemento abierto tiene toda la tensión entre sus bornes. Solo la prueba vivo–muerto–vivo (M2-L01) lo demuestra.</Comprueba>
+
+<Comprueba pregunta="¿Qué diferencia hay entre un contacto directo y uno indirecto?">En el directo tocas una parte activa, normalmente energizada. En el indirecto tocas una masa metálica que quedó con tensión por una falla de aislamiento (M6-L01).</Comprueba>
+
+## Las cinco reglas de oro
+
+El trabajo en tensión es la excepción: exige un permiso, un análisis de riesgo y equipo de protección personal (M6-L06). La forma normal de trabajar es sin tensión, y eso se consigue con una secuencia fija. En la industria se enseña como las cinco reglas de oro, de origen europeo. <Revision id="m6-l03-r01" tipo="normativa" severidad="alta" ref="NFPA 70E-2024, 120.6; EN 50110-1" confianza="media" estado="pendiente" motivo="La NFPA 70E llama «condición de trabajo eléctricamente segura» a este proceso; en la edición 2024 se ubica en 120.6 (cotejar con la edición 2027). Las cinco reglas son la formulación de EN 50110-1; confirmar redacción y numeración.">La NFPA 70E, referencia internacional usada en la industria venezolana, describe el mismo proceso como establecer una condición de trabajo eléctricamente segura <Norma ref="NFPA 70E-2024, 120.6" />.</Revision>
+
+<Revision id="m6-l03-r02" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6; EN 50110-1" confianza="alta" estado="pendiente" motivo="Procedimiento de trabajo sin tensión; debe coincidir con M2-L01, M6-L04 y la ficha F13. Revisar el orden y el alcance de cada regla.">
+<Pasos>
+1. **Desconecta.** Abre todas las fuentes de tensión que llegan al punto de trabajo, no solo la más evidente.
+2. **Bloquea y etiqueta.** Pon un candado y una tarjeta en cada punto abierto para que nadie lo cierre (M6-L04).
+3. **Verifica la ausencia de tensión** en el punto de trabajo con un probador adecuado, con la prueba vivo–muerto–vivo.
+4. **Pon a tierra y en cortocircuito** los conductores, donde corresponda, para protegerte si se energizan.
+5. **Protege lo cercano.** Delimita el área y cubre o separa las partes que sigan con tensión.
+</Pasos>
+</Revision>
+
+<Figura src="./img/m6-l03-f01.svg" alt="Las cinco reglas de oro en orden, cada una con su ícono: seccionador abierto para desconectar, candado para bloquear y etiquetar, probador con 0 V para verificar, símbolo de tierra para poner a tierra y en cortocircuito, y una barrera para proteger lo cercano." pie="Las cinco reglas de oro. El orden no se cambia." />
+
+El orden importa. Hasta terminar la regla 3, trata todo como energizado. La regla 4 va después de verificar: si pones un cable de tierra sobre un conductor que sí tiene tensión, creas un cortocircuito con arco. La regla 5 protege de lo que no pudiste desconectar, como las barras vecinas de un tablero.
+
+Al desconectar, interrumpe primero la carga con el mando normal (el arrancador o el contactor) y después abre el seccionador. Un seccionador no siempre está hecho para cortar corriente de carga, y abrirlo con carga puede producir un arco. <Revision id="m6-l03-r03" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6" confianza="media" estado="pendiente" motivo="Práctica de maniobra de desconexión; los detalles (EPP al operar, puerta cerrada, indicación de posición) dependen del equipo y del procedimiento de la empresa.">Mira que cada polo quede realmente abierto, por una ventana de inspección o por un indicador de posición fiable, y opera el equipo con el EPP que fije tu procedimiento.</Revision>
+
+<Comprueba pregunta="¿Por qué la puesta a tierra va después de verificar y no antes?">Si algún conductor tuviera tensión, el cable de tierra lo pondría en cortocircuito y habría un arco. Ya verificada la ausencia de tensión, la tierra solo protege contra una energización accidental.</Comprueba>
+
+## Todas las fuentes: abre cada punto
+
+Un tablero casi nunca tiene una sola fuente. Antes de tocar nada, haz una lista con ayuda del diagrama unifilar y de las etiquetas en campo. Busca:
+
+- la red pública y el grupo electrógeno, unidos por una transferencia;
+- transformadores, que funcionan en los dos sentidos: 120 V aplicados en el secundario salen elevados en el primario;
+- circuitos de mando alimentados desde otro tablero o desde un controlador;
+- baterías, sistemas de alimentación ininterrumpida y paneles solares con su inversor;
+- bancos de capacitores y motores grandes que siguen girando.
+
+<Figura src="./img/m6-l03-f02.svg" alt="Diagrama unifilar con la red pública y el grupo electrógeno que entran a una transferencia y a una barra de 480 V. De la barra salen el alimentador -Q1 hacia el contactor -K1 y el motor -M1, un banco de capacitores y los fusibles del transformador de mando -T1, que alimenta la bobina de -K1. Cinco puntos numerados: interruptor de la red, interruptor del grupo, -Q1, fusibles de -T1 y capacitores a descargar." pie="Puntos de apertura en una planta con red y grupo electrógeno. Abrir solo -Q1 deja con tensión el mando." />
+
+Fíjate en el caso de la figura. Si abres solo -Q1, el motor queda sin tensión, pero los fusibles de -T1 siguen conectados a la barra: la bobina de -K1 y los contactos auxiliares conservan 120 V. Para trabajar en el arrancador, abre ③ y ④. Para trabajar en la barra o en la transferencia, abre ① y ②, y además el arranque del grupo: selector en «Fuera», con la batería de arranque desconectada y bloqueado.
+
+<Revision id="m6-l03-r04" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6" confianza="media" estado="pendiente" motivo="Alcance de la identificación de fuentes y de las realimentaciones; los puntos concretos dependen de cada instalación y de su procedimiento escrito.">Un grupo electrógeno con arranque automático es una fuente que aparece sola. Una planta portátil conectada a un tomacorriente sin transferencia energiza hacia la red: puede dejar con tensión una línea que la distribuidora dio por muerta.</Revision>
+
+<Comprueba pregunta="Abres -Q1 y la bobina de -K1 sigue con 120 V. ¿Qué puede estar pasando?">El mando tiene otra fuente: un transformador conectado antes de -Q1, otro tablero o un controlador. Hay que identificarla y abrirla también, o no hay condición segura.</Comprueba>
+
+## Verificar la ausencia de tensión
+
+La verificación es la regla 3 y es la que demuestra que las anteriores funcionaron. Se hace en el punto de trabajo, del lado de la carga del equipo que abriste. Usa un probador de tensión de dos polos con la categoría y la tensión del punto (M2-L01). El detector sin contacto no sirve para declarar un circuito sin tensión, y el multímetro puede engañarte: en V CC, en Ω o con las puntas mal puestas marca 0 V, y su alta impedancia da tensiones fantasma (M2-L02).
+
+<Revision id="m6-l03-r05" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6; IEC 61243-3" confianza="alta" estado="pendiente" motivo="Procedimiento de verificación; debe coincidir con m2-l01-r07. La numeración 120.6 es de la edición 2024 (cotejar con 2027).">
+<Pasos>
+1. **Vivo.** Comprueba el probador en una fuente conocida con tensión parecida. Debe indicarla.
+2. **Muerto.** Mide entre cada par de fases, entre cada fase y el neutro, si existe, y entre cada conductor y tierra. Todo debe dar 0 V.
+3. **Vivo otra vez.** Vuelve a la fuente conocida. Si el probador no indica, la prueba no vale: repáralo o cámbialo y repite todo.
+</Pasos>
+</Revision>
+
+<Figura src="./img/m6-l03-f03.svg" alt="Diagrama de decisión de la verificación: tras abrir y bloquear, se prueba el probador en una fuente conocida; si no indica, se cambia. Se miden todas las combinaciones; si alguna no da 0 V, hay tensión y se busca la fuente. Se vuelve a probar el probador; si falla, se repite todo. Si puede haber energía almacenada o tensión inducida, se descarga y se pone a tierra; si no, se puede trabajar." pie="Verificar ausencia de tensión: cada respuesta «No» detiene el trabajo." />
+
+Cualquier lectura distinta de cero detiene el trabajo. No la atribuyas a «tensión fantasma» sin comprobarlo con un probador de baja impedancia: puede ser una fuente que no identificaste. Vuelve a la regla 1.
+
+La verificación es también el momento de mayor exposición, porque si hubo un error, el instrumento está en contacto con un conductor energizado. Por eso la hace personal calificado, con EPP y su procedimiento (M6-L05).
+
+<Comprueba pregunta="Un tablero trifásico de 480 V, sin neutro, está abierto y bloqueado. ¿Cuántas mediciones de ausencia de tensión haces, sin contar la prueba del probador?">Seis: L1–L2, L2–L3, L1–L3 y cada una de las tres fases contra tierra. Antes y después compruebas el probador en la fuente conocida.</Comprueba>
+
+## Energía almacenada y puesta a tierra temporal
+
+Sin tensión no quiere decir sin energía. Un variador conserva carga en sus capacitores del bus de corriente continua. Un interruptor de potencia guarda un resorte tensado. Un banco de capacitores, un cable largo y un motor que sigue girando también retienen energía. Si hay una bomba con presión o una carga elevada, esa energía no es eléctrica, pero también hiere (M6-L04). Descárgala según el manual y compruébalo midiendo.
+
+<Revision id="m6-l03-r06" tipo="fabricante" severidad="media" ref="Manual del fabricante" confianza="media" estado="pendiente" motivo="El tiempo de espera y el punto de medición del bus dependen de cada variador y banco de capacitores; no se indican valores.">El tiempo de espera y el punto donde medir el bus los fija el fabricante en el manual de cada equipo.</Revision>
+
+La puesta a tierra temporal protege contra lo que la verificación no puede detectar: una energización accidental, una realimentación o la tensión inducida por líneas vecinas. Es frecuente en media tensión y en líneas, y en baja tensión se decide con el análisis de riesgo.
+
+<Revision id="m6-l03-r07" tipo="seguridad" severidad="alta" ref="IEC 61230; NFPA 70E-2024, 120.6" confianza="media" estado="pendiente" motivo="Procedimiento de puesta a tierra temporal; el equipo debe estar dimensionado para la corriente de cortocircuito disponible, dato que depende de la instalación. Confirmar orden y alcance con la IEC 61230 y el procedimiento de la empresa.">El conjunto de puesta a tierra se dimensiona para la corriente de cortocircuito del punto. Se coloca solo después de verificar la ausencia de tensión, lo más cerca posible del trabajo. Se conecta primero a tierra y después a cada conductor; se retira al revés. En media tensión se maneja con pértiga aislante y EPP.</Revision>
+
+<Figura src="./img/m6-l03-f04.svg" alt="Tres fases L1, L2 y L3 unidas por ramales a una conexión común, que va a tierra. El paso 1 es conectar el cable de tierra; el paso 2, conectar cada fase. Se retira en orden inverso. Una zona de trabajo punteada queda a un lado. Se coloca solo tras verificar la ausencia de tensión." pie="Puesta a tierra temporal: primero la tierra, después las fases; al retirar, al revés." />
+
+<Comprueba pregunta="Verificaste 0 V en una barra de 13,8 kV que sale de una línea aérea larga. ¿Puedes tocarla ya?">No. Falta la regla 4: la línea puede inducir tensión desde otras líneas o energizarse por una realimentación. Se pone a tierra y en cortocircuito antes de tocar.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Energía y tiempo de descarga del bus de un variador" verificar={[{expr:'sqrt(2)*480', esperado:678.8}, {expr:'0.5*0.0022*(sqrt(2)*480)^2', esperado:506.9}, {expr:'100000*0.0022', esperado:220}, {expr:'220*ln(sqrt(2)*480/50)', esperado:573.8}, {expr:'220*ln(sqrt(2)*480/50)/60', esperado:9.56}]}>
+  <Datos>Variador alimentado a 480 V · capacitancia del bus C = 2200 µF · resistencia de descarga R = 100 kΩ · umbral de 50 V. Valores didácticos, no de un fabricante.</Datos>
+  <Paso n="1" titulo="Tensión del bus">$V_0 = \sqrt{2} \cdot 480\ \text{V} = 678{,}8\ \text{V}$ <Porque>El rectificador carga los capacitores hasta el valor pico de la tensión de línea.</Porque></Paso>
+  <Paso n="2" titulo="Energía almacenada">$E = \tfrac{1}{2} \, C \, V_0^2 = 0{,}5 \cdot 0{,}0022\ \text{F} \cdot (678{,}8\ \text{V})^2 = 506{,}9\ \text{J}$ <Porque>La energía de un capacitor crece con el cuadrado de su tensión.</Porque></Paso>
+  <Paso n="3" titulo="Constante de tiempo">$\tau = R \cdot C = 100\,000\ \Omega \cdot 0{,}0022\ \text{F} = 220\ \text{s}$</Paso>
+  <Paso n="4" titulo="Tiempo hasta 50 V">$t = \tau \ln\!\left(\dfrac{V_0}{50}\right) = 220\ \text{s} \cdot \ln(13{,}58) = 573{,}8\ \text{s} \approx 9{,}6\ \text{min}$ <Porque>La descarga es exponencial: $V(t) = V_0 \, e^{-t/\tau}$.</Porque></Paso>
+  <Resultado>E = 506,9 J; τ = 220 s; unos 9,6 min hasta bajar a 50 V</Resultado>
+  <Comprobacion>678,8 V · e^(−573,8/220) = 50 V ✓. Con la resistencia dañada el tiempo sería mucho mayor, o infinito: por eso, además de esperar, mides el bus.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Bus de un variador mayor">
+  <Paso n="1" visible>Variador de 480 V con C = 4700 µF. La tensión del bus es la misma: 678,8 V.</Paso>
+  <Paso n="2" oculto respuesta="1083" unidad="J" tolerancia="5">Calcula la energía almacenada: $E = \tfrac{1}{2} C V_0^2$.</Paso>
+  <Paso n="3" oculto pregunta="El manual pide esperar 10 minutos y pasaron 15, pero no mediste el bus. ¿Puedes tocar los bornes?">No. El tiempo del manual supone que la resistencia de descarga está sana. Se mide el bus con un instrumento adecuado y recién con una lectura cercana a cero se trabaja.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m6-l03-r08" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Descripción de prácticas locales de respaldo con plantas eléctricas y de falta de planos actualizados; regionalismo «planta».">
+Con los cortes frecuentes, muchos comercios y viviendas conectan una planta eléctrica a un tomacorriente, o a un tablero sin transferencia, y se produce una realimentación hacia la red: puede herir a un trabajador de la distribuidora que cree que la línea está muerta. Una transferencia con enclavamiento mecánico evita ese error.
+</Revision>
+
+Otro problema habitual es el tablero sin unifilar actualizado, con circuitos agregados con los años. Si no tienes el plano, no supongas: rastrea cada alimentador, rotula las fuentes que encuentres y trata como energizado todo lo que no puedas explicar.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="Esta lección no te habilita a trabajar sola">
+<Revision id="m6-l03-r09" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6" confianza="alta" estado="pendiente" motivo="Advertencia general de seguridad crítica; confirmar que remite a formación y procedimiento escrito de la empresa.">
+Establecer una condición de trabajo eléctricamente segura y verificar la ausencia de tensión es trabajo de personal calificado, con formación, EPP y un procedimiento escrito de su empresa. Si tu empresa tiene un procedimiento más estricto, sigue ese. Para practicar, usa el simulador o un mando de 24 V con instructor.
+</Revision>
+</Seguridad>
+
+<Seguridad nivel="advertencia" titulo="Mientras no verifiques, está energizado">
+- Una persona que dice «ya está apagado» no sustituye tu verificación.
+- Si una lectura no da 0 V, detente y busca la fuente.
+- Si el equipo cambia de estado, como un arranque del grupo o el cierre de una transferencia, vuelve a la regla 1.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Abrir solo el interruptor más visible** → identifica todas las fuentes: red, grupo, transformadores, mando externo, baterías y capacitores.
+- **Dar por buena la lectura de un detector sin contacto o de un multímetro mal puesto** → verifica con un probador de dos polos y la prueba vivo–muerto–vivo.
+- **Medir solo una fase o solo contra tierra** → mide todas las combinaciones: entre fases, fase–neutro y cada conductor contra tierra.
+- **Poner la tierra antes de verificar** → la tierra va después: si hubiera tensión, harías un cortocircuito con arco.
+- **Esperar el tiempo del manual y tocar sin medir el bus** → la espera supone una resistencia de descarga sana: mide siempre.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="simulador" id="diagnostico" reto="r2">En nivel intermedio, abre -Q1, coloca el candado, verifica la ausencia de tensión y recién entonces usa el óhmetro. Resultado esperado: sin bloqueo ni verificación, el simulador te quita 15 puntos al medir resistencia.</Herramienta>
+
+En el taller, con instructor, practicarás el bloqueo completo en la práctica P19.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El trabajo normal es sin tensión; el trabajo en tensión es la excepción y exige permiso y análisis de riesgo.
+- Las cinco reglas de oro, en orden: desconectar, bloquear y etiquetar, verificar la ausencia de tensión, poner a tierra y en cortocircuito, y proteger lo cercano.
+- Identifica todas las fuentes, incluidos el grupo electrógeno, las realimentaciones y el mando externo; abre -Q1 no basta.
+- Verifica con un probador de dos polos: vivo, muerto en todas las combinaciones, vivo otra vez. Una lectura distinta de cero detiene el trabajo.
+- Sin tensión no es sin energía: descarga y mide los capacitores, y pon a tierra donde haya riesgo de energización o de tensión inducida.
+</Resumen>
+
+<FichaDescarga id="f13-loto-y-cinco-reglas-de-oro" />
+
+## Normas y fuentes
+
+- NFPA 70E-2024, Artículo 120, proceso para establecer una condición de trabajo eléctricamente segura (120.6). Referencia internacional usada en la industria venezolana, no ley venezolana; cotejar con la edición 2027.
+- OSHA 29 CFR 1910.333(b), trabajo sobre equipos desenergizados. Referencia internacional.
+- EN 50110-1, operación de instalaciones eléctricas: origen de las cinco reglas de oro. Referencia internacional.
+- IEC 61243-3, detectores de tensión de dos polos para baja tensión; IEC 61230, equipos portátiles de puesta a tierra y en cortocircuito.
+- Normativa venezolana de seguridad y salud en el trabajo: ver M6-L02.

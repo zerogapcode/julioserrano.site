@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 340" role="img" font-family="JetBrains Mono, monospace" font-size="12">
+  <title>Cisterna con relé de nivel por electrodos y tanque elevado con flotador</title>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M300 40 V140 H440 V40"/>
+    <path d="M20 220 V320 H230 V220"/>
+    <rect x="40" y="168" width="70" height="26" rx="4"/>
+    <path d="M60 194 V318"/><path d="M78 194 V300"/><path d="M96 194 V260"/>
+    <path d="M200 312 V306 H232 V290 H248"/>
+    <circle cx="266" cy="290" r="18"/>
+    <path d="M266 272 V70 H300"/>
+    <path d="M425 40 V80 L418 91"/>
+    <circle cx="414" cy="99" r="9"/>
+    <path d="M4 232 H36"/>
+  </g>
+  <g fill="none" stroke="var(--accent)" stroke-width="2">
+    <path d="M22 245 H228" stroke-dasharray="6 4"/>
+    <path d="M302 108 H438" stroke-dasharray="6 4"/>
+  </g>
+  <g fill="none" stroke="var(--fg-2)" stroke-width="1.5" stroke-dasharray="3 4">
+    <path d="M302 50 H438"/><path d="M302 90 H438"/>
+  </g>
+  <polygon points="36,232 28,227 28,237" fill="currentColor"/>
+  <g fill="currentColor">
+    <text x="75" y="186" text-anchor="middle" font-weight="700">-K5</text>
+    <text x="118" y="178">relé de nivel</text>
+    <text x="118" y="194">por electrodos</text>
+    <text x="104" y="264">E1 alto 60 %</text>
+    <text x="104" y="298">E2 bajo 20 %</text>
+    <text x="22" y="336">cisterna · E3 común</text>
+    <text x="266" y="295" text-anchor="middle" font-weight="700">M</text>
+    <text x="280" y="330" text-anchor="middle">-M1 bomba</text>
+    <text x="300" y="30">tanque elevado</text>
+    <text x="306" y="64">90 % para</text>
+    <text x="306" y="104">50 % arranca</text>
+    <text x="418" y="76" text-anchor="end">-B2</text>
+    <text x="6" y="218">calle</text>
+  </g>
+  <g fill="var(--accent)">
+    <text x="150" y="240">agua</text>
+    <text x="400" y="128">agua</text>
+  </g>
+</svg>

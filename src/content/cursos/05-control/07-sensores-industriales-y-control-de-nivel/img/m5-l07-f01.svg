@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 290" role="img" font-family="JetBrains Mono, monospace" font-size="13">
+  <title>Sensores de 2, 3 y 4 hilos con colores BN, BU, BK y WH</title>
+  <g fill="var(--accent)" text-anchor="middle" font-weight="700">
+    <text x="80" y="22">2 hilos</text>
+    <text x="230" y="22">3 hilos CC</text>
+    <text x="380" y="22">4 hilos CC</text>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="40" y="36" width="80" height="44" rx="6"/>
+    <rect x="190" y="36" width="80" height="44" rx="6"/>
+    <rect x="340" y="36" width="80" height="44" rx="6"/>
+    <path d="M60 80 V196"/>
+    <path d="M100 80 V130"/><rect x="88" y="130" width="24" height="36"/><path d="M100 166 V196"/>
+    <path d="M200 80 V196"/>
+    <path d="M230 80 V196"/>
+    <path d="M260 80 V130"/><rect x="248" y="130" width="24" height="36"/><path d="M260 166 V196"/>
+    <path d="M350 80 V196"/>
+    <path d="M372 80 V196"/>
+    <path d="M394 80 V196"/>
+    <path d="M416 80 V196"/>
+  </g>
+  <g fill="currentColor" text-anchor="middle" font-size="12">
+    <text x="80" y="63">sensor</text>
+    <text x="230" y="63">sensor</text>
+    <text x="380" y="63">sensor</text>
+    <text x="100" y="152" fill="var(--fg-2)">c</text>
+    <text x="260" y="152" fill="var(--fg-2)">c</text>
+  </g>
+  <g fill="var(--fg-2)" font-size="12">
+    <text x="204" y="110">BN</text>
+    <text x="234" y="110">BU</text>
+    <text x="264" y="110">BK</text>
+    <text x="354" y="120">BN</text>
+    <text x="375" y="140">BU</text>
+    <text x="397" y="120">BK</text>
+    <text x="419" y="140">WH</text>
+  </g>
+  <g fill="currentColor" text-anchor="middle" font-size="12">
+    <text x="60" y="214">+/L</text>
+    <text x="100" y="214">−/N</text>
+    <text x="200" y="214">+</text>
+    <text x="230" y="214">−</text>
+    <text x="260" y="214">−</text>
+    <text x="350" y="214">+</text>
+    <text x="372" y="214">−</text>
+    <text x="394" y="214">NA</text>
+    <text x="418" y="214">NC</text>
+  </g>
+  <g fill="var(--fg-2)" text-anchor="middle" font-size="12">
+    <text x="80" y="246">en serie con</text>
+    <text x="80" y="262">la carga (c);</text>
+    <text x="80" y="278">fuga en reposo</text>
+    <text x="230" y="246">BN +, BU −</text>
+    <text x="230" y="262">BK a la carga</text>
+    <text x="380" y="246">BK salida NA</text>
+    <text x="380" y="262">WH salida NC</text>
+  </g>
+</svg>

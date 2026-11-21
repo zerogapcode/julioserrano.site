@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 480 275" font-family="JetBrains Mono, monospace" font-size="12">
+  <title>Inventario de energías de un motor y su máquina: eléctrica, mecánica, neumática, hidráulica, gravedad y térmica</title>
+  <rect x="170" y="86" width="140" height="78" rx="4" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="240" y="118" text-anchor="middle" font-size="13" fill="var(--fg)">Motor -M1</text>
+  <text x="240" y="138" text-anchor="middle" fill="var(--fg-2)">y su máquina</text>
+  <rect x="6" y="10" width="140" height="62" rx="4" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="76" y="29" text-anchor="middle" font-size="13" fill="var(--fg)">Eléctrica</text>
+  <text x="76" y="47" text-anchor="middle" fill="var(--muted)">red y planta,</text>
+  <text x="76" y="63" text-anchor="middle" fill="var(--muted)">condensadores</text>
+  <line x1="146" y1="41" x2="170" y2="125" stroke="var(--fg-2)" stroke-width="2"/>
+  <rect x="6" y="94" width="140" height="62" rx="4" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="76" y="113" text-anchor="middle" font-size="13" fill="var(--fg)">Mecánica</text>
+  <text x="76" y="131" text-anchor="middle" fill="var(--muted)">volantes, ejes,</text>
+  <text x="76" y="147" text-anchor="middle" fill="var(--muted)">resortes</text>
+  <line x1="146" y1="125" x2="170" y2="125" stroke="var(--fg-2)" stroke-width="2"/>
+  <rect x="6" y="178" width="140" height="62" rx="4" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="76" y="197" text-anchor="middle" font-size="13" fill="var(--fg)">Neumática</text>
+  <text x="76" y="215" text-anchor="middle" fill="var(--muted)">aire comprimido,</text>
+  <text x="76" y="231" text-anchor="middle" fill="var(--muted)">cilindros</text>
+  <line x1="146" y1="209" x2="170" y2="125" stroke="var(--fg-2)" stroke-width="2"/>
+  <rect x="334" y="10" width="140" height="62" rx="4" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="404" y="29" text-anchor="middle" font-size="13" fill="var(--fg)">Hidráulica</text>
+  <text x="404" y="47" text-anchor="middle" fill="var(--muted)">aceite a presión,</text>
+  <text x="404" y="63" text-anchor="middle" fill="var(--muted)">acumuladores</text>
+  <line x1="334" y1="41" x2="310" y2="125" stroke="var(--fg-2)" stroke-width="2"/>
+  <rect x="334" y="94" width="140" height="62" rx="4" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="404" y="113" text-anchor="middle" font-size="13" fill="var(--fg)">Gravedad</text>
+  <text x="404" y="131" text-anchor="middle" fill="var(--muted)">cargas elevadas</text>
+  <text x="404" y="147" text-anchor="middle" fill="var(--muted)">que pueden caer</text>
+  <line x1="334" y1="125" x2="310" y2="125" stroke="var(--fg-2)" stroke-width="2"/>
+  <rect x="334" y="178" width="140" height="62" rx="4" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="404" y="197" text-anchor="middle" font-size="13" fill="var(--fg)">Térmica</text>
+  <text x="404" y="215" text-anchor="middle" fill="var(--muted)">vapor, fluidos,</text>
+  <text x="404" y="231" text-anchor="middle" fill="var(--muted)">partes calientes</text>
+  <line x1="334" y1="209" x2="310" y2="125" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="240" y="262" text-anchor="middle" fill="var(--fg)">Cada energía se aísla, se libera o se bloquea.</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" role="img" aria-labelledby="t1">
+<title id="t1">Montaje de la medición: telurómetro, electrodo E, sonda P a 15,5 m y sonda C a 25 m, en línea recta</title>
+<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="JetBrains Mono, monospace" font-size="12">
+<rect x="150" y="14" width="160" height="56" rx="4" stroke="var(--accent)"/>
+<text x="230" y="38" text-anchor="middle" fill="currentColor" stroke="none">Telurómetro</text>
+<text x="170" y="60" text-anchor="middle" fill="var(--fg-2)" stroke="none">E</text>
+<text x="230" y="60" text-anchor="middle" fill="var(--fg-2)" stroke="none">P</text>
+<text x="290" y="60" text-anchor="middle" fill="var(--fg-2)" stroke="none">C</text>
+<circle cx="170" cy="70" r="3" fill="currentColor"/><circle cx="230" cy="70" r="3" fill="currentColor"/><circle cx="290" cy="70" r="3" fill="currentColor"/>
+<path d="M170 73 V96 H50 V150" stroke="var(--fg-2)"/>
+<path d="M230 73 V128 H300 V150" stroke="var(--fg-2)"/>
+<path d="M290 73 V112 H420 V150" stroke="var(--fg-2)"/>
+<path d="M20 150 H440" stroke="var(--line-2)" stroke-width="1"/>
+<path d="M50 150 V200 M44 200 H56 M300 150 V185 M294 185 H306 M420 150 V185 M414 185 H426"/>
+<text x="58" y="140" text-anchor="start" fill="currentColor" stroke="none">E</text>
+<text x="308" y="140" text-anchor="start" fill="currentColor" stroke="none">P</text>
+<text x="428" y="140" text-anchor="start" fill="currentColor" stroke="none">C</text>
+<path d="M50 218 H300 M50 212 V224 M300 212 V224" stroke="var(--ok)"/>
+<text x="175" y="238" text-anchor="middle" fill="var(--ok)" stroke="none">15,5 m (62 %)</text>
+<path d="M320 218 H420 M420 212 V224" stroke="var(--muted)"/>
+<text x="372" y="238" text-anchor="middle" fill="var(--muted)" stroke="none">hasta 25 m</text>
+<text x="66" y="190" fill="var(--fg-2)" stroke="none">varilla</text>
+</g>
+</svg>

@@ -1,0 +1,91 @@
+# Autoevaluación de M6-L02 · Marco legal venezolano
+# 8 preguntas; p07 y p08 son de repaso espaciado (repasoDe).
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "¿Cuál es la norma técnica vigente sobre el Programa de Seguridad y Salud en el Trabajo?"
+    opciones:
+      - { texto: "NT-04-2023, vigente desde el 12-09-2023.", correcta: true, retro: "Correcto: sustituyó a la NT-01-2008 y es la que se aplica hoy." }
+      - { texto: "NT-01-2008.", retro: "Esa norma está derogada: no se cita como vigente." }
+      - { texto: "NFPA 70E (2024).", retro: "Es una referencia internacional sobre seguridad eléctrica, no una norma técnica venezolana." }
+      - { texto: "CEN, FONDONORMA 200:2009.", retro: "El CEN regula las instalaciones eléctricas, no el programa de seguridad y salud del empleador." }
+    explicacion: "La LOPCYMAT es la ley; las normas técnicas la desarrollan. Para el Programa de SST rige hoy la NT-04-2023, que reemplazó a la NT-01-2008."
+    dificultad: 1
+
+  - id: p02
+    tipo: verdadero-falso
+    enunciado: "La NFPA 70E es ley en Venezuela y obliga a toda empresa por sí sola."
+    respuesta: false
+    retroVerdadero: "No: la NFPA 70E es una referencia internacional, muy usada en la industria, pero no es una ley venezolana."
+    retroFalso: "Correcto: obliga lo que establece la LOPCYMAT y sus normas; la NFPA 70E y la OSHA se usan como buena práctica."
+    explicacion: "La ley venezolana es la LOPCYMAT con su Reglamento y las normas técnicas. NFPA 70E y OSHA son referencias internacionales que una empresa puede adoptar en sus procedimientos internos."
+    dificultad: 1
+
+  - id: p03
+    tipo: relacionar
+    enunciado: "Relaciona cada actor con su función."
+    pares:
+      - { izquierda: "Servicio de SST", derecha: "Evalúa riesgos y propone el programa de SST" }
+      - { izquierda: "Delegado de prevención", derecha: "Representa a los trabajadores y recibe sus denuncias" }
+      - { izquierda: "Comité de SST", derecha: "Órgano paritario que consulta y vigila el programa" }
+      - { izquierda: "INPSASEL", derecha: "Registra programa y comité y recibe la declaración de accidentes" }
+    explicacion: "El servicio es técnico y lo organiza el empleador; los delegados los eligen los trabajadores; el comité reúne a ambos en igual número y el INPSASEL es el ente del Estado que registra y controla."
+    dificultad: 1
+
+  - id: p04
+    tipo: ordenar
+    enunciado: "Ordena los pasos al rehusarte ante un peligro inminente."
+    elementos:
+      - "Detectas motivos razonables de peligro inminente para tu vida o salud."
+      - "Detienes la tarea y te alejas de la condición insegura."
+      - "Avisas al delegado de prevención y a tu supervisor inmediato."
+      - "El comité de seguridad y salud laboral determina cuándo se reanuda."
+      - "Se retoma el trabajo, con tu salario y antigüedad intactos."
+    explicacion: "Primero proteges tu integridad; después avisas, y la decisión de reanudar no es del supervisor, sino del comité. Durante la interrupción se sigue pagando el salario y el tiempo cuenta para la antigüedad."
+    dificultad: 2
+
+  - id: p05
+    tipo: numerica
+    enunciado: "Una planta tiene 180 trabajadores. Con la escala mínima de delegados de la LOPCYMAT (51 a 250 trabajadores: 3 delegados) y un comité paritario, ¿cuántas personas forman el comité?"
+    respuesta: { valor: 6, unidad: "personas", tolerancia: { abs: 0.01 }, decimales: 0 }
+    verificar: { expr: "3*2" }
+    erroresComunes:
+      - { valor: 3, retro: "Contaste solo a los delegados. El comité es paritario: el empleador pone igual número de representantes." }
+      - { valor: 9, retro: "Sumaste 3 delegados más 3 por tres. Son 3 delegados y 3 representantes del empleador: 6 en total." }
+    explicacion: "180 trabajadores caen en el tramo de 51 a 250: mínimo 3 delegados. El comité es paritario: 3 + 3 = 6 personas."
+    dificultad: 2
+
+  - id: p06
+    tipo: opcion-unica
+    enunciado: "A las 3:15 pm hay un accidente con lesión en una planta. ¿Cuál es el orden correcto de las obligaciones del empleador?"
+    opciones:
+      - { texto: "Informar de inmediato al INPSASEL, al comité y al sindicato, y hacer la declaración formal dentro de 24 horas.", correcta: true, retro: "Correcto: aviso inmediato y declaración formal dentro de las 24 horas siguientes al accidente." }
+      - { texto: "Esperar el informe del médico y declarar dentro de una semana.", retro: "El plazo de la declaración formal es de 24 horas desde el accidente, no de una semana." }
+      - { texto: "Declararlo solo si el trabajador falta al trabajo.", retro: "El accidente con lesión se declara aunque el trabajador no falte: la lesión puede manifestarse después." }
+      - { texto: "Avisar solo al sindicato, que se encarga del resto.", retro: "El empleador debe informar también al INPSASEL y al comité; el sindicato no sustituye esas notificaciones." }
+    explicacion: "La LOPCYMAT exige informar de forma inmediata al INPSASEL, al comité y al sindicato, y declarar formalmente dentro de las 24 horas siguientes. Además se atiende al lesionado y se llama al 911."
+    dificultad: 2
+
+  - id: p07
+    tipo: ordenar
+    repasoDe: M2-L01
+    enunciado: "Ordena la prueba vivo–muerto–vivo para verificar la ausencia de tensión."
+    elementos:
+      - "Compruebas el instrumento en una fuente conocida (vivo)."
+      - "Mides el circuito que vas a intervenir y no hay tensión (muerto)."
+      - "Compruebas otra vez el instrumento en la fuente conocida (vivo)."
+    explicacion: "La segunda prueba confirma que el instrumento no falló mientras medías: si solo lo probaras antes, un fallo en el medio daría una falsa ausencia de tensión. Esta verificación va después de aislar y bloquear."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M5-L04
+    enunciado: "Un mecánico va a meter la mano para destrabar un saco en una cinta con mando de dos hilos. ¿Qué debe hacer antes?"
+    opciones:
+      - { texto: "Abrir y bloquear el seccionador -Q1 y verificar la ausencia de tensión.", correcta: true, retro: "Correcto: sin bloqueo, la cinta puede arrancar sola al volver la energía." }
+      - { texto: "Pulsar el paro y confiar en que no arranca.", retro: "El paro actúa sobre el mando y no impide que otra persona reenergice o que el motor rearranque." }
+      - { texto: "Pedir al operador que no toque la botonera.", retro: "Una indicación verbal no es un bloqueo: no impide un rearranque." }
+      - { texto: "Esperar a que se vaya la luz.", retro: "No se espera un corte: se aísla y bloquea la fuente con un procedimiento." }
+    explicacion: "En mando de dos hilos, al regresar la energía el motor arranca solo si el contacto sigue cerrado. Por eso, antes de meter la mano, se abre y se bloquea -Q1 y se verifica la ausencia de tensión."
+    dificultad: 1

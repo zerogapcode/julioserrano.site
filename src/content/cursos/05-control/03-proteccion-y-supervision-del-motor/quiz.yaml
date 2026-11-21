@@ -1,0 +1,110 @@
+# Autoevaluación de M5-L03 · Protección del motor: térmico, guardamotor y red
+# 8 preguntas; p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "Un molino tarda 12 s en arrancar. ¿Qué clase de disparo eliges para su relé de sobrecarga, si el motor aguanta ese arranque?"
+    opciones:
+      - { texto: "Clase 30.", correcta: true, retro: "Correcto: con 7,2 veces el ajuste no dispara antes de 9 s, y con la corriente real de arranque tarda algo más." }
+      - { texto: "Clase 10.", retro: "La clase 10 puede disparar desde los 4 s con 7,2 veces el ajuste: saltaría en casi todos los arranques." }
+      - { texto: "Clase 20.", retro: "La clase 20 puede disparar desde los 6 s, antes de que el molino termine de arrancar a los 12 s." }
+      - { texto: "Cualquiera, si subes el dial al 125 % de la placa.", retro: "El dial no cambia la clase; además, el 125 % es el tope del CEN, no el ajuste. Subirlo deja el motor sin protección en marcha normal." }
+    explicacion: "La clase fija el tiempo mínimo y máximo de disparo con 7,2 veces la corriente de ajuste: clase 10, de 4 a 10 s; clase 20, de 6 a 20 s; clase 30, de 9 a 30 s. Un arranque de 12 s necesita clase 30, siempre que el motor aguante ese tiempo con corriente alta (hoja técnica del motor)."
+    dificultad: 2
+
+  - id: p02
+    tipo: verdadero-falso
+    enunciado: "Con mando de dos hilos y el relé térmico en rearme automático, el motor puede volver a arrancar solo cuando el relé se enfría después de un disparo."
+    respuesta: true
+    retroVerdadero: "Correcto: el relé vuelve solo a su posición, el 95-96 cierra y, como el contacto de dos hilos sigue cerrado, la bobina recibe tensión."
+    retroFalso: "Es verdadero: en dos hilos no hay retención que se pierda. Al cerrar el 95-96 con el rearme automático, el motor arranca sin que nadie lo pida."
+    explicacion: "El rearme automático, junto con un mando de dos hilos, produce rearranques sin aviso. El CEN, Sección 430.43, no permite ese rearranque si puede herir a una persona. En máquinas con operador se usa rearme manual y mando de tres hilos."
+    dificultad: 1
+
+  - id: p03
+    tipo: numerica
+    enunciado: "La placa de un motor marca 8,2 A, factor de servicio 1,0 y no indica aumento de temperatura. Según el CEN, Sección 430.32(A)(1), ¿cuál es el ajuste máximo de su relé de sobrecarga?"
+    respuesta: { valor: 9.43, unidad: "A", tolerancia: { abs: 0.1 }, decimales: 1 }
+    verificar: { expr: "1.15*8.2" }
+    erroresComunes:
+      - { valor: 10.25, tolerancia: { abs: 0.1 }, retro: "Usaste 125 %. Ese tope es para FS de 1,15 o más, o aumento de temperatura de 40 °C o menos; aquí aplica 115 %." }
+      - { valor: 8.2, tolerancia: { abs: 0.05 }, retro: "8,2 A es la corriente de placa: el valor habitual del dial, pero no el tope que pide la pregunta." }
+    explicacion: "Con FS de 1,0 y sin aumento de temperatura marcado, el motor está en «todos los demás»: tope de 115 %. 1,15 × 8,2 A = 9,4 A. El dial se suele poner en 8,2 A. Este porcentaje está en revisión técnica contra el texto del CEN 2009."
+    dificultad: 2
+
+  - id: p04
+    tipo: encontrar-falla
+    enunciado: "Revisa el esquema y el síntoma. ¿Qué elemento impide el arranque?"
+    esquema: |
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F4 = rele-supervision "Supervisión de red"
+      F2 = rele-termico
+      S1 = pulsador "Paro"
+      S2 = pulsador "Marcha"
+      K1 = contactor
+      H1 = lampara verde "Marcha"
+      H2 = lampara ambar "Falla"
+      H3 = lampara ambar "Falla de red"
+      retardo: F4 5s
+      via: F4[11-14] {1} F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+      via: K1[43-44] H1
+      via: F2[97-98] H2
+      via: F4[11-12] H3
+    sintoma: "Tras cambiar el transformador del edificio, la bomba no arranca. -H3 «Falla de red» está encendida y -H2 apagada. Las tres tensiones entre fases miden lo mismo."
+    candidatos:
+      - { id: "F4:11-14", etiqueta: "-F4 (11-14)", correcta: true, retro: "Correcto: -F4 detectó una falla de red y abrió su 11-14. Con tensiones iguales, lo más probable es la secuencia invertida tras el cambio de transformador: compruébala con un secuencímetro." }
+      - { id: "F3", etiqueta: "Fusible -F3", retro: "Si -F3 estuviera fundido, no habría tensión en el mando y -H3 no podría encender." }
+      - { id: "F2:95-96", etiqueta: "-F2 (95-96)", retro: "Un disparo de -F2 encendería -H2 por su 97-98, y -H2 está apagada." }
+      - { id: "K1", etiqueta: "Bobina de -K1", retro: "Una bobina abierta no encendería -H3: esa lámpara solo se enciende cuando -F4 cae." }
+    explicacion: "-H3 se alimenta por el 11-12 de -F4, que solo se cierra cuando el relé cae por una falla de red o porque perdió su alimentación. Con las tres tensiones iguales, la causa típica después de cambiar un transformador es la secuencia invertida. Se corrige intercambiando dos fases a la entrada del tablero, con el tablero sin tensión y bloqueado."
+    dificultad: 2
+
+  - id: p05
+    tipo: relacionar
+    enunciado: "Relaciona cada problema con el aparato que lo detecta."
+    pares:
+      - { izquierda: "Sobrecarga mecánica sostenida", derecha: "Relé térmico -F2" }
+      - { izquierda: "Cortocircuito en los bornes del motor", derecha: "Disparo magnético del guardamotor" }
+      - { izquierda: "Ventilador del motor tapado, corriente normal", derecha: "Relé de termistores PTC" }
+      - { izquierda: "Secuencia de fases invertida", derecha: "Relé de supervisión de red -F4" }
+    explicacion: "El relé térmico mide corriente sostenida; el disparo magnético actúa en milisegundos con corrientes muy altas; las sondas PTC miden la temperatura del devanado aunque la corriente sea normal; el relé de supervisión vigila la red: secuencia, falta de fase, tensión y asimetría."
+    dificultad: 1
+
+  - id: p06
+    tipo: ordenar
+    enunciado: "-F2 disparó y -H2 está encendida. Ordena lo que haces antes de volver a poner el motor en marcha."
+    elementos:
+      - "Anotas el síntoma: qué lámpara está encendida y qué hacía la máquina."
+      - "Abres -Q1, lo bloqueas, lo etiquetas y verificas ausencia de tensión."
+      - "Buscas la causa: carga trabada, rodamientos, conexiones o una fase perdida."
+      - "Corriges la causa y esperas a que el relé se enfríe para rearmarlo."
+      - "Retiras el bloqueo, arrancas con -S2 y compruebas la corriente con la pinza."
+    explicacion: "Primero se registra lo que se ve, luego se deja el equipo sin energía y bloqueado, se busca y corrige la causa, se rearma el relé frío y solo al final se arranca y se mide. La medición con el motor en marcha la hace solo personal calificado, con EPP y procedimiento."
+    dificultad: 2
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M4-L05
+    enunciado: "En el circuito ramal de un motor, ¿qué se calcula con la corriente de placa y no con la de la Tabla 430.250?"
+    opciones:
+      - { texto: "El ajuste de la protección contra sobrecarga.", correcta: true, retro: "Correcto: la sobrecarga se ajusta con la corriente real del motor, la de su placa." }
+      - { texto: "La ampacidad de los conductores.", retro: "Los conductores se calculan con el 125 % de la corriente de tabla." }
+      - { texto: "El valor máximo de los fusibles del circuito ramal.", retro: "La protección contra cortocircuito usa la corriente de tabla por el porcentaje de la Tabla 430.52." }
+      - { texto: "La capacidad del desconectador.", retro: "El desconectador se dimensiona con el 115 % de la corriente de tabla." }
+    explicacion: "El CEN usa la corriente de tabla para conductores, cortocircuito y desconectador, de modo que el circuito no dependa del motor que se instale. La sobrecarga sí usa la placa, porque tiene que seguir de cerca el calentamiento de ese motor."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M2-L03
+    enunciado: "Un relé de supervisión impide el arranque por secuencia invertida. Si lo puenteas y arrancas, ¿qué pasa con el motor de la bomba?"
+    opciones:
+      - { texto: "Gira al revés.", correcta: true, retro: "Correcto: al invertir la secuencia de fases se invierte el campo giratorio y el sentido de giro." }
+      - { texto: "No arranca porque le falta una fase.", retro: "Con secuencia invertida están las tres fases; solo cambia el orden." }
+      - { texto: "Gira igual, pero con menos par.", retro: "El par no se reduce por la secuencia: lo que cambia es el sentido de giro." }
+      - { texto: "Dispara el relé térmico al instante.", retro: "El térmico mide corriente; con secuencia invertida la corriente puede ser normal mientras la bomba gira al revés." }
+    explicacion: "La secuencia de fases fija el sentido del campo giratorio. Intercambiar dos fases invierte el giro: una bomba centrífuga bombea poco y algunos equipos (compresores de tornillo, bombas con impulsor roscado) se dañan. Se comprueba con un secuencímetro antes de acoplar."
+    dificultad: 1

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 480 270" font-family="JetBrains Mono, monospace" font-size="12">
+  <title>Tiempo de exposición diario permitido según el nivel de ruido, con criterio de 85 dBA y cambio de 3 dB: cada 3 dB el tiempo se reduce a la mitad</title>
+  <text x="240" y="24" text-anchor="middle" fill="var(--fg)">Tiempo diario máximo por nivel (criterio NIOSH)</text>
+  <text x="24" y="66" fill="var(--fg)">85 dBA</text>
+  <rect x="100" y="50" width="240" height="22" fill="none" stroke="var(--ok)" stroke-width="2"/>
+  <text x="350" y="66" fill="var(--fg)">8 h</text>
+  <text x="24" y="102" fill="var(--fg)">88 dBA</text>
+  <rect x="100" y="86" width="120" height="22" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="230" y="102" fill="var(--fg)">4 h</text>
+  <text x="24" y="138" fill="var(--fg)">91 dBA</text>
+  <rect x="100" y="122" width="60" height="22" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="170" y="138" fill="var(--fg)">2 h</text>
+  <text x="24" y="174" fill="var(--fg)">94 dBA</text>
+  <rect x="100" y="158" width="30" height="22" fill="none" stroke="var(--fault)" stroke-width="2"/>
+  <text x="140" y="174" fill="var(--fg)">1 h</text>
+  <text x="24" y="210" fill="var(--fg)">97 dBA</text>
+  <rect x="100" y="194" width="15" height="22" fill="none" stroke="var(--fault)" stroke-width="2"/>
+  <text x="125" y="210" fill="var(--fg)">30 min</text>
+  <text x="240" y="250" text-anchor="middle" fill="var(--muted)">+3 dB = la mitad del tiempo permitido</text>
+</svg>

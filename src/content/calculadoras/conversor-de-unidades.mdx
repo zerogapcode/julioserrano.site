@@ -1,7 +1,94 @@
 ---
 codigo: C04
 titulo: "Conversor de unidades"
-descripcion: "Próximamente."
+descripcion: "Convierte HP, CV y kW; calibres AWG y kcmil a mm²; °C y °F; metros y pies; tamaños de tubería, y calcula la velocidad sincrónica y el deslizamiento de un motor."
 categoria: conversiones
-estado: borrador
+lecciones: [M1-L01, M3-L04, M3-L06, M4-L03, M4-L04]
+normas: ["CEN, Cap. 9, Tabla 8", "CEN, Cap. 9, Tabla 4", "ASTM B258"]
+tablas: []
+advertencia: "Los mm² de un calibre AWG no son una sección métrica comercial, y la sección sola no decide el conductor: para elegirlo hace falta la ampacidad del CEN."
+estado: generado
 ---
+
+## Para qué sirve
+
+En una planta conviven placas en HP y en kW, catálogos en AWG y en mm², planos en pies y tubos en pulgadas. Esta calculadora hace las seis conversiones que más usarás y te muestra la cuenta, para que aprendas a hacerla tú.
+
+## Cómo usarla
+
+<Pasos>
+
+1. Elige qué quieres convertir: potencia, calibres, temperatura, longitud, velocidad de motor o tubería.
+2. Escribe el dato con coma o punto decimal y elige su unidad. También puedes escribirla junto al número: «7,5 kW», «500 ft».
+3. En velocidad de motor, si no conoces los polos, deja «Deducirlo de n» y escribe la velocidad de placa.
+4. Abre «Cómo se calculó» para ver cada paso con tus números. En calibres y tubería, «Ver la tabla» muestra la tabla completa con tu resultado resaltado.
+
+</Pasos>
+
+## Cómo se calcula
+
+Potencia: 1 HP = 745,7 W y 1 CV = 735,5 W. No son la misma unidad: 10 HP son 10,14 CV. Longitud: 1 ft = 0,3048 m y 1 pulg = 25,4 mm, por definición.
+
+<Formula nombre="Temperatura" variables={[{s:'T_F', d:'temperatura en grados Fahrenheit', u:'°F'}, {s:'T_C', d:'temperatura en grados Celsius', u:'°C'}, {s:'T_K', d:'temperatura absoluta', u:'K'}]}>
+
+$$
+T_F = T_C \cdot \frac{9}{5} + 32 \qquad T_K = T_C + 273{,}15
+$$
+
+</Formula>
+
+Una diferencia de temperatura no lleva el «+ 32»: un calentamiento de 1 °C equivale a 1,8 °F.
+
+<Formula nombre="Velocidad sincrónica y deslizamiento" variables={[{s:'n_s', d:'velocidad sincrónica', u:'rpm'}, {s:'f', d:'frecuencia de la red', u:'Hz'}, {s:'P', d:'número de polos (no pares de polos)'}, {s:'n', d:'velocidad del rotor, la de placa', u:'rpm'}, {s:'s', d:'deslizamiento', u:'%'}]}>
+
+$$
+n_s = \frac{120 \cdot f}{P} \qquad s = \frac{n_s - n}{n_s} \cdot 100
+$$
+
+</Formula>
+
+La IEC escribe $n_s = 60 \cdot f / p$, con $p$ = pares de polos. Sin polos, la calculadora toma el número par de polos cuya velocidad sincrónica queda justo por encima de la de placa.
+
+Los calibres salen de la Tabla 8 del Capítulo 9 del Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) <Norma ref="CEN, Cap. 9, Tabla 8" /> y se comprueban con la fórmula AWG:
+
+<Formula nombre="Diámetro de un alambre AWG" variables={[{s:'d', d:'diámetro del alambre sólido', u:'mm'}, {s:'N', d:'número AWG (1/0 = 0, 2/0 = −1, 3/0 = −2, 4/0 = −3)'}, {s:'A', d:'sección', u:'mm²'}]}>
+
+$$
+d = 0{,}127 \cdot 92^{(36 - N)/39} \qquad A = \frac{\pi}{4} \cdot d^2
+$$
+
+</Formula>
+
+<Revision id="c04-r01" tipo="tabla" severidad="media" ref="CEN, Cap. 9, Tabla 8" confianza="media" estado="pendiente" motivo="Secciones transcritas del NEC 2008 y cotejadas con el CEN 2004; falta cotejarlas con la Tabla 8 del CEN 2009.">
+Para el 12 AWG la tabla da <ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="area_mm2" /> mm² (<ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="area_cmil" /> cmil), y la fórmula, 3,309 mm².
+</Revision>
+
+<Revision id="c04-r02" tipo="tabla" severidad="media" ref="CEN, Cap. 9, Tabla 4" confianza="media" estado="pendiente" motivo="Designaciones y diámetros internos transcritos de la Tabla 4 (EMT, RMC y PVC cédula 40); confirmar contra el CEN impreso.">
+En tubería, el tamaño comercial y la designación métrica son nombres, no medidas: un EMT de 3/4 (designación <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="3/4" columna="designador_metrico" />) tiene <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="3/4" columna="diametro_interno_mm" /> mm de diámetro interno, no 19,05 mm.
+</Revision>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Placa del motor de una bomba centrífuga" verificar={[{expr:'10*745.7/1000', esperado:7.457}, {expr:'10*745.7/735.5', esperado:10.14}, {expr:'120*60/4', esperado:1800}, {expr:'(1800-1750)/1800*100', esperado:2.78}, {expr:'(1800-1750)/1800*60', esperado:1.67}]}>
+  <Datos>Placa: 10 HP · 4 polos · 1750 rpm · 60 Hz.</Datos>
+  <Paso n="1" titulo="Pasa la potencia a kilovatios">$10\ \text{HP} \cdot 745{,}7\ \text{W/HP} = 7457\ \text{W} = 7{,}457\ \text{kW}$ <Porque>Es la potencia mecánica en el eje; la que toma de la red es mayor por las pérdidas.</Porque></Paso>
+  <Paso n="2" titulo="Calcula la velocidad sincrónica">$n_s = \dfrac{120 \cdot 60\ \text{Hz}}{4} = 1800\ \text{rpm}$</Paso>
+  <Paso n="3" titulo="Calcula el deslizamiento">$s = \dfrac{1800 - 1750}{1800} \cdot 100 = 2{,}78\ \%$ <Porque>El rotor gira 50 rpm por debajo del campo giratorio; esa diferencia induce las corrientes que producen el par.</Porque></Paso>
+  <Resultado>7,457 kW (10,14 CV); $n_s$ = 1800 rpm; s = 2,78 %.</Resultado>
+  <Comprobacion>Las corrientes del rotor tienen $f_r = s \cdot f = 0{,}0278 \cdot 60\ \text{Hz} = 1{,}67\ \text{Hz}$: pocos hercios, como en todo motor en marcha. Elige «Velocidad de motor» en la calculadora y verás los mismos valores.</Comprobacion>
+</EjemploResuelto>
+
+## Limitaciones
+
+- Los mm² de un calibre AWG son su sección real; casi nunca coinciden con los de un cable métrico. Para reemplazar uno métrico, toma el inmediato superior.
+- La sección no decide el conductor: su corriente admisible depende del aislamiento, la temperatura y la canalización (lección M3-L04).
+- La tubería abarca EMT, RMC y PVC cédula 40, de 1/2 a 4. No calcula el porcentaje de llenado (lección M3-L06).
+- Deducir los polos supone un motor de inducción cerca de su velocidad nominal. Con variador, usa la frecuencia de salida.
+
+**Herramienta educativa; no reemplaza el diseño profesional ni la consulta del CEN.**
+
+## Referencias
+
+- CEN, Capítulo 9, Tablas 4 y 8 <Norma ref="CEN, Cap. 9, Tabla 4" />.
+- <Revision id="c04-r03" tipo="normativa" severidad="baja" ref="ASTM B258" confianza="alta" estado="pendiente" motivo="Confirmar la edición vigente de ASTM B258 y que conserva la fórmula del diámetro AWG.">ASTM B258: diámetros y secciones nominales de los alambres AWG, referencia internacional.</Revision>
+- Lecciones M1-L01, M3-L04, M3-L06, M4-L03 y M4-L04.

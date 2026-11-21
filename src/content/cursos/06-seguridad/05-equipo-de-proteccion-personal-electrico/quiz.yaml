@@ -1,0 +1,91 @@
+# Autoevaluación de M6-L05 · Equipo de protección personal para trabajos eléctricos
+# 8 preguntas; p06 y p08 son de repaso espaciado (repasoDe).
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: ordenar
+    enunciado: "Ordena la inspección de un guante dieléctrico antes de usarlo."
+    elementos:
+      - "Leer la etiqueta: clase correcta y fecha de ensayo vigente."
+      - "Revisar a la vista, por fuera y por dentro: cortes, grietas, agujeros, aceite."
+      - "Hacer la prueba de aire: enrollar el puño y atrapar el aire."
+      - "Acercar el guante al oído y a la mejilla para detectar fugas."
+      - "Revisar los protectores de cuero y guardar los guantes sin doblar."
+    explicacion: "Primero se descarta lo que no sirve sin esfuerzo: clase equivocada o ensayo vencido. Después la revisión visual y la prueba de aire detectan cortes y poros. Al final se revisan los protectores y se guarda todo en buen estado. Cualquier defecto saca el guante de servicio."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "La etiqueta de arco de un tablero marca 8 cal/cm². ¿Cuánto es en J/cm²? (1 cal/cm² = 4,184 J/cm²)"
+    respuesta: { valor: 33.5, unidad: "J/cm²", tolerancia: { rel: 0.01 }, decimales: 1 }
+    verificar: { expr: "8*4.184" }
+    erroresComunes:
+      - { valor: 1.91, tolerancia: { abs: 0.05 }, retro: "Dividiste entre 4,184. Para pasar de cal/cm² a J/cm² se multiplica, porque la caloría es más pequeña que el julio por ese factor." }
+      - { valor: 12.2, tolerancia: { abs: 0.3 }, retro: "Sumaste 4,184 a 8. La conversión es un producto: 8 × 4,184." }
+    explicacion: "8 cal/cm² × 4,184 J/cal = 33,5 J/cm². Es el valor que aparece en la tabla de categorías para la categoría 2."
+    dificultad: 1
+
+  - id: p03
+    tipo: opcion-unica
+    enunciado: "Un sistema trifásico tiene 13 800 V entre fases. ¿Cuál es la clase de guante dieléctrico más baja cuya tensión máxima de uso lo cubre?"
+    opciones:
+      - { texto: "Clase 2.", correcta: true, retro: "Correcto: su tensión máxima de uso (17 000 V) supera 13 800 V. Es la más baja que lo cubre." }
+      - { texto: "Clase 0.", retro: "La clase 0 llega a 1000 V: muy por debajo de 13 800 V." }
+      - { texto: "Clase 1.", retro: "La clase 1 llega a 7500 V: no alcanza 13 800 V." }
+      - { texto: "Clase 3.", retro: "Cubre la tensión, pero no es la más baja: la clase 2 ya la cubre." }
+    explicacion: "En circuitos trifásicos se toma la tensión entre fases. La clase 1 llega a 7500 V y la clase 2, a 17 000 V, así que la clase 2 es la más baja que cubre 13 800 V. Esta tensión de distribución exige además personal calificado y procedimiento."
+    dificultad: 2
+
+  - id: p04
+    tipo: opcion-unica
+    enunciado: "En la jerarquía de controles, ¿dónde queda el equipo de protección personal?"
+    opciones:
+      - { texto: "Al final: es la última barrera, cuando el peligro no se pudo eliminar ni controlar mejor.", correcta: true, retro: "Correcto: primero se elimina, se sustituye y se controla; el EPP reduce la lesión si todo lo demás falló." }
+      - { texto: "Al principio, porque es lo más barato.", retro: "Lo más barato no es lo más seguro: el EPP depende de que lo uses bien y no evita el accidente." }
+      - { texto: "Al mismo nivel que eliminar el peligro.", retro: "No: eliminar el peligro quita la causa; el EPP solo reduce la lesión." }
+      - { texto: "No forma parte de la jerarquía.", retro: "Sí forma parte: es el último escalón." }
+    explicacion: "La jerarquía va de lo más a lo menos eficaz: eliminar, sustituir, controles de ingeniería, advertencias y controles administrativos, y por último el EPP."
+    dificultad: 1
+
+  - id: p05
+    tipo: opcion-multiple
+    enunciado: "Vas a abrir un tablero para un trabajo que requiere ropa con clasificación de arco. ¿Qué NO debes llevar puesto? Marca todo lo que corresponda."
+    opciones:
+      - { texto: "Camiseta interior de poliéster.", correcta: true, retro: "Correcto: el poliéster se funde y se pega a la piel." }
+      - { texto: "Reloj metálico.", correcta: true, retro: "Correcto: el metal conduce y se calienta; no se llevan joyas ni relojes." }
+      - { texto: "Cadena de oro.", correcta: true, retro: "Correcto: es un objeto conductor." }
+      - { texto: "Camiseta interior de algodón.", retro: "El algodón es una fibra natural: es aceptable debajo de la ropa con clasificación de arco." }
+      - { texto: "Calzado dieléctrico.", retro: "Es parte del equipo, no algo que debas evitar." }
+    explicacion: "Evita fibras que se funden (nailon, poliéster, licra, acetato) y objetos metálicos o conductores. El algodón y la ropa con clasificación de arco sí son adecuados."
+    dificultad: 1
+
+  - id: p06
+    tipo: verdadero-falso
+    repasoDe: M6-L03
+    enunciado: "Si llevas guantes dieléctricos y ropa con clasificación de arco, ya no hace falta verificar la ausencia de tensión con un detector."
+    respuesta: false
+    retroVerdadero: "Es falso: el EPP es la última barrera y no sustituye a la verificación de ausencia de tensión."
+    retroFalso: "Correcto: la verificación de ausencia de tensión forma parte de las reglas de oro y siempre se hace; el EPP se suma, no la reemplaza."
+    explicacion: "La condición de trabajo sin tensión se logra con bloqueo, verificación de ausencia de tensión (probando el detector antes y después) y puesta a tierra. El EPP protege si algo falla."
+    dificultad: 1
+
+  - id: p07
+    tipo: verdadero-falso
+    enunciado: "Los protectores de cuero que se llevan sobre los guantes dieléctricos aportan el aislamiento eléctrico."
+    respuesta: false
+    retroVerdadero: "Es falso: el cuero no aísla; el aislamiento lo da el caucho."
+    retroFalso: "Correcto: el protector solo defiende el caucho de cortes y abrasión; el aislamiento lo da el guante de caucho."
+    explicacion: "El protector de cuero se usa sobre el guante dieléctrico para protegerlo mecánicamente. Si el protector se humedece o se perfora, hay que sustituirlo."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M6-L01
+    enunciado: "¿Qué parte del arco eléctrico lanza metralla y lanza al trabajador, aunque lleve ropa con clasificación de arco?"
+    opciones:
+      - { texto: "La explosión de arco (onda de presión).", correcta: true, retro: "Correcto: es la onda de presión y la metralla; por eso se usan casco, tapones y se mantiene la distancia." }
+      - { texto: "El relámpago de arco (radiación térmica).", retro: "El relámpago es la radiación térmica y luminosa; la ropa con clasificación de arco limita la quemadura que causa." }
+      - { texto: "El contacto indirecto.", retro: "El contacto indirecto es un choque por masas puestas en tensión por una falla, no un efecto del arco." }
+      - { texto: "El choque por contacto directo.", retro: "El choque es el paso de corriente por el cuerpo, no la onda de presión." }
+    explicacion: "El relámpago de arco quema por radiación; la explosión de arco proyecta objetos y presión. La ropa con clasificación de arco cubre lo primero, y no lo segundo."
+    dificultad: 2

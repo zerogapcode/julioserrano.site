@@ -1,0 +1,27 @@
+# Términos que usa M6-L05 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: prueba-de-aire
+    termino: "prueba de aire"
+    ingles: "air inflation test"
+    categoria: seguridad
+    definicion: "Revisión de un guante dieléctrico que consiste en enrollar el puño o inflarlo y comprobar a oído y a la mejilla que no se escapa aire."
+    sinonimos: ["prueba de inflado"]
+    relacionados: [guante-dielectrico, equipo-de-proteccion-personal]
+    leccion: M6-L05
+  - slug: protector-de-cuero
+    termino: "protector de cuero"
+    ingles: "leather protector"
+    categoria: seguridad
+    definicion: "Guante de cuero que se lleva sobre el guante dieléctrico para protegerlo de cortes y abrasión; no aporta aislamiento."
+    sinonimos: ["protectores de cuero"]
+    relacionados: [guante-dielectrico, equipo-de-proteccion-personal]
+    leccion: M6-L05
+  - slug: casco-clase-e
+    termino: "casco clase E"
+    ingles: "class E hard hat"
+    categoria: seguridad
+    definicion: "Casco de seguridad ensayado para aislar de tensiones eléctricas altas, sin partes metálicas que conduzcan."
+    sinonimos: ["casco dieléctrico", "casco eléctrico"]
+    relacionados: [equipo-de-proteccion-personal]
+    leccion: M6-L05

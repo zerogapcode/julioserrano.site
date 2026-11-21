@@ -1,7 +1,91 @@
 ---
 codigo: C01
-titulo: "Ley de ohm y potencia"
-descripcion: "Próximamente."
+titulo: "Ley de Ohm y potencia"
+descripcion: "Con dos datos halla tensión, corriente, resistencia o impedancia y potencia, en corriente continua o en CA monofásica y trifásica con factor de potencia."
 categoria: basicos
-estado: borrador
+lecciones: [M1-L01, M1-L02, M1-L07, M1-L09]
+normas: ["IEC 60050-131", "IEEE 1459"]
+tablas: []
+advertencia: "En CA usa valores eficaces. En un motor, P es la potencia eléctrica que toma de la red, no la potencia mecánica de la placa."
+estado: generado
 ---
+
+## Para qué sirve
+
+Con dos de las cuatro magnitudes de un circuito (tensión, corriente, resistencia y potencia) halla las otras dos: la corriente de un calentador según su placa, la resistencia de un elemento de horno o la potencia que toma un motor trifásico. En CA añade las potencias aparente y reactiva, el ángulo de desfase y la impedancia de la carga.
+
+## Cómo usarla
+
+1. Elige el tipo de circuito: corriente continua, CA monofásica o CA trifásica.
+2. Escribe dos valores y deja vacíos los otros dos. Puedes escribir la unidad («13,8 kV», «250 mA», «1,5 kW») o elegirla en el selector.
+3. En CA escribe el factor de potencia (FP), tomado de la placa; para una carga resistiva pura, 1. En trifásica, indica si la carga está en estrella o en triángulo: solo cambia la impedancia y los valores de fase.
+4. Pulsa «Calcular». Cada resultado indica si es dato o calculado, y «Cómo se calculó» muestra cada fórmula con tus números.
+
+Escribe los miles sin punto (1500, no 1.500): la calculadora lee el punto como coma decimal y te avisa cuando puede haber confusión.
+
+## Cómo se calcula
+
+En corriente continua, y en cargas resistivas puras en CA con valores eficaces:
+
+<Formula nombre="Ley de Ohm y potencia" variables={[{s:'V', d:'tensión', u:'V'}, {s:'I', d:'corriente', u:'A'}, {s:'R', d:'resistencia', u:'Ω'}, {s:'P', d:'potencia', u:'W'}]}>
+
+$$
+V = I \cdot R \qquad P = V \cdot I = I^2 \cdot R = \frac{V^2}{R}
+$$
+
+</Formula>
+
+En CA monofásica, la resistencia se sustituye por la impedancia y entra el factor de potencia:
+
+<Formula nombre="Potencias en CA monofásica" variables={[{s:'Z', d:'impedancia', u:'Ω'}, {s:'S', d:'potencia aparente', u:'VA'}, {s:'\\text{FP}', d:'factor de potencia, igual a cos φ'}, {s:'Q', d:'potencia reactiva', u:'VAR'}, {s:'\\varphi', d:'ángulo de desfase entre tensión y corriente', u:'°'}]}>
+
+$$
+\begin{aligned}
+Z &= \frac{V}{I} & S &= V \cdot I \\
+P &= S \cdot \text{FP} & Q &= S \cdot \operatorname{sen}\varphi
+\end{aligned}
+$$
+
+</Formula>
+
+En CA trifásica equilibrada se usan la tensión y la corriente de línea. La conexión fija los valores de fase: en estrella, $V_f = V_L / \sqrt{3}$ e $I_f = I_L$; en triángulo, $V_f = V_L$ e $I_f = I_L / \sqrt{3}$. La impedancia por fase es $Z_f = V_f / I_f$.
+
+<Formula nombre="Potencia trifásica" variables={[{s:'V_L', d:'tensión de línea', u:'V'}, {s:'I_L', d:'corriente de línea', u:'A'}, {s:'S', d:'potencia aparente total', u:'VA'}, {s:'P', d:'potencia activa total', u:'W'}]}>
+
+$$
+\begin{aligned}
+S &= \sqrt{3} \cdot V_L \cdot I_L \\
+P &= \sqrt{3} \cdot V_L \cdot I_L \cdot \text{FP}
+\end{aligned}
+$$
+
+</Formula>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Potencia que toma el motor de una bomba trifásica" verificar={[{expr:'sqrt(3)*480*40', esperado:33255}, {expr:'sqrt(3)*480*40*0.85/1000', esperado:28.27}, {expr:'480/sqrt(3)', esperado:277.1}, {expr:'480/sqrt(3)/40', esperado:6.928}, {expr:'deg(acos(0.85))', esperado:31.8}, {expr:'sqrt(3)*480*40*sin(acos(0.85))/1000', esperado:17.52}, {expr:'sqrt(28.27^2+17.52^2)', esperado:33.26}]}>
+  <Datos>Motor trifásico en estrella · 480 V entre líneas · 40 A por línea · FP 0,85.</Datos>
+  <Paso n="1" titulo="Potencia aparente">$S = \sqrt{3} \cdot 480\ \text{V} \cdot 40\ \text{A} = 33\,255\ \text{VA} \approx 33{,}26\ \text{kVA}$ <Porque>Con valores de línea el factor es √3. Con valores de fase sería $3 \cdot V_f \cdot I_f$, y da lo mismo.</Porque></Paso>
+  <Paso n="2" titulo="Potencia activa">$P = S \cdot \text{FP} = 33{,}26\ \text{kVA} \cdot 0{,}85 = 28{,}27\ \text{kW}$</Paso>
+  <Paso n="3" titulo="Impedancia por fase">En estrella, $V_f = 480\ \text{V} / \sqrt{3} = 277{,}1\ \text{V}$ e $I_f = 40\ \text{A}$, así que $Z_f = 277{,}1\ \text{V} / 40\ \text{A} = 6{,}928\ \Omega$.</Paso>
+  <Resultado>P = 28,27 kW; S = 33,26 kVA; $Z_f = 6{,}928\ \Omega$ por fase.</Resultado>
+  <Comprobacion>Con φ = arccos 0,85 = 31,8°, Q = S · sen φ = 17,52 kVAR, y $\sqrt{28{,}27^2 + 17{,}52^2} = 33{,}26$ kVA ✓. Pulsa el ejemplo «Motor trifásico» de la calculadora y verás los mismos valores.</Comprobacion>
+</EjemploResuelto>
+
+## Limitaciones
+
+- Supone régimen permanente, tensión senoidal de 60 Hz y valores eficaces. No calcula la corriente de arranque de un motor.
+- En trifásica supone una carga equilibrada: las tres fases con la misma tensión, corriente y FP.
+- Con cargas no lineales (variadores, fuentes electrónicas) hay armónicos y el FP real es menor que el coseno del desfase: usa el que mide un analizador de redes.
+- En un motor, P es la potencia eléctrica que toma de la red; la potencia de placa es la mecánica en el eje, que es menor por las pérdidas.
+- La resistencia de un calentador o de un bombillo medida en frío es menor que la de trabajo, porque aumenta con la temperatura.
+- No dimensiona conductores ni protecciones: eso exige el CEN.
+
+**Herramienta educativa; no reemplaza el diseño profesional ni la consulta del CEN.**
+
+## Referencias
+
+<Revision id="c01-r01" tipo="normativa" severidad="baja" ref="IEC 60050-131; IEEE 1459" confianza="media" estado="pendiente" motivo="Identificación de las normas de definiciones de potencia; confirmar títulos y ediciones vigentes.">
+- IEC 60050-131, Vocabulario Electrotécnico Internacional, teoría de circuitos: definiciones de potencia activa, reactiva y aparente y de factor de potencia.
+- IEEE 1459: definiciones para medir las magnitudes de potencia eléctrica en condiciones senoidales, no senoidales, equilibradas y desequilibradas.
+</Revision>

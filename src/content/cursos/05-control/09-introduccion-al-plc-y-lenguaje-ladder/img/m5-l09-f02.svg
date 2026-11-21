@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 480 400" font-family="JetBrains Mono, monospace" font-size="12">
+  <title>Ciclo de barrido del PLC: leer entradas, ejecutar el programa, escribir salidas y diagnóstico</title>
+  <defs>
+    <marker id="m5l09f02-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--accent)"/></marker>
+  </defs>
+  <!-- flechas en sentido horario -->
+  <polyline points="330,82 390,82 390,168" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#m5l09f02-fl)"/>
+  <polyline points="390,226 390,318 336,318" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#m5l09f02-fl)"/>
+  <polyline points="150,318 90,318 90,232" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#m5l09f02-fl)"/>
+  <polyline points="90,174 90,82 144,82" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#m5l09f02-fl)"/>
+  <!-- fase 1 arriba -->
+  <rect x="150" y="56" width="180" height="52" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <text x="240" y="76" text-anchor="middle" font-size="13" fill="var(--fg)">1 · Leer entradas</text>
+  <text x="240" y="96" text-anchor="middle" fill="var(--muted)">bornes → imagen</text>
+  <!-- fase 2 derecha -->
+  <rect x="310" y="174" width="160" height="52" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <text x="390" y="194" text-anchor="middle" font-size="13" fill="var(--fg)">2 · Ejecutar</text>
+  <text x="390" y="214" text-anchor="middle" fill="var(--muted)">renglón 1, 2, 3…</text>
+  <!-- fase 3 abajo -->
+  <rect x="150" y="292" width="180" height="52" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <text x="240" y="312" text-anchor="middle" font-size="13" fill="var(--fg)">3 · Escribir salidas</text>
+  <text x="240" y="332" text-anchor="middle" fill="var(--muted)">imagen → bornes</text>
+  <!-- fase 4 izquierda -->
+  <rect x="10" y="174" width="160" height="52" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <text x="90" y="194" text-anchor="middle" font-size="13" fill="var(--fg)">4 · Diagnóstico</text>
+  <text x="90" y="214" text-anchor="middle" fill="var(--muted)">y comunicación</text>
+  <!-- centro -->
+  <text x="240" y="194" text-anchor="middle" fill="var(--fg)">tiempo de ciclo</text>
+  <text x="240" y="214" text-anchor="middle" font-size="13" fill="var(--accent)">1 a 50 ms</text>
+  <text x="240" y="380" text-anchor="middle" fill="var(--fg-2)">Se repite sin parar mientras la CPU está en RUN</text>
+</svg>

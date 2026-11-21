@@ -1,0 +1,40 @@
+# Términos que usa M5-L08 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: limite-de-corriente
+    termino: "límite de corriente"
+    ingles: "current limit"
+    categoria: control
+    definicion: "Ajuste del arrancador suave o del variador que impide que la corriente del motor pase de un valor fijado durante el arranque."
+    relacionados: [arrancador-suave, corriente-de-arranque, rampa-de-aceleracion]
+    leccion: M5-L08
+  - slug: resistencia-de-frenado
+    termino: "resistencia de frenado"
+    ingles: "braking resistor"
+    categoria: control
+    definicion: "Resistencia conectada al bus de CC del variador que disipa en calor la energía que devuelve el motor al frenar una carga de gran inercia."
+    sinonimos: ["resistencias de frenado"]
+    relacionados: [bus-de-cc, variador-de-frecuencia, rampa-de-desaceleracion]
+    leccion: M5-L08
+  - slug: corrientes-en-rodamientos
+    termino: "corrientes en rodamientos"
+    ingles: "bearing currents"
+    categoria: maquinas
+    definicion: "Corrientes que los pulsos de salida de un variador inducen a través de los rodamientos del motor y que pueden picar sus pistas."
+    relacionados: [variador-de-frecuencia, modulacion-por-ancho-de-pulso]
+    leccion: M5-L08
+  - slug: entrada-analogica
+    termino: "entrada analógica"
+    ingles: "analog input"
+    categoria: control
+    definicion: "Borne que recibe una señal continua, como 0-10 V o 4-20 mA, y la convierte en un valor, por ejemplo la referencia de velocidad del variador."
+    sinonimos: ["entradas analógicas", "AI"]
+    relacionados: [lazo-de-corriente-de-4-20-ma, variador-de-frecuencia]
+    leccion: M5-L08
+  - slug: contactor-de-salida
+    termino: "contactor de salida"
+    ingles: "output contactor"
+    categoria: control
+    definicion: "Contactor entre los bornes U-V-W del variador y el motor; solo se maniobra con el variador parado."
+    relacionados: [variador-de-frecuencia, contactor]
+    leccion: M5-L08

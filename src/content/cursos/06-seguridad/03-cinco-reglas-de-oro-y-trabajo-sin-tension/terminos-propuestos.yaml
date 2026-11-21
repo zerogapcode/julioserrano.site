@@ -1,0 +1,27 @@
+# Términos que usa M6-L03 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: realimentacion
+    termino: "realimentación"
+    ingles: "backfeed"
+    categoria: seguridad
+    definicion: "Energización inesperada de un circuito desconectado desde otra fuente, como un grupo electrógeno, un transformador alimentado por su secundario o un mando externo."
+    sinonimos: ["retroalimentación", "energización inversa"]
+    relacionados: [energizacion-inversa, cinco-reglas-de-oro, interruptor-de-transferencia]
+    leccion: M6-L03
+  - slug: tension-inducida
+    termino: "tensión inducida"
+    ingles: "induced voltage"
+    categoria: seguridad
+    definicion: "Tensión que aparece en un conductor desconectado por el campo eléctrico o magnético de conductores energizados cercanos; justifica la puesta a tierra temporal."
+    sinonimos: ["tensiones inducidas"]
+    relacionados: [puesta-a-tierra-temporal, tension-fantasma]
+    leccion: M6-L03
+  - slug: seccionador
+    termino: "seccionador"
+    ingles: "disconnector"
+    categoria: instalaciones
+    definicion: "Aparato que abre un circuito sin carga y deja una separación visible o con indicador fiable; no siempre puede cortar corriente de carga."
+    sinonimos: ["seccionadores", "cuchilla", "cuchillas"]
+    relacionados: [medio-de-desconexion, cinco-reglas-de-oro]
+    leccion: M6-L03

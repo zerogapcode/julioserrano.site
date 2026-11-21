@@ -1,7 +1,96 @@
 ---
 codigo: C14
-titulo: "Desbalance de tension"
-descripcion: "Próximamente."
+titulo: "Desbalance de tensión y reducción de potencia"
+descripcion: "Calcula el desbalance de tensión o de corriente de un motor trifásico con la definición de NEMA MG 1 y la potencia que puede dar según su curva de reducción."
 categoria: mantenimiento
-estado: borrador
+lecciones: [M2-L03, M2-L08]
+normas: ["NEMA MG 1, 14.36", "NEMA MG 1, 12.45"]
+tablas: []
+advertencia: "El factor de reducción se leyó de una reproducción de la curva de NEMA MG 1 y está en revisión técnica. Reducir la carga es una medida temporal: corrige la causa del desbalance."
+estado: generado
 ---
+
+## Para qué sirve
+
+Un motor trifásico con tensiones desiguales en sus bornes se calienta más de lo normal: un desbalance de tensión pequeño produce uno de corriente varias veces mayor. Esta calculadora te da el desbalance con la definición de NEMA MG 1, referencia internacional usada en la industria venezolana, y la potencia que el motor puede dar según su curva de reducción.
+
+También acepta las tres corrientes de línea medidas con la pinza amperimétrica.
+
+## Cómo usarla
+
+<Pasos>
+
+1. Mide las tres tensiones entre fases en los bornes del motor, con el motor trabajando con su carga habitual.
+2. Escríbelas en la calculadora, con coma o punto decimal.
+3. Si quieres la potencia admisible, escribe la potencia de placa en HP o en kW.
+4. Opcional: escribe las tres corrientes de línea, medidas una fase a la vez.
+
+</Pasos>
+
+<Seguridad nivel="advertencia">
+<Revision id="c14-r01" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Medición en los bornes de un motor energizado: condiciones resumidas; el procedimiento completo está en M2-L01 y M2-L03.">
+Medir en los bornes de un motor energizado es trabajo con tensión: solo personal calificado, con EPP, un instrumento de la categoría adecuada y procedimiento (lecciones M2-L01 y M2-L03).
+</Revision>
+</Seguridad>
+
+## Cómo se calcula
+
+NEMA MG 1 divide la mayor desviación respecto del promedio entre ese mismo promedio.
+
+<Formula nombre="Desbalance de tensión (NEMA MG 1)" variables={[{s:'D_V', d:'desbalance de tensión', u:'%'}, {s:'V_{\\text{prom}}', d:'promedio de las tres tensiones entre fases', u:'V'}, {s:'\\Delta V_{\\text{máx}}', d:'mayor desviación de una tensión respecto del promedio, sin signo', u:'V'}]}>
+
+$$
+V_{\text{prom}} = \frac{V_{L1\text{-}L2} + V_{L2\text{-}L3} + V_{L3\text{-}L1}}{3} \qquad D_V = 100 \cdot \frac{\Delta V_{\text{máx}}}{V_{\text{prom}}}
+$$
+
+</Formula>
+
+Con las corrientes se usa la misma fórmula, pero la reducción de potencia solo se calcula con el desbalance de tensión.
+
+<Formula nombre="Potencia admisible" variables={[{s:'P_{\\text{adm}}', d:'potencia que el motor puede dar sin sobrecalentarse', u:'HP o kW'}, {s:'f', d:'factor de reducción de la curva', u:'—'}, {s:'P', d:'potencia de placa', u:'HP o kW'}]}>
+
+$$
+P_{\text{adm}} = f \cdot P
+$$
+
+</Formula>
+
+<Revision id="c14-r02" tipo="tabla" severidad="media" ref="NEMA MG 1, 14.36 (Figura 14-1)" confianza="media" estado="pendiente" motivo="Factores leídos de una reproducción de la Figura 14-1 de NEMA MG 1 (tabla nema-mg1-desbalance, sin verificar). La interpolación lineal entre filas es criterio de la calculadora.">
+El factor sale de la curva de NEMA MG 1, leída cada 0,5 %. Entre dos filas, la calculadora interpola en línea recta y redondea el factor a dos decimales.
+</Revision>
+
+<Revision id="c14-r03" tipo="normativa" severidad="media" ref="NEMA MG 1, 12.45 y 14.36" confianza="media" estado="pendiente" motivo="Umbrales de 1 % y 5 % tomados de las notas de la tabla nema-mg1-desbalance (fuentes secundarias); cotejar con NEMA MG 1.">
+Hasta 1 % de desbalance el factor vale <ValorTabla tabla="nema-mg1-desbalance" fila="1" columna="factor" />: no hay reducción. La curva termina en 5 %, con <ValorTabla tabla="nema-mg1-desbalance" fila="5" columna="factor" />; por encima, NEMA no recomienda operar el motor.
+</Revision>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Bomba de un hidroneumático en un edificio de 208 V" verificar={[{expr:'(194+204+202)/3', esperado:200}, {expr:'max(abs(194-200), abs(204-200), abs(202-200))', esperado:6}, {expr:'100*6/200', esperado:3}, {expr:'10*0.88', esperado:8.8}, {expr:'8.8*0.7457', esperado:6.56}, {expr:'200*3/100', esperado:6}]}>
+  <Datos>Motor de 10 HP (7,46 kW) a 208 V · en sus bornes: $V_{L1\text{-}L2} = 194\ \text{V}$, $V_{L2\text{-}L3} = 204\ \text{V}$, $V_{L3\text{-}L1} = 202\ \text{V}$.</Datos>
+  <Paso n="1" titulo="Promedio">$V_{\text{prom}} = (194 + 204 + 202)\ \text{V} / 3 = 200\ \text{V}$</Paso>
+  <Paso n="2" titulo="Desviación máxima">$|194 - 200| = 6\ \text{V}$; las otras dos dan 4 V y 2 V. <Porque>Cuenta la mayor, por encima o por debajo del promedio.</Porque></Paso>
+  <Paso n="3" titulo="Desbalance">$D_V = 100 \cdot 6\ \text{V} / 200\ \text{V} = 3{,}0\ \%$</Paso>
+  <Paso n="4" titulo="Potencia admisible"><Revision id="c14-r04" tipo="tabla" severidad="media" ref="NEMA MG 1, 14.36 (Figura 14-1)" confianza="media" estado="pendiente" motivo="Factor de la tabla nema-mg1-desbalance, sin verificar. Si cambia, recalcula 8,8 HP y 6,56 kW y las expresiones de verificar (0.88).">Con 3 %, la curva da $f$ = <ValorTabla tabla="nema-mg1-desbalance" fila="3" columna="factor" />, así que $P_{\text{adm}} = 8{,}8\ \text{HP}$ (6,56 kW).</Revision></Paso>
+  <Resultado>Desbalance de 3,0 %: mientras se corrige la causa, el motor no debe dar más de 8,8 HP.</Resultado>
+  <Comprobacion>El 3 % de 200 V son 6 V, la desviación máxima ✓</Comprobacion>
+</EjemploResuelto>
+
+<EnVenezuela>
+En edificios con servicio de 208Y/120 V, una causa común son las cargas monofásicas mal repartidas entre las fases. Revisa ese reparto antes de culpar al motor.
+</EnVenezuela>
+
+## Limitaciones
+
+- La curva es para motores de inducción polifásicos; no la uses para otros equipos.
+- <Revision id="c14-r05" tipo="tabla" severidad="media" ref="U.S. DOE, guía de motores (2014)" confianza="media" estado="pendiente" motivo="Relación de 6 a 10 veces tomada de las notas de la tabla nema-mg1-desbalance (U.S. DOE); dato técnico sin cotejar.">No hay curva para el desbalance de corriente; suele ser de 6 a 10 veces el de tensión.</Revision>
+- <Revision id="c14-r06" tipo="normativa" severidad="baja" ref="IEC 60034-26" confianza="media" estado="pendiente" motivo="Definición del desbalance por componentes simétricas (IEC/TS 60034-26); confirmar edición y alcance.">La IEC lo define con las componentes simétricas; sus valores difieren un poco de los de NEMA <Norma ref="IEC 60034-26" />.</Revision>
+- Reducir la carga no corrige la causa: revisa bornes flojos, contactos picados del contactor, fusibles de bancos de capacitores y el reparto de cargas.
+- La curva viene de NEMA MG 1, no del Código Eléctrico Nacional (CEN, FONDONORMA 200:2009).
+
+**Herramienta educativa; no reemplaza el diseño profesional ni la consulta del CEN.**
+
+## Referencias
+
+- NEMA MG 1, cláusulas 12.45 y 14.36 (Figura 14-1).
+- U.S. DOE, *Premium Efficiency Motor Selection and Application Guide* (2014).
+- Lecciones M2-L03 y M2-L08; práctica P02.

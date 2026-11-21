@@ -1,0 +1,41 @@
+/*
+ * SIM-07: lo que <sim-secuencial> añade a sim.css (todo bajo .ss para no tocar otros simuladores).
+ * Nada depende solo del color: la línea de estado y la tabla dicen lo mismo en texto.
+ */
+.ss .ss-linea { order: -1; padding: 8px 10px 4px; border: 1px solid var(--line); background: var(--bg); }
+@container (min-width: 880px) {
+  .ss:not(.sim-compacto) .sim-lateral > .ss-linea { order: -5; }
+}
+.ss .ss-linea svg { display: block; width: 100%; height: auto; max-height: 150px; overflow: visible; }
+.ss .ss-cinta-marco { fill: none; stroke: var(--line-3); stroke-width: 2; }
+.ss .ss-cinta-banda { fill: none; stroke: var(--off); stroke-width: 3; stroke-dasharray: 8 7; }
+.ss .ss-rodillo { fill: var(--panel); stroke: var(--fg-2); stroke-width: 1.5; }
+.ss .ss-rotulo { font: 500 11px var(--mono); fill: var(--fg-2); }
+.ss .ss-caida { fill: none; stroke: var(--off); stroke-width: 2; stroke-dasharray: 2 4; }
+.ss .ss-tolva { fill: none; stroke: var(--line-3); stroke-width: 2; }
+.ss .ss-derrame { display: none; fill: var(--fault); }
+.ss .ss-derrame text { font: 600 11px var(--mono); }
+.ss [data-cinta].is-marcha .ss-cinta-banda { stroke: var(--accent); }
+.ss [data-cinta].is-falla .ss-cinta-banda { stroke: var(--fault); }
+.ss .ss-linea[data-m2='marcha'] .ss-caida { stroke: var(--accent); }
+.ss .ss-linea[data-derrame='true'] .ss-derrame { display: inline; }
+
+/* Dos motores en la columna lateral: tarjetas más bajas que la de SIM-01. */
+.ss .ss-motor { padding: 8px 12px; gap: 12px; }
+.ss .ss-motor .sim-vent { width: 56px; height: 56px; }
+.ss .ss-motor .sim-motor-estado { font-size: 17px; }
+.ss .ss-motor .sim-motor-sub { margin: 2px 0 6px; font-size: 12.5px; }
+
+/* Las designaciones (-Q1, -M2) no se parten en el guion. */
+.ss .sim-tag, .ss .ss-nw, .ss .sim-motor-sub span { white-space: nowrap; }
+
+/* Potencia de -M1 y de -M2, lado a lado cuando caben. */
+.ss .ss-potencias:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ss .ss-cinta-banda { stroke-dashoffset: 0 !important; }
+}
+@media (forced-colors: active) {
+  .ss [data-cinta].is-marcha .ss-cinta-banda { stroke: Highlight; }
+  .ss .ss-derrame { fill: Mark; }
+}

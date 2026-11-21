@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 340" role="img" aria-labelledby="t d" fill="none" stroke="currentColor" stroke-width="2"><title id="t">Línea de tiempo del marco legal venezolano</title><desc id="d">LOPCYMAT 2005, Reglamento Parcial 2006, NT-01-2008 derogada, NT-04-2023 vigente desde el 12-09-2023; NFPA 70E y OSHA como referencia internacional.</desc>
+<line x1="74" y1="26" x2="74" y2="262" stroke="var(--line-2)"/>
+<circle cx="74" cy="40" r="8" fill="var(--accent)" stroke="var(--accent)"/>
+<text x="58" y="45" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="end" fill="var(--fg)" stroke="none" font-weight="700">2005</text>
+<text x="98" y="37" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="start" fill="var(--fg)" stroke="none" font-weight="700">LOPCYMAT</text>
+<text x="98" y="55" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start" fill="var(--fg-2)" stroke="none" font-weight="400">G.O. 38.236, 26-07-2005</text>
+<circle cx="74" cy="108" r="8" fill="var(--accent)" stroke="var(--accent)"/>
+<text x="58" y="113" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="end" fill="var(--fg)" stroke="none" font-weight="700">2006</text>
+<text x="98" y="105" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="start" fill="var(--fg)" stroke="none" font-weight="700">Reglamento Parcial</text>
+<text x="98" y="123" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start" fill="var(--fg-2)" stroke="none" font-weight="400">Decreto 5.078</text>
+<circle cx="74" cy="176" r="8" fill="var(--fault)" stroke="var(--fault)"/>
+<text x="58" y="181" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="end" fill="var(--fg)" stroke="none" font-weight="700">2008</text>
+<text x="98" y="173" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="start" fill="var(--fg)" stroke="none" font-weight="700">NT-01-2008</text>
+<text x="98" y="191" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start" fill="var(--fg-2)" stroke="none" font-weight="400">DEROGADA (ya no rige)</text>
+<circle cx="74" cy="244" r="8" fill="var(--ok)" stroke="var(--ok)"/>
+<text x="58" y="249" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="end" fill="var(--fg)" stroke="none" font-weight="700">2023</text>
+<text x="98" y="241" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="start" fill="var(--fg)" stroke="none" font-weight="700">NT-04-2023</text>
+<text x="98" y="259" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start" fill="var(--fg-2)" stroke="none" font-weight="400">VIGENTE desde 12-09-2023</text>
+<rect x="20" y="288" width="420" height="40" rx="6" stroke="var(--muted)" stroke-dasharray="6 4"/>
+<text x="230" y="305" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle" fill="var(--fg-2)" stroke="none" font-weight="400">Referencia internacional (no es ley):</text>
+<text x="230" y="321" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle" fill="var(--fg-2)" stroke="none" font-weight="400">NFPA 70E (2024) · OSHA</text>
+</svg>

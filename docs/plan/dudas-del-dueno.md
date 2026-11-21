@@ -80,3 +80,199 @@
 - Conexión NEMA de cada sentido de giro (T1+T8/T4+T5 vs T1+T5/T4+T8): confirmar con MG 1.
 - Centrífugo 70–80 % de n_s; capacitores 125/165/250 V y 370/440 V, ±5/±6 %; resistencia de descarga 20 kΩ/5 W: práctica habitual.
 - 430.32(A)(2) y (B)(2) (protector térmico integral) del NEC.
+## M5-L02
+- Confirmar con IEC 60947-4-1 vigente: múltiplos de durabilidad (AC-3 6/1 Ie; AC-4 6/6; AC-1 1/1), apartado 8.2.1.2 y márgenes de bobina (85–110 %, 75–20 %).
+- Valores de catálogo genérico (9/12/18/25 A AC-3; 32 A AC-1) ilustrativos.
+## M5-L05
+- Numeración IEC 60204-1:2016 (9.3.2, 9.3.4, 9.3.5) y anexo K de IEC 60947-5-1 (apertura positiva).
+- Final de sobrerrecorrido en polipastos/montacargas: cotejar con la norma de aparatos de elevación.
+- Regionalismo «santamaría».
+- f01 dibuja la potencia sin -Q1 ni -F2 (simplificación declarada).
+- Designadores de finales de carrera: lección y serie C usan -S4/-S5; serie B de ejercicios usa -B3/-B4 → unificar.
+## M5-L03
+- 430.32(A)(1) (125 %/115 %) y 430.43 (rearranque automático) del NEC.
+- Tiempos de clases de disparo 10/20/30 a 7,2×Ie (IEC 60947-4-1:2018): tabla no transcrita → transcribir a src/data/tablas (r03, alta).
+- Criterio CEN para usar guardamotor como protección del circuito ramal (baja confianza).
+- Umbrales PTC 3,6 kΩ / 1,6 kΩ (IEC 60947-8).
+- Enlaza P14, que el manifiesto asigna a M5-L07.
+## M5-L06
+- INCOHERENCIA DE PLATAFORMA: tres disposiciones distintas de -K3 (plantilla DSL potencia: estrella-triangulo, simulador SIM-04, calculadora C07: «-K1 y -K3 ≥ 0,58·In» solo vale si -K3 se deriva antes de -K1). Unificar plantilla DSL, SIM-04 y C07; la lección dibuja la potencia como SVG propio y no da tamaños de -K1/-K3.
+- 125 % aplicado a In/√3 (430.32 con -F2 en devanados): confirmar en CEN 2009.
+- Pausa de ~50 ms y criterio para ajustar -K4: práctica de fabricante.
+## M5-L07
+- IEC 60947-5-2: colores/pines M12 (BN 1, WH 2, BU 3, BK 4) y distancia asegurada 0,81·Sn.
+- Factores de reducción por material (inox 0,7; latón 0,5; aluminio 0,4): valores de catálogo.
+- NAMUR NE 43 (<3,6 mA, >21 mA) y 20 m de cable IO-Link.
+- Precarga hidroneumático: 2 psi bajo la presión de arranque.
+- Sin máximo de arranques por hora (remite al fabricante).
+- Vía 3 usa NC 21-22 de -K5 con -H4: verificar contra el cableado del simulador SIM-06.
+## M5-L09
+- IEC 61131-3: ¿edición 2013 o 2025? Tratamiento de IL (obsoleta).
+- Numeral de parada de emergencia IEC 60204-1:2016 (9.2.3.4.2).
+- Usa la ficha F11 por no existir ficha de PLC: decidir si se crea una propia o se amplía F11.
+- Tiempos del ejemplo (filtro 3 ms, relé de salida 10 ms, contactor 20 ms) ilustrativos.
+## M5-L08 (RETENIDA: seguridad alta r07, espera de descarga y verificación del bus de CC)
+- Decisión tuya: ¿se mantiene alta (retiene la página) o se baja a media para publicarla con insignia? El contrato pide alta para procedimientos de trabajo sin tensión.
+- 430.122(A) (125 % de la corriente de entrada del variador) y numeración de la Parte X del Art. 430: del NEC.
+- Rangos de arranque (suave 2–4×In, variador 1–1,5×In, Y-Δ 2–2,7×In) orientativos; desclasificación en monofásico según fabricante.
+## M6-L02 (RETENIDA: 4 marcas legal/alta r01–r04)
+- Texto oficial de NT-04-2023 NO leído: vigencia (12-09-2023), derogación de NT-01-2008 y Providencia 0245-2023 (G.O. 42.712) vienen de la investigación previa; no se citan artículos de la norma.
+- No se citan artículos del Reglamento Parcial (Decreto 5.078).
+- Confirmar que la LOPCYMAT 2005 no tenga reformas posteriores (se cotejaron arts. 39–41, 44, 46, 53, 54, 56, 57, 69, 73, 74 contra el texto de Provea).
+- «Oficinas regionales» de INPSASEL sin nombres; aplicación al trabajo eléctrico (choque, arco, energía almacenada) es interpretación nuestra.
+- El validador no admite sección «Practica» sin <Herramienta>: la actividad se incluyó en «En Venezuela».
+## M6-L01 (RETENIDA: r04, r05, r07, r11 médico/alta; r06 seguridad/alta)
+- Tabla iec-60479-1-zonas-ca verificado:false, celdas de texto de memoria; no trae mA de curvas b, c1, c2, c3. Solo se cita 0,5 mA (curva a) y el cambio de curva b de 10 a 5 mA (edición 2005).
+- Resistencias del cuerpo (10 000, 1500, 3000, 2500 Ω) didácticas.
+- «Varios miles de °C» del arco y 1,2 cal/cm² (~5 J/cm²) de NFPA 70E: cotejar edición.
+- Secuencia mínima de primeros auxilios (r11): debe revisarla un médico del trabajo.
+## M6-L04 (RETENIDA: seguridad alta r02, r03, r06)
+- 110.25 y 430.102 del NEC 2005/2008.
+- Orden de los ocho pasos y reglas de cambio de turno/candado ajeno siguen OSHA 1910.147 y NFPA 70E: validar con instructor certificado y el procedimiento de la planta.
+- Valores del variador (4700 µF, 22 kΩ, 50 V) didácticos.
+- Se quitó el esquema DSL del arrancador (el validador exige encontrar-falla en el quiz si hay esquema); remite a M5-L04.
+- Coherencia con M6-L03 (cinco reglas de oro, probador comprobado antes y después) por comprobar al escribirla.
+## P01 (RETENIDA: seguridad alta r01, r03, r04; médica alta r05)
+- Valores del banco (transformador 50 VA, fusibles 2/1/1 A, 24 V CA) ejemplares: ajustar al equipo real del taller.
+- Clase de guantes dieléctricos no fijada (la decide el instructor según ART).
+- «Neutro a tierra con varios voltios, avisa»: criterio sin umbral numérico.
+- Probadores de dos polos no indican a 24 V: fase A con multímetro, probador solo a 120 V.
+- Variante a 120 V solo descrita en texto.
+- Números verificados a mano (no con node).
+## M6-L06
+- Condición que obliga al permiso de trabajo energizado (NFPA 70E 130.2(B)): redactada como «frontera restringida o mayor riesgo de arco», confianza baja.
+- Segunda persona (edición 2027): no verificado. Plazo de revisión de etiqueta (5 años) y contenido mínimo (130.5(H)).
+- Numeración de la Sección 110.16 del CEN (marcado de riesgo de arco).
+- Tablas NFPA 70E del sitio (fronteras, categorías de EPP) verificado:false; la lección las usa con <ValorTabla>.
+## M6-L09 (RETENIDA: seguridad alta r01, r02, r10; médico alta r03–r06; dato-local alta r09)
+- Cifras de RCP (100–120/min, 30:2, solo compresiones si no estás entrenado): cotejar con guías AHA/ERC vigentes y con curso certificado.
+- COVENIN 1040 (extintores portátiles): número y vigencia (confianza baja); clasificación NFPA 10 clase C usada en Venezuela.
+- Cobertura VEN 911: no se da otro teléfono; se recomienda anotar bomberos, protección civil y Cruz Roja locales.
+- Pértiga de rescate: solo baja tensión, sin distancias; confirmar con el procedimiento del empleador.
+- Ficha F15 (emergencia por choque) enlazada; en borrador.
+## M6-L05 (RETENIDA: seguridad alta r04, r05, r13; legal alta r03; tabla alta r06, r09; normativa alta r07, r08)
+- LOPCYMAT: sin número de artículo (deberes de suministro y uso de EPP).
+- COVENIN 2237-89: título y alcance del temario, no verificados.
+- Guantes a 480 V: clase 00 deja solo 20 V de margen; el ejemplo propone clase 0 (práctica habitual) sin marca específica.
+- Tablas astm-d120-guantes y nfpa-70e-2024-categorias-epp verificado:false.
+- De memoria: casco clase E (Z89.1), calzado EH (F2413), marcado IEC 60900, prueba de aire (ASTM F496). NFPA 70E 2024 vs 2027.
+- Sin sección «Practica» (no hay herramienta aplicable). PNG a 360 px no revisados.
+## M6-L03 (RETENIDA: seguridad alta r02, r03, r04, r05, r07, r09; normativa alta r01)
+- NFPA 70E 120.6 (M2-L01 cita 120.6(7)): cotejar con 2027. Cinco reglas de oro atribuidas a EN 50110-1 y práctica industrial: confirmar cita.
+- IEC 61230 e IEC 61243-3 con confianza media. Datos del variador (2200 µF, 100 kΩ, 50 V) didácticos.
+- Usa simulador diagnostico reto r2 (SIM-05 sin modo LOTO propio). Ficha F13 slug f13-loto-y-cinco-reglas-de-oro.
+## M6-L08 (RETENIDA: médico alta, primeros auxilios del golpe de calor)
+- Números COVENIN de ruido (1565) y calor/frío (2254) de memoria, confianza baja; no se da ningún límite venezolano (se usa NIOSH 85 dBA como referencia).
+- Tabla de iluminancias COVENIN 2249-93: transcripción parcial de fuente secundaria; sin renglones de salas de tableros/subestaciones.
+- Sala de baterías: LIE del hidrógeno 4 %, pauta <1 %, IEEE 484. SF6 ~5× más denso que el aire.
+- Normativa ambiental venezolana sobre PCB no verificada.
+- Sin sección «Practica» (sin herramienta).
+## P04 (RETENIDA: seguridad alta r01, r03, r04; normativa alta r05)
+- Criterio 25 Ω (250.56) del NEC 2005/2008.
+- Criterio de aceptación al 52/72 %: «pocos por ciento»; decidir si se fija un número.
+- Tensión parásita máxima E–P según fabricante.
+- Distancias de carretes (5, 20, 30 m) y varilla de práctica 2,4 m: ejemplo coherente con M2-L06.
+- No hay simulador de telurómetro: usa la calculadora de resistencias serie-paralelo.
+## P02 (RETENIDA: seguridad alta r02, r03, r04)
+- Motor de ejemplo (1 HP, 3,4 A) ilustrativo; la hoja de registro usa la placa del motor real.
+- EPP genérico sin cifras: ajustar a M6-L05.
+- Prueba de secuencia en bornes 1, 3, 5 de -K1 con -Q1 cerrado y motor parado: confirmar que el taller acepta ese punto energizado.
+- Sin inyección física de desbalance (por seguridad); se calcula con datos medidos.
+## P05 (RETENIDA: seguridad alta r01, r03, r05; médico alta r06)
+- Sin simulador de iluminación: usa calculadora de caída de tensión y CADe_SIMU. El DSL no tiene conmutador de tres vías ni tomacorriente (tres vías = dos selectores; tomacorriente en SVG).
+- 14 AWG con protección máx. 15 A (240.4(D)) y tierra 14 AWG (250.122) salen de tablas sin verificar.
+- Tornillo latón=fase, plateado=neutro, verde=tierra: práctica habitual (dato local).
+- Lámparas 24 V/10 W, fusibles 2/1/1 A, interruptor de 15 A: ejemplo.
+## P10 (RETENIDA: seguridad alta r01, r03, r05, r06; normativa alta r04)
+- Placa del motor (1 HP, 1,9 A, FS 1,15) inventada: debe cuadrar con el motor real del taller.
+- La prueba en frío retira -F3 para no medir el devanado de -T1.
+- Primario de -T1 de dos fases después de -Q1: confirmar criterio del taller.
+- Disparo de -F2 simulado con el botón de prueba del relé (sin sobrecarga real).
+- 1788 palabras (por encima del rango 1000–1600): recortar si se desea.
+## M6-L07 (RETENIDA: seguridad alta r08 atmósfera/ventilación, r09 vigía no entra a rescatar)
+- NVF 187:2003 no vista: colores y formas siguen ISO 3864 (r01).
+- 19,5 %/23,5 % de O2, 10 % del LIE, 22 kN de anclaje, 1,2 m y 1,8 m: OSHA como referencia; no se confirmó norma venezolana de alturas/espacios confinados.
+- 110.26(B) y Sección 450 parte III del NEC 2005/2008.
+- OSHA 1910.23 y ANSI A14 (escaleras) como referencia.
+- Sin «Practica» ni ficha (F20 en borrador).
+## P11 (RETENIDA: seguridad alta r01, r03, r04; médico alta r06)
+- Valores del banco (50 VA, 8 VA de bobina, 2 W por lámpara, motor 0,37 kW) de ejemplo.
+- IEC 60204-1 apartados 9.2.3 y 10.7: numeración con confianza baja.
+- El simulador arranque-directo no tiene variante de mando desde dos puntos (el manifiesto la prevé): usa el reto r1 y remite a CADe_SIMU; pedir la variante.
+- Seta con NA 13-14 solo para señalización: opción de diseño propia, que el instructor debe confirmar.
+- 1839 palabras (por encima de 1000–1600).
+## P12 (RETENIDA: seguridad alta r02, r04)
+- 125 % de 430.32(A)(1) del NEC.
+- Cruce L1-L3 en la entrada de -K2 con salidas juntas a -F2: convención propia, coherente con M5-L05.
+- Conductores intermedios 6 a 9 no numerados por el DSL: añadidos a la lista de cables.
+- AC-3 y enclavamiento mecánico según fabricante. P10 añadido como prerrequisito.
+## P15 (RETENIDA: seguridad alta r02, r03, r04)
+- Corriente de arranque 6× nominal: supuesto didáctico.
+- Numeración propia (61–63, 71–73, 81–83, 90) para la potencia de -M2 (el DSL dibuja un solo motor).
+- Título «cintas transportadoras» vs slug «dos motores». Prácticas M5 a 24 V dependen de que el taller tenga -T1.
+- Figura p15-f01 no recapturada a 360 px; 1615 palabras.
+## P03 (RETENIDA: seguridad alta r01, r02, r03)
+- Pasos de bloqueo/verificación y descarga de 4× el tiempo de prueba: fuentes secundarias de IEEE 43.
+- Clase de guante: a criterio del instructor. ¿IEEE 43-2013 exige IR e IP a la vez? Se siguió el criterio conjunto de C10.
+- Regla «mitad por cada 10 °C» aproximada para termoestables. Solo motor de alambre redondo de baja tensión (sin preformadas ni MT).
+## P09 (RETENIDA: seguridad alta r01, r04, r07)
+- Neutro sólido con transferencia de 2 polos (250.30 y 702, base NEC 2005/2008) y retiro del puente neutro-tierra de la planta según manual del equipo.
+- Mínimo 1 MΩ de aislamiento: criterio de taller. Rangos ±5 % y 59–61 Hz: criterio de la práctica.
+- El resultado de 3 kVA de «Simúlalo primero» no se comprobó en la calculadora respaldo-baterias-y-planta (comprobar en la revisión de herramientas).
+- Sin esquema DSL (transferencia mecánica).
+## P13 (RETENIDA: seguridad alta r02, r03, r04; normativa alta r06)
+- 125 % de 430.32(A)(1) aplicado a In/√3 (devanado): confirmar con CEN 2009.
+- Motor de ejemplo 1 HP, 6 puntas, 220/380 V Δ/Y en red de 208 V (−5,5 % de la placa), inventado («usa tu placa»).
+- Esquema con dos 21-22 cruzados y 13-14 de -K2 antes de -K1, como SIM-04; la pausa de ~50 ms no se fija.
+- Conductores 5–12 de mando y 54 (puente de estrella): numeración propia.
+- 1846 palabras (sobre el rango).
+## P08 (RETENIDA: seguridad alta r01, r03, r04, r05; tabla alta r06)
+- Requiere fuente de c.a. variable y aislada (variac + transformador de aislamiento): confirmar que el taller la tiene.
+- Resistencias de devanados solo cualitativas. 300 % de la Tabla 450.3(B) y numeración IEEE C57.12.00 por cotejar.
+- Calibre de conductores lo indica el instructor (sin ampacidad).
+- PLATAFORMA: el esquema DSL dibuja el primario de -T1 como «L1-L2» aunque el montaje lo alimenta H1-H2 (el texto lo aclara).
+## P06 (RETENIDA: seguridad alta r01, r04, r05; tabla alta r02; normativa alta r03, r06)
+- 10 AWG con -Q1 de 30 A (columna 60 °C y 240.4(D)): confirmar redacción en CEN 2009.
+- -Q4 de 20 A como respaldo del DPS: valor didáctico; continuidad de interruptor GFCI abierta (OL) con -Q2 abierto: comprobar.
+- Puesta en servicio a 120/240 V: ¿viable en talleres INCES/TSU? Si solo hay 120 V, el instructor debe adaptarla. No hay variante a 24 V.
+- ±5 % de tolerancia: criterio de taller.
+- DSL no representa GFCI, DPS ni barra de tierra (SVG aparte); E1/E2 modeladas como lámparas blancas.
+## P14 (RETENIDA: seguridad alta r04, r05; médico alta r06; tabla alta; normativa alta 430.32(A)(1))
+- Motor de 1 HP a 208 V con placa 3,8 A y fusible de mando de 2 A: ejemplos.
+- -K5 se alimenta por el 11-14 de -F4 (como M5-L07): si falta fase o red, -K5 pierde su memoria y la bomba no rearranca hasta que el agua toque E1.
+- Si -K5 y -F4 admiten 24 V depende del modelo (marca de fabricante).
+- Primer arranque de potencia: el instructor controla ausencia de tensión y desconexión de -M1 (pasos 1 y 6): validar.
+- 1997 palabras (sobre 1000–1600; las tablas cuentan como prosa).
+## P18 (RETENIDA: seguridad alta r01, r03, r06, r07)
+- Convivencia de candados instructor/alumnos (r04) y EPP al medir con mando de 24 V energizado.
+- 125 % de 430.32(A)(1) del NEC.
+- Resistencia de bobina y fusible -F3 según fabricante.
+- Mediciones clave del banco de fallas = las del simulador (120 V) llevadas a 24 V: cotejar en banco real.
+- D09 (contactor soldado) y D10 (falta de fase) solo en simulador; D01–D08 y D11 los inyecta el instructor con el tablero bloqueado. No incluye esquema de D11 mal cableado.
+- 1777 palabras (sobre el rango).
+## P19 (RETENIDA: 5 marcas de seguridad alta r01–r05)
+- -Q2 como segundo punto de aislamiento es diseño didáctico; en P10 el primario de -T1 se toma después de -Q1: verificar que el cableado del banco encaje con P10.
+- Bobina de 80 Ω es del modelo de 120 V del simulador; la real de 24 V «según fabricante».
+- Puesta a tierra temporal (regla 4) en el banco de 460 V: criterio del instructor.
+- Esquema DSL copiado de P10 sin repasar en PNG; 1614 palabras.
+## P07 (RETENIDA: seguridad alta r02, r04, r07)
+- Prueba de polaridad con 24 V deducida de la inductancia mutua (cos 120° = −0,5): ~12 V bien, ~36 V invertida; PROBAR EN UN MOTOR REAL ANTES DE PUBLICAR (r05).
+- Esquema serie/paralelo supone dos estrellas separadas (neutro a T7-T8-T9, puente T4-T5-T6): cotejar con placa real (r03). Solo 9 puntas en estrella.
+- Red de 208 V en paralelo: bobinas 9,6 % bajo diseño, al límite del 10 %: el instructor decide.
+- Resistencias (5/10/20/5 Ω) y transformador de 100 VA de ejemplo. Esquema DSL no visto en PNG; 1620 palabras.
+## P20 (RETENIDA: seguridad alta r01, r02)
+- Nota 2 de la tabla de guantes (tensión de ensayo aplicada entre 1 y 3 min): no usada; decidir si se cita.
+- «Puesta en servicio» breve a propósito: el instructor decide el destino de piezas rechazadas (ensayo, reparación del fabricante o descarte).
+- Prueba de aire sin duración ni presión concretas (depende del fabricante y la empresa).
+- Paso 1 de «Puesta en servicio» algo seco. 1601 palabras.
+## P16 (RETENIDA: seguridad alta r01, r04, r05, r07; normativa alta r03)
+- Motor/variador de ejemplo (1 HP, 460 V, 1,9 A, 1730 rpm; entrada 2,3 A) distintos a los del simulador (10 HP, 12,5 A): decidir si se unifican. En muchos talleres venezolanos no hay 460 V (haría falta 208/240 V) (r02).
+- Espera de descarga del bus (5–15 min), potenciómetro 10 kΩ, no megóhmetro con motor conectado al variador: según fabricante.
+- Numeración de regleta (+24 V, DI1, +10 V, AI1, GND) sigue el simulador; cada fabricante usa la suya.
+- 430.122(A) del NEC 2005/2008.
+- El DSL no tiene plantilla de variador (DI como bobinas rele).
+## P17 (RETENIDA: seguridad alta r01, r03, r05, r06; normativa alta r04)
+- 125 % de 430.32(A)(1) del NEC.
+- Direcciones %IX/%QX deben coincidir con el entorno de programación real.
+- Requiere PLC, fuente y bobina de 24 V CC en el taller; si el mando es 120 V CA, cambiar bobina, lámparas y común de salidas.
+- Motor de ejemplo 1 HP a 460 V, 1,9 A. 1839 palabras.

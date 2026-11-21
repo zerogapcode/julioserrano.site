@@ -1,7 +1,292 @@
 ---
 codigo: P15
 titulo: "Arranque secuencial de cintas transportadoras"
+descripcion: "Arma el mando de dos cintas que arrancan en orden y paran en orden inverso, pruébalo en frío y ponlo en servicio con instructor."
 modulo: control
-estado: borrador
-actualizado: 2026-11-18
+nivel: intermedio
+duracionMin: 150
+estado: generado
+actualizado: 2026-11-21
+modo: taller-supervisado
+prerrequisitos: [M5-L02, M5-L04, M2-L01, M6-L03, M6-L04, M6-L05, P10]
+lecciones: [M5-L02, M5-L03, M5-L04, M5-L01]
+simuladores: [arranque-secuencial]
+fichas: [F11, F04]
+seguridadCritica: true
 ---
+
+## Datos de la práctica
+
+<Tabla titulo="Datos">
+
+| Dato | Valor |
+|---|---|
+| Código y módulo | P15, Control |
+| Nivel y duración | Intermedio, unas 2 h 30 min |
+| Modo | Taller supervisado: los pasos con tensión de red solo con instructor |
+| Grupo | 2 o 3 personas: una cablea, otra lee la lista de cables, otra anota |
+
+</Tabla>
+
+## Objetivo y competencias
+
+Al terminar, habrás armado y probado el mando de dos cintas: -M2 (alimentación) no arranca si -M1 (descarga) no está en marcha, y el paro es en orden inverso.
+
+- Cablear el contacto -K1 (23-24) como permiso de arranque de -K2.
+- Cablear -K2 (23-24) en paralelo con -S1, y solo con -S1.
+- Probar el mando sin tensión de red y medir continuidad contra una tabla.
+- Registrar lo medido y explicar cada falla encontrada.
+
+## Requisitos previos
+
+Debes haber cursado M5-L02, M5-L04, M2-L01, M6-L03, M6-L04 y M6-L05 (trabajo sin tensión, bloqueo y EPP), y haber hecho la práctica P10. Sin eso, no cierras -Q1.
+
+## Simúlalo primero
+
+<Herramienta tipo="simulador" id="arranque-secuencial" reto="r1">Con todo parado, pulsa Marcha M2 (-S4). Resultado esperado: no pasa nada, porque el 23-24 de -K1 está abierto. Luego arranca -M1 y después -M2.</Herramienta>
+
+<Herramienta tipo="simulador" id="arranque-secuencial" reto="r2">Con las dos cintas en marcha, pulsa Paro M1 (-S1). Resultado esperado: -M1 sigue girando; solo para después de parar -M2 con -S3.</Herramienta>
+
+## Materiales, equipos y herramientas
+
+<Tabla titulo="Lista de materiales">
+
+| Elemento | Valor nominal |
+|---|---|
+| Interruptores automáticos -Q1 y -Q2 | Del tablero del taller; ramal de cada motor |
+| Contactores -K1 y -K2 | Bobina de 24 V CA; cada uno con bloque auxiliar 23-24 y 43-44 |
+| Relés térmicos -F2 y -F5 | Rango que incluya la corriente de placa |
+| Transformador de mando -T1 | 120 V a 24 V CA (relación 5:1) |
+| Fusible -F3 | Del lado de 24 V |
+| Seta -S0, pulsadores -S1 a -S4 | -S0, -S1 y -S3 con contacto NC; -S2 y -S4 con NA |
+| Lámparas -H1, -H3 (verde) y -H2 (ámbar) | 24 V CA |
+| Motores -M1 y -M2 | Ejemplo: 1 HP (0,75 kW), 230 V; usa tus datos de placa |
+| Multímetro, destornilladores aislados, etiquetas, candado y tarjeta | Multímetro con la categoría que pide M2-L01 |
+
+</Tabla>
+
+<Revision id="p15-r01" tipo="fabricante" severidad="baja" confianza="alta" estado="pendiente" motivo="Tensión de bobina, bloques auxiliares y rango del térmico dependen de cada fabricante.">
+Revisa en la placa de cada contactor su tensión de bobina y el bloque auxiliar; ajusta cada térmico según el manual del fabricante.
+</Revision>
+
+## EPP requerido
+
+<Revision id="p15-r02" tipo="seguridad" severidad="alta" ref="M6-L05; COVENIN 2237-89" confianza="media" estado="pendiente" motivo="EPP mínimo para trabajar en un tablero de baja tensión; la clase de guante y la ropa los define la evaluación de riesgos del taller.">
+Gafas de seguridad, guantes aislantes de la clase que defina el instructor (inspeccionados antes de usarlos), ropa de algodón de manga larga, sin cadenas ni relojes, y calzado de seguridad dieléctrico.
+</Revision>
+
+## Análisis de riesgo (ART)
+
+<Seguridad nivel="peligro" titulo="Tensión de red en la potencia">
+El mando va a 24 V, pero la potencia de los motores es de red trifásica: el cierre de -Q1 y -Q2 lo haces solo con el instructor.
+</Seguridad>
+
+<Tabla titulo="Análisis de riesgo de la práctica">
+
+| Peligro | Consecuencia | Control |
+|---|---|---|
+| Partes vivas en -Q1, -K1, -K2 | Choque eléctrico, quemadura | Trabajo sin tensión, bloqueo, instructor |
+| Arranque inesperado de una cinta | Atrapamiento, golpe | Bloqueo de -Q1 y -Q2; guardas puestas; nadie junto a los rodillos |
+| Puentear un térmico o la seta por error | Motor dañado, paro de emergencia anulado | Revisar la lista de cables; probar la seta en la puesta en servicio |
+| Material acumulado al parar mal | Derrame, atasco | Respetar el orden de paro |
+| Conductor suelto en un borne | Calentamiento, falso contacto | Apriete verificado y tirón suave |
+
+</Tabla>
+
+## Esquemas y lista de cables
+
+El mando recomendado para iniciarse es de 24 V CA con -T1. Con mando a 120 V CA solo cambian el origen de la alimentación y la tensión de bobinas y lámparas. La potencia de -M1 es la de la figura del esquema; la de -M2 es igual, con -Q2, -K2 y -F5.
+
+```esquema titulo="Arranque secuencial de dos cintas: mando a 24 V y potencia de -M1" id="p15-f02"
+alimentacion: 24 V CA, T1, F3
+T1 = transformador
+F3 = fusible
+S0 = pulsador-emergencia "Emergencia"
+F2 = rele-termico
+F5 = rele-termico
+S1 = pulsador "Paro M1"
+S2 = pulsador "Marcha M1"
+S3 = pulsador "Paro M2"
+S4 = pulsador "Marcha M2"
+K1 = contactor "Cinta de descarga"
+K2 = contactor "Cinta de alimentación"
+H1 = lampara verde "M1 en marcha"
+H3 = lampara verde "M2 en marcha"
+H2 = lampara ambar "Falla"
+via: S0[11-12] {2} F2[95-96] {3} ( S1[11-12] | K2[23-24] ) {4} ( S2[13-14] | K1[13-14] ) {5} K1
+via: {2} F5[95-96] {6} S3[11-12] {7} ( S4[13-14] | K2[13-14] ) {8} K1[23-24] {9} K2
+via: K1[43-44] {10} H1
+via: K2[43-44] {11} H3
+via: ( F2[97-98] | F5[97-98] ) {12} H2
+potencia: directo Q1 K1 F2 M1
+```
+
+<Figura src="./img/p15-f01.svg" alt="Disposición de la línea: la cinta de alimentación -M2 descarga sobre la cinta -M1, que lleva el material al destino; el arranque va de -M1 a -M2 y el paro de -M2 a -M1." pie="El orden de arranque va contra el flujo del material; el de paro, a favor." />
+
+<Tabla titulo="Lista de cables (mando)">
+
+| De | A | Conductor |
+|---|---|---|
+| -F3 (salida) | -S0 (11) | 1 |
+| -S0 (12) | -F2 (95), -F5 (95) | 2 |
+| -F2 (96) | -S1 (11), -K2 (23) | 3 |
+| -S1 (12), -K2 (24) | -S2 (13), -K1 (13) | 4 |
+| -S2 (14), -K1 (14) | -K1 (A1) | 5 |
+| -F5 (96) | -S3 (11) | 6 |
+| -S3 (12) | -S4 (13), -K2 (13) | 7 |
+| -S4 (14), -K2 (14) | -K1 (23) | 8 |
+| -K1 (24) | -K2 (A1) | 9 |
+| -K1 (44) | -H1 (X1) | 10 |
+| -K2 (44) | -H3 (X1) | 11 |
+| -F2 (98), -F5 (98) | -H2 (X1) | 12 |
+| -K1 (A2), -K2 (A2), -H1, -H2, -H3 (X2) | Común de -T1 | 0 |
+
+</Tabla>
+
+<Tabla titulo="Lista de cables (potencia de -M2)">
+
+| De | A | Conductor |
+|---|---|---|
+| -Q2 (2, 4, 6) | -K2 (1, 3, 5) | 61, 62, 63 |
+| -K2 (2, 4, 6) | -F5 (1, 3, 5) | 71, 72, 73 |
+| -F5 (2, 4, 6) | -M2 (U1, V1, W1) | 81, 82, 83 |
+| Carcasa de -M2 | Barra de tierra | 90 (verde) |
+
+</Tabla>
+
+La potencia de -M1 se cablea como en P10.
+
+## Montaje paso a paso
+
+<Pasos>
+
+1. Con el instructor, abre -Q1 y -Q2, y aplica el bloqueo de M6-L04. **Verifica:** las dos palancas bloqueadas y con tarjeta.
+2. Monta la potencia de -M2 con la lista de cables y conecta la tierra. **Verifica:** cada conductor tiene su número y los bornes están apretados.
+3. Cablea el mando por vías, en el orden de la lista: primero las vías de -K1 y -K2. **Verifica:** cada borne tiene como máximo dos conductores.
+4. Instala -K1 (23-24) en serie con la bobina de -K2, después del paralelo de -S4 con -K2 (13-14). **Verifica:** el conductor 8 llega al 23 de -K1.
+5. Instala -K2 (23-24) en paralelo con -S1 solamente. **Verifica:** el 3 y el 4 son los de -S1, y -S0 y -F2 quedan fuera del puente.
+6. Cablea las lámparas: -H1 por -K1 (43-44), -H3 por -K2 (43-44), -H2 por los 97-98. **Verifica:** -H2 es la ámbar.
+
+</Pasos>
+
+<Revision id="p15-r03" tipo="seguridad" severidad="alta" ref="M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Resumen del procedimiento de trabajo sin tensión; el procedimiento completo y vigente es el de M6-L03 y M6-L04.">
+Para conectar o tocar bornes, el trabajo es sin tensión: abre, bloquea y etiqueta, verifica la ausencia de tensión con un instrumento que antes y después probaste en una fuente conocida, y solo entonces trabaja.
+</Revision>
+
+## Prueba en frío
+
+Con -Q1 y -Q2 abiertos, bloqueados y sin tensión verificada, y con -T1 desconectado, mide entre el conductor 1 (lado de -S0) y el común 0.
+
+<Tabla titulo="Valores esperados en frío">
+
+| Maniobra | Esperado |
+|---|---|
+| Todo en reposo | Abierto (OL) |
+| Mantén pulsado -S2 | Resistencia de la bobina de -K1 |
+| Mantén pulsado -S4, -K1 en reposo | Abierto: -K1 (23-24) está abierto |
+| Pulsa -S4 y cierra -K1 a mano | Resistencia de la bobina de -K2 |
+| Pulsa -S2 y -S4 con -K1 cerrado a mano | Bobinas de -K1 y -K2 en paralelo, menor que cada una |
+| Pulsa -S0 (seta) y -S2 | Abierto |
+| Mide 95-96 de -F2 y -F5 | Continuidad |
+
+</Tabla>
+
+Anota antes la resistencia de cada bobina medida en sus bornes A1-A2: es tu referencia.
+
+Si algún valor no coincide, no sigas: avisa al instructor.
+
+## Puesta en servicio
+
+Primero el mando, luego la potencia, siempre con el instructor.
+
+<Pasos>
+
+1. Con el instructor, retira el bloqueo de -T1 y energiza el mando con los motores desconectados (-Q1 y -Q2 abiertos). **Verifica:** no enciende ninguna lámpara.
+2. Pulsa -S4. **Verifica:** -K2 no cierra. Pulsa -S2: -K1 cierra, se retiene y -H1 enciende.
+3. Pulsa -S4: -K2 cierra y -H3 enciende. Pulsa -S1. **Verifica:** -K1 sigue cerrado.
+4. Pulsa -S3 y luego -S1. **Verifica:** primero cae -K2, después -K1.
+5. Arranca las dos y acciona la seta -S0. **Verifica:** caen -K1 y -K2 a la vez y no rearrancan al liberarla.
+6. Con el instructor, cierra -Q1 y -Q2. Arranca en orden y comprueba el giro de cada cinta. **Verifica:** cada cinta gira en su sentido y sin ruido anormal.
+
+</Pasos>
+
+<Revision id="p15-r04" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Procedimiento de energización y prueba funcional con tensión de red; solo personal calificado con EPP.">
+La energización la hace el instructor. El trabajo en tensión no es la norma: si puedes comprobar algo sin tensión, hazlo así. Nunca pruebes solo.
+</Revision>
+
+## Hoja de registro
+
+<Tabla titulo="Hoja de registro">
+
+| Prueba | Esperado | Observado |
+|---|---|---|
+| Bobina -K1 / -K2 (Ω) | Según el fabricante | |
+| -S4 con -M1 parada | No arranca -M2 | |
+| Orden de arranque | -M1 y luego -M2 | |
+| -S1 con las dos en marcha | No para -M1 | |
+| Orden de paro | -M2 y luego -M1 | |
+| Seta -S0 | Paran las dos | |
+
+</Tabla>
+
+Escribe también fecha, motores y placa, y la firma de tu instructor.
+
+<EjemploResuelto titulo="Tiempo de vaciado y arranque escalonado" verificar={[{expr:'12/1.5', esperado:8}, {expr:'8*1.25', esperado:10}, {expr:'2*6*4.2', esperado:50.4}, {expr:'6*4.2+4.2', esperado:29.4}]}>
+  <Datos>Cinta -M1 de 12 m a 1,5 m/s. Motores de 4,2 A cada uno. Corriente de arranque supuesta: 6 veces la nominal.</Datos>
+  <Paso n="1" titulo="Vaciado">$t = L/v = 12/1{,}5 = 8\ \text{s}$; con 25 % de margen, el temporizador se ajusta a 10 s.</Paso>
+  <Paso n="2" titulo="Pico simultáneo">Arrancando juntos: $2 \cdot 6 \cdot 4{,}2 = 50{,}4\ \text{A}$.</Paso>
+  <Paso n="3" titulo="Pico escalonado">Con -M1 ya en marcha: $6 \cdot 4{,}2 + 4{,}2 = 29{,}4\ \text{A}$.</Paso>
+  <Resultado>
+    <Revision id="p15-r05" tipo="tabla" severidad="media" ref="CEN, Tabla 430.250" confianza="media" estado="pendiente" motivo="Valor leído de la tabla cen-430-250, sin verificar; el 6 es un supuesto didáctico.">
+    La corriente de 1 HP a 230 V es <ValorTabla tabla="cen-430-250" fila="1" columna="v230" /> A. El pico escalonado es unos 29,4 A en vez de 50,4 A.
+    </Revision>
+  </Resultado>
+  <Comprobacion>29,4 A es menor que 50,4 A ✓</Comprobacion>
+</EjemploResuelto>
+
+## Fallas comunes y cómo encontrarlas
+
+<ErroresComunes>
+- **-M2 no arranca, -M1 sí** → mide el 23-24 de -K1 y el 11-12 de -S3: ambas fallas dan el mismo síntoma; la medición dice cuál es.
+- **-M2 se para al soltar -S4** → falta la retención 13-14 de -K2; revisa el conductor 7 y el 8.
+- **-S1 para -M1 con -M2 en marcha** → falta el puente 23-24 de -K2 en paralelo con -S1.
+- **-F2 dispara y -M2 sigue echando material** → el permiso de -K1 quedó solo en la rama de marcha; debe ir después del paralelo, en serie con toda la vía.
+- **-F2 dispara y -M1 sigue girando** → el puente de -K2 abarca también el 95-96; solo va con -S1.
+- **-H2 enciende** → disparó -F2 o -F5; mira cuál y busca la causa antes de rearmar.
+</ErroresComunes>
+
+## Preguntas de cierre
+
+<Comprueba pregunta="¿Por qué -M2 arranca después de -M1?">Para que el material de -M2 caiga sobre una cinta en marcha y no se acumule en ella.</Comprueba>
+
+<Comprueba pregunta="¿Por qué el permiso de -K1 va después de la retención de -K2?">Para que, si -M1 se para por cualquier causa, -K2 también caiga.</Comprueba>
+
+<Comprueba pregunta="¿Qué nunca se puentea con -K2 (23-24)?">Ni la seta -S0 ni los térmicos: solo -S1.</Comprueba>
+
+## Rúbrica
+
+<Tabla titulo="Rúbrica de evaluación">
+
+| Criterio | Cumple |
+|---|---|
+| Usa el EPP indicado | Sí / No |
+| Aplica bloqueo y etiquetado con instructor | Sí / No |
+| Verifica ausencia de tensión | Sí / No |
+| Numera y aprieta bien los conductores | Sí / No |
+| Cablea el permiso de -K1 en el sitio correcto | Sí / No |
+| Cablea -K2 (23-24) solo con -S1 | Sí / No |
+| Hace la prueba en frío con la tabla | Sí / No |
+| Arranca y para en el orden correcto | Sí / No |
+| La seta para las dos cintas | Sí / No |
+| Mantiene el área ordenada | Sí / No |
+| Entrega la hoja de registro completa | Sí / No |
+
+</Tabla>
+
+## Variante sin taller
+
+Abre el simulador «Arranque secuencial» y recorre los retos r1 a r4. Luego usa el modo diagnóstico: mide con el voltímetro entre cada borne y N hasta hallar la falla escondida.
+
+<Revision id="p15-r06" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Práctica local en plantas de agregados y alimentos.">
+En Venezuela, estas líneas son comunes en plantas de agregados, silos y alimentos balanceados; el paro en orden inverso evita derrames.
+</Revision>

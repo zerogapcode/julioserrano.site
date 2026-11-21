@@ -1,0 +1,329 @@
+---
+/**
+ * C06 · Caída de tensión y calibre. Sin props.
+ * Lógica pura: src/lib/calc/caida-de-tension-y-calibre.ts. Elemento: ./calc-caida.ts.
+ * Las tablas se leen de src/data/tablas en el build; al navegador llegan solo las columnas que usa (data-tablas).
+ * Viene cargada con el ejemplo de la página (trifásico 480 V, 45 kW, FP 0,85, 120 m, cobre en tubo de acero, 75 °C).
+ * Todo el contenido dinámico se escribe dentro de .c06 (estilos :global con ámbito en ese nodo).
+ */
+import tabla8 from '../../../data/tablas/cen-cap9-tabla-8.json';
+import tabla9 from '../../../data/tablas/cen-cap9-tabla-9.json';
+import ampacidad from '../../../data/tablas/cen-310-16.json';
+import temperatura from '../../../data/tablas/cen-310-16-correccion-temperatura.json';
+import agrupamiento from '../../../data/tablas/cen-310-15-b-2-a.json';
+import pequenos from '../../../data/tablas/cen-240-4-d.json';
+import { compactarTablas, type TablaCruda } from '../../../lib/calc/caida-de-tension-y-calibre.ts';
+
+const datos = compactarTablas({
+  tabla8: tabla8 as TablaCruda,
+  tabla9: tabla9 as TablaCruda,
+  ampacidad: ampacidad as TablaCruda,
+  temperatura: temperatura as TablaCruda,
+  agrupamiento: agrupamiento as TablaCruda,
+  pequenos: pequenos as TablaCruda,
+});
+const id = 'c06';
+const ej = {
+  sistema: 'tri', modo: 'potencia', V: '480', I: '', P: '45', fp: '0,85', L: '120', unidad: 'm',
+  material: 'cu', tubo: 'acero', limite: '3', columna: '75', metodo: 'tabla9',
+  ambiente: '30', portadores: '3', continua: '0', calibre: '',
+};
+const radio = (nombre: string, valor: string): boolean => (ej as Record<string, string>)[nombre] === valor;
+---
+<calc-caida-tension class="c06" data-ejemplo={JSON.stringify(ej)} data-tablas={JSON.stringify(datos)}>
+  <form class="c06-form" novalidate aria-describedby={`${id}-intro`}>
+    <p class="c06-intro" id={`${id}-intro`}>
+      Escribe los datos con coma o punto decimal. El resultado se actualiza mientras escribes.
+    </p>
+
+    <div class="c06-fila">
+      <fieldset class="c06-grupo">
+        <legend>Sistema</legend>
+        <div class="c06-opciones">
+          <label class="c06-op"><input type="radio" name="sistema" value="mono2" checked={radio('sistema', 'mono2')} /> Monofásico, 2 hilos</label>
+          <label class="c06-op"><input type="radio" name="sistema" value="mono3" checked={radio('sistema', 'mono3')} /> Monofásico 120/240 V, 3 hilos</label>
+          <label class="c06-op"><input type="radio" name="sistema" value="tri" checked={radio('sistema', 'tri')} /> Trifásico</label>
+        </div>
+      </fieldset>
+      <fieldset class="c06-grupo">
+        <legend>Datos de la carga</legend>
+        <div class="c06-opciones">
+          <label class="c06-op"><input type="radio" name="modo" value="corriente" checked={radio('modo', 'corriente')} /> Conozco la corriente</label>
+          <label class="c06-op"><input type="radio" name="modo" value="potencia" checked={radio('modo', 'potencia')} /> Conozco la potencia (kW)</label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="c06-campos">
+      <div class="c06-campo">
+        <label for={`${id}-V`}>
+          <span data-solo="mono2" hidden>Tensión del circuito <i>V</i></span>
+          <span data-solo="mono3" hidden>Tensión entre L1 y L2 <i>V</i></span>
+          <span data-solo="tri">Tensión entre fases <i>V</i><sub>L</sub></span>
+        </label>
+        <span class="c06-entrada">
+          <input id={`${id}-V`} name="V" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.V} aria-describedby={`${id}-V-a ${id}-V-e`} />
+          <span class="c06-u" aria-hidden="true">V</span>
+        </span>
+        <p class="c06-ayuda" id={`${id}-V-a`}>
+          <span data-solo="mono2" hidden>120 V (fase y neutro) o 240 V (dos fases).</span>
+          <span data-solo="mono3" hidden>Normalmente 240 V.</span>
+          <span data-solo="tri">Por ejemplo, 208, 240 o 480 V.</span>
+        </p>
+        <p class="c06-error" id={`${id}-V-e`} data-error="V"></p>
+      </div>
+
+      <div class="c06-campo" data-modo="corriente" hidden>
+        <label for={`${id}-I`}>Corriente de la carga <i>I</i></label>
+        <span class="c06-entrada">
+          <input id={`${id}-I`} name="I" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.I} aria-describedby={`${id}-I-e`} />
+          <span class="c06-u" aria-hidden="true">A</span>
+        </span>
+        <p class="c06-error" id={`${id}-I-e`} data-error="I"></p>
+      </div>
+
+      <div class="c06-campo" data-modo="potencia">
+        <label for={`${id}-P`}>Potencia activa <i>P</i></label>
+        <span class="c06-entrada">
+          <input id={`${id}-P`} name="P" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.P} aria-describedby={`${id}-P-e`} />
+          <span class="c06-u" aria-hidden="true">kW</span>
+        </span>
+        <p class="c06-error" id={`${id}-P-e`} data-error="P"></p>
+      </div>
+
+      <div class="c06-campo">
+        <label for={`${id}-fp`}>Factor de potencia</label>
+        <span class="c06-entrada">
+          <input id={`${id}-fp`} name="fp" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.fp} aria-describedby={`${id}-fp-a ${id}-fp-e`} />
+        </span>
+        <p class="c06-ayuda" id={`${id}-fp-a`}>De 0 a 1. Carga resistiva: 1.</p>
+        <p class="c06-error" id={`${id}-fp-e`} data-error="fp"></p>
+      </div>
+
+      <div class="c06-campo">
+        <label for={`${id}-L`}>Longitud en un sentido <i>L</i></label>
+        <span class="c06-entrada">
+          <input id={`${id}-L`} name="L" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.L} aria-describedby={`${id}-L-a ${id}-L-e`} />
+          <select name="unidad" class="c06-sel" aria-label="Unidad de longitud">
+            <option value="m" selected>m</option>
+            <option value="ft">ft</option>
+          </select>
+        </span>
+        <p class="c06-ayuda" id={`${id}-L-a`}>Del tablero a la carga, por la ruta real del cable (no ida y vuelta).</p>
+        <p class="c06-error" id={`${id}-L-e`} data-error="L"></p>
+      </div>
+    </div>
+
+    <div class="c06-fila">
+      <fieldset class="c06-grupo">
+        <legend>Conductor</legend>
+        <div class="c06-opciones">
+          <label class="c06-op"><input type="radio" name="material" value="cu" checked={radio('material', 'cu')} /> Cobre</label>
+          <label class="c06-op"><input type="radio" name="material" value="al" checked={radio('material', 'al')} /> Aluminio</label>
+        </div>
+      </fieldset>
+      <fieldset class="c06-grupo">
+        <legend>Canalización</legend>
+        <div class="c06-opciones">
+          <label class="c06-op"><input type="radio" name="tubo" value="pvc" checked={radio('tubo', 'pvc')} /> PVC</label>
+          <label class="c06-op"><input type="radio" name="tubo" value="aluminio" checked={radio('tubo', 'aluminio')} /> Aluminio</label>
+          <label class="c06-op"><input type="radio" name="tubo" value="acero" checked={radio('tubo', 'acero')} /> Acero</label>
+        </div>
+      </fieldset>
+      <fieldset class="c06-grupo">
+        <legend>Caída máxima</legend>
+        <div class="c06-opciones">
+          <label class="c06-op"><input type="radio" name="limite" value="3" checked={radio('limite', '3')} /> 3 %</label>
+          <label class="c06-op"><input type="radio" name="limite" value="5" checked={radio('limite', '5')} /> 5 %</label>
+        </div>
+        <p class="c06-ayuda">3 %: un ramal o un alimentador. 5 %: los dos juntos, hasta la carga más lejana.</p>
+      </fieldset>
+    </div>
+
+    <div class="c06-fila">
+      <fieldset class="c06-grupo">
+        <legend>Columna de ampacidad (Tabla 310.16)</legend>
+        <div class="c06-opciones">
+          <label class="c06-op"><input type="radio" name="columna" value="60" checked={radio('columna', '60')} /> 60 °C</label>
+          <label class="c06-op"><input type="radio" name="columna" value="75" checked={radio('columna', '75')} /> 75 °C</label>
+          <label class="c06-op"><input type="radio" name="columna" value="90" checked={radio('columna', '90')} /> 90 °C</label>
+        </div>
+        <p class="c06-ayuda">La temperatura más baja entre el aislamiento del conductor y los terminales del equipo.</p>
+      </fieldset>
+      <fieldset class="c06-grupo">
+        <legend>Método</legend>
+        <div class="c06-opciones">
+          <label class="c06-op"><input type="radio" name="metodo" value="tabla9" checked={radio('metodo', 'tabla9')} /> <span>Tabla 9 (<i>R</i> y <i>X</i><sub>L</sub>)</span></label>
+          <label class="c06-op"><input type="radio" name="metodo" value="simplificado" checked={radio('metodo', 'simplificado')} /> Simplificado (Tabla 8)</label>
+        </div>
+        <p class="c06-ayuda">El simplificado usa solo la resistencia en c.c.: sirve en calibres pequeños.</p>
+      </fieldset>
+    </div>
+
+    <details class="c06-mas">
+      <summary>Ajustes de ampacidad (opcional)</summary>
+      <div class="c06-campos">
+        <div class="c06-campo">
+          <label for={`${id}-ambiente`}>Temperatura ambiente</label>
+          <span class="c06-entrada">
+            <input id={`${id}-ambiente`} name="ambiente" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.ambiente} aria-describedby={`${id}-ambiente-a ${id}-ambiente-e`} />
+            <span class="c06-u" aria-hidden="true">°C</span>
+          </span>
+          <p class="c06-ayuda" id={`${id}-ambiente-a`}>La tabla supone 30 °C; un techo o una sala de máquinas suelen estar más calientes.</p>
+          <p class="c06-error" id={`${id}-ambiente-e`} data-error="ambiente"></p>
+        </div>
+        <div class="c06-campo">
+          <label for={`${id}-portadores`}>Conductores portadores</label>
+          <span class="c06-entrada">
+            <input id={`${id}-portadores`} name="portadores" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value={ej.portadores} aria-describedby={`${id}-portadores-a ${id}-portadores-e`} />
+          </span>
+          <p class="c06-ayuda" id={`${id}-portadores-a`}>Portadores de corriente en la misma canalización. Con más de 3 se reduce la ampacidad.</p>
+          <p class="c06-error" id={`${id}-portadores-e`} data-error="portadores"></p>
+        </div>
+      </div>
+      <label class="c06-op c06-casilla">
+        <input type="checkbox" name="continua" value="1" />
+        <span>Carga continua (3 h o más) o motor: ampacidad de al menos el 125 % de <i>I</i></span>
+      </label>
+    </details>
+
+    <details class="c06-mas">
+      <summary>Comprobar un calibre (opcional)</summary>
+      <div class="c06-campo">
+        <label for={`${id}-calibre`}>Calibre instalado o propuesto</label>
+        <span class="c06-entrada">
+          <select id={`${id}-calibre`} name="calibre" class="c06-sel c06-sel-ancho" aria-describedby={`${id}-calibre-a ${id}-calibre-e`}>
+            <option value="">Ninguno: solo el mínimo</option>
+            {datos.conductores.map((c) => <option value={c.clave}>{c.nombre}</option>)}
+          </select>
+        </span>
+        <p class="c06-ayuda" id={`${id}-calibre-a`}>Muestra su caída y si cumple, junto al calibre mínimo.</p>
+        <p class="c06-error" id={`${id}-calibre-e`} data-error="calibre"></p>
+      </div>
+    </details>
+
+    <div class="c06-acciones">
+      <button type="submit" class="btn btn-primary">Calcular</button>
+      <button type="button" class="btn" data-accion="ejemplo">Ejemplo</button>
+      <button type="button" class="btn" data-accion="limpiar">Limpiar</button>
+    </div>
+  </form>
+
+  <output class="c06-resumen" id={`${id}-resumen`} aria-live="polite" aria-atomic="true">
+    Necesitas JavaScript activo para usar esta calculadora.
+  </output>
+
+  <div class="c06-res" data-res hidden>
+    <div class="c06-cifras" data-cifras></div>
+    <ul class="c06-avisos" data-avisos hidden></ul>
+    <section class="c06-tabla" data-tabla tabindex="0" aria-label="Tabla de calibres cercanos"></section>
+    <details class="c06-pasos">
+      <summary>Cómo se calculó</summary>
+      <ol data-pasos></ol>
+    </details>
+  </div>
+</calc-caida-tension>
+
+<script>
+  import { definirCalculadoraCaida } from './calc-caida.ts';
+  definirCalculadoraCaida();
+</script>
+
+<style>
+  .c06 { display: block; background: var(--panel); border: 1px solid var(--line-2); padding: 20px; }
+  .c06-form { display: grid; gap: 18px; }
+  .c06-intro { margin: 0; font-size: 16px; color: var(--muted); }
+  .c06-fila { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .c06-grupo { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .c06-grupo legend, .c06-campo label {
+    padding: 0; margin-bottom: 6px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--fg-2);
+  }
+  .c06-campo label i, .c06-campo label sub { text-transform: none; }
+  .c06-opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .c06-op {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+    border: 1px solid var(--line-3); background: var(--card); font-size: 16px; cursor: pointer;
+  }
+  .c06-op:has(:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .c06-op:has(:focus-visible) { outline: var(--focus); outline-offset: 2px; }
+  .c06-op input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; flex: 0 0 auto; }
+  .c06-op input:focus-visible { outline: none; }
+  .c06-casilla { margin-top: 14px; padding: 8px 14px; line-height: 1.4; }
+  .c06-campos { display: grid; gap: 14px 18px; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); }
+  .c06-campo { display: flex; flex-direction: column; min-width: 0; }
+  .c06-campo label { display: block; }
+  .c06-entrada { display: flex; align-items: center; gap: 8px; }
+  .c06-entrada input, .c06-sel {
+    height: 46px; padding: 0 12px; border-radius: 0;
+    background: var(--input); border: 1px solid var(--field-border); color: var(--fg);
+    font-family: var(--mono); font-size: 17px;
+  }
+  .c06-entrada input { flex: 1 1 auto; min-width: 0; width: 100%; }
+  .c06-sel { flex: 0 0 4.4em; padding: 0 6px; }
+  .c06-sel-ancho { flex: 1 1 auto; max-width: 18rem; }
+  .c06-entrada input:focus-visible, .c06-sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .c06-entrada [aria-invalid="true"] { border-color: var(--fault); }
+  .c06-u { flex: 0 0 3.2em; font-family: var(--mono); font-size: 15px; color: var(--fg-2); }
+  .c06-ayuda { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted-2); }
+  .c06-error { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--fault); }
+  .c06-error:empty { display: none; }
+  .c06-mas { border: 1px solid var(--line-2); background: var(--card); padding: 0 14px; }
+  .c06-mas[open] { padding-bottom: 14px; }
+  .c06-mas > summary, .c06-pasos > summary {
+    min-height: 44px; display: flex; align-items: center; cursor: pointer;
+    font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .c06-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+  .c06-acciones .btn { min-height: 44px; font-size: 16px; padding: 0 18px; }
+
+  .c06-resumen {
+    display: block; margin: 20px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent);
+    background: var(--card); font-size: 17px; line-height: 1.5;
+  }
+  .c06-resumen[data-estado="incompleto"] { border-left-color: var(--line-3); color: var(--fg-2); }
+  .c06-resumen[data-estado="error"] { border-left-color: var(--fault); }
+  .c06-res { display: grid; gap: 18px; margin-top: 18px; min-width: 0; }
+  .c06-form > *, .c06-res > * { min-width: 0; }
+
+  .c06-cifras { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); }
+  .c06-cifras :global(.c06-cifra) { margin: 0; padding: 12px 14px; background: var(--card); border: 1px solid var(--line-2); min-width: 0; }
+  .c06-cifras :global(.c06-cifra.principal) { border-color: var(--accent); }
+  .c06-cifras :global(dt) { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); }
+  .c06-cifras :global(dd) { margin: 0; }
+  .c06-cifras :global(.valor) { display: block; font-family: var(--mono); font-size: 22px; line-height: 1.3; color: var(--fg); }
+  .c06-cifras :global(.principal .valor) { color: var(--accent); }
+  .c06-cifras :global(.detalle) { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+  .c06-avisos { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .c06-avisos :global(li) { padding: 8px 12px; border-left: 3px solid var(--fault); background: var(--card); font-size: 15px; line-height: 1.5; }
+  .c06-avisos :global(li)::before { content: 'Atención: '; font-weight: 600; color: var(--fault); }
+
+  .c06-tabla { overflow-x: auto; min-width: 0; }
+  .c06-tabla :global(table) { width: 100%; max-width: 48rem; border-collapse: collapse; font-size: 15px; }
+  .c06-tabla :global(caption) { text-align: left; padding-bottom: 8px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .c06-tabla :global(th), .c06-tabla :global(td) { padding: 7px 10px; border-bottom: 1px solid var(--line-2); text-align: right; white-space: nowrap; }
+  .c06-tabla :global(thead th) { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--fg-2); }
+  .c06-tabla :global(th:first-child), .c06-tabla :global(td.txt) { text-align: left; }
+  .c06-tabla :global(tbody th) { font-weight: 500; color: var(--fg-2); }
+  .c06-tabla :global(td) { font-family: var(--mono); }
+  .c06-tabla :global(td.txt) { font-family: inherit; }
+  .c06-tabla :global(tr.minimo th), .c06-tabla :global(tr.minimo td) { color: var(--accent); }
+  .c06-tabla :global(.et) { display: inline-block; margin-left: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+
+  .c06-pasos { border: 1px solid var(--line-2); background: var(--card); padding: 0 14px; }
+  .c06-pasos[open] { padding-bottom: 12px; }
+  .c06-pasos ol { margin: 4px 0 0; padding-left: 1.5em; display: grid; gap: 12px; }
+  .c06-pasos :global(li) { font-size: 16px; line-height: 1.55; }
+  .c06-pasos :global(li)::marker { font-family: var(--mono); color: var(--accent); }
+  .c06-pasos :global(.tit) { display: block; font-weight: 600; color: var(--fg); }
+  .c06-pasos :global(.f) { display: block; font-family: var(--mono); font-size: 14.5px; color: var(--fg-2); overflow-wrap: anywhere; }
+  .c06-pasos :global(.f strong) { color: var(--accent); font-weight: 500; }
+  .c06-pasos :global(.n) { display: block; font-size: 14.5px; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .c06 { padding: 14px; }
+    .c06-tabla :global(th), .c06-tabla :global(td) { padding: 7px 5px; font-size: 14px; }
+    .c06-tabla :global(thead th) { font-size: 11px; letter-spacing: .02em; white-space: normal; }
+  }
+</style>

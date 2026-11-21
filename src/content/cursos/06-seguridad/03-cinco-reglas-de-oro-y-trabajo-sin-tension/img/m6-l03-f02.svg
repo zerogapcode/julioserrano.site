@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 560" role="img" font-family="JetBrains Mono, monospace">
+<title>Diagrama unifilar con red pública y grupo electrógeno que alimentan una barra a través de una transferencia; de la barra salen el alimentador -Q1 del arrancador y motor, un banco de capacitores y el transformador de mando -T1. Cinco puntos numerados que se deben abrir o descargar</title>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<!-- fuentes -->
+<circle cx="110" cy="56" r="16"/>
+<circle cx="350" cy="56" r="16"/>
+<path d="M102 56 q4 -8 8 0 t8 0"/>
+<line x1="110" y1="72" x2="110" y2="100"/>
+<line x1="350" y1="72" x2="350" y2="100"/>
+<!-- interruptores 1 y 2 -->
+<rect x="101" y="100" width="18" height="20"/>
+<rect x="341" y="100" width="18" height="20"/>
+<line x1="110" y1="120" x2="110" y2="170"/>
+<line x1="350" y1="120" x2="350" y2="170"/>
+<!-- ATS -->
+<rect x="80" y="170" width="300" height="40" rx="4"/>
+<line x1="230" y1="210" x2="230" y2="240"/>
+<!-- barra -->
+<line x1="70" y1="240" x2="410" y2="240" stroke-width="4"/>
+<!-- rama A: Q1, K1, M1 -->
+<line x1="100" y1="240" x2="100" y2="290"/>
+<rect x="91" y="290" width="18" height="20"/>
+<line x1="100" y1="310" x2="100" y2="350"/>
+<rect x="88" y="350" width="24" height="18"/>
+<line x1="100" y1="368" x2="100" y2="400"/>
+<circle cx="100" cy="418" r="18"/>
+<!-- rama B: capacitores -->
+<line x1="230" y1="240" x2="230" y2="298"/>
+<line x1="214" y1="298" x2="246" y2="298"/>
+<line x1="214" y1="308" x2="246" y2="308"/>
+<line x1="230" y1="308" x2="230" y2="346"/>
+<line x1="216" y1="346" x2="244" y2="346"/>
+<line x1="222" y1="354" x2="238" y2="354"/>
+<line x1="227" y1="362" x2="233" y2="362"/>
+<!-- rama C: fusible y transformador de mando -->
+<line x1="350" y1="240" x2="350" y2="270"/>
+<rect x="343" y="270" width="14" height="26"/>
+<line x1="350" y1="296" x2="350" y2="320"/>
+<circle cx="350" cy="332" r="12"/>
+<circle cx="350" cy="350" r="12"/>
+<line x1="350" y1="362" x2="350" y2="392"/>
+</g>
+<!-- mando 120 V hacia la bobina de -K1 -->
+<path d="M350 392 H132 V359 H112" fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-dasharray="6 4"/>
+<g font-size="12" fill="var(--fg)">
+<text x="110" y="22" text-anchor="middle">Red pública</text>
+<text x="350" y="22" text-anchor="middle">Grupo electrógeno</text>
+<text x="230" y="195" text-anchor="middle">Transferencia (ATS)</text>
+<text x="400" y="230" text-anchor="end">Barra 480 V</text>
+<text x="122" y="305">-Q1</text>
+<text x="84" y="363" text-anchor="end">-K1</text>
+<text x="100" y="446" text-anchor="middle">-M1</text>
+<text x="248" y="322">Capacitores</text>
+<text x="368" y="336">-T1</text>
+<text x="368" y="352">mando 120 V</text>
+<text x="368" y="286">Fusibles</text>
+</g>
+<text x="350" y="61" font-size="14" fill="var(--fg)" text-anchor="middle">G</text>
+<text x="100" y="423" font-size="14" fill="var(--fg)" text-anchor="middle">M</text>
+<!-- insignias numeradas -->
+<g fill="none" stroke="var(--accent)" stroke-width="2">
+<circle cx="76" cy="110" r="11"/>
+<circle cx="316" cy="110" r="11"/>
+<circle cx="66" cy="300" r="11"/>
+<circle cx="198" cy="316" r="11"/>
+<circle cx="318" cy="283" r="11"/>
+</g>
+<g font-size="13" font-weight="700" fill="var(--accent)" text-anchor="middle">
+<text x="76" y="115">1</text>
+<text x="316" y="115">2</text>
+<text x="66" y="305">3</text>
+<text x="198" y="321">5</text>
+<text x="318" y="288">4</text>
+</g>
+<!-- leyenda -->
+<g stroke="var(--line-2)" stroke-width="1"><line x1="14" y1="458" x2="446" y2="458"/></g>
+<g fill="none" stroke="var(--accent)" stroke-width="2">
+<circle cx="24" cy="474" r="9"/><circle cx="24" cy="492" r="9"/><circle cx="24" cy="510" r="9"/><circle cx="24" cy="528" r="9"/>
+<circle cx="24" cy="546" r="9"/>
+</g>
+<g font-size="12" font-weight="700" fill="var(--accent)" text-anchor="middle">
+<text x="24" y="478">1</text><text x="24" y="496">2</text><text x="24" y="514">3</text><text x="24" y="532">4</text><text x="24" y="550">5</text>
+</g>
+<g font-size="12" fill="var(--fg)">
+<text x="40" y="478">Interruptor de la red</text>
+<text x="40" y="496">Interruptor del grupo y su arranque</text>
+<text x="40" y="514">-Q1, alimentador del arrancador</text>
+<text x="40" y="532">Fusibles del primario de -T1 (mando)</text>
+<text x="40" y="550">Capacitores: descargar</text>
+</g>
+</svg>

@@ -1,0 +1,688 @@
+---
+/**
+ * C02 · Calculadora de resistencias en serie, paralelo y mixtas. SIN props (la monta /calculadoras/[slug]/).
+ *
+ * El árbol del circuito (grupos en serie o en paralelo, anidables) se arma en el navegador con el custom
+ * element <calc-resistencias>; el cálculo, los pasos «Cómo se calculó», el lector de valores y de
+ * expresiones están en src/lib/calc/resistencias-serie-paralelo.ts (lógica pura con pruebas).
+ * Sin JavaScript se muestra un aviso.
+ */
+import { MAX_NIVELES, MAX_RESISTENCIAS } from '../../../lib/calc/resistencias-serie-paralelo.ts';
+
+// Prefijo de ids único en la página (por si la calculadora apareciera dos veces).
+const locals = Astro.locals as Record<string, unknown>;
+const n = ((locals['__calcRsp'] as number | undefined) ?? 0) + 1;
+try {
+  locals['__calcRsp'] = n;
+} catch {
+  /* locals congelado */
+}
+const u = n === 1 ? 'rsp' : `rsp${n}`;
+---
+<calc-resistencias class="rsp" data-uid={u} data-max-r={MAX_RESISTENCIAS} data-max-niveles={MAX_NIVELES}>
+  <div class="rsp-rejilla">
+    <form class="rsp-panel rsp-form" novalidate aria-labelledby={`${u}-tit`}>
+      <h2 class="rsp-tit" id={`${u}-tit`}>Circuito</h2>
+
+      <div class="rsp-ejemplos" role="group" aria-labelledby={`${u}-ej`}>
+        <span class="rsp-etq" id={`${u}-ej`}>Cargar un ejemplo</span>
+        <div class="rsp-botones">
+          <button type="button" class="rsp-btn" data-ejemplo="mixto">Mixto</button>
+          <button type="button" class="rsp-btn" data-ejemplo="serie">Serie</button>
+          <button type="button" class="rsp-btn" data-ejemplo="paralelo">Paralelo</button>
+          <button type="button" class="rsp-btn" data-ejemplo="vacio">Vaciar</button>
+        </div>
+      </div>
+
+      <p class="rsp-ayuda" id={`${u}-ayuda-r`}>
+        Valores en ohmios (Ω). Acepta coma o punto y los prefijos k y M: 4,7k = 4k7 = 4700. Cada grupo une sus
+        elementos en serie o en paralelo; un grupo puede ir dentro de otro.
+      </p>
+
+      <div class="rsp-arbol" data-arbol>
+        <noscript><p class="rsp-sinjs">Esta calculadora necesita JavaScript activado en el navegador.</p></noscript>
+      </div>
+      <p class="rsp-limite" data-limite role="status"></p>
+
+      <div class="rsp-campo">
+        <label class="rsp-etq" for={`${u}-v`}>Tensión aplicada (opcional)</label>
+        <div class="rsp-entrada">
+          <input
+            id={`${u}-v`}
+            class="rsp-input"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            data-tension
+            aria-describedby={`${u}-v-ayuda ${u}-v-error`}
+          />
+          <span class="rsp-unidad" aria-hidden="true">V</span>
+        </div>
+        <p class="rsp-ayuda" id={`${u}-v-ayuda`}>
+          En voltios. Vacía: solo la resistencia equivalente. Con tensión: corriente, caída y potencia de cada
+          resistencia (corriente continua, o alterna con cargas resistivas y valores eficaces).
+        </p>
+        <p class="rsp-error" id={`${u}-v-error`} data-error-tension></p>
+      </div>
+
+      <details class="rsp-expr">
+        <summary>Escribir el circuito como expresión</summary>
+        <div class="rsp-campo">
+          <label class="rsp-etq" for={`${u}-expr`}>Expresión del circuito</label>
+          <input
+            id={`${u}-expr`}
+            class="rsp-input"
+            type="text"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            data-expresion
+            aria-describedby={`${u}-expr-ayuda ${u}-expr-error`}
+          />
+          <p class="rsp-ayuda" id={`${u}-expr-ayuda`}>
+            <code>+</code> une en serie y <code>//</code> en paralelo; los paréntesis agrupan. El paralelo se resuelve
+            primero: <code>4 + 6 // 12</code> es <code>4 + (6 // 12)</code>.
+          </p>
+          <p class="rsp-error" id={`${u}-expr-error`} data-error-expr></p>
+          <div class="rsp-botones">
+            <button type="button" class="rsp-btn" data-usar-expr>Usar esta expresión</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="rsp-botones">
+        <button type="submit" class="btn btn-primary rsp-calcular">Calcular</button>
+      </div>
+    </form>
+
+    <section class="rsp-panel rsp-res" aria-labelledby={`${u}-res-tit`}>
+      <h2 class="rsp-tit" id={`${u}-res-tit`}>Resultados</h2>
+      <output class="rsp-resumen" aria-live="polite" aria-atomic="true" data-resumen>
+        <span class="rsp-linea">Activa JavaScript para calcular.</span>
+      </output>
+      <p class="rsp-circuito" data-circuito hidden></p>
+      <ul class="rsp-avisos" data-avisos hidden></ul>
+      <div class="rsp-tabla" data-tabla role="region" aria-label="Resultados por elemento" tabindex="0" hidden></div>
+      <details class="rsp-como" data-como hidden>
+        <summary>Cómo se calculó</summary>
+        <ol class="rsp-pasos" data-pasos></ol>
+      </details>
+    </section>
+  </div>
+</calc-resistencias>
+
+<script>
+  import {
+    aTexto,
+    calcular,
+    EJEMPLOS,
+    etiquetar,
+    formatear,
+    leerValor,
+    parsearExpresion,
+    valorCorto,
+    type Conexion,
+    type Elemento,
+    type Nodo,
+    type NombreEjemplo,
+    type Resultado,
+  } from '../../../lib/calc/resistencias-serie-paralelo.ts';
+
+  type RUI = { tipo: 'r'; valor: number; texto: string; k: number };
+  type GUI = { tipo: Conexion; hijos: NUI[]; k: number };
+  type NUI = RUI | GUI;
+  type Hijo = Node | string;
+
+  const PAR = '//';
+  let contador = 0;
+  const leer = (t: string) => leerValor(t) ?? NaN;
+  const nuevaR = (texto = ''): RUI => ({ tipo: 'r', texto, valor: leer(texto), k: ++contador });
+  const nuevoG = (tipo: Conexion, hijos: NUI[]): GUI => ({ tipo, hijos, k: ++contador });
+  const desdeNodo = (n: Nodo): NUI => (n.tipo === 'r' ? nuevaR(valorCorto(n.valor)) : nuevoG(n.tipo, n.hijos.map(desdeNodo)));
+  const numTexto = (v: number) => String(v).replace('.', ',');
+
+  function h<K extends keyof HTMLElementTagNameMap>(
+    tag: K,
+    attrs: Record<string, string | number | boolean | undefined> = {},
+    ...hijos: Hijo[]
+  ): HTMLElementTagNameMap[K] {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== false) e.setAttribute(k, v === true ? '' : String(v));
+    e.append(...hijos);
+    return e;
+  }
+
+  /** «R_1 = 4 Ω» → R<sub>1</sub> = 4 Ω (convención de la lógica: lo que sigue al «_» es subíndice). */
+  function conSub(texto: string): Hijo[] {
+    const out: Hijo[] = [];
+    let i = 0;
+    for (const m of texto.matchAll(/([RVIPG])_(eq|\d+|[A-Z]{1,2})/g)) {
+      out.push(texto.slice(i, m.index) + m[1]);
+      out.push(h('sub', {}, m[2] ?? ''));
+      i = (m.index ?? 0) + m[0].length;
+    }
+    out.push(texto.slice(i));
+    return out;
+  }
+
+  function contarR(n: NUI): number {
+    return n.tipo === 'r' ? 1 : n.hijos.reduce((a, c) => a + contarR(c), 0);
+  }
+  function hayVacio(n: NUI): boolean {
+    return n.tipo !== 'r' && (!n.hijos.length || n.hijos.some(hayVacio));
+  }
+  /** Nivel más profundo de grupos (la raíz es el nivel 0). */
+  function nivelMax(n: Nodo, nivel = 0): number {
+    return n.tipo === 'r' ? 0 : Math.max(nivel, ...n.hijos.map((c) => nivelMax(c, nivel + 1)));
+  }
+
+  class CalcResistencias extends HTMLElement {
+    raiz: GUI = nuevoG('serie', []);
+    u = 'rsp';
+    maxR = 40;
+    maxNiv = 4;
+    tocados = new Set<number>();
+    tocadoV = false;
+    enviado = false;
+    temporizador = 0;
+    ultimoResumen = '';
+    arbol!: HTMLElement;
+    limite!: HTMLElement;
+    tension!: HTMLInputElement;
+    errTension!: HTMLElement;
+    expr!: HTMLInputElement;
+    errExpr!: HTMLElement;
+    resumen!: HTMLOutputElement;
+    circuito!: HTMLElement;
+    avisos!: HTMLElement;
+    tabla!: HTMLElement;
+    como!: HTMLDetailsElement;
+    pasos!: HTMLElement;
+
+    connectedCallback() {
+      if (this.dataset['listo']) return;
+      this.dataset['listo'] = '1';
+      const q = <T extends HTMLElement>(s: string) => this.querySelector<T>(s)!;
+      this.u = this.dataset['uid'] ?? 'rsp';
+      this.maxR = Number(this.dataset['maxR']) || 40;
+      this.maxNiv = Number(this.dataset['maxNiveles']) || 4;
+      this.arbol = q('[data-arbol]');
+      this.limite = q('[data-limite]');
+      this.tension = q('[data-tension]');
+      this.errTension = q('[data-error-tension]');
+      this.expr = q('[data-expresion]');
+      this.errExpr = q('[data-error-expr]');
+      this.resumen = q('[data-resumen]');
+      this.circuito = q('[data-circuito]');
+      this.avisos = q('[data-avisos]');
+      this.tabla = q('[data-tabla]');
+      this.como = q('[data-como]');
+      this.pasos = q('[data-pasos]');
+      const form = q<HTMLFormElement>('form');
+
+      form.addEventListener('input', (ev) => {
+        const t = ev.target as HTMLElement;
+        if (t instanceof HTMLInputElement && t.dataset['r']) {
+          const n = this.buscar(Number(t.dataset['r']))?.nodo;
+          if (n?.tipo === 'r') {
+            n.texto = t.value;
+            n.valor = leer(t.value);
+          }
+          this.programar();
+        } else if (t === this.tension) {
+          this.programar();
+        } else if (t === this.expr) {
+          this.mostrarErrorExpr('');
+        }
+      });
+      form.addEventListener('change', (ev) => {
+        const t = ev.target as HTMLElement;
+        if (t instanceof HTMLSelectElement && t.dataset['conexion']) {
+          const k = Number(t.dataset['conexion']);
+          const g = this.buscar(k)?.nodo;
+          if (g && g.tipo !== 'r') g.tipo = t.value === 'paralelo' ? 'paralelo' : 'serie';
+          this.dibujar();
+          this.querySelector<HTMLElement>(`#${this.u}-c${k}`)?.focus();
+          this.ahora();
+        }
+      });
+      form.addEventListener('focusout', (ev) => {
+        const t = ev.target as HTMLElement;
+        if (!(t instanceof HTMLInputElement)) return;
+        if (t.dataset['r'] && t.value.trim()) this.tocados.add(Number(t.dataset['r']));
+        else if (t === this.tension && t.value.trim()) this.tocadoV = true;
+        else return;
+        this.ahora();
+      });
+      form.addEventListener('click', (ev) => {
+        const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('button');
+        if (!b || b.type === 'submit') return;
+        if (b.dataset['ejemplo']) this.cargar(b.dataset['ejemplo']);
+        else if (b.hasAttribute('data-usar-expr')) this.usarExpresion();
+        else if (b.dataset['accion']) this.accion(b.dataset['accion'], Number(b.dataset['k']));
+      });
+      form.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        if (document.activeElement === this.expr) {
+          this.usarExpresion();
+          return;
+        }
+        this.enviado = true;
+        this.tocadoV = true;
+        this.ahora();
+      });
+
+      this.cargar('mixto');
+    }
+
+    /* ---------------------------------------------------------------- estado */
+
+    buscar(k: number, n: NUI = this.raiz, padre: GUI | null = null): { nodo: NUI; padre: GUI | null } | null {
+      if (n.k === k) return { nodo: n, padre };
+      if (n.tipo === 'r') return null;
+      for (const c of n.hijos) {
+        const r = this.buscar(k, c, n);
+        if (r) return r;
+      }
+      return null;
+    }
+
+    cargar(nombre: string) {
+      if (nombre in EJEMPLOS) {
+        const ej = EJEMPLOS[nombre as NombreEjemplo];
+        this.raiz = desdeNodo(ej.circuito) as GUI;
+        this.tension.value = ej.tension === null ? '' : numTexto(ej.tension);
+      } else {
+        this.raiz = nuevoG('serie', [nuevaR(), nuevaR()]);
+        this.tension.value = '';
+      }
+      this.tocados.clear();
+      this.tocadoV = false;
+      this.enviado = false;
+      this.mostrarErrorExpr('');
+      this.dibujar();
+      this.ahora();
+    }
+
+    accion(accion: string, k: number) {
+      const enc = this.buscar(k);
+      if (!enc) return;
+      const total = contarR(this.raiz);
+      if (accion === 'quitar' && enc.padre) {
+        const hs = enc.padre.hijos;
+        const i = hs.indexOf(enc.nodo);
+        hs.splice(i, 1);
+        this.avisoLimite('');
+        this.dibujar();
+        const vecino = hs[i] ?? hs[i - 1];
+        const destino = vecino
+          ? this.querySelector<HTMLElement>(vecino.tipo === 'r' ? `#${this.u}-r${vecino.k}` : `#${this.u}-c${vecino.k}`)
+          : this.querySelector<HTMLElement>(`[data-accion="add-r"][data-k="${enc.padre.k}"]`);
+        destino?.focus();
+        this.ahora();
+        return;
+      }
+      const g = enc.nodo;
+      if (g.tipo === 'r') return;
+      let foco: number | undefined;
+      if (accion === 'add-r') {
+        if (total >= this.maxR) return this.avisoLimite(`Llegaste al máximo de ${this.maxR} resistencias.`);
+        const r = nuevaR();
+        g.hijos.push(r);
+        foco = r.k;
+      } else if (accion === 'add-g') {
+        if (total + 2 > this.maxR) return this.avisoLimite(`Llegaste al máximo de ${this.maxR} resistencias.`);
+        const r = nuevaR();
+        g.hijos.push(nuevoG(g.tipo === 'serie' ? 'paralelo' : 'serie', [r, nuevaR()]));
+        foco = r.k;
+      } else return;
+      this.avisoLimite('');
+      this.dibujar();
+      if (foco !== undefined) this.querySelector<HTMLElement>(`#${this.u}-r${foco}`)?.focus();
+      this.ahora();
+    }
+
+    avisoLimite(texto: string) {
+      this.limite.textContent = texto;
+    }
+
+    usarExpresion() {
+      const p = parsearExpresion(this.expr.value);
+      if (!p.circuito) return this.mostrarErrorExpr(p.errores[0] ?? 'Expresión no válida.');
+      if (nivelMax(p.circuito) > this.maxNiv)
+        return this.mostrarErrorExpr(`La expresión tiene más de ${this.maxNiv} niveles de grupos dentro del circuito completo.`);
+      this.mostrarErrorExpr('');
+      this.raiz = desdeNodo(p.circuito) as GUI;
+      this.tocados.clear();
+      this.avisoLimite('');
+      this.dibujar();
+      this.ahora();
+    }
+
+    mostrarErrorExpr(texto: string) {
+      this.errExpr.textContent = texto;
+      if (texto) this.expr.setAttribute('aria-invalid', 'true');
+      else this.expr.removeAttribute('aria-invalid');
+    }
+
+    programar() {
+      clearTimeout(this.temporizador);
+      this.temporizador = window.setTimeout(() => this.ahora(), 300);
+    }
+
+    /* ---------------------------------------------------------------- formulario */
+
+    dibujar() {
+      const etq = etiquetar(this.raiz);
+      this.arbol.replaceChildren(this.grupoEl(this.raiz, 0, etq));
+    }
+
+    grupoEl(g: GUI, nivel: number, etq: Map<Nodo, string>): HTMLElement {
+      const et = etq.get(g) ?? '';
+      const nombre = et === 'eq' ? 'Circuito completo' : `Grupo ${et}`;
+      const destino = et === 'eq' ? ' al circuito completo' : ` al grupo ${et}`;
+      const idSel = `${this.u}-c${g.k}`;
+      const opcion = (v: Conexion, t: string) => h('option', { value: v, selected: g.tipo === v }, t);
+      const cab = h(
+        'div',
+        { class: 'rsp-grupo-cab' },
+        h('label', { class: 'rsp-etq', for: idSel }, 'Conexión'),
+        h('select', { id: idSel, class: 'rsp-select', 'data-conexion': g.k }, opcion('serie', 'En serie (+)'), opcion('paralelo', `En paralelo (${PAR})`)),
+      );
+      if (nivel > 0)
+        cab.append(h('button', { type: 'button', class: 'rsp-btn rsp-btn-quitar-g', 'data-accion': 'quitar', 'data-k': g.k }, `Quitar grupo ${et}`));
+      const lista = h('ol', { class: 'rsp-lista' });
+      g.hijos.forEach((c, i) => {
+        const sep = g.tipo === 'paralelo' ? PAR : i ? '+' : '';
+        lista.append(
+          h('li', {}, h('span', { class: 'rsp-sep', 'aria-hidden': 'true' }, sep), c.tipo === 'r' ? this.filaR(c, etq) : this.grupoEl(c, nivel + 1, etq)),
+        );
+      });
+      const acciones = h(
+        'div',
+        { class: 'rsp-botones rsp-acciones' },
+        h('button', { type: 'button', class: 'rsp-btn', 'data-accion': 'add-r', 'data-k': g.k }, 'Añadir resistencia', h('span', { class: 'visually-hidden' }, destino)),
+      );
+      if (nivel < this.maxNiv)
+        acciones.append(
+          h('button', { type: 'button', class: 'rsp-btn', 'data-accion': 'add-g', 'data-k': g.k }, 'Añadir grupo', h('span', { class: 'visually-hidden' }, destino)),
+        );
+      return h(
+        'fieldset',
+        { class: `rsp-grupo rsp-${g.tipo}` },
+        h('legend', { class: 'rsp-leyenda' }, nombre, h('span', { class: 'rsp-tipo' }, g.tipo === 'serie' ? ' · serie' : ` · paralelo ${PAR}`)),
+        cab,
+        lista,
+        acciones,
+      );
+    }
+
+    filaR(r: RUI, etq: Map<Nodo, string>): HTMLElement {
+      const et = etq.get(r) ?? '';
+      const id = `${this.u}-r${r.k}`;
+      const input = h('input', {
+        id,
+        class: 'rsp-input',
+        type: 'text',
+        inputmode: 'decimal',
+        autocomplete: 'off',
+        spellcheck: 'false',
+        'data-r': r.k,
+        'aria-describedby': `${this.u}-ayuda-r ${id}-error`,
+      });
+      input.value = r.texto;
+      return h(
+        'div',
+        { class: 'rsp-fila' },
+        h('label', { class: 'rsp-nombre', for: id }, ...conSub(`R_${et}`)),
+        h('div', { class: 'rsp-entrada' }, input, h('span', { class: 'rsp-unidad', 'aria-hidden': 'true' }, 'Ω')),
+        h('button', { type: 'button', class: 'rsp-quitar', 'data-accion': 'quitar', 'data-k': r.k, 'aria-label': `Quitar R${et}` }, '×'),
+        h('p', { class: 'rsp-error', id: `${id}-error` }),
+      );
+    }
+
+    /* ---------------------------------------------------------------- resultados */
+
+    ahora() {
+      clearTimeout(this.temporizador);
+      const tv = this.tension.value.trim();
+      const V = tv === '' ? null : (leerValor(tv, 'V') ?? NaN);
+      const res = calcular(this.raiz, V);
+      this.pintar(res);
+      // La expresión editable sigue al árbol mientras no la estés escribiendo.
+      if (document.activeElement !== this.expr && contarR(this.raiz) && !hayVacio(this.raiz)) this.expr.value = aTexto(this.raiz);
+    }
+
+    pintar(res: Resultado) {
+      const etq = etiquetar(this.raiz);
+      const porEtiqueta = new Map<string, RUI>();
+      for (const [n, e] of etq) if (n.tipo === 'r') porEtiqueta.set(e, n as RUI);
+      const errores = new Map(res.errores.filter((e) => e.etiqueta).map((e) => [e.etiqueta!, e.mensaje]));
+
+      // Errores en línea (solo en campos ya tocados o tras «Calcular»).
+      for (const [e, n] of porEtiqueta) {
+        const input = this.querySelector<HTMLInputElement>(`#${this.u}-r${n.k}`);
+        const p = this.querySelector<HTMLElement>(`#${this.u}-r${n.k}-error`);
+        if (!input || !p) continue;
+        const msg = errores.get(e);
+        const ver = !!msg && (this.enviado || this.tocados.has(n.k));
+        p.textContent = ver ? (n.texto.trim() ? 'Valor no válido: escribe por ejemplo 220, 4,7k o 1M.' : 'Escribe un valor.') : '';
+        if (ver) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+      }
+      const msgV = errores.get('tension');
+      const verV = !!msgV && (this.enviado || this.tocadoV);
+      this.errTension.textContent = verV ? msgV : '';
+      if (verV) this.tension.setAttribute('aria-invalid', 'true');
+      else this.tension.removeAttribute('aria-invalid');
+
+      // Resumen (región viva): solo se reescribe si cambia.
+      const lineas: { texto: string; clase: string }[] = [];
+      if (res.req !== undefined) lineas.push({ texto: `R_eq = ${formatear(res.req, 'Ω')}`, clase: 'rsp-grande' });
+      if (res.ok && res.corriente !== undefined && res.potencia !== undefined)
+        lineas.push({ texto: `I = ${formatear(res.corriente, 'A')} · P = ${formatear(res.potencia, 'W')}`, clase: 'rsp-linea' });
+      if (!res.ok) {
+        const faltan: string[] = [];
+        const otros: string[] = [];
+        for (const e of res.errores) {
+          const n = e.etiqueta ? porEtiqueta.get(e.etiqueta) : undefined;
+          if (n && !n.texto.trim()) faltan.push(`R_${e.etiqueta}`);
+          else otros.push(e.mensaje);
+        }
+        if (faltan.length) otros.unshift(`Falta el valor de ${faltan.join(', ')}.`);
+        lineas.push({ texto: otros.slice(0, 2).join(' ') + (otros.length > 2 ? ` (y ${otros.length - 2} más)` : ''), clase: 'rsp-linea rsp-mal' });
+      } else if (res.corriente === undefined) {
+        lineas.push({ texto: 'Escribe la tensión para obtener corrientes, caídas y potencias.', clase: 'rsp-linea rsp-tenue' });
+      }
+      const clave = lineas.map((l) => l.texto).join('|');
+      if (clave !== this.ultimoResumen) {
+        this.ultimoResumen = clave;
+        this.resumen.replaceChildren(...lineas.map((l) => h('span', { class: l.clase }, ...conSub(l.texto))));
+        this.resumen.dataset['estado'] = res.ok ? 'ok' : 'error';
+      }
+
+      this.circuito.hidden = !res.expresion.trim();
+      this.circuito.replaceChildren(h('span', { class: 'rsp-etq' }, 'Circuito '), ...conSub(res.expresion));
+
+      this.avisos.hidden = !res.avisos.length;
+      this.avisos.replaceChildren(...res.avisos.map((a) => h('li', {}, ...conSub(a))));
+
+      // Tabla por elemento.
+      const conV = res.ok && res.corriente !== undefined;
+      this.tabla.hidden = !res.ok;
+      if (res.ok) {
+        const cols = conV ? ['Resistencia', 'Tensión', 'Corriente', 'Potencia'] : ['Resistencia'];
+        const fila = (e: Elemento, nombre: Hijo[], clase: string) =>
+          h(
+            'tr',
+            { class: clase },
+            h('th', { scope: 'row', 'data-nivel': Math.min(4, Math.max(0, e.nivel - 1)) }, ...nombre),
+            h('td', {}, formatear(e.r, 'Ω')),
+            ...(conV ? [h('td', {}, formatear(e.v ?? NaN, 'V')), h('td', {}, formatear(e.i ?? NaN, 'A')), h('td', {}, formatear(e.p ?? NaN, 'W'))] : []),
+          );
+        const cuerpo = res.elementos
+          .filter((e) => e.etiqueta !== 'eq')
+          .map((e) =>
+            e.tipo === 'r'
+              ? fila(e, conSub(e.simbolo), 'rsp-fr')
+              : fila(e, [`Grupo ${e.etiqueta} `, h('span', { class: 'rsp-tenue' }, e.tipo === 'serie' ? '(+)' : `(${PAR})`)], 'rsp-fg'),
+          );
+        const total = res.elementos[0]!;
+        this.tabla.replaceChildren(
+          h(
+            'table',
+            {},
+            h('caption', { class: 'visually-hidden' }, conV ? 'Resistencia, tensión, corriente y potencia de cada elemento' : 'Resistencia de cada elemento'),
+            h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Elemento'), ...cols.map((c) => h('th', { scope: 'col' }, c)))),
+            h('tbody', {}, ...cuerpo),
+            h('tfoot', {}, fila({ ...total, nivel: 0 }, ['Total (', ...conSub('R_eq'), ')'], 'rsp-ft')),
+          ),
+        );
+      }
+
+      // Cómo se calculó.
+      this.como.hidden = !res.pasos.length;
+      this.pasos.replaceChildren(
+        ...res.pasos.map((p) =>
+          h(
+            'li',
+            {},
+            h('strong', { class: 'rsp-paso-tit' }, ...conSub(p.titulo)),
+            h('ul', { class: 'rsp-paso-lineas' }, ...p.lineas.map((l) => h('li', {}, ...conSub(l)))),
+          ),
+        ),
+      );
+    }
+  }
+
+  if (!customElements.get('calc-resistencias')) customElements.define('calc-resistencias', CalcResistencias);
+</script>
+
+<style>
+  .rsp { display: block; }
+  .rsp :global(.rsp-rejilla) { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (min-width: 980px) {
+    .rsp :global(.rsp-rejilla) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .rsp :global(.rsp-res) { position: sticky; top: calc(var(--header-h) + 16px); }
+  }
+  .rsp :global(.rsp-panel) {
+    display: flex; flex-direction: column; gap: 16px; min-width: 0; margin: 0;
+    padding: 20px 16px; background: var(--panel); border: 1px solid var(--line);
+  }
+  @media (min-width: 600px) { .rsp :global(.rsp-panel) { padding: 24px; } }
+  .rsp :global(.rsp-tit) { margin: 0; font-size: 26px; }
+  .rsp :global(.rsp-etq) {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+  }
+  .rsp :global(.rsp-ayuda) { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .rsp :global(.rsp-ayuda code) { font-family: var(--mono); color: var(--fg-2); }
+  .rsp :global(.rsp-error) { margin: 0; font-size: 14px; line-height: 1.4; color: var(--fault); }
+  .rsp :global(.rsp-error:empty) { display: none; }
+  /* Región viva: se queda en el árbol de accesibilidad; vacía, anula el hueco del flex. */
+  .rsp :global(.rsp-limite:empty) { margin-top: -16px; }
+  .rsp :global(.rsp-limite) { margin: 0; font-size: 14px; color: var(--fg-2); }
+  .rsp :global(.rsp-sinjs) { margin: 0; padding: 12px; border: 1px solid var(--line-3); color: var(--fg-2); }
+
+  .rsp :global(.rsp-ejemplos) { display: flex; flex-direction: column; gap: 8px; }
+  .rsp :global(.rsp-botones) { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rsp :global(.rsp-btn) {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px;
+    font-size: 15px; line-height: 1.2; color: var(--fg); background: var(--card); border: 1px solid var(--line-3); cursor: pointer;
+  }
+  .rsp :global(.rsp-btn:hover) { border-color: var(--fg-2); background: var(--card-open); }
+  .rsp :global(.rsp-calcular) { width: 100%; }
+  @media (min-width: 600px) { .rsp :global(.rsp-calcular) { width: auto; } }
+
+  .rsp :global(.rsp-campo) { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .rsp :global(.rsp-entrada) { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .rsp :global(.rsp-input), .rsp :global(.rsp-select) {
+    min-height: 44px; min-width: 0; padding: 8px 10px; color: var(--fg); background: var(--input);
+    border: 1px solid var(--field-border); border-radius: 0;
+  }
+  .rsp :global(.rsp-input) { width: 100%; font-family: var(--mono); font-size: 16px; }
+  .rsp :global(.rsp-input[aria-invalid='true']) { border-color: var(--fault); box-shadow: inset 3px 0 0 var(--fault); }
+  .rsp :global(.rsp-unidad) { flex: none; min-width: 1.1em; font-family: var(--mono); color: var(--fg-2); }
+
+  .rsp :global(.rsp-grupo) {
+    min-width: 0; margin: 0; padding: 8px 10px 12px; background: var(--card);
+    border: 1px solid var(--line-2); border-left: 3px solid var(--line-3);
+  }
+  .rsp :global(.rsp-grupo.rsp-paralelo) { border-left-color: var(--accent); }
+  .rsp :global(.rsp-leyenda) {
+    padding: 0 6px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg);
+  }
+  .rsp :global(.rsp-tipo) { color: var(--muted); }
+  .rsp :global(.rsp-grupo-cab) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 4px 0 10px; }
+  .rsp :global(.rsp-btn-quitar-g) { margin-left: auto; }
+  .rsp :global(.rsp-lista) { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .rsp :global(.rsp-lista > li) { position: relative; min-width: 0; margin: 0; padding-left: 20px; }
+  .rsp :global(.rsp-sep) {
+    position: absolute; left: 0; top: 12px; width: 18px; text-align: center; font-family: var(--mono); font-size: 13px; color: var(--muted);
+  }
+  .rsp :global(.rsp-fila) { display: grid; grid-template-columns: 2.6em minmax(0, 1fr) 44px; align-items: center; gap: 4px 8px; }
+  .rsp :global(.rsp-fila .rsp-error) { grid-column: 2 / -1; }
+  .rsp :global(.rsp-nombre) { font-family: var(--mono); font-size: 16px; color: var(--fg); }
+  .rsp :global(.rsp-quitar) {
+    width: 44px; height: 44px; font-size: 22px; line-height: 1; color: var(--fg-2);
+    background: transparent; border: 1px solid var(--line-2); cursor: pointer;
+  }
+  .rsp :global(.rsp-quitar:hover) { color: var(--fg); border-color: var(--fg-2); }
+  /* Teléfono: cada nivel de grupo cuesta ~14 px; la conexión la dicen la leyenda y el color del borde. */
+  @media (max-width: 480px) {
+    .rsp :global(.rsp-panel) { padding: 16px 12px; }
+    .rsp :global(.rsp-grupo) { padding: 4px 4px 8px 6px; }
+    .rsp :global(.rsp-leyenda) { padding: 0 4px; font-size: 12px; }
+    .rsp :global(.rsp-lista > li) { padding-left: 0; }
+    .rsp :global(.rsp-sep) { display: none; }
+    .rsp :global(.rsp-fila) { grid-template-columns: 2.1em minmax(0, 1fr) 44px; gap: 4px 6px; }
+    .rsp :global(.rsp-entrada) { gap: 4px; }
+    .rsp :global(.rsp-input) { padding: 8px 6px; }
+  }
+
+  .rsp :global(.rsp-expr > summary), .rsp :global(.rsp-como > summary) {
+    display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; color: var(--fg);
+  }
+  .rsp :global(.rsp-expr[open] > summary) { margin-bottom: 8px; }
+
+  .rsp :global(.rsp-resumen) {
+    display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; min-width: 0;
+    font-family: var(--mono); background: var(--card); border: 1px solid var(--line-2); border-left: 3px solid var(--accent);
+    overflow-wrap: anywhere;
+  }
+  .rsp :global(.rsp-resumen[data-estado='error']) { border-left-color: var(--fault); }
+  .rsp :global(.rsp-grande) { font-size: 28px; line-height: 1.2; color: var(--accent); }
+  .rsp :global(.rsp-linea) { font-size: 17px; line-height: 1.4; color: var(--fg); }
+  .rsp :global(.rsp-mal) { font-family: var(--body); font-size: 16px; color: var(--fault); }
+  .rsp :global(.rsp-tenue) { color: var(--muted); }
+  .rsp :global(.rsp-linea.rsp-tenue) { font-family: var(--body); font-size: 15px; }
+  .rsp :global(.rsp-circuito) { margin: 0; font-family: var(--mono); font-size: 15px; color: var(--fg-2); overflow-wrap: anywhere; }
+  .rsp :global(.rsp-avisos) { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: 15px; line-height: 1.5; color: var(--fg-2); }
+
+  .rsp :global(.rsp-tabla) { overflow-x: auto; min-width: 0; }
+  .rsp :global(.rsp-tabla table) { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 13px; }
+  @media (min-width: 600px) { .rsp :global(.rsp-tabla table) { font-size: 14px; } }
+  .rsp :global(.rsp-tabla th), .rsp :global(.rsp-tabla td) {
+    padding: 8px 8px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); background: var(--panel);
+  }
+  /* Primera columna fija: al desplazar la tabla en el teléfono, el nombre del elemento sigue a la vista. */
+  .rsp :global(.rsp-tabla th:first-child) { position: sticky; left: 0; z-index: 1; text-align: left; box-shadow: 1px 0 0 var(--line); }
+  .rsp :global(.rsp-tabla th[scope='row']) { font-weight: 400; color: var(--fg); }
+  .rsp :global(.rsp-tabla th[data-nivel='1']) { padding-left: 20px; }
+  .rsp :global(.rsp-tabla th[data-nivel='2']) { padding-left: 32px; }
+  .rsp :global(.rsp-tabla th[data-nivel='3']) { padding-left: 44px; }
+  .rsp :global(.rsp-tabla th[data-nivel='4']) { padding-left: 56px; }
+  .rsp :global(.rsp-tabla thead th) { font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .rsp :global(.rsp-tabla .rsp-fg th), .rsp :global(.rsp-tabla .rsp-fg td) { color: var(--fg-2); background: var(--card); }
+  .rsp :global(.rsp-tabla tfoot th), .rsp :global(.rsp-tabla tfoot td) { color: var(--accent); border-bottom: 0; border-top: 2px solid var(--line-3); }
+  .rsp :global(.rsp-tabla:focus-visible) { outline: var(--focus); outline-offset: 2px; }
+
+  .rsp :global(.rsp-pasos) { margin: 8px 0 0; padding-left: 1.4em; display: grid; gap: 14px; }
+  .rsp :global(.rsp-pasos > li::marker) { font-family: var(--mono); color: var(--accent); }
+  .rsp :global(.rsp-paso-tit) { display: block; font-weight: 600; line-height: 1.4; }
+  .rsp :global(.rsp-paso-lineas) {
+    list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px;
+    font-family: var(--mono); font-size: 14px; line-height: 1.5; color: var(--fg-2); overflow-wrap: anywhere;
+  }
+  .rsp :global(sub) { font-size: .72em; }
+</style>

@@ -1,7 +1,240 @@
 ---
 codigo: P09
-titulo: "Conexión de planta con transferencia manual (demostración supervisada)"
+titulo: "Planta eléctrica con transferencia manual"
+descripcion: "Conecta una planta portátil a un tablero de práctica con transferencia manual, comprueba que nunca alimenta la red y mide la carga en cada fuente."
 modulo: maquinas
-estado: borrador
-actualizado: 2026-11-18
+nivel: intermedio
+duracionMin: 150
+estado: generado
+actualizado: 2026-11-21
+modo: taller-supervisado
+prerrequisitos: [M2-L01, M3-L09, M4-L08, M4-L09, M6-L03, M6-L04, M6-L05]
+lecciones: [M4-L08, M4-L09, M3-L09, M6-L03, M6-L04, M6-L05]
+simuladores: []
+fichas: [F12, F13, F14]
+seguridadCritica: true
 ---
+
+<Seguridad nivel="peligro" titulo="Demostración supervisada: nunca sin instructor">
+<Revision id="p09-r01" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Frontera de la práctica: qué se hace solo y qué con instructor; debe coincidir con M4-L09 y M6-L03.">
+Todo lo que tenga tensión (red o planta) se hace solo con el instructor presente. Solo, sin tensión, haces el cableado y la prueba en frío. Nunca conectes la planta a un tomacorriente con un cable de dos machos ni a una instalación real: esta práctica usa un tablero de práctica aislado de la acometida del edificio.
+</Revision>
+</Seguridad>
+
+## Datos de la práctica
+
+- **Código:** P09 · **Nivel:** intermedio · **Duración:** 150 min · **Modo:** taller supervisado, planta al aire libre (con variante sin taller).
+- **Grupo:** tres personas (planta, transferencia y medición, registro y vigilancia); se rotan.
+- **Producto:** tablero con transferencia manual verificada, mediciones en las dos fuentes y hoja de registro firmada.
+
+## Objetivo y competencias
+
+Al terminar podrás:
+
+- Conectar una planta portátil de 120/240 V a un interruptor de transferencia de dos fuentes, con el neutro sólido.
+- Demostrar con el multímetro que la planta no puede alimentar la red (sin energización inversa).
+- Arrancar, estabilizar y cargar la planta, y medir tensión, frecuencia y corriente.
+- Calcular el porcentaje de carga y reconocer el desbalance.
+
+## Requisitos previos
+
+Lecciones M2-L01, M3-L09, M4-L08, M4-L09, M6-L03, M6-L04 y M6-L05 aprobadas. Lleva impresas F12, F13 y F14.
+
+## Simúlalo primero
+
+<Herramienta tipo="calculadora" id="respaldo-baterias-y-planta">Escribe las cargas de la práctica (2 400 W resistivos, FP 1) y calcula los kVA mínimos con el margen de 1,25. Resultado esperado: 3 kVA, menos que los 5 kVA de la planta.</Herramienta>
+
+<Revision id="p09-r02" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Planta de 5 kVA con FP nominal 0,8 y gobernador mecánico, elegida como ejemplo; usa la placa de tu equipo.">
+Los números de esta guía son los de una planta portátil de 5 kVA, 120/240 V, 60 Hz. Si la tuya es otra, recalcula con su placa.
+</Revision>
+
+## Materiales, equipos y herramientas
+
+<Tabla titulo="Por grupo">
+
+| Elemento | Valor nominal | Cantidad |
+|---|---|---|
+| Planta portátil | 5 kVA, 120/240 V, 60 Hz, con interruptor propio | 1 |
+| Interruptor de transferencia manual -Q2 | 2 polos, 30 A, 240 V, posiciones Red-0-Planta | 1 |
+| Interruptor automático -Q1 | 2 polos, 30 A | 1 |
+| Barras de neutro y de tierra | Para 30 A | 2 |
+| Conductores de cobre | 10 AWG (5,26 mm²), negro, rojo, blanco, verde | 20 m |
+| Cargas resistivas | Bancos de 600 W a 120 V (2) y de 1 200 W a 240 V (1) | 3 |
+| Multímetro CAT III 600 V y pinza amperimétrica | Con puntas protegidas | 1 de cada |
+| Megóhmetro | 500 V | 1 |
+| Candados y etiquetas de bloqueo | Uno por persona | 3 |
+
+</Tabla>
+
+Los conductores salen de la corriente de la planta: $I = 5000/240 = 20{,}8$ A, y con el 115 % de la Sección 445 son 24,0 A. El 10 AWG da <ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu60" /> A a 60 °C: sirve.
+
+<Revision id="p09-r03" tipo="normativa" severidad="media" ref="CEN, Sección 445.13" confianza="media" estado="pendiente" motivo="Criterio de 115 % tomado del NEC 2005/2008; confirmar numeración en el CEN 2009. Los valores de la planta (5 kVA) son del ejemplo.">
+El CEN pide que los conductores entre los bornes del generador y la primera protección lleven al menos 115 % de la corriente de placa <Norma ref="CEN, Sección 445.13" />.
+</Revision>
+
+## EPP requerido
+
+<Revision id="p09-r04" tipo="seguridad" severidad="alta" ref="COVENIN 2237-89; M6-L05" confianza="media" estado="pendiente" motivo="EPP mínimo para la práctica; la clase de guantes y la protección auditiva dependen del análisis del instructor y del fabricante de la planta.">
+Gafas de seguridad, calzado dieléctrico o de seguridad, ropa de algodón de mangas largas sin metal ni cadenas, guantes dieléctricos ya inspeccionados (P20) para operar la transferencia con tensión.
+</Revision>
+
+## Análisis de riesgo (ART)
+
+<Tabla titulo="ART de la práctica P09">
+
+| Peligro | Consecuencia | Control |
+|---|---|---|
+| Energización inversa de la red | Muerte de quien trabaje en la red | Solo con transferencia; prueba de no puenteo |
+| Monóxido de carbono | Intoxicación y muerte | Planta al aire libre, a 6 m de aberturas |
+| Contacto con bornes con tensión | Choque eléctrico | Tapas cerradas; instructor; LOTO |
+| Combustible y superficies calientes | Incendio, quemaduras | Reposta con la planta fría y apagada |
+| Neutro unido a tierra en dos sitios | Corrientes por tierra, disparos | Puente N-PE solo en el tablero |
+| Cambio de fuente con carga | Arco en la transferencia | Pasa siempre por 0 y sin cargas pesadas |
+
+</Tabla>
+
+## Esquemas y lista de cables
+
+La transferencia es mecánica: no hay circuito de mando propio, así que el esquema es un unifilar de potencia. Las fases L1 y L2 se conmutan; el neutro queda sólido y se une a tierra solo en el tablero, como en M4-L09.
+
+<Figura src="./img/p09-f01.svg" alt="Unifilar: la red entra por -Q1 a los bornes R1 y R2 del interruptor de transferencia -Q2; la planta entra a P1 y P2; la salida C1 y C2 alimenta las cargas. El neutro y la tierra son comunes, y el puente neutro-tierra está solo en el tablero." pie="Transferencia de 2 polos: -Q2 conecta una fuente a la vez; N y PE comunes." />
+
+<Revision id="p09-r05" tipo="normativa" severidad="media" ref="CEN, Secciones 250.30 y 702" confianza="media" estado="pendiente" motivo="Criterio del neutro sólido tomado de 250.30 y 702 (NEC 2005/2008); si tu transferencia conmuta también el neutro, el puente va en la planta. Confirmar texto en el CEN 2009.">
+Con neutro sólido, la planta no es un sistema derivado separadamente: se retira su puente neutro-tierra, o se confirma que no lo tiene, según el manual <Norma ref="CEN, Sección 250.30" />.
+</Revision>
+
+<Tabla titulo="Lista de cables (10 AWG)">
+
+| N.º | De | A |
+|---|---|---|
+| 1 / 2 | Red L1 / L2 (negro / rojo) | -Q1 bornes 1 y 3 |
+| 11 / 12 | -Q1 bornes 2 y 4 | -Q2 bornes R1 y R2 |
+| 13 / 14 | Planta L1 / L2, vía -X1 | -Q2 bornes P1 y P2 |
+| 15 / 16 | -Q2 bornes C1 y C2 | Barra de cargas L1 / L2 |
+| 20 | Red N (blanco) | Barra N (puente N-PE aquí) |
+| 21 | Planta N | Barra N |
+| 22 | Barra N | Cargas N |
+| 30 / 31 | Red PE / planta PE (verde) | Barra PE |
+| 32 | Barra PE | Cargas PE |
+
+</Tabla>
+
+## Montaje paso a paso
+
+Todo con -Q1 abierto, bloqueado y etiquetado, y la planta apagada y sin conectar.
+
+<Pasos>
+1. Monta -Q1, -Q2 y las barras en el tablero de práctica. **Verifica:** firmes, con las tapas puestas y el rótulo Red-0-Planta legible.
+2. Corta, pela y rotula los conductores 1 al 32 con su número. **Verifica:** colores correctos: blanco para N y verde para PE.
+3. Cablea la red: 1 y 2 a -Q1; 11 y 12 a R1 y R2; 20 a la barra N y 30 a la barra PE. **Verifica:** ninguna hebra suelta y cada borne apretado.
+4. Cablea la planta: 13 y 14 a P1 y P2; 21 a la barra N; 31 a la barra PE. **Verifica:** las puntas de la planta apuntan a P y nunca a R.
+5. Cablea la salida: 15 y 16 a C1 y C2; 22 y 32 a las cargas. **Verifica:** cada carga con L, N y PE.
+6. Comprueba que el puente neutro-tierra de la planta está retirado. **Verifica:** el manual lo confirma y no hay continuidad entre N y la carcasa.
+</Pasos>
+
+## Prueba en frío
+
+Con -Q1 abierto y bloqueado, la planta sin conectar y las cargas desconectadas.
+
+<Tabla titulo="Valores esperados sin tensión">
+
+| Comprobación | Condición | Esperado |
+|---|---|---|
+| Continuidad de cada conductor | Punta a punta | Cercano a 0 Ω |
+| Posición Red | R1-C1 y R2-C2 | Continuidad |
+| Posición Red | P1-C1 y P2-C2; R1-P1 | Abierto |
+| Posición 0 | Cualquier par R, P y C | Abierto |
+| Posición Planta | P1-C1 y P2-C2 | Continuidad |
+| Posición Planta | R1-C1 y R2-C2; R1-P1 | Abierto |
+| Aislamiento L1, L2 y N contra PE | 500 V | Al menos 1 MΩ |
+
+</Tabla>
+
+<Revision id="p09-r06" tipo="seguridad" severidad="media" ref="Manual del megóhmetro" confianza="baja" estado="pendiente" motivo="El mínimo de 1 MΩ es un criterio de taller, no un valor del CEN; confirmar con el instructor.">
+El mínimo de 1 MΩ es un criterio de taller. Mide con la planta y las cargas desconectadas.
+</Revision>
+
+**Verifica:** si en alguna posición hay continuidad entre R y P, no sigas: la transferencia puentea las fuentes.
+
+## Puesta en servicio
+
+Primero, con el instructor, se comprueba la planta en vacío; luego se energiza el tablero. 
+
+<Revision id="p09-r07" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6; M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Secuencia de energización, verificación de ausencia de tensión y bloqueo; el instructor la adapta al equipo. Referencia internacional, no ley venezolana.">
+<Pasos>
+1. Con -Q1 abierto y bloqueado, pon la transferencia en 0, ubica la planta al aire libre y conecta el cable. **Verifica:** planta a 6 m de aberturas y apagada.
+2. Arranca la planta sin carga y espera a que estabilice. **Verifica:** unos 240 V entre L1 y L2 (228 a 252 V), 120 V de fase (114 a 126 V) y 60 Hz (59 a 61 Hz).
+3. Con el instructor, quita el bloqueo y cierra -Q1. Mide R1-R2 y N con el multímetro. **Verifica:** unos 240 V, medidos con un instrumento comprobado antes y después.
+4. Pasa -Q2 a Red y conecta las cargas. **Verifica:** L1 y L2 miden 10 A cada una y el neutro 0 A.
+5. Abre -Q1, bloquéalo y simula el corte: pasa -Q2 a 0 y luego a Planta. **Verifica:** las cargas se alimentan, con 20,8 A como límite de la planta.
+6. Con la transferencia en Planta, mide R1, R2 y los bornes 2 y 4 de -Q1. **Verifica:** sin tensión: la planta no alimenta la red.
+7. Quita la carga de L2 (600 W). **Verifica:** L1 mide 10 A, L2 5 A y el neutro 5 A.
+8. Para volver: pasa a 0, desconecta cargas, quita el bloqueo, cierra -Q1, pasa a Red, apaga la planta tras enfriar según el fabricante. **Verifica:** cargas con 240 V y planta parada.
+</Pasos>
+</Revision>
+
+<Revision id="p09-r08" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Tiempos de estabilización, de enfriamiento y límites de tensión y frecuencia dependen de la planta; los rangos de ±5 % y 59 a 61 Hz son criterio de la práctica.">
+Los tiempos de estabilización y de enfriamiento sin carga son los del manual de tu planta.
+</Revision>
+
+## Hoja de registro
+
+Anota fecha, hora, integrantes, planta (placa), instructor y firma. Luego:
+
+<Tabla titulo="Mediciones">
+
+| Magnitud | Red | Planta |
+|---|---|---|
+| Tensión L1-L2 (V) | | |
+| Tensión L1-N y L2-N (V) | | |
+| Frecuencia (Hz) | | |
+| Corrientes L1, L2 y N (A) | | |
+| Carga de la planta (kVA y %) | — | |
+
+</Tabla>
+
+Anota también la prueba de no puenteo.
+
+## Fallas comunes y cómo encontrarlas
+
+<ErroresComunes>
+- **La planta marca 60 Hz y la tensión es baja** → falla el AVR o la excitación, no el gobernador. Revisa el manual.
+- **La tensión es baja con carga** → la planta está sobrecargada. Mide la corriente y quita cargas.
+- **Hay corriente en el neutro con cargas iguales** → neutro unido a tierra en dos sitios. Retira el puente de la planta.
+- **Hay tensión en R con la planta en servicio** → la transferencia puentea las fuentes: apaga, bloquea y repara.
+</ErroresComunes>
+
+## Preguntas de cierre
+
+<Comprueba pregunta="¿Por qué se pasa siempre por la posición 0 al cambiar de fuente?">Para que las dos fuentes nunca queden conectadas ni se produzca un arco al conmutar con carga.</Comprueba>
+
+<Comprueba pregunta="Una planta de 5 kVA a 240 V, ¿cuántos amperios por línea como máximo?">$I = 5000/240 = 20{,}8$ A por línea.</Comprueba>
+
+<Comprueba pregunta="Con 10 A en L1 y 5 A en L2, ¿cuánto lleva el neutro?">La diferencia: 10 A menos 5 A, es decir 5 A.</Comprueba>
+
+<Comprueba pregunta="¿Qué mides para demostrar que no hay energización inversa?">Ausencia de tensión en R1, R2 y en los bornes 2 y 4 de -Q1 con la planta en servicio y -Q2 en Planta.</Comprueba>
+
+## Rúbrica
+
+<Tabla titulo="Criterios (cada uno vale 0, 1 o 2 puntos; total 20)">
+
+| Criterio | Evidencia | Máx. |
+|---|---|---|
+| Seguridad: ART, EPP y planta al aire libre | Revisados antes | 2 |
+| Seguridad: LOTO y verificación de ausencia de tensión | Con el instructor | 2 |
+| Cableado | Calibres, colores y números | 2 |
+| Neutro y tierra | Puente en un solo sitio | 2 |
+| Prueba en frío | Tabla completa | 2 |
+| Prueba de no puenteo | R sin tensión en Planta | 2 |
+| Estabilidad de la planta | Tensión y frecuencia anotadas | 2 |
+| Mediciones con carga | Corrientes y desbalance | 2 |
+| Registro | Hoja completa y legible | 2 |
+| Orden y trabajo en equipo | Recoge y rota papeles | 2 |
+
+</Tabla>
+
+Un fallo en los criterios 1 y 2 repite la práctica, sin importar el total.
+
+## Variante sin taller
+
+Con la calculadora del sitio dimensiona la planta para estas cargas: bomba de 3 HP con letra de código J (<ValorTabla tabla="cen-430-7-b" fila="J" columna="kva_hp_max" /> kVA por HP como máximo) y 2 400 W de alumbrado y tomas. Anota el resultado y, en papel, dibuja el unifilar de la figura con los números de conductor.

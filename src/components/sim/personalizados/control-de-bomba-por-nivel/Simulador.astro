@@ -1,0 +1,614 @@
+---
+/**
+ * SIM-06 «Control de bomba por nivel» (motor: personalizado). Solo se muestra en /simuladores/<slug>/.
+ *
+ * En el build: dibuja los esquemas de mando y potencia de las dos instalaciones (tanque elevado con
+ * flotador, hidroneumático con presostato) con renderEsquema, el dibujo del proceso (cisterna, bomba,
+ * tanque o hidroneumático) y los controles, y deja los datos del modelo en <script type="application/json">.
+ * En el navegador: <sim-bomba-nivel> (elemento.ts) se carga en diferido cuando el panel se acerca a la
+ * pantalla y conecta el modelo puro (src/lib/sims/control-de-bomba-por-nivel) con el DOM.
+ *
+ * Props: { id: slug del simulador; compacto?: solo proceso, esquema de mando y controles básicos }.
+ */
+import { getEntry } from 'astro:content';
+import '../../../../styles/iec.css';
+import '../../sim.css';
+import { renderEsquema, textoErrores } from '../../../../lib/ladder/index.ts';
+import { CIRCUITOS, INSTALACIONES, NOMBRE_INSTALACION } from '../../../../lib/sims/control-de-bomba-por-nivel/circuitos.ts';
+import {
+  ELECTRODO_ALTO, ELECTRODO_BAJO, FLOTADOR_ARRANCA, FLOTADOR_PARA, PARTIDA, PRESOSTATO_ARRANCA, PRESOSTATO_PARA, RETARDOS_F4, SUCCION, etiquetaFalla,
+} from '../../../../lib/sims/control-de-bomba-por-nivel/modelo.ts';
+import type { ConfigBomba, ModoBomba } from './tipos.ts';
+
+interface Props {
+  id: string;
+  compacto?: boolean;
+}
+
+const { id, compacto = false } = Astro.props;
+const entrada = await getEntry('simuladores', id);
+if (!entrada) throw new Error(`<Simulador id="${id}">: no existe src/content/simuladores/${id}.mdx`);
+const d = entrada.data;
+
+// Id único en la página.
+const locals = Astro.locals as Record<string, unknown>;
+const usados = (locals['__simIds'] as Set<string> | undefined) ?? new Set<string>();
+try {
+  locals['__simIds'] = usados;
+} catch {
+  /* locals congelado */
+}
+let uid = `sim-${id}${compacto ? '-c' : ''}`;
+for (let k = 2; usados.has(uid); k++) uid = `sim-${id}${compacto ? '-c' : ''}-${k}`;
+usados.add(uid);
+
+const dibujos = INSTALACIONES.map((inst) => {
+  const r = renderEsquema(CIRCUITOS[inst], { id: `${uid}-${inst}` });
+  if (r.errores.length) throw new Error(`<Simulador id="${id}">: el circuito «${inst}» no es válido — ${textoErrores(r.errores)}`);
+  return { inst, r };
+});
+
+const escenarios = compacto ? [] : d.escenarios.map((e) => ({ id: e.id, titulo: e.titulo, pasos: e.pasos.map((p) => ({ accion: p.accion, espera: p.espera, ...(p.texto ? { texto: p.texto } : {}) })) }));
+const fallas = compacto
+  ? []
+  : d.fallas.map((f) => ({
+      id: f.id,
+      nivel: f.nivel,
+      tipo: f.tipo,
+      objetivo: f.objetivo,
+      etiqueta: etiquetaFalla(f.objetivo, f.tipo),
+      sintoma: f.sintoma,
+      explicacion: f.explicacion,
+      ...(f.medicionClave ? { medicionClave: f.medicionClave } : {}),
+    }));
+const modos: ModoBomba[] = compacto
+  ? ['libre']
+  : (['libre', 'guiado', 'diagnostico'] as const).filter((m) => m === 'libre' || (d.modos.includes(m) && (m === 'guiado' ? escenarios.length > 0 : fallas.length > 0)));
+
+const config: ConfigBomba = {
+  id,
+  codigo: d.codigo,
+  compacto,
+  modos,
+  netlists: { tanque: dibujos[0]!.r.netlist, hidroneumatico: dibujos[1]!.r.netlist },
+  fallas,
+  escenarios,
+};
+const json = JSON.stringify(config).replace(/</g, '\\u003c');
+
+const MODOS: Record<ModoBomba, string> = { libre: 'Libre', guiado: 'Guiado', diagnostico: 'Averías' };
+const NIVELES = { basico: 'Básico', intermedio: 'Intermedio', avanzado: 'Avanzado' } as const;
+
+// Geometría del dibujo del proceso (viewBox 0 0 520 310).
+const CIS = { x: 30, y: 150, w: 180, h: 130 };
+const yCis = (pct: number) => CIS.y + CIS.h - 1 - ((CIS.h - 2) * pct) / 100;
+const TAN = { x: 330, y: 18, w: 150, h: 96 };
+const yTan = (pct: number) => TAN.y + TAN.h - 1 - ((TAN.h - 2) * pct) / 100;
+const electrodos = [
+  { n: 'E1', x: 150, y: yCis(ELECTRODO_ALTO) },
+  { n: 'E2', x: 170, y: yCis(ELECTRODO_BAJO) },
+  { n: 'E3', x: 190, y: CIS.y + CIS.h - 8 },
+];
+const escala = [
+  { y: yCis(ELECTRODO_ALTO), t: `E1 ${ELECTRODO_ALTO} %` },
+  { y: yCis(ELECTRODO_BAJO), t: `E2 ${ELECTRODO_BAJO} %` },
+  { y: yCis(SUCCION), t: `succión ${SUCCION} %` },
+];
+const ySuccion = yCis(SUCCION);
+const pct = (x: number) => `${String(x).replace('.', ',')} %`;
+const textoInicial = 'Bomba -M1 detenida: -S5 en 0. Gira -S5 a Automático para empezar.';
+---
+<sim-bomba-nivel
+  class:list={['sim', 'bn', { 'sim-compacto': compacto }]}
+  id={uid}
+  data-sim={id}
+  data-estado="parado"
+  data-modo="libre"
+  data-instalacion="tanque"
+  data-bomba="parada"
+>
+  <div class="sim-cab">
+    <span class="sim-cab-tit">{d.codigo} · {d.titulo}</span>
+    <span class="sim-cab-meta"><span data-bn-reloj>t = 00:00,0</span> · IEC 60617 · modelo didáctico, valores aproximados</span>
+  </div>
+
+  <div class="sim-barra">
+    {modos.length > 1 && (
+      <fieldset class="sim-opciones">
+        <legend>Modo</legend>
+        {modos.map((m, i) => (
+          <label class="sim-radio"><input type="radio" name={`${uid}-modo`} value={m} data-ctl="modo" checked={i === 0} /> {MODOS[m]}</label>
+        ))}
+      </fieldset>
+    )}
+    <label class="sim-campo">
+      <span>Instalación</span>
+      <select data-ctl="instalacion">
+        {INSTALACIONES.map((i) => <option value={i}>{NOMBRE_INSTALACION[i]}</option>)}
+      </select>
+    </label>
+    <fieldset class="sim-opciones">
+      <legend>Vista</legend>
+      <label class="sim-radio"><input type="radio" name={`${uid}-vista`} value="potencial" data-ctl="vista" checked /> Potencial</label>
+      <label class="sim-radio"><input type="radio" name={`${uid}-vista`} value="corriente" data-ctl="vista" /> Corriente</label>
+    </fieldset>
+    <label class="sim-campo">
+      <span>Velocidad</span>
+      <select data-ctl="velocidad">
+        <option value="0.1">Cámara lenta (×0,1)</option>
+        <option value="1" selected>Normal (×1)</option>
+        <option value="5">Rápida (×5)</option>
+      </select>
+    </label>
+    <button type="button" class="sim-btn sim-btn-sec bn-pausa" data-ctl="pausa" aria-pressed="false">Pausa</button>
+  </div>
+
+  <div class="bn-cuerpo">
+    <div class="bn-proceso">
+      <svg class="bn-dibujo" viewBox="0 0 520 310" role="img" aria-labelledby={`${uid}-proc-t`} font-family="JetBrains Mono, monospace" font-size="13">
+        <title id={`${uid}-proc-t`}>Proceso: cisterna con electrodos, bomba -M1 y tanque elevado o hidroneumático. Los valores están escritos debajo del dibujo.</title>
+        <defs>
+          <clipPath id={`${uid}-clip-cis`}><rect x={CIS.x + 1} y={CIS.y} width={CIS.w - 2} height={CIS.h - 1} /></clipPath>
+          <clipPath id={`${uid}-clip-tan`}><rect x={TAN.x + 1} y={TAN.y + 1} width={TAN.w - 2} height={TAN.h - 2} /></clipPath>
+          <clipPath id={`${uid}-clip-hid`}><rect x="331" y="79" width="128" height="60" rx="29" /></clipPath>
+        </defs>
+        <line class="bn-suelo" x1="0" y1={CIS.y} x2="520" y2={CIS.y} />
+
+        <!-- Agua de la calle -->
+        <path class="bn-tubo" data-flujo="calle" d={`M0 138 H52 V${CIS.y + 8}`} />
+        <path class="bn-valvula" d="M14 131 L14 145 L30 131 L30 145 Z" />
+        <text class="bn-txt" x="4" y="110">Agua de</text>
+        <text class="bn-txt" x="4" y="125">la calle</text>
+
+        <!-- Cisterna -->
+        <g clip-path={`url(#${uid}-clip-cis)`}>
+          <rect class="bn-agua" data-agua="cisterna" data-fondo={CIS.y + CIS.h - 1} data-alto={CIS.h - 2} x={CIS.x + 1} y={yCis(PARTIDA.cisterna)} width={CIS.w - 2} height={CIS.y + CIS.h - 1 - yCis(PARTIDA.cisterna)} />
+        </g>
+        <rect class="bn-recipiente" x={CIS.x} y={CIS.y} width={CIS.w} height={CIS.h} />
+        {escala.map((m) => (
+          <g>
+            <line class="bn-tic" x1={CIS.x + CIS.w} y1={m.y} x2={CIS.x + CIS.w + 6} y2={m.y} />
+            <text class="bn-txt bn-chico" x={CIS.x + CIS.w + 9} y={m.y + 4}>{m.t}</text>
+          </g>
+        ))}
+        <text class="bn-txt bn-lectura" x={CIS.x + CIS.w / 2} y="302" text-anchor="middle" data-txt="cisterna">Cisterna {pct(PARTIDA.cisterna)}</text>
+
+        <!-- Relé de nivel y electrodos -->
+        <rect class="bn-caja" data-k5 x="140" y="98" width="60" height="26" />
+        <text class="bn-txt bn-tag" x="170" y="116" text-anchor="middle">-K5</text>
+        {electrodos.map((e) => (
+          <g class="bn-electrodo" data-electrodo={e.n}>
+            <line x1={e.x} y1="124" x2={e.x} y2={e.y} />
+            <rect x={e.x - 2.5} y={e.y - 8} width="5" height="8" />
+            <text class="bn-txt bn-chico" x={e.x - 6} y={e.y + 2} text-anchor="end">{e.n}</text>
+          </g>
+        ))}
+
+        <!-- Succión, bomba y descarga -->
+        <path class="bn-tubo" data-flujo="bomba" d={`M80 ${ySuccion} V84 H234`} />
+        <rect class="bn-pichon" x="73" y={ySuccion} width="14" height="7" />
+        <rect class="bn-base" x="238" y="100" width="24" height={CIS.y - 100} />
+        <g class="bn-bomba" data-bomba-dibujo>
+          <circle cx="250" cy="84" r="16" />
+          <g class="bn-rodete">
+            <line x1="250" y1="84" x2="250" y2="72" />
+            <line x1="250" y1="84" x2="260.4" y2="90" />
+            <line x1="250" y1="84" x2="239.6" y2="90" />
+          </g>
+          <text class="bn-txt bn-tag" x="250" y="60" text-anchor="middle">-M1</text>
+        </g>
+
+        <g data-ver="tanque">
+          <path class="bn-tubo" data-flujo="bomba" d="M266 84 H296 V8 H356 V18" />
+          <line class="bn-pata" x1="345" y1={TAN.y + TAN.h} x2="345" y2={CIS.y} />
+          <line class="bn-pata" x1="465" y1={TAN.y + TAN.h} x2="465" y2={CIS.y} />
+          <g clip-path={`url(#${uid}-clip-tan)`}>
+            <rect class="bn-agua" data-agua="tanque" data-fondo={TAN.y + TAN.h - 1} data-alto={TAN.h - 2} x={TAN.x + 1} y={yTan(PARTIDA.tanque)} width={TAN.w - 2} height={TAN.y + TAN.h - 1 - yTan(PARTIDA.tanque)} />
+          </g>
+          <rect class="bn-recipiente" x={TAN.x} y={TAN.y} width={TAN.w} height={TAN.h} />
+          <line class="bn-marca" x1={TAN.x} y1={yTan(FLOTADOR_PARA)} x2={TAN.x + TAN.w} y2={yTan(FLOTADOR_PARA)} />
+          <line class="bn-marca" data-marca-arranque x1={TAN.x} y1={yTan(FLOTADOR_ARRANCA.amplio)} x2={TAN.x + TAN.w} y2={yTan(FLOTADOR_ARRANCA.amplio)} />
+          <text class="bn-txt bn-chico" data-txt="para" x={TAN.x + 4} y={yTan(FLOTADOR_PARA) + 12}>para {FLOTADOR_PARA} %</text>
+          <text class="bn-txt bn-chico" data-txt="arranque" x={TAN.x + 4} y={yTan(FLOTADOR_ARRANCA.amplio) - 3}>arranca {FLOTADOR_ARRANCA.amplio} %</text>
+          <g class="bn-flotador" data-flotador>
+            <line class="bn-cable" x1="472" y1={TAN.y} x2="466" y2={yTan(PARTIDA.tanque)} data-cable />
+            <circle cx="466" cy={yTan(PARTIDA.tanque)} r="6" data-boya />
+            <text class="bn-txt bn-tag" x="456" y={yTan(PARTIDA.tanque) + 4} text-anchor="end" data-boya-txt>-B2</text>
+          </g>
+          <path class="bn-tubo" data-flujo="consumo" d={`M455 ${TAN.y + TAN.h} V128 H520`} />
+          <text class="bn-txt bn-chico" x="518" y="122" text-anchor="end">consumo</text>
+          <text class="bn-txt bn-lectura" x="400" y="140" text-anchor="middle" data-txt="tanque">Tanque {pct(PARTIDA.tanque)}</text>
+        </g>
+
+        <g data-ver="hidroneumatico" hidden>
+          <path class="bn-tubo" data-flujo="bomba" d="M266 84 H300 V109 H330" />
+          <g clip-path={`url(#${uid}-clip-hid)`}>
+            <rect class="bn-agua" data-agua="presion" data-fondo="139" data-alto="60" x="331" y="110" width="128" height="30" />
+          </g>
+          <rect class="bn-recipiente" x="330" y="78" width="130" height="62" rx="30" />
+          <line class="bn-tubo" x1="395" y1="68" x2="395" y2="78" />
+          <circle class="bn-manometro" cx="395" cy="50" r="18" />
+          <line class="bn-aguja" data-aguja x1="395" y1="50" x2="395" y2="36" />
+          <rect class="bn-caja" x="436" y="38" width="46" height="24" />
+          <text class="bn-txt bn-tag" x="459" y="55" text-anchor="middle">-B2</text>
+          <line class="bn-tubo" x1="436" y1="50" x2="413" y2="50" />
+          <text class="bn-txt bn-lectura" x="370" y="30" text-anchor="end" data-txt="presion">{String(PARTIDA.presion)} psi</text>
+          <text class="bn-txt bn-chico" data-txt="banda" x="395" y="182" text-anchor="middle">arranca {PRESOSTATO_ARRANCA.amplio} psi · para {PRESOSTATO_PARA} psi</text>
+          <path class="bn-tubo" data-flujo="consumo" d="M460 109 H520" />
+          <text class="bn-txt bn-chico" x="518" y="100" text-anchor="end">consumo</text>
+        </g>
+      </svg>
+      <ul class="bn-lecturas">
+        <li><span>Cisterna</span> <strong data-lec="cisterna">{pct(PARTIDA.cisterna)}</strong></li>
+        <li data-ver="tanque"><span>Tanque elevado</span> <strong data-lec="tanque">{pct(PARTIDA.tanque)}</strong></li>
+        <li data-ver="hidroneumatico" hidden><span>Presión</span> <strong data-lec="presion">{PARTIDA.presion} psi</strong></li>
+        <li><span>Agua de la calle</span> <strong data-lec="agua">llega</strong></li>
+        <li><span>-K5 (cisterna)</span> <strong data-lec="k5">con agua (13-14 cerrado)</strong></li>
+        <li><span>-B2</span> <strong data-lec="b2">pide agua (11-12 cerrado)</strong></li>
+        <li><span>Arranques</span> <strong data-lec="arranques">0 (0 en el último minuto)</strong></li>
+        <li><span>Marcha en seco</span> <strong data-lec="seco">no</strong></li>
+      </ul>
+    </div>
+
+    <div class="sim-lateral bn-lateral">
+      <p class="sim-estado" role="status" aria-live="polite">
+        <span class="sim-estado-punto" aria-hidden="true"></span>
+        <span data-bn-estado>{textoInicial}</span>
+      </p>
+
+      <div class="sim-grupo" role="group" aria-labelledby={`${uid}-g-tab`}>
+        <span class="sim-grupo-tit" id={`${uid}-g-tab`}>Tablero</span>
+        <div class="sim-botones">
+          <button type="button" class="sim-btn sim-sw" data-ctl="s5" data-rol="marcha" aria-pressed="false">
+            <span class="sim-led" aria-hidden="true"></span><span>Automático</span><span class="sim-tag">-S5</span>
+            <span class="sim-pos" data-pos aria-hidden="true">0</span>
+          </button>
+          <button type="button" class="sim-btn sim-sw" data-ctl="q1" aria-pressed="true">
+            <span>Interruptor</span><span class="sim-tag">-Q1</span><span class="sim-pos" data-pos aria-hidden="true">I</span>
+          </button>
+          <button type="button" class="sim-btn" data-ctl="rearmar" aria-disabled="true">Rearmar -F2</button>
+        </div>
+        <div class="sim-indicador" data-calor="F2" data-nivel="normal">
+          <span class="sim-indicador-tit">Relé térmico -F2:</span> <span data-valor>frío</span>
+          <span class="sim-medida" aria-hidden="true"><span class="sim-medida-barra" data-barra></span></span>
+        </div>
+        <div class="sim-indicador" data-f4 data-nivel="normal">
+          <span class="sim-indicador-tit">Supervisión de red -F4:</span> <span data-valor>red sana (11-14 cerrado)</span>
+        </div>
+      </div>
+
+      {!compacto && (
+        <div class="sim-grupo" role="group" aria-labelledby={`${uid}-g-agua`}>
+          <span class="sim-grupo-tit" id={`${uid}-g-agua`}>Agua</span>
+          <div class="bn-campos">
+            <label class="sim-campo">
+              <span>Agua de la calle</span>
+              <select data-ctl="agua">
+                <option value="continua" selected>Llega continua</option>
+                <option value="intermitente">Llega por ratos (40 s sí, 80 s no)</option>
+                <option value="cortada">No llega</option>
+              </select>
+            </label>
+            <label class="sim-campo">
+              <span>Consumo del edificio</span>
+              <select data-ctl="consumo">
+                <option value="nulo">Nulo</option>
+                <option value="bajo">Bajo</option>
+                <option value="medio" selected>Medio</option>
+                <option value="alto">Alto</option>
+              </select>
+            </label>
+            <label class="sim-campo">
+              <span>Diferencial de -B2</span>
+              <select data-ctl="diferencial">
+                <option value="amplio" selected data-tanque={`Amplio (para ${FLOTADOR_PARA} %, arranca ${FLOTADOR_ARRANCA.amplio} %)`} data-hidroneumatico={`Amplio (para ${PRESOSTATO_PARA} psi, arranca ${PRESOSTATO_ARRANCA.amplio} psi)`}>Amplio (para {FLOTADOR_PARA} %, arranca {FLOTADOR_ARRANCA.amplio} %)</option>
+                <option value="estrecho" data-tanque={`Estrecho (para ${FLOTADOR_PARA} %, arranca ${FLOTADOR_ARRANCA.estrecho} %)`} data-hidroneumatico={`Estrecho (para ${PRESOSTATO_PARA} psi, arranca ${PRESOSTATO_ARRANCA.estrecho} psi)`}>Estrecho (para {FLOTADOR_PARA} %, arranca {FLOTADOR_ARRANCA.estrecho} %)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      )}
+
+      {!compacto && (
+        <div class="sim-grupo" role="group" aria-labelledby={`${uid}-g-red`}>
+          <span class="sim-grupo-tit" id={`${uid}-g-red`}>Red eléctrica</span>
+          <div class="sim-botones">
+            <button type="button" class="sim-btn sim-sw" data-ctl="red" aria-pressed="false">Corte de red</button>
+            <span class="sim-fases" role="group" aria-label="Pérdida de fase aguas arriba">
+              <span class="sim-fases-tit" aria-hidden="true">Pérdida de fase</span>
+              {['L1', 'L2', 'L3'].map((f) => (
+                <button type="button" class="sim-btn sim-sw sim-fase" data-ctl="fase" data-fase={f} aria-pressed="false" aria-label={`Pérdida de fase ${f}`}>{f}</button>
+              ))}
+            </span>
+          </div>
+          <label class="sim-check bn-check"><input type="checkbox" data-ctl="inestable" /> Retorno inestable (la red va y viene antes de quedarse)</label>
+          <div class="bn-campos">
+            <label class="sim-campo">
+              <span>Tensión de la red</span>
+              <select data-ctl="tension">
+                <option value="normal" selected>Normal</option>
+                <option value="baja">Baja (−15 %)</option>
+                <option value="muy-baja">Muy baja (−35 %)</option>
+                <option value="alta">Alta (+15 %)</option>
+              </select>
+            </label>
+            <label class="sim-campo">
+              <span>Retardo de reconexión de -F4</span>
+              <select data-ctl="retardo">
+                {RETARDOS_F4.map((ms) => <option value={String(ms)} selected={ms === 5000}>{ms / 1000} s</option>)}
+              </select>
+            </label>
+          </div>
+        </div>
+      )}
+
+      {!compacto && (
+        <div class="sim-grupo" role="group" aria-labelledby={`${uid}-g-puentes`}>
+          <span class="sim-grupo-tit" id={`${uid}-g-puentes`}>Puentes (mala práctica)</span>
+          <div class="sim-botones">
+            <button type="button" class="sim-btn sim-sw sim-btn-falla" data-ctl="puente" data-dev="K5" aria-pressed="false">Puentear -K5 <span class="sim-tag">13-14</span></button>
+            <button type="button" class="sim-btn sim-sw sim-btn-falla" data-ctl="puente" data-dev="F4" aria-pressed="false">Puentear -F4 <span class="sim-tag">11-14</span></button>
+          </div>
+          <p class="sim-nota">Solo para ver qué pasa: en un tablero real, un puente anula la protección.</p>
+        </div>
+      )}
+
+      <div class="sim-grupo sim-ajustes">
+        <button type="button" class="sim-btn sim-btn-sec" data-ctl="reiniciar">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="bn-mando">
+      {dibujos.map(({ inst, r }) => (
+        <div class="bn-variante" data-ver={inst} data-dibujos hidden={inst !== 'tanque'}>
+          <section class="sim-lienzo" data-lienzo="mando" tabindex="0" aria-label={`Esquema de mando: ${r.titulo}`}>
+            <Fragment set:html={r.svg} />
+          </section>
+          <details class="sim-desc">
+            <summary>Descripción del esquema</summary>
+            <ul>{r.lineasDescripcion.map((l) => <li>{l}</li>)}</ul>
+          </details>
+        </div>
+      ))}
+    </div>
+
+    {!compacto && (
+      <div class="bn-potencia">
+        {dibujos.map(({ inst, r }) => (
+          <div class="bn-variante" data-ver={inst} data-dibujos hidden={inst !== 'tanque'}>
+            <section class="sim-lienzo" data-lienzo="potencia" tabindex="0" aria-label={`Circuito de potencia: ${r.titulo}`}>
+              <Fragment set:html={r.svgPotencia ?? ''} />
+            </section>
+          </div>
+        ))}
+        <figure class="bn-grafica">
+          <svg viewBox="0 0 320 130" role="img" aria-labelledby={`${uid}-graf-t`} font-family="JetBrains Mono, monospace" font-size="12">
+            <title id={`${uid}-graf-t`}>Corriente en el tablero general durante los últimos 30 s, en múltiplos de la corriente nominal de la bomba. Los valores están escritos debajo.</title>
+            <line class="bn-eje" x1="34" y1="110" x2="314" y2="110" />
+            <line class="bn-eje" x1="34" y1="10" x2="34" y2="110" />
+            {[0, 5, 10, 15, 20].map((v) => (
+              <g>
+                <line class="bn-rejilla" x1="34" y1={110 - v * 5} x2="314" y2={110 - v * 5} />
+                <text class="bn-txt bn-chico" x="28" y={114 - v * 5} text-anchor="end">{v}</text>
+              </g>
+            ))}
+            <text class="bn-txt bn-chico" x="314" y="126" text-anchor="end">últimos 30 s</text>
+            <polyline class="bn-serie-total" data-serie="total" points="" />
+            <polyline class="bn-serie-bomba" data-serie="bomba" points="" />
+          </svg>
+          <figcaption class="sim-nota">
+            <span class="bn-ley bn-ley-total" aria-hidden="true"></span> Tablero general (bomba + edificio) ·
+            <span class="bn-ley bn-ley-bomba" aria-hidden="true"></span> Bomba -M1 ·
+            ahora: bomba <span data-lec="ibomba">0,0</span> × In, tablero <span data-lec="itablero">3,0</span> × In ·
+            pico desde el último retorno de la red: <span data-lec="pico">3,0</span> × In
+          </figcaption>
+        </figure>
+      </div>
+    )}
+  </div>
+
+  {!compacto && escenarios.length > 0 && (
+    <section class="sim-modo-panel" data-panel-modo="guiado" aria-labelledby={`${uid}-guia-t`} hidden>
+      <div class="sim-panel-cab">
+        <span class="sim-grupo-tit" id={`${uid}-guia-t`}>Práctica guiada</span>
+        <label class="sim-campo">
+          <span>Escenario</span>
+          <select data-ctl="escenario">{escenarios.map((e, i) => <option value={String(i)}>{e.titulo}</option>)}</select>
+        </label>
+        <button type="button" class="sim-btn sim-btn-sec" data-ctl="reiniciar-guia">Empezar de nuevo</button>
+      </div>
+      <p class="sim-guia-msg" aria-live="polite" data-guia-msg></p>
+      <ol class="sim-pasos" data-guia-pasos></ol>
+    </section>
+  )}
+
+  {!compacto && fallas.length > 0 && (
+    <section class="sim-modo-panel sim-diag" data-panel-modo="diagnostico" aria-labelledby={`${uid}-av-t`} hidden>
+      <div class="sim-panel-cab">
+        <span class="sim-grupo-tit" id={`${uid}-av-t`}>Averías</span>
+        <label class="sim-campo">
+          <span>Nivel</span>
+          <select data-av="nivel">
+            <option value="">Cualquiera</option>
+            {(['basico', 'intermedio', 'avanzado'] as const).map((n) => <option value={n}>{NIVELES[n]}</option>)}
+          </select>
+        </label>
+        <button type="button" class="sim-btn sim-btn-sec" data-av="nueva">Otra avería</button>
+      </div>
+      <p class="sim-sintoma"><strong>El operador reporta:</strong> <span data-av="sintoma"></span> <span class="sim-nota">(nivel <span data-av="nivel-actual"></span>)</span></p>
+      <p class="sim-nota">Observa las lámparas, los niveles y el registro. La vista «Potencial» marca lo que leerías con un voltímetro entre cada punto y N. Puedes operar todos los controles.</p>
+      <form class="sim-dx" data-av="form">
+        <fieldset class="sim-opciones bn-causas">
+          <legend>¿Cuál es la causa?</legend>
+          {fallas.map((f) => (
+            <label class="sim-radio"><input type="radio" name={`${uid}-causa`} value={f.id} /> {f.etiqueta}</label>
+          ))}
+        </fieldset>
+        <div class="sim-botones">
+          <button type="submit" class="sim-btn sim-btn-pri">Diagnosticar</button>
+          <button type="button" class="sim-btn sim-btn-sec" data-av="revelar" hidden>Ver la solución</button>
+        </div>
+      </form>
+      <div class="sim-resultado" aria-live="polite" data-av="resultado"></div>
+    </section>
+  )}
+
+  {!compacto && (
+    <div class="sim-detalles">
+      <details class="sim-det" open>
+        <summary>Registro de eventos</summary>
+        <section class="sim-log-caja" tabindex="0" aria-label="Registro de eventos">
+          <ol class="sim-log" data-bn-log></ol>
+        </section>
+        <button type="button" class="sim-btn sim-btn-sec" data-ctl="limpiar-log">Limpiar registro</button>
+      </details>
+    </div>
+  )}
+
+  <noscript><p class="sim-nojs">Activa JavaScript para usar el simulador. Mientras tanto puedes estudiar el esquema y su descripción.</p></noscript>
+  <script type="application/json" is:inline data-bn-datos set:html={json}></script>
+</sim-bomba-nivel>
+
+<script>
+  // Cargador diferido: el modelo y el custom element se descargan cuando el simulador está en
+  // pantalla (o cerca), o al primer toque. Las interacciones previas se repiten al cargar.
+  type ConCola = HTMLElement & { __cola?: Event[] };
+  let promesa: Promise<unknown> | null = null;
+  const cargar = () => (promesa ??= import('./elemento.ts'));
+  const paneles = Array.from(document.querySelectorAll<ConCola>('sim-bomba-nivel'));
+  for (const p of paneles) {
+    const cola: Event[] = (p.__cola ??= []);
+    const guardar = (e: Event) => {
+      if (customElements.get('sim-bomba-nivel')) return;
+      if ((e.target as Element | null)?.closest?.('[data-ctl], [data-av]')) cola.push(e);
+      void cargar();
+    };
+    for (const t of ['click', 'change', 'submit']) p.addEventListener(t, guardar, true);
+  }
+  const cerca = (p: HTMLElement) => {
+    const r = p.getBoundingClientRect();
+    return r.bottom > -200 && r.top < innerHeight + 200;
+  };
+  if (paneles.some(cerca) || !('IntersectionObserver' in window)) void cargar();
+  else {
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          void cargar();
+        }
+      },
+      { rootMargin: '300px 0px' },
+    );
+    for (const p of paneles) io.observe(p);
+  }
+</script>
+
+<style>
+  .bn-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'proceso' 'lateral' 'mando' 'potencia';
+    gap: 16px;
+    padding: 16px;
+  }
+  .bn-proceso { grid-area: proceso; min-width: 0; }
+  .bn-lateral { grid-area: lateral; }
+  .bn-mando { grid-area: mando; min-width: 0; }
+  .bn-potencia { grid-area: potencia; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+  @container (min-width: 900px) {
+    .bn:not(.sim-compacto) .bn-cuerpo {
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+      grid-template-areas: 'proceso lateral' 'mando lateral' 'potencia lateral';
+      align-items: start;
+    }
+    .bn-potencia { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); }
+  }
+  .bn-pausa { align-self: flex-end; }
+  .bn-pausa[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
+
+  .bn-dibujo { display: block; width: 100%; height: auto; background: var(--bg); border: 1px solid var(--line); color: var(--fg-2); }
+  .bn-lecturas {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 4px 16px;
+    font: 13px/1.45 var(--mono);
+    color: var(--muted);
+  }
+  .bn-lecturas li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding: 3px 0; }
+  .bn-lecturas strong { font-weight: 500; color: var(--fg); text-align: right; }
+  .bn-lecturas [hidden] { display: none; }
+  .bn-campos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 10px; }
+  .bn-check { margin-top: 10px; font-size: 14px; }
+  .bn-causas { display: grid; gap: 2px; }
+  .bn-causas .sim-radio { margin-right: 0; align-items: flex-start; min-height: 36px; }
+  .bn-causas input { margin-top: 2px; }
+
+  /* ── Dibujo del proceso ─────────────────────────────────── */
+  .bn-dibujo :global(.bn-txt) { fill: var(--fg-2); stroke: none; }
+  .bn-dibujo :global(.bn-chico) { font-size: 12px; fill: var(--muted); }
+  .bn-dibujo :global(.bn-tag) { font-weight: 700; fill: var(--fg); }
+  .bn-dibujo :global(.bn-lectura) { fill: var(--fg); font-weight: 500; }
+  .bn-suelo { stroke: var(--line-3); stroke-width: 1.5; stroke-dasharray: 2 5; }
+  .bn-recipiente { fill: none; stroke: var(--fg-2); stroke-width: 2; }
+  .bn-caja { fill: var(--card); stroke: var(--fg-2); stroke-width: 1.5; }
+  .bn-agua { fill: var(--info); fill-opacity: .3; }
+  .bn-tubo { fill: none; stroke: var(--line-3); stroke-width: 5; stroke-linejoin: round; }
+  .bn-valvula { fill: var(--card); stroke: var(--fg-2); stroke-width: 1.5; }
+  .bn-pichon { fill: var(--card); stroke: var(--fg-2); stroke-width: 1.5; }
+  .bn-base { fill: var(--card); stroke: var(--line-3); stroke-width: 1.5; }
+  .bn-tic { stroke: var(--muted); stroke-width: 1.5; }
+  .bn-pata { stroke: var(--line-3); stroke-width: 3; }
+  .bn-marca { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; }
+  .bn-electrodo line { stroke: var(--fg-2); stroke-width: 1.5; }
+  .bn-electrodo rect { fill: var(--fg-2); }
+  .bn-electrodo.is-mojado rect { fill: var(--info); }
+  .bn-electrodo.is-cortado line { stroke: var(--fault); stroke-dasharray: 3 3; }
+  .bn-cable { stroke: var(--muted); stroke-width: 1.2; }
+  .bn-flotador circle { fill: var(--card); stroke: var(--fg); stroke-width: 2; }
+  .bn-manometro { fill: var(--card); stroke: var(--fg-2); stroke-width: 2; }
+  .bn-aguja { stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; transform-origin: 395px 50px; transition: transform .2s linear; }
+  .bn-bomba circle { fill: var(--card); stroke: var(--fg-2); stroke-width: 2.5; }
+  .bn-rodete line { stroke: var(--fg-2); stroke-width: 2.5; stroke-linecap: round; }
+  .bn-rodete { transform-origin: 250px 84px; }
+  .bn-dibujo [hidden] { display: none; }
+  .bn[data-bomba='marcha'] .bn-bomba circle { stroke: var(--accent); }
+  .bn[data-bomba='marcha'] .bn-rodete line { stroke: var(--accent); }
+  .bn[data-bomba='marcha'] .bn-rodete { animation: bn-gira .6s linear infinite; }
+  .bn[data-bomba='seco'] .bn-bomba circle,
+  .bn[data-bomba='seco'] .bn-rodete line,
+  .bn[data-bomba='dos-fases'] .bn-bomba circle { stroke: var(--fault); }
+  .bn[data-bomba='seco'] .bn-rodete { animation: bn-gira .4s linear infinite; }
+  .bn-tubo.is-fluye { stroke: var(--info); stroke-dasharray: 8 6; animation: bn-flujo .8s linear infinite; }
+  .bn-caja.is-on { stroke: var(--accent); }
+  @keyframes bn-gira { to { transform: rotate(360deg); } }
+  @keyframes bn-flujo { to { stroke-dashoffset: -14; } }
+
+  /* ── Esquema: puentes dibujados en el contacto ──────────── */
+  .bn :global(.bn-puente-traza) { fill: none; stroke: var(--fault); stroke-width: 3; stroke-linecap: square; }
+  .bn :global(.bn-puente-txt) { fill: var(--fault); stroke: none; font-size: 11px; }
+
+  /* ── Gráfica de corriente ───────────────────────────────── */
+  .bn-grafica { margin: 0; padding: 8px; background: var(--bg); border: 1px solid var(--line); }
+  .bn-grafica svg { display: block; width: 100%; height: auto; }
+  .bn-grafica :global(.bn-txt) { fill: var(--muted); }
+  .bn-eje { stroke: var(--line-3); stroke-width: 1.5; }
+  .bn-rejilla { stroke: var(--line); stroke-width: 1; }
+  .bn-serie-total { fill: none; stroke: var(--info); stroke-width: 2; stroke-linejoin: round; }
+  .bn-serie-bomba { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 5 3; }
+  .bn-grafica figcaption { margin-top: 6px; }
+  .bn-ley { display: inline-block; width: 18px; height: 0; vertical-align: middle; border-top: 3px solid var(--info); }
+  .bn-ley-bomba { border-top: 3px dashed var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bn-aguja { transition: none; }
+    .bn[data-bomba] .bn-rodete, .bn-tubo.is-fluye { animation: none; }
+  }
+  @media (forced-colors: active) {
+    .bn-agua { fill: Highlight; }
+    .bn-tubo.is-fluye { stroke: Highlight; }
+  }
+</style>

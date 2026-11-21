@@ -1,6 +1,242 @@
 ---
 codigo: M5-L07
 titulo: "Sensores industriales y control de nivel de bombas"
-estado: borrador
-actualizado: 2026-11-18
+descripcion: "Contacto seco o sensor electrónico, salidas PNP y NPN, flotador, relé de nivel por electrodos y presostato para mandar una bomba sin dejarla trabajar en seco."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Distinguir un contacto seco de un sensor electrónico de 2, 3 o 4 hilos e identificar sus cables por el color."
+  - "Conectar un sensor PNP o NPN a un relé o a una entrada de PLC según el común de la entrada."
+  - "Cablear el mando de una bomba con relé de nivel en la cisterna y flotador en el tanque elevado."
+  - "Calcular los arranques por hora de una bomba a partir del diferencial de nivel o de presión."
+  - "Verificar en el simulador la histéresis y la protección contra marcha en seco."
+terminosClave:
+  - { slug: contacto-seco, definicion: "Contacto libre de potencial que solo abre o cierra; la tensión que conmuta la pone el circuito al que se conecta." }
+  - { slug: salida-pnp, definicion: "Salida de sensor que conecta la carga al positivo (+24 V): entrega corriente y la carga va a 0 V." }
+  - { slug: salida-npn, definicion: "Salida de sensor que conecta la carga al negativo (0 V): recibe corriente y la carga va a +24 V." }
+  - { slug: rele-de-nivel-por-electrodos, definicion: "Relé que detecta el agua por la conducción entre electrodos y conmuta con histéresis entre un nivel alto y uno bajo." }
+  - { slug: proteccion-contra-marcha-en-seco, definicion: "Función que para la bomba cuando falta agua en la succión, antes de que aspire aire y se dañe el sello." }
+  - { slug: presostato, definicion: "Interruptor que abre o cierra un contacto cuando la presión cruza los valores ajustados de arranque y de parada." }
+prerrequisitos: [M5-L01, M5-L02, M5-L03, M5-L04]
+repasoDe: [M1-L03, M5-L04]
+herramientas:
+  - { tipo: simulador, id: control-de-bomba-por-nivel, retos: [r1, r2] }
+practicas: [P14]
+fichas: [F11]
+normas: ["IEC 60947-5-2", "IEC 60947-5-1", "IEC 61131-2", "IEC 61131-9", "IEC 60617"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
 ---
+
+## ¿Por qué importa?
+
+Un edificio de Maracay amanece sin agua en los pisos altos. La cisterna está llena y el tanque elevado, vacío. Abajo, la bomba no arranca: alguien cambió el flotador por uno «igualito» y lo cableó por el contacto equivocado. Otro día, el agua de la calle no llegó y la bomba giró en seco toda la noche. Los dos problemas se resuelven con sensores bien elegidos y bien conectados.
+
+## Antes de empezar
+
+<Comprueba pregunta="Dos contactos en serie alimentan la bobina de -K1. ¿Qué condición tiene que cumplirse para que el contactor cierre?">Los dos tienen que estar cerrados a la vez: es la lógica Y. Si cualquiera abre, la bobina pierde tensión. En un mando de bomba, «hay agua en la cisterna» Y «el tanque no está lleno».</Comprueba>
+
+<Comprueba pregunta="Si la energía se va y regresa, ¿qué hace un motor con mando de dos hilos cuyo contacto quedó cerrado?">Arranca solo, porque no hay retención que se pierda. En las bombas por nivel o presión eso es lo que se busca, siempre con un retardo de reconexión para que no arranquen todas juntas.</Comprueba>
+
+## Contacto seco o sensor electrónico
+
+Un sensor discreto solo responde sí o no: hay pieza o no hay, hay agua o no hay, la presión pasó el ajuste o no. Hay dos familias. El contacto seco es un contacto mecánico libre de potencial, como el de un flotador, un presostato o un final de carrera. No necesita alimentación y conmuta la tensión del circuito al que lo conectes, de CA o de CC, dentro de su capacidad.
+
+El sensor electrónico (de proximidad inductivo, capacitivo o fotoeléctrico) no tiene partes móviles: un circuito interno detecta el objeto y conmuta un transistor o un tiristor. No se desgasta ni rebota, y aguanta millones de maniobras, pero necesita alimentación y su salida tiene polaridad y corriente limitadas, a menudo de unos 200 mA.
+
+Por el número de cables se distinguen tres tipos. El de **2 hilos** va en serie con la carga, como un interruptor; se alimenta por la misma línea, así que en reposo deja pasar una pequeña corriente de fuga y en marcha tiene una caída de tensión residual. El de **3 hilos** de CC tiene alimentación (+ y 0 V) y una salida. El de **4 hilos** añade una segunda salida, normalmente la complementaria (NA y NC).
+
+<Revision id="m5-l07-r01" tipo="normativa" severidad="media" ref="IEC 60947-5-2" confianza="media" estado="pendiente" motivo="Código de colores y numeración de conectores M12 según IEC 60947-5-2; confirmar en la edición vigente.">
+Los colores de los cables siguen la IEC 60947-5-2: **BN** (marrón) es el positivo, **BU** (azul) el 0 V, **BK** (negro) la salida y **WH** (blanco) la segunda salida. En el conector M12 son los pines 1, 3, 4 y 2. <Norma ref="IEC 60947-5-2" />
+</Revision>
+
+<Figura src="./img/m5-l07-f01.svg" alt="Conexión de sensores de 2, 3 y 4 hilos: el de 2 hilos va en serie con la carga; el de 3 hilos tiene BN al positivo, BU al negativo y BK a la carga; el de 4 hilos añade WH como salida NC." pie="Sensores de 2, 3 y 4 hilos con el código de colores de la IEC 60947-5-2." />
+
+La distancia de detección también cuenta. La placa da la distancia nominal $S_n$, medida con un blanco de acero.
+
+<Revision id="m5-l07-r02" tipo="normativa" severidad="media" ref="IEC 60947-5-2" confianza="media" estado="pendiente" motivo="Definición de distancia de trabajo asegurada (0 a 0,81·Sn) recordada de IEC 60947-5-2; confirmar.">
+La norma define una distancia de trabajo asegurada de hasta 0,81 veces $S_n$, que cubre la dispersión de fabricación, la tensión y la temperatura.
+</Revision>
+<Revision id="m5-l07-r03" tipo="fabricante" severidad="media" ref="Catálogos de sensores inductivos" confianza="media" estado="pendiente" motivo="Factores de reducción típicos por material; varían según el modelo y el fabricante.">
+Con otros metales la distancia baja: en catálogos aparecen factores típicos de 0,7 para acero inoxidable, 0,5 para latón y 0,4 para aluminio, según el fabricante.
+</Revision>
+
+<Comprueba pregunta="Un sensor inductivo de 8 mm detecta una leva de aluminio. Si el fabricante indica un factor de 0,4, ¿a qué distancia máxima conviene montarlo?">8 mm × 0,4 = 3,2 mm de distancia nominal con aluminio; y aplicando la distancia asegurada, 0,81 × 3,2 mm ≈ 2,6 mm. Móntalo a unos 2 mm, no a 6.</Comprueba>
+
+## Salidas PNP y NPN: quién entrega y quién recibe
+
+En un sensor de 3 hilos de CC, la salida puede ser de dos tipos. La **PNP** conecta la carga al positivo: cuando detecta, el BK pasa a +24 V y la corriente sale del sensor (por eso se llama «surtidora», *sourcing*). La carga va entre BK y 0 V. La **NPN** conecta la carga al negativo: el BK pasa a 0 V y la corriente entra al sensor (*sinking*). La carga va entre +24 V y BK.
+
+<Figura src="./img/m5-l07-f02.svg" alt="Comparación PNP y NPN: en el PNP la salida BK lleva +24 V a la bobina -K2, que va a 0 V; en el NPN la salida BK lleva la bobina -K2 a 0 V, y la bobina está conectada a +24 V." pie="La misma bobina de relé con un sensor PNP (izquierda) y con uno NPN (derecha)." />
+
+La regla práctica: mira dónde está el común de la entrada. Si las entradas del PLC tienen el común a 0 V, el sensor debe entregar +24 V: PNP. Si el común está a +24 V, el sensor debe llevar la entrada a 0 V: NPN. Equivocarse no suele quemar nada, pero la entrada nunca cambia de estado. En la industria venezolana, como en Europa, predomina el PNP; en equipos de origen asiático es común el NPN.
+
+<Revision id="m5-l07-r04" tipo="fabricante" severidad="media" ref="Manuales de PLC e IEC 61131-2" confianza="media" estado="pendiente" motivo="La denominación «sink/source» de las entradas cambia entre fabricantes; los tipos 1, 2 y 3 de entrada son de IEC 61131-2.">
+Cuidado con los nombres: unos fabricantes llaman *sink* a la entrada que recibe corriente (y pide sensor PNP) y otros usan los términos al revés. Fíjate en el esquema de conexión del manual, no en la palabra.
+</Revision>
+
+Si mandas un relé de CC con el sensor, pon un diodo de rueda libre en paralelo con la bobina, con el cátodo hacia el positivo, o usa un relé que ya lo traiga. Sin él, el pico de tensión al abrir castiga el transistor de salida.
+
+El sensor de 2 hilos tiene su trampa. Su corriente de fuga en reposo es pequeña, de alrededor de 1 mA, pero puede mantener encendida una entrada de PLC muy sensible o un relé electrónico, y su caída residual puede impedir que una carga pequeña conmute.
+
+<Revision id="m5-l07-r05" tipo="fabricante" severidad="baja" ref="Hojas de datos de sensores de 2 hilos" confianza="media" estado="pendiente" motivo="Valores típicos de fuga y caída residual; dependen del modelo.">
+Revisa en la hoja de datos la corriente de fuga y la corriente mínima de carga, según el fabricante, y compáralas con la corriente de apagado de la entrada.
+</Revision>
+
+<Comprueba pregunta="La tarjeta de entradas de un PLC tiene su borne común unido a 0 V. ¿Qué sensor de 3 hilos le conectas y a qué va cada cable?">Un PNP: BN a +24 V, BU a 0 V y BK a la entrada. Al detectar, el BK lleva +24 V a la entrada, que cierra el circuito por su común a 0 V.</Comprueba>
+
+## Control de nivel: flotador, electrodos y marcha en seco
+
+La instalación típica de un edificio tiene dos depósitos. Abajo, la **cisterna** recibe el agua de la calle; arriba, el **tanque elevado** reparte por gravedad. La bomba saca de la cisterna y llena el tanque. Hay que vigilar los dos: arriba, para parar cuando el tanque se llena; abajo, para parar cuando la cisterna se vacía.
+
+En el tanque elevado se usa un interruptor de flotador. La boya se inclina con el nivel y conmuta un contacto con retención mecánica. Para llenado se usa el contacto que **abre con el tanque lleno**; en el esquema, -B2 (11-12). Para vaciado, como un pozo de achique, se usa el otro. La distancia entre arranque y parada la fija el largo libre del cable: es la histéresis.
+
+En la cisterna se usa un relé de nivel por electrodos -K5. Tres varillas cuelgan a distinta altura: E3 es la referencia, E2 marca el nivel bajo y E1 el alto. El relé aplica una tensión alterna baja entre ellas y detecta si el agua las une.
+
+<Figura src="./img/m5-l07-f03.svg" alt="Instalación de bombeo: la bomba -M1 toma agua de la cisterna, donde el relé de nivel -K5 usa los electrodos E1 al 60 %, E2 al 20 % y E3 común; sube al tanque elevado, donde el flotador -B2 arranca la bomba al 50 % y la para al 90 %." pie="Cisterna con electrodos y tanque elevado con flotador: cada sensor vigila un depósito." />
+
+-K5 cierra su 13-14 cuando el agua toca E1 y no lo abre hasta que el nivel baja de E2. Si el agua de la calle no llega, la bomba se detiene antes de aspirar aire: es la protección contra marcha en seco. Y al volver el agua, espera a que el nivel suba hasta E1, para no arrancar y parar cada pocos segundos.
+
+<Revision id="m5-l07-r06" tipo="fabricante" severidad="media" ref="Instrucciones del relé de nivel" confianza="media" estado="pendiente" motivo="Tensión de electrodos, ajuste de sensibilidad y comportamiento al energizar dependen del modelo.">
+La tensión entre electrodos es alterna para evitar la electrólisis, y la sensibilidad se ajusta según la conductividad del agua, según el fabricante. Con agua muy pura o electrodos con sarro, el relé puede «no ver» el agua.
+</Revision>
+
+```esquema titulo="Bomba de tanque elevado con relé de nivel, flotador y supervisión de red" id="m5-l07-f04"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F4 = rele-supervision
+F2 = rele-termico
+S5 = selector "Automático"
+K5 = rele-nivel "Cisterna con agua"
+B2 = flotador "Tanque lleno"
+K1 = contactor "Bomba"
+H1 = lampara verde "Bomba en marcha"
+H2 = lampara ambar "Falla"
+H4 = lampara ambar "Cisterna sin agua"
+retardo: F4 5s
+via: F4[11-14] {1} K5
+via: {1} F2[95-96] {2} S5[13-14] {3} K5[13-14] {4} B2[11-12] K1
+via: {1} K5[21-22] H4
+via: K1[43-44] H1
+via: F2[97-98] H2
+potencia: directo Q1 K1 F2 M1
+```
+
+En la vía 2 todo va en serie: la red sana (-F4), el térmico, el selector en Automático, la cisterna con agua (-K5) y el tanque sin llenar (-B2). Es un mando de dos hilos: al volver la energía, la bomba arranca sola después del retardo de -F4, que viste en M5-L03.
+
+<Comprueba pregunta="La cisterna está al 40 % y bajando, sin agua de la calle. La bomba trabaja. ¿Cuándo para y cuándo vuelve a arrancar?">Para cuando el nivel baja de E2 (20 %), si antes no la paró el flotador. Vuelve a arrancar solo cuando el agua de la calle sube el nivel hasta E1 (60 %) y el tanque elevado sigue pidiendo agua.</Comprueba>
+
+## Presostato, hidroneumático e histéresis
+
+Donde no hay tanque elevado se usa un sistema hidroneumático: un tanque cerrado con aire comprimido, a veces separado del agua por una membrana. La bomba lo presuriza y el aire empuja el agua hacia los grifos. Lo manda un presostato -B2: su contacto cierra a la presión de arranque y abre a la de parada.
+
+La diferencia entre las dos es el **diferencial**. Sin él, la bomba arrancaría y pararía en el mismo valor, decenas de veces por minuto. Lo mismo vale para el flotador y los electrodos: esa banda muerta entre arranque y parada es la histéresis.
+
+<Figura src="./img/m5-l07-f05.svg" alt="Gráfica de presión contra tiempo en un hidroneumático: la bomba arranca cuando la presión baja a 20 psi y para cuando sube a 40 psi; la banda de 20 psi entre ambas es el diferencial." pie="Histéresis del presostato: arranca a 20 psi, para a 40 psi." />
+
+Cada arranque calienta el motor y gasta los contactos de -K1. Una banda más ancha da menos arranques por hora. El ciclo dura lo que tarda en llenarse la banda (caudal de la bomba menos consumo) más lo que tarda en vaciarse (solo consumo):
+
+<Formula nombre="Arranques por hora de una bomba" variables={[{s:'N', d:'arranques por hora', u:'1/h'}, {s:'V', d:'volumen de la banda entre arranque y parada', u:'L'}, {s:'Q_b', d:'caudal de la bomba', u:'L/min'}, {s:'Q_c', d:'consumo', u:'L/min'}]}>
+
+$$
+N = \frac{60}{\dfrac{V}{Q_b - Q_c} + \dfrac{V}{Q_c}}
+$$
+
+</Formula>
+
+<Revision id="m5-l07-r07" tipo="fabricante" severidad="media" ref="Datos del fabricante de la bomba y del motor" confianza="media" estado="pendiente" motivo="El máximo de arranques por hora depende de la potencia y del fabricante.">
+El peor caso es cuando el consumo es la mitad del caudal de la bomba. Compara ese número con el máximo de arranques por hora que admite el fabricante del motor y de la bomba.
+</Revision>
+
+<Nota tipo="dato">
+**Más allá del sí o no.** Un transmisor de nivel o de presión da una señal continua de 4 a 20 mA: 4 mA es 0 % y 20 mA es 100 %, $I = 4 + 16 \cdot x/100$ mA. Como el cero vivo es 4 mA, 0 mA indica un cable cortado.
+<Revision id="m5-l07-r08" tipo="normativa" severidad="baja" ref="NAMUR NE 43; IEC 61131-9" confianza="media" estado="pendiente" motivo="Umbral de falla de NAMUR NE 43 y datos de IO-Link recordados; confirmar.">
+La recomendación NAMUR NE 43 trata como falla una señal menor de 3,6 mA o mayor de 21 mA. IO-Link (IEC 61131-9) va más lejos: por el mismo cable de 3 hilos, hasta 20 m, el sensor envía valores, diagnóstico y parámetros al PLC.
+</Revision>
+</Nota>
+
+<Comprueba pregunta="Un presostato arranca a 20 psi y para a 40 psi. Si lo ajustas a 35 y 40 psi, ¿qué cambia?">El diferencial baja de 20 a 5 psi. La banda tiene menos agua, así que el ciclo es más corto y la bomba arranca muchas más veces por hora: más calor en el motor y más desgaste en -K1.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Arranques por hora de la bomba del tanque elevado" verificar={[{expr:'5000*(0.9-0.5)', esperado:2000}, {expr:'2000/(100-40)', esperado:33.33}, {expr:'2000/40', esperado:50}, {expr:'60/(2000/(100-40)+2000/40)', esperado:0.72}, {expr:'60/(2000/50+2000/50)', esperado:0.75}, {expr:'60/(500/(100-40)+500/40)', esperado:2.88}]}>
+  <Datos>Tanque elevado de 5000 L · flotador: arranca al 50 %, para al 90 % · bomba: 100 L/min · consumo medio: 40 L/min.</Datos>
+  <Paso n="1" titulo="Volumen de la banda">$V = 5000\ \text{L} \cdot (0{,}90 - 0{,}50) = 2000\ \text{L}$ <Porque>La bomba solo arranca y para en los bordes de la banda; el agua por debajo del 50 % no entra en el ciclo.</Porque></Paso>
+  <Paso n="2" titulo="Tiempo de llenado">$t_{ll} = \dfrac{2000\ \text{L}}{100 - 40\ \text{L/min}} = 33{,}3\ \text{min}$ <Porque>Mientras la bomba trabaja, el edificio sigue consumiendo: el tanque sube con la diferencia.</Porque></Paso>
+  <Paso n="3" titulo="Tiempo de vaciado">$t_v = \dfrac{2000\ \text{L}}{40\ \text{L/min}} = 50\ \text{min}$ <Porque>Con la bomba parada, solo el consumo baja el nivel.</Porque></Paso>
+  <Paso n="4" titulo="Arranques por hora">$N = \dfrac{60}{33{,}3 + 50} = 0{,}72$ arranques/h <Porque>Un ciclo completo dura 83,3 min, más de una hora.</Porque></Paso>
+  <Paso n="5" titulo="Peor caso y banda estrecha">Con consumo de 50 L/min (la mitad del caudal): $N = 60/(40 + 40) = 0{,}75$ arranques/h. Con la banda estrecha del 80 % al 90 % ($V = 500$ L) y 40 L/min: $N = 60/(8{,}33 + 12{,}5) = 2{,}88$ arranques/h. <Porque>El número de arranques es inversamente proporcional al volumen de la banda.</Porque></Paso>
+  <Resultado>Con la banda del 50 % al 90 %: unos 0,7 arranques por hora. Con la del 80 % al 90 %: casi 2,9; cuatro veces más.</Resultado>
+  <Comprobacion>En 83,3 min la bomba mete 33,3 min × 100 L/min = 3333 L y el edificio consume 83,3 min × 40 L/min = 3333 L: el nivel vuelve al punto de partida ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Ajuste del presostato de un hidroneumático">
+  <Paso n="1" visible>El administrador pide que la bomba arranque a 30 psi y pare a 50 psi.</Paso>
+  <Paso n="2" oculto respuesta="20" unidad="psi" tolerancia="0.1">¿Cuál es el diferencial del presostato?</Paso>
+  <Paso n="3" oculto respuesta="1.38" unidad="bar" tolerancia="0.02">Pásalo a bar (1 psi = 0,06895 bar).</Paso>
+  <Paso n="4" oculto respuesta="28" unidad="psi" tolerancia="0.1"><Revision id="m5-l07-r09" tipo="fabricante" severidad="media" ref="Instrucciones del tanque hidroneumático" confianza="media" estado="pendiente" motivo="Criterio de precarga típico de tanques de membrana; confirmar con el fabricante del tanque.">Muchos fabricantes de tanques de membrana piden una precarga de aire 2 psi por debajo de la presión de arranque, medida con el tanque sin agua.</Revision> ¿Qué precarga pondrías?</Paso>
+  <Paso n="5" oculto pregunta="Con los meses, el tanque pierde el aire y se llena de agua. ¿Qué notarás en la bomba?">Arranca y para cada pocos segundos: sin colchón de aire, el tanque no guarda agua a presión y la banda entre 30 y 50 psi se recorre casi al instante. Hay que restituir la precarga, con la bomba bloqueada y el tanque sin agua.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m5-l07-r10" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Descripción general del servicio de agua y de las instalaciones de edificios; regionalismo «pera de nivel».">
+En muchas ciudades el agua de la calle llega por días o por horas, y casi todo edificio o casa tiene cisterna y tanque elevado o hidroneumático. El flotador de cable se conoce en la calle como «pera de nivel».
+</Revision>
+
+Por eso la protección contra marcha en seco no es un lujo: cuando la cisterna se vacía de madrugada, la bomba sin -K5 gira hasta dañar el sello. Y como la energía puede irse y volver varias veces, el relé de supervisión -F4 con retardo evita los arranques repetidos (M5-L03 y práctica P14).
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Una bomba automática arranca sola">
+- Con mando de dos hilos, la bomba puede arrancar en cualquier momento: cuando baja el nivel, cae la presión o vuelve la energía. Nunca confíes en que «está parada».
+- <Revision id="m5-l07-r11" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de seccionamiento y de puesta a tierra; el bloqueo y etiquetado completo está en el módulo 6.">Antes de tocar la bomba, el flotador, los electrodos o el presostato, abre -Q1, bloquéalo y etiquétalo, y comprueba la ausencia de tensión (módulo 6). La carcasa del motor y la tubería metálica deben estar unidas al conductor de puesta a tierra de equipos.</Revision>
+- Los bornes del relé de nivel y del presostato llevan 120 V aunque los electrodos trabajen a tensión baja. En un cuarto de bombas mojado el riesgo de choque es mayor.
+- Nunca puentees -K5 ni -F4 «para que la bomba trabaje»: conviertes una parada molesta en una avería cara.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Conectar un sensor NPN a una entrada con el común a 0 V** → la entrada nunca se activa. Con común a 0 V va un PNP; con común a +24 V, un NPN.
+- **Cablear el flotador del tanque elevado por el contacto que cierra con el tanque lleno** → la bomba trabaja al revés: arranca cuando está lleno. Para llenado se usa el que abre con el tanque lleno (11-12).
+- **Achicar el diferencial para tener «siempre presión»** → la bomba arranca muchas veces por hora y se recalientan el motor y -K1. Mantén una banda ancha.
+- **Montar un sensor inductivo a su distancia nominal** → $S_n$ es con acero y en condiciones ideales; usa la distancia asegurada y el factor del material.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="simulador" id="control-de-bomba-por-nivel" reto="r1">Con consumo medio, anota a qué nivel arranca y para la bomba, y cuenta los arranques en 2 minutos con el diferencial amplio y con el estrecho. Resultado esperado: arranca al 50 % y para al 90 %; con el diferencial estrecho (80 % a 90 %) los arranques se multiplican.</Herramienta>
+
+<Herramienta tipo="simulador" id="control-de-bomba-por-nivel" reto="r2">Corta el agua de la calle y deja que la bomba vacíe la cisterna; luego devuelve el agua. Resultado esperado: la bomba para al bajar de E2 (20 %), -H4 enciende y no vuelve a arrancar hasta que el agua toca E1 (60 %).</Herramienta>
+
+En el taller, con instructor, cableas este mando en la práctica P14.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- Un contacto seco solo abre o cierra y sirve en CA o CC; un sensor electrónico necesita alimentación y su salida tiene polaridad y corriente limitadas.
+- Colores IEC 60947-5-2: BN positivo, BU 0 V, BK salida, WH segunda salida; el de 2 hilos va en serie con la carga y tiene fuga.
+- PNP entrega +24 V (carga a 0 V); NPN lleva a 0 V (carga a +24 V). Elige según el común de la entrada.
+- La bomba marcha si hay agua en la cisterna (-K5, electrodos E1 y E2) Y el tanque no está lleno (-B2 11-12): protección contra marcha en seco e histéresis.
+- El diferencial del flotador o del presostato fija los arranques por hora: banda ancha, menos arranques.
+</Resumen>
+
+<FichaDescarga id="f11-esquemas-basicos-de-mando" />
+
+## Normas y fuentes
+
+- IEC 60947-5-2: detectores de proximidad (colores de cables, distancias de detección). Referencia internacional usada en la industria venezolana.
+- IEC 60947-5-1: aparatos de mando y marcado de bornes de contactos.
+- IEC 61131-2: entradas y salidas de los PLC; IEC 61131-9: IO-Link.
+- NAMUR NE 43: niveles de señal de falla en lazos de 4 a 20 mA.
+- IEC 60617: símbolos gráficos para esquemas.
+- Simulador «Control de bomba por nivel» del sitio: modelo didáctico con valores aproximados.
