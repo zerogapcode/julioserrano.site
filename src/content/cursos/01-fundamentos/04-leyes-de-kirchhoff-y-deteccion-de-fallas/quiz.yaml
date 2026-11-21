@@ -1,0 +1,105 @@
+# Autoevaluación de M1-L04 · Leyes de Kirchhoff aplicadas a la detección de fallas
+# 8 preguntas: 6 sobre la lección y 2 de repaso espaciado (p07 de M1-L02, p08 de M1-L03).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: numerica
+    enunciado: "Un alimentador lleva 18 A a un tablero con tres circuitos de calefacción (cargas resistivas). La pinza marca 7,5 A en el primer circuito y 6,2 A en el segundo. ¿Cuánto lleva el tercero?"
+    respuesta: { valor: 4.3, unidad: "A", tolerancia: { abs: 0.05 }, decimales: 1 }
+    verificar: { expr: "18-7.5-6.2" }
+    erroresComunes:
+      - { valor: 31.7, tolerancia: { abs: 0.1 }, retro: "Sumaste todas las corrientes. En el nodo, lo que entra (18 A) es igual a lo que sale: resta las ramas conocidas." }
+      - { valor: 13.7, tolerancia: { abs: 0.1 }, retro: "Esa es la suma de las dos ramas conocidas. La tercera es lo que falta para llegar a 18 A." }
+    explicacion: "Primera ley de Kirchhoff: 18 A = 7,5 A + 6,2 A + I₃, así que I₃ = 18 A − 7,5 A − 6,2 A = 4,3 A. Con cargas resistivas, las lecturas de la pinza se suman directamente."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Un calentador está lejos del tablero. Con el calentador funcionando mides 120 V entre fase y neutro en el tablero y 114,8 V entre los bornes del calentador. Los conductores de ida y de vuelta son iguales. ¿Cuánta tensión cae en cada uno?"
+    respuesta: { valor: 2.6, unidad: "V", tolerancia: { abs: 0.05 }, decimales: 1 }
+    verificar: { expr: "(120-114.8)/2" }
+    erroresComunes:
+      - { valor: 5.2, tolerancia: { abs: 0.05 }, retro: "Esa es la caída de los dos conductores juntos. La pregunta pide la de cada uno: divide entre dos." }
+      - { valor: 234.8, tolerancia: { abs: 0.1 }, retro: "Sumaste las dos lecturas. Por la segunda ley, la tensión del tablero es la suma de las caídas: 120 V = 114,8 V + caídas en los conductores." }
+    explicacion: "Segunda ley de Kirchhoff: 120 V = 114,8 V + 2 · V_cond. Los dos conductores se llevan 120 V − 114,8 V = 5,2 V, es decir, 2,6 V cada uno."
+    dificultad: 2
+
+  - id: p03
+    tipo: opcion-unica
+    enunciado: "Pulsas -S2 y el contactor -K1 no cierra. Con -S2 pulsado mides, respecto a N, 120 V en el borne A1 y 120 V en el borne A2 de la bobina. ¿Qué indica?"
+    opciones:
+      - { texto: "El retorno de A2 a N está abierto.", correcta: true, retro: "Correcto: la bobina no lleva corriente, así que no tiene caída y A2 queda al mismo potencial que A1. Los 120 V están en el tramo abierto entre A2 y N." }
+      - { texto: "La bobina de -K1 está abierta.", retro: "Con la bobina abierta, A2 seguiría unido a N por su cable y marcaría 0 V; los 120 V estarían entre A1 y A2." }
+      - { texto: "El pulsador -S2 no cierra.", retro: "Si -S2 no cerrara, A1 marcaría 0 V. Que A1 tenga 120 V prueba que la tensión pasa por -S2." }
+      - { texto: "Todo está normal: así se mide una bobina energizada.", retro: "Con la bobina funcionando, A2 marca 0 V respecto a N, porque toda la tensión cae en la bobina." }
+    explicacion: "Por la segunda ley, los 120 V de la malla tienen que aparecer en algún sitio. Entre A1 y A2 hay 120 V − 120 V = 0 V: la bobina no se lleva nada porque no circula corriente. Lo único que queda entre A2 y N es el conductor de retorno: ahí está la interrupción."
+    dificultad: 2
+
+  - id: p04
+    tipo: verdadero-falso
+    enunciado: "Si el voltímetro marca 0 V entre los dos bornes de un contacto, ese contacto está cerrado."
+    respuesta: false
+    retroVerdadero: "No necesariamente: un contacto abierto al que no le llega tensión, por ejemplo con el fusible -F3 fundido, también marca 0 V entre sus bornes."
+    retroFalso: "Correcto: 0 V entre bornes solo dice que los dos bornes están al mismo potencial. Puede ser un contacto cerrado o uno abierto sin tensión aguas arriba."
+    explicacion: "Antes de concluir, mide cada borne respecto a N. Si uno marca 120 V y el otro 0 V, el contacto está abierto. Si los dos marcan 0 V, la tensión no llega hasta él: el problema está antes."
+    dificultad: 2
+
+  - id: p05
+    tipo: encontrar-falla
+    enunciado: "Revisa el esquema, el síntoma y las mediciones. ¿Dónde está la falla?"
+    esquema: |
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F2 = rele-termico
+      S1 = pulsador "Paro"
+      S2 = pulsador "Marcha"
+      K1 = contactor
+      H1 = lampara verde "Marcha"
+      via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+      via: K1[43-44] H1
+    sintoma: "Pulsas -S2 y el contactor no cierra; -H1 sigue apagada. Con -S2 pulsado, el voltímetro marca respecto a N: 120 V en el conductor 2 y 0 V en el conductor 3."
+    candidatos:
+      - { id: "F3", etiqueta: "Fusible -F3", retro: "Con -F3 fundido no llegaría tensión al conductor 2: marcaría 0 V, y marca 120 V." }
+      - { id: "F2:95-96", etiqueta: "-F2 (95-96)", retro: "Si el 95-96 de -F2 estuviera abierto, el conductor 2 marcaría 0 V. Marca 120 V: la tensión pasa por -F2." }
+      - { id: "S1:11-12", etiqueta: "-S1 (11-12) y sus conexiones", correcta: true, retro: "Correcto: el conductor 2 (borne 11) tiene 120 V y el conductor 3 (borne 12), 0 V. La interrupción está entre ellos: el NC de -S1 o sus conexiones." }
+      - { id: "S2:13-14", etiqueta: "-S2 (13-14)", retro: "El borne 13 de -S2 está en el conductor 3, que ya marca 0 V: la tensión ni siquiera llega a -S2. La interrupción está antes." }
+      - { id: "K1", etiqueta: "Bobina de -K1", retro: "Con la bobina abierta, los conductores 3 y 4 marcarían 120 V con -S2 pulsado: la tensión llegaría hasta A1." }
+    explicacion: "Con la punta negra en N, la tensión está en todo lo que queda antes de la interrupción y desaparece después. El último punto con 120 V es el conductor 2 (borne 11 de -S1) y el primero con 0 V es el conductor 3 (borne 12): la falla está en el contacto 11-12 de -S1 o en sus conexiones. Medir con tensión es trabajo de personal calificado, con EPP y procedimiento; en el simulador lo practicas sin riesgo."
+    dificultad: 2
+
+  - id: p06
+    tipo: opcion-multiple
+    enunciado: "El aislamiento del conductor 3 de un mando de 120 V se pela y toca la barra de neutro. ¿Qué afirmaciones son correctas? Marca todas."
+    opciones:
+      - { texto: "La corriente sube mucho; solo la limitan la fuente y los conductores.", correcta: true, retro: "Sí: el camino entre los dos puntos tiene una resistencia casi nula." }
+      - { texto: "La tensión entre el conductor 3 y N cae casi a cero.", correcta: true, retro: "Sí: sin resistencia entre ellos, casi no hay caída de tensión en el punto del cortocircuito." }
+      - { texto: "El fusible -F3 se funde y queda con 120 V entre sus bornes.", correcta: true, retro: "Sí: el fusible fundido es ahora el punto abierto de la malla y se lleva toda la tensión." }
+      - { texto: "La corriente es cero porque el camino quedó interrumpido.", retro: "Eso describe un circuito abierto. En un cortocircuito el camino se cierra sin carga y la corriente es muy alta." }
+      - { texto: "Entre el conductor 3 y N aparece toda la tensión de la fuente.", retro: "Es al revés: toda la tensión aparece en una interrupción. En un cortocircuito, la tensión entre los puntos unidos es casi cero." }
+    explicacion: "Un cortocircuito une dos puntos con distinta tensión por un camino de resistencia casi nula: la tensión entre ellos cae casi a cero y la corriente sube hasta que actúa la protección. Al fundirse, -F3 queda abierto y tiene los 120 V entre sus bornes; mientras el cable siga pelado, cada fusible nuevo se fundirá."
+    dificultad: 2
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M1-L02
+    enunciado: "Una resistencia de 48 Ω se conecta a 120 V. ¿Qué corriente circula?"
+    respuesta: { valor: 2.5, unidad: "A", tolerancia: { rel: 0.02 }, decimales: 1 }
+    verificar: { expr: "120/48" }
+    erroresComunes:
+      - { valor: 5760, tolerancia: { rel: 0.01 }, retro: "Multiplicaste la tensión por la resistencia. La ley de Ohm da I = V / R." }
+      - { valor: 0.4, tolerancia: { abs: 0.01 }, retro: "Dividiste la resistencia entre la tensión. Es al revés: I = V / R = 120 V / 48 Ω." }
+    explicacion: "Ley de Ohm: I = V / R = 120 V / 48 Ω = 2,5 A."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M1-L03
+    enunciado: "Dos resistencias, de 20 Ω y 40 Ω, están en serie a 120 V. ¿Qué tensión hay en la de 40 Ω?"
+    opciones:
+      - { texto: "80 V", correcta: true, retro: "Correcto: I = 120 V / 60 Ω = 2 A y V = 2 A · 40 Ω = 80 V. La resistencia mayor se lleva más tensión." }
+      - { texto: "40 V", retro: "40 V es la tensión en la de 20 Ω. En serie, la resistencia mayor se lleva la mayor parte de la tensión." }
+      - { texto: "60 V", retro: "La tensión solo se reparte por mitades si las dos resistencias son iguales." }
+      - { texto: "120 V", retro: "Así sería si estuvieran en paralelo. En serie, la tensión de la fuente se reparte entre las dos." }
+    explicacion: "Divisor de tensión: V₂ = V · R₂ / (R₁ + R₂) = 120 V · 40 Ω / 60 Ω = 80 V. Comprueba con la segunda ley de Kirchhoff: 40 V + 80 V = 120 V."
+    dificultad: 1

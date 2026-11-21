@@ -1,0 +1,50 @@
+# Términos que usa M2-L01 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: punta-de-prueba
+    termino: "punta de prueba"
+    ingles: "test lead"
+    categoria: medicion
+    definicion: "Cable con empuñadura aislada, protector de dedos y punta metálica que conecta el instrumento al punto de medida; lleva su propia categoría de medición y tensión."
+    sinonimos: ["puntas de prueba", "punta de medición", "puntas de medición"]
+    relacionados: [categoria-de-medicion, multimetro, protector-de-dedos]
+    leccion: M2-L01
+  - slug: protector-de-dedos
+    termino: "protector de dedos"
+    ingles: "finger guard"
+    categoria: medicion
+    definicion: "Reborde de la empuñadura de una punta de prueba que marca hasta dónde pueden llegar los dedos y los aleja de la parte metálica."
+    sinonimos: ["protectores de dedos"]
+    relacionados: [punta-de-prueba]
+    leccion: M2-L01
+  - slug: fuente-de-prueba
+    termino: "fuente de prueba"
+    ingles: "proving unit"
+    categoria: medicion
+    definicion: "Aparato portátil que entrega una tensión conocida para comprobar que el probador funciona antes y después de verificar la ausencia de tensión."
+    sinonimos: ["fuentes de prueba"]
+    relacionados: [prueba-vivo-muerto-vivo, probador-de-tension]
+    leccion: M2-L01
+  - slug: tension-de-impulso
+    termino: "tensión de impulso"
+    ingles: "impulse voltage"
+    categoria: medicion
+    definicion: "Tensión de un impulso breve y normalizado con la que se ensaya el aislamiento de un equipo; en los instrumentos crece con la categoría de medición y la tensión nominal."
+    sinonimos: ["tensiones de impulso", "tensión de impulso soportada"]
+    relacionados: [transitorio, categoria-de-medicion, iec-61010-1]
+    leccion: M2-L01
+  - slug: centro-de-control-de-motores
+    termino: "centro de control de motores"
+    sigla: "CCM"
+    ingles: "motor control center (MCC)"
+    categoria: instalaciones
+    definicion: "Conjunto de gabinetes con barras comunes que reúne los arrancadores, las protecciones y los mandos de varios motores de una planta."
+    sinonimos: ["centros de control de motores"]
+    relacionados: [arrancador, tablero]
+    leccion: M2-L01
+  - slug: iec-61243-3
+    termino: "IEC 61243-3"
+    categoria: normativa
+    definicion: "Norma internacional de los detectores de tensión de dos polos para baja tensión, como los probadores usados en la prueba vivo–muerto–vivo."
+    relacionados: [probador-de-tension, prueba-vivo-muerto-vivo]
+    leccion: M2-L01

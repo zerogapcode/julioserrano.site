@@ -1,0 +1,96 @@
+# Autoevaluación de M3-L09 · Puesta a tierra y unión equipotencial
+# 8 preguntas: p01–p06 sobre la lección; p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "En el tablero principal de una acometida, ¿qué conductor va de la barra de neutro al electrodo enterrado?"
+    opciones:
+      - { texto: "El conductor del electrodo de puesta a tierra.", correcta: true, retro: "Correcto: conecta el sistema con el electrodo (varilla, cabilla de la fundación, estructura) y se dimensiona con la Tabla 250.66." }
+      - { texto: "El conductor de puesta a tierra de equipos.", retro: "Ese conductor va del tablero hacia las cargas: une carcasas y gabinetes y lleva la corriente de falla de vuelta al tablero." }
+      - { texto: "El puente de unión principal.", retro: "El puente une la barra de neutro con el gabinete y la barra de tierra dentro del tablero; no llega al electrodo." }
+      - { texto: "El neutro del alimentador de un subtablero.", retro: "El neutro del alimentador lleva la corriente de retorno de las cargas hacia el subtablero; no va al electrodo." }
+    explicacion: "Son tres conductores distintos: el conductor del electrodo va del equipo de acometida al electrodo; el de puesta a tierra de equipos, del tablero a las carcasas; y el puente de unión principal une, en la acometida, el neutro con la tierra de equipos."
+    dificultad: 1
+
+  - id: p02
+    tipo: relacionar
+    enunciado: "Relaciona cada elemento de la puesta a tierra con su función."
+    pares:
+      - { izquierda: "Conductor puesto a tierra (neutro)", derecha: "Lleva la corriente de retorno de las cargas en servicio normal" }
+      - { izquierda: "Conductor de puesta a tierra de equipos", derecha: "Lleva la corriente de falla desde la carcasa hasta que dispara la protección" }
+      - { izquierda: "Conductor del electrodo de puesta a tierra", derecha: "Conecta el equipo de acometida con el electrodo enterrado" }
+      - { izquierda: "Puente de unión principal", derecha: "Une el neutro con el gabinete y la barra de tierra en la acometida" }
+      - { izquierda: "Unión equipotencial", derecha: "Pone al mismo potencial las partes metálicas que se tocan a la vez" }
+    explicacion: "El neutro trabaja siempre; el conductor de puesta a tierra de equipos solo en una falla; el del electrodo fija el sistema respecto al suelo. El puente de unión principal es el único punto de unión entre neutro y tierra en una acometida, y la unión equipotencial reduce la tensión de contacto entre partes metálicas."
+    dificultad: 1
+
+  - id: p03
+    tipo: numerica
+    enunciado: "Una bomba de 120 V no tiene conductor de puesta a tierra de equipos: su carcasa está unida solo a una varilla de 20 Ω. El electrodo de la acometida mide 10 Ω. Si una fase toca la carcasa y desprecias los conductores, ¿qué corriente de falla circula?"
+    respuesta: { valor: 4.0, unidad: "A", tolerancia: { abs: 0.1 }, decimales: 1 }
+    verificar: { expr: "120/(20+10)" }
+    erroresComunes:
+      - { valor: 6.0, tolerancia: { abs: 0.1 }, retro: "Usaste solo la varilla de 20 Ω. La corriente también tiene que volver por el electrodo de la acometida: los dos quedan en serie." }
+      - { valor: 12.0, tolerancia: { abs: 0.1 }, retro: "Usaste solo el electrodo de 10 Ω. La corriente atraviesa primero la varilla de la bomba: suma las dos resistencias." }
+      - { valor: 18.0, tolerancia: { abs: 0.1 }, retro: "Pusiste las resistencias en paralelo. La corriente baja por una y sube por la otra: están en serie." }
+    explicacion: "La corriente baja por la varilla, cruza el suelo y vuelve por el electrodo de la acometida: I = 120 V / (20 Ω + 10 Ω) = 4,0 A. Un interruptor de 20 A no dispara, y la carcasa queda a 4,0 A × 20 Ω = 80 V respecto a la tierra lejana. Por eso la varilla no reemplaza al conductor de puesta a tierra de equipos."
+    dificultad: 2
+
+  - id: p04
+    tipo: verdadero-falso
+    enunciado: "En un subtablero alimentado desde el tablero principal del mismo edificio, la barra de neutro debe unirse al gabinete con el tornillo de unión."
+    respuesta: false
+    retroVerdadero: "Es falso: aguas abajo de la acometida el neutro no se une con la tierra. En el subtablero, la barra de neutro va aislada del gabinete."
+    retroFalso: "Correcto: el único puente está en la acometida. En el subtablero, el neutro va aislado y la barra de tierra, unida al gabinete."
+    explicacion: "Si el neutro se uniera también en el subtablero, la corriente de retorno se repartiría entre el neutro, el conductor de tierra y las canalizaciones metálicas: circularía corriente por partes que se tocan. El neutro y la tierra se unen solo en la acometida o en un sistema derivado separadamente."
+    dificultad: 1
+
+  - id: p05
+    tipo: opcion-multiple
+    enunciado: "¿Cuáles de estos elementos pueden formar parte del sistema de electrodos de puesta a tierra de un edificio? Marca todos los correctos."
+    opciones:
+      - { texto: "La cabilla de la fundación, empotrada en concreto.", correcta: true, retro: "Sí: es el electrodo empotrado en concreto, y suele ser de los mejores." }
+      - { texto: "Una varilla con al menos 2,44 m en contacto con el suelo.", correcta: true, retro: "Sí: es el electrodo de varilla. Si sola mide más de 25 Ω, se le añade otro electrodo." }
+      - { texto: "La estructura metálica del edificio, con conexión a tierra.", correcta: true, retro: "Sí: la estructura metálica es uno de los electrodos que se unen al sistema." }
+      - { texto: "La tubería metálica de gas enterrada.", retro: "No: la tubería de gas no se acepta como electrodo, aunque sí se une a la puesta a tierra por la unión equipotencial." }
+      - { texto: "Una barra de aluminio enterrada.", retro: "No: el aluminio no se acepta como electrodo, porque se corroe en contacto con el suelo." }
+    explicacion: "Todos los electrodos presentes en el edificio (tubería metálica de agua, estructura metálica, electrodo empotrado en concreto, anillo, varillas, tubos o placas) se unen en un solo sistema. La tubería de gas y el aluminio no se aceptan como electrodos."
+    dificultad: 2
+
+  - id: p06
+    tipo: ordenar
+    enunciado: "Ordena lo que ocurre cuando una fase toca la carcasa de un motor que tiene conductor de puesta a tierra de equipos."
+    elementos:
+      - "El aislamiento de una fase falla y el conductor toca la carcasa del motor."
+      - "La corriente de falla vuelve por el conductor de puesta a tierra de equipos hasta la barra de tierra del tablero."
+      - "En la acometida pasa por el puente de unión principal al neutro y regresa al transformador."
+      - "La corriente, de muchas veces la nominal, hace actuar el disparo magnético del interruptor."
+      - "El interruptor abre y la carcasa queda sin tensión."
+    explicacion: "El camino de la falla es metálico y de baja impedancia: fase, carcasa, conductor de puesta a tierra de equipos, barra de tierra, puente de unión principal, neutro y transformador. La corriente es tan alta que el interruptor abre en milisegundos. Sin el puente o sin el conductor de tierra, ese camino no existe."
+    dificultad: 2
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M3-L08
+    enunciado: "Un circuito con interruptor de circuito por falla a tierra (GFCI) dispara en cuanto se conecta la carga. Aguas abajo del GFCI, en una caja, alguien unió el neutro con el conductor de puesta a tierra de equipos. ¿Por qué dispara?"
+    opciones:
+      - { texto: "Parte de la corriente de retorno vuelve por el conductor de tierra, fuera del GFCI, y este ve una diferencia entre fase y neutro.", correcta: true, retro: "Correcto: el GFCI compara la corriente que sale por la fase con la que vuelve por el neutro; la que se desvía por la tierra aparece como corriente residual." }
+      - { texto: "La unión provoca un cortocircuito entre fase y neutro.", retro: "No hay contacto con la fase: la unión es entre neutro y tierra, que están casi al mismo potencial. Un cortocircuito lo despejaría la protección contra sobrecorriente." }
+      - { texto: "El GFCI mide la resistencia de puesta a tierra y la encuentra demasiado baja.", retro: "Un GFCI no mide resistencias de puesta a tierra: compara la corriente de ida con la de vuelta." }
+      - { texto: "La tensión del circuito sube a 240 V.", retro: "Unir neutro y tierra no cambia la tensión entre fase y neutro: sigue siendo 120 V." }
+    explicacion: "El GFCI hace pasar la fase y el neutro por un mismo toroide. Si toda la corriente vuelve por el neutro, la suma es cero. Con una unión neutro-tierra aguas abajo, una parte vuelve por el conductor de tierra, fuera del toroide, y el GFCI la detecta como fuga. Es otra razón para unir neutro y tierra en un solo lugar."
+    dificultad: 2
+
+  - id: p08
+    tipo: numerica
+    repasoDe: M2-L06
+    enunciado: "Mides una varilla por caída de potencial con la sonda de corriente C clavada a 40 m del electrodo. Según la regla del 62 %, ¿a qué distancia del electrodo clavas la sonda de potencial P?"
+    respuesta: { valor: 24.8, unidad: "m", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "0.62*40" }
+    erroresComunes:
+      - { valor: 15.2, tolerancia: { abs: 0.2 }, retro: "Mediste el 62 % desde la sonda C. La distancia se cuenta desde el electrodo E: 0,62 × 40 m." }
+      - { valor: 20.0, tolerancia: { abs: 0.2 }, retro: "La mitad de la distancia no es la regla: en suelo uniforme, la lectura correcta está al 62 % de la distancia de E a C." }
+    explicacion: "La sonda P va en línea con E y C, al 62 % de la distancia desde el electrodo: 0,62 × 40 m = 24,8 m. Luego se repite al 52 % y al 72 % para comprobar que la lectura está en la zona plana."
+    dificultad: 1

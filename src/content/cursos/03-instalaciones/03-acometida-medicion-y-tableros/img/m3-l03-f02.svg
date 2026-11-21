@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 352" role="img" font-family="JetBrains Mono, monospace">
+<title>Esquema unifilar de una acometida con el interruptor principal abierto: del transformador a los bornes de entrada del principal todo sigue con tensión; aguas abajo, las barras y los circuitos quedan desenergizados</title>
+<rect x="20" y="6" width="430" height="170" fill="var(--fault)" fill-opacity="0.10" stroke="var(--fault)" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="20" y="182" width="430" height="164" fill="var(--off)" fill-opacity="0.10" stroke="var(--line-2)" stroke-width="1"/>
+<g stroke="var(--fg-2)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="110" cy="30" r="15"/>
+<circle cx="110" cy="50" r="15"/>
+<line x1="110" y1="65" x2="110" y2="96"/>
+<rect x="86" y="96" width="48" height="28"/>
+<line x1="110" y1="124" x2="110" y2="156"/>
+<line x1="104" y1="150" x2="116" y2="162"/>
+<line x1="116" y1="150" x2="104" y2="162"/>
+<line x1="110" y1="208" x2="92" y2="186"/>
+<line x1="110" y1="208" x2="110" y2="236"/>
+<line x1="70" y1="236" x2="70" y2="262"/>
+<line x1="110" y1="236" x2="110" y2="262"/>
+<line x1="150" y1="236" x2="150" y2="262"/>
+<rect x="64" y="262" width="12" height="14"/>
+<rect x="104" y="262" width="12" height="14"/>
+<rect x="144" y="262" width="12" height="14"/>
+<line x1="70" y1="276" x2="70" y2="302"/>
+<line x1="110" y1="276" x2="110" y2="302"/>
+<line x1="150" y1="276" x2="150" y2="302"/>
+</g>
+<line x1="50" y1="236" x2="170" y2="236" stroke="var(--fg-2)" stroke-width="5"/>
+<g fill="var(--fg-2)">
+<polygon points="70,312 65,302 75,302"/>
+<polygon points="110,312 105,302 115,302"/>
+<polygon points="150,312 145,302 155,302"/>
+</g>
+<text x="110" y="115" font-size="12" fill="var(--fg)" text-anchor="middle">kWh</text>
+<g font-size="12" fill="var(--fg)">
+<text x="150" y="44">Transformador</text>
+<text x="150" y="85">Acometida</text>
+<text x="150" y="115">Medidor</text>
+<text x="150" y="160">Bornes de entrada</text>
+<text x="150" y="200">Interruptor principal</text>
+<text x="150" y="216">abierto</text>
+<text x="184" y="240">Barras del tablero</text>
+<text x="184" y="290">Circuitos ramales</text>
+</g>
+<text x="440" y="28" font-size="14" font-weight="500" fill="var(--fault)" text-anchor="end">CON TENSIÓN</text>
+<text x="440" y="46" font-size="12" fill="var(--fg)" text-anchor="end">aunque abras el principal</text>
+<text x="440" y="318" font-size="14" font-weight="500" fill="var(--fg-2)" text-anchor="end">DESENERGIZADO</text>
+<text x="440" y="336" font-size="12" fill="var(--muted)" text-anchor="end">si no hay otra fuente: verifica</text>
+</svg>

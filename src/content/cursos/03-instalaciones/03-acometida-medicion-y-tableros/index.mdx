@@ -1,6 +1,235 @@
 ---
 codigo: M3-L03
-titulo: "Del transformador al tablero: acometida, medición y tableros"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Del poste al tablero: acometida, medición y tableros"
+descripcion: "Recorre la energía del transformador al tablero: acometida, medidor e interruptor principal, barras y directorio, espacio de trabajo, gabinete y apriete."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Identificar las partes de una acometida aérea y de una subterránea, del transformador de distribución al interruptor principal."
+  - "Señalar qué partes de la instalación siguen con tensión cuando se abre el interruptor principal."
+  - "Reconocer en un tablero las barras de fase, de neutro y de puesta a tierra, y verificar su directorio de circuitos."
+  - "Verificar la profundidad y el ancho del espacio de trabajo frente a un tablero con la Sección 110.26 del CEN."
+  - "Elegir el grado IP o el tipo NEMA de un gabinete y calcular el calor que disipa una conexión floja."
+terminosClave:
+  - { slug: acometida, definicion: "Conductores que unen la red de la empresa eléctrica con la instalación del inmueble, hasta su equipo de acometida." }
+  - { slug: interruptor-principal, definicion: "Interruptor automático que desconecta y protege a la vez toda la instalación aguas abajo de la acometida." }
+  - { slug: tablero, definicion: "Gabinete con barras e interruptores que recibe la energía y la reparte en circuitos, cada uno con su protección." }
+  - { slug: directorio-de-circuitos, definicion: "Lista en la puerta del tablero que identifica el uso concreto de cada circuito y de cada posición." }
+  - { slug: espacio-de-trabajo, definicion: "Espacio libre frente a un equipo eléctrico, con profundidad, ancho y altura mínimos, para trabajar en él con seguridad." }
+  - { slug: par-de-apriete, definicion: "Fuerza de giro, en N·m o lb·pulg, con que el fabricante indica apretar un borne o un tornillo." }
+prerrequisitos: [M1-L09, M2-L01, M3-L02]
+repasoDe: [M1-L09, M2-L01, M3-L02]
+herramientas:
+  - { tipo: calculadora, id: transformador }
+practicas: [P06]
+fichas: [F02]
+normas: ["CEN, Sección 110.26", "CEN, Sección 230", "CEN, Sección 408", "CEN, Sección 625", "IEC 60529", "NEMA 250"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-20
 ---
+
+## ¿Por qué importa?
+
+En una panadería de Maracay, el interruptor del horno se dispara de vez en cuando y la tapa del tablero está tibia. Delante hay sacos de harina apilados. Ya sin tensión, el electricista encuentra un borne flojo y ennegrecido y un directorio que nadie entiende. Aquí recorres el camino de la energía desde el poste y aprendes a revisar lo básico de un tablero.
+
+## Antes de empezar
+
+<Comprueba pregunta="En un tablero de 208Y/120 V, ¿qué tensión mides entre una barra de fase y la barra de puesta a tierra?">120 V, la de fase a neutro, porque el neutro está puesto a tierra (M1-L09). Esa «tensión a tierra» fija el espacio de trabajo, como verás aquí.</Comprueba>
+
+<Comprueba pregunta="Los conductores que van del tablero principal a un subtablero, ¿son un alimentador o un circuito ramal?">Un alimentador: terminan en otro tablero con sus propias protecciones (M3-L02). Hoy ves lo que llega al tablero principal.</Comprueba>
+
+## Del transformador al medidor: la acometida
+
+La energía viaja en media tensión, en Venezuela casi siempre de 13,8 kV o 34,5 kV, y un transformador de distribución la baja a la tensión de uso. En viviendas y comercios pequeños, un transformador monofásico de poste da 120/240 V; en edificios, un banco de tres transformadores o uno trifásico tipo pedestal da 208Y/120 V.
+
+La acometida son los conductores que unen la red de la empresa eléctrica con la instalación del inmueble. En la acometida aérea bajan del poste hasta una cabeza de acometida (capacete) al final de la tubería. En la subterránea van enterrados en ductos, con tanquillas de paso, desde un poste con bajante o desde un transformador tipo pedestal.
+
+<Revision id="m3-l03-r01" tipo="normativa" severidad="media" ref="CEN, Secciones 230.24 y 230.54" confianza="media" estado="pendiente" motivo="Contenido de las Secciones 230.24 y 230.54 resumido del NEC 2005/2008; confirmar numeración y redacción en el CEN 2009.">
+La cabeza de acometida va más alta que el punto donde se sujetan los conductores aéreos, y estos forman un bucle de goteo para que el agua escurra y no entre por la tubería <Norma ref="CEN, Sección 230.54" />. Las alturas mínimas de los conductores aéreos sobre el piso, las vías y los techos las fija la Sección 230.24.
+</Revision>
+
+Antes del tablero está el medidor de energía, que registra los kilovatios hora (kWh) facturados. En servicios pequeños toda la corriente pasa por él (medición directa); en los grandes recibe la corriente reducida por transformadores de corriente, TC (medición indirecta, M2-L04).
+
+<Revision id="m3-l03-r02" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Práctica general de las empresas de distribución; no se verificaron las normas de servicio vigentes de CORPOELEC (punto de entrega, propiedad del medidor, límite de la medición directa).">
+Dónde termina la red de la empresa y empieza la del inmueble, el punto de entrega, lo fijan las normas de servicio de la empresa de distribución; también, a partir de qué carga se pasa a medición indirecta. Lo habitual es que el medidor sea de la empresa y esté precintado.
+</Revision>
+
+<Figura src="./img/m3-l03-f01.svg" alt="Dos recorridos numerados de la energía. Acometida aérea: red de media tensión (1), seccionador fusible (2) y transformador de poste (3); la acometida aérea (4) cuelga hasta la cabeza de acometida (5) en la fachada, baja al medidor de energía (6) y al interruptor principal (7), y sigue al tablero (8) dentro del inmueble. Acometida subterránea: la media tensión de 13,8 kV llega enterrada a un transformador tipo pedestal (9), y la acometida va por ductos y una tanquilla (10) hasta el medidor (6), el interruptor principal (7) y el tablero (8)." pie="Dos maneras de llegar al tablero: acometida aérea desde un transformador de poste y acometida subterránea desde un transformador tipo pedestal." />
+
+<Comprueba pregunta="Un comercio recibe 208Y/120 V desde un transformador tipo pedestal en la acera. ¿Su acometida es aérea o subterránea? ¿Para qué sirve la tanquilla?">Subterránea: los conductores van en ductos enterrados. La tanquilla es una caja de paso para halar y revisar los cables sin romper el piso.</Comprueba>
+
+## El interruptor principal y lo que sigue con tensión
+
+Después del medidor, la acometida entra al equipo de acometida. Su pieza clave es el medio de desconexión, casi siempre un interruptor automático principal (breaker principal), que corta toda la instalación y la protege contra sobrecorriente.
+
+<Revision id="m3-l03-r03" tipo="normativa" severidad="media" ref="CEN, Secciones 230.70 y 230.71" confianza="media" estado="pendiente" motivo="Ubicación, número y rotulado del medio de desconexión de la acometida según el NEC 2005/2008, 230.70(A)(1), 230.70(B) y 230.71(A); confirmar en el CEN 2009.">
+El CEN pide que el medio de desconexión de la acometida esté en un lugar fácilmente accesible, fuera o dentro del edificio, lo más cerca posible del punto por donde entran los conductores de acometida <Norma ref="CEN, Sección 230.70" />. Se admiten hasta seis interruptores agrupados en lugar de uno solo, y cada uno debe estar rotulado como desconexión de la acometida.
+</Revision>
+
+Mira el unifilar con el principal abierto. Las barras y los circuitos ramales quedan sin tensión, pero los bornes de entrada del principal, el medidor y la acometida siguen energizados. Entre el transformador y el principal no hay ningún interruptor que tú puedas abrir: solo el fusible de media tensión de la empresa, en el poste.
+
+Además, en ese tramo la corriente de cortocircuito es la mayor de la instalación: solo la limitan la impedancia del transformador y la de la acometida (M4-L01). Por eso la acometida y el principal son CAT IV para tus instrumentos (M2-L01), y un arco eléctrico allí es el más violento.
+
+<Revision id="m3-l03-r04" tipo="normativa" severidad="alta" ref="CEN, Secciones 250.24 y 250.142(B)" confianza="media" estado="pendiente" motivo="Unión del neutro con el gabinete solo en el equipo de acometida (y en sistemas derivados separadamente), según el NEC 2005/2008; confirmar en el CEN 2009. Se desarrolla en M3-L09.">
+En el equipo de acometida, y solo allí, el neutro se une al gabinete y a la barra de puesta a tierra con el puente de unión principal. Aguas abajo, en cada subtablero, el neutro y la tierra van separados. Lo estudiarás a fondo en M3-L09.
+</Revision>
+
+<Figura src="./img/m3-l03-f02.svg" alt="Unifilar de una acometida con el interruptor principal abierto. La zona superior, marcada CON TENSIÓN, incluye el transformador, la acometida, el medidor y los bornes de entrada del principal: siguen energizados aunque el principal esté abierto. La zona inferior, marcada DESENERGIZADO, incluye las barras del tablero y los circuitos ramales, que quedan sin tensión si no hay otra fuente, y aun así hay que verificarlo." pie="Abrir el principal desenergiza las barras y los circuitos, no lo que está antes de él." />
+
+<Comprueba pregunta="Abriste el principal de un comercio para cambiar un interruptor ramal. ¿Puedes tocar los bornes de entrada del principal?">No. Siguen con tensión plena: llegan directo del transformador. El principal solo desenergiza lo que sale de él, y aun así compruebas la ausencia de tensión antes de tocar.</Comprueba>
+
+## Dentro del tablero: barras, directorio y conexiones
+
+El tablero recibe la energía y la reparte en circuitos, cada uno con su protección; el CEN lo trata en la Sección 408. Con el tablero sin tensión y la tapa (el frente muerto) retirada, ves sus partes:
+
+- **Barras de fase:** pletinas de cobre o aluminio, L1 y L2 en 120/240 V; L1, L2 y L3 en 208Y/120 V. Los interruptores se enchufan o se atornillan a ellas.
+- **Barra de neutro:** recibe los neutros, de aislamiento blanco o gris, de los circuitos de 120 V.
+- **Barra de puesta a tierra:** recibe los conductores de puesta a tierra de equipos, verdes o desnudos, y va atornillada al gabinete.
+
+<Revision id="m3-l03-r05" tipo="normativa" severidad="media" ref="CEN, Secciones 408.40 y 408.41" confianza="media" estado="pendiente" motivo="Terminación de neutros y de conductores de puesta a tierra en tableros según el NEC 2005/2008, 408.40 y 408.41; confirmar en el CEN 2009.">
+Cada neutro debe ir en su propio borne de la barra de neutro, sin compartirlo con otro conductor <Norma ref="CEN, Sección 408.41" />. Los conductores de puesta a tierra de equipos van a su barra y no a la de neutro, salvo donde la Sección 250 permite unirlos, como en el equipo de acometida.
+</Revision>
+
+<Revision id="m3-l03-r06" tipo="normativa" severidad="media" ref="CEN, Secciones 110.22 y 408.4" confianza="media" estado="pendiente" motivo="Identificación de circuitos y directorio según el NEC 2005/2008, 110.22 y 408.4; confirmar en el CEN 2009.">
+Cada circuito, y cada modificación, debe quedar identificado con su uso claro y específico en el directorio de circuitos, en la cara interior de la puerta <Norma ref="CEN, Sección 408.4" />. «Tomacorrientes del mesón de la cocina» sirve; «Varios» o «Cuarto de Pedro», no.
+</Revision>
+
+Las conexiones flojas son la causa más común de tableros calientes. Un borne flojo tiene más resistencia de contacto y, con la misma corriente, disipa más calor ($P = I^2 \cdot R$). El calor lo oxida, la resistencia sube y el ciclo se acelera hasta quemar el borne o el interruptor.
+
+<Revision id="m3-l03-r07" tipo="normativa" severidad="media" ref="CEN, Sección 110.3(B); instrucciones del fabricante" confianza="media" estado="pendiente" motivo="Instalación según el rotulado (NEC 2005/2008, 110.3(B)); el par de apriete lo da el fabricante. Desde el NEC 2017 hay un requisito explícito de par (110.14(D)) que el CEN 2009 no tiene.">
+El CEN pide instalar los equipos según las instrucciones de su rotulado <Norma ref="CEN, Sección 110.3(B)" />. El par de apriete de cada borne viene en la etiqueta del tablero o del interruptor, en N·m o en lb·pulg, y se aplica con un torquímetro. Pasarse también daña: aplasta el conductor o rompe el borne.
+</Revision>
+
+<Figura src="./img/m3-l03-f03.svg" alt="Interior de un tablero principal de 120/240 V sin la tapa. Arriba, el interruptor principal de 2 polos recibe L1 y L2 de la acometida y alimenta dos barras de fase verticales en el centro; a cada lado, interruptores numerados con impares a la izquierda y pares a la derecha, que alternan L1 y L2 fila por fila, y uno de 2 polos (6-8) para el horno. A la izquierda, la barra de neutro sobre aisladores, con un borne por neutro; a la derecha, la barra de puesta a tierra, atornillada al gabinete. Un puente une la barra de neutro con la de puesta a tierra, y por ella con el gabinete: solo va en el equipo de acometida. En la puerta, el directorio con el uso de cada circuito." pie="Partes de un tablero de acometida de 120/240 V. En un subtablero no va el puente: el neutro queda aislado del gabinete." />
+
+<Comprueba pregunta="En un subtablero encuentras dos neutros bajo el mismo tornillo y la barra de neutro unida al gabinete con un puente. ¿Qué corriges?">Las dos cosas: un neutro por borne, y en un subtablero el neutro queda aislado del gabinete; el puente solo va en el equipo de acometida (M3-L09). Todo, sin tensión y con bloqueo.</Comprueba>
+
+<Nota tipo="dato">
+**Cargadores de vehículos eléctricos.** Cada vez más clientes piden uno, y el CEN los trata en la Sección 625. <Revision id="m3-l03-r08" tipo="normativa" severidad="alta" ref="CEN, Sección 625.21" confianza="media" estado="pendiente" motivo="Carga continua y protección no menor que 125 % según el NEC 2005/2008, 625.14 y 625.21; confirmar numeración y texto en el CEN 2009. Las ediciones recientes del NEC reorganizaron la Sección 625.">El cargador se considera una carga continua: la protección de su circuito no puede ser menor que 125 % de su corriente máxima. Un cargador de 32 A pide un circuito de al menos 40 A.</Revision> Revisa antes si el tablero y la acometida tienen capacidad.
+</Nota>
+
+## El espacio de trabajo y el gabinete adecuado
+
+<Revision id="m3-l03-r09" tipo="normativa" severidad="alta" ref="CEN, Sección 110.26(A)(1)" confianza="alta" estado="pendiente" motivo="Condiciones 1, 2 y 3 resumidas del texto del CEN 2009 transcrito en las notas de la tabla cen-110-26-a-1; falta el cotejo del dueño con el ejemplar impreso.">
+Frente a un tablero que pueda necesitar revisión o ajuste con tensión, el CEN exige un espacio de trabajo libre <Norma ref="CEN, Sección 110.26" />. Su profundidad depende de la tensión nominal a tierra y de lo que haya enfrente.
+
+Condición 1: enfrente no hay partes energizadas ni puestas a tierra. Condición 2: partes energizadas de un lado y puestas a tierra del otro; las paredes de concreto, ladrillo o baldosa cuentan como puestas a tierra. Condición 3: partes energizadas expuestas a ambos lados, con el trabajador en medio.
+</Revision>
+
+<Revision id="m3-l03-r10" tipo="tabla" severidad="alta" ref="CEN, Tabla 110.26(A)(1)" confianza="alta" estado="pendiente" motivo="Valores de la tabla cen-110-26-a-1 (verificado: false), leídos del CEN 2009 y cotejados con el NEC 2008.">
+<Tabla titulo="Profundidad mínima del espacio de trabajo, en metros (CEN, Tabla 110.26(A)(1))" fuente="CEN, FONDONORMA 200:2009">
+
+| Tensión nominal a tierra | Condición 1 | Condición 2 | Condición 3 |
+|---|---|---|---|
+| 0–150 V | <ValorTabla tabla="cen-110-26-a-1" fila="0-150" columna="condicion1_m" /> | <ValorTabla tabla="cen-110-26-a-1" fila="0-150" columna="condicion2_m" /> | <ValorTabla tabla="cen-110-26-a-1" fila="0-150" columna="condicion3_m" /> |
+| 151–600 V | <ValorTabla tabla="cen-110-26-a-1" fila="151-600" columna="condicion1_m" /> | <ValorTabla tabla="cen-110-26-a-1" fila="151-600" columna="condicion2_m" /> | <ValorTabla tabla="cen-110-26-a-1" fila="151-600" columna="condicion3_m" /> |
+
+</Tabla>
+</Revision>
+
+<Revision id="m3-l03-r11" tipo="tabla" severidad="alta" ref="CEN, Sección 110.26(A)(2), (A)(3), (B) y (F)" confianza="media" estado="pendiente" motivo="Ancho (762 mm) y altura (2,0 m) tomados del texto del CEN 2009 citado en las notas de la tabla cen-110-26-a-1; espacio dedicado (110.26(F)) resumido del NEC 2005/2008.">
+La profundidad se mide desde el frente del gabinete, o desde las partes energizadas si están expuestas. El ancho es el del equipo o 762 mm, el que sea mayor, y la puerta debe poder abrir al menos 90°. La altura libre es de 2,0 m o la del equipo, si es mayor. Ese espacio no se usa como depósito, y por encima del tablero no deben pasar tuberías de agua ni ductos ajenos a la instalación eléctrica.
+</Revision>
+
+<Figura src="./img/m3-l03-f04.svg" alt="Espacio de trabajo frente a un tablero, en dos vistas. En el corte lateral, el tablero está en una pared; la profundidad libre se mide desde el frente del gabinete hasta la pared de enfrente y depende de la Tabla 110.26(A)(1); la altura libre es de 2,0 m o la del equipo, si es mayor. En la vista en planta, el ancho del espacio es el del tablero o 762 mm, el que sea mayor, y la puerta del tablero abre al menos 90° dentro de ese espacio. Un estante dentro del espacio aparece tachado: no se permite." pie="El espacio de trabajo es un volumen libre, con la profundidad de la Tabla 110.26(A)(1) y el ancho y la altura mínimos de la Sección 110.26." />
+
+El gabinete se elige por el ambiente. La IEC 60529 lo clasifica con el código IP: la primera cifra (0 a 6) indica la protección contra sólidos y dedos; la segunda (0 a 9), contra el agua. Un IP20 impide meter un dedo, pero no protege del agua; un IP65 es hermético al polvo y aguanta chorros de agua.
+
+<Revision id="m3-l03-r12" tipo="normativa" severidad="media" ref="IEC 60529; NEMA 250" confianza="media" estado="pendiente" motivo="Resumen de los grados IP (IEC 60529, con la cifra 9 añadida en la enmienda de 2013) y de los tipos NEMA 250; confirmar contra las ediciones vigentes.">
+<Tabla titulo="Tipos de gabinete NEMA 250 más usados">
+
+| Tipo NEMA | Ambiente |
+|---|---|
+| 1 | Interior, uso general |
+| 3R | Exterior: lluvia; no protege del polvo que arrastra el viento |
+| 4 y 4X | Chorros de agua a manguera; el 4X resiste además la corrosión |
+| 12 | Interior industrial con polvo, pelusas y goteo |
+
+</Tabla>
+
+La equivalencia solo vale en un sentido: un tipo NEMA cumple ciertos IP, pero un IP no garantiza un tipo NEMA, que también ensaya corrosión y hielo.
+</Revision>
+
+<Comprueba pregunta="Un tablero de 208Y/120 V, con frente muerto, queda frente a una pared de bloque. ¿Qué fila y qué condición de la Tabla 110.26(A)(1) aplicas?">La fila de 0–150 V, porque la tensión a tierra es 120 V, no 208 V. La pared de bloque cuenta como puesta a tierra: condición 2. En esa fila las tres condiciones piden lo mismo: <ValorTabla tabla="cen-110-26-a-1" fila="0-150" columna="condicion2_m" /> m.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Espacio de trabajo frente a un tablero de 480Y/277 V" verificar={[{expr:'480/sqrt(3)', esperado:277.1}, {expr:'1.50-0.15', esperado:1.35}, {expr:'1.50-0.15-0.40', esperado:0.95}, {expr:'max(0.51, 0.762)', esperado:0.762}, {expr:'0.762*1000', esperado:762}]}>
+  <Datos>Tablero de 480Y/277 V en el cuarto eléctrico de una planta, con frente muerto, montado en una pared de bloque · la pared de enfrente, también de bloque, está a 1,50 m · el gabinete sobresale 0,15 m de su pared · alguien puso un estante metálico de 0,40 m de fondo en la pared de enfrente · el tablero mide 0,51 m de ancho.</Datos>
+  <Paso n="1" titulo="Elige la fila por la tensión a tierra">$V_{\text{a tierra}} = \dfrac{480\ \text{V}}{\sqrt{3}} = 277{,}1\ \text{V}$, que cae en la fila de 151–600 V. <Porque>La tabla usa la tensión nominal a tierra. En un sistema en estrella con el neutro puesto a tierra es la tensión de fase a neutro, 277 V, no los 480 V entre fases.</Porque></Paso>
+  <Paso n="2" titulo="Elige la condición"><Revision id="m3-l03-r13" tipo="tabla" severidad="alta" ref="CEN, Tabla 110.26(A)(1)" confianza="alta" estado="pendiente" motivo="Valor de la tabla cen-110-26-a-1 (verificado: false).">Las partes energizadas del tablero están de un lado y la pared de bloque, que cuenta como puesta a tierra, del otro: condición 2. La profundidad mínima es <ValorTabla tabla="cen-110-26-a-1" fila="151-600" columna="condicion2_m" /> m.</Revision> <Porque>No hay partes energizadas expuestas a los dos lados, así que no es la condición 3; y la pared impide usar la condición 1.</Porque></Paso>
+  <Paso n="3" titulo="Mide la distancia libre">Sin el estante: $1{,}50\ \text{m} - 0{,}15\ \text{m} = 1{,}35\ \text{m}$. Con el estante: $1{,}35\ \text{m} - 0{,}40\ \text{m} = 0{,}95\ \text{m}$. <Porque>Con las partes energizadas encerradas, la distancia se mide desde el frente del gabinete, y el estante ocupa el espacio.</Porque></Paso>
+  <Paso n="4" titulo="Compara con la tabla">Con el estante quedan 0,95 m, menos que los <ValorTabla tabla="cen-110-26-a-1" fila="151-600" columna="condicion2_m" /> m exigidos: no cumple. Sin el estante, 1,35 m: cumple. <Porque>Y el espacio de trabajo no es depósito: el estante sobra aunque cupiera.</Porque></Paso>
+  <Paso n="5" titulo="Revisa el ancho y la puerta"><Revision id="m3-l03-r18" tipo="tabla" severidad="alta" ref="CEN, Sección 110.26(A)(2)" confianza="media" estado="pendiente" motivo="Ancho de 762 mm y apertura de 90° tomados del texto del CEN 2009 citado en las notas de la tabla cen-110-26-a-1.">El ancho mínimo es el mayor entre 0,51 m y 0,762 m: 762 mm, centrado o no frente al tablero, y la puerta debe abrir al menos 90°.</Revision> <Porque>Un tablero angosto no reduce el ancho del espacio: el electricista necesita lugar para moverse y salir.</Porque></Paso>
+  <Resultado>Con el estante, 0,95 m de profundidad: no cumple. Hay que retirarlo y dejar 1,35 m libres, con 762 mm de ancho y la puerta abriendo 90°.</Resultado>
+  <Comprobacion>Con la fila de 0–150 V o la condición 1, los 0,95 m habrían parecido suficientes (esas casillas piden <ValorTabla tabla="cen-110-26-a-1" fila="0-150" columna="condicion1_m" /> m). Ese es el error típico: manda la tensión a tierra del tablero, 277 V ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="El borne flojo del horno">
+  <Paso n="1" visible>El circuito del horno de la panadería lleva 24 A. Con el borne bien apretado, la resistencia de contacto es de unos 0,2 mΩ (valores ilustrativos): $P = 24^2 \cdot 0{,}0002 = 0{,}12\ \text{W}$, que no calientan nada.</Paso>
+  <Paso n="2" oculto respuesta="5.76" unidad="W" tolerancia="0.05">El borne quedó flojo y su resistencia de contacto subió a 10 mΩ. Calcula la potencia que se disipa en ese punto: $P = I^2 \cdot R$.</Paso>
+  <Paso n="3" oculto respuesta="0.24" unidad="V" tolerancia="0.01">Calcula la tensión que cae en el borne flojo: $V = I \cdot R$.</Paso>
+  <Paso n="4" oculto pregunta="Si la corriente sigue siendo 24 A, ¿por qué se dispara el interruptor del horno de vez en cuando?">Porque el borne flojo está en el propio interruptor. Sus 5,76 W, 50 veces más que apretado, se concentran en un punto y calientan el elemento térmico, que dispara sin sobrecarga. La caída de 0,24 V ni se nota en el horno.</Paso>
+  <Paso n="5" oculto pregunta="¿Qué haces para corregirlo?">Desenergizas, bloqueas y verificas la ausencia de tensión. Cortas la punta oxidada del conductor, cambias el interruptor si el borne está quemado y aprietas al par de la etiqueta con torquímetro. Con carga, una termografía confirma la reparación (M2-L07).</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m3-l03-r14" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Descripción general del servicio de distribución y de los trámites; no se verificaron las normas de servicio vigentes de CORPOELEC.">
+La distribución la presta CORPOELEC, casi siempre en 13,8 kV, con transformadores de poste para viviendas y comercios. El medidor y su precinto son de la empresa: abrirlo o manipularlo es ilegal y muy peligroso. Un servicio nuevo o un aumento de carga se tramita con la empresa, con el proyecto firmado (M3-L01 y M3-L02).
+</Revision>
+
+<Revision id="m3-l03-r15" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Prácticas y condiciones frecuentes descritas de forma general; regionalismos «capacete», «tanquilla» y «breaker».">
+Son frecuentes las acometidas improvisadas, los tableros sin tapa y los interruptores reciclados. En la costa, el aire salino corroe pronto los gabinetes comunes: allí conviene un NEMA 4X o de acero inoxidable. En obra oirás «capacete» por cabeza de acometida, «tanquilla» por caja de paso enterrada y «breaker» por interruptor automático.
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="El lado de la acometida no se apaga con el principal">
+- <Revision id="m3-l03-r16" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general: la acometida no tiene medio de desconexión del lado del usuario; la desenergización la hace la empresa eléctrica.">La acometida, el medidor y los bornes de entrada del principal tienen tensión aunque abras el principal. Solo la empresa eléctrica puede desenergizarlos: no abras la base del medidor ni retires el medidor.</Revision>
+- <Revision id="m3-l03-r17" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de trabajo sin tensión; el bloqueo y etiquetado y el EPP se tratan en el módulo 6.">Quitar la tapa de un tablero con tensión te expone al contacto directo y al arco eléctrico. Revisa, aprieta y cambia interruptores sin tensión, con bloqueo y etiquetado y verificación de ausencia de tensión (M2-L01 y módulo 6).</Revision>
+- Medir dentro de un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento. En la acometida y el principal, el multímetro y sus puntas deben ser CAT IV (M2-L01).
+- Mantén libre el espacio de trabajo: en una emergencia hay que llegar al principal sin apartar nada.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Creer que abrir el principal deja todo el tablero sin tensión** → sus bornes de entrada, el medidor y la acometida siguen energizados.
+- **Elegir la fila de la Tabla 110.26(A)(1) por la tensión entre fases** → se usa la tensión a tierra: 208Y/120 V va en 0–150 V y 480Y/277 V, en 151–600 V.
+- **Poner dos neutros bajo un tornillo o unir neutro y tierra en un subtablero** → un neutro por borne, y el puente entre neutro y gabinete solo en el equipo de acometida.
+- **Apretar «a pulso» o reapretar «por si acaso» con el tablero energizado** → sin tensión y con torquímetro, al par que indica la etiqueta.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="transformador">Elige «monofásico» y escribe 37,5 kVA, 13 800 V, 240 V y una impedancia de 2,5 %. Resultado esperado: 156,3 A nominales en el secundario, que alimenta la acometida, y unos 6250 A (6,25 kA) de cortocircuito en sus bornes.</Herramienta>
+
+En el taller, con instructor, armas y verificas un subtablero en la práctica P06.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- Un transformador de distribución baja la media tensión a 120/240 V o 208Y/120 V; la acometida, aérea o subterránea, la lleva al medidor.
+- El interruptor principal desconecta toda la instalación, pero sus bornes de entrada, el medidor y la acometida siguen con tensión.
+- En el tablero hay barras de fase, de neutro (un neutro por borne) y de puesta a tierra; el puente entre neutro y gabinete solo va en el equipo de acometida.
+- La profundidad del espacio de trabajo depende de la tensión a tierra y de la condición de la Tabla 110.26(A)(1); además tiene ancho y altura mínimos, y nunca es depósito.
+- El gabinete se elige por el ambiente (IP o NEMA), cada borne va al par del fabricante y el directorio identifica cada circuito.
+</Resumen>
+
+<FichaDescarga id="f02-sistemas-de-tension-en-venezuela" />
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Secciones 110.3(B), 110.22, 110.26 y Tabla 110.26(A)(1), 230, 250.24, 250.142(B), 408 y 625.
+- NFPA 70 (NEC) 2005 y 2008: base del CEN 2009.
+- IEC 60529 (código IP) y NEMA 250 (tipos de gabinete): referencias internacionales usadas en la industria venezolana.
+- NVF 734:2004: red de la empresa eléctrica hasta el punto de entrega.

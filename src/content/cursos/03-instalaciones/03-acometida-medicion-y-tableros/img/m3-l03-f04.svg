@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 500" role="img" font-family="JetBrains Mono, monospace">
+<title>Espacio de trabajo frente a un tablero: en el corte lateral, la profundidad se mide desde el frente del gabinete hasta la pared de enfrente y la altura libre es de 2,0 m; en la planta, el ancho es de 762 mm o el del equipo, el mayor, y la puerta abre 90 grados dentro del espacio. Un estante dentro del espacio no se permite.</title>
+<g font-size="12" fill="var(--muted)">
+<text x="20" y="18">CORTE LATERAL</text>
+<text x="20" y="268">PLANTA</text>
+</g>
+<rect x="24" y="30" width="16" height="190" fill="none" stroke="var(--muted)" stroke-width="1"/>
+<path d="M24 38L32 30M24 46L40 30M24 54L40 38M24 62L40 46M24 70L40 54M24 78L40 62M24 86L40 70M24 94L40 78M24 102L40 86M24 110L40 94M24 118L40 102M24 126L40 110M24 134L40 118M24 142L40 126M24 150L40 134M24 158L40 142M24 166L40 150M24 174L40 158M24 182L40 166M24 190L40 174M24 198L40 182M24 206L40 190M24 214L40 198M26 220L40 206M34 220L40 214" stroke="var(--muted)" stroke-width="1"/>
+<rect x="420" y="30" width="16" height="190" fill="none" stroke="var(--muted)" stroke-width="1"/>
+<path d="M420 38L428 30M420 46L436 30M420 54L436 38M420 62L436 46M420 70L436 54M420 78L436 62M420 86L436 70M420 94L436 78M420 102L436 86M420 110L436 94M420 118L436 102M420 126L436 110M420 134L436 118M420 142L436 126M420 150L436 134M420 158L436 142M420 166L436 150M420 174L436 158M420 182L436 166M420 190L436 174M420 198L436 182M420 206L436 190M420 214L436 198M422 220L436 206M430 220L436 214" stroke="var(--muted)" stroke-width="1"/>
+<line x1="24" y1="220" x2="436" y2="220" stroke="var(--muted)" stroke-width="2"/>
+<rect x="40" y="50" width="380" height="170" fill="var(--accent)" fill-opacity="0.08" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<g stroke="var(--fg-2)" stroke-width="2" fill="none">
+<rect x="40" y="86" width="22" height="94"/>
+<rect x="380" y="130" width="40" height="12"/>
+</g>
+<text x="66" y="112" font-size="12" fill="var(--fg)">Tablero</text>
+<g stroke="var(--fault)" stroke-width="2">
+<line x1="372" y1="120" x2="428" y2="152"/>
+<line x1="372" y1="152" x2="428" y2="120"/>
+</g>
+<text x="366" y="141" font-size="12" fill="var(--fault)" text-anchor="end">Estante: NO</text>
+<g stroke="var(--fg)" stroke-width="1.5" fill="var(--fg)">
+<line x1="62" y1="204" x2="420" y2="204"/>
+<polygon points="62,204 72,199 72,209"/>
+<polygon points="420,204 410,199 410,209"/>
+<line x1="210" y1="50" x2="210" y2="220"/>
+<polygon points="210,50 205,60 215,60"/>
+<polygon points="210,220 205,210 215,210"/>
+</g>
+<g font-size="12" fill="var(--fg)">
+<text x="230" y="238" text-anchor="middle">Profundidad: Tabla 110.26(A)(1)</text>
+<text x="218" y="72">Altura libre:</text>
+<text x="218" y="88">2,0 m o la</text>
+<text x="218" y="104">del equipo</text>
+</g>
+<rect x="40" y="276" width="400" height="16" fill="none" stroke="var(--muted)" stroke-width="1"/>
+<path d="M40 284L48 276M40 292L56 276M48 292L64 276M56 292L72 276M64 292L80 276M72 292L88 276M80 292L96 276M88 292L104 276M96 292L112 276M104 292L120 276M112 292L128 276M120 292L136 276M128 292L144 276M136 292L152 276M144 292L160 276M152 292L168 276M160 292L176 276M168 292L184 276M176 292L192 276M184 292L200 276M192 292L208 276M200 292L216 276M208 292L224 276M216 292L232 276M224 292L240 276M232 292L248 276M240 292L256 276M248 292L264 276M256 292L272 276M264 292L280 276M272 292L288 276M280 292L296 276M288 292L304 276M296 292L312 276M304 292L320 276M312 292L328 276M320 292L336 276M328 292L344 276M336 292L352 276M344 292L360 276M352 292L368 276M360 292L376 276M368 292L384 276M376 292L392 276M384 292L400 276M392 292L408 276M400 292L416 276M408 292L424 276M416 292L432 276M424 292L440 276M432 292L440 284" stroke="var(--muted)" stroke-width="1"/>
+<rect x="40" y="470" width="400" height="16" fill="none" stroke="var(--muted)" stroke-width="1"/>
+<path d="M40 478L48 470M40 486L56 470M48 486L64 470M56 486L72 470M64 486L80 470M72 486L88 470M80 486L96 470M88 486L104 470M96 486L112 470M104 486L120 470M112 486L128 470M120 486L136 470M128 486L144 470M136 486L152 470M144 486L160 470M152 486L168 470M160 486L176 470M168 486L184 470M176 486L192 470M184 486L200 470M192 486L208 470M200 486L216 470M208 486L224 470M216 486L232 470M224 486L240 470M232 486L248 470M240 486L256 470M248 486L264 470M256 486L272 470M264 486L280 470M272 486L288 470M280 486L296 470M288 486L304 470M296 486L312 470M304 486L320 470M312 486L328 470M320 486L336 470M328 486L344 470M336 486L352 470M344 486L360 470M352 486L368 470M360 486L376 470M368 486L384 470M376 486L392 470M384 486L400 470M392 486L408 470M400 486L416 470M408 486L424 470M416 486L432 470M424 486L440 470M432 486L440 478" stroke="var(--muted)" stroke-width="1"/>
+<rect x="130" y="292" width="200" height="178" fill="var(--accent)" fill-opacity="0.08" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<g stroke="var(--fg-2)" stroke-width="2" fill="none">
+<rect x="190" y="292" width="80" height="18"/>
+<line x1="190" y1="310" x2="190" y2="390"/>
+<path d="M270 310 A80 80 0 0 1 190 390" stroke-dasharray="4 4" stroke-width="1.5"/>
+</g>
+<g font-size="12" fill="var(--fg)">
+<text x="230" y="305" text-anchor="middle">Tablero</text>
+<text x="198" y="356">Puerta</text>
+<text x="198" y="372">a 90°</text>
+</g>
+<g stroke="var(--fg)" stroke-width="1.5" fill="var(--fg)">
+<line x1="130" y1="420" x2="330" y2="420"/>
+<polygon points="130,420 140,415 140,425"/>
+<polygon points="330,420 320,415 320,425"/>
+</g>
+<g font-size="12" fill="var(--fg)" text-anchor="middle">
+<text x="230" y="440">Ancho: 762 mm o el</text>
+<text x="230" y="456">del equipo, el mayor</text>
+</g>
+<g font-size="12" fill="var(--muted)">
+<text x="342" y="380">Espacio</text>
+<text x="342" y="396">libre</text>
+</g>
+</svg>

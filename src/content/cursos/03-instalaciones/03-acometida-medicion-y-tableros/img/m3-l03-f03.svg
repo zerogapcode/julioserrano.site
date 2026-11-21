@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 568" role="img" font-family="JetBrains Mono, monospace">
+<title>Interior de un tablero de acometida de 120/240 V: interruptor principal, barras de fase L1 y L2, interruptores ramales, barra de neutro sobre aisladores, barra de puesta a tierra unida al gabinete, puente de unión principal y directorio de circuitos en la puerta</title>
+<g stroke="var(--fg-2)" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="20" y="40" width="270" height="390"/>
+<line x1="125" y1="20" x2="125" y2="62"/><line x1="145" y1="20" x2="145" y2="62"/>
+<line x1="41" y1="20" x2="41" y2="160"/>
+<rect x="110" y="62" width="50" height="44"/>
+<line x1="125" y1="106" x2="125" y2="124"/><line x1="145" y1="106" x2="145" y2="124"/>
+<rect x="70" y="138" width="40" height="24"/>
+<rect x="160" y="138" width="40" height="24"/>
+<line x1="110" y1="150" x2="160" y2="150" stroke-width="2"/>
+<rect x="70" y="178" width="40" height="24"/>
+<rect x="160" y="178" width="40" height="24"/>
+<line x1="110" y1="190" x2="160" y2="190" stroke-width="2"/>
+<rect x="70" y="218" width="40" height="24"/>
+<rect x="160" y="218" width="40" height="24"/>
+<line x1="110" y1="230" x2="160" y2="230" stroke-width="2"/>
+<rect x="70" y="258" width="40" height="24"/>
+<rect x="160" y="258" width="40" height="24"/>
+<line x1="110" y1="270" x2="160" y2="270" stroke-width="2"/>
+<rect x="70" y="298" width="40" height="24"/>
+<rect x="160" y="298" width="40" height="24"/>
+<line x1="110" y1="310" x2="160" y2="310" stroke-width="2"/>
+<rect x="70" y="338" width="40" height="24"/>
+<rect x="160" y="338" width="40" height="24"/>
+<line x1="110" y1="350" x2="160" y2="350" stroke-width="2"/>
+<rect x="34" y="160" width="14" height="190"/>
+<rect x="250" y="160" width="14" height="190"/>
+<line x1="264" y1="180" x2="290" y2="180"/><line x1="264" y1="330" x2="290" y2="330"/>
+<rect x="306" y="40" width="144" height="390"/>
+<rect x="318" y="150" width="120" height="166"/>
+</g>
+<g stroke="var(--fg-2)" stroke-width="1.5" fill="none">
+<rect x="21" y="172" width="13" height="16"/><path d="M21 180 l13 -8 M21 188 l13 -16 M27 188 l7 -7"/>
+<rect x="21" y="322" width="13" height="16"/><path d="M21 330 l13 -8 M21 338 l13 -16 M27 338 l7 -7"/>
+</g>
+<g fill="var(--fg-2)"><circle cx="290" cy="180" r="3"/><circle cx="290" cy="330" r="3"/></g>
+<g stroke="var(--fg-2)" stroke-width="1.5" fill="none">
+<circle cx="41" cy="178" r="3.5"/><circle cx="257" cy="178" r="3.5"/>
+<circle cx="41" cy="202" r="3.5"/><circle cx="257" cy="202" r="3.5"/>
+<circle cx="41" cy="226" r="3.5"/><circle cx="257" cy="226" r="3.5"/>
+<circle cx="41" cy="250" r="3.5"/><circle cx="257" cy="250" r="3.5"/>
+<circle cx="41" cy="274" r="3.5"/><circle cx="257" cy="274" r="3.5"/>
+<circle cx="41" cy="298" r="3.5"/><circle cx="257" cy="298" r="3.5"/>
+<circle cx="41" cy="322" r="3.5"/><circle cx="257" cy="322" r="3.5"/>
+<circle cx="41" cy="346" r="3.5"/><circle cx="257" cy="346" r="3.5"/>
+</g>
+<g stroke="var(--fg)" stroke-width="5" stroke-linecap="square"><line x1="125" y1="124" x2="125" y2="364"/><line x1="145" y1="124" x2="145" y2="364"/></g>
+<g fill="var(--fg)">
+<circle cx="125" cy="150" r="4.5"/>
+<circle cx="145" cy="190" r="4.5"/>
+<circle cx="125" cy="230" r="4.5"/>
+<circle cx="145" cy="270" r="4.5"/>
+<circle cx="125" cy="310" r="4.5"/>
+<circle cx="145" cy="350" r="4.5"/>
+</g>
+<line x1="204" y1="222" x2="204" y2="278" stroke="var(--fg-2)" stroke-width="2"/>
+<polyline points="41,350 41,398 257,398 257,350" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
+<g font-size="12" fill="var(--fg)" text-anchor="middle">
+<text x="41" y="15">N</text><text x="125" y="15">L1</text><text x="145" y="15">L2</text>
+<text x="135" y="88">2P</text>
+<text x="90" y="154">1</text>
+<text x="90" y="194">3</text>
+<text x="90" y="234">5</text>
+<text x="90" y="274">7</text>
+<text x="90" y="314">9</text>
+<text x="90" y="354">11</text>
+<text x="180" y="154">2</text><text x="180" y="194">4</text><text x="180" y="234">6</text><text x="180" y="274">8</text><text x="180" y="314">10</text><text x="180" y="354">12</text>
+<text x="125" y="382">L1</text><text x="147" y="382">L2</text>
+<text x="41" y="152" font-size="12">N</text>
+<text x="257" y="152">T</text>
+<text x="378" y="62">PUERTA</text>
+<text x="378" y="168">DIRECTORIO</text>
+</g>
+<g font-size="12" fill="var(--fg)">
+<text x="326" y="192">1 Alumbrado</text>
+<text x="326" y="214">2 Tomas mesón</text>
+<text x="326" y="236">3 Nevera</text>
+<text x="326" y="258">4 Batidora</text>
+<text x="326" y="280">6-8 Horno 2P</text>
+<text x="326" y="302">12 Reserva</text>
+</g>
+<g stroke="var(--accent)" stroke-width="1.5" fill="none">
+<circle cx="180" cy="72" r="10"/>
+<circle cx="176" cy="378" r="10"/>
+<circle cx="228" cy="190" r="10"/>
+<circle cx="68" cy="124" r="10"/>
+<circle cx="257" cy="124" r="10"/>
+<circle cx="200" cy="414" r="10"/>
+<circle cx="378" cy="120" r="10"/>
+</g><g font-size="12" fill="var(--accent)" text-anchor="middle">
+<text x="180" y="76">1</text>
+<text x="176" y="382">2</text>
+<text x="228" y="194">3</text>
+<text x="68" y="128">4</text>
+<text x="257" y="128">5</text>
+<text x="200" y="418">6</text>
+<text x="378" y="124">7</text>
+</g>
+<line x1="10" y1="444" x2="450" y2="444" stroke="var(--line-2)" stroke-width="1"/>
+<g stroke="var(--accent)" stroke-width="1.5" fill="none">
+<circle cx="20" cy="458" r="9"/><circle cx="20" cy="478" r="9"/><circle cx="20" cy="498" r="9"/><circle cx="20" cy="518" r="9"/>
+<circle cx="246" cy="458" r="9"/><circle cx="246" cy="498" r="9"/><circle cx="246" cy="554" r="9"/>
+</g>
+<g font-size="12" fill="var(--accent)" text-anchor="middle">
+<text x="20" y="462">1</text><text x="20" y="482">2</text><text x="20" y="502">3</text><text x="20" y="522">4</text>
+<text x="246" y="462">5</text><text x="246" y="502">6</text><text x="246" y="558">7</text>
+</g>
+<g font-size="12" fill="var(--fg)">
+<text x="34" y="462">Interruptor principal 2P</text>
+<text x="34" y="482">Barras de fase L1 y L2</text>
+<text x="34" y="502">Interruptores ramales</text>
+<text x="34" y="522">Neutro, sobre aisladores</text>
+<text x="260" y="462">Barra de puesta a</text>
+<text x="260" y="480">tierra, al gabinete</text>
+<text x="260" y="502">Puente de unión</text>
+<text x="260" y="520">principal: solo en</text>
+<text x="260" y="538">la acometida</text>
+<text x="260" y="558">Directorio</text>
+</g>
+</svg>

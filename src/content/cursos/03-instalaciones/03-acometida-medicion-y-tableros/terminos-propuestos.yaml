@@ -1,0 +1,46 @@
+# Términos que usa M3-L03 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: cabeza-de-acometida
+    termino: "cabeza de acometida"
+    ingles: "service head (weatherhead)"
+    categoria: instalaciones
+    definicion: "Remate a prueba de lluvia del extremo superior de la tubería de acometida, por donde entran los conductores aéreos con su bucle de goteo."
+    sinonimos: ["capacete"]
+    relacionados: [acometida]
+    leccion: M3-L03
+  - slug: equipo-de-acometida
+    termino: "equipo de acometida"
+    ingles: "service equipment"
+    categoria: instalaciones
+    definicion: "Conjunto del medio de desconexión principal y su protección, conectado a los conductores de acometida, que controla y corta toda la instalación de un inmueble."
+    relacionados: [acometida, interruptor-principal, medio-de-desconexion, puente-de-union-principal]
+    leccion: M3-L03
+  - slug: punto-de-entrega
+    termino: "punto de entrega"
+    ingles: "service point"
+    categoria: instalaciones
+    definicion: "Lugar donde se unen la red de la empresa eléctrica y la instalación del inmueble; marca dónde dejan de regir las normas de la empresa y empieza el CEN."
+    relacionados: [acometida, nvf-734, codigo-electrico-nacional]
+    leccion: M3-L03
+  - slug: frente-muerto
+    termino: "frente muerto"
+    ingles: "dead front"
+    categoria: instalaciones
+    definicion: "Tapa o frente de un tablero que deja accesibles las palancas de los interruptores sin dejar expuesta ninguna parte energizada."
+    relacionados: [tablero]
+    leccion: M3-L03
+  - slug: tipo-de-gabinete-nema
+    termino: "tipo de gabinete NEMA"
+    ingles: "NEMA enclosure type"
+    categoria: instalaciones
+    definicion: "Clasificación de la norma NEMA 250 que indica el ambiente para el que sirve un gabinete eléctrico: interior, exterior con lluvia, lavado a manguera, corrosión o polvo industrial."
+    relacionados: [grado-de-proteccion-ip, nema]
+    leccion: M3-L03
+  - slug: resistencia-de-contacto
+    termino: "resistencia de contacto"
+    ingles: "contact resistance"
+    categoria: instalaciones
+    definicion: "Resistencia de la unión entre un conductor y un borne o entre dos contactos; crece si la conexión está floja u oxidada y produce calor localizado."
+    relacionados: [par-de-apriete, termografia-infrarroja]
+    leccion: M3-L03

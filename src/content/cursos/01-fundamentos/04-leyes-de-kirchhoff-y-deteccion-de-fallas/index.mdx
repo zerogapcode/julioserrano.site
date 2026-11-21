@@ -1,6 +1,250 @@
 ---
 codigo: M1-L04
 titulo: "Leyes de Kirchhoff aplicadas a la detección de fallas"
-estado: borrador
-actualizado: 2026-11-18
+descripcion: "Usa las leyes de corrientes y de tensiones de Kirchhoff para predecir qué marca el voltímetro en una vía de mando sana y en una con un contacto abierto."
+nivel: basico
+duracionMin: 35
+lecturaMin: 11
+objetivos:
+  - "Calcular la corriente que falta en un nodo con la ley de corrientes de Kirchhoff."
+  - "Calcular las caídas de tensión de una malla y comprobar que suman la tensión de la fuente."
+  - "Predecir la lectura del voltímetro en cada punto de una vía de mando sana y con un contacto abierto."
+  - "Distinguir un circuito abierto de un cortocircuito por la corriente y las tensiones que producen."
+terminosClave:
+  - { slug: primera-ley-de-kirchhoff, definicion: "La suma de las corrientes que entran en un nodo es igual a la suma de las corrientes que salen de él." }
+  - { slug: segunda-ley-de-kirchhoff, definicion: "En un camino cerrado, la tensión que aportan las fuentes es igual a la suma de las caídas de tensión en los elementos." }
+  - { slug: nodo, definicion: "Punto donde se unen dos o más elementos de un circuito; donde llegan tres o más conductores, la corriente se reparte." }
+  - { slug: malla, definicion: "Camino cerrado de un circuito: sale de un punto, recorre varios elementos y vuelve al mismo punto." }
+  - { slug: circuito-abierto, definicion: "Circuito con el camino interrumpido: la corriente es cero y, si es la única interrupción, entre sus extremos aparece toda la tensión." }
+  - { slug: cortocircuito, definicion: "Unión de resistencia casi nula entre dos puntos con distinta tensión; la corriente solo la limitan la fuente y los conductores." }
+prerrequisitos: [M1-L02, M1-L03]
+repasoDe: [M1-L02, M1-L03]
+herramientas:
+  - { tipo: simulador, id: arranque-directo, retos: [r1] }
+  - { tipo: calculadora, id: resistencias-serie-paralelo }
+practicas: []
+fichas: [F16]
+normas: ["IEC 60050-131", "IEC 60617", "IEC 60947-5-1"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-19
 ---
+
+## ¿Por qué importa?
+
+Son las 6:40 en una estación de bombeo de Lara y la bomba del pozo no arranca. El operador ya cambió el pulsador de marcha «por si acaso», sin resultado. La técnica mide en cuatro puntos del mando y en diez minutos encuentra el contacto abierto. No adivinó: aplicó las leyes de Kirchhoff, que dicen dónde tiene que haber tensión y dónde no.
+
+## Antes de empezar
+
+<Comprueba pregunta="En un circuito serie, ¿qué magnitud es igual en todos los elementos y cuál se reparte entre ellos?">La corriente es la misma en todos. La tensión de la fuente se reparte entre los elementos en proporción a su resistencia: es el divisor de tensión.</Comprueba>
+
+<Comprueba pregunta="Por una resistencia de 10 Ω pasan 2 A. ¿Qué tensión hay entre sus extremos?">20 V, por la ley de Ohm: V = I · R = 2 A · 10 Ω.</Comprueba>
+
+## Nodos y la ley de corrientes
+
+Para aplicar las leyes de Kirchhoff necesitas tres palabras. Un **nodo** es un punto donde se unen dos o más elementos; interesan los que reciben tres o más conductores, porque ahí la corriente se reparte: una barra, un borne con dos cables, un empalme. Una **rama** es el tramo entre dos nodos. Una <Termino slug="malla">malla</Termino> es un camino cerrado que sale de un punto y vuelve a él.
+
+La primera ley de Kirchhoff, o ley de corrientes, dice que la carga eléctrica no se acumula ni se pierde en un nodo: toda la corriente que entra, sale.
+
+<Formula nombre="Primera ley de Kirchhoff (ley de corrientes)" variables={[{s:'I_{\\text{entran}}', d:'corrientes que llegan al nodo', u:'A'}, {s:'I_{\\text{salen}}', d:'corrientes que salen del nodo', u:'A'}]}>
+
+$$
+\sum I_{\text{entran}} = \sum I_{\text{salen}}
+$$
+
+</Formula>
+
+En la figura llegan 15,5 A al nodo y salen 8 A, 5 A y 2,5 A. Si conoces todas las corrientes menos una, la que falta es la diferencia.
+
+<Figura src="./img/m1-l04-f01.svg" alt="Nodo con una corriente de entrada de 15,5 A y tres corrientes de salida de 8 A, 5 A y 2,5 A, que suman lo mismo que entra." pie="Primera ley: la corriente que entra al nodo es igual a la suma de las que salen." />
+
+En el taller, esta ley se aplica con la pinza amperimétrica. Si un alimentador marca menos que la suma esperada de sus circuitos, alguna rama no toma corriente: una carga abierta, un interruptor disparado o un cable suelto. La rama que marca 0 A es la sospechosa.
+
+La ley vale también para el circuito completo: lo que sale por la fase vuelve por el neutro. Si la pinza abraza la fase y el neutro de un mismo circuito y no marca cero, parte de la corriente vuelve por otro camino, como una fuga a tierra. Así funciona el interruptor diferencial (M3-L08).
+
+<Nota tipo="dato">En corriente alterna, con cargas resistivas, las lecturas de la pinza o del voltímetro se suman directamente. Con motores o bobinas, las corrientes y tensiones están desfasadas y se suman como fasores (M1-L07).</Nota>
+
+<Comprueba pregunta="A un nodo llegan 12 A y salen dos ramas. Por una pasan 7 A. ¿Cuánto lleva la otra?">5 A: lo que sale tiene que sumar lo que entra (12 A = 7 A + 5 A).</Comprueba>
+
+## Mallas y la ley de tensiones
+
+La segunda ley de Kirchhoff, o ley de tensiones, dice que en cualquier camino cerrado la tensión que aportan las fuentes es igual a la suma de las caídas de tensión. Es la conservación de la energía: cada culombio gana energía en la fuente y la entrega completa antes de volver a ella.
+
+<Formula nombre="Segunda ley de Kirchhoff (ley de tensiones) en una malla con una fuente" variables={[{s:'V_{\\text{fuente}}', d:'tensión de la fuente', u:'V'}, {s:'V_1 \\dots V_n', d:'caídas de tensión en los elementos de la malla', u:'V'}]}>
+
+$$
+V_{\text{fuente}} = V_1 + V_2 + \dots + V_n
+$$
+
+</Formula>
+
+En la figura, una fuente de 120 V alimenta tres resistencias en serie de 10 Ω, 20 Ω y 30 Ω: 60 Ω en total y 2 A de corriente. Las caídas son 20 V, 40 V y 60 V, que suman los 120 V de la fuente.
+
+Para buscar fallas conviene pensar en potenciales. Toma el neutro N como referencia, 0 V: el potencial de un punto es lo que marca el voltímetro con la punta negra en N y la roja en ese punto. A está a 120 V y, tras cada resistencia, el potencial baja lo que cae en ella: B a 100 V, C a 60 V y D a 0 V.
+
+<Figura src="./img/m1-l04-f02.svg" alt="Malla serie de 120 V con resistencias de 10, 20 y 30 ohmios por la que circulan 2 A: caídas de 20, 40 y 60 V que suman 120 V, y potenciales de 120, 100, 60 y 0 V respecto a N en los puntos A, B, C y D." pie="Segunda ley: las caídas de la malla suman la tensión de la fuente. Cada punto tiene su potencial respecto a N." />
+
+El voltímetro mide siempre la diferencia entre dos puntos: entre B y C marca 100 V − 60 V = 40 V, la caída en R₂. Entre los extremos de un conductor sano o de un contacto cerrado marca casi 0 V, porque su resistencia es casi nula.
+
+Ese «casi» importa: un contacto quemado o un borne flojo tienen resistencia y, con corriente, muestran una caída medible y se calientan.
+
+<Comprueba pregunta="En la malla de la figura, ¿qué marca el voltímetro entre A y C?">60 V: el potencial de A es 120 V y el de C, 60 V. También sale sumando las caídas de R₁ y R₂: 20 V + 40 V.</Comprueba>
+
+## Una vía de mando sana, punto por punto
+
+Lleva ahora las dos leyes a la <Termino slug="via">vía</Termino> de mando de un arranque directo, que estudiarás en el módulo 5. Entre L1 (120 V) y N (0 V) hay una sola malla: el fusible -F3, el NC 95-96 del relé térmico -F2, el NC 11-12 del paro -S1 y el NA 13-14 de la marcha -S2, con el NA 13-14 del contactor -K1 en paralelo.
+
+Al final está la única carga: la bobina de -K1 (A1-A2). Un contacto NA está abierto en reposo y uno NC, cerrado. Los conductores 2, 3 y 4 sirven de puntos de prueba; «S1:11» quiere decir «borne 11 de -S1», como en el multímetro del simulador.
+
+**Motor parado.** -S2 y -K1 (13-14) están abiertos: no circula corriente y, como V = I · R, no hay caídas en los contactos cerrados ni en la bobina. Pero la segunda ley exige que los 120 V aparezcan en la malla: aparecen completos entre los bornes 13 y 14 del contacto abierto.
+
+**Motor en marcha.** -K1 se retiene por su 13-14 y circula corriente. Los contactos cerrados casi no tienen caída y la bobina se lleva los 120 V.
+
+<Esquema id="m1-l04-f03" titulo="Vía de mando con el motor parado: la tensión llega hasta los contactos abiertos" estado={{}} codigo={`alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] H1`} />
+
+<Tabla titulo="Lecturas del voltímetro respecto a N en la vía 1">
+
+| Punto de prueba | Motor parado | Motor en marcha |
+|---|---|---|
+| Conductor 2 (F2:96, S1:11) | 120 V | 120 V |
+| Conductor 3 (S1:12, S2:13, K1:13) | 120 V | 120 V |
+| Conductor 4 (S2:14, K1:14, K1:A1) | 0 V | 120 V |
+| Borne K1:A2 | 0 V | 0 V |
+
+</Tabla>
+
+La regla para el resto del curso: **un contacto abierto tiene toda la tensión entre sus bornes; uno cerrado, casi cero.** Que no circule corriente no quiere decir que no haya tensión.
+
+<Comprueba pregunta="Con el motor parado, ¿qué marca el voltímetro entre A1 y A2 de la bobina? ¿Y entre los bornes 13 y 14 de -S2?">0 V en la bobina: sin corriente no tiene caída. 120 V entre 13 y 14 de -S2: el contacto abierto se lleva toda la tensión.</Comprueba>
+
+## Contacto abierto y cortocircuito: cómo se delatan
+
+Cuando un elemento en serie falla abierto, la malla queda en circuito abierto: corriente cero, carga sin funcionar y toda la tensión entre los extremos de la interrupción.
+
+Supón que el NC 11-12 de -S1 no cierra, por contactos sucios o un pulsador trabado. Con -S2 pulsado, mides respecto a N 120 V en el conductor 2 y en S1:11, y 0 V en S1:12, en el conductor 3 y en A1. La tensión desaparece justo después del punto abierto.
+
+<Esquema id="m1-l04-f04" titulo="Falla: el NC 11-12 de -S1 no cierra; con -S2 pulsado, la tensión llega solo hasta el borne 11" estado={{ pulsados: ['S1:11-12', 'S2'] }} codigo={`alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] H1`} />
+
+Ese es el método: punta negra en N y punta roja avanzando por la vía desde L1. La falla está entre el último punto con 120 V y el primero con 0 V. En una vía larga, empieza por la mitad: cada medición descarta la mitad de los sospechosos.
+
+Ojo con el retorno abierto. Si se suelta el cable que va de A2 a N, la bobina no lleva corriente ni tiene caída: con -S2 pulsado, A1 y A2 marcan 120 V respecto a N y entre ellos hay 0 V. La bobina está sana; los 120 V están en el tramo abierto del retorno.
+
+El caso contrario es el cortocircuito: dos puntos con distinta tensión unidos por un camino de resistencia casi nula. Si el conductor 3 pelado toca la barra de N, la tensión entre ellos cae casi a cero, la corriente solo la limitan la fuente y los conductores, y -F3 se funde: F3:1 marca 120 V y F3:2, 0 V.
+
+Un contacto puenteado o soldado también está en corto: marca 0 V cuando debería estar abierto. Si -S2 queda pegado, el motor arranca en cuanto llega la tensión al mando.
+
+<Tabla titulo="Circuito abierto y cortocircuito">
+
+| Aspecto | Circuito abierto | Cortocircuito |
+|---|---|---|
+| Resistencia en la falla | Muy alta | Casi nula |
+| Corriente | Cero | Muy alta, hasta que actúa la protección |
+| Tensión en la falla | Toda la de la fuente | Casi cero |
+| Síntoma | La carga no funciona | Fusible fundido o interruptor disparado |
+
+</Tabla>
+
+<Comprueba pregunta="Pulsas -S2 y el contactor no cierra. Con -S2 pulsado mides 120 V en el conductor 3 y 0 V en el conductor 4. ¿Dónde está la falla?">En el 13-14 de -S2 o en sus cables: con el pulsador accionado, el borne 13 tiene tensión y el 14 no. El 13-14 de -K1 debe estar abierto, porque la bobina no tiene tensión.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Calentador lejos del tablero: caídas, potenciales y termostato abierto" verificar={[{expr:'0.2+9.6+0.2', esperado:10}, {expr:'120/10', esperado:12}, {expr:'12*0.2', esperado:2.4}, {expr:'12*9.6', esperado:115.2}, {expr:'2.4+115.2+2.4', esperado:120}, {expr:'120-2.4', esperado:117.6}, {expr:'117.6-2.4', esperado:115.2}, {expr:'120*12', esperado:1440}, {expr:'12^2*9.6', esperado:1382.4}, {expr:'2*12^2*0.2', esperado:57.6}, {expr:'1382.4+57.6', esperado:1440}]}>
+  <Datos>Fuente de 120 V · calentador de 9,6 Ω (el de 1500 W de M1-L02) · conductor de ida y conductor de vuelta de 0,2 Ω cada uno, medidos · termostato cerrado, casi 0 Ω, en el conductor de ida.</Datos>
+  <Paso n="1" titulo="Resistencia total de la malla">$R = 0{,}2\ \Omega + 9{,}6\ \Omega + 0{,}2\ \Omega = 10\ \Omega$ <Porque>Todo está en serie, en una sola malla: las resistencias se suman (M1-L03). El termostato cerrado no añade resistencia.</Porque></Paso>
+  <Paso n="2" titulo="Corriente">$I = \dfrac{120\ \text{V}}{10\ \Omega} = 12\ \text{A}$ <Porque>No hay nodos que la repartan: la misma corriente recorre toda la malla.</Porque></Paso>
+  <Paso n="3" titulo="Caída en cada elemento">$V_{\text{cond}} = 12\ \text{A} \cdot 0{,}2\ \Omega = 2{,}4\ \text{V}$ en cada conductor y $V_{\text{cal}} = 12\ \text{A} \cdot 9{,}6\ \Omega = 115{,}2\ \text{V}$ en el calentador. <Porque>Es la ley de Ohm aplicada a cada elemento con la corriente de la malla.</Porque></Paso>
+  <Paso n="4" titulo="Comprueba con la segunda ley">$2{,}4\ \text{V} + 115{,}2\ \text{V} + 2{,}4\ \text{V} = 120\ \text{V}$ <Porque>Las caídas de la malla tienen que sumar la tensión de la fuente.</Porque></Paso>
+  <Paso n="5" titulo="Potenciales respecto al N del tablero">Borne de entrada del calentador: $120\ \text{V} - 2{,}4\ \text{V} = 117{,}6\ \text{V}$. Borne de salida: $2{,}4\ \text{V}$. Diferencia: $117{,}6\ \text{V} - 2{,}4\ \text{V} = 115{,}2\ \text{V}$. <Porque>Con la punta negra en el N del tablero, el voltímetro también «ve» la caída del conductor de vuelta. Entre los dos bornes del calentador marca solo la caída del calentador.</Porque></Paso>
+  <Paso n="6" titulo="Ahora el termostato se queda abierto">$I = 0$: no hay caídas. Entre los bornes del termostato hay 120 V y entre los del calentador, 0 V. <Porque>Es el único punto abierto de la malla y se lleva toda la tensión.</Porque></Paso>
+  <Resultado>I = 12 A; 115,2 V en el calentador y 2,4 V en cada conductor. Con el termostato abierto: 120 V entre sus bornes y 0 V en el calentador.</Resultado>
+  <Comprobacion>La fuente entrega 120 V × 12 A = 1440 W. El calentador recibe 12² × 9,6 = 1382,4 W y los conductores, 2 × 12² × 0,2 = 57,6 W: 1382,4 W + 57,6 W = 1440 W ✓. El calentador no da sus 1500 W porque le llegan 115,2 V y no 120 V.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Tres cargas en paralelo y una lámpara que no enciende">
+  <Paso n="1" visible>Un circuito de 120 V alimenta en paralelo tres cargas resistivas: el calentador de 1500 W (12,5 A), un horno de secado y una lámpara incandescente. Con la pinza mides 16 A en la fase que llega al grupo y 3 A en el cable del horno.</Paso>
+  <Paso n="2" oculto respuesta="0.5" unidad="A" tolerancia="0.05">Aplica la primera ley en el nodo de entrada: ¿cuánta corriente lleva la lámpara?</Paso>
+  <Paso n="3" oculto respuesta="15.5" unidad="A" tolerancia="0.1">La lámpara se funde. ¿Qué marca ahora la pinza en la fase?</Paso>
+  <Paso n="4" oculto pregunta="¿Qué marca el voltímetro entre los bornes de la lámpara fundida, y por qué no cambian las otras cargas?">120 V. La lámpara está en paralelo, conectada directamente entre fase y neutro: su rama quedó abierta, pero sus bornes siguen unidos a esos dos puntos. Las otras ramas mantienen su tensión y su corriente; solo la corriente total baja 0,5 A.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m1-l04-r01" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Regionalismos «tester» (multímetro) y «bajón» (hueco de tensión); confirmar uso general en el país.">
+En el taller venezolano el multímetro es el «tester», y a un hueco de tensión se le dice «bajón».
+</Revision>
+
+Con un bajón, o con una botonera o un flotador lejos del tablero, la segunda ley explica una falla típica: la bobina del contactor recibe la tensión del tablero menos las caídas en los conductores de ida y vuelta.
+
+<Revision id="m1-l04-r02" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="La tensión mínima de cierre y la corriente de llamada de la bobina dependen del fabricante y del modelo de contactor.">
+Si le llega menos que la tensión mínima de cierre que indica el fabricante, el contactor vibra o no cierra y la bobina se calienta. Además, al cerrar, una bobina de CA toma varias veces su corriente de mantenimiento: la caída en un cable largo es mayor justo en ese instante.
+</Revision>
+
+Por eso, ante un contactor que vibra, se compara la tensión del tablero con la de A1-A2.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Medir con tensión es trabajo de personal calificado">
+- Las lecturas de esta lección se toman con el mando energizado. En un tablero real, esa medición la hace solo personal calificado, con EPP y procedimiento. Para practicar, usa el simulador o un mando de 24 V con instructor.
+- Un motor parado, un contacto abierto o un fusible fundido no significan ausencia de tensión.
+- <Revision id="m1-l04-r03" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Práctica de medición: conexión del voltímetro y bornes de entrada del multímetro; el procedimiento completo se trata en M2-L01 y M2-L02.">El voltímetro se conecta en paralelo, entre dos puntos. Nunca toques dos puntos con tensión con una punta en la entrada de corriente (A o mA): ahí el multímetro tiene una resistencia casi nula y provoca un cortocircuito.</Revision>
+- <Revision id="m1-l04-r04" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de medición sin tensión; el bloqueo y la verificación de ausencia de tensión se tratan en el módulo 6.">La continuidad y la resistencia se miden solo sin tensión, con el circuito bloqueado y la ausencia de tensión verificada, como verás en el módulo 6.</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Creer que sin corriente no hay tensión** → un contacto abierto no lleva corriente, pero tiene toda la tensión entre sus bornes.
+- **Dar por cerrado un contacto que marca 0 V entre sus bornes** → también marca 0 V si no le llega tensión. Mide cada borne respecto a N antes de concluir.
+- **Culpar a la bobina porque A1 tiene 120 V y el contactor no cierra** → mide A2 respecto a N: si marca 120 V, el retorno está abierto; si marca 0 V, la bobina recibe sus 120 V y no responde: está abierta o el contactor está trabado.
+- **Sumar directamente las corrientes de motores y calentadores** → en CA, las corrientes desfasadas se suman como fasores; la suma directa solo vale con cargas resistivas.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="simulador" id="arranque-directo">Con el motor parado, elige la vista «Potencial» y sigue el color desde L1. Resultado esperado: el color se detiene en los contactos abiertos (-S2, -K1 y el 97-98 de -F2), que tienen los 120 V entre sus bornes.</Herramienta>
+
+<Herramienta tipo="simulador" id="arranque-directo" reto="r1">En la vista «Potencial», mantén pulsado -S1 y pulsa -S2. Resultado esperado: el motor no arranca y el color se corta en el borne 11 de -S1.</Herramienta>
+
+<Herramienta tipo="calculadora" id="resistencias-serie-paralelo">Elige «serie», escribe 0,2; 9,6 y 0,2 Ω y 120 V. Resultado esperado: 10 Ω, 12 A y caídas de 2,4 V, 115,2 V y 2,4 V.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- Primera ley: en un nodo, lo que entra es igual a lo que sale; la pinza delata la rama que no toma corriente.
+- Segunda ley: las caídas de una malla suman la tensión de la fuente; con N como referencia, el voltímetro lee el potencial de cada punto.
+- En una vía sana con corriente, los contactos cerrados marcan casi 0 V y la carga se lleva toda la tensión.
+- Un contacto abierto tiene toda la tensión entre sus bornes: la falla está entre el último punto con 120 V y el primero con 0 V.
+- Circuito abierto: corriente cero y tensión plena en la interrupción. Cortocircuito: tensión casi cero y corriente muy alta.
+</Resumen>
+
+<FichaDescarga id="f16-diagnostico-de-fallas" />
+
+## Normas y fuentes
+
+- Gustav R. Kirchhoff, 1845: formulación original de las leyes de corrientes y de tensiones (Annalen der Physik und Chemie).
+- IEC 60050-131: Vocabulario Electrotécnico Internacional, teoría de circuitos (nodo, rama, malla).
+- IEC 60617: símbolos gráficos para esquemas (equivalente a DIN EN 60617).
+- IEC 60947-5-1: contactos auxiliares y marcado de bornes (11-12 NC, 13-14 NA).
+- Simulador «Arranque directo» y calculadora «Resistencias en serie, paralelo y mixtas» del sitio: modelos didácticos.

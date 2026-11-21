@@ -1,0 +1,97 @@
+# Autoevaluación de M1-L07 · R, L y C en corriente alterna: reactancia e impedancia
+# 8 preguntas; p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: numerica
+    enunciado: "¿Cuál es la reactancia inductiva de una bobina de 0,8 H conectada a la red de 60 Hz?"
+    respuesta: { valor: 301.6, unidad: "Ω", tolerancia: { abs: 1 }, decimales: 1 }
+    verificar: { expr: "2*pi*60*0.8" }
+    erroresComunes:
+      - { valor: 48, tolerancia: { abs: 1 }, retro: "Multiplicaste f · L y olvidaste el factor 2π: XL = 2π · f · L." }
+      - { valor: 251.3, tolerancia: { abs: 1 }, retro: "Usaste 50 Hz. La red venezolana es de 60 Hz." }
+      - { valor: 0.0033, tolerancia: { abs: 0.0005 }, retro: "Usaste una fórmula con 1 entre 2π · f · L, como la del capacitor. En la bobina la reactancia crece con f y con L: se multiplica." }
+    explicacion: "XL = 2π · f · L = 2π · 60 Hz · 0,8 H = 301,6 Ω."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Un capacitor de marcha de 15 µF, que puedes considerar ideal, se conecta a 120 V, 60 Hz. ¿Qué corriente toma?"
+    respuesta: { valor: 0.68, unidad: "A", tolerancia: { abs: 0.01 }, decimales: 2 }
+    verificar: { expr: "120*2*pi*60*0.000015" }
+    erroresComunes:
+      - { valor: 0.57, tolerancia: { abs: 0.005 }, retro: "Usaste 50 Hz. A 60 Hz la reactancia capacitiva es menor y la corriente, mayor." }
+      - { valor: 176.8, tolerancia: { abs: 1 }, retro: "Eso es la reactancia, XC = 176,8 Ω. Falta la corriente: I = V / XC." }
+      - { valor: 678.6, tolerancia: { abs: 1 }, retro: "Tomaste 15 µF como 15 mF. Un microfaradio es la millonésima parte de un faradio: 15 µF = 0,000015 F." }
+    explicacion: "XC = 1 / (2π · f · C) = 1 / (2π · 60 · 0,000015) = 176,8 Ω. I = V / XC = 120 V / 176,8 Ω = 0,68 A."
+    dificultad: 2
+
+  - id: p03
+    tipo: numerica
+    enunciado: "La bobina de un electroimán equivale a R = 24 Ω en serie con XL = 32 Ω. ¿Qué corriente toma a 120 V, 60 Hz?"
+    respuesta: { valor: 3.0, unidad: "A", tolerancia: { abs: 0.05 }, decimales: 1 }
+    verificar: { expr: "120/sqrt(24^2+32^2)" }
+    erroresComunes:
+      - { valor: 2.14, tolerancia: { abs: 0.03 }, retro: "Sumaste R + XL = 56 Ω. Están a 90° y se suman como catetos: Z = √(24² + 32²) = 40 Ω." }
+      - { valor: 5.0, tolerancia: { abs: 0.05 }, retro: "Usaste solo la resistencia. En CA también cuenta la reactancia: Z = 40 Ω." }
+      - { valor: 3.75, tolerancia: { abs: 0.05 }, retro: "Usaste solo la reactancia. La impedancia junta las dos: Z = √(R² + XL²) = 40 Ω." }
+    explicacion: "Z = √(24² + 32²) = √(576 + 1024) = √1600 = 40 Ω. I = V / Z = 120 V / 40 Ω = 3,0 A."
+    dificultad: 2
+
+  - id: p04
+    tipo: opcion-unica
+    enunciado: "En la misma bobina (R = 24 Ω y XL = 32 Ω en serie), ¿cuál es el desfase entre la tensión y la corriente?"
+    opciones:
+      - { texto: "53,1°, con la corriente atrasada.", correcta: true, retro: "Correcto: φ = arctan(32/24) = 53,1°. Es una carga inductiva, así que la corriente se atrasa." }
+      - { texto: "53,1°, con la corriente adelantada.", retro: "El ángulo está bien, pero el sentido no: con reactancia inductiva la corriente se atrasa. Se adelanta en una carga capacitiva." }
+      - { texto: "36,9°, con la corriente atrasada.", retro: "Calculaste arctan(R/X). El desfase es arctan(X/R): el ángulo entre R y Z en el triángulo de impedancias." }
+      - { texto: "90°, con la corriente atrasada.", retro: "Eso pasaría en una bobina ideal, sin resistencia. Los 24 Ω de resistencia acercan la corriente a la tensión." }
+    explicacion: "φ = arctan(XL / R) = arctan(32/24) = 53,1°. También cos φ = R / Z = 24/40 = 0,6. Como la reactancia es inductiva, la corriente va atrasada respecto de la tensión."
+    dificultad: 2
+
+  - id: p05
+    tipo: opcion-multiple
+    enunciado: "¿Cuáles de estas cargas son inductivas, es decir, toman una corriente atrasada respecto de la tensión? Marca todas las correctas."
+    opciones:
+      - { texto: "Un motor de inducción trifásico.", correcta: true, retro: "Sí: sus devanados sobre hierro son bobinas y la corriente se atrasa." }
+      - { texto: "La bobina de un contactor.", correcta: true, retro: "Sí: en el ejemplo de la lección su corriente se atrasa 81,4°." }
+      - { texto: "Un transformador funcionando en vacío.", correcta: true, retro: "Sí: en vacío toma casi solo la corriente que magnetiza su núcleo, muy atrasada respecto de la tensión." }
+      - { texto: "Un banco de capacitores.", retro: "No: es una carga capacitiva y su corriente se adelanta. Por eso sirve para compensar las cargas inductivas." }
+      - { texto: "Un calentador de agua de resistencia.", retro: "No: es una carga resistiva; su corriente está en fase con la tensión." }
+    explicacion: "Las bobinas con núcleo de hierro (motores, transformadores, contactores, balastos magnéticos) son cargas inductivas: la corriente se atrasa. Los capacitores la adelantan y las resistencias la dejan en fase."
+    dificultad: 1
+
+  - id: p06
+    tipo: verdadero-falso
+    enunciado: "Una bobina de contactor de 120 V CA se puede conectar a 120 V de corriente continua: como la tensión es la misma, toma la misma corriente."
+    respuesta: false
+    retroVerdadero: "No es así: en CC la reactancia inductiva vale cero y solo la resistencia del alambre limita la corriente, que sube varias veces. La bobina se recalienta y se quema."
+    retroFalso: "Correcto: en CC, XL = 2π · 0 · L = 0. Solo queda la resistencia del cobre, mucho menor que la impedancia en CA, y la bobina se quema."
+    explicacion: "En el ejemplo de la lección, la bobina toma unos 0,09 A en CA (Z = 1334,5 Ω) y tomaría 0,6 A en CC (solo R = 200 Ω): unas 6,7 veces más corriente y unas 45 veces más calor en el cobre, porque el calor crece con el cuadrado de la corriente."
+    dificultad: 1
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M1-L06
+    enunciado: "En la red de 60 Hz, la corriente de una bobina ideal se atrasa 90° respecto de la tensión. ¿Cuántos milisegundos son esos 90°?"
+    respuesta: { valor: 4.17, unidad: "ms", tolerancia: { abs: 0.05 }, decimales: 2 }
+    verificar: { expr: "1000/60/4" }
+    erroresComunes:
+      - { valor: 16.67, tolerancia: { abs: 0.1 }, retro: "Ese es el período completo, 360°. Los 90° son la cuarta parte." }
+      - { valor: 8.33, tolerancia: { abs: 0.1 }, retro: "Eso es medio ciclo, 180°. Los 90° son un cuarto de ciclo." }
+      - { valor: 5.0, tolerancia: { abs: 0.05 }, retro: "Usaste 50 Hz (T = 20 ms). La red venezolana es de 60 Hz." }
+    explicacion: "T = 1 / f = 1/60 s = 16,67 ms. Los 90° son un cuarto de ciclo: 16,67 ms / 4 = 4,17 ms."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M1-L05
+    enunciado: "¿Qué ley explica que una bobina se oponga a los cambios de la corriente que la recorre?"
+    opciones:
+      - { texto: "La ley de Lenz.", correcta: true, retro: "Correcto: la tensión inducida se opone al cambio que la produce. En CA la corriente cambia sin parar, y de ahí sale la reactancia inductiva." }
+      - { texto: "La ley de Ohm.", retro: "La ley de Ohm relaciona tensión, corriente y resistencia (o impedancia en CA), pero no explica de dónde sale la oposición de la bobina." }
+      - { texto: "La primera ley de Kirchhoff.", retro: "Esa ley dice que la corriente que entra a un nodo es igual a la que sale; no trata de bobinas." }
+      - { texto: "El efecto Joule.", retro: "El efecto Joule es el calor en una resistencia. Una bobina ideal no se calienta: guarda energía y la devuelve." }
+    explicacion: "Por la ley de Faraday, un flujo que cambia induce una tensión; por la ley de Lenz, esa tensión se opone al cambio que la produce. Como en CA la corriente cambia todo el tiempo, la bobina presenta una oposición permanente: la reactancia inductiva, XL = 2π · f · L."
+    dificultad: 1

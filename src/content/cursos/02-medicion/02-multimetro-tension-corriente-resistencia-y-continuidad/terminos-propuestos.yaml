@@ -1,0 +1,33 @@
+# Términos que usa M2-L02 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: multimetro-de-respuesta-promedio
+    termino: "multímetro de respuesta promedio"
+    ingles: "average-responding meter"
+    categoria: medicion
+    definicion: "Multímetro que rectifica la señal, toma su promedio y lo multiplica por 1,11; da el valor eficaz correcto solo con ondas senoidales."
+    sinonimos: ["multímetros de respuesta promedio", "multímetro de valor medio"]
+    relacionados: [verdadero-valor-eficaz, valor-eficaz, multimetro]
+    leccion: M2-L02
+  - slug: factor-de-cresta
+    termino: "factor de cresta"
+    ingles: "crest factor"
+    categoria: medicion
+    definicion: "Relación entre el valor pico y el valor eficaz de una onda: 1,41 en una senoide y más alto en las corrientes a pulsos de las cargas electrónicas."
+    relacionados: [valor-pico, valor-eficaz, verdadero-valor-eficaz]
+    leccion: M2-L02
+  - slug: impedancia-de-entrada
+    termino: "impedancia de entrada"
+    ingles: "input impedance"
+    categoria: medicion
+    definicion: "Impedancia que presenta un instrumento entre sus puntas; en la función de tensión de un multímetro digital suele ser de unos 10 MΩ, según el fabricante."
+    relacionados: [voltimetro, tension-fantasma, modo-de-baja-impedancia]
+    leccion: M2-L02
+  - slug: shunt
+    termino: "shunt"
+    ingles: "shunt"
+    categoria: medicion
+    definicion: "Resistencia de valor muy bajo por la que pasa la corriente medida dentro de un amperímetro; la caída de tensión en sus extremos es proporcional a la corriente."
+    sinonimos: ["resistencia shunt", "resistencia de derivación"]
+    relacionados: [amperimetro, multimetro]
+    leccion: M2-L02

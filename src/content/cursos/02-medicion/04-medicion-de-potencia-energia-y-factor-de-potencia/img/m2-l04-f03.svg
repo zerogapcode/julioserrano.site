@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" role="img" font-family="JetBrains Mono, monospace" font-size="13">
+<title>Transformador de corriente 200/5 que alimenta un medidor a través de una bornera de prueba con puente de cortocircuito, con la advertencia de no abrir nunca el secundario con carga</title>
+<path d="M20 70 H460" fill="none" stroke="var(--fg-2)" stroke-width="5" stroke-linecap="round"/>
+<polygon points="352,70 338,62 338,78" fill="var(--accent)"/>
+<text x="345" y="50" text-anchor="middle" fill="var(--accent)">I1 = 200 A</text>
+<g fill="var(--muted)" font-size="12">
+<text x="20" y="96">fuente</text>
+<text x="460" y="96" text-anchor="end">carga</text>
+</g>
+<ellipse cx="150" cy="70" rx="11" ry="28" fill="none" stroke="var(--fg)" stroke-width="4"/>
+<text x="150" y="28" text-anchor="middle" fill="var(--fg)" font-weight="500">TC 200/5</text>
+<g fill="var(--fg)" font-size="12">
+<text x="132" y="58" text-anchor="end">P1</text>
+<text x="168" y="58">P2</text>
+<text x="128" y="124" text-anchor="end">S1</text>
+<text x="172" y="124">S2</text>
+</g>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M142 96 V134 H110 V174"/>
+<path d="M158 96 V134 H190 V174"/>
+<path d="M110 190 V290 H400 V236"/>
+<path d="M190 190 V264 H340 V236"/>
+</g>
+<rect x="84" y="160" width="132" height="44" rx="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<circle cx="110" cy="182" r="7"/>
+<circle cx="190" cy="182" r="7"/>
+</g>
+<path d="M119 182 H181" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="150" y="176" text-anchor="middle" fill="var(--accent)" font-size="12">puente</text>
+<g fill="var(--muted)" font-size="12" text-anchor="end">
+<text x="76" y="178">Bornera</text>
+<text x="76" y="194">de prueba</text>
+</g>
+<text x="232" y="128" fill="var(--fg)">I2 = 200 A / 40 = 5 A</text>
+<rect x="300" y="156" width="150" height="80" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<g fill="var(--fg)" text-anchor="middle">
+<text x="375" y="186">Medidor o</text>
+<text x="375" y="204">analizador</text>
+<text x="375" y="224" font-size="12" fill="var(--muted)">entrada de 5 A</text>
+</g>
+<rect x="20" y="314" width="440" height="74" rx="6" fill="none" stroke="var(--fault)" stroke-width="2"/>
+<g fill="none" stroke="var(--fault)" stroke-width="2" stroke-linejoin="round">
+<path d="M48 330 L64 360 H32 Z"/>
+</g>
+<text x="48" y="355" text-anchor="middle" fill="var(--fault)" font-size="14" font-weight="500">!</text>
+<g fill="var(--fault)" font-size="12">
+<text x="78" y="336" font-weight="500" font-size="13">PELIGRO: no abras S1-S2 con carga.</text>
+<text x="78" y="356">Pueden aparecer picos de miles de voltios.</text>
+<text x="78" y="374">Cierra el puente antes de retirar el medidor.</text>
+</g>
+</svg>

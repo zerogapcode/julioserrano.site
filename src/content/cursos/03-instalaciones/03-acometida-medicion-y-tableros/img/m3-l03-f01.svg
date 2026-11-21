@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 488" role="img" font-family="JetBrains Mono, monospace">
+<title>Del poste al tablero: acometida aérea desde un transformador de poste y acometida subterránea desde un transformador tipo pedestal, ambas hasta el medidor, el interruptor principal y el tablero</title>
+<g font-size="12" fill="var(--muted)">
+<text x="450" y="16" text-anchor="end">Acometida aérea</text>
+<text x="10" y="232">Acometida subterránea</text>
+</g>
+<line x1="10" y1="212" x2="450" y2="212" stroke="var(--line-2)" stroke-width="1" stroke-dasharray="4 4"/>
+<g stroke="var(--muted)" stroke-width="1.5">
+<line x1="10" y1="196" x2="450" y2="196"/>
+<line x1="10" y1="318" x2="182" y2="318"/>
+<line x1="222" y1="318" x2="450" y2="318"/>
+</g>
+<g stroke="var(--muted)" stroke-width="1" stroke-opacity="0.6">
+<path d="M20 196 l-8 8 M60 196 l-8 8 M140 196 l-8 8 M220 196 l-8 8 M260 196 l-8 8 M340 196 l-8 8 M420 196 l-8 8"/>
+<path d="M20 318 l-8 8 M130 318 l-8 8 M250 318 l-8 8 M340 318 l-8 8 M420 318 l-8 8"/>
+</g>
+<g stroke="var(--fg-2)" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<line x1="10" y1="30" x2="92" y2="30"/>
+<rect x="56" y="24" width="8" height="172"/>
+<line x1="36" y1="37" x2="84" y2="37"/>
+<line x1="88" y1="30" x2="88" y2="42"/>
+<rect x="84" y="42" width="8" height="18"/>
+<line x1="88" y1="60" x2="88" y2="74"/>
+<rect x="70" y="74" width="36" height="48" rx="6"/>
+<line x1="88" y1="122" x2="88" y2="136"/>
+<path d="M88 136 Q200 182 304 116"/>
+<path d="M295 115 Q304 101 313 115"/>
+<line x1="304" y1="110" x2="304" y2="129"/>
+<circle cx="304" cy="146" r="17"/>
+<line x1="304" y1="163" x2="304" y2="170"/>
+<rect x="290" y="170" width="28" height="22"/>
+<rect x="300" y="176" width="8" height="10"/>
+<line x1="332" y1="84" x2="332" y2="196"/>
+<line x1="332" y1="84" x2="452" y2="84"/>
+<polyline points="318,181 350,181 350,150 374,150"/>
+<rect x="374" y="114" width="50" height="72"/>
+<line x1="399" y1="122" x2="399" y2="178"/>
+<rect x="381" y="126" width="12" height="9"/>
+<rect x="381" y="145" width="12" height="9"/>
+<rect x="381" y="164" width="12" height="9"/>
+<rect x="405" y="126" width="12" height="9"/>
+<rect x="405" y="145" width="12" height="9"/>
+<rect x="405" y="164" width="12" height="9"/>
+<rect x="40" y="270" width="64" height="48" rx="3"/>
+<polyline points="92,318 92,336 182,336"/>
+<rect x="182" y="318" width="40" height="30"/>
+<polyline points="222,336 296,336 296,301"/>
+<circle cx="296" cy="284" r="17"/>
+<line x1="313" y1="284" x2="320" y2="284"/>
+<rect x="320" y="273" width="28" height="22"/>
+<rect x="330" y="279" width="8" height="10"/>
+<line x1="356" y1="232" x2="356" y2="318"/>
+<line x1="356" y1="232" x2="452" y2="232"/>
+<line x1="348" y1="284" x2="380" y2="284"/>
+<rect x="380" y="246" width="50" height="66"/>
+<line x1="405" y1="254" x2="405" y2="304"/>
+<rect x="387" y="258" width="12" height="9"/>
+<rect x="387" y="275" width="12" height="9"/>
+<rect x="387" y="292" width="12" height="9"/>
+<rect x="411" y="258" width="12" height="9"/>
+<rect x="411" y="275" width="12" height="9"/>
+<rect x="411" y="292" width="12" height="9"/>
+</g>
+<polyline points="10,340 56,340 56,318" fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="180" y1="318" x2="224" y2="318" stroke="var(--fg-2)" stroke-width="4"/>
+<g font-size="12" fill="var(--fg)" text-anchor="middle">
+<text x="304" y="150">kWh</text>
+<text x="296" y="288">kWh</text>
+</g>
+<text x="12" y="358" font-size="12" fill="var(--muted)">13,8 kV</text>
+<g stroke="var(--accent)" stroke-width="1.5" fill="none">
+<circle cx="24" cy="50" r="10"/>
+<circle cx="111" cy="51" r="10"/>
+<circle cx="124" cy="98" r="10"/>
+<circle cx="198" cy="176" r="10"/>
+<circle cx="280" cy="102" r="10"/>
+<circle cx="271" cy="153" r="10"/>
+<circle cx="273" cy="181" r="10"/>
+<circle cx="399" cy="101" r="10"/>
+<circle cx="72" cy="254" r="10"/>
+<circle cx="202" cy="366" r="10"/>
+<circle cx="296" cy="254" r="10"/>
+<circle cx="334" cy="258" r="10"/>
+<circle cx="443" cy="262" r="10"/>
+</g>
+<g font-size="12" fill="var(--accent)" text-anchor="middle">
+<text x="24" y="54">1</text>
+<text x="111" y="55">2</text>
+<text x="124" y="102">3</text>
+<text x="198" y="180">4</text>
+<text x="280" y="106">5</text>
+<text x="271" y="157">6</text>
+<text x="273" y="185">7</text>
+<text x="399" y="105">8</text>
+<text x="72" y="258">9</text>
+<text x="202" y="370">10</text>
+<text x="296" y="258">6</text>
+<text x="334" y="262">7</text>
+<text x="443" y="266">8</text>
+</g>
+<line x1="10" y1="384" x2="450" y2="384" stroke="var(--line-2)" stroke-width="1"/>
+<g stroke="var(--accent)" stroke-width="1.5" fill="none">
+<circle cx="20" cy="398" r="9"/>
+<circle cx="20" cy="417" r="9"/>
+<circle cx="20" cy="436" r="9"/>
+<circle cx="20" cy="455" r="9"/>
+<circle cx="20" cy="474" r="9"/>
+<circle cx="246" cy="398" r="9"/>
+<circle cx="246" cy="417" r="9"/>
+<circle cx="246" cy="436" r="9"/>
+<circle cx="246" cy="455" r="9"/>
+<circle cx="246" cy="474" r="9"/>
+</g>
+<g font-size="12" fill="var(--accent)" text-anchor="middle">
+<text x="20" y="402">1</text>
+<text x="20" y="421">2</text>
+<text x="20" y="440">3</text>
+<text x="20" y="459">4</text>
+<text x="20" y="478">5</text>
+<text x="246" y="402">6</text>
+<text x="246" y="421">7</text>
+<text x="246" y="440">8</text>
+<text x="246" y="459">9</text>
+<text x="246" y="478">10</text>
+</g>
+<g font-size="12" fill="var(--fg)">
+<text x="34" y="402">Red de media tensión</text>
+<text x="34" y="421">Seccionador fusible</text>
+<text x="34" y="440">Transformador de poste</text>
+<text x="34" y="459">Acometida aérea</text>
+<text x="34" y="478">Cabeza de acometida</text>
+<text x="260" y="402">Medidor de energía</text>
+<text x="260" y="421">Interruptor principal</text>
+<text x="260" y="440">Tablero</text>
+<text x="260" y="459">Transformador pedestal</text>
+<text x="260" y="478">Ductos y tanquilla</text>
+</g>
+</svg>

@@ -1,7 +1,464 @@
 ---
 modulo: medicion
 serie: C
-titulo: "Serie C — Medición"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Serie C — Medición: avanzado y diagnóstico"
+descripcion: "Cuatro diagnósticos de varios pasos: una pinza inadecuada, un analizador mal configurado, un megóhmetro en caliente y un terminal que la cámara térmica no ve caliente."
+estado: generado
+actualizado: 2026-11-19
 ---
+
+Estos cuatro ejercicios parten de una lectura que no cuadra y te piden encontrar la causa. Cada uno combina el cálculo con el criterio de taller: qué mide de verdad el instrumento, qué recomienda la norma y qué harías tú. Resuelve en papel, escribe en el campo el valor que se pide y abre la solución solo después.
+
+### Selección del instrumento: categoría y valor eficaz verdadero
+
+<Ejercicio id="EJ-M2-017" dificultad={3} tipo="calculo" respuesta={{valor:18, unidad:'A', tolerancia:{rel:0.02}}} verificar={{expr:'36*sqrt(0.25)'}}>
+<Enunciado>
+
+**La pinza que dice «10 A».** En la oficina administrativa de una planta en Puerto Ordaz, un circuito ramal de 120 V alimenta diez computadoras de escritorio y una UPS (sistema de alimentación ininterrumpida) pequeña.
+
+El circuito sale de un tablero 208Y/120 V con un interruptor automático (breaker) de 20 A y conductor de cobre 12 AWG (<ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="area_mm2" /> mm²). Desde que se agregaron dos equipos, el interruptor se calienta y a veces dispara al final de la tarde.
+
+El técnico de guardia abrió el tablero y midió la fase del circuito con la pinza amperimétrica económica del taller. Leyó 10,0 A y concluyó: «El circuito está holgado; el interruptor está malo». Antes de comprar otro, el supervisor conecta un osciloscopio portátil con sonda de corriente.
+
+**Datos**
+
+- Circuito: 120 V, 60 Hz; interruptor de 20 A; conductor 12 AWG de cobre.
+- Las computadoras trabajan toda la jornada, más de 3 h seguidas.
+- Pinza del técnico: marcada «CAT II 300 V»; es de respuesta promedio, no de valor eficaz verdadero (TRMS, *true RMS*). Lectura: 10,0 A.
+- Osciloscopio: la corriente no es senoidal. En cada semiciclo hay un solo pulso de unos 36 A de pico que dura unos 2,1 ms; el resto del semiciclo, la corriente es casi cero.
+- Modelo simplificado: trata cada pulso como un rectángulo de altura $I_p = 36\,\text{A}$ que ocupa la cuarta parte de cada semiciclo ($d = 0{,}25$), positivo en un semiciclo y negativo en el siguiente.
+- Una pinza de respuesta promedio rectifica la corriente, calcula su valor medio y lo multiplica por el factor de forma de la onda senoidal, $\pi/(2\sqrt{2}) \approx 1{,}111$.
+
+**Se pide**
+
+1. ¿Era adecuada esa pinza, por su categoría, para medir dentro del tablero? ¿Qué categoría y qué tensión mínimas necesitas?
+2. El valor medio rectificado de la corriente y lo que debe marcar una pinza de respuesta promedio. Compáralo con la lectura del técnico.
+3. El valor eficaz verdadero de la corriente. **Escribe este valor en el campo, en A.**
+4. El factor de cresta y lo que le exige al instrumento.
+5. ¿Está malo el interruptor? Da tu diagnóstico y lo que harías.
+
+</Enunciado>
+<Solucion>
+
+**1. Categoría.** <Revision id="ej-m2-017-r01" tipo="normativa" severidad="media" ref="IEC 61010-2-030; IEC 61010-2-032" confianza="media" estado="pendiente" motivo="Asignación de categoría de un tablero de distribución (CAT III) y regla de tensión mínima según IEC 61010-2-030 y, para pinzas, IEC 61010-2-032; coherente con EJ-M2-001 y EJ-M2-009. Cotejar con las ediciones vigentes.">Dentro del tablero estás en la instalación fija del edificio: barras, interruptores y alimentadores. Eso es **CAT III**, aunque la tensión sea de 120 V. Una pinza CAT II solo sirve para equipos que se conectan con enchufe. Necesitas una pinza CAT III de al menos 300 V, porque en ese tablero hay 208 V entre fases.</Revision>
+
+En la práctica conviene una CAT III de 600 V, que te sirve también en los tableros de 480 V de la planta.
+
+La pinza del técnico falla por partida doble: su categoría no corresponde al lugar, y su respuesta promedio no sirve para esta corriente, como verás ahora.
+
+**2. Valor medio rectificado y lectura de la pinza.** Primero comprueba el modelo: a 60 Hz un semiciclo dura $1/120\,\text{s} = 8{,}33\,\text{ms}$, y su cuarta parte es 2,1 ms. Cuadra con el osciloscopio.
+
+Al rectificar, los pulsos negativos pasan a positivos: queda un pulso de 36 A en cada semiciclo, presente la cuarta parte del tiempo. Su promedio es:
+
+$$
+I_{\text{med}} = I_p \cdot d = 36\,\text{A} \cdot 0{,}25 = 9\,\text{A}
+$$
+
+La pinza multiplica ese promedio por el factor de forma del seno:
+
+$$
+I_{\text{pinza}} = \frac{\pi}{2\sqrt{2}} \cdot I_{\text{med}} = 1{,}111 \cdot 9\,\text{A} = 10{,}0\,\text{A}
+$$
+
+Es justo lo que leyó el técnico: el modelo reproduce su lectura. El problema es que el factor 1,111 solo vale para una onda senoidal. Con esta forma de onda, la pinza «adivina» mal.
+
+**3. Valor eficaz verdadero.** El valor eficaz es la raíz cuadrada del promedio del cuadrado de la corriente. Al elevar al cuadrado desaparece el signo: el cuadrado vale $I_p^2$ durante la fracción $d$ del tiempo y cero el resto.
+
+$$
+I_{\text{ef}} = \sqrt{d \cdot I_p^2} = I_p \sqrt{d} = 36\,\text{A} \cdot \sqrt{0{,}25} = 18\,\text{A}
+$$
+
+La pinza de respuesta promedio marca $10{,}0/18 = 0{,}556$ del valor real: lee 44,4 % por debajo.
+
+**4. Factor de cresta.**
+
+$$
+\text{FC} = \frac{I_p}{I_{\text{ef}}} = \frac{36\,\text{A}}{18\,\text{A}} = 2
+$$
+
+En una onda senoidal, $\text{FC} = \sqrt{2} \approx 1{,}41$. Para esta carga necesitas un instrumento TRMS que admita un factor de cresta de 2 o más en el rango que uses. <Revision id="ej-m2-017-r02" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="El factor de cresta admisible y su reducción cerca del fondo de escala dependen de cada instrumento; aquí no se da ningún valor de fabricante.">Ese límite está en la hoja técnica del fabricante del instrumento, y en muchos modelos baja cerca del fondo de escala.</Revision> En la realidad el pulso es más puntiagudo que un rectángulo, y el factor de cresta suele ser mayor que 2.
+
+**5. Diagnóstico.** El interruptor no está malo. Su elemento térmico se calienta con $I^2 R$, es decir, responde al valor eficaz: «ve» 18 A, no 10 A. Los conductores y los bornes también se calientan con 18 A.
+
+<Revision id="ej-m2-017-r03" tipo="normativa" severidad="media" ref="CEN, Sección 210.20(A)" confianza="media" estado="pendiente" motivo="Regla del 125 % de la carga continua y definición de carga continua (3 h o más) tomadas del NEC 2005/2008 (210.20(A) y definiciones); no se considera la excepción de dispositivos certificados para 100 % de su capacidad. Cotejar con el texto del CEN 2009.">
+
+Además, es una carga continua: el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) llama así a la que mantiene su corriente máxima durante 3 h o más. Para ella, el CEN, Sección 210.20(A), pide que el dispositivo de protección sea de al menos 125 % de la carga continua: $1{,}25 \cdot 18\,\text{A} = 22{,}5\,\text{A}$, más que los 20 A del interruptor.
+
+Dicho al revés: un interruptor de 20 A admite como máximo 16 A de carga continua.
+
+</Revision>
+
+El circuito está sobrecargado, aunque la pinza económica diga lo contrario. Lo que harías:
+
+- Repartir las computadoras en dos circuitos, de modo que cada uno quede por debajo de 16 A eficaces reales.
+- Medir con una pinza TRMS de la categoría correcta toda carga electrónica: computadoras, UPS, luminarias LED, variadores de frecuencia.
+- Si varios circuitos comparten el neutro, medir también la corriente del neutro: en un sistema 208Y/120 V, la tercera armónica de estas cargas se suma en él (lo ves en la lección de calidad de energía).
+
+<Seguridad nivel="advertencia">
+
+<Revision id="ej-m2-017-r04" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Recordatorio de las condiciones para medir con el tablero abierto; el procedimiento completo y el EPP están en M2-L01 y en el Módulo 6.">
+
+Medir con la tapa del tablero abierta es trabajo cerca de partes energizadas: solo personal calificado, con EPP, procedimiento y un instrumento de la categoría del lugar. Abraza un solo conductor con la pinza y no toques barras ni bornes.
+
+</Revision>
+
+</Seguridad>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Elegir la categoría por la tensión** → 120 V no significa CAT II: dentro de un tablero estás en CAT III.
+- **Creer que toda pinza mide el valor eficaz** → solo una TRMS lo mide con cualquier forma de onda; aquí, la de respuesta promedio lee 44,4 % de menos.
+- **Calcular el valor eficaz como pico entre √2** → $36/\sqrt{2} = 25{,}5$ A no es el valor eficaz de estos pulsos: esa relación solo vale para la onda senoidal.
+- **Cambiar el interruptor por uno de 30 A** → el conductor quedaría sin protección y se recalentaría. <Revision id="ej-m2-017-r05" tipo="tabla" severidad="alta" ref="CEN, Sección 240.4(D)" confianza="media" estado="pendiente" motivo="Errata del CEN 2009 impreso (pág. 71): dice «12 AWG Cobre, 30 A»; la tabla cen-240-4-d usa 20 A (NEC 2008, CEN 2004 y Tabla 210.24 del CEN 2009). Confirmar con el ejemplar del dueño.">El CEN, Sección 240.4(D), limita la protección del 12 AWG de cobre a <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A. Si abres el CEN 2009 impreso, puede que ahí leas 30 A: es una errata. El NEC 2008 en que se basa, el CEN 2004 y la Tabla 210.24 del propio CEN 2009 dan <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A.</Revision>
+
+</ErroresComunes>
+
+**Norma.** <Norma ref="CEN, Sección 210.20(A)" /> <Norma ref="CEN, Sección 240.4(D)" /> <Norma ref="IEC 61010-2-032" /> La serie IEC 61010 es una referencia internacional usada en la industria venezolana, no una norma venezolana obligatoria.
+
+</Solucion>
+</Ejercicio>
+
+### Potencia y relación de los transformadores de corriente
+
+<Ejercicio id="EJ-M2-018" dificultad={3} tipo="escenario" respuesta={{valor:254.3, unidad:'kW', tolerancia:{rel:0.01}}} verificar={{expr:'(720.7+692.1+706.4)*(600/5)/1000'}}>
+<Enunciado>
+
+**El analizador que «ve» una planta casi apagada.** Una planta de hielo en Maracaibo quiere instalar un banco de capacitores y, antes, registrar su demanda durante una semana.
+
+El técnico conecta un analizador de redes trifásico en el tablero principal, de 480Y/277 V. Toma las tensiones en la bornera de medición con fusibles del tablero. Para las corrientes, pone las pinzas del analizador (de 5 A) sobre los cables del secundario de los transformadores de corriente (TC) del tablero, que alimentan sus amperímetros.
+
+Antes de dejarlo registrando, revisas la pantalla. La planta está en plena producción.
+
+**Datos**
+
+- Sistema 480Y/277 V, 60 Hz; la carga es casi toda de motores de compresores.
+- TC del tablero: relación 600/5 A.
+- Los amperímetros del tablero marcan unos 360 A por fase.
+- Lo que muestra el analizador:
+
+<Tabla titulo="Pantalla del analizador">
+
+| Magnitud | L1 | L2 | L3 |
+|---|---|---|---|
+| Tensión a neutro (V) | 278 | 276 | 277 |
+| Corriente (A) | 3,05 | 2,95 | 3,00 |
+| Potencia activa (W) | 720,7 | −692,1 | 706,4 |
+| Factor de potencia | 0,85 | −0,85 | 0,85 |
+
+</Tabla>
+
+Totales en pantalla: potencia activa 735,0 W y factor de potencia 0,29.
+
+**Se pide**
+
+1. Identifica los dos errores de configuración o de conexión. ¿Qué dato de la pantalla delata a cada uno?
+2. Descarta otro error típico: la pinza de L2 puesta en otra fase. Calcula el factor de potencia que mostraría L2 si su corriente quedara emparejada con la tensión de L3, o con la de L1.
+3. Calcula las corrientes primarias y la potencia activa total real. **Escribe la potencia en el campo, en kW.**
+4. Calcula la potencia aparente y el factor de potencia reales de la planta.
+5. ¿Cómo corriges la instalación sin riesgo, y cómo compruebas que quedó bien?
+
+</Enunciado>
+<Solucion>
+
+**1. Los dos errores.**
+
+- **Relación de los TC sin configurar.** El analizador muestra unos 3 A por fase, y los amperímetros, unos 360 A. El cociente es $360/3 = 120$, justo la relación $600/5 = 120$. El analizador está mostrando la corriente del secundario: le falta la relación de los TC.
+- **Pinza de L2 invertida.** La potencia de L2 es negativa y su factor de potencia es −0,85: el mismo valor que en L1 y L3, pero con el signo cambiado. La corriente de L2 aparece girada 180°. La causa es la pinza de L2 colocada al revés respecto de las otras (en el secundario, la flecha va en el sentido de la corriente que sale de S1 hacia el amperímetro), o los cables S1 y S2 de ese TC cruzados en la bornera. A los amperímetros no les importa la polaridad; al analizador sí.
+
+**2. ¿Y si la pinza estuviera en otra fase?** Con FP = 0,85 inductivo, el ángulo es $\varphi = \arccos 0{,}85 = 31{,}8^\circ$. Toma $V_1$ en 0°, $V_2$ en −120° y $V_3$ en +120°. La corriente real de L2 atrasa 31,8° respecto de $V_2$: está en $-120^\circ - 31{,}8^\circ = -151{,}8^\circ$.
+
+- Emparejada con $V_3$ (+120°): el ángulo entre ambas es $120^\circ - (-151{,}8^\circ) = 271{,}8^\circ$, y $\cos 271{,}8^\circ = 0{,}03$.
+- Emparejada con $V_1$ (0°): el ángulo es 151,8°, y $\cos 151{,}8^\circ = -0{,}88$.
+- Invertida, pero con su propia tensión: la corriente queda en +28,2°; el ángulo con $V_2$ es 148,2° y $\cos 148{,}2^\circ = -0{,}85$.
+
+Solo la inversión da exactamente −0,85, el mismo valor absoluto que las otras dos fases. Es una pinza invertida, no una fase cruzada.
+
+<Fasores vectores={[{mod:1, ang:-120, rot:'V2'}, {mod:0.7, ang:-151.8, rot:'I2 real'}, {mod:0.7, ang:28.2, rot:'I2 medida', color:'fault'}]} mostrarAngulo={[[0,1]]} titulo="Fase L2: corriente real y corriente medida con la pinza invertida" descripcion="V2 está a −120°. La corriente real I2 atrasa 31,8° respecto de V2. La corriente que mide la pinza invertida apunta en sentido opuesto, a +28,2°." pie="La pinza invertida gira la corriente 180°: el ángulo con V2 pasa de 31,8° a 148,2°, y el FP cambia de signo pero no de valor." />
+
+**3. Corrientes primarias y potencia real.** Multiplica cada lectura por la relación de los TC, $K = 600/5 = 120$:
+
+- $I_1 = 3{,}05\,\text{A} \cdot 120 = 366\,\text{A}$
+- $I_2 = 2{,}95\,\text{A} \cdot 120 = 354\,\text{A}$
+- $I_3 = 3{,}00\,\text{A} \cdot 120 = 360\,\text{A}$
+
+Cuadran con los amperímetros del tablero. Para la potencia, corrige el signo de L2 y multiplica por la relación:
+
+$$
+P = K \cdot (P_1 - P_{2,\text{medida}} + P_3) = 120 \cdot (720{,}7 + 692{,}1 + 706{,}4)\,\text{W} = 120 \cdot 2119{,}2\,\text{W} = 254\,304\,\text{W} \approx 254{,}3\,\text{kW}
+$$
+
+**4. Potencia aparente y factor de potencia reales.** En cada fase, $S = V \cdot I$. Con los valores del secundario y la relación $K$:
+
+$$
+S = 120 \cdot (278 \cdot 3{,}05 + 276 \cdot 2{,}95 + 277 \cdot 3{,}00)\,\text{VA} = 120 \cdot (847{,}9 + 814{,}2 + 831{,}0)\,\text{VA} = 120 \cdot 2493{,}1\,\text{VA} \approx 299{,}2\,\text{kVA}
+$$
+
+$$
+\text{FP} = \frac{P}{S} = \frac{254{,}3\,\text{kW}}{299{,}2\,\text{kVA}} = 0{,}85
+$$
+
+El 0,29 de la pantalla era un artefacto: $735{,}0\,\text{W} / 2493{,}1\,\text{VA} = 0{,}29$, porque L2 restaba en lugar de sumar. Con ese dato, el banco de capacitores habría salido mucho más grande de lo necesario.
+
+**5. Corrección y comprobación.**
+
+1. En la configuración del analizador, escribe la relación de los TC: 600/5 A.
+2. Revisa la pinza de L2: debe abrazar el mismo cable del secundario que las otras (el que sale de S1) y tener la flecha en el mismo sentido, hacia el amperímetro. Si ya estaba bien, el cruce está en los cables S1–S2 de ese TC: invierte ese canal en la configuración del analizador y no toques el cableado del TC.
+3. Antes de dejarlo registrando, comprueba: las tres potencias positivas; factores de potencia parecidos en las tres fases; corrientes iguales a las de los amperímetros; y, en la pantalla de fasores, cada corriente atrasada unos 30° respecto de su propia tensión.
+
+<Revision id="ej-m2-018-r01" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Práctica local: los TC y el medidor de facturación de la distribuidora están precintados y no se intervienen; confirmar redacción con la práctica de CORPOELEC.">Usa siempre los TC propios del tablero de la planta, nunca los del equipo de medición de la distribuidora (CORPOELEC), que están precintados.</Revision>
+
+<Seguridad nivel="peligro" titulo="Secundario de un TC">
+
+<Revision id="ej-m2-018-r02" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Recordatorio de la regla del secundario del TC y de la conexión de las puntas de tensión; el procedimiento completo, con el cortocircuito de la bornera de prueba, está en M2-L04 con su propia marca.">
+
+Nunca abras el secundario de un TC mientras circula corriente por el primario: en sus bornes aparece una tensión muy alta, peligrosa para ti y para el aislamiento del TC. Por eso el analizador se conecta con pinzas sobre los cables, sin desconectar nada. Las puntas de tensión van en bornes con fusibles y se instalan con EPP y procedimiento, solo por personal calificado.
+
+</Revision>
+
+</Seguridad>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Corregir solo la relación de los TC** → $735{,}0\,\text{W} \cdot 120 = 88{,}2\,\text{kW}$: L2 sigue restando y la potencia sale en un tercio de la real.
+- **Corregir solo la pinza** → la potencia queda en 2119,2 W: falta multiplicar por 120.
+- **Confiar en el FP total sin mirar las fases** → un FP de 0,29 en una planta de motores casi siempre es un error de conexión, no un problema de la carga.
+- **Confundir pinza invertida con fase cruzada** → la inversión conserva el valor del FP y solo cambia su signo; la fase cruzada lo cambia por completo.
+- **Abrir el secundario del TC para intercalar el analizador** → peligro grave; usa pinzas.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+### Megóhmetro: temperatura y tendencia
+
+<Ejercicio id="EJ-M2-019" dificultad={3} tipo="consulta-normativa" respuesta={{valor:1200, unidad:'MΩ', tolerancia:{rel:0.02}}} verificar={{expr:'150*0.5^((40-70)/10)'}}>
+<Enunciado>
+
+**La tendencia que asustó al supervisor.** En un terminal de granos de Puerto Cabello, el motor del elevador de cangilones tiene prueba de aislamiento cada seis meses. Allí acostumbran probarlo en caliente, justo después de pararlo y bloquearlo, con los cables desconectados en la caja de bornes.
+
+Hoy la lectura a 1 min dio 150 MΩ. En marzo había dado 2200 MΩ. El supervisor ve la hoja y dice: «Cayó casi 15 veces. Hay que mandarlo a rebobinar».
+
+**Datos**
+
+- Placa: 100 HP (75 kW), 460 V, 60 Hz, trifásico; aislamiento clase F (155 °C); devanado aleatorio (bobinas de alambre redondo esmaltado). Devanado de cobre.
+- Prueba de hoy, tres fases unidas contra la carcasa: $R_1 = 150\,\text{M}\Omega$ y $R_{10} = 390\,\text{M}\Omega$.
+- Prueba de marzo, con el motor frío, devanado a 30 °C: $R_1 = 2200\,\text{M}\Omega$ e IP = 3,1.
+- El motor no tiene detectores de temperatura en el devanado. Hoy, un termómetro infrarrojo marca 55 °C en la carcasa.
+- Resistencia entre T1 y T2 medida con un microohmímetro: hoy, justo antes de la prueba, 0,0518 Ω; en marzo, a 30 °C, 0,0450 Ω.
+- Temperatura del devanado de cobre por el método de resistencia: $T_c = \dfrac{R_c}{R_f}\,(234{,}5 + T_f) - 234{,}5$, donde $R_f$ y $T_f$ son la resistencia y la temperatura en frío, y $R_c$, la resistencia en caliente.
+- Corrección a 40 °C con la regla de IEEE 43-2000: $R_{40} = K_T \cdot R_T$, con $K_T = 0{,}5^{(40 - T)/10}$.
+
+**Se pide**
+
+1. La temperatura del devanado durante la prueba de hoy.
+2. La resistencia a 1 min de hoy, corregida a 40 °C. **Escribe este valor en el campo, en MΩ.**
+3. La resistencia de marzo corregida a 40 °C. Compara las dos.
+4. El IP de hoy. Compáralo con el mínimo de IEEE 43 para clase F y di si el IP es aplicable a este motor.
+5. ¿Tiene razón el supervisor? ¿Qué recomiendas para las próximas pruebas?
+
+</Enunciado>
+<Solucion>
+
+**1. Temperatura del devanado.** La resistencia del cobre sube con la temperatura, así que el propio devanado sirve de termómetro:
+
+$$
+T_c = \frac{0{,}0518\,\Omega}{0{,}0450\,\Omega} \cdot (234{,}5 + 30)\,^\circ\text{C} - 234{,}5\,^\circ\text{C} = 1{,}151 \cdot 264{,}5\,^\circ\text{C} - 234{,}5\,^\circ\text{C} = 70\,^\circ\text{C}
+$$
+
+El devanado está a 70 °C, bastante más caliente que la carcasa (55 °C). La carcasa se enfría primero y no sirve para corregir la prueba.
+
+**2. Corrección de hoy a 40 °C.** La resistencia de aislamiento baja cuando la temperatura sube. Si la prueba se hizo por encima de 40 °C, el exponente queda negativo y el factor es mayor que 1:
+
+$$
+K_T = 0{,}5^{(40 - 70)/10} = 0{,}5^{-3} = 8
+$$
+
+$$
+R_{40} = K_T \cdot R_{70} = 8 \cdot 150\,\text{M}\Omega = 1200\,\text{M}\Omega
+$$
+
+<Revision id="ej-m2-019-r01" tipo="normativa" severidad="media" ref="IEEE 43-2013, Tabla 2; IEEE 43-2000" confianza="media" estado="pendiente" motivo="Según las notas de la tabla ieee-43-aislamiento, la fórmula 0,5^((40−T)/10) es la de IEEE 43-2000; la edición 2013 la conserva solo para termoplásticos y usa otros factores (Tabla 2, no transcrita) para termoestables, con una ecuación distinta por encima de 40 °C. IEEE 43-2013 está inactiva desde 2024 y su revisión está en curso.">
+
+La regla de la mitad por cada 10 °C es la de IEEE 43-2000. La edición 2013 la conserva para aislamientos termoplásticos y da otros factores, en su Tabla 2, para los termoestables como el de este motor. Con 30 °C de diferencia, el error de la regla se nota: úsala como aproximación de taller y, para un informe formal, aplica los factores de la edición vigente.
+
+</Revision>
+
+**3. Marzo a 40 °C.**
+
+$$
+R_{40,\text{marzo}} = 0{,}5^{(40 - 30)/10} \cdot 2200\,\text{M}\Omega = 0{,}5 \cdot 2200\,\text{M}\Omega = 1100\,\text{M}\Omega
+$$
+
+En la misma base de 40 °C, marzo da 1100 MΩ y hoy 1200 MΩ: prácticamente lo mismo. La diferencia de 9,1 % está dentro de lo que cambia una medición con la humedad del día y con la regla aproximada. La «caída» de 2200 a 150 MΩ era casi toda efecto de la temperatura.
+
+**4. Índice de polarización.**
+
+$$
+\text{IP} = \frac{R_{10}}{R_1} = \frac{390\,\text{M}\Omega}{150\,\text{M}\Omega} = 2{,}6
+$$
+
+<Revision id="ej-m2-019-r02" tipo="tabla" severidad="media" ref="IEEE 43-2013, Tablas 3 y 4; cláusula 12.2.2" confianza="media" estado="pendiente" motivo="IP mínimo (fila ip-clase-f), resistencia mínima (fila ir-aleatorio-bt) y límite de 5000 MΩ para el uso del IP tomados de la tabla ieee-43-aislamiento y sus notas, aún sin cotejar con la norma.">
+
+Para clase F, IEEE 43 recomienda un IP mínimo de <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-f" columna="valor" /> (Tabla 3): con 2,6, cumple. El IP es aplicable porque la resistencia corregida a 40 °C es menor que 5000 MΩ; por encima de ese valor, IEEE 43 advierte que el IP puede no indicar el estado del aislamiento. La resistencia también queda muy por encima del mínimo de <ValorTabla tabla="ieee-43-aislamiento" fila="ir-aleatorio-bt" columna="valor" /> MΩ para devanados aleatorios (Tabla 4).
+
+</Revision>
+
+<Revision id="ej-m2-019-r04" tipo="normativa" severidad="baja" ref="IEEE 43-2013" confianza="baja" estado="pendiente" motivo="Efecto de la temperatura, y de su variación durante la prueba, sobre el IP; estimado con la regla de IEEE 43-2000 que usa el ejercicio. Confirmar con IEEE 43 las condiciones de temperatura recomendadas para medir el IP.">
+
+El IP no necesita corrección si el devanado no cambia de temperatura durante los 10 min: así $K_T$ se cancela en el cociente. Pero un motor recién parado se enfría durante la prueba, y $R_{10}$ queda medida más fría que $R_1$. Con la misma regla, cada 1 °C de enfriamiento sube $R_{10}$ un 7,2 % ($0{,}5^{-0{,}1} = 1{,}072$).
+
+Por eso el 2,6 de hoy puede estar inflado. Si el devanado se enfrió 3 °C durante la prueba, el IP a temperatura constante sería $2{,}6/1{,}072^3 = 2{,}1$: cumple, pero con poco margen. Toma el IP de hoy con reserva; aquí pesa más la comparación de resistencias a 40 °C.
+
+</Revision>
+
+**5. Conclusión.** El supervisor no tiene razón: comparó una lectura en caliente con una en frío. Corregidas a 40 °C, las dos resistencias son casi iguales. El IP cumple, con la reserva del enfriamiento durante la prueba. No hay señal de deterioro: el motor sigue en servicio.
+
+Para las próximas pruebas:
+
+1. Anota siempre la temperatura del devanado, medida por el método de resistencia o con detectores internos, nunca solo la de la carcasa.
+2. Prueba en condiciones parecidas cada vez (siempre en caliente o siempre en frío): así la corrección es pequeña y la tendencia, confiable. Si pruebas en caliente, anota la temperatura del devanado al empezar y al terminar la prueba de 10 min.
+3. Lleva la hoja de tendencia con los valores corregidos a 40 °C, no con las lecturas crudas.
+
+<Seguridad nivel="advertencia">
+
+<Revision id="ej-m2-019-r03" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Recordatorio de trabajo sin tensión, descarga del devanado y superficie caliente; el procedimiento completo está en M2-L05 y el Módulo 6.">
+
+La prueba se hace con el motor desenergizado, bloqueado y verificado sin tensión. Durante la prueba nadie toca los bornes: el devanado está a la tensión de prueba. Al terminar, descarga el devanado a tierra y confirma que no queda tensión antes de tocarlo. Recién parado, la carcasa quema: usa guantes.
+
+</Revision>
+
+</Seguridad>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Comparar lecturas crudas a distintas temperaturas** → 2200 frente a 150 MΩ parece un desastre; en la misma base son 1100 y 1200 MΩ.
+- **Usar la temperatura de la carcasa** → con 55 °C, $K_T = 0{,}5^{-1{,}5} = 2{,}83$ y $R_{40} = 424$ MΩ: una caída falsa de 61,4 % respecto de marzo.
+- **Corregir siempre hacia abajo** → por encima de 40 °C el factor es mayor que 1 y la resistencia corregida sube.
+- **Corregir el IP por temperatura** → con el devanado a temperatura estable, $K_T$ se cancela en el cociente. Lo que altera el IP es que el devanado se enfríe o se caliente durante los 10 min.
+- **Usar el IP cuando la resistencia corregida pasa de 5000 MΩ** → en ese caso el IP puede no decir nada del aislamiento.
+
+</ErroresComunes>
+
+**Norma.** <Norma ref="IEEE 43-2013" /> IEEE 43 es una práctica recomendada internacional, de uso extendido en la industria venezolana; no es una norma venezolana obligatoria.
+
+</Solucion>
+</Ejercicio>
+
+### Termografía infrarroja
+
+<Ejercicio id="EJ-M2-020" dificultad={3} tipo="diagnostico" respuesta={{valor:61.1, unidad:'°C', tolerancia:{rel:0.02}}} verificar={{expr:'(60-38)*(200/120)^2'}}>
+<Enunciado>
+
+**El terminal que la cámara «no ve» caliente.** En una embotelladora de Barquisimeto, el técnico hace la ronda mensual de termografía en el cuarto eléctrico. Revisa un tablero de distribución de 480 V: el interruptor automático de 3 polos y 225 A que alimenta el centro de control de motores (CCM) de la línea de llenado.
+
+La inspección es a las 9 de la mañana. Su informe dice: «El terminal de L2 marca 36 °C, como los demás. El calor viene del cable. No es urgente».
+
+**Datos**
+
+- Corrientes durante la inspección (pinza TRMS): L1 = 121 A, L2 = 120 A, L3 = 122 A.
+- Registro de una semana con analizador: en la tarde, el alimentador llega a 200 A por fase.
+- Aire ambiente junto al tablero: 32 °C.
+- Cámara ajustada con emisividad 0,95 y la temperatura reflejada del cuarto.
+- Temperaturas en los bornes de carga del interruptor:
+
+<Tabla titulo="Termograma de los bornes de carga">
+
+| Punto | L1 | L2 | L3 |
+|---|---|---|---|
+| Aislamiento del cable, a 2 cm del terminal | 38 °C | 60 °C | 38 °C |
+| Terminal de aluminio estañado, brillante | 35 °C | 36 °C | 35 °C |
+
+</Tabla>
+
+**Se pide**
+
+1. ¿Por qué los terminales brillantes marcan casi la temperatura del cuarto? ¿Qué superficie usas para evaluar?
+2. Calcula para L2 la diferencia de temperatura (ΔT) con las fases similares y la ΔT sobre el ambiente. Clasifícalas con los criterios de severidad de NETA. Si no coinciden, ¿cuál manda?
+3. ¿Puede venir el calor de una corriente mayor en L2?
+4. Estima la ΔT de L2 respecto de las otras fases en la hora pico de la tarde, suponiendo que el calentamiento crece con el cuadrado de la corriente. **Escribe esa ΔT en el campo, en °C.**
+5. ¿Qué acción recomiendas y en qué plazo? ¿Qué cambiarías en las próximas rondas?
+
+</Enunciado>
+<Solucion>
+
+**1. Emisividad.** La cámara no mide temperatura: mide radiación infrarroja y la convierte con la emisividad que le diste. Un metal brillante tiene una emisividad muy baja (del orden de 0,1): emite poco y refleja mucho del entorno. Con 0,95 ajustado, la cámara interpreta esa poca radiación como una superficie casi a temperatura ambiente. Por eso los tres terminales marcan 35–36 °C.
+
+El aislamiento del cable tiene emisividad alta y da una lectura confiable. Como el calor de una conexión defectuosa pasa al cable, el aislamiento junto al terminal es un buen indicador. La conexión misma está todavía más caliente.
+
+**2. Diferencias de temperatura y severidad.**
+
+$$
+\Delta T_{\text{fases}} = 60\,^\circ\text{C} - 38\,^\circ\text{C} = 22\,^\circ\text{C}
+\qquad
+\Delta T_{\text{ambiente}} = 60\,^\circ\text{C} - 32\,^\circ\text{C} = 28\,^\circ\text{C}
+$$
+
+<Revision id="ej-m2-020-r01" tipo="tabla" severidad="media" ref="ANSI/NETA MTS, Tabla 100.18" confianza="media" estado="pendiente" motivo="Rangos y acciones tomados de la tabla neta-termografia (sin verificar). Que mande el criterio más severo cuando los dos no coinciden es práctica prudente, no texto de la norma; confirmar.">
+
+- Entre componentes similares con carga similar, 22 °C cae en el rango <ValorTabla tabla="neta-termografia" fila="entre-componentes >15" columna="delta_t" />: «<ValorTabla tabla="neta-termografia" fila="entre-componentes >15" columna="accion" />».
+- Sobre el ambiente, 28 °C cae en el rango <ValorTabla tabla="neta-termografia" fila="sobre-ambiente 21–40" columna="delta_t" />: «<ValorTabla tabla="neta-termografia" fila="sobre-ambiente 21–40" columna="accion" />».
+
+Los dos criterios no coinciden. La comparación entre fases es la más sensible: elimina el efecto del ambiente y de la carga, porque las tres fases llevan la misma corriente en el mismo equipo. Con criterio prudente, manda la acción más severa: **reparar de inmediato**.
+
+</Revision>
+
+**3. ¿Más corriente en L2?** No. Las tres fases llevan 120–122 A. Con la misma corriente, más calor solo puede venir de más resistencia: una conexión floja, sucia u oxidada en el terminal de L2, o un contacto interno del interruptor en mal estado.
+
+**4. ΔT en la hora pico.** El calor de una resistencia crece con $I^2$. Al pasar de 120 A a 200 A:
+
+$$
+\Delta T_{\text{pico}} \approx \Delta T_{\text{fases}} \cdot \left(\frac{I_{\text{pico}}}{I_{\text{insp}}}\right)^2 = 22\,^\circ\text{C} \cdot \left(\frac{200\,\text{A}}{120\,\text{A}}\right)^2 = 22\,^\circ\text{C} \cdot 2{,}78 = 61{,}1\,^\circ\text{C}
+$$
+
+Es una estimación: la convección hace que el calentamiento suba algo menos que con $I^2$, pero la resistencia de una conexión floja también aumenta al calentarse. Con las fases sanas a unos $32 + 6 \cdot 2{,}78 = 48{,}7\,^\circ\text{C}$, el cable de L2 rondaría los 110 °C en la tarde: muy por encima de lo que soporta el aislamiento de un cable de baja tensión.
+
+**5. Acción y plazo.** Reparar hoy, en una parada corta:
+
+1. <Revision id="ej-m2-020-r04" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Remisión al trabajo sin tensión antes de intervenir el terminal; el procedimiento de bloqueo y etiquetado está en el Módulo 6.">Desenergiza, bloquea y verifica sin tensión el alimentador (procedimiento completo en el Módulo 6).</Revision>
+2. Revisa el terminal de L2: limpia, cambia el terminal si está dañado o si no está marcado para el material y el calibre del conductor (por ejemplo, la marca AL9CU indica que sirve para aluminio y para cobre), y aprieta al par que indique el fabricante. Si el calor viene del interior del interruptor, cámbialo.
+3. Con la carga de vuelta, repite el termograma para confirmar que la ΔT entre fases desapareció.
+
+Para las próximas rondas: inspecciona en las horas de más carga, anota la corriente de cada punto, evalúa sobre superficies de emisividad alta y compara siempre las tres fases. Si la ronda es frecuente, vale la pena instalar ventanas infrarrojas en la tapa del tablero.
+
+<Nota tipo="en-campo">
+
+<Revision id="ej-m2-020-r02" tipo="normativa" severidad="baja" ref="NFPA 70B" confianza="baja" estado="pendiente" motivo="Recomendación de inspeccionar con al menos 40 % de la carga nominal citada de memoria de guías de termografía (posiblemente NFPA 70B); confirmar fuente y valor.">
+
+Las guías de termografía recomiendan inspeccionar con al menos 40 % de la carga nominal. Aquí había $120/225 = 53{,}3\,\%$: la inspección era válida, pero en la tarde el defecto se ve mucho mejor.
+
+</Revision>
+
+</Nota>
+
+<Seguridad nivel="advertencia">
+
+<Revision id="ej-m2-020-r03" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Recordatorio del riesgo de arco al abrir tableros para termografía y de las ventanas infrarrojas; el EPP y las fronteras están en el Módulo 6 con sus propias marcas.">
+
+Abrir la tapa de un tablero energizado para tomar el termograma te expone a un arco eléctrico. Solo lo hace personal calificado, con el EPP que exija el análisis de riesgo de arco del equipo y con procedimiento. Las ventanas infrarrojas permiten inspeccionar sin abrir la tapa.
+
+</Revision>
+
+</Seguridad>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Evaluar sobre metal brillante** → la cámara lee el reflejo del entorno; usa el aislamiento, una superficie pintada o una cinta de emisividad conocida.
+- **Usar solo la ΔT sobre el ambiente** → aquí habría dado «monitorear», cuando la comparación entre fases pide reparar de inmediato.
+- **Inspeccionar con poca carga y no corregir** → una ΔT de 22 °C a las 9 de la mañana es de unos 61 °C en la tarde.
+- **Culpar al cable** → con corrientes iguales en las tres fases, el calor localizado junto al terminal es una conexión con alta resistencia.
+
+</ErroresComunes>
+
+**Norma.** <Norma ref="ANSI/NETA MTS, Tabla 100.18" /> NETA es una referencia internacional usada en la industria venezolana; no es una norma venezolana obligatoria.
+
+</Solucion>
+</Ejercicio>

@@ -1,0 +1,50 @@
+# Términos que usa M1-L09 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: fasor
+    termino: "fasor"
+    ingles: "phasor"
+    categoria: fundamentos
+    definicion: "Flecha que representa una magnitud senoidal: su largo es el valor eficaz y su ángulo, la fase. Permite sumar y restar tensiones y corrientes desfasadas."
+    sinonimos: ["fasores"]
+    relacionados: [angulo-de-fase, onda-senoidal, tension-de-linea]
+    leccion: M1-L09
+  - slug: carga-equilibrada
+    termino: "carga equilibrada"
+    ingles: "balanced load"
+    categoria: fundamentos
+    definicion: "Carga trifásica cuyas tres fases tienen la misma impedancia, de modo que toman corrientes iguales desfasadas 120°; con ella el neutro casi no lleva corriente."
+    sinonimos: ["cargas equilibradas", "carga balanceada"]
+    relacionados: [sistema-trifasico, conductor-neutro, desbalance-de-tension]
+    leccion: M1-L09
+  - slug: tension-nominal
+    termino: "tensión nominal"
+    ingles: "nominal voltage"
+    categoria: fundamentos
+    definicion: "Valor de tensión con que se designa un sistema o un equipo, como 120 V o 480Y/277 V. La tensión real se aparta algo de ese valor, dentro de los márgenes de la norma."
+    sinonimos: ["tensiones nominales"]
+    relacionados: [tension-normalizada, placa-de-datos]
+    leccion: M1-L09
+  - slug: toma-central
+    termino: "toma central"
+    ingles: "center tap"
+    categoria: maquinas
+    definicion: "Conexión en el punto medio de un devanado. En el secundario de un transformador de 120/240 V es el neutro: da 120 V a cada lado y 240 V entre los extremos."
+    sinonimos: ["derivación central"]
+    relacionados: [sistema-monofasico-trifilar, transformador-de-distribucion, devanado-secundario]
+    leccion: M1-L09
+  - slug: neutro-abierto
+    termino: "neutro abierto"
+    ingles: "open neutral"
+    categoria: instalaciones
+    definicion: "Falla en la que el conductor neutro se corta con las fases aún conectadas. Con la carga desequilibrada, unos equipos reciben menos tensión y otros más, y pueden quemarse."
+    sinonimos: ["neutro cortado", "neutro flotante"]
+    relacionados: [conductor-neutro, sistema-monofasico-trifilar, carga-equilibrada]
+    leccion: M1-L09
+  - slug: media-tension
+    termino: "media tensión"
+    ingles: "medium voltage"
+    categoria: instalaciones
+    definicion: "Nivel de tensión de las redes de distribución, por encima de 1 kV, como 13,8 kV o 34,5 kV; los transformadores de distribución la bajan a baja tensión."
+    relacionados: [transformador-de-distribucion, tension-normalizada, corpoelec]
+    leccion: M1-L09

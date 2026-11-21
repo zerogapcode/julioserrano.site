@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" font-family="JetBrains Mono, monospace">
+<title>Prueba de un cable trifásico: L del megóhmetro a L1, E a L2, L3 y tierra unidos, G a un anillo de guarda sobre el aislamiento de L1; en el extremo lejano las puntas quedan separadas y vigiladas</title>
+<!-- megóhmetro -->
+<rect x="12" y="40" width="110" height="180" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="67" y="58" font-size="12" text-anchor="middle" fill="var(--fg)">MEGÓHMETRO</text>
+<rect x="22" y="66" width="80" height="28" fill="none" stroke="var(--line-2)" stroke-width="2"/>
+<text x="62" y="86" font-size="14" text-anchor="middle" fill="var(--accent)">850 MΩ</text>
+<rect x="26" y="150" width="70" height="26" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="61" y="168" font-size="12" text-anchor="middle" fill="var(--fg)">PRUEBA</text>
+<g font-size="14" fill="var(--fg)" text-anchor="end">
+<text x="110" y="105">G</text>
+<text x="110" y="135">L</text>
+<text x="110" y="195">E</text>
+</g>
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<circle cx="122" cy="100" r="6"/>
+<circle cx="122" cy="130" r="6"/>
+<circle cx="122" cy="190" r="6"/>
+</g>
+<text x="175" y="24" font-size="12" text-anchor="middle" fill="var(--muted)">extremo de prueba</text>
+<!-- puntas del megóhmetro -->
+<polyline points="128,100 195,100 195,120" fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-dasharray="5 3"/>
+<line x1="128" y1="130" x2="160" y2="130" stroke="var(--accent)" stroke-width="2"/>
+<line x1="128" y1="190" x2="175" y2="190" stroke="var(--fg-2)" stroke-width="2"/>
+<!-- conductores, extremo de prueba -->
+<g stroke="var(--fg)" stroke-width="2" fill="none">
+<line x1="160" y1="130" x2="255" y2="130"/>
+<line x1="175" y1="155" x2="255" y2="155"/>
+<line x1="175" y1="180" x2="255" y2="180"/>
+<line x1="175" y1="205" x2="255" y2="205"/>
+<line x1="175" y1="155" x2="175" y2="222"/>
+<line x1="163" y1="222" x2="187" y2="222"/>
+<line x1="167" y1="227" x2="183" y2="227"/>
+<line x1="171" y1="232" x2="179" y2="232"/>
+</g>
+<g fill="var(--fg)">
+<circle cx="175" cy="155" r="3.5"/>
+<circle cx="175" cy="180" r="3.5"/>
+<circle cx="175" cy="190" r="3.5"/>
+<circle cx="175" cy="205" r="3.5"/>
+</g>
+<ellipse cx="195" cy="130" rx="4" ry="9" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="203" y="112" font-size="12" fill="var(--fg-2)">guarda</text>
+<!-- cable -->
+<rect x="215" y="118" width="130" height="99" rx="12" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<g font-size="12" text-anchor="middle" fill="var(--fg)">
+<text x="280" y="134">L1</text>
+<text x="280" y="159">L2</text>
+<text x="280" y="184">L3</text>
+<text x="280" y="209">tierra</text>
+</g>
+<g stroke="var(--fg)" stroke-width="2" fill="none">
+<line x1="305" y1="130" x2="345" y2="130"/>
+<line x1="305" y1="155" x2="345" y2="155"/>
+<line x1="305" y1="180" x2="345" y2="180"/>
+<line x1="305" y1="205" x2="345" y2="205"/>
+<!-- extremo lejano: puntas separadas -->
+<polyline points="345,130 384,106"/>
+<polyline points="345,155 390,143"/>
+<polyline points="345,180 390,192"/>
+<polyline points="345,205 384,229"/>
+<circle cx="387" cy="104" r="4"/>
+<circle cx="394" cy="142" r="4"/>
+<circle cx="394" cy="193" r="4"/>
+<circle cx="387" cy="231" r="4"/>
+</g>
+<polygon points="428,150 446,182 410,182" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="428" y="178" font-size="14" text-anchor="middle" fill="var(--accent)">!</text>
+<g font-size="12" text-anchor="middle" fill="var(--muted)">
+<text x="395" y="40">extremo lejano:</text>
+<text x="395" y="56">puntas separadas</text>
+<text x="395" y="72">y vigiladas</text>
+</g>
+<line x1="20" y1="248" x2="440" y2="248" stroke="var(--line-2)" stroke-width="1"/>
+<text x="230" y="270" font-size="13" text-anchor="middle" fill="var(--fg)">1.ª prueba: L1 contra L2 + L3 + tierra</text>
+<text x="230" y="291" font-size="12" text-anchor="middle" fill="var(--muted)">luego L2 contra el resto, y L3 contra el resto</text>
+</svg>

@@ -1,0 +1,49 @@
+# Términos que usa M3-L01 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: excepcion
+    termino: "excepción"
+    ingles: "exception"
+    categoria: normativa
+    definicion: "Texto que sigue a una regla del CEN y la modifica para un caso concreto; solo vale para esa regla y cuando se cumplen todas sus condiciones."
+    relacionados: [codigo-electrico-nacional, regla-obligatoria, regla-permisiva, nota-informativa]
+    leccion: M3-L01
+  - slug: regla-obligatoria
+    termino: "regla obligatoria"
+    ingles: "mandatory rule"
+    categoria: normativa
+    definicion: "Texto de una norma que exige o prohíbe una acción. En el CEN usa «debe», «no debe» o el futuro («será», «no excederá»)."
+    sinonimos: ["reglas obligatorias", "texto obligatorio"]
+    relacionados: [regla-permisiva, nota-informativa, excepcion]
+    leccion: M3-L01
+  - slug: regla-permisiva
+    termino: "regla permisiva"
+    ingles: "permissive rule"
+    categoria: normativa
+    definicion: "Texto de una norma que permite una opción o un método alternativo sin exigirlo. En el CEN usa «se permite» o «no se exige»."
+    sinonimos: ["reglas permisivas", "texto permisivo"]
+    relacionados: [regla-obligatoria, excepcion]
+    leccion: M3-L01
+  - slug: punto-de-entrega
+    termino: "punto de entrega"
+    ingles: "service point"
+    categoria: instalaciones
+    definicion: "Punto donde se unen las instalaciones de la empresa eléctrica y las del inmueble. Desde ahí hacia adentro rige el CEN."
+    sinonimos: ["punto de entrega del servicio"]
+    relacionados: [acometida, codigo-electrico-nacional, nvf-734]
+    leccion: M3-L01
+  - slug: carga-continua
+    termino: "carga continua"
+    ingles: "continuous load"
+    categoria: instalaciones
+    definicion: "Carga cuya corriente máxima se mantiene durante tres horas o más. El CEN pide dimensionar para ella con el 125 % de su corriente."
+    sinonimos: ["cargas continuas"]
+    relacionados: [circuito-ramal, ampacidad]
+    leccion: M3-L01
+  - slug: codelectra
+    termino: "CODELECTRA"
+    categoria: siglas
+    # Confirmar el nombre completo del comité antes de publicar la entrada.
+    definicion: "Comité venezolano que prepara las normas técnicas del sector eléctrico, como el CEN, para su publicación por FONDONORMA; también ofrece formación sobre ellas."
+    relacionados: [codigo-electrico-nacional, fondonorma]
+    leccion: M3-L01

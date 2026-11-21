@@ -51,6 +51,7 @@ verificarCalculos(id, verificar, { componente: 'Ejercicio', esperadoPorDefecto: 
 const TIPOS: Record<string, string> = {
   calculo: 'Cálculo', concepto: 'Concepto', diagnostico: 'Diagnóstico', esquema: 'Esquema',
   seleccion: 'Selección', procedimiento: 'Procedimiento', medicion: 'Medición', normativa: 'Normativa',
+  diseno: 'Diseño', escenario: 'Escenario', 'lectura-de-esquema': 'Lectura de esquema', 'consulta-normativa': 'Consulta normativa',
 };
 const tipoTxt = tipo ? (TIPOS[tipo] ?? tipo.charAt(0).toUpperCase() + tipo.slice(1)) : undefined;
 const decimales = respuesta?.decimales;

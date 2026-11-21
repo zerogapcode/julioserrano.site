@@ -1,6 +1,252 @@
 ---
 codigo: M1-L01
 titulo: "Carga, corriente, tensión y resistencia"
-estado: borrador
-actualizado: 2026-11-18
+descripcion: "Qué son la carga, la corriente, la tensión y la resistencia, en qué se miden, de qué depende la resistencia de un cable y qué distingue la CC de la CA."
+nivel: basico
+duracionMin: 30
+lecturaMin: 14
+objetivos:
+  - "Explicar qué son la carga, la corriente, la tensión y la resistencia, y nombrar sus unidades: C, A, V y Ω."
+  - "Calcular la carga que transporta una corriente en un tiempo dado con Q = I·t."
+  - "Distinguir el sentido convencional de la corriente del movimiento de los electrones."
+  - "Calcular la resistencia de un conductor con R = ρ·L/S y estimar cuánto sube con la temperatura."
+  - "Clasificar materiales en conductores, aislantes y semiconductores, y distinguir la corriente continua de la alterna."
+terminosClave:
+  - { slug: carga-electrica, definicion: "Propiedad de los protones (+) y de los electrones (−) por la que se atraen o se repelen; se mide en culombios (C)." }
+  - { slug: corriente-electrica, definicion: "Paso ordenado de carga por un conductor; 1 amperio (A) es 1 culombio que pasa cada segundo." }
+  - { slug: tension, definicion: "Diferencia de potencial entre dos puntos: la energía que entrega cada culombio al ir de uno a otro; se mide en voltios (V)." }
+  - { slug: resistencia-electrica, definicion: "Oposición de un material al paso de la corriente; se mide en ohmios (Ω) y depende del material, la longitud, la sección y la temperatura." }
+  - { slug: resistividad, definicion: "Resistencia propia de cada material, sin importar su forma (símbolo ρ): baja en el cobre y altísima en los aislantes." }
+prerrequisitos: []
+repasoDe: []
+herramientas:
+  - { tipo: calculadora, id: conversor-de-unidades }
+  - { tipo: calculadora, id: ley-de-ohm-y-potencia }
+practicas: []
+fichas: [F01]
+normas: ["SI (BIPM, 2019)", "IEC 60050-121", "IEC 60050-131", "IEC 60028", "CEN, Cap. 9, Tabla 8"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-19
 ---
+
+## ¿Por qué importa?
+
+En un edificio de Maracay, la bomba del tanque arranca con un zumbido y se para. El técnico mide 120 V en el tablero, pero bastante menos en la bomba, y el cable, largo y delgado, está tibio. Para explicarlo hacen falta cuatro magnitudes: la carga que se mueve, la corriente que circula, la tensión que la empuja y la resistencia que la frena. Con ellas empieza todo el curso.
+
+## Antes de empezar
+
+<Comprueba pregunta="Una linterna tiene pilas, un interruptor y una lámpara (bombillo). Si quitas una pila, la lámpara se apaga. ¿Por qué?">Porque el camino queda abierto. La corriente necesita un circuito cerrado que salga de un borne de la fuente, pase por la lámpara y regrese al otro borne. Lo verás en el primer bloque.</Comprueba>
+
+<Comprueba pregunta="¿Por qué un cable tiene el alma de cobre y la cubierta de plástico?">El cobre deja pasar la corriente con facilidad: es un conductor. El plástico casi no la deja pasar: es un aislante. El cobre guía la corriente y el plástico la mantiene dentro del cable y protege a quien lo toca.</Comprueba>
+
+## Carga eléctrica y corriente
+
+Toda la materia está hecha de átomos. En su núcleo hay protones, con carga positiva, y a su alrededor, electrones, con carga negativa. Las cargas iguales se repelen y las opuestas se atraen. La <Termino slug="carga-electrica">carga eléctrica</Termino> se mide en culombios (C): un culombio es la carga de unos 6,24 trillones de electrones ($6{,}24 \cdot 10^{18}$).
+
+En los metales, como el cobre y el aluminio, algunos electrones están sueltos: son electrones libres y pasan de un átomo a otro. Mientras nada los empuje, se mueven al azar. Cuando una fuente los empuja a todos en el mismo sentido, aparece la corriente eléctrica.
+
+La corriente es la carga que pasa por un punto del conductor en cada segundo. Se mide en amperios (A): 1 A es 1 culombio por segundo.
+
+<Formula nombre="Corriente eléctrica" variables={[{s:'I', d:'corriente', u:'A'}, {s:'Q', d:'carga que pasa por un punto', u:'C'}, {s:'t', d:'tiempo', u:'s'}]}>
+
+$$
+I = \frac{Q}{t}
+$$
+
+</Formula>
+
+Para que haya corriente hace falta un circuito cerrado: la carga sale por un borne de la fuente, recorre los conductores y el equipo que consume la energía (una lámpara, un motor) y regresa por el otro borne. Si abres el interruptor, la corriente se detiene en todo el circuito a la vez.
+
+Los electrones avanzan muy despacio, menos de un milímetro por segundo, pero la lámpara enciende al instante: el cable ya está lleno de electrones libres y todos empiezan a moverse casi a la vez.
+
+Los primeros investigadores supusieron que la corriente salía por el borne positivo (+) y volvía por el negativo (−). Después se supo que, en los metales, los electrones van al revés. La costumbre se mantuvo: el sentido convencional de la corriente va de + a − por fuera de la fuente, y así se dibuja en los esquemas y en este curso.
+
+<Figura src="./img/m1-l01-f01.svg" alt="Circuito cerrado con una batería de 12 V, un interruptor cerrado y una lámpara: la corriente convencional I sale por el borne + y regresa por el borne −; los electrones recorren el circuito en sentido contrario." pie="Sentido convencional de la corriente (I, de + a − por el circuito) y movimiento real de los electrones (de − a +)." />
+
+<Comprueba pregunta="Un cargador entrega 2 A a una batería durante 10 s. ¿Cuántos culombios pasan?">Q = I · t = 2 A · 10 s = 20 C. Cada segundo pasan 2 culombios por cualquier punto del circuito.</Comprueba>
+
+## Tensión: la diferencia de potencial
+
+Los electrones libres no se mueven solos en un sentido: algo tiene que empujarlos. Ese empuje es la tensión (voltaje), o diferencia de potencial. Una fuente, como una batería, separa cargas: deja electrones de más en un borne (−) y electrones de menos en el otro (+). Entre los dos bornes aparece una tensión que empuja la corriente por cualquier camino cerrado que los una.
+
+La tensión se mide en voltios (V) y dice cuánta energía entrega cada culombio al recorrer el circuito.
+
+<Formula nombre="Tensión" variables={[{s:'V', d:'tensión', u:'V'}, {s:'E', d:'energía que esa carga entrega al circuito', u:'J'}, {s:'Q', d:'carga eléctrica que recorre el circuito', u:'C'}]}>
+
+$$
+V = \frac{E}{Q}
+$$
+
+</Formula>
+
+Una batería de 12 V le da 12 julios a cada culombio que la atraviesa, y la lámpara los convierte en luz y calor.
+
+La tensión siempre está entre dos puntos. Cuando alguien dice «en este borne hay 120 V», quiere decir entre ese borne y otro punto de referencia, casi siempre el neutro. Por eso el voltímetro tiene dos puntas y se conecta entre los dos puntos; lo verás, con sus reglas de seguridad, en el módulo 2.
+
+La analogía del agua ayuda a empezar: la bomba es la fuente, la diferencia de presión es la tensión, el caudal es la corriente y un tubo estrecho, una resistencia. Pero tiene límites que conviene conocer.
+
+<Figura src="./img/m1-l01-f02.svg" alt="Analogía hidráulica: la bomba equivale a la fuente, la diferencia de presión a la tensión, el caudal a la corriente, el tubo estrecho a la resistencia y la rueda a la carga; un recuadro enumera cuatro límites de la analogía." pie="La analogía del agua y sus límites." />
+
+El límite más importante es el primero: un cable cortado no «derrama» electricidad, pero su punta sigue con la tensión de la fuente. Sin corriente puede haber tensión.
+
+<Comprueba pregunta="Un pájaro se posa con las dos patas en el mismo cable de una línea con tensión y no le pasa nada. ¿Por qué?">Entre sus dos patas casi no hay diferencia de potencial: las dos están sobre el mismo cable. Sin tensión entre ellas, no circula corriente por su cuerpo. Si tocara a la vez otro cable o un poste, sí la habría.</Comprueba>
+
+## Resistencia: material, longitud, sección y temperatura
+
+Todo material se opone en alguna medida al paso de la corriente. Esa oposición es la resistencia eléctrica, se mide en ohmios (Ω) y convierte parte de la energía en calor. En un cable conviene que sea mínima; en un calentador se aprovecha.
+
+La resistencia de un conductor depende del material, la longitud, la sección y la temperatura. Las tres primeras se juntan en una fórmula:
+
+<Formula nombre="Resistencia de un conductor" variables={[{s:'R', d:'resistencia', u:'Ω'}, {s:'\\rho', d:'resistividad del material', u:'Ω·mm²/m'}, {s:'L', d:'longitud del conductor', u:'m'}, {s:'S', d:'sección: área del corte transversal', u:'mm²'}]}>
+
+$$
+R = \rho \cdot \frac{L}{S}
+$$
+
+</Formula>
+
+Con el doble de longitud, la corriente recorre el doble de material: el doble de resistencia. Con el doble de sección, la corriente tiene un paso el doble de ancho: la mitad de resistencia. Por eso un recorrido largo pide un cable más grueso, como verás en el módulo 3.
+
+<Figura src="./img/m1-l01-f03.svg" alt="Conductor cilíndrico con su sección S en el extremo, su longitud L acotada y su material ρ: la resistencia se duplica con el doble de L, se reduce a la mitad con el doble de S y sube con la temperatura." pie="R = ρ · L / S: de qué depende la resistencia de un conductor." />
+
+La resistividad (ρ) es la resistencia propia de cada material. Según ella, los materiales forman tres familias:
+
+- **<Termino slug="conductor">Conductores</Termino>:** metales con muchos electrones libres. El cobre es el más usado; el aluminio, más liviano, se usa en líneas aéreas y acometidas.
+- **Aislantes:** casi sin electrones libres: PVC, caucho, porcelana, vidrio, aire seco. Su resistividad es miles de billones de veces la del cobre, pero ninguno es perfecto: con tensión suficiente, humedad o suciedad, conducen.
+- **Semiconductores:** entre los dos, como el silicio. Su conducción se controla; con ellos se fabrican diodos, transistores y la electrónica de los variadores.
+
+<Revision id="m1-l01-r01" tipo="tabla" severidad="media" ref="IEC 60028; tablas de física" confianza="alta" estado="pendiente" motivo="Resistividades y coeficientes de temperatura a 20 °C tomados de valores de referencia de física (cobre recocido patrón de IEC 60028; aluminio para conductores con 61 % IACS); confirmar las cifras y su redondeo.">
+
+<Tabla titulo="Resistividad de algunos conductores a 20 °C" fuente="Valores de referencia; el cobre, según el patrón de IEC 60028">
+
+| Material | ρ (Ω·mm²/m) | Uso |
+|---|---|---|
+| Plata | 0,0159 | contactos |
+| Cobre recocido | 0,0172 | cables y barras |
+| Aluminio | 0,0283 | líneas y acometidas |
+| Nicromo | 1,10 | calentadores y hornos |
+
+</Tabla>
+
+En los metales, la resistencia sube con la temperatura: los átomos vibran más y estorban a los electrones. El coeficiente de temperatura α es 0,00393 por °C en el cobre (0,393 % por grado) y 0,00403 por °C en el aluminio.
+
+</Revision>
+
+<Formula nombre="Resistencia a otra temperatura" variables={[{s:'R_T', d:'resistencia a la temperatura T', u:'Ω'}, {s:'R_{20}', d:'resistencia a 20 °C', u:'Ω'}, {s:'\\alpha', d:'coeficiente de temperatura del material', u:'1/°C'}, {s:'T', d:'temperatura del conductor', u:'°C'}]}>
+
+$$
+R_T = R_{20} \cdot \left[ 1 + \alpha \cdot (T - 20) \right]
+$$
+
+</Formula>
+
+A 75 °C, un cable de cobre tiene un 22 % más de resistencia que a 20 °C. Los semiconductores suelen hacer lo contrario: conducen mejor en caliente.
+
+<Comprueba pregunta="Un tramo de cable de cobre mide 0,5 Ω. ¿Cuánto medirá otro del mismo calibre pero del doble de largo? ¿Y uno de igual longitud con el doble de sección?">Con el doble de longitud, 1 Ω: R crece en proporción a L. Con el doble de sección, 0,25 Ω: R baja en la misma proporción en que crece S.</Comprueba>
+
+## Corriente continua y corriente alterna
+
+La corriente continua (CC) circula siempre en el mismo sentido, con una tensión que no cambia de signo. La entregan las pilas, las baterías, los paneles solares y las fuentes de 24 V de los PLC.
+
+La corriente alterna (CA) cambia de sentido muchas veces por segundo. Su tensión sigue una onda senoidal: sube a un máximo positivo, baja a cero, llega a un máximo negativo y vuelve. La entregan los generadores de las centrales y los grupos electrógenos. Es la que llega a los tomacorrientes y la que mueve casi todos los motores de una planta.
+
+<Figura src="./img/m1-l01-f04.svg" alt="Dos gráficos de tensión en el tiempo: la de una batería de 12 V es una línea recta que no cambia (CC); la de la red es una onda senoidal que pasa de positiva a negativa, con un ciclo cada 16,7 ms (CA de 60 Hz)." pie="La CC no cambia de sentido; la CA de 60 Hz completa 60 ciclos por segundo y cambia de sentido dos veces en cada uno." />
+
+La CA domina en la distribución porque un transformador sube o baja su tensión con facilidad: alta tensión para transportar la energía con poca corriente y pocas pérdidas, baja tensión para usarla. Lo estudiarás en M1-L06 y en el módulo 4.
+
+Las ideas de esta lección valen para las dos: carga, corriente, tensión y resistencia de un cable. La CA añade efectos nuevos, como la reactancia (M1-L07).
+
+<Comprueba pregunta="¿Qué entrega corriente continua: una batería de carro, un tomacorriente de la casa o un panel solar?">La batería y el panel solar entregan corriente continua. El tomacorriente entrega corriente alterna de 60 Hz. Para alimentar equipos de CA con la energía del panel o de la batería hace falta un inversor.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Resistencia del cable de una bomba a 40 m del tablero" verificar={[{expr:'2*40', esperado:80}, {expr:'0.0172*80/3.31', esperado:0.416}, {expr:'1+0.00393*(75-20)', esperado:1.216}, {expr:'0.416*1.216', esperado:0.506}, {expr:'0.0172*80/3.31*(1+0.00393*(75-20))', esperado:0.506}, {expr:'round((1.216-1)*100)', esperado:22}, {expr:'0.0172*1.216*1000/3.31', esperado:6.32}, {expr:'round((6.5/6.32-1)*100)', esperado:3}]}>
+  <Datos>Bomba monofásica de 120 V a 40 m del tablero · circuito de dos conductores de cobre 12 AWG · <Revision id="m1-l01-r02" tipo="tabla" severidad="media" ref="CEN, Cap. 9, Tabla 8" confianza="media" estado="pendiente" motivo="Sección del 12 AWG transcrita del NEC 2008 y cotejada con el CEN 2004; falta cotejarla con la Tabla 8 del CEN 2009.">sección del 12 AWG: <ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="area_mm2" /> mm², según la Tabla 8 del Capítulo 9 del Código Eléctrico Nacional (CEN, FONDONORMA 200:2009)</Revision> · cobre a 20 °C: ρ = 0,0172 Ω·mm²/m y α = 0,00393 /°C · temperatura de referencia del conductor con carga: 75 °C</Datos>
+  <Paso n="1" titulo="Calcula la longitud del camino">$L = 2 \cdot 40\ \text{m} = 80\ \text{m}$ <Porque>La corriente va a la bomba por un conductor y regresa por el otro: el circuito es cerrado y recorre los dos.</Porque></Paso>
+  <Paso n="2" titulo="Resistencia en frío, a 20 °C">$R_{20} = \rho \cdot \dfrac{L}{S} = 0{,}0172\ \dfrac{\Omega \cdot \text{mm}^2}{\text{m}} \cdot \dfrac{80\ \text{m}}{3{,}31\ \text{mm}^2} = 0{,}416\ \Omega$ <Porque>Con ρ en Ω·mm²/m, L en metros y S en mm², los mm² y los metros se cancelan y queda Ω.</Porque></Paso>
+  <Paso n="3" titulo="Corrige por temperatura">$R_{75} = 0{,}416\ \Omega \cdot \left[ 1 + 0{,}00393 \cdot (75 - 20) \right] = 0{,}416\ \Omega \cdot 1{,}216 = 0{,}506\ \Omega$ <Porque>Con carga, la corriente calienta el cobre y su resistencia sube. Se toma 75 °C porque es la temperatura a la que la Tabla 8 del CEN da la resistencia de los conductores.</Porque></Paso>
+  <Resultado>R ≈ 0,42 Ω con el cable frío y R ≈ 0,51 Ω a 75 °C: un 22 % más.</Resultado>
+  <Comprobacion>Por kilómetro de conductor a 75 °C, la fórmula da 0,0172 × 1,216 × 1000 / 3,31 ≈ 6,32 Ω/km. <Revision id="m1-l01-r03" tipo="tabla" severidad="media" ref="CEN, Cap. 9, Tabla 8" confianza="media" estado="pendiente" motivo="Resistencia en c.c. a 75 °C del 12 AWG de cobre cableado, transcrita del NEC 2008 y cotejada con el CEN 2004; falta cotejarla con el CEN 2009.">La Tabla 8 del CEN da <ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="cu_ohm_km" /> Ω/km para el 12 AWG de cobre de 7 hilos <Norma ref="CEN, Cap. 9, Tabla 8" />: un 3 % más, porque los hilos van trenzados y cada uno es algo más largo que el cable ✓.</Revision></Comprobacion>
+</EjemploResuelto>
+
+Medio ohmio parece poco, pero cuando la bomba arranca toma mucha corriente, y esa resistencia le roba tensión. En M1-L02 lo calcularás con la ley de Ohm.
+
+## Ahora tú
+
+<EjemploGuiado titulo="¿Cuántos metros quedan en el carrete?">
+  <Paso n="1" visible>En el almacén hay un carrete de cable de cobre 12 AWG, la misma sección del ejemplo, suelto y a 20 °C. Entre los dos extremos de uno de sus conductores, el óhmetro marca 1,04 Ω. Despeja la longitud de $R = \rho \cdot L / S$: $L = R \cdot S / \rho$.</Paso>
+  <Paso n="2" oculto respuesta="200" unidad="m" tolerancia="3">Calcula la longitud: $L = \dfrac{1{,}04\ \Omega \cdot 3{,}31\ \text{mm}^2}{0{,}0172\ \Omega \cdot \text{mm}^2/\text{m}}$.</Paso>
+  <Paso n="3" oculto pregunta="Si el carrete estuviera al sol, a 40 °C, ¿el óhmetro marcaría más o menos? ¿Qué error cometerías si no lo tomas en cuenta?">Marcaría más, unos 1,12 Ω, porque la resistencia del cobre sube con la temperatura: 1,04 Ω · (1 + 0,00393 · 20) ≈ 1,12 Ω. Con esa lectura y la ρ de 20 °C calcularías unos 216 m: un 8 % de cable que no existe.</Paso>
+</EjemploGuiado>
+
+<Nota tipo="en-campo">
+<Revision id="m1-l01-r04" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Práctica básica de medición: el óhmetro solo en conductores sin tensión; la medición segura se desarrolla en M2-L01 y M2-L02.">
+El óhmetro se usa solo en conductores y equipos sin tensión: aquí el carrete está suelto, sin conectar a nada.
+</Revision>
+Antes de medir resistencias pequeñas, junta las puntas y anota lo que marca el instrumento: es la resistencia de las puntas y hay que restarla. Aun así, el resultado es solo una estimación.
+</Nota>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m1-l01-r05" tipo="dato-local" severidad="media" confianza="alta" estado="pendiente" motivo="Tensiones y frecuencia del suministro en Venezuela; confirmar con la norma de tensiones normalizadas vigente y con CORPOELEC.">
+La red de CORPOELEC entrega corriente alterna de 60 Hz. En las viviendas llega a 120/240 V monofásico trifilar: 120 V entre fase y neutro para los tomacorrientes y 240 V entre fases para aires acondicionados y calentadores. En edificios, comercios y plantas se usan también 208Y/120 V y 480 V.
+</Revision>
+
+<Revision id="m1-l01-r06" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Prácticas locales (respaldo con baterías por los cortes) y regionalismos «planta eléctrica», «voltaje», «amperaje» y «corriente directa»; confirmar con el dueño.">
+La corriente continua está en todas partes: baterías de carros y de grupos electrógenos (plantas eléctricas), UPS de computadoras, inversores con baterías y paneles solares que muchas casas y comercios instalaron por los cortes, y mandos de 24 V en máquinas con PLC.
+
+En el taller oirás palabras coloquiales (voltaje, amperaje, corriente directa) en vez de tensión, corriente y corriente continua. Entiéndelas, pero en un informe o un plano usa los términos técnicos.
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Lo que daña es la corriente que atraviesa el cuerpo">
+<Revision id="m1-l01-r07" tipo="medico" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general del efecto de la corriente en el cuerpo, sin valores numéricos; los umbrales de IEC 60479-1 se tratan en M6-L01.">
+La tensión empuja, pero lo que hiere es la corriente que atraviesa el cuerpo: cuánta pasa, por dónde y durante cuánto tiempo. La piel mojada o sudada tiene mucha menos resistencia que la seca y, con la misma tensión, deja pasar más corriente. Por eso los 120 V de un tomacorriente pueden matar. Si tocas a la vez dos puntos con tensión entre ellos, como una fase y una tubería, tu cuerpo cierra el circuito.
+</Revision>
+
+- <Revision id="m1-l01-r08" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general; la verificación de ausencia de tensión y el bloqueo se desarrollan en el módulo 6.">Un cable cortado o un interruptor abierto pueden tener tensión aunque no circule corriente. Nunca supongas que algo está sin tensión: se comprueba, como verás en el módulo 6.</Revision>
+- Una batería de carro tiene solo 12 V, pero en cortocircuito da una corriente enorme: una llave entre sus bornes se pone al rojo.
+- Para practicar, usa pilas, una fuente de 24 V o el simulador; con tensión de red, solo con instructor. Medir con tensión es trabajo de personal calificado, con EPP y procedimiento.
+- Los efectos de la corriente en el cuerpo se estudian en la lección M6-L01.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Decir que la corriente «se gasta» en la lámpara** → la corriente que entra en la lámpara es la misma que sale; lo que se transforma en luz y calor es la energía.
+- **Creer que sin corriente no hay peligro** → un cable cortado o un interruptor abierto pueden tener toda la tensión de la fuente; la corriente aparece cuando algo, o alguien, cierra el circuito.
+- **Contar solo la ida al calcular la resistencia de un circuito** → la corriente va y vuelve: con dos conductores, la longitud es el doble de la distancia al equipo.
+- **Confundir la carga eléctrica con «la carga» de un circuito** → la primera son los culombios que se mueven; la segunda es el equipo que consume la energía, como una lámpara o un motor.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="conversor-de-unidades">Convierte a mm² los calibres 14 AWG y 10 AWG y divide la sección mayor entre la menor. Resultado esperado: el 10 AWG tiene unas 2,5 veces la sección del 14 AWG; con el mismo material y la misma longitud, su resistencia es unas 2,5 veces menor.</Herramienta>
+
+<Herramienta tipo="calculadora" id="ley-de-ohm-y-potencia">Elige corriente continua, escribe V = 12 V y R = 6 Ω y calcula. Luego cambia R a 12 Ω. Resultado esperado: la corriente baja de 2 A a 1 A. Con la misma tensión, el doble de resistencia deja pasar la mitad de la corriente; la fórmula la verás en M1-L02.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- La carga se mide en culombios (C); la corriente es la carga que pasa por segundo: $I = Q/t$, y 1 A = 1 C/s.
+- La corriente convencional va de + a − por fuera de la fuente; los electrones de un metal, al revés.
+- La tensión es la diferencia de potencial entre dos puntos (1 V = 1 J/C): empuja la corriente y existe aunque el circuito esté abierto.
+- $R = \rho \cdot L/S$: la resistencia depende del material, la longitud y la sección, y en el cobre sube un 0,393 % por grado.
+- Conductores, aislantes y semiconductores difieren en resistividad; la CC va en un solo sentido y la CA de la red completa 60 ciclos por segundo.
+</Resumen>
+
+<FichaDescarga id="f01-formulas-esenciales-de-electricidad" />
+
+## Normas y fuentes
+
+- Sistema Internacional de Unidades (SI), BIPM, 9.ª edición (2019): amperio, culombio, voltio y ohmio; la carga elemental, la del protón o la del electrón con signo contrario, vale exactamente 1,602 176 634 × 10⁻¹⁹ C.
+- IEC 60050-121 y IEC 60050-131, Vocabulario Electrotécnico Internacional: definiciones de carga, corriente, tensión, resistencia y resistividad. Referencia internacional.
+- IEC 60028: patrón internacional de resistencia del cobre recocido. Referencia internacional.
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009), Capítulo 9, Tabla 8: sección y resistencia en corriente continua de los conductores.
+- Calculadoras «Conversor de unidades» y «Ley de Ohm y potencia» del sitio.

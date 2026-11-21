@@ -1,7 +1,787 @@
 ---
 modulo: seguridad
 serie: B
-titulo: "Serie B — Higiene y seguridad"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Serie B — Higiene y seguridad: nivel intermedio"
+descripcion: "Ocho ejercicios intermedios: capacitores y baterías, varias fuentes, bloqueo grupal, EPP por energía incidente, líneas aéreas, enfermedad ocupacional y emergencias."
+estado: generado
+actualizado: 2026-11-19
 ---
+
+Ocho ejercicios de dificultad 2. Aquí ya no basta con reconocer un peligro: tienes que encontrar las fuentes de energía que no se ven a primera vista, organizar un bloqueo entre varias personas, escoger el EPP con los números de una etiqueta y decidir qué hacer cuando la tensión es de la distribuidora. Donde haya un campo, escribe tu resultado (acepta coma o punto decimal) y después compara con la solución paso a paso.
+
+<Seguridad nivel="peligro" titulo="Estos ejercicios no te habilitan">
+
+<Revision id="ej-m6-b-r01" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Advertencia general de la serie. Los procedimientos completos (trabajo sin tensión, bloqueo y etiquetado, EPP, fronteras y rescate) están en las lecciones M6-L03 a M6-L06 y M6-L09, con sus propias marcas de severidad alta.">
+
+Estos casos sirven para entrenar el criterio, no para reemplazar un procedimiento. En la planta manda el procedimiento escrito de la empresa. El trabajo con tensión es una excepción: solo personal calificado, con permiso de trabajo, EPP y supervisión.
+
+</Revision>
+
+</Seguridad>
+
+### Identificación de peligros
+
+<Ejercicio id="EJ-M6-009" dificultad={2} tipo="calculo" respuesta={{valor:78.3, unidad:'s', tolerancia:{rel:0.02}}} verificar={{expr:'0.00045/(1/150000+1/120000)*ln(480*sqrt(2)/50)'}}>
+<Enunciado>
+
+En una planta de alimentos de Maracay (Aragua), el tablero principal de 480 V tiene un banco fijo de capacitores para corregir el factor de potencia. Un contactor del banco está dañado, y Andrés, el electricista de turno, tiene este plan: «Abro el interruptor del banco, cuento un minuto, abro el gabinete y cambio el contactor».
+
+Hace un mes, otro técnico cambió el resistor de descarga quemado de una de las unidades por uno que tenía guardado en la gaveta.
+
+**Datos**
+
+- Sistema: 480 V, 60 Hz, trifásico.
+- Banco: tres unidades monofásicas conectadas en triángulo; cada una queda entre dos fases.
+- Placa de cada unidad: 300 µF, 480 V.
+- Resistor de descarga original de cada unidad: 60 kΩ, conectado en paralelo con sus bornes.
+- Resistor que se instaló en una de las unidades, la que está entre L1 y L2: 150 kΩ.
+- Peor caso: el interruptor abre justo cuando la tensión entre L1 y L2 pasa por su valor de pico.
+
+**Se pide**
+
+1. La tensión inicial de la unidad entre L1 y L2 en el peor caso, la energía que guarda y la de todo el banco.
+2. El tiempo que tarda la unidad con el resistor de 150 kΩ, dentro del banco, en bajar a 50 V. Escribe este resultado en el campo, en segundos.
+3. El mismo tiempo con el resistor original, y la resistencia máxima de descarga por unidad que cumple el límite del Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): 50 V o menos en 1 minuto.
+4. ¿Es seguro el plan de Andrés? ¿Qué debe hacer en lugar de contar el tiempo?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Tensión inicial y energía.** Cada unidad está entre dos fases: ve 480 V eficaces. En el peor caso, la unidad entre L1 y L2 queda cargada al valor de pico:
+
+$$
+V_0 = \sqrt{2}\cdot 480\ \text{V} = 678{,}8\ \text{V}
+$$
+
+La energía que guarda esa unidad en ese instante es
+
+$$
+E = \tfrac{1}{2}\,C\,V_0^2 = \tfrac{1}{2}\cdot 300\times10^{-6}\ \text{F}\cdot(678{,}8\ \text{V})^2 = 69{,}1\ \text{J}
+$$
+
+Las tres unidades no quedan en su pico a la vez. En el triángulo, las tres tensiones entre fases suman cero: cuando una unidad está en el pico, las otras dos están a la mitad, 339,4 V, con 17,3 J cada una. En total, el banco guarda unos 104 J, 1,5 veces la energía de una unidad.
+
+Como referencia, cada unidad es de unos 26 kVAR: $480^2\cdot 2\pi\cdot 60\cdot 300\times10^{-6} \approx 26\,060\ \text{VAR}$.
+
+**Paso 2. Descarga con el resistor de 150 kΩ.** Al abrir el interruptor, el banco queda separado de la red, pero las tres unidades siguen unidas entre sí: el triángulo se cierra en los bornes del banco. Por eso la unidad entre L1 y L2 no se descarga sola. Entre L1 y L2 hay dos caminos: esa unidad con su resistor de 150 kΩ, y las otras dos unidades en serie (de L2 a L3 y de L3 a L1).
+
+Esas dos unidades son iguales y arrancan con la misma tensión, 339,4 V cada una, así que se reparten la tensión por mitades durante toda la descarga. En serie se comportan como una sola unidad de 150 µF (la mitad de la capacidad) con un resistor de 120 kΩ (la suma de las resistencias), cargada a 678,8 V. Todo el conjunto se descarga entonces como un solo circuito RC:
+
+$$
+C_{\text{eq}} = 300\ \mu\text{F} + 150\ \mu\text{F} = 450\ \mu\text{F}
+\qquad
+R_{\text{eq}} = \frac{150\ \text{k}\Omega\cdot 120\ \text{k}\Omega}{150\ \text{k}\Omega + 120\ \text{k}\Omega} = 66{,}7\ \text{k}\Omega
+$$
+
+La constante de tiempo es $\tau = R_{\text{eq}}\,C_{\text{eq}} = 66{,}7\ \text{k}\Omega\cdot 450\ \mu\text{F} = 30\ \text{s}$. La tensión cae de forma exponencial, $V(t) = V_0\,e^{-t/\tau}$, y despejando el tiempo:
+
+$$
+t = \tau\,\ln\frac{V_0}{V}
+$$
+
+donde $\tau$ es la constante de tiempo (s), igual a $R\,C$ en un circuito RC simple; $V_0$ es la tensión inicial (V) y $V$ la tensión a la que quieres llegar (V). Entonces:
+
+$$
+t = 30\ \text{s}\cdot\ln\frac{678{,}8\ \text{V}}{50\ \text{V}} = 30\ \text{s}\cdot 2{,}6083 = 78{,}25\ \text{s} \approx 78{,}3\ \text{s}
+$$
+
+Más de un minuto y cuarto. Cuando Andrés termine de contar su minuto, esa unidad todavía tendrá $678{,}8\ \text{V}\cdot e^{-60/30} \approx 92\ \text{V}$.
+
+Si sacas esa unidad del banco, se descarga sola por su resistor: $\tau = 150\ \text{k}\Omega\cdot 300\ \mu\text{F} = 45\ \text{s}$, y tarda unos 117 s en bajar a 50 V. Dentro del triángulo, las otras dos unidades la ayudan, pero no lo suficiente.
+
+**Paso 3. Resistor original y resistencia máxima.** Con 60 kΩ en las tres unidades, el camino de las otras dos tiene la misma constante de tiempo que la unidad, y el triángulo no cambia el resultado: $\tau = R\,C = 60\ \text{k}\Omega\cdot 300\ \mu\text{F} = 18$ s y $t = 18\ \text{s}\cdot 2{,}608 = 46{,}9$ s. Ese resistor sí cumplía.
+
+<Revision id="ej-m6-009-r01" tipo="normativa" severidad="alta" ref="CEN, Sección 460.6(A)" confianza="media" estado="pendiente" motivo="Requisito tomado del NEC 2008, 460.6(A) (tensión residual de 50 V nominales o menos dentro de 1 minuto, capacitores de 600 V o menos), base del CEN 2009; confirmar redacción y numeración en el CEN impreso. Si cambia, recalcula 76,7 kΩ y la conclusión de este paso.">
+
+El CEN, Sección 460.6(A), exige que la tensión residual de un capacitor baje a 50 V nominales o menos dentro de 1 minuto después de desconectarlo de la fuente.
+
+</Revision>
+
+Para cumplirlo, la constante de tiempo no puede pasar de $60\ \text{s}/2{,}608 = 23{,}0\ \text{s}$. Con $C = 300\ \mu\text{F}$:
+
+$$
+R_{\text{máx}} = \frac{60\ \text{s}}{300\times10^{-6}\ \text{F}\cdot 2{,}608} = 76{,}7\ \text{k}\Omega
+$$
+
+Ese es el máximo para el resistor de cada unidad: con las tres unidades iguales, $\tau = R\,C$, y una unidad sola, fuera del banco, también cumple. El resistor de 150 kΩ casi duplica ese máximo: la unidad quedó fuera de norma. Hay que reponer un resistor del valor y la potencia que indica el fabricante.
+
+**Paso 4. El plan de Andrés no es seguro.** Hay dos razones. Con el resistor cambiado, al minuto quedan unos 92 V. Y aunque todos los resistores estuvieran bien, uno puede abrirse sin que nadie lo note: contar el tiempo no prueba que no haya tensión.
+
+<Revision id="ej-m6-009-r02" tipo="seguridad" severidad="alta" ref="M6-L03" confianza="media" estado="pendiente" motivo="Trabajo sin tensión con energía almacenada en capacitores (espera, verificación con instrumento de CC, puesta a tierra con pértiga de descarga, absorción dieléctrica). Debe coincidir con las cinco reglas de M6-L03 y con las instrucciones del fabricante del banco.">
+
+Lo correcto es aplicar las cinco reglas de oro, teniendo en cuenta la energía almacenada:
+
+<Pasos>
+
+1. **Desconectar:** abrir el interruptor del banco.
+2. **Prevenir la reconexión:** bloquearlo y etiquetarlo.
+3. **Verificar la ausencia de tensión:** esperar por lo menos el tiempo de descarga que indica el fabricante y medir con un detector o un multímetro que mida tensión continua, probado antes y después (vivo–muerto–vivo), entre los bornes de cada unidad y contra tierra. La carga que queda en un capacitor es de CC: un detector sin contacto no la detecta.
+4. **Poner a tierra y en cortocircuito:** unir los bornes entre sí y a tierra con una pértiga de descarga o un equipo de puesta a tierra temporal, y dejarlo puesto mientras se trabaja.
+5. **Señalizar** la zona de trabajo.
+
+</Pasos>
+
+El cortocircuito se deja puesto porque un capacitor puede recuperar parte de su tensión después de descargado (absorción dieléctrica).
+
+</Revision>
+
+<Nota tipo="dato">
+
+<Revision id="ej-m6-009-r03" tipo="normativa" severidad="media" ref="IEC 60831-1" confianza="media" estado="pendiente" motivo="Criterio de descarga de la IEC 60831-1 (75 V o menos en 3 minutos) tomado de fuentes secundarias; cotejar con la edición vigente.">
+
+Muchos capacitores de fabricación europea siguen la IEC 60831-1, que pide bajar a 75 V en 3 minutos. Ese criterio es más lento que el del CEN: antes de instalar o reponer una unidad, revisa con qué norma se fabricó y cuánto tarda su descarga.
+
+</Revision>
+
+</Nota>
+
+**Resultado:** la unidad entre L1 y L2 puede quedar a 678,8 V con 69,1 J, y el banco entero guarda unos 104 J. Dentro del banco, con el resistor de 150 kΩ, esa unidad tarda **78,3 s** en bajar a 50 V (con el original, 46,9 s). El máximo que cumple el CEN es 76,7 kΩ por unidad. El plan de Andrés no es seguro: se verifica y se pone a tierra, no se cuenta el tiempo.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Usar 480 V como tensión inicial** → el capacitor puede quedar cargado al pico: √2 · 480 V = 678,8 V.
+- **Confundir la constante de tiempo con el tiempo de descarga** → en una constante de tiempo la tensión solo baja al 37 %; para llegar a 50 V hacen falta 2,6 constantes.
+- **Calcular la unidad de 150 kΩ como si estuviera sola** → en el triángulo, las otras dos unidades forman un camino de descarga en paralelo, y la constante de tiempo es 30 s, no 45 s. Los 117 s son el tiempo de esa unidad fuera del banco.
+- **Medir con un detector sin contacto** → la carga del capacitor es de CC; usa un instrumento que mida tensión continua.
+- **Creer que abrir el interruptor deja el banco sin tensión** → el banco guarda su energía; solo la verificación y la puesta a tierra lo dejan seguro.
+- **Cambiar un resistor de descarga «por uno parecido»** → con más resistencia, la descarga es más lenta; usa el valor y la potencia del fabricante.
+
+</ErroresComunes>
+
+**Norma:** CEN, Sección 460.6(A) (descarga de capacitores). Referencia internacional: IEC 60831-1.
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M6-010" dificultad={2} tipo="diagnostico" respuesta={{valor:432, unidad:'V', tolerancia:{rel:0.01}}} verificar={{expr:'32*13.5'}}>
+<Enunciado>
+
+En un supermercado de Puerto Ordaz (Bolívar) hay que cambiar un interruptor dañado en el tablero general TG, de 208Y/120 V. El electricista abrió el interruptor principal de la acometida, -Q0, y vio en el medidor de panel del TG que la tensión de las barras cayó a cero. Unos diez segundos después, el tablero volvió a tener tensión. Por suerte, todavía no había quitado la tapa.
+
+**Datos**
+
+<Tabla titulo="Cómo se alimenta el tablero general TG">
+
+| Equipo | Cómo está conectado |
+|---|---|
+| Acometida | Transformador de la distribuidora de 13,8 kV a 208Y/120 V → -Q0 → entrada «normal» del interruptor de transferencia automática (ITA) |
+| Grupo electrógeno (planta eléctrica) de 150 kVA | Interruptor -QG en la planta → entrada «emergencia» del ITA. El control de la planta está en «AUTO» |
+| ITA | Su salida alimenta las barras del TG |
+| UPS de 30 kVA | Se alimenta de un circuito del TG; su salida alimenta el tablero regulado TR de las cajas registradoras |
+| Banco de baterías del UPS | 32 baterías de 12 V en serie, en un gabinete con un interruptor de CC, -QB. Tensión de flotación: 13,5 V por batería, según el fabricante |
+
+</Tabla>
+
+**Se pide**
+
+1. ¿Por qué volvió la tensión al TG?
+2. Las fuentes que pueden energizar las barras del TG, el tablero TR y el gabinete de baterías, y dónde se aísla cada una.
+3. La tensión entre los extremos del banco de baterías cuando el UPS lo mantiene en flotación. Escribe este resultado en el campo.
+4. ¿Qué cambia si después hay que trabajar dentro del gabinete de baterías?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Diagnóstico.** El ITA vigila la tensión de la acometida. Al abrir -Q0, «vio» un corte de la distribuidora: mandó arrancar la planta y, cuando la planta estuvo lista, pasó las barras del TG a la entrada de emergencia. Hizo lo que debe hacer en un apagón. La falla fue del procedimiento: se aisló una sola fuente de un tablero que tiene dos.
+
+**Paso 2. Fuentes y puntos de aislamiento.**
+
+<Revision id="ej-m6-010-r01" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), 120.6" confianza="media" estado="pendiente" motivo="Puntos de aislamiento de un sistema con transferencia automática y UPS, resumidos de la práctica de bloqueo (identificar todas las fuentes, NFPA 70E 2024, 120.6; cotejar con la 2027) y de los manuales habituales de plantas y UPS. Debe coincidir con M6-L03 y M6-L04.">
+
+<Tabla titulo="Fuentes y puntos de aislamiento">
+
+| Dónde vas a trabajar | Fuentes que lo pueden energizar | Cómo se aísla |
+|---|---|---|
+| Barras del TG | Acometida y planta, las dos a través del ITA | Abrir y bloquear -Q0; pasar el control de la planta a «OFF», abrir y bloquear -QG y, si el fabricante lo indica, desconectar la batería de arranque de la planta |
+| Tablero TR | El TG (acometida o planta) a través del UPS, por su rectificador o por su derivación (bypass), y las baterías del UPS, que lo siguen alimentando aunque el TG esté sin tensión | Apagar el UPS según su manual; abrir y bloquear el circuito del TG que lo alimenta y la salida del UPS, y abrir -QB |
+| Gabinete de baterías | Las propias baterías, que no se pueden «apagar» | -QB solo separa el banco del UPS: el banco sigue cargado (pasos 3 y 4) |
+
+</Tabla>
+
+Después de aislar, se verifica la ausencia de tensión en las barras del TG con un detector probado antes y después (vivo–muerto–vivo), entre fases y de cada fase al neutro y a tierra.
+
+</Revision>
+
+Fíjate en el TR: con el TG sin tensión, las cajas registradoras siguen funcionando con las baterías. Quien trabaje en el TR creyendo que «se fue la luz en todo el local» puede recibir un choque.
+
+<Revision id="ej-m6-010-r02" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="La protección contra retroalimentación a la entrada depende del modelo de UPS y de su instalación; confirmar con el manual del fabricante.">Un UPS bien instalado no devuelve energía a su entrada, pero no lo des por hecho: la medición es la que confirma que el TG quedó sin tensión.</Revision>
+
+**Paso 3. Tensión del banco en flotación.** En serie, las tensiones se suman:
+
+$$
+V = 32 \cdot 13{,}5\ \text{V} = 432\ \text{V}\ \text{CC}
+$$
+
+La tensión nominal es $32 \cdot 12\ \text{V} = 384\ \text{V}$; en flotación el cargador la mantiene algo más alta.
+
+**Paso 4. Trabajo dentro del gabinete.**
+
+<Revision id="ej-m6-010-r03" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), Artículo 320" confianza="media" estado="pendiente" motivo="Medidas para trabajar en bancos de baterías (división del banco, herramientas aisladas, guantes para CC, ventilación) resumidas de NFPA 70E 2024, Art. 320 (cotejar con la 2027) y de los manuales habituales de UPS. La división del banco depende del fabricante.">
+
+- Abrir -QB no descarga las baterías: entre los extremos del banco siguen unos 400 V de CC, y un banco puede dar una corriente de cortocircuito muy alta. Una herramienta que puentee dos bornes produce un arco.
+- Como el banco no se puede dejar sin tensión, es un trabajo en tensión: solo personal calificado, con permiso de trabajo, procedimiento escrito y EPP.
+- Antes de cambiar baterías, el banco se divide en tramos de menor tensión retirando los puentes entre estantes, en el orden que indica el manual del fabricante.
+- Se trabaja con herramientas aisladas y con guantes aislantes cuya tensión máxima de uso en CC supere la del banco (lo verás en el ejercicio EJ-M6-013).
+- Las baterías desprenden hidrógeno: la ventilación de la sala debe funcionar y no puede haber chispas ni llamas.
+
+</Revision>
+
+**Resultado:** el ITA arrancó la planta y transfirió el TG porque solo se abrió la acometida. El TG tiene dos fuentes (acometida y planta), y el TR se alimenta a través del UPS, desde el TG o desde las baterías. El banco de baterías tiene **432 V** de CC en flotación y, con -QB abierto, sigue con unos 400 V de CC.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Aislar solo la acometida** → un tablero con transferencia tiene, como mínimo, dos fuentes.
+- **Dejar la planta en «AUTO»** → arranca en cuanto detecta el «apagón» que tú mismo provocaste.
+- **Creer que sin red no hay tensión aguas abajo del UPS** → el UPS existe justamente para mantenerla.
+- **Pensar que el interruptor de CC descarga las baterías** → solo las separa; la energía sigue en el banco.
+- **Fiarse del medidor de panel** → no reemplaza la verificación con un detector probado antes y después.
+- **Escribir 13,5 V o 12 V en el campo** → en serie se suman: 32 · 13,5 V = 432 V.
+
+</ErroresComunes>
+
+**Norma:** NFPA 70E (edición 2024), 120.6 (identificar todas las fuentes antes de establecer la condición de trabajo eléctricamente seguro) y Artículo 320 (baterías): referencias internacionales usadas en la industria venezolana.
+
+</Solucion>
+</Ejercicio>
+
+### Bloqueo y etiquetado
+
+<Ejercicio id="EJ-M6-011" dificultad={2} tipo="lectura-de-esquema">
+<Enunciado>
+
+En una planta de harina de maíz de Acarigua (Portuguesa) hay que cambiar los cangilones gastados del elevador E-3, que sube el grano a un silo. Trabajarán dos mecánicos, Carlos y Javier, y un electricista, Omar, que además revisará el acople del motor. Yelitza, la supervisora de mantenimiento, es la responsable del bloqueo grupal. El trabajo empieza a las 2:00 p. m. y seguirá en el turno de la noche.
+
+Este es el esquema del arrancador del E-3:
+
+```esquema titulo="Elevador E-3: mando alimentado desde el tablero TS-1 y circuito de potencia" id="ej-m6-011-f01"
+alimentacion: 120 V CA desde TS-1 circuito 12, F3
+F3 = fusible
+F2 = rele-termico
+S0 = pulsador-emergencia "Emergencia"
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Elevador E-3"
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: S0[11-12] F2[95-96] S1[11-12] ( S2[13-14] | K1[13-14] ) K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+potencia: directo Q1 K1 F2 M1
+```
+
+**Datos**
+
+- -Q1: interruptor del cubículo del E-3 en el centro de control de motores CCM-1, a 480 V. Su manija admite candado.
+- El mando a 120 V CA **no** sale de un transformador del cubículo: llega del tablero de servicios TS-1, circuito 12, que está en otra pared de la sala.
+- La rama de subida del elevador puede quedar cargada de grano. La polea de cabeza tiene un antirretorno y una traba mecánica para inmovilizarla, que admite candado.
+- Una compuerta neumática deja caer el grano al pie del elevador. Su aire llega por una válvula manual que admite candado y tiene purga.
+- La planta usa una caja de bloqueo grupal.
+
+**Se pide**
+
+1. Los puntos de aislamiento y de bloqueo del E-3, y la energía que controla cada uno. ¿Por qué no basta abrir -Q1?
+2. Ordena los pasos del bloqueo grupal:
+   - **A.** Vaciar el elevador haciéndolo trabajar sin grano y detenerlo con -S1.
+   - **B.** Leer el procedimiento escrito del E-3, confirmar el inventario de energías y avisar al operador y a los demás afectados.
+   - **C.** Abrir -Q1 y el circuito 12 del TS-1, cerrar la válvula de aire y poner un candado del equipo y una etiqueta «PELIGRO – NO OPERAR» en cada punto de aislamiento.
+   - **D.** Purgar el aire de la compuerta, colocar la traba mecánica en la polea de cabeza y asegurarla con un candado del equipo y una etiqueta.
+   - **E.** Verificar delante de los tres trabajadores: intento de arranque con -S2, prueba de ausencia de tensión en los bornes de salida de -Q1 y en el mando, y mandos de vuelta a reposo.
+   - **F.** Meter las llaves de los candados del equipo en la caja de bloqueo grupal; Yelitza y cada trabajador ponen su candado personal en la caja.
+3. A las 6:00 p. m. llegan Luis y Ernesto, del turno de la noche, a seguir el trabajo. ¿Cómo se entrega el bloqueo?
+4. Al terminar, el candado de Carlos sigue en la caja y Carlos ya se fue a su casa. El jefe de turno quiere cortarlo con una segueta. ¿Qué dice el procedimiento?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Puntos de aislamiento y de bloqueo.** Lee primero de dónde sale cada energía. En el esquema, la barra del mando se alimenta «desde TS-1 circuito 12» a través de -F3: -Q1 no está en ese camino.
+
+<Revision id="ej-m6-011-r01" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), Artículo 120; OSHA 29 CFR 1910.147" confianza="media" estado="pendiente" motivo="Inventario de energías y puntos de aislamiento de un elevador de cangilones, resumidos de la práctica de bloqueo (OSHA 1910.147 y NFPA 70E 2024, Art. 120; cotejar con la 2027). Debe coincidir con M6-L04 y la ficha F13.">
+
+<Tabla titulo="Inventario de energías del elevador E-3">
+
+| Punto de aislamiento o bloqueo | Energía que controla |
+|---|---|
+| -Q1, en el CCM-1 | Eléctrica de potencia, 480 V: motor -M1, contactos principales de -K1 y relé térmico -F2 |
+| Circuito 12 del TS-1 | Eléctrica de mando, 120 V: la vía 1 de -S0 a la bobina de -K1, las lámparas -H1 y -H2 y la estación de pulsadores |
+| Válvula manual de aire, con purga | Neumática: la compuerta podría abrirse y dejar caer grano sobre quien trabaja en el pie del elevador |
+| Traba mecánica de la polea de cabeza (bloqueo mecánico, con candado) | Gravitatoria: el grano de la rama de subida puede hacer girar el elevador hacia atrás |
+
+</Tabla>
+
+</Revision>
+
+Con -Q1 abierto, el motor no recibe potencia, pero todo el mando sigue a 120 V: los bornes del cubículo, la estación de pulsadores y las lámparas. Omar puede recibir un choque al revisar el cubículo. Tampoco sirve presionar -S0: solo abre la vía 1, y las vías 2 y 3 siguen con tensión.
+
+**Paso 2. Orden: B → A → C → D → E → F.**
+
+<Revision id="ej-m6-011-r02" tipo="seguridad" severidad="alta" ref="OSHA 29 CFR 1910.147(d) y (f)(3); NFPA 70E (2024), Artículo 120" confianza="media" estado="pendiente" motivo="Secuencia de bloqueo grupal resumida de OSHA 1910.147(d) y (f)(3) y de NFPA 70E 2024, Art. 120 (cotejar con la 2027). Debe coincidir con la secuencia de 8 pasos de M6-L04, con la ficha F13 y con la práctica P19.">
+
+<Pasos>
+
+1. **B. Preparar y avisar.** Sin el inventario no sabes qué bloquear; sin aviso, alguien puede intentar arrancar el elevador.
+2. **A. Detener con el mando normal.** Vaciar primero reduce la energía gravitatoria; -S1 detiene el motor para que -Q1 se abra sin carga.
+3. **C. Aislar, bloquear y etiquetar.** Un candado del equipo y una etiqueta en cada uno de los tres puntos de aislamiento: -Q1, el circuito 12 del TS-1 y la válvula de aire.
+4. **D. Controlar la energía almacenada.** El aire purgado y la polea trabada ya no pueden mover nada. La traba también lleva un candado del equipo y una etiqueta: así nadie la quita mientras la caja esté cerrada.
+5. **E. Verificar.** El intento de arranque confirma que bloqueaste el equipo correcto; la medición, con un detector probado antes y después (vivo–muerto–vivo), confirma la ausencia de tensión en la potencia y en el mando. Los trabajadores la presencian. La verificación va antes de cerrar la caja: si algo falla, se corrige sin que todos tengan que quitar sus candados personales. Mientras tanto, los candados del equipo ya protegen a quien mide.
+6. **F. Candados personales.** Las llaves del equipo quedan en la caja, y la caja no se abre mientras quede un solo candado personal. Cada persona pone el suyo y se queda con su llave.
+
+</Pasos>
+
+</Revision>
+
+**Paso 3. Cambio de turno.** <Revision id="ej-m6-011-r03" tipo="seguridad" severidad="alta" ref="OSHA 29 CFR 1910.147(f)(4)" confianza="media" estado="pendiente" motivo="Continuidad del bloqueo en el cambio de turno resumida de OSHA 1910.147(f)(4). Debe coincidir con M6-L04.">Los candados del equipo no se tocan. Luis, Ernesto y el supervisor de la noche ponen sus candados personales en la caja **antes** de que Carlos, Javier, Omar y Yelitza quiten los suyos. Así, la caja nunca queda sin el candado de alguien responsable. Yelitza entrega el trabajo en persona: estado del trabajo, puntos bloqueados y resultado de la verificación.</Revision>
+
+**Paso 4. El candado de un ausente.** <Revision id="ej-m6-011-r04" tipo="seguridad" severidad="alta" ref="OSHA 29 CFR 1910.147(e)(3)" confianza="media" estado="pendiente" motivo="Retiro del candado de un trabajador ausente resumido de OSHA 1910.147(e)(3); el procedimiento concreto lo fija cada empresa. Debe coincidir con M6-L04.">No se corta a la primera. Solo se retira con el procedimiento escrito y la autorización del responsable: se confirma que Carlos no está en la planta, se hace todo lo posible por localizarlo y se deja constancia. Carlos debe saber que le retiraron el candado antes de volver a su puesto.</Revision> Antes de reenergizar, se revisa que no queden herramientas ni personas en el elevador, se reponen las protecciones, se avisa a los afectados y se retiran los bloqueos.
+
+**Resultado:** hay tres puntos de aislamiento con candado (-Q1, el circuito 12 del TS-1 y la válvula de aire) y un bloqueo mecánico de la energía gravitatoria, la traba de la polea de cabeza, que también lleva candado del equipo y etiqueta. Orden: **B, A, C, D, E, F**. En el cambio de turno, los entrantes ponen sus candados antes de que los salientes quiten los suyos. El candado de un ausente se retira solo con el procedimiento.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Suponer que el mando sale del mismo cubículo** → mira en el esquema de dónde viene la alimentación del mando.
+- **Usar un solo candado para todo el grupo** → una persona, un candado, una llave.
+- **Quitar los candados del turno saliente antes de que el entrante ponga los suyos** → durante ese rato, nadie protege el equipo.
+- **Cortar el candado de un ausente «porque ya terminamos»** → si esa persona sigue dentro del elevador, la reenergización la mata.
+- **Olvidar las energías que no son eléctricas** → el grano y el aire también hieren.
+
+</ErroresComunes>
+
+<Revision id="ej-m6-011-r05" tipo="normativa" severidad="media" ref="OSHA 29 CFR 1910.147; NFPA 70E (2024), Artículo 120" confianza="media" estado="pendiente" motivo="Incisos de OSHA citados de memoria ((e)(3), (f)(3), (f)(4)) y NFPA 70E edición 2024 (cotejar con 2027), como referencias internacionales y no como ley venezolana.">
+
+**Norma:** OSHA 29 CFR 1910.147 (bloqueo grupal, (f)(3); cambio de turno, (f)(4); retiro por otra persona, (e)(3)) y NFPA 70E (edición 2024), Artículo 120: referencias internacionales usadas en la industria venezolana.
+
+</Revision>
+
+</Solucion>
+</Ejercicio>
+
+### Selección del EPP
+
+<Ejercicio id="EJ-M6-012" dificultad={2} tipo="diseno" respuesta={{valor:14.0, unidad:'cal/cm²', tolerancia:{rel:0.02}, decimales:1}} verificar={{expr:'58.6/4.184'}}>
+<Enunciado>
+
+En una fábrica de pinturas de Guacara (Carabobo), una cuadrilla calificada hará la inspección termográfica anual con las puertas abiertas, porque los tableros no tienen ventanas infrarrojas. La empresa que hizo el estudio de arco imprime la energía incidente en J/cm². Tienes que preparar el EPP de arco para dos equipos, y la cuadrilla te pide «lo más fresco posible», porque la sala es caliente.
+
+**Datos**
+
+| Equipo | Energía incidente de la etiqueta |
+|---|---|
+| E1: cubículos del CCM-2, 480 V | 25,1 J/cm² a 455 mm |
+| E2: compartimiento del interruptor principal del tablero TP-1, 480 V | 58,6 J/cm² a 610 mm |
+
+En el almacén hay:
+
+- **A.** Camisa y pantalón con clasificación de arco de 8,7 cal/cm².
+- **B.** Overol con clasificación de arco de 12,4 cal/cm².
+- **C.** Traje contra relámpago de arco (chaqueta y pantalón) de 25 cal/cm².
+- **D.** Careta con clasificación de arco de 12 cal/cm², con protección envolvente, y pasamontañas (balaclava) con clasificación de arco de 12 cal/cm².
+- **E.** Capucha de traje contra relámpago de arco de 25 cal/cm².
+- **F.** Guantes aislantes clase 00 con protectores, vigentes; casco clase E, gafas de seguridad, tapones auditivos y botas de cuero.
+
+Usa 1 cal = 4,184 J.
+
+**Se pide**
+
+1. La energía incidente de cada equipo en cal/cm². En el campo, escribe la del E2.
+2. El EPP de arco más liviano que cumple para cada equipo.
+3. Un técnico propone para el E2: «Camisa A y overol B encima: 8,7 + 12,4 = 21,1 cal/cm²; me sobra». ¿Qué le respondes?
+4. Otra técnica propone usar en el E2 la careta y el pasamontañas D, porque son más frescos que la capucha. ¿Qué le respondes?
+5. ¿Qué medida de la jerarquía de controles evitaría casi todo esto en la próxima inspección?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Conversión.** Para pasar de J a cal se divide entre 4,184:
+
+$$
+E_1 = \frac{25{,}1\ \text{J/cm}^2}{4{,}184\ \text{J/cal}} = 6{,}0\ \text{cal/cm}^2
+\qquad
+E_2 = \frac{58{,}6\ \text{J/cm}^2}{4{,}184\ \text{J/cal}} = 14{,}0\ \text{cal/cm}^2
+$$
+
+Cada valor vale a la distancia de trabajo de su etiqueta (455 mm y 610 mm). Si te acercas más, la energía que te llega es mayor.
+
+**Paso 2. EPP para cada equipo.** <Revision id="ej-m6-012-r01" tipo="normativa" severidad="alta" ref="NFPA 70E (2024), 130.5(G) y 130.7(C)" confianza="media" estado="pendiente" motivo="Regla de selección por energía incidente (clasificación de arco igual o mayor que la energía incidente estimada a la distancia de trabajo) tomada de NFPA 70E 2024; cotejar con la 2027.">Con el método de la energía incidente, la ropa y el equipo deben tener una clasificación de arco igual o mayor que la energía incidente de la etiqueta.</Revision>
+
+<Revision id="ej-m6-012-r02" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), 130.7(C)(10)" confianza="media" estado="pendiente" motivo="Selección de EPP de arco por equipo, con el criterio de careta y pasamontañas hasta 12 cal/cm² y capucha por encima, tomado de NFPA 70E 2024, 130.7(C)(10); cotejar con la 2027. Debe coincidir con M6-L05 y M6-L06.">
+
+<Tabla titulo="EPP de arco más liviano que cumple">
+
+| Parte | E1 (6,0 cal/cm²) | E2 (14,0 cal/cm²) |
+|---|---|---|
+| Cuerpo | A: 8,7 ≥ 6,0 | C: 25 ≥ 14,0 (A y B no alcanzan) |
+| Cabeza y cara | D: careta y pasamontañas de 12 ≥ 6,0 | E: capucha de 25 ≥ 14,0 |
+| Manos y resto | F | F |
+
+</Tabla>
+
+Debajo de la ropa con clasificación de arco solo van prendas de fibra natural, como el algodón, o prendas también con clasificación de arco: las sintéticas se funden y se pegan a la piel.
+
+</Revision>
+
+Para el E2, el traje C con la capucha E es pesado y caluroso. Planifica tramos cortos de trabajo, hidratación y pausas fuera de la sala: el estrés por calor también es un peligro (lección M6-L08).
+
+**Paso 3. Las capas no se suman.** <Revision id="ej-m6-012-r03" tipo="normativa" severidad="alta" ref="NFPA 70E (2024), 130.7(C) y Anexo informativo M" confianza="media" estado="pendiente" motivo="Regla de sistemas por capas (la clasificación del conjunto se determina por ensayo del conjunto y no por suma) tomada de NFPA 70E 2024 y su Anexo M; cotejar con la 2027.">La clasificación de un sistema de dos capas se obtiene ensayando ese conjunto; no es la suma de las clasificaciones de cada prenda. Si el fabricante no da la clasificación del conjunto A + B, solo puedes contar la mayor de las dos: 12,4 cal/cm², que es menor que 14,0 cal/cm².</Revision> La propuesta no cumple.
+
+**Paso 4. Por encima de 12 cal/cm², capucha.** <Revision id="ej-m6-012-r04" tipo="normativa" severidad="alta" ref="NFPA 70E (2024), 130.7(C)(10)(b)" confianza="media" estado="pendiente" motivo="Exigencia de capucha cuando la energía incidente supera 12 cal/cm² tomada de NFPA 70E 2024, 130.7(C)(10)(b); cotejar con la 2027.">NFPA 70E exige la capucha con clasificación de arco cuando la energía incidente supera 12 cal/cm². La careta con pasamontañas solo se admite hasta 12 cal/cm² (12 cal/cm² o menos).</Revision> Además, la careta D es de 12 cal/cm², menos que los 14,0 cal/cm² del E2.
+
+**Paso 5. Jerarquía de controles.** <Revision id="ej-m6-012-r05" tipo="seguridad" severidad="media" ref="NFPA 70E (2024), 110.5(H)(3)" confianza="media" estado="pendiente" motivo="Ejemplos de controles de ingeniería para la termografía (ventanas infrarrojas, modo de mantenimiento) según la práctica habitual; la ubicación del inciso de la jerarquía de controles está por cotejar con la edición 2024 y la 2027.">Instalar ventanas infrarrojas en los tableros es un control de ingeniería: la termografía se hace con las puertas cerradas, sin exponer a nadie al arco. Para el TP-1 también puede estudiarse un ajuste de mantenimiento en el interruptor aguas arriba, que dispare más rápido y baje la energía incidente. El EPP queda como última barrera, no como la solución.</Revision>
+
+**Resultado:** E1 = 6,0 cal/cm² y E2 = **14,0 cal/cm²**. E1: camisa y pantalón A, careta y pasamontañas D, y F. E2: traje C, capucha E y F. Las capas A + B no se suman, y por encima de 12 cal/cm² va la capucha.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Multiplicar por 4,184** → de J a cal el número baja: 58,6 J/cm² son 14,0 cal/cm², no 245.
+- **Sumar las clasificaciones de dos capas** → solo vale la clasificación ensayada del conjunto.
+- **Usar careta y pasamontañas por encima de 12 cal/cm²** → ahí va la capucha.
+- **Convertir la energía incidente en una categoría de EPP** → con una etiqueta de energía incidente se compara directo con la clasificación de la prenda.
+- **Olvidar la distancia de la etiqueta** → la energía vale a la distancia de trabajo indicada; más cerca, es mayor.
+
+</ErroresComunes>
+
+**Norma:** NFPA 70E (edición 2024), 130.5 y 130.7(C), referencia internacional usada en la industria venezolana; COVENIN 2237-89 (EPP).
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M6-013" dificultad={2} tipo="escenario">
+<Enunciado>
+
+En la central telefónica de una empresa de San Cristóbal (Táchira) hay que cambiar cuatro baterías hinchadas de un banco de 32 baterías de 12 V en serie: 384 V nominales y 432 V en flotación. El UPS ya está en derivación (bypass) de mantenimiento, y el interruptor de CC del banco, -QB, está abierto, bloqueado y etiquetado. La etiqueta del gabinete indica 2,9 cal/cm² a 455 mm.
+
+Hará el cambio Wilmer, técnico calificado en bancos de baterías. Como el banco no se puede desenergizar, es un trabajo en tensión: para esta tarea hay un permiso de trabajo en tensión y un procedimiento escrito. Antes de que empiece, revisas su equipo y la sala.
+
+**Datos**
+
+| N.º | Lo que trae Wilmer o lo que ves en la sala |
+|---|---|
+| 1 | Guantes aislantes clase 00 con protectores, ensayo vigente; pasan la prueba de inflado |
+| 2 | Juego de llaves de tubo aisladas, marcadas «1000 V» con el símbolo del doble triángulo; una copa tiene el aislamiento rajado y se ve el metal |
+| 3 | Una llave ajustable (llave inglesa) con el mango forrado de cinta aislante |
+| 4 | Overol con clasificación de arco de 8 cal/cm², limpio, con un parche de tela de jean cosido en la rodilla |
+| 5 | Careta con clasificación de arco de 12 cal/cm² y pasamontañas con clasificación de arco |
+| 6 | Gafas de seguridad comunes, sin protección contra salpicaduras |
+| 7 | El extractor de aire de la sala de baterías está dañado desde hace una semana |
+| 8 | El lavaojos más cercano está en otro piso |
+
+**Se pide**
+
+1. Para cada punto, ¿se acepta o no? ¿Qué corriges?
+2. Con -QB abierto, ¿hay tensión en el banco? ¿Qué medida reduce ese peligro antes de cambiar las baterías?
+3. ¿Puede empezar Wilmer hoy?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Revisión punto por punto.**
+
+<Revision id="ej-m6-013-r01" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), 130.7 y Artículo 320; IEC 60900" confianza="media" estado="pendiente" motivo="Criterios de aceptación de EPP y herramientas para trabajo en baterías (herramientas aisladas, reparación de ropa con clasificación de arco, protección contra electrolito) resumidos de NFPA 70E 2024 (cotejar con la 2027) y de la práctica habitual. Debe coincidir con M6-L05, M6-L08 y la práctica P20.">
+
+<Tabla titulo="Revisión del equipo y de la sala">
+
+| N.º | ¿Se acepta? | Por qué y qué se corrige |
+|---|---|---|
+| 1 | Sí | Su tensión máxima de uso en CC supera los 432 V del banco (ver abajo) |
+| 2 | El juego sí; la copa rajada, no | El aislamiento dañado anula el marcado: esa copa se retira y se inutiliza |
+| 3 | No | La cinta no es un aislamiento ensayado; una llave metálica entre dos bornes produce un cortocircuito y un arco. Se cambia por una llave aislada |
+| 4 | No | El parche de tela común no tiene clasificación de arco y puede arder. Se repara según el fabricante, con material e hilo con clasificación de arco, o se cambia el overol |
+| 5 | Sí | 12 cal/cm² ≥ 2,9 cal/cm²; hasta 12 cal/cm² se admiten careta y pasamontañas |
+| 6 | No | Al manipular baterías hinchadas puede salpicar electrolito: van monogafas contra salpicaduras químicas debajo de la careta, y guantes y delantal resistentes al ácido para cargar las baterías dañadas |
+| 7 | No se trabaja | Sin ventilación puede acumularse hidrógeno, que es explosivo. Primero se repara el extractor y se ventila la sala |
+| 8 | Falta | Debe haber un lavaojos cerca del banco, para lavar los ojos de inmediato si salpica electrolito |
+
+</Tabla>
+
+</Revision>
+
+Para el punto 1: <Revision id="ej-m6-013-r02" tipo="tabla" severidad="alta" ref="ASTM D120, Tabla 1" confianza="media" estado="pendiente" motivo="Tensión máxima de uso en CC tomada de la tabla astm-d120-guantes (sin verificar; la columna de CC viene de la ASTM D120, no de OSHA). Si cambia, revisa la aceptación del punto 1.">la clase 00 tiene una tensión máxima de uso en CC de <ValorTabla tabla="astm-d120-guantes" fila="00" columna="tension_max_uso_cc_v" /> V, mayor que los 432 V del banco. En CA, la misma clase solo llega a <ValorTabla tabla="astm-d120-guantes" fila="00" columna="tension_max_uso_ca_v" /> V: cada tipo de tensión tiene su propia columna.</Revision>
+
+<Revision id="ej-m6-013-r03" tipo="normativa" severidad="media" ref="IEC 60900; CEN, Sección 480.9(A); OSHA 29 CFR 1910.151(c)" confianza="media" estado="pendiente" motivo="Marcado de herramientas aisladas (IEC 60900: doble triángulo y tensión asignada de 1000 V CA y 1500 V CC; el ensayo de tipo se hace a una tensión mayor), ventilación de baterías (NEC 2008, 480.9(A), base del CEN 2009) y lavaojos (OSHA 1910.151(c)) citados de memoria; confirmar numeración y redacción.">Las herramientas aisladas según la IEC 60900 llevan el doble triángulo y tienen una tensión asignada de 1000 V de CA y 1500 V de CC (se ensayan a una tensión bastante mayor). El CEN, Sección 480.9(A), pide ventilar los locales de baterías para que los gases no formen una mezcla explosiva. Y OSHA 1910.151(c), como referencia internacional, pide medios para lavar ojos y cuerpo donde haya materiales corrosivos.</Revision>
+
+**Paso 2. El banco sigue con tensión.** -QB solo separa el banco del UPS. Las 32 baterías siguen conectadas en serie: entre los extremos del banco quedan cerca de 400 V de CC, con una corriente de cortocircuito muy alta.
+
+<Revision id="ej-m6-013-r04" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), Artículo 320" confianza="media" estado="pendiente" motivo="Procedimiento sobre un banco con tensión (trabajo en tensión con permiso, división del banco, herramientas aisladas, protectores de bornes) resumido de NFPA 70E 2024, Art. 320 (cotejar con la 2027) y de la práctica habitual. El orden de retiro de los puentes y los protectores de bornes dependen del fabricante del UPS y de las baterías. Debe coincidir con M6-L08 y la práctica P20.">Como el banco no se puede dejar sin tensión, es un trabajo en tensión: solo personal calificado, con permiso, procedimiento escrito y EPP. La medida es dividir el banco: retirar los puentes entre estantes, en el orden que indica el manual del fabricante, con herramientas aisladas. Si el banco está en cuatro estantes de 8 baterías, cada tramo queda en 8 · 12 V = 96 V nominales. Los bornes que quedan libres se cubren con sus protectores aislantes.</Revision>
+
+**Paso 3. Hoy no puede empezar.** Faltan la ventilación y el lavaojos, y hay que cambiar la llave forrada, la copa rajada, el overol y las gafas. Cuando todo esté corregido, Wilmer puede empezar, con su permiso de trabajo en tensión vigente y el banco dividido y verificado.
+
+**Resultado:** se aceptan los guantes, el juego de llaves sin la copa rajada y la careta con pasamontañas. No se aceptan la llave forrada, el overol remendado ni las gafas comunes. La sala necesita ventilación y lavaojos antes de empezar. Con -QB abierto, el banco sigue con tensión: se divide en tramos.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Mirar solo la tensión de CA del guante** → en un banco de baterías se compara con la tensión máxima de uso en CC.
+- **Forrar una herramienta con cinta** → no la convierte en herramienta aislada.
+- **Remendar la ropa con cualquier tela** → el remiendo debe tener la misma clasificación de arco.
+- **Ver solo el riesgo eléctrico** → en una sala de baterías también hay hidrógeno y ácido.
+- **Creer que el interruptor de CC deja el banco sin tensión** → el peligro está en las propias baterías.
+
+</ErroresComunes>
+
+**Norma:** NFPA 70E (edición 2024), Artículo 320 (baterías), e IEC 60900 (herramientas aisladas): referencias internacionales usadas en la industria venezolana. CEN, Sección 480.9(A) (ventilación de baterías).
+
+</Solucion>
+</Ejercicio>
+
+### Fronteras de aproximación
+
+<Ejercicio id="EJ-M6-014" dificultad={2} tipo="calculo" respuesta={{valor:1.1, unidad:'m', tolerancia:{abs:0.05}}} verificar={{expr:'4.2-3.1'}}>
+<Enunciado>
+
+Una empresa de publicidad va a montar una valla junto a una avenida de Mérida. A un lado de la estructura pasa una línea aérea de 34,5 kV de la distribuidora, con conductores desnudos. Los montadores trabajan sobre la plataforma de la valla y no son personas calificadas en riesgo eléctrico.
+
+**Datos**
+
+- Tensión de la línea: 34,5 kV entre fases.
+- Distancia horizontal entre el borde de la plataforma y el conductor más cercano, a la misma altura: 4,2 m.
+- Los montadores suben perfiles de acero de 1,8 m y los manejan desde el borde de la plataforma.
+- Mérida está a unos 1600 m sobre el nivel del mar.
+
+**Se pide**
+
+1. La fila y la columna de la tabla de fronteras de NFPA 70E que aplican a los montadores, y su valor.
+2. La longitud máxima de un objeto conductor que un montador puede manejar desde el borde de la plataforma sin que su extremo cruce esa frontera. Escribe este resultado en el campo.
+3. ¿Pueden usar los perfiles de 1,8 m? ¿Qué medidas propones?
+4. La distribuidora enviará a un liniero calificado a colocar cubiertas aislantes en la línea. ¿Qué frontera de choque aplica para él y qué advierte la tabla sobre la altitud de Mérida?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Fila y columna.** 34,5 kV cae en la fila de 15,1 kV a 36 kV de la Tabla 130.4(E)(a). La columna es la de **conductor móvil expuesto**: según la nota de la tabla, se usa cuando la distancia entre el conductor y la persona no está bajo el control de la persona, como en las líneas aéreas sostenidas por postes, que el viento mueve.
+
+<Revision id="ej-m6-014-r01" tipo="normativa" severidad="alta" ref="NFPA 70E (2024), 130.8" confianza="media" estado="pendiente" motivo="Regla para personas no calificadas cerca de líneas aéreas (la persona y el objeto conductor más largo fuera de la frontera limitada, columna de conductor móvil) recordada de NFPA 70E 2018, 130.8(E); cotejar inciso y redacción en la 2024 y la 2027.">
+
+Para personas no calificadas que trabajan cerca de líneas aéreas, NFPA 70E pide que ni la persona ni el objeto conductor más largo que pueda tocar se acerquen a la línea más que la frontera de aproximación limitada para conductor móvil.
+
+</Revision>
+
+<Revision id="ej-m6-014-r02" tipo="tabla" severidad="alta" ref="NFPA 70E (2024), Tabla 130.4(E)(a)" confianza="media" estado="pendiente" motivo="Frontera tomada de la tabla nfpa-70e-2024-fronteras-ca (sin verificar). Edición 2024: cotejar con la 2027. Si cambia, recalcula 1,1 m, 2,4 m y la expresión de verificar (4.2-3.1).">En esa fila y columna, la frontera de aproximación limitada es de <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="15.1 kV–36 kV" columna="limitada_movil_m" /> m (<ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="15.1 kV–36 kV" columna="limitada_movil_pies" />).</Revision>
+
+**Paso 2. Longitud máxima del objeto.** El extremo del objeto debe quedar a la frontera o más lejos. Si el montador lo extiende desde el borde de la plataforma hacia la línea:
+
+$L_{\text{máx}}$ = 4,2 m − <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="15.1 kV–36 kV" columna="limitada_movil_m" /> m = **1,1 m**
+
+**Paso 3. Los perfiles de 1,8 m no sirven.** Su extremo llegaría a 4,2 m − 1,8 m = 2,4 m del conductor: 0,7 m dentro de la frontera. En la práctica deja margen, porque el cuerpo se asoma por el borde y los conductores se mueven.
+
+<Revision id="ej-m6-014-r03" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), 130.8" confianza="media" estado="pendiente" motivo="Medidas para trabajar cerca de líneas aéreas, en orden de la jerarquía de controles, según la práctica habitual. Debe coincidir con M6-L06.">
+
+Medidas, de la más eficaz a la menos eficaz:
+
+1. **Eliminar el peligro:** pedir a la distribuidora que desenergice la línea mientras dure el montaje.
+2. **Cambiar el método:** subir piezas de no más de 1 m o armar los tramos largos en el lado de la valla que da hacia afuera de la línea.
+3. **Control de ingeniería:** cubiertas aislantes que coloca la distribuidora sobre la línea, y una baranda o un tope en el borde de la plataforma que da a la línea, para que nadie se asome ni saque piezas por ahí.
+4. **Vigía dedicado:** una persona que solo vigila la distancia a la línea y detiene el trabajo si alguien se acerca.
+5. **Charla previa y análisis de riesgo** del trabajo, con la distancia máxima marcada en la plataforma.
+
+</Revision>
+
+<Revision id="ej-m6-014-r04" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Práctica local de coordinar con la distribuidora (CORPOELEC) los trabajos cerca de sus líneas; confirmar el trámite vigente.">En Venezuela, ese trámite se hace con la distribuidora, CORPOELEC, antes de empezar. Ninguna empresa de montaje toca ni cubre la línea por su cuenta.</Revision>
+
+**Paso 4. El liniero calificado.** <Revision id="ej-m6-014-r05" tipo="tabla" severidad="alta" ref="NFPA 70E (2024), 90.2(B) y Tabla 130.4(E)(a), nota d; OSHA 29 CFR 1910.269, Tablas R-5 y R-6" confianza="media" estado="pendiente" motivo="Frontera restringida y nota de altitud tomadas de la tabla nfpa-70e-2024-fronteras-ca (sin verificar); según sus notas, la restringida de 2024 se alineó con la distancia mínima de aproximación fase a tierra de OSHA 1910.269, Tabla R-6. Exclusión de las instalaciones bajo control exclusivo de la empresa eléctrica según NFPA 70E 2024, 90.2(B); cotejar el inciso con la 2027. No se dan factores de corrección por altitud porque no están en los datos.">NFPA 70E no cubre el trabajo de la distribuidora en sus propias líneas. Para el liniero, la referencia es OSHA 29 CFR 1910.269, cuya distancia mínima de aproximación para este rango coincide con la frontera de aproximación restringida de la misma fila: <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="15.1 kV–36 kV" columna="restringida_m" /> m. Solo la cruza personal calificado, con equipo aislante y el procedimiento de la distribuidora. La tabla advierte que esa frontera supone una altitud no mayor de 900 m; Mérida está a unos 1600 m, así que debe considerarse un ajuste por altitud, por ejemplo con los factores de OSHA 1910.269, Tabla R-5.</Revision>
+
+**Resultado:** fila de 15,1 kV a 36 kV, columna de conductor móvil: <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="15.1 kV–36 kV" columna="limitada_movil_m" /> m. Longitud máxima del objeto: **1,1 m**. Los perfiles de 1,8 m no se usan desde ese borde.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Usar la columna de parte fija** → para esta fila da <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="15.1 kV–36 kV" columna="limitada_fija_m" /> m y permitiría, por error, los perfiles de 1,8 m; en líneas aéreas se usa la de conductor móvil.
+- **Usar la frontera restringida para los montadores** → es solo para personal calificado.
+- **Medir desde la persona y olvidar el objeto** → la frontera vale para la persona y para el objeto conductor más largo que maneja.
+- **Pensar que la línea «es de la distribuidora» y no es problema de la obra** → el que se acerca es tu personal; la coordinación es parte del trabajo.
+
+</ErroresComunes>
+
+**Norma:** NFPA 70E (edición 2024), Tabla 130.4(E)(a) y 130.8, y OSHA 29 CFR 1910.269: referencias internacionales usadas en la industria venezolana; no son ley venezolana.
+
+</Solucion>
+</Ejercicio>
+
+### Marco legal
+
+<Ejercicio id="EJ-M6-015" dificultad={2} tipo="consulta-normativa">
+<Enunciado>
+
+En una embotelladora de Barquisimeto (Lara), Pedro lleva doce años como electricista de la sala de grupos electrógenos. <Revision id="ej-m6-015-r01" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Uso frecuente de plantas eléctricas en la industria venezolana por los cortes de electricidad.">Por los cortes de electricidad, las plantas de la sala trabajan casi todos los días.</Revision> En la audiometría anual, el médico del Servicio de Seguridad y Salud en el Trabajo le diagnostica una hipoacusia (pérdida de audición) y la relaciona con el ruido de la sala.
+
+**Datos**
+
+- Pedro: doce años en la sala de grupos electrógenos; diagnóstico de hipoacusia el 10-11-2026.
+- Rosa: electricista nueva; ingresa el 16-11-2026 y trabajará en la misma sala.
+- La empresa tiene Servicio de Seguridad y Salud en el Trabajo, Comité de Seguridad y Salud Laboral y delegados de prevención.
+- Hasta ahora, la única medida contra el ruido en la sala son los tapones auditivos.
+
+**Se pide**
+
+1. Lo de Pedro, ¿es un accidente de trabajo o una enfermedad ocupacional? ¿Qué debe hacer la empresa y en qué plazo?
+2. El gerente propone: «Que Pedro use tapones y siga en la sala igual que antes; no hace falta declararlo». ¿Qué le respondes?
+3. ¿Qué debe recibir Rosa, por escrito y en la práctica, antes de empezar?
+4. Relaciona cada actor con su función:
+
+| Actor | Función |
+|---|---|
+| a) INPSASEL | 1. Equipo técnico que asesora al empleador, evalúa los riesgos y hace la vigilancia de la salud, como las audiometrías |
+| b) Comité de Seguridad y Salud Laboral | 2. Instituto público que recibe las declaraciones, investiga y califica el origen ocupacional |
+| c) Delegado de prevención | 3. Trabajador elegido por sus compañeros para representarlos en seguridad y salud |
+| d) Servicio de Seguridad y Salud en el Trabajo | 4. Órgano paritario, con delegados de prevención y representantes del empleador, que consulta y vigila la gestión de seguridad y salud |
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Enfermedad ocupacional.** Un accidente de trabajo es un suceso repentino: una caída, un arco, un choque. La pérdida de audición de Pedro se fue formando con años de exposición a un agente físico del trabajo, el ruido. Es una **enfermedad ocupacional**.
+
+<Revision id="ej-m6-015-r02" tipo="legal" severidad="alta" ref="LOPCYMAT, arts. 70 y 73" confianza="media" estado="pendiente" motivo="Definición de enfermedad ocupacional, aviso inmediato y plazo de 24 horas desde el diagnóstico citados de memoria de la LOPCYMAT (G.O. 38.236, 26-07-2005), arts. 70 y 73; confirmar artículos, redacción y a quiénes exige informar de inmediato el art. 73 (trabajadores, Comité, delegados, sindicato) con la Gaceta Oficial y con el Reglamento Parcial (Decreto 5.078).">
+
+La LOPCYMAT, art. 70, define la enfermedad ocupacional como un estado patológico contraído o agravado con ocasión del trabajo, por ejemplo por agentes físicos como el ruido. Según el art. 73, la empresa debe hacer la declaración formal ante el INPSASEL dentro de las 24 horas siguientes al diagnóstico. Además, debe informar de inmediato a los trabajadores y al Comité de Seguridad y Salud Laboral. El INPSASEL es quien califica el origen ocupacional.
+
+</Revision>
+
+**Paso 2. Respuesta al gerente.** Se equivoca dos veces. Primero, la enfermedad se declara: no es opcional. Segundo, los tapones solos no bastan, porque el EPP es el último nivel de la jerarquía de controles.
+
+<Revision id="ej-m6-015-r03" tipo="seguridad" severidad="media" ref="COVENIN 1565" confianza="baja" estado="pendiente" motivo="Medidas de un programa de conservación auditiva según la práctica general; el número y la vigencia de la norma COVENIN de ruido ocupacional están por verificar (se cita COVENIN 1565). No se dan niveles en dB porque no están en los datos.">
+
+Lo que corresponde, en orden:
+
+1. **Ingeniería:** reducir el ruido en la fuente con silenciadores y encerramientos acústicos, y dar a los electricistas una cabina insonorizada para vigilar las plantas.
+2. **Administrativos:** limitar el tiempo dentro de la sala, señalizar la zona de uso obligatorio de protección auditiva y hacer audiometrías periódicas.
+3. **EPP:** protectores auditivos adecuados al ruido medido, mientras se aplican las demás medidas.
+
+Además, el médico del Servicio de Seguridad y Salud en el Trabajo evalúa si Pedro puede seguir en la sala. Estas medidas forman parte de un programa de conservación auditiva; en Venezuela se toma como referencia la norma COVENIN de ruido ocupacional (COVENIN 1565).
+
+</Revision>
+
+**Paso 3. Lo que recibe Rosa.** <Revision id="ej-m6-015-r04" tipo="legal" severidad="alta" ref="LOPCYMAT, art. 56, numeral 3" confianza="media" estado="pendiente" motivo="Deber de informar por escrito al ingresar (notificación de riesgos) citado de memoria de la LOPCYMAT, art. 56, numeral 3; confirmar numeral y redacción con la Gaceta Oficial y con la NT-04-2023.">La LOPCYMAT, art. 56, numeral 3, obliga al empleador a informar por escrito a cada trabajador, al ingresar, sobre los riesgos de su puesto y las medidas para prevenirlos. Es la notificación de riesgos.</Revision> En la práctica, Rosa también necesita formación sobre esos riesgos, sus protectores auditivos y su EPP eléctrico, y una audiometría de ingreso que sirva de punto de partida para comparar.
+
+**Paso 4. Actores y funciones: a-2, b-4, c-3, d-1.**
+
+<Revision id="ej-m6-015-r05" tipo="legal" severidad="media" ref="LOPCYMAT; NT-04-2023" confianza="media" estado="pendiente" motivo="Funciones de los actores resumidas de la LOPCYMAT sin citar artículos; confirmar con el texto de la ley y con M6-L02.">
+
+- **INPSASEL:** instituto público que recibe las declaraciones, investiga y califica el origen ocupacional.
+- **Comité de Seguridad y Salud Laboral:** órgano paritario (delegados de prevención y representantes del empleador) que consulta y vigila la gestión de seguridad y salud, incluido el programa.
+- **Delegado de prevención:** trabajador elegido por sus compañeros que los representa en seguridad y salud.
+- **Servicio de Seguridad y Salud en el Trabajo:** equipo técnico que asesora al empleador, evalúa los riesgos y hace la vigilancia de la salud.
+
+</Revision>
+
+**Resultado:** lo de Pedro es una enfermedad ocupacional y se declara ante el INPSASEL dentro de las 24 horas siguientes al diagnóstico; además, la empresa informa de inmediato a los trabajadores y al Comité de Seguridad y Salud Laboral. Los tapones solos no bastan: primero se controla el ruido. Rosa recibe la notificación de riesgos por escrito, formación, EPP y audiometría de ingreso. Relación: a-2, b-4, c-3, d-1.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Llamar «accidente» a una enfermedad ocupacional** → el accidente es un suceso repentino; la enfermedad se forma con la exposición.
+- **Creer que solo se declaran los accidentes** → la enfermedad ocupacional también se declara, desde el diagnóstico.
+- **Resolver el ruido solo con tapones** → el EPP es la última barrera; primero, la fuente.
+- **Dar la notificación de riesgos «de palabra»** → es por escrito y al ingresar.
+- **Usar la NT-01-2008 para el programa** → está derogada; el Programa de Seguridad y Salud en el Trabajo se elabora hoy según la NT-04-2023.
+
+</ErroresComunes>
+
+<Revision id="ej-m6-015-r06" tipo="legal" severidad="media" ref="LOPCYMAT; NT-04-2023; COVENIN 1565" confianza="media" estado="pendiente" motivo="Lista de normas del ejercicio; confirmar artículos con la Gaceta Oficial y el número de la norma COVENIN de ruido ocupacional.">
+
+**Norma:** LOPCYMAT (Gaceta Oficial 38.236, 26-07-2005), arts. 56, 70 y 73; NT-04-2023; COVENIN 1565 (ruido ocupacional, por verificar).
+
+</Revision>
+
+</Solucion>
+</Ejercicio>
+
+### Emergencias
+
+<Ejercicio id="EJ-M6-016" dificultad={2} tipo="escenario">
+<Enunciado>
+
+Después de un aguacero con viento en una urbanización de Maturín (Monagas), un conductor de la línea de 13,8 kV de la distribuidora se rompió y cayó sobre la cerca de malla metálica de una casa. Ramón, el vigilante, abrió el portón metálico de la cerca y cayó al suelo. Está tendido junto al portón y no se mueve. La grama alrededor del conductor echa humo.
+
+**Datos**
+
+- Línea: 13,8 kV, conductor desnudo caído sobre la malla; la distribuidora todavía no ha llegado.
+- La cerca es de malla metálica continua alrededor de toda la casa, con un portón metálico.
+- Nadie sabe si Ramón sigue tocando el portón.
+
+Lo que hacen los vecinos que llegan:
+
+- **Vecino 1** busca un palo de escoba seco para separar a Ramón del portón, «como enseñan para los tomacorrientes».
+- **Vecina 2** llama al 911 (VEN 911) y a la línea de emergencias de la distribuidora.
+- **Vecino 3** entra a la casa y baja el interruptor principal del tablero.
+- **Vecino 4** conecta una manguera para apagar la grama que humea.
+- **Vecina 5** pide a todos que se alejen y que nadie toque la cerca.
+
+**Se pide**
+
+1. Evalúa la acción de cada vecino.
+2. ¿Por qué no se aplica aquí lo que se enseña para rescatar a alguien en baja tensión?
+3. ¿Qué datos debe dar la vecina 2 al 911?
+4. ¿Cuándo y cómo se atiende a Ramón?
+5. Si te das cuenta de que estás cerca del conductor caído y sientes un cosquilleo en los pies, ¿cómo te alejas?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Evaluación de cada acción.**
+
+<Revision id="ej-m6-016-r01" tipo="seguridad" severidad="alta" ref="M6-L09" confianza="media" estado="pendiente" motivo="Conducta ante un conductor de media tensión caído, resumida de las recomendaciones habituales de distribuidoras y cuerpos de bomberos. Debe coincidir con M6-L09 y la ficha F15.">
+
+<Tabla titulo="Qué hizo cada vecino">
+
+| Vecino | ¿Correcto? | Por qué |
+|---|---|---|
+| 1. Palo de escoba | No | En 13,8 kV un palo, aunque parezca seco, no aísla; además, el suelo alrededor del portón tiene tensión. Sería la segunda víctima |
+| 2. Llamar al 911 y a la distribuidora | Sí | Solo la distribuidora puede desenergizar la línea, y el 911 coordina la ambulancia y los bomberos |
+| 3. Bajar el principal de la casa | No, y además se arriesgó | Para entrar tuvo que pasar por el portón o junto a la cerca energizados, donde también hay tensión de paso: pudo tocar la malla y ser otra víctima. Además, el conductor de 13,8 kV toca la cerca antes del tablero de la casa: abrir el principal no quita esa tensión |
+| 4. Manguera | No | El chorro y el suelo mojado conducen la corriente hasta quien sostiene la manguera. Hasta que desenergicen la línea, se deja quemar la grama y se avisa a los bomberos |
+| 5. Alejar a todos | Sí | Toda la malla puede estar energizada, no solo el punto donde cayó el conductor, y el suelo alrededor también |
+
+</Tabla>
+
+</Revision>
+
+<Revision id="ej-m6-016-r02" tipo="seguridad" severidad="alta" confianza="baja" estado="pendiente" motivo="Distancia de 10 m tomada de recomendaciones de distribuidoras extranjeras para conductores caídos; confirmar con CORPOELEC y con M6-L09.">Mantén a la gente, a los vehículos y a las mascotas lejos del conductor y de la cerca: muchas distribuidoras recomiendan al menos 10 m. Nadie vuelve a acercarse hasta que la distribuidora confirme que la línea está desenergizada.</Revision>
+
+**Paso 2. Por qué no vale la técnica de baja tensión.** <Revision id="ej-m6-016-r03" tipo="seguridad" severidad="alta" ref="M6-L01; M6-L09" confianza="media" estado="pendiente" motivo="Diferencias entre el rescate en baja y en media tensión y concepto de tensión de paso, resumidos de la práctica reconocida. Debe coincidir con M6-L01 y M6-L09.">Separar a la víctima con una pértiga de rescate o un objeto seco solo se enseña para baja tensión. En 13,8 kV, un objeto improvisado puede conducir y el arco puede saltar sin tocar. Además, donde el conductor toca la cerca o el suelo, la corriente se reparte por la tierra y crea diferencias de tensión entre dos puntos del piso: es la **tensión de paso**. Puedes recibir el choque por los pies sin tocar nada.</Revision>
+
+**Paso 3. Datos para el 911.** La vecina 2 debe decir:
+
+<Revision id="ej-m6-016-r04" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Datos que pide VEN 911 y canales de emergencia de la distribuidora, según las pautas generales de los servicios de emergencia; confirmar con los organismos.">
+
+- La dirección exacta, con puntos de referencia.
+- Qué pasó: un cable de alta tensión cayó sobre una cerca y hay una persona electrocutada a la que nadie se puede acercar.
+- Cuántas víctimas hay y qué se ve: un hombre en el suelo que no se mueve, y grama que humea.
+- Que ya avisó a la distribuidora.
+- Un número de teléfono. No cuelga hasta que el operador se lo indique.
+
+</Revision>
+
+Además, alguien espera a la ambulancia en la entrada para guiarla y advertir a los rescatistas que no toquen la cerca.
+
+**Paso 4. Atención a Ramón.** <Revision id="ej-m6-016-r05" tipo="medico" severidad="alta" ref="M6-L09" confianza="media" estado="pendiente" motivo="Primeros auxilios básicos tras un choque de media tensión (RCP, DEA, quemaduras, posibles fracturas) y remisión a formación certificada; debe coincidir con M6-L09 y la ficha F15.">Solo cuando la distribuidora confirme que la línea está desenergizada y puesta a tierra. Entonces se comprueba si Ramón responde y respira. Si no respira con normalidad, una persona formada inicia la reanimación cardiopulmonar (RCP) y usa un desfibrilador externo automático (DEA) si hay uno; si nadie está formado, sigue las instrucciones del operador del 911. Un choque de media tensión suele dejar quemaduras profundas, y la caída puede causar fracturas: no muevas a la víctima sin necesidad. Las quemaduras se cubren con un paño limpio y seco. Ramón va al hospital siempre, aunque recupere la conciencia.</Revision>
+
+Los primeros auxilios y la RCP se aprenden en cursos certificados, por ejemplo con la Cruz Roja Venezolana.
+
+**Paso 5. Cómo alejarse.** <Revision id="ej-m6-016-r06" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Técnica de alejamiento ante tensión de paso (pasos cortos arrastrando los pies juntos) tomada de recomendaciones habituales de distribuidoras; confirmar con M6-L09.">No corras: con pasos largos, cada pie queda en un punto de tensión distinta. Aléjate con pasos muy cortos, arrastrando los pies sin separarlos ni levantarlos, hasta estar bien lejos del conductor y de la cerca.</Revision>
+
+**Resultado:** correctas las acciones de las vecinas 2 y 5; las de los vecinos 1, 3 y 4 exponen a nuevas víctimas, y la del 3, además, no quita el peligro. En media tensión nadie se acerca hasta que la distribuidora desenergiza la línea; después, RCP y DEA si hacen falta, y siempre hospital.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Usar en media tensión la técnica de baja tensión** → en 13,8 kV, solo la distribuidora deja la zona segura.
+- **Creer que bajar el principal de la casa desenergiza la línea** → la línea está antes del tablero de la casa.
+- **Tocar la cerca en otro punto, «lejos» del conductor** → toda la malla puede estar energizada.
+- **Echar agua** → el agua lleva la corriente hasta quien sostiene la manguera.
+- **Correr para alejarse** → los pasos largos aumentan la tensión de paso; arrastra los pies.
+
+</ErroresComunes>
+
+**Norma:** este procedimiento no depende de una norma técnica sino de la coordinación con la distribuidora y el 911. Los primeros auxilios siguen las pautas de los cursos certificados.
+
+</Solucion>
+</Ejercicio>

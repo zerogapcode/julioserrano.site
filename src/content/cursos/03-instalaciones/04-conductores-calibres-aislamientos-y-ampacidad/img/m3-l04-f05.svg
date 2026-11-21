@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 470" role="img" font-family="JetBrains Mono, monospace" font-size="13">
+<title>Diagrama de flujo para elegir el calibre de un conductor de cobre por ampacidad: corriente de diseño, calibre de prueba, factor de temperatura, factor de agrupamiento, límite de los terminales, comparación con la corriente de diseño y tope de 240.4(D)</title>
+<defs><marker id="m3l04f05p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--fg-2)"/></marker></defs>
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<rect x="40" y="12" width="320" height="40" rx="6"/>
+<rect x="40" y="72" width="320" height="40" rx="6"/>
+<rect x="40" y="132" width="320" height="40" rx="6"/>
+<rect x="40" y="192" width="320" height="40" rx="6"/>
+<rect x="40" y="252" width="320" height="40" rx="6"/>
+<path d="M200 312 L330 342 L200 372 L70 342 Z" stroke="var(--accent)"/>
+<rect x="40" y="410" width="320" height="48" rx="6"/>
+</g>
+<g fill="var(--accent)" font-weight="500" text-anchor="middle">
+<text x="58" y="37">1</text><text x="58" y="97">2</text><text x="58" y="157">3</text><text x="58" y="217">4</text><text x="58" y="277">5</text><text x="58" y="439">6</text>
+</g>
+<g fill="var(--fg)" font-size="12.5">
+<text x="76" y="30">Corriente de diseño I_d</text>
+<text x="76" y="45" fill="var(--muted)" font-size="12">(125 % de la carga continua)</text>
+<text x="76" y="90">Calibre de prueba: A_t en la</text>
+<text x="76" y="105">columna del aislamiento</text>
+<text x="76" y="157">× F_t (temperatura ambiente)</text>
+<text x="76" y="210">× F_a si hay más de</text>
+<text x="76" y="225">3 portadores</text>
+<text x="76" y="270">A = menor entre A_c y la</text>
+<text x="76" y="285">columna de los terminales</text>
+<text x="200" y="347" text-anchor="middle" font-weight="500">¿A ≥ I_d?</text>
+<text x="76" y="429">En 14, 12 y 10 AWG de cobre:</text>
+<text x="76" y="446">tope de protección de 240.4(D)</text>
+</g>
+<g stroke="var(--fg-2)" stroke-width="2" fill="none" marker-end="url(#m3l04f05p)">
+<path d="M200 52 V70"/><path d="M200 112 V130"/><path d="M200 172 V190"/><path d="M200 232 V250"/><path d="M200 292 V310"/><path d="M200 372 V408"/>
+<path d="M330 342 H420 V92 H362"/>
+</g>
+<text x="210" y="394" fill="var(--ok)" font-size="12" font-weight="500">sí</text>
+<text x="338" y="334" fill="var(--fault)" font-size="12" font-weight="500">no</text>
+<text x="428" y="200" fill="var(--muted)" font-size="12" transform="rotate(90 428 200)" text-anchor="middle">calibre siguiente</text>
+</svg>

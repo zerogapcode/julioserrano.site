@@ -1,6 +1,223 @@
 ---
 codigo: M2-L03
 titulo: "Pinza amperimétrica, secuencia de fases y desbalance"
-estado: borrador
-actualizado: 2026-11-18
+descripcion: "Mide con la pinza la corriente de marcha y de arranque de un motor, comprueba la secuencia de fases y calcula el desbalance de tensión y de corriente."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 14
+objetivos:
+  - "Medir con la pinza amperimétrica la corriente de cada fase de un motor, abrazando un solo conductor a la vez."
+  - "Capturar la corriente de arranque con la función de irrupción (Inrush) y compararla con la corriente de placa."
+  - "Verificar la secuencia de fases con un secuencímetro antes de poner en marcha un motor nuevo o reconectado."
+  - "Calcular el desbalance de tensión y de corriente con la definición de NEMA MG 1 y la potencia admisible del motor."
+  - "Calcular la corriente del neutro de un sistema de cuatro hilos con cargas monofásicas desbalanceadas."
+terminosClave:
+  - { slug: pinza-amperimetrica, definicion: "Instrumento que mide la corriente de un conductor abrazándolo con sus mandíbulas, sin abrir el circuito." }
+  - { slug: corriente-de-irrupcion, definicion: "Pico breve de corriente que toma un transformador o una fuente al conectarlo; la función Inrush de la pinza también captura el arranque de un motor." }
+  - { slug: secuencimetro, definicion: "Instrumento que indica el orden en que las tres fases llegan a su máximo (secuencia de fases) y si falta alguna." }
+  - { slug: desbalance-de-tension, definicion: "Mayor desviación de una tensión entre fases respecto del promedio de las tres, en porcentaje de ese promedio (NEMA MG 1)." }
+  - { slug: desclasificacion, definicion: "Reducción de la potencia que se le exige a un equipo cuando trabaja en condiciones peores que las nominales, como un desbalance de tensión." }
+prerrequisitos: [M1-L09, M2-L01, M2-L02]
+repasoDe: [M1-L09, M2-L02]
+herramientas:
+  - { tipo: calculadora, id: desbalance-de-tension }
+practicas: [P02]
+fichas: [F12]
+normas: ["IEC 61010-2-032", "NEMA MG 1, 12.45 y 14.36", "IEC 60034-8"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-19
 ---
+
+## ¿Por qué importa?
+
+En una estación de bombeo de Barquisimeto, el relé térmico de una bomba de 40 HP dispara casi todas las tardes. El amperímetro del tablero mide una sola fase y marca menos que la placa. Con una pinza amperimétrica encuentras una fase con 53 A, por encima de los 48 A de placa, y con el voltímetro, tensiones desbalanceadas. Y si cambian el transformador, un secuencímetro te dirá antes de arrancar si la bomba girará al revés.
+
+## Antes de empezar
+
+<Comprueba pregunta="Para medir corriente con el multímetro, ¿cómo lo conectas? ¿Qué pasa si dejas las puntas en el borne A y las pones entre dos fases?">En serie, abriendo el circuito. Entre dos fases, el borne A es casi un cortocircuito: tiene que abrir el fusible del multímetro y, si no es el adecuado, se forma un arco. La pinza evita los dos problemas.</Comprueba>
+
+<Comprueba pregunta="En un sistema trifásico de 60 Hz, ¿qué quiere decir que la secuencia de fases sea L1-L2-L3?">Que las tensiones llegan a su máximo en ese orden: primero L1, 120° después L2 (unos 5,6 ms) y otros 120° después L3. Si el orden es L1-L3-L2, la secuencia está invertida.</Comprueba>
+
+## La pinza amperimétrica: medir sin abrir el circuito
+
+Toda corriente crea un campo magnético alrededor del conductor. Las mandíbulas de la pinza son un núcleo magnético que lo rodea y concentra ese campo: mides la corriente sin cortar cables ni meter el instrumento en serie.
+
+Hay dos principios. En la pinza de solo CA, las mandíbulas y un bobinado interno forman un transformador de corriente: el conductor es el primario, de una espira, y el bobinado entrega una corriente pequeña y proporcional. Solo funciona con corriente alterna.
+
+La pinza de CA y CC añade un sensor de efecto Hall, que da una tensión proporcional al campo, sea alterno o continuo. Antes de medir CC, ponla a cero con las mandíbulas cerradas y lejos de conductores: el núcleo guarda algo de magnetismo. Con variadores o fuentes electrónicas, usa una pinza de verdadero valor eficaz (M2-L02).
+
+La regla de oro: **abraza un solo conductor**. En un cable con fase y neutro, la corriente que va por uno vuelve por el otro; sus campos son iguales y opuestos, y la pinza marca casi 0 A. Con las tres fases de un motor juntas pasa lo mismo. Separa los conductores, centra el que vas a medir y cierra bien las mandíbulas.
+
+<Figura src="./img/m2-l03-f01.svg" alt="Dos formas de usar la pinza. Mal: la pinza abraza el cable completo, con la fase L y el neutro N dentro; la corriente que va por L vuelve por N, los campos se anulan y la pantalla marca 0,0 A. Bien: solo la fase L pasa por las mandíbulas y N queda fuera; la pinza marca 8,4 A, la corriente real. La barrera táctil separa las mandíbulas del cuerpo del instrumento." pie="Abraza un solo conductor: con la ida y la vuelta dentro de las mandíbulas, la pinza marca casi cero." />
+
+Para corrientes pequeñas, pasa el conductor varias veces por las mandíbulas: con 5 vueltas, la pinza marca 5 veces la corriente real. Divide la lectura entre el número de vueltas.
+
+Ese «casi cero» también sirve: si abrazas juntos todos los conductores activos (fases y neutro, sin el conductor de puesta a tierra), lo que marque la pinza es la corriente de fuga, que vuelve por tierra. Esos miliamperios se leen con una pinza de fuga, de mandíbulas blindadas y mucha resolución.
+
+<Comprueba pregunta="Abrazas con la pinza el cordón de un taladro de doble aislamiento (fase y neutro en la misma chaqueta) y marca 0,0 A con el taladro en marcha. ¿Está dañada la pinza?">No. La corriente que va por la fase vuelve por el neutro, y sus campos se anulan. Separa los conductores o usa un adaptador separador de línea. Ese cero dice, además, que casi nada se fuga por otro camino.</Comprueba>
+
+## Corriente de marcha y corriente de arranque
+
+Para revisar un motor trifásico, mide la corriente de las tres fases, una a la vez, con el motor en su carga normal y donde los conductores estén aislados, por ejemplo a la salida del relé térmico -F2.
+
+Compara cada lectura con la corriente de placa: las tres por encima apuntan a una sobrecarga mecánica o a tensión baja. Compara también las fases entre sí: si son muy distintas, hay desbalance (último bloque de esta lección).
+
+<Figura src="./img/m2-l03-f02.svg" alt="Medición de las tres corrientes de un motor de 40 HP y 460 V con 48 A de placa. La pinza abraza un conductor por vez a la salida del relé térmico -F2 (bornes 2/T1, 4/T2 y 6/T3): L1 marca 40 A, L2 45 A y L3 53 A. El promedio es 46 A y L3 supera la corriente de placa." pie="Una fase a la vez, con el motor en su carga normal. Son los valores del ejemplo resuelto." />
+
+<Revision id="m2-l03-r01" tipo="fabricante" severidad="baja" confianza="alta" estado="pendiente" motivo="Relación típica entre la corriente de arranque directo y la de placa; depende del diseño del motor (letra de código, M4-L04).">Al arrancar, un motor de inducción en arranque directo toma de 5 a 8 veces su corriente de placa, durante una fracción de segundo o varios segundos, según la inercia de la carga.</Revision> La lectura normal de la pinza promedia y se actualiza unas pocas veces por segundo: no alcanza a mostrar ese pico.
+
+Para eso está la función de irrupción (Inrush). Captura el pico de corriente de un equipo al conectarlo: en un motor, su corriente de arranque; en un transformador o una fuente electrónica, su corriente de irrupción. <Revision id="m2-l03-r02" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Duración de la ventana y forma de disparo de la función Inrush: varían con el fabricante y el modelo de la pinza.">Al detectar el aumento brusco, la pinza calcula el valor eficaz de una ventana corta, de unos 100 ms en muchos modelos, y lo retiene en pantalla.</Revision>
+
+No la confundas con la función de pico (Peak), que retiene el valor instantáneo más alto. Activa Inrush antes de dar la marcha y compara arranques: uno mucho más alto o más largo que el de siempre apunta a tensión baja, rodamientos trabados o una carga más pesada.
+
+<Figura src="./img/m2-l03-f03.svg" alt="Gráfico de la corriente de un motor en arranque directo frente al tiempo: al conectarlo, la corriente sube a varias veces la corriente de placa durante uno o dos segundos y luego baja a la corriente de marcha. Una franja estrecha al inicio marca la ventana de unos 100 ms que mide la función Inrush de la pinza." pie="El arranque dura poco: la función Inrush mide una ventana corta al principio, que la lectura normal no alcanza a ver." />
+
+<Comprueba pregunta="Mides una bomba con la lectura normal mientras arranca y la pinza marca 70 A durante un instante. La placa dice 12 A. ¿Cuál es su corriente de arranque?">No lo sabes con esa lectura: la pantalla normal promedia y llega tarde al pico. Repite la medición con la función de irrupción (Inrush) activada antes de dar la marcha.</Comprueba>
+
+## Secuencia de fases y sentido de giro
+
+La secuencia de fases es el orden en que las tres tensiones llegan a su máximo. Con la secuencia L1-L2-L3, cada fase llega 120° después de la anterior. Si intercambias dos fases cualesquiera, la secuencia se invierte (L1-L3-L2) y el campo giratorio del motor cambia de sentido.
+
+<Onda fases={3} ciclos={1} eje="grados" etiquetas valorEficaz={277} titulo="Secuencia de fases L1-L2-L3" descripcion="Tres tensiones fase-neutro de 277 V eficaces a 60 Hz: L1 llega a su máximo a 90°, L2 a 210° y L3 a 330°." pie="Secuencia L1-L2-L3: cada tensión llega a su máximo 120° después de la anterior." />
+
+<Revision id="m2-l03-r03" tipo="normativa" severidad="media" ref="IEC 60034-8" confianza="media" estado="pendiente" motivo="Convención de sentido de giro de la IEC 60034-8 resumida; confirmar redacción en la edición vigente. Los motores NEMA usan T1, T2 y T3.">Según la IEC 60034-8, un motor con U1, V1 y W1 conectados a L1, L2 y L3, con esa secuencia, gira en sentido horario visto desde el extremo del eje <Norma ref="IEC 60034-8" />.</Revision> No lo des por hecho: la secuencia depende de cómo se conectó la red, y un motor viejo puede tener los terminales mal marcados.
+
+El sentido de giro importa. Una bomba centrífuga al revés sigue sacando agua, pero con mucho menos caudal y presión, y a simple vista nadie lo nota. <Revision id="m2-l03-r04" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Sensibilidad al giro inverso según el tipo de compresor; cada fabricante indica su límite.">Algunos compresores de tornillo o de espiral (scroll) se dañan si giran al revés, aunque sea pocos segundos.</Revision> Y una cinta transportadora al revés puede atrapar a alguien.
+
+El secuencímetro se conecta a las tres fases con sus puntas L1, L2 y L3 y muestra si la secuencia es L1-L2-L3 o la inversa; muchos modelos indican también si falta una fase. Mide en la alimentación del arrancador y conecta después L1 a U1, L2 a V1 y L3 a W1.
+
+Una secuencia invertida se corrige intercambiando dos fases, con el circuito desenergizado y bloqueado. Algunos secuencímetros indican también el giro de un motor desenergizado: conectas las puntas a U1, V1 y W1 y giras el eje con la mano.
+
+<Figura src="./img/m2-l03-f04.svg" alt="Paso 1: las puntas del secuencímetro se conectan a los bornes 1/L1, 3/L2 y 5/L3 de la alimentación del arrancador y el instrumento indica la secuencia L1-L2-L3, horaria. Paso 2: en la caja de bornes del motor, L1 va a U1, L2 a V1 y L3 a W1; visto desde el extremo del eje, el motor gira en sentido horario. Para invertir el giro se intercambian dos fases." pie="Comprueba la secuencia en la alimentación y respeta el mismo orden en los bornes del motor." />
+
+<Comprueba pregunta="Después de un trabajo en la subestación, el secuencímetro marca L1-L3-L2 en el tablero principal. ¿Qué pasará con los motores y dónde lo corriges?">Todos los motores de ese tablero girarán al revés. Pide a la distribuidora que restablezca la secuencia o, con el tablero desenergizado y bloqueado, intercambia dos fases a su llegada. Así corriges una sola vez, no motor por motor.</Comprueba>
+
+## Desbalance de tensión y de corriente
+
+Un motor trifásico necesita tres tensiones iguales. Cuando difieren, aparece una componente de secuencia inversa, que crea un campo giratorio en sentido contrario: frena el rotor, hace circular corrientes grandes y calienta el devanado.
+
+<Revision id="m2-l03-r05" tipo="normativa" severidad="media" ref="NEMA MG 1, 14.36" confianza="alta" estado="pendiente" motivo="Definición de desbalance de NEMA MG 1 (14.36), la misma que usa la calculadora C14; cotejar con el texto de la norma.">
+NEMA MG 1, referencia internacional usada en la industria venezolana, calcula el desbalance con las tres tensiones entre fases, medidas en los bornes del motor o lo más cerca posible <Norma ref="NEMA MG 1, 14.36" />:
+</Revision>
+
+<Formula nombre="Desbalance de tensión (NEMA MG 1)" variables={[{s:'V_{\\text{prom}}', d:'promedio de las tres tensiones entre fases', u:'V'}, {s:'\\Delta V_{\\text{máx}}', d:'mayor desviación de una tensión respecto del promedio, sin signo', u:'V'}, {s:'D_V', d:'desbalance de tensión', u:'%'}]}>
+
+$$
+V_{\text{prom}} = \frac{V_{L1\text{-}L2} + V_{L2\text{-}L3} + V_{L3\text{-}L1}}{3} \qquad D_V = 100 \cdot \frac{\Delta V_{\text{máx}}}{V_{\text{prom}}}
+$$
+
+</Formula>
+
+Mide con el motor en marcha y con su carga habitual. Con las tres corrientes de la pinza, el mismo cálculo da el desbalance de corriente.
+
+<Figura src="./img/m2-l03-f05.svg" alt="Gráfico de barras de las tres tensiones entre fases respecto del promedio de 480 V: L1-L2 mide 471 V y queda 9 V por debajo; L2-L3 mide 477 V, 3 V por debajo; L3-L1 mide 492 V, 12 V por encima. La desviación de 12 V es la mayor y es la que entra en el cálculo." pie="El desbalance usa la mayor desviación respecto del promedio, no la diferencia entre la tensión mayor y la menor." />
+
+<Revision id="m2-l03-r06" tipo="tabla" severidad="media" ref="U.S. DOE, guía de motores (2014)" confianza="media" estado="pendiente" motivo="Relación de 6 a 10 veces tomada de las notas de la tabla nema-mg1-desbalance (U.S. DOE); dato técnico sin cotejar.">Un desbalance de tensión pequeño produce uno de corriente varias veces mayor, de 6 a 10 veces según el Departamento de Energía de EE. UU. (DOE).</Revision> <Revision id="m2-l03-r07" tipo="normativa" severidad="media" ref="NEMA MG 1, 14.36" confianza="media" estado="pendiente" motivo="Relación aproximada «dos veces el cuadrado del desbalance» recordada de NEMA MG 1 (14.36.1); confirmar con el texto de la norma.">Según NEMA MG 1, el calentamiento del devanado más cargado aumenta, en porcentaje, unas dos veces el cuadrado del desbalance: con 3,5 %, cerca de 25 % más.</Revision>
+
+<Revision id="m2-l03-r08" tipo="tabla" severidad="media" ref="NEMA MG 1, 12.45 y 14.36" confianza="media" estado="pendiente" motivo="Umbral de 1 %, límite de 5 % y factores leídos de la curva de NEMA MG 1 (tabla nema-mg1-desbalance, sin verificar).">
+NEMA MG 1 admite hasta 1 % de desbalance de tensión sin reducir la potencia (factor <ValorTabla tabla="nema-mg1-desbalance" fila="1" columna="factor" />). Por encima hay que aplicar la desclasificación: multiplicar la potencia de placa por el factor de su curva, que baja hasta <ValorTabla tabla="nema-mg1-desbalance" fila="5" columna="factor" /> con 5 %. Con más de 5 %, NEMA no recomienda operar el motor.
+</Revision>
+
+Reducir la carga es una medida temporal: busca la causa. Las más comunes son conexiones flojas o calientes, contactos picados del contactor, un fusible abierto en un banco de capacitores y cargas monofásicas mal repartidas.
+
+En un sistema de cuatro hilos, como el de 208Y/120 V de un edificio, el desbalance de las cargas monofásicas aparece en el neutro. Con las tres corrientes iguales y cargas lineales, la del neutro es casi cero. Si son distintas, el neutro lleva su suma fasorial, que no es la suma aritmética:
+
+<Formula nombre="Corriente del neutro con cargas lineales del mismo factor de potencia" variables={[{s:'I_N', d:'corriente del neutro', u:'A'}, {s:'I_1, I_2, I_3', d:'corrientes de las fases L1, L2 y L3', u:'A'}]}>
+
+$$
+I_N = \sqrt{I_1^2 + I_2^2 + I_3^2 - I_1 I_2 - I_2 I_3 - I_3 I_1}
+$$
+
+</Formula>
+
+<Fasores vectores={[{mod:30, ang:0, rot:'I L1 = 30 A'}, {mod:20, ang:-120, rot:'I L2 = 20 A'}, {mod:25, ang:120, rot:'I L3 = 25 A'}, {mod:8.66, ang:30, rot:'I N = 8,7 A', color:'fault'}]} mostrarAngulo={false} titulo="Corriente del neutro con cargas desbalanceadas" descripcion="Tres corrientes de fase de 30 A, 20 A y 25 A, desfasadas 120°, con cargas resistivas. Su suma fasorial, la corriente del neutro, es de 8,7 A." pie="Con 30 A, 20 A y 25 A en las fases y cargas resistivas, el neutro lleva 8,7 A, no 75 A ni 0 A." />
+
+Con cargas no lineales, como computadoras, luminarias LED y variadores, los armónicos triples de las tres fases se suman en el neutro, que puede llevar más corriente que las fases (M2-L08). Por eso el neutro también se mide con la pinza.
+
+<Comprueba pregunta="Un subtablero de 208Y/120 V tiene 30 A, 20 A y 25 A en sus fases, todas con cargas resistivas. ¿El neutro lleva 75 A, 0 A u otra cosa?">Otra cosa: la suma fasorial. Con la fórmula, $I_N = \sqrt{900 + 400 + 625 - 600 - 500 - 750} = \sqrt{75} \approx 8{,}7\ \text{A}$.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Desbalance de la bomba de 40 HP de la estación de bombeo" verificar={[{expr:'40*0.7457', esperado:29.83}, {expr:'(471+477+492)/3', esperado:480}, {expr:'max(abs(471-480), abs(477-480), abs(492-480))', esperado:12}, {expr:'100*12/480', esperado:2.5}, {expr:'0.92*40', esperado:36.8}, {expr:'36.8*0.7457', esperado:27.44}, {expr:'(40+45+53)/3', esperado:46}, {expr:'max(abs(40-46), abs(45-46), abs(53-46))', esperado:7}, {expr:'100*7/46', esperado:15.22}, {expr:'(100*7/46)/(100*12/480)', esperado:6.09}, {expr:'(471-480)+(477-480)+(492-480)+12', esperado:12}, {expr:'480*2.5/100', esperado:12}]}>
+  <Datos>Motor -M1: 40 HP (29,8 kW), 460 V, corriente de placa 48 A, en un sistema de 480 V. Con la bomba en marcha mides en sus bornes $V_{L1\text{-}L2} = 471\ \text{V}$, $V_{L2\text{-}L3} = 477\ \text{V}$ y $V_{L3\text{-}L1} = 492\ \text{V}$. Con la pinza: $I_{L1} = 40\ \text{A}$, $I_{L2} = 45\ \text{A}$ e $I_{L3} = 53\ \text{A}$.</Datos>
+  <Paso n="1" titulo="Promedio de las tensiones">$V_{\text{prom}} = \dfrac{(471 + 477 + 492)\ \text{V}}{3} = \dfrac{1440\ \text{V}}{3} = 480\ \text{V}$ <Porque>NEMA divide entre el promedio medido, no entre la tensión nominal.</Porque></Paso>
+  <Paso n="2" titulo="Desviación máxima">$|471 - 480| = 9\ \text{V}$; $|477 - 480| = 3\ \text{V}$; $|492 - 480| = 12\ \text{V}$. La mayor es 12 V. <Porque>Cuenta la desviación más grande, por encima o por debajo del promedio.</Porque></Paso>
+  <Paso n="3" titulo="Desbalance de tensión">$D_V = 100 \cdot \dfrac{12\ \text{V}}{480\ \text{V}} = 2{,}5\ \%$ <Porque>Pasa de 1 %, el límite de NEMA que viste arriba: hay que desclasificar el motor.</Porque></Paso>
+  <Paso n="4" titulo="Potencia admisible"><Revision id="m2-l03-r09" tipo="tabla" severidad="media" ref="NEMA MG 1, 14.36 (Figura 14-1)" confianza="media" estado="pendiente" motivo="Factor de la tabla nema-mg1-desbalance, sin verificar. Si cambia, recalcula 36,8 HP y 27,4 kW y las expresiones de verificar (0.92).">Con 2,5 %, la curva da $f$ = <ValorTabla tabla="nema-mg1-desbalance" fila="2.5" columna="factor" />, así que $P_{\text{adm}} = 0{,}92 \cdot 40\ \text{HP} = 36{,}8\ \text{HP}$ (27,4 kW).</Revision> <Porque>La corriente promedio, 46 A, está cerca de los 48 A de placa: la bomba pide casi toda su potencia, y con este desbalance va sobrecargada.</Porque></Paso>
+  <Paso n="5" titulo="Desbalance de corriente">$I_{\text{prom}} = 46\ \text{A}$; la mayor desviación es $|53 - 46| = 7\ \text{A}$; $D_I = 100 \cdot \dfrac{7\ \text{A}}{46\ \text{A}} = 15{,}2\ \%$, unas 6 veces el de tensión. <Porque>L3, con 53 A, supera la corriente de placa: es la fase que más calienta el devanado.</Porque></Paso>
+  <Resultado>Desbalance de tensión de 2,5 % y de corriente de 15,2 %. Mientras se corrige la causa, la bomba no debería dar más de 36,8 HP.</Resultado>
+  <Comprobacion>Las desviaciones con signo suman cero: −9 V − 3 V + 12 V = 0 ✓. Y el 2,5 % de 480 V son 12 V, la desviación máxima ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Bomba del hidroneumático de un edificio de 208 V">
+  <Paso n="1" visible>Con la bomba en marcha mides en sus bornes 203 V, 210 V y 211 V entre fases. El promedio es (203 + 210 + 211) / 3 = 208 V y las desviaciones son 5 V, 2 V y 3 V.</Paso>
+  <Paso n="2" oculto respuesta="2.4" unidad="%" tolerancia="0.05">Calcula el desbalance de tensión: $D_V = 100 \cdot \Delta V_{\text{máx}} / V_{\text{prom}}$.</Paso>
+  <Paso n="3" oculto respuesta="12" unidad="%" tolerancia="0.1">La pinza marca 22 A, 25 A y 28 A en las tres fases. Calcula el desbalance de corriente.</Paso>
+  <Paso n="4" oculto pregunta="¿Puede la bomba dar su potencia de placa? ¿Qué revisas primero?"><Revision id="m2-l03-r10" tipo="normativa" severidad="media" ref="NEMA MG 1, 12.45 y 14.36" confianza="media" estado="pendiente" motivo="Mismo criterio que m2-l03-r08 (umbral de 1 % de NEMA MG 1); confirmar con la norma.">No: 2,4 % pasa de 1 %, así que NEMA pide desclasificarla mientras dure el desbalance.</Revision> Revisa primero el reparto de las cargas monofásicas entre las fases y las conexiones del tablero. Si el desbalance viene de la red, repórtalo a la distribuidora.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m2-l03-r11" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Descripción general de la distribución local: bancos de transformadores monofásicos y conexiones en delta abierto.">
+En muchas zonas, la distribución usa bancos de transformadores monofásicos en los postes, y algunos trabajan en delta abierto, con solo dos. Si un transformador del banco tiene otra derivación o está más cargado, las tensiones entre fases ya llegan desbalanceadas a la planta.
+</Revision>
+
+En edificios de 208Y/120 V, la causa más común es el mal reparto de las cargas monofásicas entre las fases. Mide las tres fases y el neutro antes de culpar al motor.
+
+<Revision id="m2-l03-r12" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Práctica local en tableros de bombas; las funciones del relé de supervisión dependen del modelo.">
+Después de un cambio de transformador o de una reconexión de la acometida, la secuencia puede quedar invertida. Por eso muchos tableros de bombas llevan un relé de supervisión de red que, según el modelo, impide el arranque si la secuencia está invertida, si falta una fase o si el desbalance es excesivo (M5-L03 y práctica P14).
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Medir cerca de partes energizadas">
+- La pinza no abre el circuito, pero tus manos y sus mandíbulas entran en un tablero energizado: medir corriente o secuencia con tensión es trabajo de personal calificado, con EPP y procedimiento. Para aprender, haz la práctica P02 con instructor.
+- <Revision id="m2-l03-r13" tipo="seguridad" severidad="media" ref="IEC 61010-2-032" confianza="media" estado="pendiente" motivo="Prácticas de medición con pinza; tipo A según IEC 61010-2-032 (sensor apto para conductores desnudos energizados). Confirmar con la edición vigente.">Usa una pinza y un secuencímetro con la categoría de medición del punto donde mides (M2-L01). Mantén la mano detrás de la barrera táctil y abraza solo conductores aislados, salvo que la pinza esté marcada para conductores desnudos energizados (sensor tipo A de la IEC 61010-2-032).</Revision>
+- <Revision id="m2-l03-r14" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Prácticas de conexión del secuencímetro y de cambio de fases; el procedimiento completo de bloqueo y etiquetado se trata en el módulo 6.">Cuando el procedimiento lo permita, conecta las puntas del secuencímetro con el circuito desenergizado y bloqueado, y lee después de energizar. Para intercambiar fases, desenergiza, bloquea y verifica la ausencia de tensión, como verás en el módulo 6.</Revision>
+- <Revision id="m2-l03-r15" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Prueba de sentido de giro por impulso: condiciones generales; las particulares dependen de la máquina.">Si compruebas el giro con un arranque breve, hazlo con la carga desacoplada cuando se pueda, las guardas puestas y nadie cerca del eje. En equipos que se dañan al girar al revés, comprueba antes el giro con el motor desenergizado.</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Abrazar el cable completo** → con la fase y el neutro, o las tres fases, dentro de las mandíbulas, la pinza marca casi 0 A. Abraza un solo conductor.
+- **Medir el arranque con la lectura normal** → la pantalla promedia y llega tarde al pico. Activa la función de irrupción (Inrush) antes de dar la marcha.
+- **Medir CC con una pinza de solo CA, o sin ponerla a cero** → la de solo CA no ve la corriente continua; la de efecto Hall necesita el cero antes de medir.
+- **Calcular el desbalance con la diferencia entre la mayor y la menor, o con la tensión nominal** → NEMA usa la mayor desviación respecto del promedio de las tres tensiones entre fases medidas.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="desbalance-de-tension">Escribe las tensiones entre fases 441 V, 452 V y 457 V y una potencia de 25 HP. Resultado esperado: promedio 450 V, desviación máxima 9 V, desbalance de 2,0 % y la potencia admisible según la curva.</Herramienta>
+
+<Herramienta tipo="calculadora" id="desbalance-de-tension">Borra las tensiones y escribe solo las corrientes 22 A, 25 A y 28 A. Resultado esperado: desbalance de corriente de 12,0 %, sin reducción de potencia: la curva de NEMA es solo para tensiones.</Herramienta>
+
+En el taller, con instructor, mides las corrientes, la secuencia y el desbalance de un motor real en la práctica P02.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- La pinza mide sin abrir el circuito, como transformador de corriente (solo CA) o con efecto Hall (CA y CC). Abraza un solo conductor.
+- Todos los conductores activos juntos suman cero; lo que sobra es corriente de fuga, y se mide con la pinza de fuga.
+- La corriente de arranque se captura con la función de irrupción (Inrush): la lectura normal no alcanza el pico.
+- Comprueba la secuencia de fases con el secuencímetro antes de poner en marcha un motor; intercambiar dos fases invierte el giro.
+- Desbalance según NEMA MG 1: mayor desviación respecto del promedio, dividida entre el promedio. Por encima de 1 %, desclasifica el motor y busca la causa.
+</Resumen>
+
+<FichaDescarga id="f12-medicion-segura" />
+
+## Normas y fuentes
+
+- IEC 61010-2-032: seguridad de los sensores de corriente portátiles (pinzas amperimétricas). Referencia internacional usada en la industria venezolana.
+- IEC 61010-1: categorías de medición (ver M2-L01).
+- NEMA MG 1, cláusulas 12.45 y 14.36 (Figura 14-1): desbalance de tensión y reducción de potencia de motores.
+- IEC 60034-8: marcado de bornes y sentido de giro de las máquinas rotativas.
+- U.S. DOE, *Premium Efficiency Motor Selection and Application Guide* (2014): relación entre el desbalance de tensión y el de corriente.
+- Calculadora «Desbalance de tensión» del sitio: herramienta educativa.

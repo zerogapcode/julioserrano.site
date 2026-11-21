@@ -1,0 +1,99 @@
+# Autoevaluación de M3-L01 · El Código Eléctrico Nacional y la normativa venezolana
+# 8 preguntas: p01–p05 sobre la lección; p06, p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "La Nota 4 de la Sección 210.19(A) del CEN habla de una caída de tensión de 3 % en los circuitos ramales. ¿Qué tipo de texto es?"
+    opciones:
+      - { texto: "Informativo: orienta y recomienda, pero no es un requisito exigible.", correcta: true, retro: "Correcto: las notas explican o recomiendan. Superar el 3 % es una mala práctica, pero no un incumplimiento del CEN." }
+      - { texto: "Obligatorio: el inspector puede rechazar la instalación por pasar de 3 %.", retro: "Las notas no se pueden exigir como requisito del CEN. Solo sería obligatorio si lo pide la especificación del proyecto o el contrato." }
+      - { texto: "Una excepción a la regla de ampacidad de la Sección 210.19(A).", retro: "La excepción de 210.19(A) es otra: permite no aplicar el 125 % cuando el conjunto está listado para trabajar al 100 %. La nota solo informa." }
+      - { texto: "Permisivo: te autoriza a usar un conductor más pequeño.", retro: "El texto permisivo usa «se permite» y abre una opción. La nota no da permisos: informa sobre la eficiencia del circuito." }
+    explicacion: "El CEN distingue texto obligatorio («debe», «no debe», «no excederá»), permisivo («se permite», «no se exige») y notas. Las notas son informativas: la de 3 % en el ramal y 5 % en total es una recomendación de eficiencia, no un requisito."
+    dificultad: 1
+
+  - id: p02
+    tipo: relacionar
+    enunciado: "Relaciona cada norma con lo que trata."
+    pares:
+      - { izquierda: "CEN (FONDONORMA 200:2009)", derecha: "Instalaciones eléctricas de los inmuebles, desde el punto de entrega" }
+      - { izquierda: "NVF 734:2004", derecha: "Líneas, transformadores y subestaciones de la empresa eléctrica" }
+      - { izquierda: "NTF 398:2011", derecha: "Símbolos de los planos de instalaciones en inmuebles" }
+      - { izquierda: "NTF 391:2011", derecha: "Símbolos de sistemas de potencia y esquemas unifilares" }
+      - { izquierda: "NTF 599:2013", derecha: "Protección contra rayos" }
+      - { izquierda: "NFPA 70 (NEC) 2005 y 2008", derecha: "Base técnica a partir de la cual se redactó el CEN" }
+    explicacion: "El CEN cubre la instalación del inmueble; antes del punto de entrega rigen la NVF 734 y las normas de la empresa. La NTF 398 y la NTF 391 dan los símbolos de planos y de sistemas de potencia, la NTF 599 trata los rayos y el NEC 2005 y 2008 es la base del CEN."
+    dificultad: 1
+
+  - id: p03
+    tipo: ordenar
+    enunciado: "Ordena los pasos para buscar un requisito en el CEN."
+    elementos:
+      - "Define el tema y búscalo en el índice o en la lista de secciones."
+      - "Lee en la Sección 100 las definiciones de las palabras clave."
+      - "Lee la regla general en los capítulos 1 a 4."
+      - "Revisa si los capítulos 5, 6 o 7 la modifican para ese lugar o equipo."
+      - "Lee las excepciones y las notas, y comprueba si cumples sus condiciones."
+      - "Anota la cita exacta: «CEN, Sección …»."
+    explicacion: "Primero ubicas el tema y aclaras los términos con las definiciones. Luego lees la regla general (capítulos 1 a 4) y lo que le cambian los capítulos especiales (5 a 7). Al final revisas excepciones y notas, y citas la sección exacta para que cualquiera pueda comprobarla."
+    dificultad: 2
+
+  - id: p04
+    tipo: numerica
+    enunciado: "En un circuito ramal de 120 V mides 5,4 V de caída hasta el tomacorriente más lejano, con la carga conectada. ¿Qué porcentaje de caída es?"
+    respuesta: { valor: 4.5, unidad: "%", tolerancia: { abs: 0.1 }, decimales: 1 }
+    verificar: { expr: "5.4/120*100" }
+    erroresComunes:
+      - { valor: 0.045, tolerancia: { abs: 0.002 }, retro: "Ese es el cociente 5,4 / 120 sin multiplicar por 100. En porcentaje es 4,5 %." }
+      - { valor: 22.2, tolerancia: { abs: 0.2 }, retro: "Dividiste 120 entre 5,4. La caída en porcentaje es la caída dividida entre la tensión nominal: 5,4 / 120 · 100." }
+      - { valor: 95.5, tolerancia: { abs: 0.2 }, retro: "Ese es el porcentaje de tensión que llega a la carga (114,6 V de 120 V), no la caída." }
+    explicacion: "ΔV% = 5,4 V / 120 V · 100 = 4,5 %. Supera el 3 % que recomienda la Nota 4 de la Sección 210.19(A). No es un incumplimiento del CEN, pero conviene aumentar el calibre o acortar el circuito."
+    dificultad: 1
+
+  - id: p05
+    tipo: opcion-multiple
+    enunciado: "¿Cuáles de estos textos, escritos al estilo del CEN, son obligatorios? Marca todos los correctos."
+    opciones:
+      - { texto: "«Los conductores deben tener una ampacidad no menor que la carga a servir.»", correcta: true, retro: "Sí: «deben» es lenguaje obligatorio." }
+      - { texto: "«La protección contra sobrecorriente no excederá lo indicado en (D)(1) a (D)(7).»", correcta: true, retro: "Sí: el futuro «no excederá» equivale a «no debe exceder». Así está redactada la Sección 240.4(D)." }
+      - { texto: "«Los equipos listados serán instalados según las instrucciones de su listado.»", correcta: true, retro: "Sí: el futuro «serán instalados» expresa una obligación." }
+      - { texto: "«Se permite usar el valor normalizado inmediato superior si se cumplen todas las condiciones siguientes.»", retro: "No: «se permite» abre una opción. Aunque cumplas las condiciones, no estás obligado a usarla." }
+      - { texto: "«Nota: los conductores dimensionados para una caída de 3 % dan una eficiencia razonable.»", retro: "No: es una nota. Informa y recomienda, pero no es exigible." }
+    explicacion: "Obligan «debe», «no debe» y el futuro («será», «no excederá»). «Se permite» y «no se exige» son permisivos: dan opciones. Las notas solo informan. Lee siempre el verbo antes de decidir si algo es exigible."
+    dificultad: 2
+
+  - id: p06
+    tipo: verdadero-falso
+    repasoDe: M1-L09
+    enunciado: "El CEN fija un color para cada fase: por ejemplo, negro para L1, rojo para L2 y azul para L3."
+    respuesta: false
+    retroVerdadero: "Es falso: el CEN fija el color del neutro y el del conductor de puesta a tierra de equipos, pero no el de las fases. Los colores de fase son costumbre, no requisito."
+    retroFalso: "Correcto: el CEN no fija colores de fase. Por eso, antes de trabajar, mides y no te guías por el color."
+    explicacion: "El CEN fija el neutro blanco o gris (Sección 200.6) y el conductor de puesta a tierra de equipos verde o verde con franjas amarillas (Sección 250.119). Para las fases no fija colores: el color no te dice a qué sistema ni a qué fase pertenece un conductor (M1-L09)."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M2-L01
+    enunciado: "Vas a medir la tensión en los bornes del interruptor principal, en la entrada de servicio de una planta de 480 V. ¿Qué categoría de medición necesita tu instrumento como mínimo?"
+    opciones:
+      - { texto: "CAT IV, con una tensión nominal de 600 V o más.", correcta: true, retro: "Correcto: la entrada de servicio y la protección principal son el origen de la instalación, donde llegan los transitorios mayores." }
+      - { texto: "CAT III, porque es un tablero de distribución.", retro: "CAT III corresponde a tableros de distribución y CCM aguas abajo. En el origen de la instalación hace falta CAT IV." }
+      - { texto: "CAT II, porque solo vas a medir tensión.", retro: "CAT II es para tomacorrientes y equipos enchufados. La función que uses no cambia la energía disponible en el punto." }
+      - { texto: "Cualquier instrumento de 1000 V: solo importa la tensión nominal.", retro: "Importan las dos cosas: la tensión nominal y la categoría. Un CAT II de 1000 V no aguanta los transitorios de la entrada de servicio." }
+    explicacion: "La IEC 61010-1 clasifica los puntos de medición: CAT IV en el origen de la instalación (acometida, medidor y protección principal), CAT III en la distribución y CAT II en los puntos de uso. Es una referencia internacional, no una ley venezolana, pero su criterio protege tu vida. La medición con tensión la hace solo personal calificado, con EPP y procedimiento."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M2-L08
+    enunciado: "Un tablero de 208Y/120 V alimenta muchas computadoras y luminarias LED. Con las fases equilibradas, la pinza marca en el neutro más corriente que en cualquier fase. ¿Cuál es la causa más probable?"
+    opciones:
+      - { texto: "Las corrientes de tercer armónico de las cargas no lineales se suman en el neutro.", correcta: true, retro: "Correcto: los armónicos múltiplos de tres de las tres fases están en fase entre sí y se suman en el neutro en lugar de cancelarse." }
+      - { texto: "El neutro está flojo y por eso marca más corriente.", retro: "Una mala conexión calienta el borne y altera las tensiones, pero no hace que el neutro lleve más corriente que las fases." }
+      - { texto: "Las fases están desequilibradas.", retro: "El enunciado dice que están equilibradas. Con cargas lineales equilibradas, la corriente del neutro sería casi cero." }
+      - { texto: "El factor de potencia de desplazamiento es bajo.", retro: "Un FP bajo aumenta la corriente de las fases, pero con cargas lineales equilibradas no la envía al neutro." }
+    explicacion: "Las fuentes electrónicas y los controladores LED son cargas no lineales. Sus corrientes de tercer armónico (y de los demás múltiplos de tres) no se cancelan en el neutro: se suman, y el neutro puede llevar más corriente que las fases (M2-L08)."
+    dificultad: 2

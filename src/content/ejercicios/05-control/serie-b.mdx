@@ -1,7 +1,1106 @@
 ---
 modulo: control
 serie: B
-titulo: "Serie B — Control industrial"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Serie B — Control industrial: nivel intermedio"
+descripcion: "Doce ejercicios intermedios: numeración, temporizadores con cortes, térmico y falta de fase, fallas del arranque directo, finales de carrera, estrella-triángulo, PNP y ladder."
+estado: generado
+actualizado: 2026-11-19
 ---
+
+Doce ejercicios de dificultad 2. Aquí ya no basta con seguir una vía: tienes que juntar el esquema con los tiempos, la placa del motor, las mediciones y el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009). Cuando haya un campo, escribe tu resultado (acepta coma o punto decimal). Después abre la solución y compara paso a paso.
+
+Los temas siguen el orden de las lecciones del módulo: lectura y numeración de esquemas (EJ-M5-013 y 014), diagramas de tiempo (015 y 016), ajuste del relé térmico (017 y 018), fallas del arranque directo (019 y 020), finales de carrera en la inversión de giro (021), estrella-triángulo (022), sensores PNP y NPN (023) e inversión de giro programada en ladder (024).
+
+<Seguridad nivel="advertencia" titulo="Las mediciones son datos del ejercicio">
+
+<Revision id="ej-m5-b-r01" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Recordatorio general para las mediciones y reparaciones de la serie. El procedimiento completo de bloqueo y etiquetado y la selección de EPP están en el Módulo 6, con sus propias marcas.">
+
+En esta serie, las lecturas con tensión vienen dadas. En un tablero real, toda medición con tensión la hace solo personal calificado, con EPP y procedimiento. Para reparar o medir resistencia, abre -Q1 y aplica bloqueo y etiquetado, como verás en el Módulo 6. Para practicar, usa los simuladores o un mando de 24 V con tu instructor.
+
+</Revision>
+
+</Seguridad>
+
+### Lectura de esquemas y numeración de conductores
+
+<Ejercicio id="EJ-M5-013" dificultad={2} tipo="lectura-de-esquema">
+<Enunciado>
+
+En un almacén del puerto de Puerto Cabello (Carabobo), dos cintas en línea cargan sacos de maíz en los camiones. La cinta de alimentación -M2 recibe los sacos del depósito y los entrega a la cinta de descarga -M1, que los lleva al camión. Cada motor tiene su contactor y su relé térmico: -K1 y -F2 para -M1, -K2 y -F5 para -M2. Este es el mando:
+
+```esquema titulo="Arranque secuencial de dos cintas con paro en orden inverso" id="ej-m5-013-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+S0 = pulsador-emergencia "Emergencia"
+F2 = rele-termico
+F5 = rele-termico
+S1 = pulsador "Paro M1"
+S2 = pulsador "Marcha M1"
+S3 = pulsador "Paro M2"
+S4 = pulsador "Marcha M2"
+K1 = contactor "Cinta de descarga"
+K2 = contactor "Cinta de alimentación"
+H1 = lampara verde "M1 en marcha"
+H3 = lampara verde "M2 en marcha"
+H2 = lampara ambar "Falla"
+via: S0[11-12] {2} F2[95-96] {3} ( S1[11-12] | K2[23-24] ) {4} ( S2[13-14] | K1[13-14] ) {5} K1
+via: {2} F5[95-96] {6} S3[11-12] {7} ( S4[13-14] | K2[13-14] ) {8} K1[23-24] {9} K2
+via: K1[43-44] H1
+via: K2[43-44] H3
+via: ( F2[97-98] | F5[97-98] ) H2
+```
+
+**Se pide**
+
+1. Escribe el espejo de contactos (la tabla de referencias cruzadas) de -K1 y de -K2: cada contacto, la vía donde está y para qué sirve.
+2. Con todo parado, el operador pulsa primero -S4 «Marcha M2». ¿Qué pasa y por qué?
+3. Con las dos cintas en marcha, pulsa -S1 «Paro M1». ¿Qué pasa? ¿Por qué se diseñó así?
+4. Con las dos en marcha, dispara -F2 por una sobrecarga de -M1. ¿Qué cintas se paran? ¿Y si el que dispara es -F5?
+5. ¿Qué pasa si alguien pulsa la seta -S0?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. El espejo de contactos.** Busca cada contacto de -K1 y de -K2 en las vías. Es la misma tabla que el esquema dibuja debajo de cada bobina, con la función de cada uno:
+
+<Tabla titulo="Referencias cruzadas de -K1 y -K2">
+
+| Contacto | Vía | Función |
+|---|---|---|
+| -K1 (13-14) | 1 | Retención de -K1 |
+| -K1 (23-24) | 2 | Permiso: -K2 solo cierra con -M1 en marcha |
+| -K1 (43-44) | 3 | Lámpara -H1 «M1 en marcha» |
+| -K2 (13-14) | 2 | Retención de -K2 |
+| -K2 (23-24) | 1 | Puentea a -S1: -M1 no para mientras -M2 marche |
+| -K2 (43-44) | 4 | Lámpara -H3 «M2 en marcha» |
+
+</Tabla>
+
+Los seis son NA (el segundo borne termina en 4). Los contactos principales de cada contactor están en su circuito de potencia, que aquí no se dibuja.
+
+**Paso 2. Marcha M2 primero.** En la vía 2, la bobina de -K2 tiene en serie el 23-24 de -K1, entre los conductores 8 y 9. Con -K1 abierto, ese contacto está abierto: pulsar -S4 no hace nada. -M2 solo puede arrancar después de -M1. Así nunca se descargan sacos sobre una cinta parada.
+
+**Paso 3. Paro M1 con las dos en marcha.** -S1 está en paralelo con el 23-24 de -K2. Mientras -K2 esté cerrado, la corriente de la vía 1 pasa por ese contacto aunque -S1 se abra: -M1 sigue en marcha. Es el paro en orden inverso: primero se para la alimentación con -S3 y, cuando la descarga se vacía, se para con -S1.
+
+La seta -S0 sigue parando todo en cualquier momento.
+
+**Paso 4. Disparo de los térmicos.**
+
+- -F2 abre su 95-96 entre los conductores 2 y 3, antes del paralelo de -S1 con el 23-24 de -K2: -K1 cae. Al caer, su 23-24 abre la vía 2 y -K2 cae también. Se paran las dos cintas casi a la vez y -H2 enciende por el 97-98 de -F2. La alimentación no sigue echando sacos sobre una descarga parada.
+- -F5 está solo en la vía 2: cae -K2 y -M1 sigue girando hasta vaciarse. -H2 enciende por el 97-98 de -F5. Como el 23-24 de -K2 ya abrió, -S1 vuelve a parar a -M1.
+
+Las dos fallas encienden la misma -H2: para saber cuál relé disparó tienes que abrir el tablero y mirarlos. Una lámpara de falla por motor ahorra ese paso.
+
+**Paso 5. La seta -S0.** Está antes del conductor 2, de donde salen las dos vías: abre todo el mando y las dos cintas se paran a la vez, sin importar el orden. Queda enclavada hasta que la rearmas y, aun así, nada arranca solo: hay que pulsar las marchas otra vez, primero -S2 y después -S4.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Cambiar -S1 porque «no para la cinta»** → con -M2 en marcha, -S1 no debe parar a -M1: lo puentea a propósito el 23-24 de -K2.
+- **Creer que si dispara -F2 la cinta -M2 sigue** → el 23-24 de -K1 está en la vía de -K2: al caer -K1, cae -K2.
+- **Usar el 13-14 de -K1 como permiso de -K2** → el 13-14 ya es la retención de -K1 y cada contacto se usa una sola vez; por eso el permiso va por el 23-24.
+- **Leer el espejo como una lista de lo que hay en la vía de la bobina** → el espejo dice en qué vías están los contactos de ese aparato, estén donde estén.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M5-014" dificultad={2} tipo="lectura-de-esquema" respuesta={{valor:8, unidad:'números', tolerancia:{abs:0}}} verificar={{expr:'5+3'}}>
+<Enunciado>
+
+<Revision id="ej-m5-b-r02" tipo="dato-local" severidad="baja" confianza="alta" estado="pendiente" motivo="Descripción general del sistema de agua de los edificios residenciales venezolanos (cisterna, bomba y tanque elevado).">
+En muchos edificios residenciales de Venezuela, el agua de la calle llega a una cisterna en la planta baja y una bomba la sube a un tanque elevado en la azotea, desde donde baja por gravedad a los apartamentos.
+</Revision>
+
+En un edificio de Los Palos Grandes, en Caracas, la bomba -M1 hace ese trabajo. Te toca rehacer las etiquetas de los cables del tablero, porque el plano viejo no tenía números. Este es el mando:
+
+```esquema titulo="Bomba del tanque elevado: mando sin numerar" id="ej-m5-014-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F4 = rele-supervision "Supervisión de red"
+F2 = rele-termico
+S5 = selector "Automático"
+K5 = rele-nivel "Cisterna con agua"
+B2 = flotador "Tanque lleno"
+K1 = contactor "Bomba"
+H1 = lampara verde "Bomba en marcha"
+H2 = lampara ambar "Falla"
+H3 = lampara ambar "Falla de red"
+retardo: F4 5s
+via: F4[11-14] {1} K5
+via: {1} F2[95-96] S5[13-14] K5[13-14] B2[11-12] K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+via: F4[11-12] H3
+potencia: directo Q1 K1 F2 M1
+```
+
+**Datos**
+
+- Regla de numeración del tablero: cada punto eléctrico distinto lleva un número, y todos los cables unidos a ese punto llevan el mismo número en sus dos extremos. La barra que sale de -F3 se rotula L1 y el retorno, N. El conductor 1 ya está puesto.
+- -F4 es un relé de supervisión de fases que se alimenta de L1, L2 y L3 (esa conexión no sale en el mando). Con la red sana, su 11-14 está cerrado y su 11-12, abierto.
+- -K5 es el relé de nivel de la cisterna: su 13-14 cierra cuando los electrodos detectan agua. -B2 es el flotador del tanque elevado: su NC 11-12 abre cuando el tanque se llena.
+
+**Se pide**
+
+1. Numera los conductores que faltan. ¿Cuántos números distintos usa el mando en total, contando el 1? Este es el valor que comprueba el campo.
+2. Con la red sana, -S5 en «Automático», agua en la cisterna y el tanque a media altura, ¿qué conductores están a 120 V respecto a N?
+3. El tanque se llena. ¿Qué conductores cambian y qué tensión hay entre los bornes 11 y 12 de -B2?
+4. Se pierde la fase L3 en la acometida. ¿Qué hacen -F4, -K5 y -K1, y qué lámpara enciende? ¿Qué pasa cuando la fase vuelve?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Los puntos del mando.** Recorre cada vía de arriba abajo y pon un número nuevo cada vez que pases un contacto, salvo cuando llegas a la barra L1 o a N:
+
+- Vías 1 y 2: el 1 une la salida 14 de -F4, el A1 de -K5 y la entrada 95 de -F2. Siguen el 2 (entre -F2 y -S5), el 3 (entre -S5 y -K5), el 4 (entre -K5 y -B2) y el 5 (entre -B2 y el A1 de -K1).
+- Vías 3, 4 y 5: el 6 (del 44 de -K1 a -H1), el 7 (del 98 de -F2 a -H2) y el 8 (del 12 de -F4 a -H3).
+
+El 43 de -K1, el 97 de -F2 y el 11 de -F4 van a la barra L1; los A2 y los X2, a N. Ninguno lleva número. En total, cinco números en las vías 1 y 2 y tres en las vías 3 a 5:
+
+$$
+\text{números distintos} = 5 + 3 = 8
+$$
+
+```esquema titulo="Bomba del tanque elevado: conductores numerados" id="ej-m5-014-f02"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F4 = rele-supervision "Supervisión de red"
+F2 = rele-termico
+S5 = selector "Automático"
+K5 = rele-nivel "Cisterna con agua"
+B2 = flotador "Tanque lleno"
+K1 = contactor "Bomba"
+H1 = lampara verde "Bomba en marcha"
+H2 = lampara ambar "Falla"
+H3 = lampara ambar "Falla de red"
+retardo: F4 5s
+via: F4[11-14] {1} K5
+via: {1} F2[95-96] {2} S5[13-14] {3} K5[13-14] {4} B2[11-12] {5} K1
+via: K1[43-44] {6} H1
+via: F2[97-98] {7} H2
+via: F4[11-12] {8} H3
+```
+
+**Paso 2. Servicio normal.** Con la red sana, el 11-14 de -F4 está cerrado: el conductor 1 tiene 120 V y -K5 está alimentado. -F2 no ha disparado, -S5 está cerrado, -K5 (13-14) está cerrado por el agua y -B2 está cerrado: los conductores 2, 3, 4 y 5 también tienen 120 V y -K1 está energizado.
+
+Por el 43-44 de -K1, el 6 tiene 120 V y -H1 enciende. El 7 y el 8 están a 0 V: -H2 y -H3 apagadas.
+
+**Paso 3. Tanque lleno.** -B2 abre su 11-12. El conductor 5 pasa a 0 V, porque queda unido a N a través de la bobina; -K1 cae y su 43-44 abre: el 6 también pasa a 0 V y -H1 se apaga. Entre los bornes de -B2 queda toda la tensión de la vía:
+
+$$
+V_{11\text{-}12} = V_4 - V_5 = 120\ \text{V} - 0\ \text{V} = 120\ \text{V}
+$$
+
+Cuando el nivel baja, -B2 cierra y la bomba arranca sola. Es un mando de dos hilos, y aquí eso es justo lo que se busca.
+
+**Paso 4. Falta de fase.** -F4 detecta que falta L3, su relé de salida cae y abre el 11-14: el conductor 1 y todo lo que cuelga de él (del 1 al 5) se quedan sin tensión. -K5 y -K1 caen y la bomba se para; al abrir el 43-44 de -K1, el 6 también pasa a 0 V. A la vez, el 11-12 de -F4 cierra: el 8 pasa a 120 V y enciende -H3 «Falla de red».
+
+Cuando la fase vuelve, -F4 espera su retardo de 5 s y cierra el 11-14; -K5 vuelve a ver agua, -B2 sigue cerrado y la bomba arranca sola.
+
+<Revision id="ej-m5-b-r03" tipo="fabricante" severidad="media" ref="Hojas de datos de relés de supervisión de fases" confianza="media" estado="pendiente" motivo="Funcionamiento de seguridad positiva del relé de supervisión y ajuste de retardo y umbrales: dependen del modelo; confirmar con hojas de datos.">
+-F4 trabaja con seguridad positiva: su relé de salida está energizado mientras la red está sana. Si la fase que se pierde es L1, la que alimenta el mando, todo se queda a oscuras: tampoco puede encender -H3. El retardo de reconexión y los umbrales de tensión se ajustan según el fabricante.
+</Revision>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Dar un número distinto a cada tramo de cable** → los cables unidos al mismo punto llevan el mismo número; si no, el plano y el tablero dejan de coincidir.
+- **Numerar los cables que van a la barra L1 o a N** → con esta regla, la barra de mando es L1 y el retorno es N.
+- **Pensar que -B2 abierto «no tiene tensión»** → un contacto abierto en una vía alimentada tiene toda la tensión entre sus bornes: 120 V.
+- **Esperar que -H3 encienda con cualquier fase perdida** → si la que falta es L1, el mando entero se queda sin tensión.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+### Diagramas de tiempo con temporizadores
+
+<Ejercicio id="EJ-M5-015" dificultad={2} tipo="calculo" respuesta={{valor:22, unidad:'s', tolerancia:{abs:0.5}}} verificar={{expr:'14+8'}}>
+<Enunciado>
+
+En una planta de envases plásticos de Valencia (Carabobo), dos cintas en línea llevan los envases al área de embalaje. La cinta de descarga -M1 (contactor -K1) arranca primero. La de alimentación -M2 (contactor -K2) arranca sola 8 s después, cuando la primera ya va a su velocidad. Lo hace -K4, un temporizador a la conexión ajustado a 8 s.
+
+```esquema titulo="Arranque retardado de la cinta de alimentación" id="ej-m5-015-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+F5 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Cinta de descarga"
+K4 = temporizador-on
+K2 = contactor "Cinta de alimentación"
+H1 = lampara verde "Línea en marcha"
+H2 = lampara ambar "Falla"
+retardo: K4 8s
+via: F2[95-96] {2} F5[95-96] {3} S1[11-12] {4} ( S2[13-14] | K1[13-14] ) {5} K1
+via: {5} K4
+via: {5} K4[15-18] {6} K2
+via: K1[43-44] H1
+via: ( F2[97-98] | F5[97-98] ) H2
+```
+
+**Datos** (pulsaciones cortas; el reloj empieza en t = 0 s con todo parado)
+
+- t = 0 s: el operador pulsa Marcha (-S2).
+- t = 5 s: <Revision id="ej-m5-b-r04" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Corte breve por el recierre automático de un reconectador en la red de distribución; la duración (de fracciones de segundo a pocos segundos) depende del ajuste de la distribuidora.">un recierre de la línea de distribución deja sin tensión toda la fábrica</Revision>. La tensión vuelve en t = 6 s.
+- t = 14 s: el operador ve la línea parada y pulsa Marcha otra vez.
+
+**Se pide**
+
+1. Una tabla con el estado de -K1, de la bobina de -K4, de su contacto 15-18 y de -K2 entre t = 0 s y t = 25 s.
+2. El instante en que arranca -M2. Este es el valor que comprueba el campo.
+3. ¿Por qué -M1 no arrancó sola cuando volvió la tensión, en t = 6 s?
+4. Con la línea en marcha, en t = 30 s dispara -F5. ¿Qué cintas se paran?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Cómo cuenta -K4.** Un temporizador a la conexión empieza a contar cuando su bobina recibe tensión y, al cumplir el tiempo, cierra su 15-18. <Revision id="ej-m5-b-r05" tipo="fabricante" severidad="baja" ref="Hojas de datos de temporizadores" confianza="alta" estado="pendiente" motivo="Reposición del conteo al perder la alimentación: es lo habitual en temporizadores electrónicos a la conexión, pero el tiempo mínimo de interrupción que lo borra depende del modelo.">Si la bobina pierde tensión antes, el conteo se pierde: la próxima vez cuenta los 8 s completos. En la mayoría de los temporizadores electrónicos basta una interrupción muy breve para borrarlo; el tiempo exacto lo da el fabricante.</Revision>
+
+**Paso 2. De 0 a 5 s.** -S2 energiza -K1 (vía 1), que se retiene por su 13-14. El conductor 5 tiene tensión y la bobina de -K4 (vía 2) empieza a contar. En t = 5 s lleva 5 s de los 8.
+
+**Paso 3. El corte, de 5 a 6 s.** Todo el mando se queda sin tensión: -K1 cae y abre su 13-14, y -K4 pierde lo que había contado.
+
+**Paso 4. La tensión vuelve en t = 6 s.** El camino de la vía 1 está abierto en -S2 y en el 13-14 de -K1: no arranca nada. Es la protección por falta de tensión del mando de tres hilos, y por eso -M1 no arranca sola.
+
+**Paso 5. Segunda marcha.** En t = 14 s, -K1 cierra otra vez y -K4 cuenta desde cero:
+
+$$
+t_{M2} = 14\ \text{s} + 8\ \text{s} = 22\ \text{s}
+$$
+
+<Tabla titulo="Estados entre t = 0 s y t = 25 s (1 = con tensión o cerrado; 0 = sin tensión o abierto)">
+
+| Intervalo | -K1 | Bobina de -K4 | -K4 (15-18) | -K2 |
+|---|---|---|---|---|
+| 0 a 5 s | 1 | 1 | 0 | 0 |
+| 5 a 14 s | 0 | 0 | 0 | 0 |
+| 14 a 22 s | 1 | 1 | 0 | 0 |
+| 22 a 25 s | 1 | 1 | 1 | 1 |
+
+</Tabla>
+
+**Paso 6. Disparo de -F5.** El 95-96 de -F5 está en la vía 1, en serie con todo: -K1 cae, el conductor 5 pierde tensión y caen -K4 y -K2. Se paran las dos cintas y -H2 enciende.
+
+Con este esquema se para toda la línea aunque la falla sea de -M2. Para que -M1 siguiera vaciándose, el 95-96 de -F5 tendría que ir en la vía de -K2, como en el ejercicio EJ-M5-013.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Responder 17 s (14 + 3)** → el temporizador a la conexión no guarda los 5 s que contó antes del corte: empieza de cero.
+- **Responder 14 s (6 + 8)** → con mando de tres hilos, -M1 no arranca sola al volver la tensión; el conteo empieza con la segunda marcha.
+- **Responder 8 s** → es lo que pasaría sin el corte.
+- **Confundir el 15-18 con el 15-16** → el 15-16 es el NC temporizado: abriría a los 8 s. Para arrancar -M2 hace falta el NA, el que cierra.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M5-016" dificultad={2} tipo="diseno" respuesta={{valor:15, unidad:'min', tolerancia:{abs:0.1}}} verificar={{expr:'12+3'}}>
+<Enunciado>
+
+En el cuarto frío (la <Revision id="ej-m5-b-r28" tipo="dato-local" severidad="baja" confianza="alta" estado="pendiente" motivo="Regionalismo venezolano para la cámara frigorífica de un comercio.">«cava cuarto»</Revision>) de una carnicería de Maturín (Monagas), el compresor -M1 lo manda el termostato -B1, con mando de dos hilos: cuando la cava se calienta, -B1 cierra y -K1 arranca el compresor; cuando llega a la temperatura, -B1 abre y el compresor para.
+
+<Revision id="ej-m5-b-r06" tipo="fabricante" severidad="media" ref="Instrucciones del fabricante del compresor" confianza="media" estado="pendiente" motivo="Tiempo mínimo entre parada y arranque (protección contra ciclos cortos): depende del compresor y del fabricante; los 3 min son un valor de ejemplo.">
+El fabricante del compresor pide que, después de cada parada, espere al menos 3 min antes de volver a arrancar, para que se igualen las presiones del gas refrigerante.
+</Revision>
+
+Hoy no hay nada que lo impida: si -B1 vuelve a cerrar al minuto, el compresor arranca contra presión, el arranque se alarga y a veces dispara -F2.
+
+**Datos**
+
+- Mando actual, a 120 V CA: una vía con -F2 (95-96), -B1 (13-14) y la bobina de -K1 en serie; -H1 verde por el 43-44 de -K1 y -H2 ámbar por el 97-98 de -F2.
+- Disponible en el almacén: un temporizador a la desconexión -K4 de los que cuentan sin alimentación auxiliar, con bobina de 120 V CA, ajustado a 3 min. Contactos temporizados: 15-16 (NC), 15-18 (NA), 25-26 (NC) y 25-28 (NA).
+- Contactos libres de -K1: 13-14 y 23-24 (NA) y 21-22 (NC).
+
+**Se pide**
+
+1. Diseña el bloqueo: dónde va la bobina de -K4 y qué contacto suyo impide el rearranque. Escribe las vías.
+2. ¿Por qué hace falta el 13-14 de -K1 en paralelo con ese contacto de -K4?
+3. Sucesos: en t = 0 min, -B1 cierra; en t = 12 min, abre; en t = 13,5 min, vuelve a cerrar. ¿En qué minuto arranca otra vez el compresor? Este es el valor que comprueba el campo.
+4. Añade una lámpara blanca -H3 «Espera» que encienda solo mientras dura el bloqueo.
+5. ¿Protege este circuito al compresor después de un corte de energía de 10 s?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Qué tiene que hacer -K4.** Un temporizador a la desconexión conmuta sus contactos temporizados apenas la bobina recibe tensión, y los mantiene así hasta que pasa el tiempo ajustado después de perderla. Si su bobina sigue a -K1, su NC 15-16 queda abierto mientras el compresor marcha y 3 min más después de parar. Ese contacto, en serie con la bobina de -K1, es el bloqueo.
+
+**Paso 2. Las vías.** La bobina de -K4 va por el 23-24 de -K1 (vía 2). El 15-16 de -K4 va en serie con la bobina de -K1 y en paralelo con el 13-14 de -K1 (vía 1). -H3 va por el 25-28 de -K4 en serie con el 21-22 de -K1 (vía 4).
+
+```esquema titulo="Compresor de la cava con bloqueo de rearranque de 3 min" id="ej-m5-016-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+B1 = sensor "Termostato" retencion
+K1 = contactor "Compresor"
+K4 = temporizador-off "Bloqueo de rearranque"
+H1 = lampara verde "Compresor en marcha"
+H3 = lampara blanco "Espera"
+H2 = lampara ambar "Falla"
+retardo: K4 3 min
+via: F2[95-96] {2} B1[13-14] {3} ( K4[15-16] | K1[13-14] ) {4} K1
+via: K1[23-24] {5} K4
+via: K1[43-44] H1
+via: K4[25-28] {6} K1[21-22] {7} H3
+via: F2[97-98] H2
+```
+
+**Paso 3. El 13-14 en paralelo.** Al arrancar, -K1 energiza a -K4 y el 15-16 abre de inmediato. Sin el 13-14 en paralelo, -K1 se cortaría a sí mismo: arrancaría, caería al instante y quedaría bloqueado 3 min, una y otra vez.
+
+Con el 13-14, mientras -K1 está cerrado se mantiene por su propio contacto; el 15-16 solo actúa cuando -K1 ya cayó. No es una retención de tres hilos: si -B1 abre, -K1 cae igual.
+
+**Paso 4. La línea de tiempo.**
+
+- t = 0: -B1 cierra. El 15-16 está cerrado (en reposo) y -K1 arranca. -K4 se energiza y el 15-16 abre, pero -K1 sigue por su 13-14.
+- t = 12 min: -B1 abre, -K1 cae y -K4 pierde tensión: empieza a contar 3 min con el 15-16 abierto.
+- t = 13,5 min: -B1 cierra, pero el 15-16 y el 13-14 están abiertos. El compresor espera.
+- Al cumplirse los 3 min, el 15-16 cierra y -K1 arranca:
+
+$$
+t_{\text{arranque}} = 12\ \text{min} + 3\ \text{min} = 15\ \text{min}
+$$
+
+El tiempo cuenta desde que el compresor paró, no desde que el termostato volvió a pedir frío. Si -B1 hubiera cerrado en t = 16 min, el compresor habría arrancado en el acto.
+
+**Paso 5. La lámpara «Espera».** El 25-28 de -K4 está cerrado mientras el compresor marcha y durante los 3 min siguientes; el 21-22 de -K1 solo está cerrado con -K1 parado. Los dos en serie encienden -H3 exactamente durante el bloqueo.
+
+**Paso 6. Después de un corte.** Sí protege. Con este cableado, -K4 se queda sin tensión en cada parada, así que solo sirve un temporizador a la desconexión que cuente sin alimentación. Es el que hay en el almacén.
+
+Para -K4, un corte con el compresor en marcha es igual que una parada: su bobina pierde tensión y cuenta 3 min. Si la energía vuelve a los 10 s y -B1 pide frío, el 15-16 sigue abierto y el compresor arranca 3 min después del corte. Si el corte llega con el compresor ya parado, no cambia nada: los 3 min siguen contando desde la parada.
+
+<Revision id="ej-m5-b-r07" tipo="fabricante" severidad="media" ref="Hojas de datos de temporizadores a la desconexión" confianza="media" estado="pendiente" motivo="Tipos de temporizador a la desconexión (con o sin alimentación auxiliar) y su comportamiento ante un corte: dependen del modelo; confirmar con la hoja de datos.">
+Esto vale para los temporizadores a la desconexión que cuentan sin alimentación auxiliar, el único tipo que funciona con este cableado. Muchos modelos electrónicos necesitan alimentación fija en A1-A2 y una entrada de mando (B1 o S): A1-A2 van fijos a L1 y N, y el 23-24 de -K1 va a esa entrada. Con ese modelo, un corte sí borra el conteo y el compresor arrancaría al volver la tensión. Revisa la hoja de datos.
+</Revision>
+
+Como protección adicional, no imprescindible con este cableado, se puede añadir un relé de supervisión de red -F4 con retardo de reconexión de 3 min o más (M5-L03). Ese relé vigila la tensión de la red y, si el temporizador fuera de alimentación fija, sería lo que protege al compresor después de un corte.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Usar un temporizador a la conexión** → retrasaría cada arranque, también el primero, y no «recordaría» la última parada.
+- **Poner el 15-18 (NA) en serie con -K1** → el compresor no arrancaría nunca: ese contacto solo está cerrado con -K4 energizado o contando.
+- **Olvidar el 13-14 de -K1 en paralelo** → -K1 se bloquea a sí mismo apenas arranca.
+- **Contar los 3 min desde que -B1 vuelve a cerrar (13,5 + 3 = 16,5 min)** → el tiempo corre desde la parada del compresor.
+- **Creer que un corte de energía borra el bloqueo** → con un temporizador que cuenta sin alimentación, un corte es una parada más: el compresor espera sus 3 min.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+### Ajuste del relé térmico
+
+<Ejercicio id="EJ-M5-017" dificultad={2} tipo="consulta-normativa" respuesta={{valor:42.3, unidad:'A', tolerancia:{abs:0.1}}} verificar={{expr:'1.4*30.2'}}>
+<Enunciado>
+
+En una secadora de arroz de Calabozo (Guárico), el ventilador centrífugo que empuja el aire caliente tiene un rodete grande y pesado: tarda unos 14 s en llegar a su velocidad. Desde que cambiaron el arrancador, el relé térmico -F2 dispara en casi todos los arranques. El electricista de turno propone subir el dial a 40 A «para que aguante».
+
+**Datos**
+
+- Placa del motor -M1: 25 HP (18,5 kW), 460 V, 60 Hz, corriente de placa 30,2 A, factor de servicio (FS) 1,15. Arranque directo en una red de 480 V.
+- -F2: relé térmico clase 10, con rango de 28 a 40 A y el dial en 30,2 A.
+- Medición con la pinza: durante el arranque, unas 6 veces la corriente de placa por 14 s.
+- La compuerta de aire del ventilador queda abierta durante el arranque.
+
+**Se pide**
+
+1. El tope del Código Eléctrico Nacional (CEN, FONDONORMA 200:2009), Sección 430.32(A)(1), para la corriente de disparo de -F2.
+2. Cuándo permite el CEN, Sección 430.32(C), un ajuste mayor, y hasta qué corriente de disparo en este motor. Este es el valor que comprueba el campo.
+3. ¿Se puede poner el dial en 40 A?
+4. ¿Qué solución propones?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. El tope normal.** <Revision id="ej-m5-b-r08" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Porcentajes tomados de NEC 2005/2008; confirmar contra el texto del CEN 2009.">Para motores con FS de 1,15 o más, el relé de sobrecarga se escoge para disparar a no más de 125 % de la corriente de placa <Norma ref="CEN, Sección 430.32(A)(1)" />.</Revision>
+
+$$
+I_{(A)(1)} = 1{,}25 \cdot 30{,}2\ \text{A} = 37{,}8\ \text{A}
+$$
+
+<Revision id="ej-m5-b-r09" tipo="tabla" severidad="alta" ref="IEC 60947-4-1, límites de funcionamiento de los relés de sobrecarga; instrucciones del fabricante" confianza="media" estado="pendiente" motivo="Valores de la tabla de límites de funcionamiento de IEC 60947-4-1 (1,05 y 1,2 veces el ajuste); no hay tabla en src/data/tablas. El criterio para fijar el dial depende del fabricante.">
+Con el dial en 30,2 A, el relé dispara hacia 1,2 × 30,2 = 36,2 A: según la IEC 60947-4-1, no dispara con 1,05 veces su ajuste y sí dispara, en menos de 2 h, con 1,2 veces. Cumple el tope.
+</Revision>
+
+**Paso 2. Cuándo se permite más.**
+
+<Revision id="ej-m5-b-r10" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(C)" confianza="media" estado="pendiente" motivo="Condición y porcentajes (140 % y 130 %) tomados de NEC 2005/2008, 430.32(C); confirmar contra el texto del CEN 2009.">
+
+Si el relé escogido según 430.32(A)(1) no deja arrancar el motor o no aguanta su carga, el CEN permite un ajuste mayor <Norma ref="CEN, Sección 430.32(C)" />. La corriente de disparo no debe pasar de:
+
+- 140 % de la corriente de placa en motores con FS de 1,15 o más, o con aumento de temperatura marcado de 40 °C o menos;
+- 130 % en todos los demás.
+
+</Revision>
+
+Este motor tiene FS de 1,15: le toca el 140 %.
+
+$$
+I_{(C)} = 1{,}40 \cdot 30{,}2\ \text{A} = 42{,}3\ \text{A}
+$$
+
+**Paso 3. El dial en 40 A.** El relé dispararía hacia $1{,}2 \cdot 40\ \text{A} = 48\ \text{A}$, el 159 % de la corriente de placa: pasa el tope de 42,3 A. No se puede. El dial más alto compatible con 430.32(C) sería de unos $42{,}28 / 1{,}2 \approx 35{,}2\ \text{A}$ (con el tope sin redondear, y redondeando hacia abajo porque es un máximo), y aun ese es el último recurso: deja al motor menos protegido en marcha y no ataca la causa.
+
+**Paso 4. La causa es el arranque largo.** El problema no es la corriente en marcha, sino 14 s a 6 veces la corriente de placa. La solución, en este orden:
+
+1. Arrancar con la compuerta cerrada. Un ventilador centrífugo con la compuerta cerrada mueve poco aire y pide menos par: acelera más rápido. La compuerta se abre cuando el motor ya llegó a su velocidad.
+2. <Revision id="ej-m5-b-r29" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Medición con tensión durante el arranque en un tablero de 480 V; la selección de EPP y el procedimiento de trabajo están en el Módulo 6.">Medir la tensión durante el arranque (solo personal calificado, con EPP y procedimiento) en los bornes de salida del arrancador, dentro del tablero, o con un registrador instalado con el equipo sin tensión (Módulo 6): una caída grande alarga el arranque.</Revision>
+3. Si el arranque sigue largo, cambiar a un relé de clase 20 o 30, con el dial otra vez en la corriente de placa.
+
+<Revision id="ej-m5-b-r11" tipo="tabla" severidad="alta" ref="IEC 60947-4-1, clases de disparo" confianza="media" estado="pendiente" motivo="Valores de la tabla de clases de disparo de IEC 60947-4-1 (tiempos máximos a 7,2 veces el ajuste para las clases 10, 20 y 30); no hay tabla en src/data/tablas. El tiempo que aguanta el motor con rotor bloqueado depende del fabricante del motor.">
+La clase dice el tiempo máximo de disparo con 7,2 veces el ajuste: 10 s en clase 10, 20 s en clase 20 y 30 s en clase 30. El dial sigue en la corriente de placa; lo que cambia es cuánto tiempo tolera el relé las sobrecorrientes grandes, como la del arranque. Antes, confirma con el fabricante del motor que aguanta un arranque así.
+</Revision>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Subir el dial para que el motor arranque** → el dial fija la protección en marcha; un arranque largo se resuelve con la clase del relé o bajando la carga en el arranque.
+- **Aplicar el 140 % al dial** → el CEN limita la corriente de disparo, y el relé dispara por encima del valor del dial.
+- **Usar 430.32(C) sin probar antes el ajuste normal** → el ajuste mayor solo vale si el de 430.32(A)(1) no deja arrancar o trabajar el motor.
+- <Revision id="ej-m5-b-r12" tipo="normativa" severidad="media" ref="CEN, Sección 430.6(A)(2)" confianza="alta" estado="pendiente" motivo="Numeración y texto tomados del NEC 2005/2008; confirmar contra el texto del CEN 2009.">**Calcular con la corriente de la Tabla 430.250** → para la protección contra sobrecarga manda la corriente de placa (CEN, Sección 430.6(A)(2)).</Revision>
+
+</ErroresComunes>
+
+**Norma.** CEN, Secciones 430.6(A)(2) y 430.32(A)(1) y (C). IEC 60947-4-1, clases de disparo de los relés de sobrecarga.
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M5-018" dificultad={2} tipo="calculo" respuesta={{valor:19.7, unidad:'A', tolerancia:{rel:0.01}}} verificar={{expr:'sqrt(3)*11.4'}}>
+<Enunciado>
+
+En una finca de Barinas, la bomba de riego -M1 arranca en directo a 480 V. En una tormenta cae un rayo cerca y se funde el fusible de potencia -F1 de la fase L3. La bomba sigue girando, con un zumbido más grave, y nadie se entera: el relé térmico -F2, ajustado a la corriente de placa, no dispara. Dos horas después, el motor huele a quemado.
+
+**Datos**
+
+- Placa del motor: 15 HP (11 kW), 460 V, 60 Hz, corriente de placa 19,0 A, FS 1,15. Devanado conectado en triángulo.
+- -F2: relé térmico antiguo, sin sensibilidad a la falta de fase, con el dial en 19,0 A.
+- Antes de la falla, la pinza marcaba 11,4 A en cada fase: la bomba trabaja con poca carga.
+
+**Se pide**
+
+1. Estima la corriente en L1 y L2 con L3 abierta, si la bomba sigue pidiendo la misma potencia. Este es el valor que comprueba el campo.
+2. ¿Por qué -F2 no dispara?
+3. ¿Por qué se quema el motor, si la corriente de línea apenas pasa del dial?
+4. ¿Qué protección le falta a esta bomba?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. La corriente con una fase abierta.** Antes, la potencia entraba por tres líneas; ahora el motor queda alimentado en monofásico, entre L1 y L2:
+
+$$
+P = \sqrt{3} \cdot V \cdot I \cdot FP \qquad \text{y ahora} \qquad P = V \cdot I_1 \cdot FP
+$$
+
+Con la misma potencia, y si el factor de potencia y la eficiencia casi no cambian:
+
+$$
+I_1 = \sqrt{3} \cdot I = \sqrt{3} \cdot 11{,}4\ \text{A} = 19{,}7\ \text{A}
+$$
+
+<Revision id="ej-m5-b-r13" tipo="fabricante" severidad="baja" ref="Comportamiento del motor de inducción con una fase abierta" confianza="media" estado="pendiente" motivo="Aproximación de potencia constante; el aumento real depende del motor y de su carga.">
+Es una aproximación: el aumento real depende del motor y de su carga, y suele ser algo mayor, porque el factor de potencia y la eficiencia empeoran.
+</Revision>
+
+**Paso 2. Lo que ve -F2.** Compara la corriente con el dial:
+
+$$
+\frac{19{,}7\ \text{A}}{19{,}0\ \text{A}} = 1{,}04
+$$
+
+<Revision id="ej-m5-b-r14" tipo="tabla" severidad="alta" ref="IEC 60947-4-1, límites de funcionamiento y sensibilidad a la falta de fase" confianza="media" estado="pendiente" motivo="Valor de la tabla de límites de funcionamiento de IEC 60947-4-1 (no disparo a 1,05 veces el ajuste); no hay tabla en src/data/tablas. Función de sensibilidad a la falta de fase (dispositivo diferencial): confirmar con el texto vigente y con el fabricante del relé.">
+Según la IEC 60947-4-1, un relé de sobrecarga no debe disparar con 1,05 veces su ajuste. Con 1,04 veces, -F2 está por debajo de ese límite: no dispara. Los relés con sensibilidad a la falta de fase (dispositivo diferencial) disparan antes cuando una fase lleva mucha menos corriente que las otras; este relé viejo no la tiene.
+</Revision>
+
+**Paso 3. Lo que pasa dentro del motor.** <Revision id="ej-m5-b-r15" tipo="fabricante" severidad="baja" ref="Comportamiento del motor de inducción con una fase abierta" confianza="media" estado="pendiente" motivo="Reparto de 2/3 calculado con impedancias iguales en los tres devanados; en un motor girando el reparto real cambia con la carga.">Con el devanado en triángulo, el devanado que queda entre L1 y L2 es el único con la tensión completa; los otros dos quedan en serie, con la mitad cada uno. Ese devanado lleva cerca de 2/3 de la corriente de línea:</Revision>
+
+$$
+I_{\text{devanado}} \approx \frac{2}{3} \cdot 19{,}7\ \text{A} = 13{,}1\ \text{A}
+$$
+
+Antes llevaba $11{,}4 / \sqrt{3} = 6{,}6\ \text{A}$: ahora, casi el doble. Las pérdidas en el cobre crecen con el cuadrado de la corriente, así que ese devanado genera unas cuatro veces más calor.
+
+Lo que de verdad cuenta es su corriente nominal de fase:
+
+$$
+I_{\text{fase, nominal}} = \frac{19{,}0\ \text{A}}{\sqrt{3}} = 11{,}0\ \text{A} \qquad \frac{13{,}1\ \text{A}}{11{,}0\ \text{A}} = 1{,}19
+$$
+
+Ese devanado trabaja cerca del 120 % de su nominal, por encima del FS de 1,15, durante horas y sin que -F2 lo vea. Además, la falta de fase induce corrientes que calientan el rotor. La línea marca «apenas por encima del dial», pero un devanado se está quemando.
+
+**Paso 4. Lo que falta.** Una protección que vea la falta de fase.
+
+<Revision id="ej-m5-b-r26" tipo="fabricante" severidad="media" ref="IEC 60947-4-1; hojas de datos de relés electrónicos de protección de motor y de relés de supervisión de fases" confianza="media" estado="pendiente" motivo="Disparo de los relés térmicos sensibles a la falta de fase con poca carga, detección de la falta de fase con tensión regenerada por el motor y punto de conexión del relé de supervisión: dependen del modelo y del fabricante.">
+
+Un relé térmico con sensibilidad a la falta de fase ayuda, pero con tan poca carga no está garantizado que dispare. Hay dos opciones más seguras:
+
+- Un relé electrónico de protección de motor que mida la corriente de las tres fases: dispara por falta de fase o por desequilibrio aunque el motor trabaje con poca carga.
+- Un relé de supervisión de fases -F4 conectado aguas abajo de -F1 (por ejemplo, en los bornes de entrada de -K1), con detección de asimetría. Con el motor girando, la fase abierta queda con la tensión que regenera el propio motor, y eso puede engañar a un relé que solo mide tensión. Su 11-14 va en serie con la bobina de -K1 (M5-L03). Si -F4 se alimenta de la acometida o de la barra, como en el ejercicio EJ-M5-014, no ve un fusible fundido del ramal.
+
+</Revision>
+
+<Revision id="ej-m5-b-r27" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Reposición de fusibles y medición de aislamiento sin tensión; el procedimiento completo de bloqueo y etiquetado está en el Módulo 6.">
+Antes de volver a arrancar, con -Q1 abierto y bloqueado y la ausencia de tensión verificada: averigua por qué se fundió -F1, repónlo con uno del mismo tipo y calibre y mide el aislamiento del motor con el megóhmetro (Módulo 2).
+</Revision>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Creer que el motor está bien porque la corriente de línea casi no pasa del dial** → con una fase abierta cambia el reparto dentro del motor: un devanado lleva casi el doble.
+- **Multiplicar por 2 o por 1,5** → con la misma potencia, la corriente de las dos líneas sanas sube cerca de √3 veces.
+- **Reponer el fusible y arrancar sin más** → el devanado pudo quedar dañado: mide el aislamiento antes.
+- **Bajar el dial por debajo de la placa para que «dispare antes»** → provoca disparos en marcha normal; la falta de fase se protege con el aparato adecuado.
+
+</ErroresComunes>
+
+**Norma.** IEC 60947-4-1: límites de funcionamiento y sensibilidad a la falta de fase de los relés de sobrecarga.
+
+</Solucion>
+</Ejercicio>
+
+### Fallas en el arranque directo
+
+<Ejercicio id="EJ-M5-019" dificultad={2} tipo="diagnostico" respuesta={{valor:0, unidad:'V', tolerancia:{abs:1}}} verificar={{expr:'120-120'}}>
+<Enunciado>
+
+En una panadería industrial de San Cristóbal (Táchira), la amasadora -M1 no arranca. Al pulsar -S2, -K1 no cierra ni zumba y -H1 no enciende. -H2 está apagada; al pulsar el botón de prueba de -F2, -H2 enciende bien (después rearman -F2). El fusible -F3 está sano.
+
+```esquema titulo="Amasadora: arranque directo con conductores numerados" id="ej-m5-019-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Amasadora"
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+potencia: directo Q1 K1 F2 M1
+```
+
+Un electricista calificado, con EPP, mide con tensión mientras su ayudante mantiene pulsado -S2:
+
+<Tabla titulo="Mediciones con -S2 pulsado, respecto a N">
+
+| Punto | Lectura |
+|---|---|
+| -F3, borne 2 | 120 V |
+| Conductor 2 | 120 V |
+| Conductor 3 | 120 V |
+| Conductor 4 (-K1, A1) | 120 V |
+| -K1, A2 | 120 V |
+
+</Tabla>
+
+**Se pide**
+
+1. La tensión entre A1 y A2 de la bobina de -K1. Este es el valor que comprueba el campo.
+2. Qué partes del circuito descartas con estas lecturas.
+3. Dónde está la falla. ¿En qué se diferencia de una bobina abierta?
+4. Qué te dice la prueba de -H2 con el botón de -F2.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. La tensión en la bobina.** Es la diferencia entre sus dos bornes:
+
+$$
+V_{A1\text{-}A2} = V_{A1} - V_{A2} = 120\ \text{V} - 120\ \text{V} = 0\ \text{V}
+$$
+
+La bobina no tiene tensión entre sus bornes: por eso no cierra ni zumba.
+
+**Paso 2. Lo que se descarta.** Con -S2 pulsado llegan 120 V hasta A1: -F3, el 95-96 de -F2, -S1, -S2 y los conductores 2, 3 y 4 están bien.
+
+**Paso 3. La falla.** A2 debería estar unido a N y marcar 0 V. Marca 120 V porque el voltímetro cierra el circuito a través de la bobina: su impedancia de entrada, de unos 10 MΩ, es enorme frente a la de la bobina, que casi no se lleva tensión.
+
+Entonces A2 no está unido a N: el cable de A2 a la barra N está suelto o cortado, en el borne de la bobina o en la bornera.
+
+<Tabla titulo="Retorno abierto o bobina abierta: lecturas con -S2 pulsado">
+
+| Medición | Retorno de A2 abierto | Bobina abierta |
+|---|---|---|
+| A1 a N | 120 V | 120 V |
+| A2 a N | 120 V | 0 V |
+| A1 a A2 | 0 V | 120 V |
+
+</Tabla>
+
+**Paso 4. La prueba de -H2.** -H2 retorna a la misma barra N. Si enciende con el botón de prueba, la barra N y el neutro del mando están bien: la falla está solo en el tramo de A2 a la barra.
+
+<Revision id="ej-m5-b-r16" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Reparación sin tensión y prueba funcional; el procedimiento completo de bloqueo y etiquetado está en el Módulo 6.">
+Para reparar: con -Q1 abierto y bloqueado y la ausencia de tensión verificada, aprieta o rehace el cable de A2 a N y revisa sus terminales. Después prueba la marcha, la retención y el paro.
+</Revision>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Cambiar la bobina porque «le llegan 120 V y no cierra»** → mide entre A1 y A2, no solo de A1 a N.
+- **Pensar que los 120 V en A2 son un cortocircuito** → es la tensión de L1, que pasa por la bobina hasta el voltímetro porque A2 no tiene retorno.
+- **Descartar la lectura de A2 como «tensión fantasma»** → aquí es real: A2 está conectado a L1 a través de la bobina.
+- **Revisar los pulsadores** → con 120 V en el conductor 4 y -S2 pulsado, -S1 y -S2 están bien.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M5-020" dificultad={2} tipo="diagnostico">
+<Enunciado>
+
+En una tostadora de café de Boconó (Trujillo), el agitador del enfriador de granos -M1 arranca en directo. La semana pasada cambiaron la estación de pulsadores, que estaba rota. Desde entonces -S2 arranca bien, pero -S1 no para el agitador: mientras lo pulsas, -H1 sigue encendida. La seta -S0 sí lo para. Este es el plano del tablero:
+
+```esquema titulo="Agitador del enfriador: mando según el plano" id="ej-m5-020-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+S0 = pulsador-emergencia "Emergencia"
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Agitador"
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: S0[11-12] {2} F2[95-96] {3} S1[11-12] {4} ( S2[13-14] | K1[13-14] ) {5} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+```
+
+**Mediciones**
+
+- Con tensión (electricista calificado, con EPP), con el agitador en marcha y -S1 pulsado: entre A1 y A2 de -K1 hay 120 V.
+- Sin tensión (con -Q1 y -F3 abiertos y bloqueados y la ausencia de tensión verificada), con el óhmetro:
+
+<Tabla titulo="Mediciones sin tensión en la estación nueva">
+
+| Entre | Condición | Lectura |
+|---|---|---|
+| -S1 (11) y -S1 (12) | -S1 pulsado | OL |
+| -K1 (13) y -S1 (11) | -S1 pulsado | 0,2 Ω |
+| -K1 (13) y -S1 (12) | -S1 pulsado | OL |
+| -K1 (14) y -K1 (A1) | Reposo | 0,1 Ω |
+
+</Tabla>
+
+**Se pide**
+
+1. ¿Son contactos soldados de -K1 o una falla del mando? ¿Qué medición lo decide?
+2. ¿Está dañado -S1?
+3. ¿Dónde está el error y cómo quedó cableado?
+4. ¿Por qué -S0 sí para el agitador?
+5. ¿Cómo compruebas la reparación?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. ¿Mecánico o eléctrico?** Con -S1 pulsado, la bobina de -K1 tiene 120 V: sigue alimentada por algún camino. Si los contactos principales estuvieran soldados, la bobina tendría 0 V y el motor seguiría girando igual. La falla está en el mando.
+
+**Paso 2. -S1.** Pulsado, su 11-12 marca OL: abre bien. No está dañado.
+
+**Paso 3. El error.** Según el plano, el borne 13 de -K1 va al conductor 4, entre -S1 (12) y -S2 (13). Las lecturas dicen otra cosa: con -S1 pulsado, -K1 (13) tiene continuidad con -S1 (11), el conductor 3, y no con -S1 (12). El cable de la retención quedó en el borne de entrada del paro:
+
+```esquema titulo="Agitador del enfriador: así quedó cableada la retención" id="ej-m5-020-f02"
+alimentacion: 120 V CA, F3
+F3 = fusible
+S0 = pulsador-emergencia "Emergencia"
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Agitador"
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: S0[11-12] {2} F2[95-96] {3} ( S1[11-12] {4} S2[13-14] | K1[13-14] ) {5} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+```
+
+La retención quedó en paralelo con -S1 y -S2 juntos. Mientras -K1 está cerrado, su 13-14 lleva la corriente del conductor 3 a la bobina sin pasar por -S1: el paro no hace nada. Para arrancar sí hace falta -S1 cerrado, y por eso la primera prueba de marcha no mostró el error.
+
+¿Por qué medir con -S1 pulsado? En reposo, su NC 11-12 está cerrado y une los conductores 3 y 4. El óhmetro marcaría continuidad de -K1 (13) con los dos bornes de -S1, con el cable bien o mal puesto. Pulsado, -S1 separa los dos puntos y la lectura sí decide.
+
+**Paso 4. -S0.** La seta y el 95-96 de -F2 están antes del conductor 3, en serie con todo: siguen cortando la bobina.
+
+**Paso 5. Reparación y prueba.** <Revision id="ej-m5-b-r17" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Puesta fuera de servicio de una máquina con el paro inoperante y reparación sin tensión; el procedimiento completo de bloqueo y etiquetado está en el Módulo 6.">Mientras el paro no funcione, la máquina queda fuera de servicio y etiquetada. Con -Q1 abierto y bloqueado y la ausencia de tensión verificada, pasa el cable de -K1 (13) del borne 11 al borne 12 de -S1.</Revision>
+
+Después prueba, con el agitador sin carga: arranque con -S2; retención al soltar -S2; paro con -S1; paro con -S0; y -S1 y -S2 pulsados a la vez, que no debe arrancar.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Cambiar -S1 porque «no para»** → el óhmetro muestra que abre bien.
+- **Cambiar -K1 por contactos soldados** → la bobina tiene tensión con -S1 pulsado: el problema está en el mando.
+- **Medir continuidad a través de un contacto cerrado** → en reposo, -S1 une los conductores 3 y 4; púlsalo para separarlos antes de medir.
+- **Usar la seta como paro de todos los días** → la seta es para emergencias; un paro normal que no funciona se repara antes de seguir.
+- **Probar solo la marcha después de cambiar una estación de pulsadores** → prueba también cada paro y la prioridad del paro.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+### Inversión de giro con finales de carrera
+
+<Ejercicio id="EJ-M5-021" dificultad={2} tipo="escenario">
+<Enunciado>
+
+En el galpón de una distribuidora de alimentos de Maracay (Aragua), el portón corredizo lo mueve un motor trifásico -M1 de 1 HP (0,75 kW) a 208 V, con inversión de giro: -K1 lo abre y -K2 lo cierra.
+
+Dos finales de carrera lo detienen: -B3, que se acciona con el portón abierto, y -B4, con el portón cerrado. Esta semana el motor volvió del rebobinado y lo conectaron otra vez.
+
+```esquema titulo="Portón corredizo: inversión de giro con finales de carrera" id="ej-m5-021-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Abrir"
+S3 = pulsador "Cerrar"
+B3 = final-de-carrera "Abierto"
+B4 = final-de-carrera "Cerrado"
+K1 = contactor "Abrir"
+K2 = contactor "Cerrar"
+H1 = lampara verde "Abriendo"
+H3 = lampara blanco "Cerrando"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} B3[11-12] {5} K2[21-22] K1
+via: {3} ( S3[13-14] | K2[13-14] ) {6} B4[11-12] {7} K1[21-22] K2
+via: K1[43-44] H1
+via: K2[43-44] H3
+via: F2[97-98] H2
+enclavamiento: K1 K2
+potencia: inversion Q1 K1 K2 F2 M1
+```
+
+**Lo que pasó en la primera prueba:** el operador pulsó «Abrir». Encendió -H1 «Abriendo», pero el portón se movió hacia el cierre. Llegó al tope, el motor se quedó empujando con un zumbido y, unos segundos después, disparó -F2 y encendió -H2.
+
+**Se pide**
+
+1. Con el esquema, explica por qué -B4 no detuvo el portón al llegar a cerrado.
+2. ¿Qué habría pasado si la primera prueba hubiera sido con «Cerrar»?
+3. ¿Cuál es la corrección? ¿Por qué no sirve cambiar los rótulos de -S2 y -S3, ni intercambiar los cables de -B3 y -B4?
+4. ¿Cómo compruebas el sentido de giro y los finales de carrera, sin riesgo, cada vez que se toca la potencia?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Cada final de carrera corta solo a su contactor.** -B3 (11-12) está en la vía 1, en serie con -K1 «Abrir»; -B4 está en la vía 2, con -K2 «Cerrar». Al conectar el motor rebobinado quedaron cambiadas dos fases: ahora -K1 hace girar el motor en el sentido de cierre.
+
+Al llegar a cerrado, el portón acciona -B4, que abre la vía 2, donde -K2 ya estaba sin tensión. Nada abre la vía 1: -K1 sigue retenido por su 13-14 y el motor queda bloqueado contra el tope, con la corriente de arranque, hasta que dispara -F2.
+
+**Paso 2. Con «Cerrar».** -K2 haría girar el motor en el sentido de apertura. Al llegar a abierto, el portón accionaría -B3, que está en la vía de -K1: no tendría efecto. El portón chocaría contra el tope de apertura o se saldría del riel. Es el caso más peligroso: un portón pesado fuera de su guía puede caer.
+
+**Paso 3. La corrección va en la potencia.** <Revision id="ej-m5-b-r18" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Trabajo en el circuito de potencia sin tensión; el procedimiento completo de bloqueo y etiquetado está en el Módulo 6.">Con -Q1 abierto y bloqueado y la ausencia de tensión verificada, intercambia dos conductores en la caja de bornes del motor, por ejemplo los de U1 y W1.</Revision> Así -K1 vuelve a abrir el portón, y -B3, que está en su vía, lo detiene en abierto.
+
+- Cambiar los rótulos no sirve: el pulsador rotulado «Abrir» mandaría a -K2, que ahora abre, pero en la vía de -K2 está -B4, que solo se acciona en cerrado. El portón chocaría al abrir.
+- Intercambiar los cables de -B3 y -B4 detendría el portón, pero -K1 «Abrir» lo cerraría, -H1 «Abriendo» encendería al cerrar y el tablero ya no coincidiría con el plano. El próximo técnico se equivocaría.
+
+La regla: el sentido de giro se corrige en la potencia, y el mando se deja como dice el plano.
+
+**Paso 4. La prueba después de tocar la potencia.** <Revision id="ej-m5-b-r19" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Práctica de puesta en marcha de un portón con finales de carrera; confirmar con el procedimiento de la empresa y con las instrucciones del fabricante del portón.">Despeja la zona del portón y deja a una persona lista en -S1. Con el portón a mitad de recorrido, da un toque a «Abrir» y comprueba que abre.</Revision>
+
+<Revision id="ej-m5-b-r20" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Prueba de los finales de carrera con el portón detenido, accionándolos a mano durante la puesta en marcha; confirmar con el procedimiento de la empresa y con el fabricante del portón.">Luego, con el portón detenido a mitad de recorrido, mantén accionada a mano la palanca de -B3 y pulsa «Abrir»: -K1 no debe cerrar ni -H1 encender. Suelta -B3 y repite con -B4 y «Cerrar». Solo después deja que haga el recorrido completo, con la zona despejada y una persona lista en -S1, y comprueba que cada final de carrera lo detiene.</Revision>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Rearmar -F2 y probar otra vez** → el portón vuelve a chocar: -F2 disparó por el motor bloqueado, no por una falla del relé.
+- **Cambiar -B4 por «dañado»** → abrió bien, pero en la vía del contactor que no estaba trabajando.
+- **Corregir en el mando una falla de la potencia** → el plano deja de servir y la próxima intervención sale mal.
+- **Probar el sentido de giro con el portón cerca de un tope** → no da tiempo de parar; prueba siempre desde la mitad del recorrido.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+### Arranque estrella-triángulo
+
+<Ejercicio id="EJ-M5-022" dificultad={2} tipo="lectura-de-esquema">
+<Enunciado>
+
+En una fábrica de hielo de Punto Fijo (Falcón), el compresor -M1 de 40 HP (30 kW) arranca en estrella-triángulo a 480 V. -K1 es el contactor de línea, -K2 el de estrella, -K3 el de triángulo y -K4 un temporizador a la conexión ajustado a 8 s. Este es el mando:
+
+```esquema titulo="Compresor de la fábrica de hielo: mando estrella-triángulo" id="ej-m5-022-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Línea"
+K2 = contactor "Estrella"
+K3 = contactor "Triángulo"
+K4 = temporizador-on
+H1 = lampara verde "Marcha"
+H3 = lampara blanco "Estrella"
+H2 = lampara ambar "Falla"
+retardo: K4 8s
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K4
+via: {4} K4[15-16] K3[21-22] K2
+via: {4} ( K2[13-14] | K1[43-44] ) K1
+via: {4} K4[15-18] K2[21-22] K3
+via: K2[43-44] H3
+via: K3[43-44] H1
+via: F2[97-98] H2
+```
+
+**El reporte del operador**
+
+- Pulsa y suelta «Marcha»: el motor arranca y enciende -H3, la blanca de «Estrella». A los 8 s se apaga todo y el motor se detiene. -H2 sigue apagada.
+- Si mantiene pulsado «Marcha» más de 8 s: a los 8 s se apaga -H3 y enciende -H1, la verde, pero el motor pierde velocidad hasta pararse. Al soltar, se apaga todo.
+
+**Se pide**
+
+1. Describe la secuencia normal: en qué orden cierran los contactores al arrancar y cuáles quedan cerrados en estrella y en triángulo.
+2. ¿Por qué -K1 entra a través del 13-14 de -K2?
+3. ¿Qué mantiene energizada la bobina de -K1 cuando -K2 abre en la conmutación?
+4. ¿Qué contacto explica los dos síntomas? Descarta los otros sospechosos.
+5. ¿Por qué, con «Marcha» pulsado, -H1 enciende aunque el motor se está parando?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. La secuencia normal.**
+
+1. Al pulsar -S2, el conductor 4 recibe tensión: se energiza -K4 (vía 1) y, por el 15-16 de -K4 y el 21-22 de -K3, la estrella -K2 (vía 2).
+2. El 13-14 de -K2 cierra y energiza la línea -K1 (vía 3). -K1 cierra su 13-14, que retiene la vía 1, y su 43-44, en la vía 3.
+3. En estrella quedan cerrados -K1 y -K2, mientras -K4 cuenta.
+4. A los 8 s, el 15-16 de -K4 abre y -K2 cae. Su 21-22 vuelve a cerrar y, con el 15-18 de -K4 ya cerrado, entra -K3 (vía 4).
+5. En triángulo quedan cerrados -K1 y -K3, con -K4 energizado.
+
+El 21-22 de -K2 en la vía de -K3, y el de -K3 en la vía de -K2, impiden que estrella y triángulo cierren a la vez: sería un cortocircuito.
+
+**Paso 2. -K1 entra por el 13-14 de -K2.** Así la estrella cierra primero, sin corriente, porque el motor todavía no está conectado a la red. Después -K1 conecta la línea y es él quien establece la corriente de arranque. Los contactos de -K2 no sufren el arco del cierre.
+
+**Paso 3. Lo que sostiene a -K1.** Su propio 43-44, en paralelo con el 13-14 de -K2. Cuando -K2 abre en la conmutación, -K1 sigue energizado por ese contacto.
+
+**Paso 4. El culpable: el 43-44 de -K1.** Si ese contacto, o su cableado, no cierra, a los 8 s -K2 cae y -K1 se queda sin ningún camino: cae también. Al caer -K1 se abre su 13-14, el conductor 4 pierde tensión y caen -K4 y todo lo demás. Coincide con el primer síntoma, y el Paso 5 muestra que también explica el segundo. Ninguno de los otros sospechosos explica los dos:
+
+<Tabla titulo="Sospechosos y lo que se vería con cada uno">
+
+| Falla | Qué se vería | ¿Coincide? |
+|---|---|---|
+| -K1 (13-14) abierto | Todo cae al soltar -S2, antes de los 8 s | No: con -S2 suelto, el motor marchó 8 s |
+| -K2 (13-14) abierto | -K1 no cierra nunca: el motor no arranca | No: el motor arrancó |
+| -K4 (15-18) abierto | A los 8 s se apaga -H3 y el motor se para, pero -K1 sigue cerrado; con -S2 pulsado, -H1 tampoco enciende | No: con -S2 pulsado se vio -H1 encendida |
+| Bobina de -K4 abierta | El motor se queda en estrella y nunca conmuta | No: a los 8 s se apagó -H3 |
+| -K1 (43-44) abierto | Todo cae a los 8 s; con -S2 pulsado, -K3 cierra sin -K1 | Sí: explica los dos síntomas |
+
+</Tabla>
+
+**Paso 5. La verde que engaña.** Con -S2 pulsado, el conductor 4 sigue con tensión a través de -S2: -K4 sigue energizado, su 15-18 cierra a los 8 s y -K3 entra. -H1 enciende por el 43-44 de -K3. Pero -K1 está abierto: el triángulo está hecho y el motor no tiene red. -H1 indica que -K3 cerró, no que el motor gire.
+
+**Paso 6. Confirmar.** <Revision id="ej-m5-b-r21" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Prueba de continuidad de un contacto auxiliar accionando el contactor a mano, sin tensión; confirmar con las instrucciones del fabricante del contactor y con el procedimiento de bloqueo del Módulo 6.">Con el tablero sin tensión, bloqueado y verificado, mide con el óhmetro el 43-44 de -K1 mientras hundes a mano su portacontactos: debe marcar casi 0 Ω. Si marca OL, cambia el bloque de contactos auxiliares y revisa sus cables.</Revision>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Cambiar el temporizador** → -K4 sí conmuta: a los 8 s se apaga -H3 y, con -S2 pulsado, entra -K3.
+- **Creer que la lámpara verde prueba que el motor marcha** → solo dice que -K3 cerró.
+- **Alargar el tiempo de -K4 para «ayudar» al motor** → la falla no es de tiempo: el motor solo pasaría más tiempo en estrella antes de pararse.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+### Sensores PNP y NPN
+
+<Ejercicio id="EJ-M5-023" dificultad={2} tipo="diseno" respuesta={{valor:225, unidad:'mA', tolerancia:{rel:0.01}}} verificar={{expr:'5.4/24*1000'}}>
+<Enunciado>
+
+En un taller de mecanizado de Puerto Ordaz (Bolívar), el carro de avance de una sierra de cinta automática debe parar al final de su recorrido. Un sensor inductivo -B1 detecta una leva de acero en el carro. El sensor trabaja a 24 V CC y el mando del contactor de avance -K1, a 120 V CA.
+
+Entre los dos va un relé de interfaz -K6: su NC 11-12 está en serie con la bobina de -K1.
+
+**Datos**
+
+- -B1: inductivo, 3 hilos, salida PNP, NA, de 10 a 30 V CC; corriente máxima de salida de 200 mA, según el fabricante.
+- -K6: relé de interfaz con bobina de 24 V CC y 0,5 W.
+- Fuente del tablero: 24 V CC, con bornes +24 V y 0 V.
+- Hilos del sensor: marrón (BN), azul (BU) y negro (BK).
+
+**Se pide**
+
+1. La conexión de -B1 y de la bobina de -K6 (A1-A2): qué va en cada hilo.
+2. La corriente de la bobina de -K6, comparada con la que aguanta la salida del sensor.
+3. En el almacén solo hay un sensor NPN igual. ¿Cómo cambias la conexión de -K6 para usarlo?
+4. En otra máquina, un compañero quiere que un sensor igual energice directamente la bobina de un contactor de 24 V CC y 5,4 W. ¿Qué corriente pediría, en mA? ¿Sirve? Este es el valor que comprueba el campo.
+5. ¿Por qué conviene un diodo en paralelo con la bobina de -K6?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Conexión con el sensor PNP.** <Revision id="ej-m5-b-r22" tipo="normativa" severidad="media" ref="IEC 60947-5-2" confianza="media" estado="pendiente" motivo="Colores de los hilos de los detectores de 3 hilos de corriente continua resumidos de IEC 60947-5-2 y de hojas de datos; confirmar con el texto vigente.">En los sensores de 3 hilos de corriente continua, el marrón va al positivo, el azul al negativo y el negro es la salida (IEC 60947-5-2).</Revision> Una salida PNP «entrega» el positivo: al detectar, une el negro con el +24 V. Por eso la carga va entre el negro y el 0 V.
+
+<Tabla titulo="Conexión con el sensor PNP">
+
+| Hilo o borne | Va a |
+|---|---|
+| BN (marrón) | +24 V |
+| BU (azul) | 0 V |
+| BK (negro) | A1 de -K6 |
+| A2 de -K6 | 0 V |
+
+</Tabla>
+
+Al llegar la leva, -B1 detecta, -K6 se energiza, su 11-12 abre y -K1 cae: el carro para.
+
+**Paso 2. La corriente de -K6.**
+
+$$
+I_{K6} = \frac{P}{V} = \frac{0{,}5\ \text{W}}{24\ \text{V}} = 0{,}0208\ \text{A} = 20{,}8\ \text{mA}
+$$
+
+Está muy por debajo de los 200 mA que aguanta el sensor.
+
+**Paso 3. Con un sensor NPN.** Una salida NPN «entrega» el negativo: al detectar, une el negro con el 0 V. La carga va entonces entre el +24 V y el negro: el A1 de -K6 al +24 V y el A2 al negro.
+
+El marrón y el azul se conectan igual que antes. Si el relé tiene polaridad marcada (porque trae un LED o un diodo), respeta el A1 al positivo.
+
+**Paso 4. La bobina del contactor.**
+
+$$
+I = \frac{P}{V} = \frac{5{,}4\ \text{W}}{24\ \text{V}} = 0{,}225\ \text{A} = 225\ \text{mA}
+$$
+
+Pasa los 200 mA del sensor: no sirve. La salida entraría en protección o se dañaría. Se deja el relé de interfaz: el sensor maneja la bobina pequeña del relé y el contacto del relé maneja la carga.
+
+**Paso 5. El diodo.** <Revision id="ej-m5-b-r23" tipo="fabricante" severidad="media" ref="Hojas de datos de sensores y relés de interfaz" confianza="media" estado="pendiente" motivo="Protección de la salida contra la sobretensión de la bobina: algunos sensores y relés la traen integrada; confirmar con las hojas de datos.">Una bobina de corriente continua guarda energía en su campo magnético. Cuando la salida del sensor abre, esa energía produce un pico de tensión que puede dañar el transistor de salida. Un diodo en paralelo con la bobina, con el cátodo hacia el positivo (el A1), le da camino a esa corriente. Muchos relés de interfaz ya lo traen: revisa la hoja de datos.</Revision>
+
+<Revision id="ej-m5-b-r24" tipo="seguridad" severidad="baja" confianza="media" estado="pendiente" motivo="Recomendación de diseño: final de carrera mecánico de respaldo cuando una parada depende de un sensor que puede fallar sin aviso.">
+Un detalle de diseño: si el sensor falla o se corta su cable, -K6 no se energiza y el carro no para. Por eso conviene dejar un final de carrera mecánico de respaldo, un poco más allá del sensor, con su NC en serie con la bobina de -K1.
+</Revision>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Conectar la carga del NPN entre el negro y el 0 V** → la salida NPN cierra hacia el 0 V: la bobina tendría 0 V en sus dos bornes y nunca se energizaría.
+- **Fiarse del LED del sensor** → el LED dice que el sensor detecta, no que la carga reciba tensión.
+- **Comparar la potencia de la bobina con la corriente del sensor** → primero pasa la potencia a corriente: $I = P / V$.
+- **Conmutar los 120 V CA del mando con la salida del sensor** → la salida es de 24 V CC; para conmutar 120 V CA hace falta el contacto de un relé.
+
+</ErroresComunes>
+
+**Norma.** IEC 60947-5-2: detectores de proximidad.
+
+</Solucion>
+</Ejercicio>
+
+### Inversión de giro programada en ladder
+
+<Ejercicio id="EJ-M5-024" dificultad={2} tipo="diseno">
+<Enunciado>
+
+En una planta de reciclaje de cartón de Los Teques (Miranda), una cinta reversible lleva el cartón a una de dos empacadoras. El mando de relés se pasa a un PLC compacto, con entradas de 24 V CC y salidas a relé que conmutan 120 V CA. El cambio de sentido se hace siempre pasando por Paro. Así quedaron las entradas y salidas:
+
+<Tabla titulo="Entradas y salidas del PLC de la cinta reversible">
+
+| Dirección | Aparato | Cableado |
+|---|---|---|
+| %IX0.0 | Paro -S1 | NC (11-12) |
+| %IX0.1 | Adelante -S2 | NA (13-14) |
+| %IX0.2 | Relé térmico -F2 | NC (95-96) |
+| %IX0.3 | Atrás -S3 | NA (13-14) |
+| %QX0.0 | Bobina de -K1, adelante | — |
+| %QX0.1 | -H1 verde, adelante | — |
+| %QX0.2 | -H2 ámbar, falla | — |
+| %QX0.3 | Bobina de -K2, atrás | — |
+
+</Tabla>
+
+**Se pide**
+
+1. Escribe los renglones (escalones) de -K1 y -K2, con retención y enclavamiento entre salidas, y los de -H1 y -H2.
+2. Con la cinta parada, el operador pulsa -S2 y -S3 a la vez, y el PLC los lee en el mismo ciclo. Con tu programa, ¿qué pasa? Explícalo con el ciclo de barrido.
+3. El programador dice: «Con el enclavamiento del programa ya no hacen falta los NC 21-22 entre los contactores, ni el enclavamiento mecánico». ¿Qué le respondes?
+4. ¿Por qué %IX0.0 y %IX0.2 se programan con contactos NA, si los aparatos están cableados con contactos NC?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. El programa.** En ladder, un contacto NA (`| |`) deja pasar cuando su bit vale 1, y uno NC (`|/|`) cuando vale 0. Cada renglón copia una vía del esquema de relés:
+
+```text
+Renglón 1: adelante
+    %IX0.2    %IX0.0      %IX0.1       %QX0.3           %QX0.0
+ ----| |-------| |-----+----| |----+-----|/|-------------( )----
+                       |   %QX0.0  |
+                       +----| |----+
+
+Renglón 2: atrás
+    %IX0.2    %IX0.0      %IX0.3       %QX0.0           %QX0.3
+ ----| |-------| |-----+----| |----+-----|/|-------------( )----
+                       |   %QX0.3  |
+                       +----| |----+
+
+Renglón 3:  %QX0.0 ----| |--------------------------( %QX0.1 )   -H1
+Renglón 4:  %IX0.2 ----|/|--------------------------( %QX0.2 )   -H2
+```
+
+- %IX0.1 en paralelo con %QX0.0 es la retención de -K1; en el renglón 2, %IX0.3 con %QX0.3 es la de -K2.
+- El NC de %QX0.3 en el renglón 1, y el de %QX0.0 en el renglón 2, son el enclavamiento: una salida no se activa si la otra está activa.
+
+**Paso 2. Las dos marchas a la vez.** En cada ciclo, el PLC lee las entradas, resuelve los renglones de arriba abajo y al final escribe las salidas.
+
+- Renglón 1: %IX0.1 = 1 y %QX0.3 = 0, así que %QX0.0 pasa a 1 en la memoria del PLC.
+- Renglón 2: %IX0.3 = 1, pero %QX0.0 ya vale 1, porque lo escribió el renglón 1 en este mismo ciclo. El NC no deja pasar y %QX0.3 queda en 0.
+- Al final del ciclo solo se activa la salida de -K1: la cinta va hacia adelante.
+
+Gana el renglón que está primero. No es peligroso, pero es arbitrario. Si prefieres que no arranque ninguno, añade un NC de %IX0.3 en serie con %IX0.1, dentro de la rama de marcha del renglón 1 (no en la retención ni en serie con todo el renglón), y un NC de %IX0.1 en serie con %IX0.3 en el renglón 2:
+
+```text
+Renglón 1 (variante)
+    %IX0.2    %IX0.0      %IX0.1    %IX0.3       %QX0.3           %QX0.0
+ ----| |-------| |-----+----| |-------|/|----+-----|/|-------------( )----
+                       |   %QX0.0            |
+                       +----| |--------------+
+```
+
+Así, con las dos marchas pulsadas no arranca ninguna, y con la cinta en marcha la otra marcha no hace nada. Si pusieras el NC en serie con todo el renglón, pulsar «Atrás» con la cinta hacia adelante soltaría %QX0.0 y activaría %QX0.3 en el mismo ciclo: el giro se invertiría sin pasar por Paro y sin tiempo muerto, justo lo que el enunciado prohíbe.
+
+**Paso 3. El enclavamiento del programa no basta.** El programa solo conoce los bits de su memoria; no ve el contactor. Si el relé de salida de %QX0.0 se pega, si los contactos principales de -K1 se sueldan, si alguien fuerza una salida desde el software o si un cambio del programa borra el enclavamiento, el PLC puede mandar a -K2 con -K1 todavía cerrado: cortocircuito entre L1 y L3.
+
+<Revision id="ej-m5-b-r25" tipo="normativa" severidad="media" ref="IEC 60204-1, apartado 9.3.4" confianza="baja" estado="pendiente" motivo="Resumen del requisito de enclavamiento entre movimientos contrarios y contactores de inversión; confirmar numeración y redacción en la edición vigente.">
+Por eso el NC 21-22 de cada contactor va cableado en serie con la bobina del otro, después de la salida del PLC: de %QX0.0 al 21-22 de -K2 y de ahí al A1 de -K1; de %QX0.3 al 21-22 de -K1 y al A1 de -K2. Y se mantiene el enclavamiento mecánico.
+
+La IEC 60204-1 pide que los contactores de inversión estén enclavados para que al conmutar no se produzca un cortocircuito.
+</Revision>
+
+La respuesta al programador: se dejan los tres enclavamientos, el del programa, el cableado y el mecánico. Igual que la parada de emergencia, la protección contra el cortocircuito no puede depender solo del PLC (ejercicio EJ-M5-012).
+
+**Paso 4. Los NC cableados se programan NA.** Con -S1 en reposo, su 11-12 está cerrado: la entrada %IX0.0 recibe 24 V y vale 1, así que el contacto NA del programa deja pasar. Al pulsar -S1, la entrada vale 0 y el renglón se abre.
+
+Si se corta el cable, la entrada también vale 0 y la cinta se para: la falla se nota enseguida. Con el 95-96 de -F2 en %IX0.2 pasa lo mismo.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Programar %IX0.0 con un contacto NC** → con -S1 en reposo la entrada vale 1 y el NC no deja pasar: la cinta no arrancaría nunca.
+- **Confiar el enclavamiento solo al programa** → el PLC no ve si el contactor abrió de verdad; el 21-22 cableado y el enclavamiento mecánico sí lo garantizan.
+- **Creer que el PLC resuelve todos los renglones a la vez** → los resuelve en orden, de arriba abajo, en cada ciclo; por eso el orden de los renglones importa.
+
+</ErroresComunes>
+
+**Norma.** IEC 61131-3: lenguaje ladder y direcciones %IX y %QX. IEC 60204-1: enclavamientos entre contactores de inversión.
+
+</Solucion>
+</Ejercicio>

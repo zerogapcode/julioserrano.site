@@ -1,6 +1,232 @@
 ---
 codigo: M1-L09
-titulo: "Sistemas trifásicos y tensiones normalizadas en Venezuela"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Sistemas trifásicos y tensiones en Venezuela"
+descripcion: "Relaciona valores de línea y de fase en estrella y triángulo, calcula la potencia trifásica e identifica los sistemas de 120/240, 208Y/120 y 480Y/277 V."
+nivel: basico
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Explicar qué es la secuencia de fases y por qué al intercambiar dos fases un motor trifásico gira al revés."
+  - "Calcular la tensión y la corriente de fase a partir de las de línea en una conexión estrella y en una triángulo."
+  - "Calcular la potencia activa, aparente y reactiva de una carga trifásica equilibrada con los valores de línea."
+  - "Identificar un sistema de 120/240 V, 208Y/120 V o 480Y/277 V por las tensiones que marca el voltímetro."
+terminosClave:
+  - { slug: sistema-trifasico, definicion: "Sistema de tres tensiones alternas de igual valor y frecuencia, desfasadas 120° entre sí; usa tres conductores de fase y, a veces, un neutro." }
+  - { slug: secuencia-de-fases, definicion: "Orden en que las tres fases llegan a su valor máximo, por ejemplo L1-L2-L3. Al intercambiar dos fases se invierte, y un motor trifásico gira al revés." }
+  - { slug: tension-de-linea, definicion: "Tensión entre dos conductores de fase (L1-L2, L2-L3 o L3-L1). Es la que da nombre al sistema: 208 V, 480 V, 13,8 kV." }
+  - { slug: tension-de-fase, definicion: "Tensión sobre cada elemento de la carga o del devanado: en estrella es la tensión fase-neutro; en triángulo, la tensión entre dos fases." }
+  - { slug: conexion-estrella, definicion: "Conexión con un extremo de cada elemento unido en un punto común, el neutro. La tensión de línea es √3 veces la de fase." }
+  - { slug: conexion-triangulo, definicion: "Conexión en la que los tres elementos forman un lazo cerrado y cada uno queda entre dos fases. La corriente de línea es √3 veces la de fase." }
+prerrequisitos: [M1-L06, M1-L08]
+repasoDe: [M1-L02, M1-L06, M1-L08]
+herramientas:
+  - { tipo: calculadora, id: ley-de-ohm-y-potencia }
+practicas: []
+fichas: [F02]
+normas: ["NTF 159:2008", "CEN, Sección 200.6", "CEN, Sección 250.119", "IEC 60038", "IEC 60050-141"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-19
 ---
+
+## ¿Por qué importa?
+
+A una panadería de Maracay llega un horno nuevo con placa de 240 V. El electricista mide el tablero: 120 V entre fase y neutro y 208 V entre fases. ¿Por qué no 240? En una planta de Valencia, otro técnico mide 277 V entre una fase y el neutro y cree que el transformador está dañado. Los dos tableros están bien: son sistemas distintos. Aquí aprendes a reconocerlos y a calcular con ellos.
+
+## Antes de empezar
+
+<Comprueba pregunta="Una tensión alterna de 60 Hz completa un ciclo de 360°. ¿Cuánto dura ese ciclo?">$T = 1 / f = 1 / 60\ \text{Hz} \approx 16{,}7\ \text{ms}$. En ese tiempo la onda recorre 360° eléctricos.</Comprueba>
+
+<Comprueba pregunta="Una carga toma 10 kVA con un factor de potencia de 0,8. ¿Cuánta potencia activa consume?">$P = S \cdot \text{FP} = 10\ \text{kVA} \cdot 0{,}8 = 8\ \text{kW}$. El resto, 6 kVAR, es potencia reactiva.</Comprueba>
+
+## Tres tensiones desfasadas 120°
+
+Un generador trifásico tiene tres devanados iguales repartidos en el estator, separados 120° eléctricos. Al girar el rotor, cada devanado produce una tensión senoidal como la de M1-L06: misma frecuencia, mismo valor eficaz. La diferencia es el momento: cada una llega a su máximo un tercio de ciclo después de la anterior.
+
+Un tercio de ciclo son 120°. A 60 Hz el ciclo dura 16,7 ms, así que entre el pico de L1 y el de L2 pasan unos 5,56 ms. En cualquier instante las tres suman cero: cuando una está en su pico positivo, cada una de las otras dos vale la mitad del pico, en negativo.
+
+<Onda fases={3} ciclos={1} valorEficaz={120} etiquetas mostrarPeriodo pie="Las tres tensiones fase-neutro de un sistema de 208Y/120 V: 120 V eficaces a 60 Hz, desfasadas 120° (5,56 ms). Primero llega al pico L1, luego L2 y luego L3." />
+
+¿Por qué tres fases? Una carga trifásica equilibrada recibe una potencia constante, sin los pulsos de la monofásica, y un motor trifásico arranca solo porque sus tres corrientes crean un campo magnético giratorio (M4-L03).
+
+Las fases se llaman L1, L2 y L3. En planos y equipos antiguos verás R, S, T o A, B, C: L1 = R = A, L2 = S = B y L3 = T = C. En el taller, «fase» significa dos cosas: cada conductor activo de la red y cada elemento de una carga, como un devanado del motor.
+
+La secuencia de fases es el orden en que las fases llegan a su máximo: en la figura, L1-L2-L3. Si intercambias dos conductores cualesquiera, la secuencia se invierte y un motor trifásico gira al revés, aunque las tensiones no cambien. Por eso se comprueba con un secuencímetro (M2-L03) antes de acoplar una bomba o una cinta.
+
+<Comprueba pregunta="En el pozo de una bomba, un electricista intercambió L1 y L3 en los bornes del motor. ¿Qué cambia y qué no?">La secuencia que recibe el motor pasa a ser L3-L2-L1 y el motor gira al revés. Las tensiones entre fases no cambian. Una bomba centrífuga que gira al revés bombea mucho menos de lo normal.</Comprueba>
+
+## Estrella y triángulo: valores de línea y de fase
+
+Los tres elementos de una carga trifásica (tres resistencias o los tres devanados de un motor) y los de un transformador se conectan en estrella (Y) o en triángulo (Δ, también llamado delta). En los dos casos distingues dos tipos de valores: los de línea, que mides en los conductores L1, L2 y L3, y los de fase, que tiene cada elemento.
+
+En estrella, un extremo de cada elemento va a un punto común: el neutro (N). Cada elemento queda entre una fase y el neutro, así que su tensión de fase es la tensión fase-neutro. La corriente que entra por la línea es la misma que pasa por el elemento: $I_L = I_F$.
+
+La tensión entre dos líneas no es la suma de dos tensiones de fase, porque están desfasadas 120°. Se restan como fasores: $V_{12} = V_{1N} - V_{2N}$. El resultado es $\sqrt{3} \approx 1{,}732$ veces más grande y adelanta 30° a $V_{1N}$. Con 120 V de fase, entre líneas hay $1{,}732 \cdot 120 \approx 208\ \text{V}$: el sistema 208Y/120 V.
+
+<Formula nombre="Conexión estrella" variables={[{s:'V_L', d:'tensión de línea, entre dos fases', u:'V'}, {s:'V_F', d:'tensión de fase, entre fase y neutro', u:'V'}, {s:'I_L', d:'corriente de línea', u:'A'}, {s:'I_F', d:'corriente de fase, por cada elemento', u:'A'}]}>
+
+$$
+V_L = \sqrt{3} \cdot V_F \qquad I_L = I_F
+$$
+
+</Formula>
+
+<Fasores vectores={[{mod:120, ang:0, rot:'V1N = 120 V'}, {mod:120, ang:-120, rot:'V2N'}, {mod:120, ang:120, rot:'V3N'}, {mod:120, ang:60, rot:'−V2N', color:'muted'}, {mod:207.8, ang:30, rot:'V12 = 208 V'}]} mostrarAngulo={[[0, 4]]} referencia={false} titulo="De dónde sale √3 en la conexión estrella" descripcion="Las tensiones de fase V1N, V2N y V3N miden 120 V y están separadas 120°. La tensión de línea V12 es V1N más el opuesto de V2N: mide 208 V, √3 veces más, y adelanta 30° a V1N." pie="V12 = V1N − V2N. Sumar V1N y el opuesto de V2N, que forman 60°, da 208 V: √3 veces 120 V." />
+
+En triángulo, los tres elementos forman un lazo cerrado y cada uno queda entre dos líneas: $V_F = V_L$, y no hay neutro. Lo que cambia es la corriente. En cada vértice se juntan dos elementos y, por la ley de corrientes de Kirchhoff (M1-L04), la corriente de línea es su diferencia fasorial: con carga equilibrada, $I_L = \sqrt{3} \cdot I_F$.
+
+<Formula nombre="Conexión triángulo" variables={[{s:'V_L', d:'tensión de línea', u:'V'}, {s:'V_F', d:'tensión sobre cada elemento', u:'V'}, {s:'I_L', d:'corriente de línea, la que mide la pinza', u:'A'}, {s:'I_F', d:'corriente por cada elemento', u:'A'}]}>
+
+$$
+V_L = V_F \qquad I_L = \sqrt{3} \cdot I_F
+$$
+
+</Formula>
+
+<Figura src="./img/m1-l09-f02.svg" alt="Estrella: cada elemento va entre una línea y el neutro N; la tensión de línea es √3 veces la de fase y la corriente de línea es igual a la de fase. Triángulo: cada elemento va entre dos líneas, sin neutro; la tensión de fase es igual a la de línea y la corriente de línea es √3 veces la de fase." pie="Las dos conexiones. En estrella cambia la tensión entre línea y fase; en triángulo, la corriente." />
+
+Con la carga en estrella equilibrada, las tres corrientes son iguales y están desfasadas 120°: en el neutro suman cero. Si la carga se desequilibra, por el neutro vuelve la diferencia, y si el neutro se abre, las tensiones fase-neutro se descompensan: unas suben y otras bajan.
+
+<Comprueba pregunta="Un motor con los devanados en estrella se conecta a una red de 480 V. ¿Qué tensión tiene cada devanado? ¿Y si los devanados se conectan en triángulo a la misma red?">En estrella, $480\ \text{V} / \sqrt{3} \approx 277\ \text{V}$ por devanado. En triángulo, los 480 V completos: √3 veces más. Por eso un motor solo se conecta en triángulo a la tensión que indica su placa (M4-L04).</Comprueba>
+
+## Potencia trifásica
+
+Una carga trifásica equilibrada equivale a tres cargas iguales trabajando a la vez, así que su potencia activa es tres veces la de una fase: $P = 3 \cdot V_F \cdot I_F \cdot \text{FP}$. Como casi siempre conoces los valores de línea, los que mides con el voltímetro y la pinza, conviene escribirla con ellos.
+
+En estrella, $V_F = V_L / \sqrt{3}$ e $I_F = I_L$; en triángulo, $V_F = V_L$ e $I_F = I_L / \sqrt{3}$. En los dos casos el 3 se convierte en $3 / \sqrt{3} = \sqrt{3}$ y queda la misma fórmula. No necesitas saber cómo está conectada la carga para calcular su potencia.
+
+<Formula nombre="Potencias de una carga trifásica equilibrada" variables={[{s:'P', d:'potencia activa total', u:'W'}, {s:'S', d:'potencia aparente total', u:'VA'}, {s:'Q', d:'potencia reactiva total', u:'VAR'}, {s:'V_L', d:'tensión de línea', u:'V'}, {s:'I_L', d:'corriente de línea', u:'A'}, {s:'\\text{FP}', d:'factor de potencia de cada fase, igual a cos φ con ondas senoidales'}, {s:'\\varphi', d:'ángulo entre la tensión y la corriente de una misma fase', u:'°'}]}>
+
+$$
+\begin{aligned}
+P &= \sqrt{3} \cdot V_L \cdot I_L \cdot \text{FP} \\
+S &= \sqrt{3} \cdot V_L \cdot I_L \\
+Q &= \sqrt{3} \cdot V_L \cdot I_L \cdot \operatorname{sen} \varphi
+\end{aligned}
+$$
+
+</Formula>
+
+El FP es el de cada fase de la carga, el mismo de M1-L08. Su ángulo φ es el que hay entre la tensión y la corriente de una misma fase. No uses el ángulo entre una tensión de línea y una corriente de línea: está corrido 30°.
+
+Ejemplo: un motor a 208 V toma 30 A por línea con FP 0,8. $S = \sqrt{3} \cdot 208 \cdot 30 \approx 10{,}81\ \text{kVA}$; $P = 10{,}81 \cdot 0{,}8 \approx 8{,}65\ \text{kW}$; y con $\operatorname{sen} \varphi = 0{,}6$, $Q \approx 6{,}48\ \text{kVAR}$.
+
+<TrianguloPotencias P={8.6462} Q={6.4847} unidad="kW" titulo="Triángulo de potencias de un motor trifásico a 208 V" descripcion="Motor de 208 V que toma 30 A por línea con FP 0,8: P = 8,65 kW, Q = 6,48 kVAR y S = 10,81 kVA." pie="Motor a 208 V, 30 A por línea y FP 0,8. Las tres fases suman 8,65 kW de potencia activa." />
+
+Si despejas, obtienes la corriente de línea: $I_L = P / (\sqrt{3} \cdot V_L \cdot \text{FP})$. Los mismos 8,65 kW a 480 V y FP 0,8 piden solo 13,0 A. Con la misma potencia, a más tensión, menos corriente y conductores más delgados: por eso la industria trabaja a 480 V.
+
+<Comprueba pregunta="Un horno trifásico toma 20 A por línea a 480 V. Es resistivo: FP = 1. ¿Cuánta potencia consume?">$P = \sqrt{3} \cdot 480\ \text{V} \cdot 20\ \text{A} \cdot 1 \approx 16\,628\ \text{W} \approx 16{,}6\ \text{kW}$.</Comprueba>
+
+## Los sistemas de baja tensión: 120/240, 208Y/120 y 480Y/277 V
+
+Las tensiones que usas salen del secundario de un transformador de distribución, que baja la media tensión de la red. El nombre del sistema te dice qué vas a medir: el número menor es la tensión fase-neutro y el mayor, la tensión entre fases.
+
+**120/240 V monofásico trifilar.** El transformador es monofásico y su secundario tiene una toma central: el neutro, que se pone a tierra. Entre cada fase y el neutro hay 120 V; entre L1 y L2, 240 V. Las dos mitades del devanado están en oposición (180°), así que aquí sí se suman. No son «dos fases»: es una sola fase partida por la mitad.
+
+<Figura src="./img/m1-l09-f05.svg" alt="Secundario monofásico con toma central puesta a tierra como neutro. Lecturas: L1-N 120 V, L2-N 120 V, L1-L2 240 V y neutro-tierra casi 0 V." pie="Sistema 120/240 V monofásico trifilar: las dos mitades del secundario suman 240 V entre L1 y L2." />
+
+Con cargas resistivas, por el neutro vuelve la diferencia entre las corrientes de L1 y L2: con 15 A en L1 y 10 A en L2, el neutro lleva 5 A. Si el neutro se corta, las cargas de las dos mitades quedan en serie a 240 V (M1-L03): la mitad con menos carga recibe más de 120 V y sus equipos pueden quemarse.
+
+**208Y/120 V trifásico de cuatro hilos.** Secundario en estrella con el neutro a tierra: 120 V entre cada fase y el neutro, y 208 V entre fases. Es el de edificios, comercios y talleres: alumbrado y tomacorrientes a 120 V; motores, aires acondicionados y hornos a 208 V, con dos o tres fases.
+
+<Revision id="m1-l09-r01" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Comportamiento general de equipos con placa 208/240 V; la tolerancia de cada equipo a 208 V depende del fabricante.">
+Un equipo de 240 V conectado a 208 V trabaja con menos tensión: una resistencia da $(208/240)^2 \approx 0{,}75$, el 75 % de su potencia. Muchos equipos traen placa de 208/240 V y aceptan las dos; si la placa dice solo 240 V, consulta al fabricante antes de conectarlo.
+</Revision>
+
+**480Y/277 V trifásico de cuatro hilos.** Es la versión industrial: 277 V entre fase y neutro, para el alumbrado de las naves, y 480 V entre fases, para los motores ($480 / \sqrt{3} \approx 277$). Algunas plantas usan 480 V de tres hilos, sin neutro: ahí solo hay 480 V entre fases, y el mando de 120 V sale de un transformador de mando (M5).
+
+<Figura src="./img/m1-l09-f06.svg" alt="Secundario en estrella de cuatro hilos con neutro a tierra. En 208Y/120 V se leen 120 V entre fase y neutro, 208 V entre fases, 120 V entre fase y tierra y casi 0 V entre neutro y tierra. En 480Y/277 V, 277, 480, 277 y casi 0 V." pie="Lo que debe marcar el voltímetro en un secundario en estrella sano." />
+
+<Revision id="m1-l09-r02" tipo="normativa" severidad="media" ref="NTF 159:2008" confianza="baja" estado="pendiente" motivo="La NTF 159:2008 se basa en la ANSI C84.1, pero no se pudieron leer sus tablas de valores nominales y márgenes; confirmar contra el texto vigente.">
+Las tensiones del nombre son nominales. El voltímetro rara vez marca exactamente 120 V o 208 V, y la norma venezolana de tensiones normalizadas, la NTF 159, fija cuánto se pueden apartar <Norma ref="NTF 159:2008" />.
+</Revision>
+
+Lo que sí debe cumplirse es la proporción: en un secundario en estrella sano, cada tensión entre fases es unas 1,73 veces la tensión fase-neutro.
+
+<Comprueba pregunta="En un tablero mides 277 V entre L1 y N y 480 V entre L1 y L2. ¿Qué sistema es? ¿Cuánto esperas entre L3 y N y entre N y tierra?">Es un 480Y/277 V. Entre L3 y N esperas otros 277 V, y entre N y tierra casi 0 V, porque el neutro está unido a tierra. Si L3-N marcara mucho menos, habría una falla en esa fase, como un fusible abierto aguas arriba.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Potencia que toma la bomba de agua helada de una planta" verificar={[{expr:'sqrt(3)*480*40', esperado:33255}, {expr:'sqrt(3)*480*40/1000', esperado:33.26}, {expr:'sqrt(3)*480*40*0.85/1000', esperado:28.27}, {expr:'sqrt(1-0.85^2)', esperado:0.5268}, {expr:'sqrt(3)*480*40*sqrt(1-0.85^2)/1000', esperado:17.52}, {expr:'480/sqrt(3)', esperado:277.1}, {expr:'3*(480/sqrt(3))*40*0.85/1000', esperado:28.27}, {expr:'40/sqrt(3)', esperado:23.09}, {expr:'3*480*(40/sqrt(3))*0.85/1000', esperado:28.27}, {expr:'sqrt(28.27^2+17.52^2)', esperado:33.26}]}>
+  <Datos>Motor de la bomba de agua helada de una planta de alimentos · red de 480Y/277 V · voltímetro: 480 V entre líneas · pinza: 40 A en cada línea · FP 0,85, medido con un analizador de redes.</Datos>
+  <Paso n="1" titulo="Elige la fórmula">$P = \sqrt{3} \cdot V_L \cdot I_L \cdot \text{FP}$ <Porque>Mediste valores de línea y la carga está equilibrada. No necesitas saber si el motor está en estrella o en triángulo.</Porque></Paso>
+  <Paso n="2" titulo="Potencia aparente">$S = \sqrt{3} \cdot 480\ \text{V} \cdot 40\ \text{A} \approx 33\,255\ \text{VA} \approx 33{,}26\ \text{kVA}$ <Porque>Con valores de línea, el factor es √3, no 3.</Porque></Paso>
+  <Paso n="3" titulo="Potencia activa">$P = S \cdot \text{FP} = 33{,}26\ \text{kVA} \cdot 0{,}85 \approx 28{,}27\ \text{kW}$ <Porque>El factor de potencia es la fracción de la potencia aparente que se convierte en trabajo y calor: FP = P/S (M1-L08).</Porque></Paso>
+  <Paso n="4" titulo="Potencia reactiva">$\operatorname{sen} \varphi = \sqrt{1 - 0{,}85^2} \approx 0{,}5268$, así que $Q = 33{,}26\ \text{kVA} \cdot 0{,}5268 \approx 17{,}52\ \text{kVAR}$ <Porque>Es la potencia que va y viene para magnetizar el motor; no hace trabajo, pero sí carga los conductores.</Porque></Paso>
+  <Resultado>P ≈ 28,3 kW · S ≈ 33,3 kVA · Q ≈ 17,5 kVAR</Resultado>
+  <Comprobacion>Con valores de fase da lo mismo. Si el motor está en estrella: $V_F = 480 / \sqrt{3} \approx 277{,}1\ \text{V}$, $I_F = 40\ \text{A}$ y $3 \cdot 277{,}1 \cdot 40 \cdot 0{,}85 \approx 28{,}27\ \text{kW}$ ✓. Si está en triángulo: $V_F = 480\ \text{V}$, $I_F = 40 / \sqrt{3} \approx 23{,}09\ \text{A}$ y $3 \cdot 480 \cdot 23{,}09 \cdot 0{,}85 \approx 28{,}27\ \text{kW}$ ✓. Y $\sqrt{28{,}27^2 + 17{,}52^2} \approx 33{,}26\ \text{kVA}$ ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Horno de tres resistencias en triángulo a 208 V">
+  <Paso n="1" visible>Un horno de panadería tiene tres resistencias de 12 Ω conectadas en triángulo a una red de 208Y/120 V. En triángulo, cada resistencia queda entre dos fases: $V_F = V_L = 208\ \text{V}$.</Paso>
+  <Paso n="2" oculto respuesta="17.3" unidad="A" tolerancia="0.1">Calcula la corriente de cada resistencia con la ley de Ohm: $I_F = V_F / R$.</Paso>
+  <Paso n="3" oculto respuesta="30" unidad="A" tolerancia="0.2">Calcula la corriente de línea, la que marca la pinza: $I_L = \sqrt{3} \cdot I_F$.</Paso>
+  <Paso n="4" oculto respuesta="10.8" unidad="kW" tolerancia="0.1">Calcula la potencia total. Es una carga resistiva: FP = 1.</Paso>
+  <Paso n="5" oculto pregunta="Si alguien reconecta las mismas resistencias en estrella, ¿qué potencia da el horno?">Cada resistencia queda con $208 / \sqrt{3} \approx 120{,}1\ \text{V}$ y toma unos 10,0 A, así que $P = 3 \cdot 120{,}1\ \text{V} \cdot 10{,}0\ \text{A} \approx 3{,}6\ \text{kW}$: la tercera parte. La tensión de cada resistencia baja √3 veces y su potencia baja con el cuadrado: 3 veces. El horno tarda unas tres veces más en calentar.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m1-l09-r03" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Niveles de distribución y usos típicos tomados de fuentes secundarias (trabajos de grado de la UCV y manual de la antigua EDC); confirmar con las normas de servicio vigentes de CORPOELEC.">
+La red venezolana trabaja a 60 Hz. CORPOELEC distribuye en media tensión, sobre todo a 13,8 kV y, en algunas zonas, a 34,5 kV, siempre como tensión entre fases. Los transformadores de distribución la bajan a 120/240 V en viviendas, a 208Y/120 V en edificios, comercios y talleres, y a 480Y/277 V o 480 V en la industria. Muchas plantas grandes reciben 13,8 kV o 34,5 kV y tienen sus propios transformadores.
+</Revision>
+
+<Revision id="m1-l09-r04" tipo="dato-local" severidad="baja" confianza="baja" estado="pendiente" motivo="Dato de una fuente secundaria (resumen de la NTF 3987); no verificado con CORPOELEC.">
+En algunas redes subterráneas de Caracas la media tensión es de 12,47 kV.
+</Revision>
+
+<Revision id="m1-l09-r05" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Regionalismos de taller: «110» para 120 V y «220» para 208 V o 240 V.">
+En el taller oirás «la 110» para los tomacorrientes de 120 V y «la 220» para los circuitos de 208 V o de 240 V. Son nombres de uso, no valores: antes de conectar un equipo, mide la tensión y lee su placa.
+</Revision>
+
+<Revision id="m1-l09-r06" tipo="normativa" severidad="media" ref="CEN, Secciones 200.6 y 250.119" confianza="media" estado="pendiente" motivo="Requisitos de identificación verificados en el texto de 2004; confirmar la redacción y la numeración de la edición de 2009.">
+El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) fija el color del neutro, blanco o gris <Norma ref="CEN, Sección 200.6" />, y el del conductor de puesta a tierra de equipos, verde o verde con franjas amarillas <Norma ref="CEN, Sección 250.119" />. No fija colores para las fases: el color de una fase no te dice a qué sistema pertenece. Mídelo.
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Conoce el sistema antes de medir">
+- 277 V entre fase y neutro es más del doble que 120 V. Un circuito de alumbrado de 277 V en una nave no es «como el de la casa».
+- En 208Y/120 V y en 480Y/277 V el neutro está unido a tierra: cada fase tiene 120 V o 277 V contra cualquier metal puesto a tierra, como una tubería o la carcasa de una máquina.
+- <Revision id="m1-l09-r07" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de medición segura; las categorías de medición, el EPP y la prueba vivo-muerto-vivo se tratan en M2-L01 y en el módulo 6.">Medir en un tablero con tensión es trabajo de personal calificado, con EPP, procedimiento y un multímetro de la categoría de medición adecuada (M2-L01). Para practicar los cálculos, usa la calculadora del sitio.</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Llamar «dos fases» al servicio de 120/240 V** → es monofásico trifilar: las dos mitades del mismo devanado están en oposición (180°), no a 120°. Por eso dan 240 V y no 208 V.
+- **Sumar 120 + 120 = 240 V en un sistema de 208Y/120 V** → las fases están desfasadas 120°: entre dos fases hay $\sqrt{3} \cdot 120 \approx 208\ \text{V}$.
+- **Usar 3 con valores de línea, o √3 con valores de fase** → con valores de línea, $P = \sqrt{3} \cdot V_L \cdot I_L \cdot \text{FP}$; con valores de fase, $P = 3 \cdot V_F \cdot I_F \cdot \text{FP}$. Las dos dan lo mismo.
+- **Tomar la lectura de la pinza como la corriente de cada devanado de un motor en triángulo** → la pinza en la línea mide $I_L$; por cada devanado pasa $I_L / \sqrt{3}$.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="ley-de-ohm-y-potencia">Elige «CA trifásica» y pulsa el ejemplo «Motor trifásico: 480 V, 40 A, FP 0,85». Resultado esperado: potencia activa total de 28,27 kW y, con la conexión «Estrella (Y)», tensión de fase de 277,1 V y corriente de fase de 40 A. Cambia a «Triángulo (Δ)» y calcula de nuevo: la potencia no cambia, pero la tensión de fase pasa a 480 V y la corriente de fase, a 23,09 A.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- Un sistema trifásico tiene tres tensiones iguales de 60 Hz desfasadas 120° (5,56 ms). La secuencia L1-L2-L3 (R-S-T, A-B-C) fija el giro de los motores; al intercambiar dos fases, se invierte.
+- Estrella: $V_L = \sqrt{3} \cdot V_F$ e $I_L = I_F$. Con neutro da dos tensiones: 120 y 208 V, o 277 y 480 V.
+- Triángulo: $V_L = V_F$ e $I_L = \sqrt{3} \cdot I_F$. No tiene neutro.
+- Potencia de una carga trifásica equilibrada: $P = \sqrt{3} \cdot V_L \cdot I_L \cdot \text{FP}$, con la carga en estrella o en triángulo.
+- 120/240 V es monofásico trifilar; 208Y/120 V y 480Y/277 V son trifásicos de cuatro hilos. La media tensión de distribución suele ser de 13,8 kV o 34,5 kV.
+</Resumen>
+
+<FichaDescarga id="f02-sistemas-de-tension-en-venezuela" />
+
+## Normas y fuentes
+
+- NTF 159:2008 (FONDONORMA): tensiones normalizadas.
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Sección 200.6, identificación del conductor neutro; Sección 250.119, identificación del conductor de puesta a tierra de equipos.
+- IEC 60038:2009: tensiones normalizadas IEC. Referencia internacional.
+- ANSI C84.1-2020: tensiones nominales y márgenes de los sistemas de 60 Hz, base de la NTF 159. Referencia internacional.
+- IEC 60050-141:2004: Vocabulario Electrotécnico Internacional, sistemas y circuitos polifásicos.
+- Calculadora «Ley de Ohm y potencia» del sitio: herramienta educativa; no reemplaza el diseño profesional.

@@ -1,0 +1,147 @@
+categoria: c-fabricantes
+titulo: "Fabricantes: catálogos y guías técnicas"
+orden: 3
+descripcion: "Guías, cuadernos técnicos y manuales que los fabricantes publican gratis y en español. Te sirven para ver lo que aprendes aplicado a equipos reales y para leer placas, hojas de datos y tablas de selección. Los valores de un fabricante valen para sus productos: contrástalos siempre con el CEN y con la placa del equipo."
+enlaces:
+  - titulo: "WEG: Guía de especificación de motores eléctricos"
+    url: "https://static.weg.net/medias/downloadcenter/hf9/hcf/WEG-WMO-motores-electricos-guia-de-especificacion-50039910-brochure-spanish-web.pdf"
+    descripcion: "Guía de WEG que va de lo básico (par, al que llama «conjugado», potencia, factor de potencia, rendimiento) a las tensiones múltiples, el cambio de frecuencia, los métodos de arranque, el factor de servicio y las clases de aislamiento. Te ayuda a entender la placa de un motor. PDF de 68 páginas."
+    idioma: es
+    tipo: fabricante
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M4-L03, M4-L04, M4-L06, M5-L06]
+
+  - titulo: "Schneider Electric: Manual y catálogo del electricista, capítulo 4 (variadores de velocidad y arrancadores)"
+    url: "https://download.se.com/files?p_Doc_Ref=MYCE-Cap4"
+    descripcion: "Capítulo del manual de Schneider Electric Perú: cuándo conviene un arrancador suave o un variador en vez del arranque directo, cómo funcionan (tiristores, rectificador, ondulador y PWM) y cómo se eligen por potencia y tipo de servicio. Cierra con el catálogo Altistart y Altivar. PDF de unos 39 MB."
+    idioma: es
+    tipo: fabricante
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M5-L08]
+
+  - titulo: "Siemens: Guía técnica para el instalador electricista"
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:9b7dc9bf-297b-47ac-89cc-955fec785fc3/Guia-tecnica-para-el-instalador-electricista-2013.pdf"
+    descripcion: "Guía de Siemens Argentina (2013) sobre contactores, relés de sobrecarga, guardamotores SIRIUS y el LOGO!, con arranque directo, inversión de giro, estrella-triángulo, arrancadores suaves, variadores, fusibles y diferenciales. Usa redes de 50 Hz y 400 V: adapta los valores a 60 Hz y a tu tensión."
+    idioma: es
+    tipo: fabricante
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M3-L07, M3-L08, M5-L02, M5-L03, M5-L04, M5-L05, M5-L06, M5-L08, M5-L09]
+
+  - titulo: "ABB: Cuaderno técnico n.º 6, «El motor asíncrono trifásico»"
+    url: "https://library.e.abb.com/public/477b5b9a47443becc125791a003ab324/1TXA007106G0701_CT6.pdf"
+    descripcion: "Cuaderno técnico de ABB sobre el motor de jaula de ardilla: estructura, arranque directo, estrella-triángulo, autotransformador y arrancador suave, coordinación tipo 1 y 2, datos de placa y marcha con falta de fase. Te ayuda a entender cómo trabajan juntos interruptor, contactor y relé térmico."
+    idioma: es
+    tipo: fabricante
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M4-L03, M4-L04, M4-L05, M5-L03, M5-L06]
+
+  - titulo: "ABB: Cuaderno técnico n.º 8, «Corrección del factor de potencia y filtrado de armónicos»"
+    url: "https://library.e.abb.com/public/897462d590876b5fc125791a003bd1e0/1TXA007107G0701_CT8.pdf"
+    descripcion: "Explica por qué se corrige el factor de potencia (menos pérdidas y menos caída de tensión), los tipos de corrección (distribuida, por grupos, centralizada y automática), cómo se calcula la potencia reactiva de motores y transformadores y qué causan los armónicos. Sus tablas son para 400 V y 50 Hz."
+    idioma: es
+    tipo: fabricante
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L08, M2-L04, M2-L08]
+
+  - titulo: "Eaton: Manual de instrucciones del relé programable easyE4"
+    url: "https://es-assets.eaton.com/DOCUMENTATION/AWB_MANUALS/MN050009_ES.pdf"
+    descripcion: "Manual oficial en español del easyE4, un relé programable compacto. Los capítulos 4 y 5 enseñan a armar un programa en esquema de contactos (contactos, bobinas y temporizadores): el paso natural del mando por relés al PLC. Es muy extenso (894 páginas); úsalo como consulta."
+    idioma: es
+    tipo: fabricante
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M5-L09]
+
+  - titulo: "Fluke: Guía de seguridad para multímetros digitales"
+    url: "https://www.fluke.com/es-es/informacion/blog/seguridad/guia-multimetro"
+    descripcion: "Artículo de Fluke (edición de España, donde al EPP le dicen EPI) sobre las categorías CAT II, CAT III y CAT IV con ejemplos, qué categoría pedirle al multímetro para un tablero y qué revisar antes de medir: puntas, prueba en una fuente conocida y EPP. Es la base para medir con seguridad."
+    idioma: es
+    tipo: fabricante
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M2-L01, M2-L02]
+
+  - titulo: "Fluke: Cámaras de infrarrojos, a la vanguardia del mantenimiento preventivo"
+    url: "https://www.fluke.com/es-ve/informacion/blog/captura-de-imagenes-termograficas/camaras-de-infrarrojos-a-la-vanguardia-del-mantenimiento-preventivo"
+    descripcion: "Artículo de Fluke (edición para Venezuela) sobre termografía en tableros, interruptores, fusibles y conexiones, con buenas prácticas: inspeccionar con carga suficiente, anotar la emisividad, no medir a través de vidrios y repetir las mismas rutas para comparar tendencias."
+    idioma: es
+    tipo: fabricante
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M2-L07]
+
+  - titulo: "Megger: Guía para la realización de medidas en motores de baja tensión"
+    url: "https://content.voltimum.com/pt/15685/guia_-medidas_baja_tension-motores.pdf"
+    descripcion: "Guía de Megger, alojada en el portal Voltimum, sobre pruebas a motores con su probador Baker MTR105 como ejemplo: resistencia de aislamiento puntual y temporizada, índice de polarización, relación de absorción dieléctrica, corrección por temperatura, borne de guarda, continuidad y baja resistencia."
+    idioma: es
+    tipo: fabricante
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M2-L05, M4-L04]
+
+  - titulo: "Finder: Información técnica de relés"
+    url: "https://cdn.findernet.com/app/uploads/TecES.pdf"
+    descripcion: "Anexo técnico del catálogo de Finder: numeración de bornes, características de los contactos, categorías de carga AC-1 y AC-15, vida eléctrica, relés de guía forzada, temporizadores y relés de control de tensión y de nivel con sondas. Te sirve para leer la hoja de datos de un relé antes de elegirlo."
+    idioma: es
+    tipo: fabricante
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M5-L02, M5-L03, M5-L07]
+
+  - titulo: "Telemecanique Sensors: Sensores fotoeléctricos"
+    url: "https://telemecaniquesensors.com/mx/es/products/photoelectric-sensors"
+    descripcion: "Página del fabricante que compara los modos de detección de las fotoceldas: barrera, réflex polarizado, difuso y difuso con supresión de fondo, con su alcance, ventajas y limitaciones. Desde ahí llegas a las fichas de cada gama. Útil para escoger el sensor de una cinta o de una puerta."
+    idioma: es
+    tipo: fabricante
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M5-L07]
+
+  - titulo: "Omron: Catálogo de seguridad de máquinas"
+    url: "https://files.omron.eu/downloads/latest/catalogue/es/y207_machine_safety_catalogue_es.pdf"
+    descripcion: "Catálogo de Omron Europa (edición de 2012): pasos hacia una máquina segura, evaluación de riesgos y fichas de pulsadores de parada de emergencia, finales de carrera, cortinas de luz y relés de seguridad. Usa normas europeas y algunos modelos ya no se fabrican: tómalo como referencia internacional."
+    idioma: es
+    tipo: fabricante
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M5-L01, M5-L04]
+
+  - titulo: "Danfoss: Guía rápida del variador VLT Micro Drive FC 51"
+    url: "https://assets.danfoss.com/documents/271242/AQ276736419659es-000301.pdf"
+    descripcion: "Guía oficial en español de un variador compacto: seguridad, conexión de red, motor y bornes de control, adaptación automática al motor (AMA), resumen de parámetros, solución de problemas y reducción de potencia por temperatura y altitud. Buena para preparar una primera puesta en marcha."
+    idioma: es
+    tipo: fabricante
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M5-L08]

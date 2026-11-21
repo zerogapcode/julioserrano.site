@@ -1,0 +1,115 @@
+categoria: d-simuladores-y-software
+titulo: "Simuladores y software libre o gratuito"
+orden: 4
+descripcion: "Programas y simuladores gratuitos para practicar lo que ves en los cursos: circuitos de CC y CA, esquemas de mando y potencia, y programación de PLC. Úsalos para probar y equivocarte sin riesgo antes de tocar un tablero; ninguno sustituye la práctica supervisada con tensión de red."
+enlaces:
+  - titulo: "CADe_SIMU: dibujo y simulación de esquemas eléctricos"
+    url: "https://canalplc.blogspot.com/p/cadesimu.html"
+    descripcion: "Página oficial del programa (canalPLC). Dibujas el esquema de mando y potencia con símbolos de tipo IEC y lo simulas: ves qué contactos cambian y por dónde circula la corriente. Ideal para probar arranques e inversiones antes del tablero. Gratis para uso educativo; la descarga se pide por correo."
+    idioma: es
+    tipo: herramienta
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M5-L01, M5-L02, M5-L04, M5-L05, M5-L06]
+  - titulo: "PC_SIMU: panel SCADA para simular procesos"
+    url: "https://canalplc.blogspot.com/p/pcsimu.html"
+    descripcion: "Del mismo autor que CADe_SIMU. Armas en pantalla un panel con pulsadores, lámparas, motores y máquinas, y lo enlazas con CADe_SIMU, un LOGO! o un S7-1200 (real o simulado) para probar tu programa sin cablear entradas ni salidas. Gratis para uso educativo; la descarga se pide por correo."
+    idioma: es
+    tipo: herramienta
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M5-L07, M5-L09]
+  - titulo: "QElectroTech: software libre para dibujar esquemas eléctricos"
+    url: "https://qelectrotech.org/index.php.es"
+    descripcion: "Programa libre (GPL) para Windows, macOS y Linux con más de 8000 símbolos. Te sirve para pasar a limpio esquemas de mando, potencia y planos en varias hojas, con referencias cruzadas, planos de borneros y lista de materiales. No simula: úsalo para documentar lo que ya probaste."
+    idioma: es
+    tipo: herramienta
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M3-L02, M5-L01, M5-L04]
+  - titulo: "Falstad Circuit Simulator (CircuitJS)"
+    url: "https://www.falstad.com/circuit/"
+    descripcion: "Simulador en el navegador que anima la corriente y la tensión en cada conductor. Trae ejemplos listos de ley de Ohm, capacitores e inductores en CA, resonancia, factor de potencia y su corrección, transformadores y rectificadores. Sin registro; tiene versión para usar sin internet. En inglés."
+    idioma: en
+    tipo: herramienta
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L02, M1-L03, M1-L04, M1-L07, M1-L08, M4-L01]
+  - titulo: "PhET: Kit de construcción de circuitos (CC)"
+    url: "https://phet.colorado.edu/es/simulations/circuit-construction-kit-dc"
+    descripcion: "Simulación de la Universidad de Colorado en español. Armas circuitos con baterías, resistencias, lámparas (bombillos), fusibles e interruptores, pruebas qué objetos conducen y mides con amperímetro y voltímetro. Alternas entre vista realista y esquemática. Corre en el navegador, sin registro."
+    idioma: es
+    tipo: herramienta
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L01, M1-L02, M1-L03, M1-L04, M2-L02]
+  - titulo: "PhET: Kit de construcción de circuitos (CA)"
+    url: "https://phet.colorado.edu/es/simulations/circuit-construction-kit-ac"
+    descripcion: "Versión para corriente alterna: agregas fuentes de CA, capacitores e inductores, mides con amperímetro y voltímetro y graficas corriente y tensión en el tiempo. Te ayuda a ver el desfase en circuitos RL, RC y RLC antes de calcular impedancias. En español, en el navegador y sin registro."
+    idioma: es
+    tipo: herramienta
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L06, M1-L07]
+  - titulo: "PhET: Laboratorio electromagnético de Faraday"
+    url: "https://phet.colorado.edu/es/simulations/faradays-electromagnetic-lab"
+    descripcion: "Mueves imanes y bobinas para inducir corriente y encender una lámpara, y ves cómo influyen la intensidad del campo, el número de espiras y su área. Incluye electroimán, transformador y generador: buena antesala para entender transformadores, motores y plantas eléctricas. En español, sin registro."
+    idioma: es
+    tipo: herramienta
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L05, M4-L01, M4-L08]
+  - titulo: "OpenPLC: entorno de programación de PLC de código abierto"
+    url: "https://autonomylogic.com/products/openplc"
+    descripcion: "Editor libre para programar según IEC 61131-3 en escalera (ladder), diagrama de bloques de función y texto estructurado, con un simulador de PLC integrado para probar y depurar sin hardware. Hay versiones para Windows, macOS y Linux. En inglés; no hace falta registrarse para descargarlo."
+    idioma: en
+    tipo: herramienta
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M5-L09]
+  - titulo: "CODESYS Development System V3"
+    url: "https://store.codesys.com/en/codesys.html"
+    descripcion: "Entorno de programación IEC 61131-3 que usan muchos fabricantes de PLC. El instalador gratuito trae una versión de demostración del PLC por software CODESYS Control Win SL, con la que simulas tus programas en una PC con Windows 10 u 11. Exige una cuenta gratuita en la tienda CODESYS. En inglés."
+    idioma: en
+    tipo: herramienta
+    costo: gratis-con-registro
+    registro: true
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M5-L09]
+  - titulo: "LOGO! Soft Comfort V9 (versión de demostración)"
+    url: "https://www.siemens.com/es-mx/products/logo/software/"
+    descripcion: "Página de Siemens del software del relé programable LOGO!: creas el programa y lo simulas en la PC (Windows, macOS o Linux). Desde ahí se baja la demo gratuita, alojada en el portal de soporte, que puede pedirte una cuenta. La licencia completa es de pago. Texto traducido automáticamente."
+    idioma: es
+    tipo: herramienta
+    costo: gratis-con-registro
+    registro: true
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M5-L09]
+  - titulo: "Tinkercad Circuits (Autodesk)"
+    url: "https://www.tinkercad.com/circuits"
+    descripcion: "Laboratorio virtual en el navegador: armas circuitos en un protoboard con fuentes, resistencias, LED, motores y multímetro, y los simulas al instante. También programas un Arduino con bloques o código. Gratis con cuenta de Autodesk; la interfaz sale en español si tu navegador está en ese idioma."
+    idioma: es
+    tipo: herramienta
+    costo: gratis-con-registro
+    registro: true
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L02, M1-L03, M2-L02]

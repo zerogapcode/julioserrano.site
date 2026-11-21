@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 340" role="img" font-family="JetBrains Mono, monospace">
+<title>Método de caída de potencial: el telurómetro inyecta la corriente de prueba entre el electrodo E y la sonda C, a 25 m, y mide la tensión entre E y la sonda P, clavada en la misma línea al 62 % de esa distancia, a 15,5 m</title>
+<defs>
+<marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+</marker>
+<marker id="cota" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
+</marker>
+</defs>
+<!-- Telurómetro -->
+<rect x="160" y="12" width="140" height="62" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="230" y="32" font-size="13" fill="var(--fg)" text-anchor="middle">Telurómetro</text>
+<text x="230" y="50" font-size="12" fill="var(--muted)" text-anchor="middle">R = V / I</text>
+<g font-size="12" fill="var(--fg)" text-anchor="middle">
+<text x="190" y="68">E</text>
+<text x="230" y="68">P</text>
+<text x="270" y="68">C</text>
+</g>
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<circle cx="190" cy="74" r="4"/>
+<circle cx="230" cy="74" r="4"/>
+<circle cx="270" cy="74" r="4"/>
+</g>
+<!-- Cables de prueba -->
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linejoin="round">
+<polyline points="190,78 190,100 40,100 40,128"/>
+<polyline points="230,78 230,116 276,116 276,140"/>
+<polyline points="270,78 270,92 420,92 420,140"/>
+</g>
+<!-- Superficie del terreno -->
+<line x1="10" y1="150" x2="450" y2="150" stroke="var(--muted)" stroke-width="2"/>
+<g stroke="var(--line-2)" stroke-width="1.5">
+<line x1="14" y1="160" x2="24" y2="150"/><line x1="54" y1="160" x2="64" y2="150"/><line x1="94" y1="160" x2="104" y2="150"/>
+<line x1="134" y1="160" x2="144" y2="150"/><line x1="174" y1="160" x2="184" y2="150"/><line x1="214" y1="160" x2="224" y2="150"/>
+<line x1="254" y1="160" x2="264" y2="150"/><line x1="294" y1="160" x2="304" y2="150"/><line x1="334" y1="160" x2="344" y2="150"/>
+<line x1="374" y1="160" x2="384" y2="150"/><line x1="434" y1="160" x2="444" y2="150"/>
+</g>
+<!-- Electrodo y sondas -->
+<rect x="36" y="128" width="8" height="112" fill="var(--fg-2)" stroke="var(--fg)" stroke-width="1.5"/>
+<rect x="273" y="140" width="6" height="34" fill="var(--fg-2)" stroke="var(--fg)" stroke-width="1"/>
+<rect x="417" y="140" width="6" height="34" fill="var(--fg-2)" stroke="var(--fg)" stroke-width="1"/>
+<g font-size="14" fill="var(--fg)" font-weight="bold">
+<text x="52" y="142">E</text>
+<text x="284" y="142">P</text>
+<text x="428" y="142">C</text>
+</g>
+<!-- Corriente de prueba por el suelo -->
+<g fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5">
+<path d="M46 214 Q 230 290 414 178" marker-end="url(#flecha)"/>
+<path d="M46 190 Q 230 236 414 166" marker-end="url(#flecha)"/>
+</g>
+<text x="180" y="231" font-size="13" fill="var(--accent)" text-anchor="middle">I</text>
+<!-- Rótulos de lo que hace el instrumento -->
+<g font-size="12" text-anchor="start">
+<text x="14" y="30" fill="var(--fg)">Mide V</text>
+<text x="14" y="46" fill="var(--fg)">entre E y P</text>
+<text x="314" y="30" fill="var(--accent)">Inyecta I</text>
+<text x="314" y="46" fill="var(--accent)">entre E y C</text>
+</g>
+<!-- Cotas -->
+<g stroke="var(--muted)" stroke-width="1">
+<line x1="40" y1="252" x2="40" y2="306"/>
+<line x1="276" y1="180" x2="276" y2="276"/>
+<line x1="420" y1="180" x2="420" y2="306"/>
+<line x1="42" y1="270" x2="274" y2="270" marker-start="url(#cota)" marker-end="url(#cota)"/>
+<line x1="42" y1="300" x2="418" y2="300" marker-start="url(#cota)" marker-end="url(#cota)"/>
+</g>
+<g font-size="12" fill="var(--fg)" text-anchor="middle">
+<text x="158" y="264">0,62·D = 15,5 m</text>
+<text x="230" y="294">D = 25 m</text>
+</g>
+<text x="230" y="330" font-size="12" fill="var(--muted)" text-anchor="middle">Las tres en línea recta · profundidad sin escala</text>
+</svg>

@@ -1,0 +1,136 @@
+categoria: e-formacion-gratuita
+titulo: "Formación gratuita"
+orden: 5
+descripcion: "Cursos en línea, libros de texto abiertos y materiales de capacitación sin costo para repasar a tu ritmo la teoría, las máquinas, el mando y la seguridad eléctrica. Casi todo está en español; los recursos en inglés se indican. Úsalos como complemento del curso: en Venezuela la referencia para instalar sigue siendo el CEN."
+enlaces:
+  - titulo: "Área Tecnología: electricidad"
+    url: "https://www.areatecnologia.com/electricidad.htm"
+    descripcion: "Portal en español con más de un centenar de artículos breves e ilustrados: circuitos, protecciones, puesta a tierra, motores, contactores y automatismos. Te sirve para repasar un concepto en minutos. Ojo: sigue el reglamento y la terminología de España, no el CEN; contrasta cada dato con el curso."
+    idioma: es
+    tipo: articulo
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L03, M3-L07, M3-L08, M3-L09, M4-L03, M5-L02, M5-L04]
+
+  - titulo: "Khan Academy en español: análisis de circuitos"
+    url: "https://es.khanacademy.org/science/electrical-engineering/ee-circuit-analysis-topic"
+    descripcion: "Unidad del curso de Ingeniería eléctrica con videos y artículos en español: elementos ideales, ley de Ohm, Kirchhoff, resistencias en serie y en paralelo, nodos y mallas, y una introducción al análisis de CA. Te sirve para practicar la resolución de circuitos paso a paso. La cuenta es opcional."
+    idioma: es
+    tipo: curso
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L02, M1-L03, M1-L04, M1-L07]
+
+  - titulo: "Circuitos eléctricos I: corriente continua (Kuphaldt, LibreTexts)"
+    url: "https://espanol.libretexts.org/Bookshelves/Vocacional/Tecnologia_Electronica/Libro%3A_Circuitos_Electricos_I_-_Corriente_continua_(Kuphaldt)"
+    descripcion: "Libro abierto de Tony Kuphaldt, traducido: ley de Ohm, serie y paralelo, Kirchhoff, medición en CC, baterías, capacitores, magnetismo e inductores. Su capítulo 3 trata la seguridad eléctrica y el efecto de la corriente en el cuerpo. En línea o en PDF, sin registro; la traducción es literal."
+    idioma: es
+    tipo: libro
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L01, M1-L02, M1-L03, M1-L04, M1-L05, M2-L02, M6-L01]
+
+  - titulo: "Circuitos eléctricos II: corriente alterna (Kuphaldt, LibreTexts)"
+    url: "https://espanol.libretexts.org/Bookshelves/Vocacional/Tecnologia_Electronica/Libro%3A_Circuitos_electricos_II_-_Corriente_alterna_(Kuphaldt)"
+    descripcion: "Segundo tomo traducido: teoría de CA, números complejos, reactancia e impedancia, circuitos polifásicos, transformadores, factor de potencia, medición en CA y motores de CA. Te sirve para afianzar fasores y sistemas trifásicos antes de pasar a las máquinas. Lectura libre en línea."
+    idioma: es
+    tipo: libro
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L06, M1-L07, M1-L08, M1-L09, M4-L01, M4-L03]
+
+  - titulo: "Competencias de fundamentos eléctricos (Columbia Británica, LibreTexts)"
+    url: "https://espanol.libretexts.org/Bookshelves/Vocacional/Tecnologia_Electronica/Libro%3A_Competencias_de_Fundamentos_Electricos_(Autoridad_de_Capacitacion_de_la_Industria_de_BC)"
+    descripcion: "Material de iniciación a los oficios (Trades Access Common Core) de Columbia Británica (Canadá), en español: principios básicos, componentes y sus símbolos, conexiones de cableado y uso del multímetro. Es lenguaje de oficio, directo y práctico. Los símbolos siguen la costumbre norteamericana."
+    idioma: es
+    tipo: libro
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L01, M1-L03, M2-L02]
+
+  - titulo: "Trigonometría y generación de CA para electricistas (Flinn, LibreTexts)"
+    url: "https://espanol.libretexts.org/Bookshelves/Vocacional/Tecnologia_Electronica/Libro%3A_Trigonometria_y_Generacion_de_CA_Monofasica_para_Electricistas_(Flinn)"
+    descripcion: "Libro corto del British Columbia Institute of Technology, traducido al español: trigonometría, vectores y cómo se genera la tensión alterna monofásica. Te sirve si los fasores y el ángulo de desfase se te complican; es la matemática justa que pide el oficio, sin más."
+    idioma: es
+    tipo: libro
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L06, M1-L07, M1-L08]
+
+  - titulo: "Física universitaria, volumen 2 (OpenStax)"
+    url: "https://openstax.org/details/books/f%C3%ADsica-universitaria-volumen-2"
+    descripcion: "Libro universitario abierto en español: carga y campo eléctrico, corriente y resistencia, circuitos de CC con las reglas de Kirchhoff, instrumentos de medición, magnetismo, inducción y circuitos de CA. Úsalo cuando quieras la explicación física completa. Versión web y PDF gratis, sin registro."
+    idioma: es
+    tipo: libro
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L01, M1-L02, M1-L03, M1-L04, M1-L05, M1-L07, M2-L02]
+
+  - titulo: "Introducción a los circuitos eléctricos (Universidad Galileo, edX)"
+    url: "https://www.edx.org/es/learn/electronics/universidad-galileo-introduccion-a-los-circuitos-electricos"
+    descripcion: "Curso en línea en español y a tu ritmo: ley de Ohm, leyes de Kirchhoff, equivalentes serie y paralelo, potencia y los teoremas de Thévenin y superposición. Son 5 semanas, de 6 a 8 horas por semana. Lo auditas gratis con una cuenta; el certificado es de pago y el acceso gratuito vence."
+    idioma: es
+    tipo: curso
+    costo: freemium
+    registro: true
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L02, M1-L03, M1-L04]
+
+  - titulo: "Máquinas eléctricas: apuntes de la Universidad de Cantabria"
+    url: "https://personales.unican.es/rodrigma/primer/publicaciones.htm"
+    descripcion: "Apuntes, problemas resueltos y guiones de laboratorio de Miguel Ángel Rodríguez Pozueta: transformadores, motores asíncronos (arranque, variación de velocidad, monofásicos), máquinas síncronas y de CC. Nivel universitario, en PDF y gratis. Ojo: es de España y casi todos sus ejemplos son a 50 Hz."
+    idioma: es
+    tipo: libro
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M4-L01, M4-L02, M4-L03, M4-L07, M4-L08]
+
+  - titulo: "All About Circuits: libro de texto (inglés)"
+    url: "https://www.allaboutcircuits.com/textbook/"
+    descripcion: "Libro de texto gratuito en inglés, en seis volúmenes: corriente continua, corriente alterna, semiconductores, circuitos digitales, referencia y experimentos. Explica la teoría con calma y muchos ejemplos. Te sirve si lees inglés técnico; los seis tomos están traducidos al español en LibreTexts."
+    idioma: en
+    tipo: libro
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L02, M1-L03, M1-L07, M1-L08, M4-L01, M4-L03]
+
+  - titulo: "Lessons In Industrial Instrumentation (Kuphaldt, inglés)"
+    url: "https://www.ibiblio.org/kuphaldt/socratic/sinst/"
+    descripcion: "Libro abierto de Tony Kuphaldt para técnicos de instrumentación, en inglés: interruptores y sensores de proceso, sistemas de relés, PLC y lenguaje ladder, control de motores y lazos de control. En la página, busca «Lessons In Industrial Instrumentation»: es un PDF de unos 100 MB; bájalo con wifi."
+    idioma: en
+    tipo: libro
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M5-L02, M5-L04, M5-L07, M5-L09]
+
+  - titulo: "Peligros eléctricos en la construcción (material de OSHA en español)"
+    url: "https://www.osha.gov/harwoodgrants/grantmaterials/fy2017/sh-31209-sh7"
+    descripcion: "Curso de 4 horas hecho con una subvención de OSHA: presentación, libro del estudiante en dos partes y pruebas en español sobre choque eléctrico, falla a tierra, extensiones, bloqueo y etiquetado, y EPP. La traducción es irregular. Uso libre no comercial. Es referencia de EE. UU., no ley venezolana."
+    idioma: es
+    tipo: curso
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M3-L08, M6-L01, M6-L03, M6-L04, M6-L05]

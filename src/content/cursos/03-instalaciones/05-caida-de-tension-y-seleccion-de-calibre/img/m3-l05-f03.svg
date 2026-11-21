@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 372" role="img" font-family="JetBrains Mono, monospace">
+<title>Motor al final de una línea larga: tensión en bornes y par</title>
+<desc>Un tablero de 480 V alimenta una bomba trifásica a 250 m. En bornes del motor llegan 466 V en marcha (97 %) y 432 V al arrancar (90 %), porque la corriente de arranque es mucho mayor. Debajo, el par del motor frente a la tensión en bornes, entre 80 y 100 %: la curva baja con el cuadrado de la tensión, más rápido que una recta proporcional. Con 97 % de tensión, el par es el 94 %; con 90 %, el 81 %.</desc>
+<rect x="8" y="30" width="84" height="60" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="50" y="56" font-size="12" fill="var(--fg)" text-anchor="middle" font-weight="600">Tablero</text>
+<text x="50" y="74" font-size="12" fill="var(--fg-2)" text-anchor="middle">480 V</text>
+<line x1="92" y1="60" x2="372" y2="60" stroke="var(--accent)" stroke-width="2"/>
+<line x1="219" y1="68" x2="229" y2="52" stroke="var(--accent)" stroke-width="1.5"/>
+<line x1="227" y1="68" x2="237" y2="52" stroke="var(--accent)" stroke-width="1.5"/>
+<line x1="235" y1="68" x2="245" y2="52" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="232" y="44" font-size="12" fill="var(--fg)" text-anchor="middle">250 m</text>
+<circle cx="400" cy="60" r="28" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="400" y="58" font-size="13" fill="var(--fg)" text-anchor="middle" font-weight="600">M</text>
+<text x="400" y="74" font-size="12" fill="var(--fg-2)" text-anchor="middle">3~</text>
+<text x="400" y="106" font-size="12" fill="var(--muted)" text-anchor="middle">Bomba</text>
+<text x="110" y="112" font-size="12" fill="var(--fg-2)">En bornes del motor:</text>
+<text x="110" y="130" font-size="12" fill="var(--fg)">en marcha</text>
+<text x="230" y="130" font-size="12" fill="var(--fg)">466 V (97 %)</text>
+<text x="110" y="148" font-size="12" fill="var(--fault)">al arrancar</text>
+<text x="230" y="148" font-size="12" fill="var(--fault)">432 V (90 %)</text>
+<text x="8" y="178" font-size="12" fill="var(--fg)" font-weight="600">Par del motor (% del par con tensión nominal)</text>
+<line x1="70" y1="300" x2="420" y2="300" stroke="var(--line-2)" stroke-width="1"/>
+<text x="62" y="304" font-size="12" fill="var(--muted)" text-anchor="end">60</text>
+<line x1="70" y1="272.5" x2="420" y2="272.5" stroke="var(--line-2)" stroke-width="1"/>
+<text x="62" y="276.5" font-size="12" fill="var(--muted)" text-anchor="end">70</text>
+<line x1="70" y1="245" x2="420" y2="245" stroke="var(--line-2)" stroke-width="1"/>
+<text x="62" y="249" font-size="12" fill="var(--muted)" text-anchor="end">80</text>
+<line x1="70" y1="217.5" x2="420" y2="217.5" stroke="var(--line-2)" stroke-width="1"/>
+<text x="62" y="221.5" font-size="12" fill="var(--muted)" text-anchor="end">90</text>
+<line x1="70" y1="190" x2="420" y2="190" stroke="var(--line-2)" stroke-width="1"/>
+<text x="62" y="194" font-size="12" fill="var(--muted)" text-anchor="end">100</text>
+<line x1="70" y1="300" x2="70" y2="305" stroke="var(--muted)" stroke-width="1"/>
+<text x="70" y="318" font-size="12" fill="var(--muted)" text-anchor="middle">80</text>
+<line x1="157.5" y1="300" x2="157.5" y2="305" stroke="var(--muted)" stroke-width="1"/>
+<text x="157.5" y="318" font-size="12" fill="var(--muted)" text-anchor="middle">85</text>
+<line x1="245" y1="300" x2="245" y2="305" stroke="var(--muted)" stroke-width="1"/>
+<text x="245" y="318" font-size="12" fill="var(--muted)" text-anchor="middle">90</text>
+<line x1="332.5" y1="300" x2="332.5" y2="305" stroke="var(--muted)" stroke-width="1"/>
+<text x="332.5" y="318" font-size="12" fill="var(--muted)" text-anchor="middle">95</text>
+<line x1="420" y1="300" x2="420" y2="305" stroke="var(--muted)" stroke-width="1"/>
+<text x="420" y="318" font-size="12" fill="var(--muted)" text-anchor="middle">100</text>
+<line x1="70" y1="186" x2="70" y2="300" stroke="var(--muted)" stroke-width="1"/>
+<line x1="70" y1="300" x2="420" y2="300" stroke="var(--muted)" stroke-width="1"/>
+<text x="245" y="336" font-size="12" fill="var(--fg-2)" text-anchor="middle">Tensión en bornes (% de la nominal)</text>
+<line x1="70" y1="245" x2="420" y2="190" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="2 4"/>
+<line x1="8" y1="354" x2="36" y2="354" stroke="var(--accent)" stroke-width="2.5"/>
+<text x="44" y="358" font-size="12" fill="var(--fg-2)">par real (∝ V²)</text>
+<line x1="180" y1="354" x2="208" y2="354" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="216" y="358" font-size="12" fill="var(--fg-2)">si bajara en proporción</text>
+<polyline points="70.0,289.0 78.8,286.8 87.5,284.6 96.2,282.3 105.0,280.1 113.8,277.8 122.5,275.6 131.2,273.3 140.0,271.0 148.8,268.6 157.5,266.3 166.2,264.0 175.0,261.6 183.8,259.2 192.5,256.9 201.2,254.5 210.0,252.0 218.8,249.6 227.5,247.2 236.2,244.7 245.0,242.2 253.8,239.8 262.5,237.3 271.2,234.8 280.0,232.2 288.8,229.7 297.5,227.2 306.2,224.6 315.0,222.0 323.8,219.4 332.5,216.8 341.2,214.2 350.0,211.6 358.8,208.9 367.5,206.3 376.2,203.6 385.0,200.9 393.8,198.2 402.5,195.5 411.2,192.7 420.0,190.0" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+<line x1="367.5" y1="300" x2="367.5" y2="206.253" stroke="var(--fg)" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="70" y1="206.253" x2="367.5" y2="206.253" stroke="var(--fg)" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="367.5" cy="206.3" r="4.5" fill="var(--fg)"/>
+<line x1="245" y1="300" x2="245" y2="242.25" stroke="var(--fault)" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="70" y1="242.25" x2="245" y2="242.25" stroke="var(--fault)" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="245.0" cy="242.2" r="4.5" fill="var(--fault)"/>
+<text x="359.5" y="196.252" font-size="12" fill="var(--fg)" text-anchor="end">marcha: 94 %</text>
+<text x="253" y="260.25" font-size="12" fill="var(--fault)">arranque: 81 %</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 616" role="img" font-family="JetBrains Mono, monospace">
+<title>Cómo se relacionan las normas eléctricas en Venezuela: la NVF 734 rige la red de la empresa hasta el punto de entrega y el CEN la instalación del inmueble; la NTF 398, la NTF 391, la NTF 599, la LOPCYMAT y la NFPA 70E lo acompañan; el proyectista inscrito en el CIV firma, el electricista instala y la autoridad competente aprueba</title>
+<rect x="14" y="10" width="214" height="68" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="24" y="32" font-size="13" fill="var(--fg)">Red de la empresa</text>
+<text x="24" y="52" font-size="12" fill="var(--fg-2)">líneas, subestaciones,</text>
+<text x="24" y="69" font-size="12" fill="var(--fg-2)">transformador del poste</text>
+<text x="244" y="32" font-size="13" font-weight="700" fill="var(--fg)">NVF 734:2004</text>
+<text x="244" y="52" font-size="12" fill="var(--fg-2)">y normas de servicio</text>
+<text x="244" y="69" font-size="12" fill="var(--fg-2)">de la empresa eléctrica</text>
+<line x1="121" y1="78" x2="121" y2="130" stroke="var(--fg-2)" stroke-width="2"/>
+<polygon points="121,140 115,128 127,128" fill="var(--fg-2)"/>
+<line x1="14" y1="108" x2="446" y2="108" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="446" y="102" font-size="12" fill="var(--accent)" text-anchor="end">punto de entrega del servicio</text>
+<rect x="14" y="140" width="214" height="68" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="2"/>
+<text x="24" y="162" font-size="13" fill="var(--fg)">Instalación del inmueble</text>
+<text x="24" y="182" font-size="12" fill="var(--fg-2)">entrada de servicio,</text>
+<text x="24" y="199" font-size="12" fill="var(--fg-2)">tableros y circuitos</text>
+<text x="244" y="162" font-size="15" font-weight="700" fill="var(--accent)">CEN</text>
+<text x="244" y="182" font-size="12" fill="var(--fg)">FONDONORMA 200:2009</text>
+<text x="244" y="199" font-size="12" fill="var(--fg-2)">basado en el NEC 2005 y 2008</text>
+<text x="14" y="240" font-size="12" font-weight="700" fill="var(--fg-2)">Normas y leyes que acompañan al CEN</text>
+<rect x="14" y="252" width="118" height="38" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="73" y="276" font-size="12" fill="var(--fg)" text-anchor="middle">NTF 398:2011</text>
+<text x="146" y="268" font-size="12" fill="var(--fg-2)">Símbolos de los planos de</text>
+<text x="146" y="285" font-size="12" fill="var(--fg-2)">instalaciones en inmuebles</text>
+<rect x="14" y="298" width="118" height="38" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="73" y="322" font-size="12" fill="var(--fg)" text-anchor="middle">NTF 391:2011</text>
+<text x="146" y="314" font-size="12" fill="var(--fg-2)">Símbolos de sistemas de</text>
+<text x="146" y="331" font-size="12" fill="var(--fg-2)">potencia y unifilares</text>
+<rect x="14" y="344" width="118" height="38" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="73" y="368" font-size="12" fill="var(--fg)" text-anchor="middle">NTF 599:2013</text>
+<text x="146" y="360" font-size="12" fill="var(--fg-2)">Protección contra rayos,</text>
+<text x="146" y="377" font-size="12" fill="var(--fg-2)">basada en la IEC 62305</text>
+<rect x="14" y="390" width="118" height="38" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="73" y="414" font-size="12" fill="var(--fg)" text-anchor="middle">LOPCYMAT</text>
+<text x="146" y="406" font-size="12" fill="var(--fg-2)">Ley de seguridad y salud en</text>
+<text x="146" y="423" font-size="12" fill="var(--fg-2)">el trabajo (módulo 6)</text>
+<rect x="14" y="436" width="118" height="38" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="73" y="460" font-size="12" fill="var(--fg)" text-anchor="middle">NFPA 70E</text>
+<text x="146" y="452" font-size="12" fill="var(--fg-2)">Trabajo eléctrico seguro:</text>
+<text x="146" y="469" font-size="12" fill="var(--fg-2)">referencia internacional</text>
+<text x="14" y="500" font-size="12" font-weight="700" fill="var(--fg-2)">Quién hace qué</text>
+<rect x="14" y="512" width="132" height="94" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="22" y="532" font-size="13" font-weight="700" fill="var(--fg)">Proyectista</text>
+<text x="22" y="550" font-size="12" fill="var(--fg-2)">ingeniero con</text>
+<text x="22" y="566" font-size="12" fill="var(--fg-2)">título inscrito</text>
+<text x="22" y="582" font-size="12" fill="var(--fg-2)">en el CIV:</text>
+<text x="22" y="598" font-size="12" fill="var(--fg-2)">diseña y firma</text>
+<line x1="148" y1="559" x2="158" y2="559" stroke="var(--fg-2)" stroke-width="2"/>
+<polygon points="164,559 156,554 156,564" fill="var(--fg-2)"/>
+<rect x="164" y="512" width="132" height="94" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="172" y="532" font-size="13" font-weight="700" fill="var(--fg)">Electricista</text>
+<text x="172" y="550" font-size="12" fill="var(--fg-2)">instala según</text>
+<text x="172" y="566" font-size="12" fill="var(--fg-2)">el proyecto</text>
+<text x="172" y="582" font-size="12" fill="var(--fg-2)">y el CEN</text>
+<line x1="298" y1="559" x2="308" y2="559" stroke="var(--fg-2)" stroke-width="2"/>
+<polygon points="314,559 306,554 306,564" fill="var(--fg-2)"/>
+<rect x="314" y="512" width="132" height="94" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="322" y="532" font-size="13" font-weight="700" fill="var(--fg)">Autoridad</text>
+<text x="322" y="550" font-size="12" fill="var(--fg-2)">competente:</text>
+<text x="322" y="566" font-size="12" fill="var(--fg-2)">revisa,</text>
+<text x="322" y="582" font-size="12" fill="var(--fg-2)">interpreta</text>
+<text x="322" y="598" font-size="12" fill="var(--fg-2)">y aprueba</text>
+</svg>

@@ -1,0 +1,97 @@
+# Autoevaluación de M2-L05 · Resistencia de aislamiento con megóhmetro
+# 8 preguntas: p01–p05 sobre la lección; p06, p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: ordenar
+    enunciado: "Ordena los pasos de la prueba puntual de aislamiento de un motor, desde que llegas al tablero hasta que terminas."
+    elementos:
+      - "Abre el interruptor, bloquea y etiqueta."
+      - "Verifica la ausencia de tensión con la prueba vivo–muerto–vivo."
+      - "Desconecta el variador, los capacitores y la electrónica del circuito del motor."
+      - "Conecta L a los bornes del devanado y E a la carcasa limpia."
+      - "Aplica la tensión de prueba durante 1 minuto y anota la lectura y la temperatura."
+      - "Descarga el devanado a tierra y verifica antes de soltar las puntas."
+    explicacion: "Primero se deja el equipo sin tensión y se comprueba (bloqueo, etiqueta y vivo–muerto–vivo). Luego se aparta lo que la tensión de prueba puede dañar o que falsea la lectura. Solo entonces se conecta el megóhmetro y se aplica la tensión un minuto. Al final, el devanado queda cargado como un capacitor: se descarga a tierra y se verifica antes de tocar."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Mides 60 MΩ a 1 minuto con el devanado a 20 °C. Con la regla aproximada (la lectura se reduce a la mitad por cada 10 °C de aumento), ¿cuánto vale la lectura corregida a 40 °C?"
+    respuesta: { valor: 15, unidad: "MΩ", tolerancia: { abs: 0.5 }, decimales: 1 }
+    verificar: { expr: "0.5^((40-20)/10)*60" }
+    erroresComunes:
+      - { valor: 240, tolerancia: { abs: 1 }, retro: "Corregiste al revés. A 40 °C el devanado está más caliente que a 20 °C y conduce más: la lectura corregida es menor, no mayor." }
+      - { valor: 30, tolerancia: { abs: 0.5 }, retro: "Aplicaste un solo paso de 10 °C. De 20 °C a 40 °C hay dos pasos: la lectura se reduce a la mitad dos veces." }
+      - { valor: 60, tolerancia: { abs: 0.5 }, retro: "Esa es la lectura sin corregir. Los mínimos están referidos a 40 °C, así que hay que aplicar $K_T$." }
+    explicacion: "$K_T = 0{,}5^{(40 - 20)/10} = 0{,}25$, y $R_{40} = 0{,}25 \\cdot 60\\ \\text{M}\\Omega = 15\\ \\text{M}\\Omega$. El mismo aislamiento, más caliente, conduce más y lee menos. La regla de la mitad por cada 10 °C es aproximada y está en revisión técnica."
+    dificultad: 2
+
+  - id: p03
+    tipo: numerica
+    enunciado: "Un motor de clase 155 (F) da 450 MΩ a 1 minuto y 1080 MΩ a 10 minutos. ¿Cuál es su índice de polarización?"
+    respuesta: { valor: 2.4, unidad: "", tolerancia: { abs: 0.05 }, decimales: 2 }
+    verificar: { expr: "1080/450" }
+    erroresComunes:
+      - { valor: 0.42, tolerancia: { abs: 0.02 }, retro: "Dividiste al revés. El IP es la lectura a 10 minutos entre la de 1 minuto: en un aislamiento sano sale mayor que 1." }
+      - { valor: 630, tolerancia: { abs: 1 }, retro: "Restaste las lecturas. El IP es un cociente sin unidades: 10 minutos entre 1 minuto." }
+    explicacion: "$IP = R_{10} / R_1$ = 1080 MΩ / 450 MΩ = 2,4. No lleva unidades ni se corrige por temperatura, porque las dos lecturas se toman a la misma temperatura. Supera el mínimo recomendado para la clase F."
+    dificultad: 1
+
+  - id: p04
+    tipo: opcion-unica
+    enunciado: "Un motor estuvo parado varias semanas en un cuarto de bombas húmedo. Su lectura casi no cambia entre el minuto 1 y el minuto 10 (IP de 1,1). ¿Qué indica lo más probable?"
+    opciones:
+      - { texto: "Humedad o suciedad: la corriente de fuga manda y no deja ver la absorción.", correcta: true, retro: "Correcto: en un aislamiento seco la lectura sube durante minutos. Si queda plana, la fuga constante domina. Hay que limpiar, secar y volver a medir." }
+      - { texto: "Un aislamiento excelente: una lectura estable es buena señal.", retro: "Una lectura estable es justo la mala señal: en un aislamiento sano la corriente de absorción se apaga poco a poco y la lectura sube." }
+      - { texto: "Que la temperatura del devanado subió durante la prueba.", retro: "En diez minutos de prueba con el motor parado la temperatura casi no cambia. Además, el IP no se corrige: las dos lecturas están a la misma temperatura." }
+      - { texto: "Que la tensión de prueba fue demasiado baja.", retro: "La tensión cambia algo el valor de la lectura, pero no aplana la curva. La forma plana viene de la fuga, no de la tensión elegida." }
+    explicacion: "El IP compara la lectura a 10 minutos con la de 1 minuto. En un aislamiento seco y limpio, la corriente de absorción baja durante minutos y la lectura sube (IP alto). En uno húmedo o sucio, la corriente de fuga es grande y constante, y la lectura queda plana (IP cerca de 1)."
+    dificultad: 2
+
+  - id: p05
+    tipo: verdadero-falso
+    enunciado: "Si el variador de frecuencia está apagado y bloqueado, puedes probar el aislamiento del motor aplicando el megóhmetro en los bornes de salida del variador, sin soltar los cables."
+    respuesta: false
+    retroVerdadero: "Es falso: aunque el variador esté sin tensión, sus semiconductores de salida quedan conectados a la tensión de prueba y pueden dañarse. Suelta los cables del motor en los bornes del variador y prueba motor y cable por separado."
+    retroFalso: "Correcto: la tensión de prueba llegaría a los semiconductores de salida del variador. Se sueltan los cables del motor en los bornes del variador antes de medir."
+    explicacion: "El megóhmetro aplica cientos de voltios de corriente continua. Todo lo electrónico que quede conectado (variadores, arrancadores suaves, supresores, relés electrónicos) puede dañarse o falsear la lectura. Por eso se desconecta antes de la prueba."
+    dificultad: 1
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M2-L01
+    enunciado: "En la prueba vivo–muerto–vivo, ¿para qué vuelves a comprobar el probador en una fuente con tensión después de medir el circuito?"
+    opciones:
+      - { texto: "Para confirmar que el probador siguió funcionando y que el «sin tensión» que leíste es real.", correcta: true, retro: "Correcto: si el probador se dañó durante la medición, habría marcado «sin tensión» aunque la hubiera. La última comprobación lo descarta." }
+      - { texto: "Para descargar el circuito que acabas de medir.", retro: "El probador no descarga nada. La descarga de un cable o un devanado se hace con un puente a tierra." }
+      - { texto: "Para medir la tensión exacta de la fuente conocida.", retro: "La fuente conocida solo sirve para comprobar que el probador funciona; su valor exacto no importa en esta prueba." }
+      - { texto: "Para poner el instrumento en cero antes de guardarlo.", retro: "La prueba vivo–muerto–vivo no es una calibración: confirma que el instrumento funcionaba antes y después de medir." }
+    explicacion: "Vivo–muerto–vivo: compruebas el probador en una fuente conocida, mides el circuito y vuelves a comprobar el probador. Así sabes que un «sin tensión» no se debe a un probador averiado. Es el paso previo obligado antes de conectar el megóhmetro."
+    dificultad: 1
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M1-L02
+    enunciado: "El megóhmetro aplica 1000 V y la resistencia de aislamiento es de 50 MΩ. ¿Qué corriente circula, en microamperios (µA)?"
+    respuesta: { valor: 20, unidad: "µA", tolerancia: { abs: 0.5 }, decimales: 0 }
+    verificar: { expr: "1000/(50*10^6)*10^6" }
+    erroresComunes:
+      - { valor: 0.00002, tolerancia: { abs: 0.000001 }, retro: "Ese es el valor en amperios. Pásalo a microamperios: 0,00002 A = 20 µA." }
+      - { valor: 50000, tolerancia: { abs: 10 }, retro: "Multiplicaste tensión por resistencia. Por la ley de Ohm, I = V / R." }
+      - { valor: 0.05, tolerancia: { abs: 0.005 }, retro: "Dividiste la resistencia entre la tensión. Es al revés: I = V / R." }
+    explicacion: "Ley de Ohm: I = V / R = 1000 V / 50 000 000 Ω = 0,00002 A = 20 µA. Atajo: voltios entre megaohmios dan microamperios (1000 / 50 = 20)."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M1-L03
+    enunciado: "Un tramo de 100 m de cable da 800 MΩ entre conductor y tierra. En el mismo estado, ¿qué lectura esperas en 400 m del mismo cable?"
+    opciones:
+      - { texto: "200 MΩ", correcta: true, retro: "Correcto: cuatro veces más cable son cuatro caminos de fuga en paralelo; la resistencia queda en la cuarta parte: 800 / 4 = 200 MΩ." }
+      - { texto: "3200 MΩ", retro: "Eso pasaría si los tramos estuvieran en serie. La fuga atraviesa el aislamiento en todos los metros a la vez: los caminos están en paralelo." }
+      - { texto: "800 MΩ", retro: "La longitud sí cuenta: cada metro añade un camino de fuga en paralelo, y la resistencia total baja." }
+      - { texto: "400 MΩ", retro: "Ese sería el valor con el doble de longitud. Con cuatro veces la longitud, la resistencia baja a la cuarta parte." }
+    explicacion: "Cada metro de cable es un camino de fuga entre conductor y tierra, y todos están en paralelo. Con resistencias iguales en paralelo, R total = R / n: 400 m son cuatro tramos de 100 m, así que 800 MΩ / 4 = 200 MΩ. Por eso las lecturas de cables se comparan por longitud."
+    dificultad: 2

@@ -1,0 +1,97 @@
+# Autoevaluación de M1-L06 · Corriente alterna senoidal: frecuencia y valor eficaz
+# 8 preguntas: 6 de la lección y 2 de repaso espaciado (p07 de M1-L05, p08 de M1-L02).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: numerica
+    enunciado: "La placa de un calentador dice 240 V, 60 Hz. ¿Cuál es el valor pico de esa tensión?"
+    respuesta: { valor: 339.4, unidad: "V", tolerancia: { abs: 1 }, decimales: 1 }
+    verificar: { expr: "240*sqrt(2)" }
+    erroresComunes:
+      - { valor: 169.7, tolerancia: { abs: 1 }, retro: "Dividiste entre √2: eso pasa de pico a eficaz. Aquí 240 V ya es el valor eficaz; para el pico se multiplica por √2." }
+      - { valor: 678.8, tolerancia: { abs: 2 }, retro: "Ese es el valor pico a pico (2·Vp). El pico se mide desde cero: √2 × 240 V." }
+      - { valor: 480, tolerancia: { abs: 1 }, retro: "Multiplicaste por 2. En una senoide, el pico es √2 ≈ 1,414 veces el valor eficaz, no el doble." }
+    explicacion: "Las placas dan valores eficaces. En una senoide, $V_p = \\sqrt{2} \\cdot V_{\\text{rms}} = 1{,}414 \\times 240\\ \\text{V} = 339{,}4\\ \\text{V}$."
+    dificultad: 1
+
+  - id: p02
+    tipo: relacionar
+    enunciado: "Relaciona cada magnitud de la tensión de un tomacorriente de 120 V y 60 Hz con su valor."
+    pares:
+      - { izquierda: "Valor eficaz", derecha: "120 V" }
+      - { izquierda: "Valor pico", derecha: "169,7 V" }
+      - { izquierda: "Valor pico a pico", derecha: "339,4 V" }
+      - { izquierda: "Período", derecha: "16,67 ms" }
+      - { izquierda: "Duración de un semiciclo", derecha: "8,33 ms" }
+      - { izquierda: "Valor medio en un ciclo completo", derecha: "0 V" }
+    explicacion: "El multímetro da el eficaz, 120 V. El pico es √2 × 120 V = 169,7 V y el pico a pico, el doble: 339,4 V. El período es 1/60 s = 16,67 ms y el semiciclo, la mitad: 8,33 ms. El valor medio de un ciclo completo es cero, porque el semiciclo negativo anula al positivo."
+    dificultad: 1
+
+  - id: p03
+    tipo: numerica
+    enunciado: "En la red de 60 Hz, la corriente de un motor pasa por su pico 2,5 ms después que la tensión. ¿Cuál es el ángulo de desfase, en grados?"
+    respuesta: { valor: 54, unidad: "°", tolerancia: { abs: 0.5 }, decimales: 1 }
+    verificar: { expr: "360*60*0.0025" }
+    erroresComunes:
+      - { valor: 45, tolerancia: { abs: 0.5 }, retro: "Usaste 50 Hz (T = 20 ms). La red venezolana es de 60 Hz: T = 16,67 ms." }
+      - { valor: 0.9, tolerancia: { abs: 0.05 }, retro: "Te faltó la frecuencia: φ = 360° · f · Δt, con Δt en segundos." }
+      - { valor: 54000, tolerancia: { rel: 0.01 }, retro: "Dejaste Δt en milisegundos. Pásalo a segundos: 2,5 ms = 0,0025 s." }
+    explicacion: "$\\varphi = 360^\\circ \\cdot f \\cdot \\Delta t = 360^\\circ \\times 60\\ \\text{Hz} \\times 0{,}0025\\ \\text{s} = 54^\\circ$. La corriente llega después a su pico, así que atrasa 54° respecto de la tensión."
+    dificultad: 2
+
+  - id: p04
+    tipo: opcion-unica
+    enunciado: "¿Qué significa que la tensión de un tomacorriente sea de 120 V eficaces?"
+    opciones:
+      - { texto: "Que en una resistencia produce el mismo calor que 120 V de corriente continua.", correcta: true, retro: "Correcto: esa es la definición del valor eficaz. Por eso, en una resistencia, la potencia se calcula con él igual que en CC." }
+      - { texto: "Que la tensión nunca pasa de 120 V.", retro: "No: en cada semiciclo llega a 169,7 V. 120 V es el valor eficaz, no el máximo." }
+      - { texto: "Que 120 V es el promedio de la onda en un ciclo completo.", retro: "El promedio de un ciclo completo es cero: el semiciclo negativo anula al positivo." }
+      - { texto: "Que entre el pico positivo y el negativo hay 120 V.", retro: "Eso sería el valor pico a pico, que en esta red es 339,4 V." }
+    explicacion: "El valor eficaz (RMS) es la tensión continua que da el mismo calor en la misma resistencia. En una senoide vale $V_p/\\sqrt{2}$: 169,7 V / 1,414 = 120 V."
+    dificultad: 1
+
+  - id: p05
+    tipo: opcion-unica
+    enunciado: "Dos tensiones de 60 Hz: v1 pasa por su pico positivo en t = 4,17 ms y v2, en t = 5,56 ms. ¿Qué afirmación es correcta?"
+    opciones:
+      - { texto: "v2 atrasa 30° respecto de v1.", correcta: true, retro: "Correcto: Δt = 1,39 ms y φ = 360° × 60 Hz × 0,00139 s ≈ 30°. v2 llega después al pico, así que atrasa." }
+      - { texto: "v2 adelanta 30° respecto de v1.", retro: "Adelanta la que llega primero al pico, y esa es v1. v2 llega 1,39 ms después: atrasa." }
+      - { texto: "Están en fase porque tienen la misma frecuencia.", retro: "Tener la misma frecuencia no basta: para estar en fase deben pasar por sus picos al mismo tiempo." }
+      - { texto: "v2 atrasa 1,39° respecto de v1.", retro: "1,39 es el tiempo en milisegundos, no el ángulo. Conviértelo con φ = 360° · f · Δt." }
+    explicacion: "$\\varphi = 360^\\circ \\cdot f \\cdot \\Delta t = 360^\\circ \\times 60\\ \\text{Hz} \\times 0{,}00139\\ \\text{s} \\approx 30^\\circ$. Como v2 alcanza su pico después que v1, atrasa 30°."
+    dificultad: 2
+
+  - id: p06
+    tipo: verdadero-falso
+    enunciado: "Un multímetro de respuesta promedio y uno de verdadero valor eficaz (TRMS) marcan lo mismo al medir la corriente deformada que toma un variador de frecuencia."
+    respuesta: false
+    retroVerdadero: "Es falso: el de respuesta promedio multiplica el promedio por 1,11, un factor que solo vale para senoides. Con una onda deformada, su lectura sale equivocada."
+    retroFalso: "Correcto: solo coinciden con ondas senoidales. Con una onda deformada, solo el TRMS calcula el valor eficaz real."
+    explicacion: "El multímetro de respuesta promedio mide el promedio de la onda rectificada y lo multiplica por 1,11, la relación entre el valor eficaz y el promedio de una senoide. Con las corrientes en pulsos de variadores, computadoras o luminarias LED esa relación es otra, y la lectura no es el valor eficaz. Lo verás en M2-L02."
+    dificultad: 2
+
+  - id: p07
+    tipo: opcion-multiple
+    repasoDe: M1-L05
+    enunciado: "Un generador de dos polos pasa de girar a 3000 rpm a girar a 3600 rpm, con el mismo campo magnético. Según la ley de Faraday, ¿qué cambia en la tensión que entrega? Marca todas las correctas."
+    opciones:
+      - { texto: "Aumenta la frecuencia: pasa de 50 Hz a 60 Hz.", correcta: true, retro: "Sí: con dos polos, cada vuelta es un ciclo, y 3600 vueltas por minuto son 60 vueltas por segundo." }
+      - { texto: "Aumenta el valor pico.", correcta: true, retro: "Sí: el flujo cambia más rápido y, por Faraday, la tensión inducida es mayor. Por eso los generadores regulan su campo para mantener la tensión." }
+      - { texto: "La tensión se vuelve continua.", retro: "No: sigue siendo alterna, porque el flujo sigue cambiando de sentido en cada media vuelta." }
+      - { texto: "No cambia nada, porque el campo magnético es el mismo.", retro: "La tensión inducida depende de la rapidez con que cambia el flujo, no solo del campo: al girar más rápido, el flujo cambia más rápido." }
+    explicacion: "La ley de Faraday dice que la tensión inducida es proporcional a la rapidez con que cambia el flujo. Al girar más rápido, suben el pico y los ciclos por segundo. En un generador de dos polos, la frecuencia en Hz es la velocidad en rpm dividida entre 60: 3600 rpm dan 60 Hz."
+    dificultad: 2
+
+  - id: p08
+    tipo: numerica
+    repasoDe: M1-L02
+    enunciado: "El calentador de 9,6 Ω se conecta a un tomacorriente de 120 V eficaces. ¿Qué potencia media convierte en calor?"
+    respuesta: { valor: 1500, unidad: "W", tolerancia: { rel: 0.01 }, decimales: 0 }
+    verificar: { expr: "120^2/9.6" }
+    erroresComunes:
+      - { valor: 3000, tolerancia: { rel: 0.01 }, retro: "Usaste el pico (169,7 V): 3000 W es la potencia en el instante del pico, no la media. Con el valor eficaz sale la media." }
+      - { valor: 12.5, tolerancia: { rel: 0.01 }, retro: "12,5 A es la corriente (I = V/R), no la potencia. Usa P = V²/R." }
+      - { valor: 1152, tolerancia: { rel: 0.01 }, retro: "Multiplicaste V por R. La potencia es V²/R = (120 V)² / 9,6 Ω." }
+    explicacion: "Con valores eficaces, las fórmulas de CC valen igual para una resistencia: $P = V^2/R = (120\\ \\text{V})^2 / 9{,}6\\ \\Omega = 1500\\ \\text{W}$. Es la misma potencia que con 120 V de CC: justamente lo que define el valor eficaz."
+    dificultad: 1

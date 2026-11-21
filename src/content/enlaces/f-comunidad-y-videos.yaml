@@ -1,0 +1,92 @@
+categoria: f-comunidad-y-videos
+titulo: "Comunidad y videos en español"
+orden: 6
+descripcion: "Canales, listas y videos en español sobre electricidad industrial, control de motores y seguridad eléctrica, revisados uno por uno. Complementan las lecciones, no las sustituyen: ningún video te autoriza a trabajar en tensión. Muchos son de otros países; si algo choca con el CEN o la LOPCYMAT, manda la normativa venezolana."
+enlaces:
+  - titulo: "Posipedia: comunidad de conocimiento para la prevención de riesgos eléctricos"
+    url: "https://www.youtube.com/playlist?list=PLZLTXO1-CzgGcJn99tY96EoxzlwHD6wEO"
+    descripcion: "Talleres web de una hora de Positiva, aseguradora de riesgos laborales de Colombia: análisis del riesgo eléctrico, jerarquía de controles, bloqueo y etiquetado y evaluación del riesgo. Te sirven para profundizar el módulo 6. Las referencias legales son colombianas."
+    idioma: es
+    tipo: video
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M6-L01, M6-L04, M6-L06]
+
+  - titulo: "INSST: Riesgo eléctrico, las cinco reglas de oro"
+    url: "https://www.insst.es/documentacion/material-divulgativo-y-audiovisual/videos/riesgo-electrico-cinco-reglas-de-oro-ano-2019"
+    descripcion: "Video oficial de 3 minutos del Instituto Nacional de Seguridad y Salud en el Trabajo de España sobre las cinco reglas de oro para dejar una instalación sin tensión antes de trabajar. Se descarga gratis en MP4: ideal para proyectarlo en clase sin conexión."
+    idioma: es
+    tipo: video
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M6-L03, M6-L04]
+
+  - titulo: "ARL SURA: Elementos de protección personal en las operaciones eléctricas"
+    url: "https://www.youtube.com/watch?v=f1x6Qa5DLBE"
+    descripcion: "Animación de 5 minutos de ARL SURA, aseguradora de riesgos laborales de Colombia, sobre los elementos de protección personal para operaciones eléctricas. Te sirve como repaso visual del EPP; lo que exige tu empresa y lo que ves en la lección del módulo 6 tienen prioridad."
+    idioma: es
+    tipo: video
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M6-L05]
+
+  - titulo: "MeggerLATAM: webinars de pruebas eléctricas"
+    url: "https://www.youtube.com/@MeggerLATAM"
+    descripcion: "Canal de Megger para Latinoamérica, casi todo en español: webinars de diagnóstico de aislamiento, transformadores de potencia y cables de media y alta tensión, y videos cortos de equipos (como el telurómetro DET2/3). Nivel avanzado; empieza por el webinar de aislamiento de octubre de 2025."
+    idioma: es
+    tipo: video
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M2-L05, M2-L06]
+
+  - titulo: "WEG México: WEGbinars 2026"
+    url: "https://www.youtube.com/playlist?list=PLMTvQRAxdrf6u3Y3endDvaDI33TeFpfGW"
+    descripcion: "Veinte webinars de WEG México. Te sirven los de motores de baja tensión, pruebas a motores (aislamiento según IEEE 43), variador CFW900, sobretensiones y corrientes residuales, y PLC. El de arranque trata motores de media tensión, no de 480 V. Los de pinturas y energía solar quedan fuera."
+    idioma: es
+    tipo: video
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M2-L05, M3-L08, M4-L03, M4-L05, M5-L08, M5-L09]
+
+  - titulo: "Schneider Electric España: «Essentials How to» variador de velocidad"
+    url: "https://www.youtube.com/playlist?list=PLcKXMHWj9JZJf6PYz98TBWLgVeEQYevAK"
+    descripcion: "Catorce videos cortos: elegir un variador por gama y calibre, configurar el ATV320 (referencia y PID) y primeros pasos con SoMove. Son de una marca, pero la lógica de parametrización te sirve con cualquiera. Vienen de España (50 Hz): usa la frecuencia de placa de tu motor, 60 Hz en Venezuela."
+    idioma: es
+    tipo: video
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M5-L08]
+
+  - titulo: "Schneider Electric Latinoamérica: entrenamientos para electricistas"
+    url: "https://www.youtube.com/playlist?list=PLQ-4jN2UNd9CXKs4IyzMcs12Dpvf6VRpD"
+    descripcion: "Webinars grabados (2023–2025) para electricistas: seguridad eléctrica, corrección del factor de potencia, descargadores de sobretensión, detectores de arco (AFDD) y gestión térmica de tableros. Son para Argentina, Paraguay y Uruguay, con redes de 50 Hz: compara sus normas y valores con el CEN."
+    idioma: es
+    tipo: video
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L08, M3-L03, M3-L08, M6-L01]
+
+  - titulo: "Capacitación Eléctrica Trafomex: curso de motores eléctricos"
+    url: "https://www.youtube.com/playlist?list=PLZcr6ozTdUP-nepGk7AQEgfY3Dq0Tuiyv"
+    descripcion: "Lista de 43 videos de un canal mexicano de capacitación: motor de inducción, conexión de motores de 6 puntas, contactor, paro y marcha con retención, protección de motores y prueba de aislamiento. Usa términos de México («relevador» = relé). No repitas una prueba con tensión sin instructor."
+    idioma: es
+    tipo: video
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M2-L05, M4-L03, M4-L04, M4-L05, M5-L02, M5-L04]

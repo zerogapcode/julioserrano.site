@@ -1,0 +1,35 @@
+# Términos que usa M2-L03 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: desbalance-de-corriente
+    termino: "desbalance de corriente"
+    ingles: "current unbalance"
+    categoria: medicion
+    definicion: "Mayor desviación de una de las tres corrientes de línea respecto de su promedio, en porcentaje de ese promedio. En un motor suele ser varias veces mayor que el desbalance de tensión que lo causa."
+    sinonimos: ["desequilibrio de corriente", "desbalance de corrientes"]
+    relacionados: [desbalance-de-tension, pinza-amperimetrica]
+    leccion: M2-L03
+  - slug: barrera-tactil
+    termino: "barrera táctil"
+    ingles: "tactile barrier"
+    categoria: medicion
+    definicion: "Reborde de la pinza amperimétrica o de las puntas de prueba que marca hasta dónde pueden llegar los dedos, lejos de la parte que se acerca a los conductores."
+    sinonimos: ["barreras táctiles"]
+    relacionados: [pinza-amperimetrica, categoria-de-medicion]
+    leccion: M2-L03
+  - slug: separador-de-linea
+    termino: "separador de línea"
+    ingles: "line splitter"
+    categoria: medicion
+    definicion: "Adaptador que se enchufa entre el tomacorriente y un equipo y deja accesible la fase por separado, para medir la corriente del equipo con la pinza sin abrir su cordón."
+    sinonimos: ["adaptador separador de línea", "separadores de línea"]
+    relacionados: [pinza-amperimetrica]
+    leccion: M2-L03
+  - slug: componente-de-secuencia-inversa
+    termino: "componente de secuencia inversa"
+    ingles: "negative-sequence component"
+    categoria: medicion
+    definicion: "Parte de un sistema trifásico desbalanceado que equivale a tres fasores con la secuencia invertida. En un motor crea un campo que gira al revés, frena el rotor y calienta el devanado."
+    sinonimos: ["secuencia inversa", "secuencia negativa"]
+    relacionados: [desbalance-de-tension, secuencia-de-fases]
+    leccion: M2-L03

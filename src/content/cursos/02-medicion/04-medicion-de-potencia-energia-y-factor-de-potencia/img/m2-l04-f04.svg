@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" role="img" font-family="JetBrains Mono, monospace" font-size="13">
+<title>Analizador de redes en un sistema trifásico de cuatro hilos: puntas de tensión en L1, L2, L3 y N, y una pinza por fase con la flecha hacia la carga</title>
+<g fill="var(--muted)" font-size="12">
+<text x="50" y="32">tablero (fuente)</text>
+<text x="440" y="32" text-anchor="end">hacia la carga</text>
+</g>
+<polygon points="460,28 446,21 446,35" fill="var(--muted)"/>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linecap="round">
+<path d="M50 60 H460"/>
+<path d="M50 100 H460"/>
+<path d="M50 140 H460"/>
+</g>
+<path d="M50 180 H460" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<g fill="var(--fg)" font-weight="500" text-anchor="end">
+<text x="40" y="65">L1</text>
+<text x="40" y="105">L2</text>
+<text x="40" y="145">L3</text>
+<text x="40" y="185">N</text>
+</g>
+<g fill="none" stroke="var(--accent)" stroke-width="1.5">
+<path d="M100 60 V262"/>
+<path d="M130 100 V262"/>
+<path d="M160 140 V262"/>
+<path d="M190 180 V262"/>
+</g>
+<g fill="var(--accent)">
+<circle cx="100" cy="60" r="4"/>
+<circle cx="130" cy="100" r="4"/>
+<circle cx="160" cy="140" r="4"/>
+<circle cx="190" cy="180" r="4"/>
+</g>
+<g fill="none" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="4 3">
+<path d="M290 75 V262"/>
+<path d="M330 115 V262"/>
+<path d="M370 155 V262"/>
+</g>
+<g fill="none" stroke="var(--fg)" stroke-width="3">
+<ellipse cx="290" cy="60" rx="8" ry="15"/>
+<ellipse cx="330" cy="100" rx="8" ry="15"/>
+<ellipse cx="370" cy="140" rx="8" ry="15"/>
+</g>
+<g fill="var(--accent)">
+<polygon points="318,52 304,45 304,59"/>
+<polygon points="358,92 344,85 344,99"/>
+<polygon points="398,132 384,125 384,139"/>
+</g>
+<rect x="80" y="262" width="340" height="90" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<g fill="var(--accent)">
+<circle cx="100" cy="262" r="5"/>
+<circle cx="130" cy="262" r="5"/>
+<circle cx="160" cy="262" r="5"/>
+<circle cx="190" cy="262" r="5"/>
+</g>
+<g fill="var(--fg)">
+<circle cx="290" cy="262" r="5"/>
+<circle cx="330" cy="262" r="5"/>
+<circle cx="370" cy="262" r="5"/>
+</g>
+<g fill="var(--fg)" font-size="12" text-anchor="middle">
+<text x="100" y="286">V1</text>
+<text x="130" y="286">V2</text>
+<text x="160" y="286">V3</text>
+<text x="190" y="286">N</text>
+<text x="290" y="286">I1</text>
+<text x="330" y="286">I2</text>
+<text x="370" y="286">I3</text>
+</g>
+<text x="250" y="316" text-anchor="middle" fill="var(--fg)" font-weight="500">Analizador de redes</text>
+<text x="250" y="338" text-anchor="middle" fill="var(--muted)" font-size="12">3 fases, 4 hilos (estrella) · 60 Hz</text>
+<g fill="var(--fg-2)" font-size="12" text-anchor="middle">
+<text x="240" y="384">Cada pinza en su fase, con la flecha hacia la carga.</text>
+<text x="240" y="404">La pinza I1 va en la misma fase que la punta V1.</text>
+</g>
+</svg>

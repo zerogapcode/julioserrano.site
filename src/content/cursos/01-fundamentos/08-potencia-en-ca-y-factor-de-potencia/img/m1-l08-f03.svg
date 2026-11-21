@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" font-family="JetBrains Mono, monospace">
+<title>Corriente y pérdidas de una carga de 12 kW a 240 V según su factor de potencia</title>
+<desc>Barras horizontales con la corriente que toma una carga monofásica de 12 kW a 240 V. Con FP 1,00 toma 50,0 A; con 0,95, 52,6 A; con 0,85, 58,8 A; con 0,70, 71,4 A; con 0,50, 100,0 A. Las pérdidas en los conductores, comparadas con las de FP 1, son 1,00; 1,11; 1,38; 2,04 y 4,00 veces. Una línea de trazos marca 50 A, la corriente que hace trabajo en todos los casos (P/V).</desc>
+<g font-size="12" fill="var(--muted)">
+<text x="20" y="24">FP</text>
+<text x="70" y="24">corriente I = P/(V·FP)</text>
+<text x="452" y="24" text-anchor="end">pérdidas</text>
+</g>
+<line x1="190" y1="34" x2="190" y2="256" stroke="var(--fg-2)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="190" y="276" font-size="12" fill="var(--fg-2)" text-anchor="middle">50 A = P/V</text>
+<text x="190" y="292" font-size="12" fill="var(--muted)" text-anchor="middle">(la que hace trabajo)</text>
+<g font-size="13" fill="var(--fg)">
+<text x="20" y="57">1,00</text>
+<text x="20" y="99">0,95</text>
+<text x="20" y="141">0,85</text>
+<text x="20" y="183">0,70</text>
+<text x="20" y="225">0,50</text>
+</g>
+<rect x="70" y="40" width="120" height="24" fill="var(--off)"/>
+<rect x="70" y="82" width="126.3" height="24" fill="var(--ok)"/>
+<rect x="70" y="124" width="141.2" height="24" fill="var(--off)"/>
+<rect x="70" y="166" width="171.4" height="24" fill="var(--fault)"/>
+<rect x="70" y="208" width="240" height="24" fill="var(--off)"/>
+<g font-size="13" fill="var(--fg)">
+<text x="198" y="57">50,0 A</text>
+<text x="204.3" y="99">52,6 A</text>
+<text x="219.2" y="141">58,8 A</text>
+<text x="249.4" y="183">71,4 A</text>
+<text x="318" y="225">100,0 A</text>
+</g>
+<g font-size="13" fill="var(--fg-2)" text-anchor="end">
+<text x="452" y="57">×1,00</text>
+<text x="452" y="99">×1,11</text>
+<text x="452" y="141">×1,38</text>
+<text x="452" y="183">×2,04</text>
+<text x="452" y="225">×4,00</text>
+</g>
+</svg>

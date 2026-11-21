@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" role="img" font-family="JetBrains Mono, monospace">
+<title>Tomacorriente GFCI con protección aguas abajo: el circuito del tablero entra por los bornes LÍNEA y de los bornes CARGA sale hacia el tomacorriente de la terraza; el conductor de puesta a tierra de equipos va a los dos tomacorrientes sin pasar por el GFCI</title>
+<!-- tablero -->
+<g stroke="var(--fg)" stroke-width="2" fill="none">
+<rect x="14" y="60" width="74" height="150" rx="4"/>
+<rect x="156" y="50" width="132" height="170" rx="6"/>
+<rect x="352" y="80" width="94" height="120" rx="6"/>
+</g>
+<text x="51" y="50" font-size="13" fill="var(--fg)" text-anchor="middle">Tablero</text>
+<text x="222" y="40" font-size="13" fill="var(--fg)" text-anchor="middle">GFCI (baño)</text>
+<text x="399" y="62" font-size="13" fill="var(--fg)" text-anchor="middle">Terraza</text>
+<text x="399" y="76" font-size="12" fill="var(--muted)" text-anchor="middle">protegido</text>
+<!-- botones -->
+<g stroke="var(--fg-2)" stroke-width="1.5" fill="none">
+<rect x="174" y="62" width="44" height="20" rx="3"/>
+<rect x="226" y="62" width="50" height="20" rx="3"/>
+</g>
+<g font-size="12" fill="var(--fg-2)" text-anchor="middle">
+<text x="196" y="77">TEST</text>
+<text x="251" y="77">RESET</text>
+</g>
+<!-- toroide interno -->
+<ellipse cx="222" cy="132" rx="11" ry="30" fill="none" stroke="var(--accent)" stroke-width="4"/>
+<!-- conductores activos -->
+<g stroke="var(--fg)" stroke-width="2" fill="none">
+<line x1="88" y1="114" x2="156" y2="114"/>
+<line x1="88" y1="150" x2="156" y2="150"/>
+<line x1="156" y1="114" x2="288" y2="114"/>
+<line x1="156" y1="150" x2="288" y2="150"/>
+<line x1="288" y1="114" x2="352" y2="114"/>
+<line x1="288" y1="150" x2="352" y2="150"/>
+</g>
+<g fill="var(--fg)">
+<circle cx="156" cy="114" r="4"/><circle cx="156" cy="150" r="4"/>
+<circle cx="288" cy="114" r="4"/><circle cx="288" cy="150" r="4"/>
+</g>
+<g font-size="12" fill="var(--fg)">
+<text x="96" y="108">L</text>
+<text x="96" y="144">N</text>
+<text x="306" y="108">L</text>
+<text x="306" y="144">N</text>
+</g>
+<g font-size="12" fill="var(--accent)" font-weight="bold">
+<text x="164" y="196">LÍNEA</text>
+<text x="280" y="196" text-anchor="end">CARGA</text>
+</g>
+<!-- conductor de puesta a tierra de equipos -->
+<g stroke="var(--muted)" stroke-width="2" fill="none" stroke-dasharray="7 4">
+<polyline points="88,190 120,190 120,260 399,260 399,200"/>
+<line x1="222" y1="260" x2="222" y2="220"/>
+</g>
+<g fill="var(--muted)"><circle cx="222" cy="260" r="3.5"/></g>
+<text x="96" y="184" font-size="12" fill="var(--muted)">PT</text>
+<text x="230" y="282" font-size="12" fill="var(--muted)" text-anchor="middle">PT: no pasa por el toroide</text>
+<text x="230" y="306" font-size="12" fill="var(--fg-2)" text-anchor="middle">Del tablero a LÍNEA; de CARGA a la terraza.</text>
+</svg>

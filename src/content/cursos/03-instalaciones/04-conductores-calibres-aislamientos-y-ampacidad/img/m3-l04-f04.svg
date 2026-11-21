@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" role="img" font-family="JetBrains Mono, monospace" font-size="13">
+<title>Un conductor THHN de 90 °C termina en el borne de un interruptor automático marcado 60/75 °C: la columna de 90 °C es el punto de partida para los factores y la ampacidad final no puede pasar la columna de 75 °C del borne</title>
+<rect x="16" y="20" width="132" height="104" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="82" y="44" text-anchor="middle" fill="var(--fg)" font-weight="500">interruptor</text>
+<text x="82" y="62" text-anchor="middle" fill="var(--muted)" font-size="12">automático</text>
+<rect x="112" y="78" width="30" height="24" fill="var(--fg-2)" fill-opacity="0.25" stroke="var(--fg)" stroke-width="2"/>
+<text x="62" y="96" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="500">borne</text>
+<text x="62" y="112" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="500">60/75 °C</text>
+<path d="M142 90 H464" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-opacity="0.85"/>
+<path d="M142 90 H464" stroke="var(--fg)" stroke-width="2"/>
+<text x="300" y="72" text-anchor="middle" fill="var(--fg)" font-weight="500">conductor THHN 90 °C</text>
+<text x="300" y="118" text-anchor="middle" fill="var(--muted)" font-size="12">el calor del conductor llega al borne</text>
+<text x="16" y="160" fill="var(--fg)" font-weight="500">Columnas de la Tabla 310.16</text>
+<g font-size="13" font-weight="500">
+<rect x="16" y="174" width="84" height="28" rx="4" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<text x="58" y="193" text-anchor="middle" fill="var(--muted)">60 °C</text>
+<rect x="16" y="208" width="84" height="28" rx="4" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="2.5"/>
+<text x="58" y="227" text-anchor="middle" fill="var(--fg)">75 °C</text>
+<rect x="16" y="242" width="84" height="28" rx="4" fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="58" y="261" text-anchor="middle" fill="var(--fg-2)">90 °C</text>
+</g>
+<g font-size="12">
+<text x="112" y="193" fill="var(--muted)">borne sin marca (circuito ≤ 100 A)</text>
+<text x="112" y="227" fill="var(--fg)">límite de la ampacidad final ✓</text>
+<text x="112" y="261" fill="var(--fg-2)">solo punto de partida para factores</text>
+</g>
+</svg>

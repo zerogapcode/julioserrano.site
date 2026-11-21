@@ -1,6 +1,241 @@
 ---
 codigo: M3-L04
 titulo: "Conductores: calibres, aislamientos y ampacidad"
-estado: borrador
-actualizado: 2026-11-18
+descripcion: "Elige el calibre de un conductor de cobre con la Tabla 310.16, la temperatura de los terminales y las correcciones por calor y por conductores agrupados."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Convertir calibres AWG y kcmil a mm² y comparar un conductor de cobre con uno de aluminio."
+  - "Identificar la temperatura nominal de un conductor por las letras de su aislamiento: THW, THHN/THWN-2, XHHW-2 y TTU."
+  - "Elegir la columna de la Tabla 310.16 según el aislamiento y la temperatura de los terminales (CEN, Sección 110.14(C))."
+  - "Calcular la ampacidad corregida por temperatura ambiente y por más de tres conductores portadores de corriente."
+  - "Verificar el límite de protección de la Sección 240.4(D) en conductores de cobre de 14, 12 y 10 AWG."
+terminosClave:
+  - { slug: ampacidad, definicion: "Corriente máxima, en amperios, que un conductor puede llevar de forma continua sin pasar la temperatura nominal de su aislamiento." }
+  - { slug: temperatura-nominal-del-aislamiento, definicion: "Temperatura máxima a la que el conductor puede trabajar de forma continua sin dañar su aislamiento: 60, 75 o 90 °C." }
+  - { slug: temperatura-nominal-de-los-terminales, definicion: "Temperatura máxima que admiten los bornes del equipo donde termina el conductor; limita la columna de ampacidad que se puede usar." }
+  - { slug: factor-de-correccion-por-temperatura-ambiente, definicion: "Número por el que se multiplica la ampacidad de la tabla cuando el aire alrededor del conductor no está a 30 °C." }
+  - { slug: factor-de-ajuste-por-agrupamiento, definicion: "Porcentaje al que se reduce la ampacidad cuando hay más de tres conductores portadores de corriente en la misma canalización o cable." }
+  - { slug: conductor-portador-de-corriente, definicion: "Conductor que lleva la corriente de la carga en servicio normal; las fases siempre cuentan y el de puesta a tierra nunca." }
+prerrequisitos: [M1-L01, M1-L02, M3-L01]
+repasoDe: [M1-L01, M1-L02, M3-L01]
+herramientas:
+  - { tipo: calculadora, id: ampacidad-de-conductores }
+  - { tipo: calculadora, id: conversor-de-unidades }
+practicas: []
+fichas: [F07]
+normas: ["CEN, Tabla 310.16", "CEN, Sección 310.15(B)(2)(a)", "CEN, Sección 110.14(C)", "CEN, Sección 240.4(D)", "CEN, Tabla 310.13", "CEN, Cap. 9, Tabla 8"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-20
 ---
+
+## ¿Por qué importa?
+
+En un galpón de Maracaibo, un tubo que corre bajo el techo de zinc lleva seis conductores 12 AWG de tres circuitos de tomacorrientes. En el papel, cada circuito aguanta 20 A. En la práctica, los interruptores disparan sin causa aparente y el aislamiento se ve tostado dentro de las cajas. Nadie leyó mal la tabla: se olvidaron del calor del techo y de los conductores amontonados. En esta lección aprendes a tomarlos en cuenta.
+
+## Antes de empezar
+
+<Comprueba pregunta="Si duplicas la sección de un conductor y mantienes su longitud, ¿qué le pasa a su resistencia?">Se reduce a la mitad, porque $R = \rho \cdot L / A$ (M1-L01). Con la misma corriente, un conductor más grueso produce menos calor.</Comprueba>
+
+<Comprueba pregunta="Por un conductor de 0,1 Ω pasan 20 A. ¿Cuánto calor produce? ¿Y si pasan 40 A?">$P = I^2 \cdot R = 20^2 \cdot 0{,}1 = 40\ \text{W}$. Con 40 A son 160 W: el doble de corriente da cuatro veces el calor. Es el efecto Joule (M1-L02), y es lo que limita la corriente de un conductor.</Comprueba>
+
+## Calibres: AWG, kcmil y mm²
+
+El calibre indica la sección del metal del conductor, no el grosor de su aislamiento. El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) usa el sistema AWG (American Wire Gauge) heredado del NEC. Del 14 AWG se sube hasta el 4/0 AWG; por encima, el calibre se nombra por su área en kcmil (miles de circular mils), del 250 kcmil en adelante.
+
+<Revision id="m3-l04-r01" tipo="normativa" severidad="media" ref="CEN, Sección 310.5" confianza="media" estado="pendiente" motivo="Calibre mínimo tomado de la Tabla 310.5 del NEC 2005/2008; confirmar numeración y valor en el CEN 2009.">
+Para el cableado general de 0 a 2000 V, el calibre mínimo es el 14 AWG de cobre; los de 16 y 18 AWG quedan para cordones y circuitos de mando con reglas propias.
+</Revision>
+
+En AWG el número va al revés: a menor número, más metal. Cada tres números menos, la sección se duplica; cada seis, se duplica el diámetro. Después del 1 AWG vienen el 1/0, 2/0, 3/0 y 4/0. <Revision id="m3-l04-r02" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Nombres de uso común en obras y ferreterías; confirmar con el dueño.">En obra se dicen «uno cero», «dos ceros» o «cuatro ceros», y muchos todavía llaman MCM al kcmil.</Revision>
+
+La sección en mm² está en el Capítulo 9, Tabla 8, del CEN <Norma ref="CEN, Cap. 9, Tabla 8" />: el 14 AWG tiene <ValorTabla tabla="cen-cap9-tabla-8" fila="14" columna="area_mm2" /> mm²; el 12 AWG, <ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="area_mm2" /> mm², y el 10 AWG, <ValorTabla tabla="cen-cap9-tabla-8" fila="10" columna="area_mm2" /> mm². Un circular mil es el área de un círculo de una milésima de pulgada de diámetro, así que 1 kcmil equivale a 0,5067 mm².
+
+Esos mm² no coinciden con las secciones métricas de los cables importados (1,5; 2,5; 4 o 6 mm²). El 12 AWG queda entre el de 2,5 y el de 4 mm². No cambies un 12 AWG por un cable de 2,5 mm² «porque es lo mismo»: tiene menos cobre y la Tabla 310.16 no lo incluye.
+
+El aluminio conduce cerca del 61 % de lo que conduce el cobre, pero pesa y cuesta menos: por eso aparece en acometidas, alimentadores grandes y líneas aéreas. A igual calibre lleva menos corriente. En la columna de 75 °C, el 6 AWG de cobre admite <ValorTabla tabla="cen-310-16" fila="6 AWG" columna="cu75" /> A y el de aluminio, <ValorTabla tabla="cen-310-16" fila="6 AWG" columna="al75" /> A: en la práctica, el aluminio necesita unos dos calibres más.
+
+<Revision id="m3-l04-r03" tipo="normativa" severidad="media" ref="CEN, Secciones 110.14 y 310.3" confianza="media" estado="pendiente" motivo="Requisitos resumidos del NEC 2005/2008 (110.14, terminales identificados para el material; 310.3, conductores cableados desde 8 AWG en canalizaciones); confirmar en el CEN 2009.">
+Con aluminio, los terminales y empalmes tienen que estar identificados para ese metal (marca AL/CU) y se aprietan al par del fabricante. Y en cualquier material, dentro de una canalización, del 8 AWG en adelante el conductor debe ser cableado (de varios hilos), no sólido.
+</Revision>
+
+<Figura src="./img/m3-l04-f01.svg" alt="Secciones de los calibres 14, 12, 10, 8, 6, 4, 2 y 1/0 AWG dibujadas a escala, de menor a mayor de izquierda a derecha: a menor número AWG, mayor sección. Del 12 al 6 AWG hay seis números: el diámetro se duplica y la sección se multiplica por cuatro." pie="Calibres AWG a escala. Tres números menos duplican la sección; seis números menos duplican el diámetro." />
+
+<Comprueba pregunta="¿Cuál tiene más cobre, el 8 AWG o el 2 AWG? ¿Cuántas veces más, aproximadamente?">El 2 AWG. Son seis números menos, así que la sección se duplica dos veces: unas cuatro veces más. La Tabla 8 lo confirma: <ValorTabla tabla="cen-cap9-tabla-8" fila="2" columna="area_mm2" /> mm² frente a <ValorTabla tabla="cen-cap9-tabla-8" fila="8" columna="area_mm2" /> mm².</Comprueba>
+
+## Aislamientos: qué dicen las letras
+
+El aislamiento separa el metal de lo que lo rodea y fija hasta qué temperatura puede trabajar el conductor. Esa temperatura nominal del aislamiento (60, 75 o 90 °C) es la del propio conductor en servicio: la del aire más el calor que produce la corriente. Si se pasa de forma repetida, el aislamiento se endurece, se agrieta y termina en un cortocircuito o un incendio.
+
+<Revision id="m3-l04-r04" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.13" confianza="media" estado="pendiente" motivo="Temperaturas por tipo tomadas de la Tabla 310.13 del NEC 2005/2008, que no está transcrita en src/data/tablas; TTU no figura en esa tabla y su temperatura depende del fabricante. Confirmar en el CEN 2009.">
+
+El tipo va impreso en la cubierta, junto al calibre y la tensión (600 V). Cada letra dice algo:
+
+- **T**: termoplástico, casi siempre PVC.
+- **H**: resistente al calor, 75 °C; **HH**: alta resistencia al calor, 90 °C.
+- **W**: apto para lugares mojados.
+- **N**: cubierta exterior de nailon, que resiste el roce al halar y los aceites.
+- **X**: polietileno reticulado (XLPE), un aislamiento que no se ablanda con el calor.
+- **-2**: 90 °C también en lugares mojados.
+
+
+<Tabla titulo="Temperatura nominal de los aislamientos más usados" fuente="CEN, Tabla 310.13; TTU, según el fabricante">
+
+| Tipo | Lugar seco o húmedo | Lugar mojado | Uso típico |
+|---|---|---|---|
+| THW | 75 °C | 75 °C | Circuitos en tubería |
+| THHN | 90 °C | No permitido | Tubería en interiores secos |
+| THWN-2 | 90 °C | 90 °C | Doble marca con THHN |
+| XHHW | 90 °C | 75 °C | Alimentadores |
+| XHHW-2 | 90 °C | 90 °C | Alimentadores, exteriores |
+| TTU | 75 o 90 °C | 75 o 90 °C | Enterrado directo |
+
+</Tabla>
+
+</Revision>
+
+Mucho del cable para tubería que se vende hoy tiene doble marca, «THHN/THWN-2» o «THHN/THWN». En un lugar seco trabaja como THHN; en uno mojado vale la segunda marca. <Revision id="m3-l04-r05" tipo="normativa" severidad="media" ref="CEN, Sección 300.5(B)" confianza="media" estado="pendiente" motivo="Requisito del NEC 2005/2008 (300.5(B)); confirmar en el CEN 2009.">El interior de una tubería enterrada se considera lugar mojado: allí un conductor que solo dice THHN no se permite.</Revision>
+
+<Revision id="m3-l04-r06" tipo="fabricante" severidad="media" ref="Ficha técnica del fabricante" confianza="baja" estado="pendiente" motivo="TTU es una designación comercial de la región, no un tipo de la Tabla 310.13 del NEC; confirmar cómo lo trata el CEN 2009 y qué columna corresponde.">
+El TTU, muy usado en Venezuela para enterrar directo, lleva aislamiento de polietileno o XLPE y una chaqueta de PVC. Su temperatura (75 o 90 °C) la indica el fabricante en su ficha técnica: confírmala antes de elegir la columna.
+</Revision>
+
+<Figura src="./img/m3-l04-f02.svg" alt="Conductor THHN/THWN-2 de 12 AWG en vista pelada y en corte: en el centro, siete hilos de cobre cableados; alrededor, el aislamiento de PVC (la T del tipo); por fuera, la cubierta de nailon (la N). La cubierta lleva impreso el calibre, el tipo y la tensión de 600 V." pie="Construcción de un conductor THHN/THWN-2: cobre cableado, aislamiento termoplástico y cubierta de nailon." />
+
+<Comprueba pregunta="Un conductor dice «12 AWG THHN/THWN-2 600 V» y va en una tubería enterrada. ¿Con qué temperatura nominal trabaja allí?">Con 90 °C. El interior de una tubería enterrada es un lugar mojado, así que vale la marca THWN-2, que es de 90 °C también en mojado. Si solo dijera THHN, no se podría usar allí.</Comprueba>
+
+## La Tabla 310.16 y la temperatura de los terminales
+
+La ampacidad (capacidad de conducción de corriente) es la corriente que un conductor lleva de forma continua sin pasar su temperatura nominal. La Tabla 310.16 del CEN la da para no más de tres portadores en una canalización, un cable o enterrados, con aire a 30 °C <Norma ref="CEN, Tabla 310.16" />. Tiene tres columnas de cobre y tres de aluminio: 60, 75 y 90 °C.
+
+Buscas la fila del calibre y la columna del aislamiento. <Revision id="m3-l04-r07" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.16" confianza="media" estado="pendiente" motivo="Valores de la tabla cen-310-16, transcrita del NEC 2008 y del CEN 2004, aún sin cotejar con el CEN 2009 impreso.">Para el 12 AWG de cobre, la tabla da <ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu60" /> A a 60 °C, <ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu75" /> A a 75 °C y <ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu90" /> A a 90 °C.</Revision> El asterisco del 14, 12 y 10 AWG remite a la Sección 240.4(D).
+
+Pero el conductor termina en el borne de un interruptor, un contactor o una barra, y ese borne también tiene su temperatura máxima: un conductor a 90 °C le pasa su calor. Por eso la columna que puedes usar es la menor de las dos: la del aislamiento o la de los terminales.
+
+<Revision id="m3-l04-r08" tipo="normativa" severidad="alta" ref="CEN, Sección 110.14(C)" confianza="media" estado="pendiente" motivo="Regla de terminales resumida del NEC 2005/2008 y de la nota de la tabla cen-310-16; confirmar redacción y numeración en el CEN 2009.">
+Si el equipo no indica otra cosa, en circuitos de 100 A o menos, o en equipos marcados para conductores de 14 a 1 AWG, se usa la columna de 60 °C. Por encima de 100 A, o en equipos marcados para calibres mayores que 1 AWG, se usa la de 75 °C. Si los bornes están marcados para 75 °C (por ejemplo, «60/75 °C» o «75 °C»), puedes usar la columna de 75 °C aunque el circuito sea pequeño.
+</Revision>
+
+¿Para qué sirve entonces un THHN de 90 °C? Para las correcciones. <Revision id="m3-l04-r09" tipo="normativa" severidad="alta" ref="CEN, Sección 110.14(C)" confianza="media" estado="pendiente" motivo="Uso de la columna de 90 °C para aplicar factores, según el NEC 2005/2008; confirmar en el CEN 2009.">El CEN permite partir de la columna de 90 °C para aplicar los factores de temperatura y agrupamiento, siempre que el resultado no pase el valor de la columna de los terminales.</Revision> En un tubo caliente y lleno, esa diferencia decide el calibre.
+
+<Figura src="./img/m3-l04-f04.svg" alt="Un conductor THHN de 90 °C termina en el borne de un interruptor automático marcado para 60/75 °C. El conductor permite la columna de 90 °C y el borne solo la de 75 °C: la columna que limita la ampacidad final es la menor, 75 °C. La de 90 °C solo sirve como punto de partida para aplicar los factores." pie="El eslabón más débil manda: la ampacidad final no puede pasar la columna de la temperatura de los terminales." />
+
+<Comprueba pregunta="Un circuito de 20 A con THHN 12 AWG llega a un interruptor sin marca de temperatura. ¿Qué columna limita y cuánto vale?">La de 60 °C, porque el circuito es de 100 A o menos y el borne no dice otra cosa: <ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu60" /> A. Los <ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu90" /> A de la columna de 90 °C solo sirven como punto de partida para los factores.</Comprueba>
+
+## Correcciones: calor, conductores agrupados y el tope de 240.4(D)
+
+La Tabla 310.16 supone aire a 30 °C. Si hace más calor, el conductor tiene menos margen para calentarse y su ampacidad baja. Se multiplica por el factor de corrección por temperatura ambiente, al pie de la tabla, en la columna de tu aislamiento. <Revision id="m3-l04-r10" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.16 (factores)" confianza="media" estado="pendiente" motivo="Factores de la tabla cen-310-16-correccion-temperatura, aún sin cotejar con el CEN 2009 impreso.">Entre 36 y 40 °C, el factor es <ValorTabla tabla="cen-310-16-correccion-temperatura" fila="36–40" columna="f90" /> para un conductor de 90 °C y <ValorTabla tabla="cen-310-16-correccion-temperatura" fila="36–40" columna="f75" /> para uno de 75 °C.</Revision>
+
+Usa la temperatura del aire alrededor del conductor, no la del pronóstico. Un tubo bajo un techo de zinc o junto a un horno ve mucho más calor que el patio. Si el recorrido cruza zonas distintas, toma la más caliente. <Revision id="m3-l04-r11" tipo="normativa" severidad="media" ref="CEN, Sección 310.15(B)(2)(c)" confianza="baja" estado="pendiente" motivo="El NEC 2008 agrega un incremento de temperatura para canalizaciones expuestas al sol sobre techos; no consta si el CEN 2009 lo incluye ni con qué numeración.">Para tubos expuestos al sol sobre un techo, revisa si el CEN te exige sumar un incremento a la temperatura del aire.</Revision>
+
+Cuando más de tres conductores portadores de corriente van en la misma canalización o cable, se calientan entre sí y disipan peor. Su ampacidad, ya corregida por temperatura, se multiplica por el factor de ajuste por agrupamiento <Norma ref="CEN, Sección 310.15(B)(2)(a)" />. <Revision id="m3-l04-r12" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.15(B)(2)(a)" confianza="media" estado="pendiente" motivo="Porcentajes de la tabla cen-310-15-b-2-a (numeración NEC 2005/2008 y CEN 2004), aún sin cotejar con el CEN 2009.">De 4 a 6 portadores, la ampacidad queda en el <ValorTabla tabla="cen-310-15-b-2-a" fila="4–6" columna="porcentaje" /> %; de 7 a 9, en el <ValorTabla tabla="cen-310-15-b-2-a" fila="7–9" columna="porcentaje" /> %, y de 10 a 20, en el <ValorTabla tabla="cen-310-15-b-2-a" fila="10–20" columna="porcentaje" /> %.</Revision>
+
+<Revision id="m3-l04-r13" tipo="normativa" severidad="alta" ref="CEN, Sección 310.15(B)(4) y (5)" confianza="media" estado="pendiente" motivo="Reglas de conteo del neutro y del conductor de puesta a tierra tomadas del NEC 2005/2008; confirmar en el CEN 2009.">
+
+Para contar los portadores:
+
+- Cada fase cuenta.
+- El neutro de un circuito de 120 V (una fase y neutro) cuenta: lleva la misma corriente que la fase.
+- El neutro de un circuito de dos fases y neutro tomado de un sistema en estrella, como 208Y/120 V, también cuenta.
+- El neutro de un circuito trifásico de cuatro hilos que solo lleva el desbalance no cuenta; sí cuenta si la mayor parte de la carga es no lineal (computadoras, variadores, luminarias LED), por los armónicos triples.
+- El conductor de puesta a tierra de equipos nunca cuenta.
+
+</Revision>
+
+<Figura src="./img/m3-l04-f03.svg" alt="Corte de una tubería con un circuito trifásico de tres hilos (A1, A2 y A3), un circuito de 120 V con su fase B y su neutro N, y el conductor de puesta a tierra de equipos PT. Cuentan como portadores las tres fases del trifásico, la fase B y el neutro N: cinco en total, que caen en la fila de 4 a 6 del factor de ajuste. PT no cuenta." pie="Conteo de portadores: el neutro de un circuito de 120 V cuenta; el conductor de puesta a tierra, nunca." />
+
+Las dos correcciones se multiplican, y el resultado nunca pasa la columna de los terminales:
+
+<Formula nombre="Ampacidad corregida" variables={[{s:'A_c', d:'ampacidad corregida', u:'A'}, {s:'A_t', d:'ampacidad de la Tabla 310.16 en la columna del aislamiento', u:'A'}, {s:'F_t', d:'factor de corrección por temperatura ambiente', u:'—'}, {s:'F_a', d:'factor de ajuste por agrupamiento (1 con tres portadores o menos)', u:'—'}, {s:'A_{\\text{term}}', d:'ampacidad sin corregir en la columna de los terminales', u:'A'}]}>
+
+$$
+A_c = A_t \cdot F_t \cdot F_a \qquad A = \min\left(A_c,\ A_{\text{term}}\right)
+$$
+
+</Formula>
+
+Queda un último filtro para los calibres pequeños de cobre. <Revision id="m3-l04-r14" tipo="normativa" severidad="alta" ref="CEN, Sección 240.4(D)" confianza="media" estado="pendiente" motivo="Límites de la tabla cen-240-4-d. El CEN 2009 impreso dice 30 A para el 12 AWG de cobre, una errata frente al NEC 2008, el CEN 2004 y la Tabla 210.24 del propio CEN; aquí se usa 20 A. Confirmar con el dueño.">Aunque la ampacidad dé más, la protección contra sobrecorriente no puede pasar de <ValorTabla tabla="cen-240-4-d" fila="14 AWG" columna="maximo_a" /> A en el 14 AWG, <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A en el 12 AWG y <ValorTabla tabla="cen-240-4-d" fila="10 AWG · cobre" columna="maximo_a" /> A en el 10 AWG, salvo los casos especiales que el CEN permite, como los circuitos de motores.</Revision> <Norma ref="CEN, Sección 240.4(D)" />
+
+<Figura src="./img/m3-l04-f05.svg" alt="Diagrama de flujo para elegir el calibre. 1: calcula la corriente de diseño, con el 125 % de la carga continua. 2: elige un calibre de prueba y lee su ampacidad en la columna del aislamiento. 3: multiplica por el factor de temperatura ambiente. 4: multiplica por el factor de agrupamiento si hay más de tres portadores. 5: limita el resultado a la columna de los terminales. Si la ampacidad final es menor que la corriente de diseño, vuelve al paso 2 con el calibre siguiente. 6: en 14, 12 y 10 AWG de cobre, respeta el tope de protección de 240.4(D)." pie="Procedimiento para elegir el calibre de un conductor de cobre por ampacidad." />
+
+<Comprueba pregunta="Un tubo lleva dos circuitos trifásicos de tres hilos y el conductor de puesta a tierra. ¿Cuántos portadores cuentan y qué factor aplicas?">Seis: las tres fases de cada circuito. El conductor de puesta a tierra no cuenta. De 4 a 6 portadores, la ampacidad queda en el <ValorTabla tabla="cen-310-15-b-2-a" fila="4–6" columna="porcentaje" /> %.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Dos hornos en una tubería bajo el techo de un galpón" verificar={[{expr:'1.25*36', esperado:45}, {expr:'55*0.91*0.8', esperado:40.04}, {expr:'75*0.91*0.8', esperado:54.6}]}>
+  <Datos>Dos hornos de resistencias trifásicos de 208 V en un taller de pintura de Valencia · 36 A cada uno, trabajan más de 3 horas seguidas (carga continua) · dos circuitos de tres hilos en un mismo tubo EMT, más el conductor de puesta a tierra · conductores de cobre THHN/THWN-2 · aire bajo el techo: hasta 38 °C · interruptores con bornes marcados 75 °C.</Datos>
+  <Paso n="1" titulo="Corriente de diseño">$I_d = 1{,}25 \cdot 36\ \text{A} = 45\ \text{A}$ <Porque><Revision id="m3-l04-r15" tipo="normativa" severidad="media" ref="CEN, Sección 210.19(A)(1)" confianza="media" estado="pendiente" motivo="El CEN pide el 125 % de la carga continua antes de aplicar factores; aquí se compara con la ampacidad ya corregida, del lado seguro (mismo criterio que la calculadora C09). Confirmar.">Con carga continua, el CEN pide una ampacidad no menor que el 125 % de esa carga. Aquí comparas ese 125 % con la ampacidad ya corregida: es más exigente y queda del lado seguro.</Revision></Porque></Paso>
+  <Paso n="2" titulo="Cuenta los portadores">3 fases × 2 circuitos = 6 portadores → factor de <ValorTabla tabla="cen-310-15-b-2-a" fila="4–6" columna="porcentaje" /> % <Porque>Son circuitos de tres hilos, sin neutro, y el conductor de puesta a tierra no cuenta.</Porque></Paso>
+  <Paso n="3" titulo="Factor de temperatura">38 °C cae en la fila de 36 a 40 °C. Con THHN, columna de 90 °C: $F_t$ = <ValorTabla tabla="cen-310-16-correccion-temperatura" fila="36–40" columna="f90" /> <Porque>El conductor es de 90 °C en lugar seco, y el CEN permite partir de esa columna para aplicar los factores.</Porque></Paso>
+  <Paso n="4" titulo="Prueba con 8 AWG">$A_t$ = <ValorTabla tabla="cen-310-16" fila="8 AWG" columna="cu90" /> A, así que $A_c = A_t \cdot F_t \cdot F_a = 40{,}04\ \text{A}$. Es menor que 45 A: no sirve. <Porque>La ampacidad corregida tiene que ser igual o mayor que la corriente de diseño.</Porque></Paso>
+  <Paso n="5" titulo="Prueba con 6 AWG">$A_t$ = <ValorTabla tabla="cen-310-16" fila="6 AWG" columna="cu90" /> A, así que $A_c = A_t \cdot F_t \cdot F_a = 54{,}6\ \text{A}$, mayor que 45 A.</Paso>
+  <Paso n="6" titulo="Limita por los terminales">Bornes de 75 °C: el 6 AWG admite <ValorTabla tabla="cen-310-16" fila="6 AWG" columna="cu75" /> A en esa columna. No recorta: $A = \min(A_c,\ A_{\text{term}}) = 54{,}6\ \text{A}$. <Porque>La ampacidad final es la menor entre la corregida y la de la columna de los terminales.</Porque></Paso>
+  <Resultado>6 AWG de cobre THHN/THWN-2, con una ampacidad corregida de 54,6 A.</Resultado>
+  <Comprobacion>54,6 A ≥ 45 A ✓. Con bornes sin marca usarías la columna de 60 °C, <ValorTabla tabla="cen-310-16" fila="6 AWG" columna="cu60" /> A, y el resultado sería el mismo. El tope de 240.4(D) no aplica al 6 AWG; la protección del circuito la eliges en M3-L07.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Tres circuitos de tomacorrientes en un tubo">
+  <Paso n="1" visible>Un tubo lleva tres circuitos de tomacorrientes de 120 V, cada uno con su fase y su neutro, más el conductor de puesta a tierra. Conductores THHN 12 AWG de cobre, aire a 35 °C, interruptores sin marca de temperatura. Portadores: 3 fases + 3 neutros = 6, porque cada neutro lleva la corriente de su circuito. Factor de ajuste: <ValorTabla tabla="cen-310-15-b-2-a" fila="4–6" columna="porcentaje" /> %. Factor de temperatura (31 a 35 °C, columna de 90 °C): <ValorTabla tabla="cen-310-16-correccion-temperatura" fila="31–35" columna="f90" />.</Paso>
+  <Paso n="2" oculto respuesta="23.0" unidad="A" tolerancia="0.1">Calcula la ampacidad corregida $A_c = A_t \cdot F_t \cdot F_a$, con $A_t$ = <ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu90" /> A (12 AWG de cobre, 90 °C).</Paso>
+  <Paso n="3" oculto pregunta="¿Recorta la columna de los terminales?">No. Sin marca y con 12 AWG se usa la columna de 60 °C: <ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu60" /> A, mayor que 23,0 A. La ampacidad final es 23,0 A.</Paso>
+  <Paso n="4" oculto pregunta="¿Qué interruptor máximo puedes poner en cada circuito?">De <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A. Aunque la ampacidad dé 23,0 A, la Sección 240.4(D) limita la protección del 12 AWG de cobre.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m3-l04-r16" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Temperaturas y prácticas descritas por experiencia de obra, sin medición que las respalde; confirmar con el dueño.">
+En buena parte del país el aire pasa de 30 °C casi todo el año, y en Maracaibo, los llanos o el oriente supera con facilidad los 33 °C a la sombra. Bajo un techo de zinc, en un galpón sin ventilación, el aire puede pasar de 40 °C. Diseñar con la tabla «a 30 °C» en esas condiciones deja los conductores al límite.
+</Revision>
+
+<Revision id="m3-l04-r17" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Prácticas del mercado local (cable con menos cobre del marcado, sustitución por aluminio tras robos); dato de experiencia sin fuente publicada.">
+En el mercado aparecen cables con menos cobre del que marca su cubierta. Compra a distribuidores serios y, si dudas, compara el metal con un conductor conocido. Si tras un robo de cobre un alimentador se repone con aluminio, recalcula el calibre y usa terminales AL/CU.
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Un conductor sobrecargado es un incendio lento">
+- Si un interruptor dispara a menudo, no lo cambies por uno mayor: busca la causa. Un conductor protegido por encima de su ampacidad se recalienta sin que nada lo corte.
+- Un aislamiento tostado o quebradizo indica sobrecalentamiento: reemplaza el tramo y corrige la causa; no lo encintes.
+- <Revision id="m3-l04-r18" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de trabajo sin tensión; el procedimiento completo de bloqueo y etiquetado se trata en el módulo 6.">Para revisar conductores y bornes, abre el circuito, verifica la ausencia de tensión y aplica bloqueo y etiquetado, como verás en el módulo 6. La medición o termografía con tensión es trabajo de personal calificado, con EPP y procedimiento.</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Usar la columna de 90 °C como ampacidad final** → la de 90 °C solo es punto de partida para los factores; el resultado no puede pasar la columna de los terminales (60 °C si no están marcados).
+- **No contar el neutro de un circuito de 120 V** → lleva la misma corriente que su fase: cuenta como portador. El conductor de puesta a tierra es el que nunca cuenta.
+- **Proteger un 12 AWG de cobre con 30 A porque la tabla le da 30 A a 90 °C** → la Sección 240.4(D) limita su protección a 20 A.
+- **Usar THHN en una tubería enterrada** → es un lugar mojado: hace falta la marca THWN-2, XHHW-2 u otra apta para mojado.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="ampacidad-de-conductores">En el modo «calibre para una corriente», escribe 36 A de carga continua, cobre de 90 °C, bornes de 75 °C, 38 °C de ambiente y 6 portadores. Resultado esperado: 6 AWG, con 54,6 A.</Herramienta>
+
+<Herramienta tipo="calculadora" id="conversor-de-unidades">Convierte el calibre 4/0 AWG a mm². Resultado esperado: <ValorTabla tabla="cen-cap9-tabla-8" fila="4/0" columna="area_mm2" /> mm², más de 50 veces la sección del 14 AWG.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- En AWG, a menor número, más metal: tres números menos duplican la sección. Desde 250 kcmil se nombra por el área; 1 kcmil = 0,5067 mm².
+- El aluminio conduce cerca del 61 % que el cobre: necesita unos dos calibres más y terminales AL/CU.
+- Las letras del aislamiento dicen su temperatura nominal y dónde se puede usar: THHN solo en seco o húmedo; THWN-2 y XHHW-2, también en mojado.
+- La ampacidad final es la de la Tabla 310.16 por los factores de temperatura y agrupamiento, sin pasar la columna de los terminales.
+- En 14, 12 y 10 AWG de cobre, la protección no pasa del tope de la Sección 240.4(D).
+</Resumen>
+
+<FichaDescarga id="f07-conductores-calibres-y-ampacidad" />
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Tabla 310.16 y sus factores de corrección por temperatura; Sección 310.15(B)(2)(a), factores de ajuste, y 310.15(B)(4) y (5), conteo de portadores; Tabla 310.13, tipos de aislamiento; Secciones 110.14(C), 240.4(D), 210.19(A)(1), 300.5(B), 310.3 y 310.5; Capítulo 9, Tabla 8.
+- NFPA 70 (NEC) 2005 y 2008, base del CEN. Desde el NEC 2011 cambian números de tabla y algunos valores: no los mezcles.
+- Fichas técnicas de los fabricantes, para tipos comerciales como TTU.

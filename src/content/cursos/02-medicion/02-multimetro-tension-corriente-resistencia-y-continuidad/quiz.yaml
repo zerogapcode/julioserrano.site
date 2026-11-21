@@ -1,0 +1,110 @@
+# Autoevaluación de M2-L02 · Multímetro: tensión, corriente, resistencia y continuidad
+# 8 preguntas; p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "Quieres medir con el multímetro la corriente que toma la bobina de un relé de 24 V CC. ¿Cómo lo conectas?"
+    opciones:
+      - { texto: "En serie: abres el circuito y lo cierras a través del multímetro, con la punta roja en mA y la negra en COM.", correcta: true, retro: "Correcto: la corriente se mide en serie, para que toda la corriente de la bobina pase por el instrumento. Una bobina de relé toma miliamperios: el borne mA es el adecuado." }
+      - { texto: "En paralelo con la bobina, con la punta roja en A y la negra en COM.", retro: "Así pondrías el shunt del amperímetro, de centésimas de ohmio, entre los bornes de la bobina: un cortocircuito que debe abrir el fusible del multímetro." }
+      - { texto: "En paralelo con la bobina, con la punta roja en V Ω y la negra en COM.", retro: "Así mides la tensión de la bobina, 24 V, no su corriente." }
+      - { texto: "En serie, con la punta roja en V Ω y la negra en COM.", retro: "El voltímetro tiene una impedancia de unos 10 MΩ: en serie casi abre el circuito. La bobina no recibe corriente y la pantalla marca la tensión de la fuente." }
+    explicacion: "Tensión en paralelo, corriente en serie. Para medir corriente se abre el circuito, la punta roja va en el borne de corriente (mA para miliamperios, A para amperios) y la negra en COM. Al terminar, la punta roja vuelve a V Ω."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Por error, las puntas quedan en A y COM y las apoyas en un tomacorriente de 120 V. El camino de corriente del multímetro (shunt, fusible y puntas) tiene 0,05 Ω y el circuito ramal hasta el tablero, 0,25 Ω. Si nada lo interrumpiera, ¿qué corriente circularía?"
+    respuesta: { valor: 400, unidad: "A", tolerancia: { rel: 0.02 }, decimales: 0 }
+    verificar: { expr: "120/(0.05+0.25)" }
+    erroresComunes:
+      - { valor: 2400, retro: "Solo usaste la resistencia del multímetro. El circuito ramal está en serie con él y también limita la corriente: suma las dos resistencias." }
+      - { valor: 480, retro: "Olvidaste la resistencia del propio multímetro, que está en serie con el circuito ramal: R = 0,05 Ω + 0,25 Ω." }
+    explicacion: "Todo está en serie: R = 0,05 Ω + 0,25 Ω = 0,30 Ω, e I = 120 V / 0,30 Ω = 400 A, unas 40 veces la corriente de un borne de 10 A. El fusible tiene que abrir en milisegundos y sin estallar: por eso es HRC, y por eso nunca se cambia por uno común."
+    dificultad: 2
+
+  - id: p03
+    tipo: opcion-unica
+    enunciado: "Con el interruptor del circuito abierto, un conductor de una tubería marca 38 V respecto a N con el multímetro normal. Con el mismo multímetro en LoZ marca 0 V. ¿Qué concluyes?"
+    opciones:
+      - { texto: "Era tensión fantasma: el conductor no está conectado a la fuente y solo se acopla por capacitancia con los conductores energizados vecinos.", correcta: true, retro: "Correcto: el voltímetro de 10 MΩ casi no carga el acoplamiento y marca tensión; el LoZ, de pocos kilohmios, la hace caer a cero porque no hay una fuente real detrás." }
+      - { texto: "El conductor tiene 38 V reales, pero el LoZ no es capaz de medirlos.", retro: "Es al revés: una tensión real se mantiene en LoZ, porque la fuente puede entregar la corriente que toma el instrumento. Solo la fantasma desaparece." }
+      - { texto: "Hay una falla de aislamiento que pone 38 V en el conductor.", retro: "Una falla de aislamiento conectaría el conductor a una fuente real, y esa tensión no caería a 0 V en LoZ." }
+      - { texto: "El modo LoZ descargó la red y dejó el conductor sin tensión.", retro: "El LoZ toma muy poca corriente: no puede «descargar» una red. Si la lectura desaparece es porque no había una tensión real." }
+    explicacion: "Un conductor sin conexión que corre junto a conductores energizados se acopla con ellos por capacitancia. El voltímetro de alta impedancia marca esa tensión fantasma; el modo LoZ la elimina. Una lectura que se mantiene en LoZ es una tensión real y se trata como tal."
+    dificultad: 2
+
+  - id: p04
+    tipo: opcion-multiple
+    enunciado: "¿En cuáles de estas mediciones un multímetro de respuesta promedio puede dar un valor muy distinto del verdadero valor eficaz? Marca todas las correctas."
+    opciones:
+      - { texto: "La corriente de entrada de un variador de frecuencia.", correcta: true, retro: "Sí: el variador toma la corriente a pulsos y la onda está muy lejos de ser senoidal." }
+      - { texto: "La corriente de un circuito de computadoras y fuentes conmutadas.", correcta: true, retro: "Sí: las fuentes conmutadas también toman la corriente a pulsos, cerca de los picos de la tensión." }
+      - { texto: "La corriente de un circuito de luminarias LED.", correcta: true, retro: "Sí: los controladores de las luminarias LED son cargas no lineales y deforman la corriente." }
+      - { texto: "La tensión de un tomacorriente con una onda casi senoidal.", retro: "Con una senoide el factor de 1,11 es exacto: los dos tipos de multímetro marcan casi lo mismo." }
+      - { texto: "La corriente de un calentador resistivo alimentado con una tensión senoidal.", retro: "Una resistencia toma una corriente con la misma forma que la tensión: si la tensión es senoidal, la corriente también, y el multímetro de respuesta promedio acierta." }
+    explicacion: "El multímetro de respuesta promedio multiplica el promedio de la onda rectificada por 1,11, un factor que solo vale para la senoide. Con cargas electrónicas (variadores, fuentes conmutadas, LED, UPS) la corriente llega a pulsos y la lectura puede quedar muy por debajo del valor eficaz real. Para esas mediciones se usa un multímetro TRMS."
+    dificultad: 2
+
+  - id: p05
+    tipo: encontrar-falla
+    enunciado: "Revisa el esquema, el síntoma y las mediciones. ¿Cuál es el elemento defectuoso?"
+    esquema: |
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F2 = rele-termico
+      S1 = pulsador "Paro"
+      S2 = pulsador "Marcha"
+      K1 = contactor
+      H1 = lampara verde "Marcha"
+      H2 = lampara ambar "Falla"
+      via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+      via: K1[43-44] {5} H1
+      via: F2[97-98] {6} H2
+    sintoma: "Al pulsar -S2, -K1 no cierra; -H1 y -H2 siguen apagadas. Con -S2 pulsado, el voltímetro marca 120 V entre A1 y A2. Bajo bloqueo y con el conductor de A2 suelto, el óhmetro marca OL entre A1 y A2."
+    candidatos:
+      - { id: "S2:13-14", etiqueta: "-S2 (13-14)", retro: "Si -S2 no cerrara, la tensión no llegaría a A1 y entre A1 y A2 el voltímetro marcaría 0 V, no 120 V." }
+      - { id: "{4}", etiqueta: "Conductor 4", retro: "Con el conductor 4 cortado, A1 quedaría sin tensión: entre A1 y A2 mediría 0 V." }
+      - { id: "K1", etiqueta: "Bobina de -K1", correcta: true, retro: "Correcto: la bobina recibe sus 120 V, pero no deja pasar corriente, y el óhmetro lo confirma con OL: está abierta." }
+      - { id: "F3", etiqueta: "Fusible -F3", retro: "Con -F3 fundido no habría tensión en ninguna vía, y entre A1 y A2 el voltímetro marcaría 0 V." }
+      - { id: "F2:95-96", etiqueta: "-F2 (95-96)", retro: "Si el 95-96 estuviera abierto, la tensión no pasaría hacia -S1 y -S2 y A1 marcaría 0 V. Además, si -F2 hubiera disparado, -H2 estaría encendida." }
+    explicacion: "Los 120 V entre A1 y A2 con -S2 pulsado dicen que todo lo que está antes, y el retorno a N, funciona: la tensión llega a la bobina. Si aun así -K1 no cierra, la sospechosa es la bobina. Con el tablero bloqueado y la ausencia de tensión verificada, el óhmetro marca OL entre A1 y A2: la bobina está abierta."
+    dificultad: 2
+
+  - id: p06
+    tipo: ordenar
+    enunciado: "Ordena los pasos para comprobar la bobina de un contactor que no cierra."
+    elementos:
+      - "Con -S2 pulsado, mide la tensión entre A1 y A2 (personal calificado, con EPP)."
+      - "Abre el interruptor que alimenta el tablero, bloquéalo y etiquétalo."
+      - "Verifica la ausencia de tensión con la prueba vivo-muerto-vivo."
+      - "Suelta el conductor de A2 para aislar la bobina."
+      - "Con el selector en Ω, mide entre A1 y A2 y compara con una bobina igual sana o con el dato del fabricante."
+    explicacion: "Primero se mide con tensión para saber si la tensión llega a la bobina. Después se deja el tablero sin tensión, bloqueado y verificado, porque el óhmetro solo se usa sin tensión. Se aísla la bobina para que el óhmetro no lea caminos en paralelo y al final se mide y se compara."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M1-L04
+    enunciado: "Pulsas -S2 y -K1 no cierra. Con -S2 pulsado mides 120 V entre A1 y N, y también 120 V entre A2 y N. ¿Dónde está la falla?"
+    opciones:
+      - { texto: "En el retorno de A2 a N: el conductor está suelto o cortado.", correcta: true, retro: "Correcto: sin corriente, la bobina no tiene caída y A2 queda al potencial de A1. Los 120 V están en el tramo abierto del retorno." }
+      - { texto: "En la bobina de -K1, que está abierta.", retro: "Con la bobina abierta y el retorno sano, A2 seguiría unido a N y marcaría 0 V respecto a N; los 120 V aparecerían entre A1 y A2." }
+      - { texto: "En el contacto 13-14 de -S2, que no cierra.", retro: "Si -S2 no cerrara, A1 no tendría tensión: marcaría 0 V respecto a N." }
+      - { texto: "En el fusible -F3, que está fundido.", retro: "Con -F3 fundido no habría tensión en A1 ni en ningún otro punto de la vía." }
+    explicacion: "Por la ley de tensiones de Kirchhoff, la tensión de la vía aparece completa entre los extremos del único tramo abierto. Si A1 y A2 están los dos a 120 V respecto a N, entre ellos hay 0 V: la bobina no tiene caída porque no circula corriente, y la interrupción está entre A2 y N."
+    dificultad: 2
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M2-L01
+    enunciado: "Antes de dar por muerto un circuito, pruebas el multímetro en una fuente con tensión conocida, mides el circuito y lo vuelves a probar en la fuente. ¿Para qué sirve la última comprobación?"
+    opciones:
+      - { texto: "Para confirmar que el instrumento siguió funcionando durante la medición: un 0 V solo vale si el multímetro y sus puntas están bien.", correcta: true, retro: "Correcto: una punta rota, un fusible abierto o el selector movido darían 0 V con el circuito vivo. La última prueba descarta esos fallos." }
+      - { texto: "Para descargar los capacitores del circuito.", retro: "El multímetro no descarga capacitores. La comprobación final es sobre el instrumento, no sobre el circuito." }
+      - { texto: "Para calibrar el cero del multímetro.", retro: "La prueba no calibra nada: comprueba que el instrumento todavía mide." }
+      - { texto: "Para promediar dos lecturas y tener más exactitud.", retro: "No se promedia nada: la lectura en la fuente conocida solo confirma que el instrumento funciona." }
+    explicacion: "La prueba vivo-muerto-vivo protege contra el peor engaño: un 0 V que en realidad es un instrumento dañado. Si el multímetro falla durante la medición, la segunda prueba en la fuente conocida lo descubre antes de que alguien toque el circuito."
+    dificultad: 1

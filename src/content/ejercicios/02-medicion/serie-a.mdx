@@ -1,7 +1,574 @@
 ---
 modulo: medicion
 serie: A
-titulo: "Serie A — Medición"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Serie A — Medición: nivel básico"
+descripcion: "Ocho ejercicios básicos: categorías CAT, conexión del multímetro, pinza y desbalance, relación de TC y potencia, índice de polarización y resistencia de puesta a tierra."
+estado: generado
+actualizado: 2026-11-19
 ---
+
+Ocho ejercicios de dificultad 1 sobre mediciones de planta. Lee el enunciado, resuelve con calculadora y, cuando haya un campo, escribe tu resultado (acepta coma o punto decimal). Después abre la solución y compara paso a paso, con las unidades.
+
+<Seguridad nivel="advertencia" titulo="Antes de medir">
+
+<Revision id="ej-m2-a-r01" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Recordatorio general para las mediciones con tensión de la serie. Los procedimientos completos (vivo-muerto-vivo, bloqueo y etiquetado, EPP) están en M2-L01 y en el Módulo 6, con sus propias marcas.">
+
+Las mediciones con tensión de estos ejercicios las hace solo personal calificado, con el equipo de protección personal (EPP) adecuado y siguiendo el procedimiento de la planta. Las pruebas con megóhmetro se hacen con el equipo desenergizado y bloqueado. Aquí practicas el cálculo y el criterio; la práctica de taller se hace con instructor.
+
+</Revision>
+
+</Seguridad>
+
+### Seguridad en la medición: categorías CAT
+
+<Ejercicio id="EJ-M2-001" dificultad={1} tipo="escenario">
+<Enunciado>
+
+En una planta procesadora de alimentos de Valencia (Carabobo), el servicio de 480Y/277 V sale del transformador propio de la planta. Te piden medir la tensión en tres puntos, y en el taller hay dos multímetros.
+
+**Datos**
+
+- Punto 1: bornes de entrada del interruptor principal del tablero general, alimentado directamente por el secundario del transformador.
+- Punto 2: bornes de un contactor dentro del centro de control de motores (CCM), que alimenta un motor de 25 HP (18,5 kW) a 480 V.
+- Punto 3: salida de una regleta (multitoma) enchufada a un tomacorriente de 120 V de la oficina, donde está conectada una computadora.
+- Multímetro A: marcado CAT II 600 V, con sus puntas originales.
+- Multímetro B: marcado CAT IV 600 V / CAT III 1000 V, con sus puntas originales.
+
+**Se pide**
+
+1. La categoría de medición de cada punto.
+2. Qué multímetro puedes usar en cada punto y por qué.
+3. Un compañero te ofrece para el punto 1 unas puntas marcadas CAT II 1000 V, «porque son más largas». ¿Las puedes usar con el multímetro B?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Categoría de cada punto.** La categoría de medición depende del lugar donde mides. Cuanto más cerca del origen de la instalación, mayores son las sobretensiones transitorias (picos de microsegundos por rayos y maniobras) y más energía puede entregar la red en una falla.
+
+<Revision id="ej-m2-a-r02" tipo="normativa" severidad="media" ref="IEC 61010-1 e IEC 61010-2-030" confianza="media" estado="pendiente" motivo="Definiciones de las categorías de medición resumidas de IEC 61010-2-030 (que las desarrolla a partir de IEC 61010-1); confirmar la redacción y los ejemplos de cada categoría con el texto vigente.">
+
+- **Punto 1 → CAT IV.** Es el origen de la instalación de baja tensión: acometida, medidor y protección principal.
+- **Punto 2 → CAT III.** Es la instalación fija: tableros, CCM, interruptores, cableado y motores conectados de forma permanente.
+- **Punto 3 → CAT II.** Son equipos que se conectan con enchufe, del lado del usuario del tomacorriente.
+
+</Revision>
+
+**Paso 2. Tensión.** En un sistema 480Y/277 V puedes encontrar 480 V entre fases. Los dos multímetros son de 600 V o más, así que la tensión no es el problema: lo que decide es la categoría.
+
+**Paso 3. Multímetro para cada punto.** Un instrumento de categoría mayor sirve en una menor, a igual o menor tensión; al revés, nunca.
+
+<Tabla titulo="Qué multímetro sirve en cada punto">
+
+| Punto | Categoría | Multímetro A (CAT II 600 V) | Multímetro B (CAT IV 600 V / CAT III 1000 V) |
+|---|---|---|---|
+| 1. Interruptor principal | CAT IV | No | Sí |
+| 2. Contactor del CCM | CAT III | No | Sí |
+| 3. Regleta de la oficina | CAT II | Sí | Sí |
+
+</Tabla>
+
+**Paso 4. Las puntas del compañero.** No.
+
+<Revision id="ej-m2-a-r03" tipo="seguridad" severidad="media" ref="IEC 61010-031" confianza="media" estado="pendiente" motivo="Regla práctica del elemento más débil y diferencia entre CAT II 1000 V y CAT III o IV; confirmar la explicación de las pruebas de sobretensión con IEC 61010-2-030 e IEC 61010-031 (puntas de prueba).">
+
+El conjunto de medición vale lo que vale su elemento más débil: con puntas CAT II, el multímetro B queda como un instrumento CAT II, y en el punto 1 hace falta CAT IV. Los 1000 V de las puntas no compensan la categoría: la prueba de sobretensión de las categorías altas simula una fuente que entrega mucha más corriente y energía.
+
+</Revision>
+
+**Resultado:** punto 1, CAT IV; punto 2, CAT III; punto 3, CAT II. El multímetro B, con sus propias puntas, sirve en los tres puntos; el A, solo en el punto 3. Las puntas CAT II del compañero no se usan en el tablero general.
+
+<Nota tipo="en-campo">
+
+Lee la marcación junto a los bornes del multímetro y en el cuerpo de cada punta, no en la caja ni en la publicidad. Si la marca está borrada o no existe, ese instrumento no entra a un tablero. Y antes de confiar en una lectura de 0 V, aplica la prueba vivo–muerto–vivo de la lección M2-L01.
+
+</Nota>
+
+**Errores frecuentes**
+
+- **Elegir por la tensión y no por la categoría.** «Es de 1000 V, aguanta 480 V» no basta: un CAT II no está hecho para los transitorios de un tablero.
+- **Olvidar las puntas y los accesorios.** La categoría del conjunto es la menor entre el instrumento, las puntas, las pinzas de cocodrilo y los adaptadores.
+- **Creer que CAT IV es «para alta tensión».** Las categorías II, III y IV se refieren todas a circuitos de baja tensión conectados a la red; lo que cambia es el lugar donde mides.
+
+**Norma:** IEC 61010-1 e IEC 61010-2-030 (categorías de medición), referencia internacional usada en la industria venezolana.
+
+</Solucion>
+</Ejercicio>
+
+### Conexiones del multímetro y errores
+
+<Ejercicio id="EJ-M2-002" dificultad={1} tipo="diagnostico" respuesta={{valor:600, unidad:'A', tolerancia:{rel:0.02}}} verificar={{expr:'240/(0.03+0.05+0.32)'}}>
+<Enunciado>
+
+En un local comercial de Caracas con servicio monofásico trifilar de 120/240 V, un técnico acaba de medir la corriente de un ventilador con la punta roja en el borne de 10 A de su multímetro. Sin mover la punta roja, gira el selector a V CA y apoya las puntas en el tomacorriente de 240 V de un aire acondicionado de ventana, entre L1 y L2.
+
+**Datos**
+
+- Tensión entre L1 y L2: 240 V
+- Resistencia del borne de 10 A del multímetro (derivador interno más su fusible): 0,03 Ω
+- Resistencia de las dos puntas de prueba: 0,05 Ω
+- Impedancia del lazo (ida y vuelta) hasta el tomacorriente, que incluye el circuito de 20 m en cable 12 AWG (<ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="area_mm2" /> mm²), la acometida y el transformador: 0,32 Ω
+- El multímetro es CAT III 600 V, con fusible de alta capacidad de ruptura en el borne de 10 A
+
+**Se pide**
+
+1. Explica qué conexión hizo el técnico sin darse cuenta.
+2. Calcula la corriente que intentaría circular por el multímetro. Este es el valor que comprueba el campo.
+3. Calcula la potencia que se disiparía dentro del multímetro (derivador y fusible) mientras circule esa corriente.
+4. Di qué protege al técnico y cómo se evita el error.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Qué pasó.** Entre el borne de 10 A y el COM, el multímetro tiene un derivador (shunt) de resistencia muy baja: así mide la corriente en serie sin estorbar al circuito. Al apoyar esas puntas en el tomacorriente, el técnico conectó una resistencia casi nula **en paralelo** con 240 V: un cortocircuito entre L1 y L2 a través del instrumento. El selector en V CA no cambia nada, porque el camino por el borne de 10 A siempre está ahí.
+
+**Paso 2. Corriente.** Suma las resistencias del lazo y aplica la ley de Ohm:
+
+$$
+R_{\text{total}} = 0{,}03 + 0{,}05 + 0{,}32 = 0{,}40\,\Omega
+$$
+
+$$
+I = \frac{V}{R_{\text{total}}} = \frac{240\,\text{V}}{0{,}40\,\Omega} = 600\,\text{A}
+$$
+
+Son 60 veces la corriente nominal del fusible de 10 A.
+
+**Paso 3. Potencia dentro del multímetro.**
+
+$$
+P = I^2 \cdot R = 600^2 \cdot 0{,}03 = 10\,800\,\text{W}
+$$
+
+Casi 11 kW en un aparato de mano. Si nada interrumpe esa corriente en milésimas de segundo, el multímetro puede reventar y producir un arco eléctrico en la mano del técnico.
+
+**Paso 4. Qué lo protege y cómo se evita.**
+
+<Revision id="ej-m2-a-r04" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Práctica de medición: función del fusible de alta capacidad de ruptura y su reposición según el fabricante; sin valores numéricos de fusibles.">
+
+Lo protege el fusible de alta capacidad de ruptura (HRC) del borne de corriente: está hecho para abrir una corriente de falla de ese tamaño sin estallar. Por eso un fusible quemado del multímetro se cambia solo por el que indica el fabricante, nunca por uno de vidrio cualquiera ni por un alambre. El interruptor automático del circuito también dispararía, pero el multímetro ya está en el camino de la falla.
+
+</Revision>
+
+Para evitarlo: mide tensión siempre con la punta roja en el borne V; al terminar de medir corriente, regresa la punta roja al borne V antes de hacer cualquier otra cosa. Muchos multímetros pitan si hay una punta en el borne A y el selector no está en corriente, pero no dependas de ese aviso.
+
+**Resultado:** el multímetro quedó en cortocircuito entre L1 y L2; intentarían circular **600 A** y se disiparían unos 10,8 kW dentro de él.
+
+**Errores frecuentes**
+
+- **Creer que el selector en V protege.** Con la punta en el borne A, el derivador queda conectado igual.
+- **Sumar solo las resistencias del multímetro y las puntas.** Te daría 240/0,08 = 3000 A; el cable, la acometida y el transformador limitan la corriente.
+- **Reponer el fusible del multímetro con uno cualquiera.** El original tiene la capacidad de ruptura que exige la categoría del instrumento.
+- **Medir corriente con el multímetro en paralelo.** La corriente se mide en serie, abriendo el circuito, o mejor con pinza amperimétrica.
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M2-003" dificultad={1} tipo="lectura-de-esquema" respuesta={{valor:120, unidad:'V', tolerancia:{rel:0.02}}} verificar={{expr:'120*10000000/(10000000+500)'}}>
+<Enunciado>
+
+En una fábrica de bloques de concreto de Puerto Ordaz (Bolívar), la mezcladora arranca con el mando de la figura. El mando está energizado, el motor está parado y nadie pulsa nada. Antes de buscar fallas, quieres saber qué lecturas son normales en ese estado. Mides con el multímetro en V CA, punta roja en el borne V y negra en COM.
+
+```esquema titulo="Mando de la mezcladora: arranque directo con conductores numerados" id="ej-m2-003-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+```
+
+**Datos**
+
+- Mando a 120 V CA entre L1 y N, protegido por -F3.
+- El relé térmico -F2 no ha disparado; -S1 no está accionado (su contacto 11-12 está cerrado); -S2 no está pulsado.
+- Impedancia de entrada del multímetro en V CA: 10 MΩ.
+- Impedancia de la bobina de -K1: unos 500 Ω.
+
+**Se pide**
+
+1. La tensión entre los conductores 3 y 4 (bornes 13 y 14 de -S2). Este es el valor que comprueba el campo.
+2. La tensión entre los conductores 2 y 3 (contacto 11-12 de -S1).
+3. La tensión entre el conductor 4 y N.
+4. Pulsas -S2 y el motor arranca. ¿Qué lees ahora entre 3 y 4, y entre 4 y N?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Sigue la tensión desde L1.** -F3, el contacto 95-96 de -F2 y el 11-12 de -S1 están cerrados. Por eso los conductores 2 y 3 están a 120 V respecto de N, igual que L1.
+
+**Paso 2. Entre 3 y 4: contacto abierto.** -S2 (13-14) y la retención de -K1 (13-14) están abiertos. El conductor 4 llega a N a través de la bobina de -K1. Al conectar el multímetro entre 3 y 4, queda en serie con la bobina, y la tensión se reparte en proporción a las impedancias:
+
+$$
+V_{3\text{-}4} = 120\,\text{V} \cdot \frac{10\,000\,000\,\Omega}{10\,000\,000\,\Omega + 500\,\Omega} \approx 119{,}99\,\text{V} \approx 120\,\text{V}
+$$
+
+Por la bobina pasan apenas unos 12 µA ($120 / 10\,000\,500$), que no la energizan. Un contacto abierto en serie con una carga sin energizar «ve» toda la tensión del mando.
+
+**Paso 3. Entre 2 y 3: contacto cerrado.** Los dos puntos están unidos por el 11-12 de -S1, que está cerrado y sano: lees 0 V.
+
+**Paso 4. Entre 4 y N.** El conductor 4 está unido a N por la bobina y no hay nada que haga circular corriente: lees 0 V. Esos 500 Ω también descargan cualquier tensión fantasma, aunque los cables del mando sean largos.
+
+Si con el motor parado lees varios voltios entre 4 y N, sospecha de una bobina abierta: el conductor 4 queda flotando y toma tensión por acoplamiento capacitivo con los cables vecinos. En modo LoZ (baja impedancia), esa lectura cae a casi 0 V.
+
+**Paso 5. Con el motor en marcha.** Al pulsar -S2, -K1 se energiza y cierra su 13-14 (autorretención). Entre 3 y 4 lees 0 V, y entre 4 y N lees 120 V: la tensión del mando queda aplicada a la bobina. La lámpara -H1 se enciende por el 43-44 de -K1.
+
+**Resultado:** con el motor parado, **120 V** entre 3 y 4, 0 V entre 2 y 3 y 0 V entre 4 y N. Con el motor en marcha, 0 V entre 3 y 4 y 120 V entre 4 y N.
+
+<Nota tipo="en-campo">
+
+Regla rápida: en una vía energizada, la tensión aparece entre los extremos del elemento abierto. Si mides 120 V en un contacto que debería estar cerrado, encontraste la falla.
+
+</Nota>
+
+**Errores frecuentes**
+
+- **Esperar 0 V en un contacto abierto.** Abierto no significa «sin tensión»: entre sus bornes aparece toda la tensión del mando.
+- **Medir la resistencia de la bobina con el mando energizado.** El ohmímetro se usa solo sin tensión; con tensión puedes dañar el instrumento y la lectura no sirve.
+- **Confundir los números de conductor con los de vía.** Los números 2, 3 y 4 junto a los cables son conductores; los 1, 2 y 3 debajo de N son las vías.
+
+</Solucion>
+</Ejercicio>
+
+### Pinza amperimétrica y desbalance
+
+<Ejercicio id="EJ-M2-004" dificultad={1} tipo="calculo" respuesta={{valor:1.7, unidad:'%', tolerancia:{abs:0.05}, decimales:1}} verificar={{expr:'100*max(abs(474-(474+482+466)/3), abs(482-(474+482+466)/3), abs(466-(474+482+466)/3))/((474+482+466)/3)', abs:0.05}}>
+<Enunciado>
+
+En una estación de bombeo de agua potable de Maracaibo (Zulia), dos motores gemelos de 50 HP (37 kW), 460 V, se alimentan del mismo sistema de 480 V. Uno de ellos se calienta más que el otro. Con ese motor en marcha, mides las tensiones entre fases en sus bornes.
+
+**Datos**
+
+- $V_{L1\text{-}L2} = 474\,\text{V}$
+- $V_{L2\text{-}L3} = 482\,\text{V}$
+- $V_{L3\text{-}L1} = 466\,\text{V}$
+
+**Se pide**
+
+1. La tensión promedio.
+2. La desviación máxima respecto del promedio.
+3. El desbalance de tensión, en porcentaje, con la definición de NEMA MG 1. Este es el valor que comprueba el campo (con un decimal).
+4. ¿Hay que reducir la potencia que se le exige al motor?
+
+</Enunciado>
+<Solucion>
+
+<Formula nombre="Desbalance de tensión (NEMA MG 1)" variables={[{s:'D_V', d:'desbalance de tensión', u:'%'}, {s:'\\Delta V_{\\text{máx}}', d:'mayor desviación de una tensión entre fases respecto del promedio', u:'V'}, {s:'V_{\\text{prom}}', d:'promedio de las tres tensiones entre fases', u:'V'}]}>
+
+$$
+D_V = \frac{\Delta V_{\text{máx}}}{V_{\text{prom}}} \cdot 100
+$$
+
+</Formula>
+
+**Paso 1. Promedio.**
+
+$$
+V_{\text{prom}} = \frac{474 + 482 + 466}{3} = \frac{1422}{3} = 474\,\text{V}
+$$
+
+**Paso 2. Desviación máxima.** $|474 - 474| = 0\,\text{V}$; $|482 - 474| = 8\,\text{V}$; $|466 - 474| = 8\,\text{V}$. La mayor es 8 V.
+
+**Paso 3. Desbalance.**
+
+$$
+D_V = \frac{8\,\text{V}}{474\,\text{V}} \cdot 100 = 1{,}69\,\% \approx 1{,}7\,\%
+$$
+
+**Paso 4. Interpretación.**
+
+<Revision id="ej-m2-a-r05" tipo="normativa" severidad="media" ref="NEMA MG 1, 14.36 (Figura 14-1) y 12.45" confianza="media" estado="pendiente" motivo="Umbral de 1 % y factores de reducción leídos de la curva de NEMA MG 1 (tabla nema-mg1-desbalance, sin verificar).">
+
+NEMA MG 1 considera que un motor trabaja bien a carga nominal con hasta 1 % de desbalance de tensión; por encima, hay que reducir la potencia que se le exige. Con 1,7 %, el factor de reducción queda entre <ValorTabla tabla="nema-mg1-desbalance" fila="1.5" columna="factor" /> (a 1,5 %) y <ValorTabla tabla="nema-mg1-desbalance" fila="2" columna="factor" /> (a 2 %): el motor no debería trabajar a plena potencia de placa.
+
+</Revision>
+
+Un desbalance de tensión pequeño produce un desbalance de corriente varias veces mayor, y eso calienta el devanado. Puede explicar por qué este motor se calienta más que su gemelo, pero confírmalo: mide también en los bornes del gemelo o en las barras del tablero. Lo correcto es corregir la causa, no solo reducir la carga:
+
+- **Si allí el desbalance es menor,** la causa está en el ramal de este motor: conexiones flojas o calientes en el arrancador o en los bornes, contactos picados del contactor.
+- **Si es igual,** viene de aguas arriba y afecta a los dos motores: reparte mejor las cargas monofásicas de la planta o pide la revisión a la distribuidora (<Revision id="ej-m2-a-r06" tipo="dato-local" severidad="baja" confianza="alta" estado="pendiente" motivo="Nombre de la distribuidora eléctrica nacional.">CORPOELEC</Revision>). En ese caso, la diferencia de temperatura entre los gemelos tiene otra causa que también hay que buscar (carga, ventilación).
+
+**Resultado:** promedio 474 V, desviación máxima 8 V y desbalance de **1,7 %**. Pasa del límite sin reducción de NEMA MG 1: hay que reducir la carga del motor mientras se corrige la causa.
+
+**Errores frecuentes**
+
+- **Tomar la diferencia entre la mayor y la menor (16 V).** Te daría 3,4 %, el doble. La definición usa la desviación respecto del promedio.
+- **Dividir entre la tensión nominal en vez del promedio medido.** NEMA usa el promedio de las tres lecturas.
+- **Usar tensiones entre fase y neutro.** La definición usa las tensiones entre fases, medidas en los bornes del motor y con carga.
+
+**Norma:** NEMA MG 1, cláusula 14.36 (efecto del desbalance de tensión en motores de inducción), referencia internacional usada en la industria venezolana.
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M2-005" dificultad={1} tipo="diagnostico" respuesta={{valor:8.6, unidad:'%', tolerancia:{abs:0.05}, decimales:1}} verificar={{expr:'100*max(abs(34-(34+38+33)/3), abs(38-(34+38+33)/3), abs(33-(34+38+33)/3))/((34+38+33)/3)'}}>
+<Enunciado>
+
+En una fábrica de alimento balanceado para animales en Turmero (Aragua), el motor de un molino de martillos (30 HP, 22 kW, 460 V, corriente de placa 35 A) se calienta, y su relé térmico disparó dos veces esta semana. El ayudante abrazó con la pinza amperimétrica el cable de alimentación completo, un cable multiconductor con las tres fases de 8 AWG (<ValorTabla tabla="cen-cap9-tabla-8" fila="8" columna="area_mm2" /> mm²); el conductor de puesta a tierra de equipos va aparte. Leyó 0,4 A y concluyó que «el motor casi no consume». Después tú mediste cada fase por separado, con el molino en carga.
+
+**Datos**
+
+- Pinza alrededor del cable completo: 0,4 A
+- $I_{L1} = 34\,\text{A}$, $I_{L2} = 38\,\text{A}$, $I_{L3} = 33\,\text{A}$
+- Corriente de placa: 35 A
+- Desbalance de tensión medido en los bornes del motor: 0,9 %
+
+**Se pide**
+
+1. ¿Por qué la pinza alrededor del cable completo marcó casi cero?
+2. El desbalance de corriente, con la misma fórmula del desbalance de tensión. Este es el valor que comprueba el campo (con un decimal).
+3. ¿Qué fase te preocupa, y qué prueba harías para saber si el problema está en la alimentación o en el motor?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. La pinza mide la suma.** La pinza mide el campo magnético de todo lo que pasa por dentro de su mordaza. Con las tres fases adentro, mide la suma instantánea de las tres corrientes. El motor no tiene neutro: toda la corriente que entra por una fase regresa por las otras dos. Por eso la suma es prácticamente cero aunque las corrientes estén desbalanceadas.
+
+Los 0,4 A que quedan son corriente que no regresa por esos tres conductores (por ejemplo, una pequeña fuga a tierra) más el error propio de la pinza. Para medir la corriente de una fase, la mordaza abraza **un solo conductor**.
+
+**Paso 2. Promedio.**
+
+$$
+I_{\text{prom}} = \frac{34 + 38 + 33}{3} = \frac{105}{3} = 35\,\text{A}
+$$
+
+**Paso 3. Desviación máxima.** $|34 - 35| = 1\,\text{A}$; $|38 - 35| = 3\,\text{A}$; $|33 - 35| = 2\,\text{A}$. La mayor es 3 A, en L2.
+
+**Paso 4. Desbalance de corriente.**
+
+$$
+D_I = \frac{3\,\text{A}}{35\,\text{A}} \cdot 100 = 8{,}57\,\% \approx 8{,}6\,\%
+$$
+
+**Paso 5. Diagnóstico.** El promedio es igual a la corriente de placa, pero L2 lleva 38 A, más que los 35 A de placa: ese devanado se calienta más y explica los disparos del térmico. Fíjate en la proporción: 0,9 % de desbalance de tensión produjo 8,6 % de desbalance de corriente, casi diez veces más.
+
+<Revision id="ej-m2-a-r07" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Práctica de diagnóstico: rotación de conexiones con el motor desenergizado y bloqueado; el procedimiento de bloqueo y etiquetado está en el Módulo 6.">
+
+Para saber dónde está el problema, haz la prueba de rotación. Con el motor desenergizado y bloqueado, rota las tres conexiones una posición en los bornes del motor: el cable de L1 pasa de U1 a V1, el de L2 de V1 a W1 y el de L3 de W1 a U1. Así se mantiene la secuencia de fases y el motor gira en el mismo sentido. Vuelve a medir en carga:
+
+</Revision>
+
+- Si la corriente alta **sigue en el cable de L2**, el problema viene de la alimentación: tensión de la red, conexiones flojas o contactos del contactor.
+- Si la corriente alta **pasa al cable de L1**, que ahora alimenta el mismo devanado (V1) que antes alimentaba L2, el problema está en el motor.
+
+**Resultado:** la pinza marcó casi cero porque sumó las tres corrientes. El desbalance de corriente es **8,6 %** y preocupa L2, por encima de la corriente de placa. La prueba de rotación dice si la causa está en la alimentación o en el motor.
+
+**Errores frecuentes**
+
+- **Abrazar el cable completo o dos conductores juntos.** La pinza suma las corrientes: abraza un solo conductor.
+- **Mirar solo el promedio.** El promedio coincide con la placa, pero una fase la pasa.
+- **Intercambiar solo dos cables en la prueba de rotación.** Eso invierte el giro del motor, con riesgo para el molino. Rota los tres.
+- **Subir el ajuste del relé térmico para que «no dispare».** El térmico está avisando de un problema real: ajústalo según la placa y busca la causa.
+
+</Solucion>
+</Ejercicio>
+
+### Potencia y relación de transformadores de corriente
+
+<Ejercicio id="EJ-M2-006" dificultad={1} tipo="calculo" respuesta={{valor:105.4, unidad:'kW', tolerancia:{rel:0.01}, decimales:1}} verificar={{expr:'sqrt(3)*480*3.6*(200/5)*0.88/1000'}}>
+<Enunciado>
+
+En una planta de envases plásticos de Guarenas (Miranda), el tablero de 480Y/277 V que alimenta las extrusoras tiene un medidor electrónico de energía conectado a tres transformadores de corriente (TC) de 200/5 A. Después de cambiar el medidor, la pantalla muestra 3,6 A en cada fase y 2,63 kW de potencia total, aunque las extrusoras trabajan a plena producción. Quien lo instaló no programó la relación de los TC.
+
+**Datos**
+
+- Tensión entre fases: 480 V
+- Transformadores de corriente: 200/5 A
+- Corriente en el secundario de los TC (la que muestra el medidor): 3,6 A por fase, carga equilibrada
+- Factor de potencia medido: 0,88
+- El medidor toma la tensión directamente de las barras, sin transformadores de tensión
+
+**Se pide**
+
+1. La relación de transformación de los TC.
+2. La corriente real en los conductores de fase.
+3. La potencia activa real que toma el tablero, en kW. Este es el valor que comprueba el campo.
+4. Qué hay que programar en el medidor.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Relación del TC.**
+
+$$
+K_{TC} = \frac{200\,\text{A}}{5\,\text{A}} = 40
+$$
+
+Por cada amperio del secundario circulan 40 A en el primario.
+
+**Paso 2. Corriente real.**
+
+$$
+I_L = 3{,}6\,\text{A} \cdot 40 = 144\,\text{A}
+$$
+
+**Paso 3. Potencia activa.**
+
+<Formula nombre="Potencia activa trifásica" variables={[{s:'P', d:'potencia activa', u:'W'}, {s:'V_L', d:'tensión entre fases', u:'V'}, {s:'I_L', d:'corriente de línea', u:'A'}, {s:'FP', d:'factor de potencia', u:'—'}]}>
+
+$$
+P = \sqrt{3} \cdot V_L \cdot I_L \cdot FP
+$$
+
+</Formula>
+
+$$
+P = \sqrt{3} \cdot 480\,\text{V} \cdot 144\,\text{A} \cdot 0{,}88 = 105\,353\,\text{W} \approx 105{,}4\,\text{kW}
+$$
+
+Comprobación: sin la relación del TC, el medidor calculaba $\sqrt{3} \cdot 480 \cdot 3{,}6 \cdot 0{,}88 \approx 2634\,\text{W}$, que la pantalla redondea a 2,63 kW. Multiplicado por 40 da 105,4 kW: el error era exactamente la relación del TC. Si multiplicas los 2,63 kW de la pantalla, obtienes unos 105,2 kW; la diferencia es solo el redondeo.
+
+**Paso 4. Programación.** Programa la relación de corriente 200/5 (factor 40). La relación de tensión queda en 1, porque el medidor toma los 480 V directamente.
+
+**Resultado:** relación 40; corriente real 144 A; potencia activa **105,4 kW**. Hay que programar la relación 200/5 en el medidor.
+
+<Seguridad nivel="peligro" titulo="Secundario de un TC">
+
+<Revision id="ej-m2-a-r08" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Recordatorio de la regla del secundario abierto del TC; el procedimiento completo y su marca de severidad alta están en M2-L04.">
+
+Nunca abras el circuito secundario de un TC mientras circula corriente por el primario: en los bornes abiertos aparecen tensiones peligrosas que pueden electrocutar y dañar el aislamiento. Antes de desconectar o cambiar un medidor, cortocircuita los secundarios en la bornera de prueba del tablero.
+
+</Revision>
+
+</Seguridad>
+
+**Errores frecuentes**
+
+- **Olvidar la relación del TC.** El medidor solo ve el secundario: sin la relación, todo sale 40 veces menor.
+- **Multiplicar por 200 o dividir entre 5.** La relación es el cociente: 200/5 = 40.
+- **Usar 277 V con $\sqrt{3}$.** Con $\sqrt{3}$ va la tensión entre fases (480 V). Con la tensión de fase la fórmula es $P = 3 \cdot V_F \cdot I_L \cdot FP$, que da prácticamente lo mismo.
+- **Olvidar el factor de potencia.** $\sqrt{3} \cdot 480 \cdot 144 = 119\,719\,\text{VA}$ (unos 119,7 kVA) es la potencia aparente, no la activa.
+
+</Solucion>
+</Ejercicio>
+
+### Resistencia de aislamiento con megóhmetro
+
+<Ejercicio id="EJ-M2-007" dificultad={1} tipo="consulta-normativa" respuesta={{valor:1.3, tolerancia:{abs:0.02}, decimales:1}} verificar={{expr:'15.6/12'}}>
+<Enunciado>
+
+En un edificio residencial de Maracaibo, el cuarto de bombas se inundó durante un aguacero. El motor trifásico de la bomba del sistema hidroneumático (10 HP, 7,5 kW, 208–230 V, devanado aleatorio de alambre redondo, aislamiento clase F) estuvo bajo el agua unas horas. Antes de volver a energizarlo, el técnico lo desconecta del arrancador y mide con el megóhmetro la resistencia de aislamiento entre el devanado (las tres fases unidas) y la carcasa.
+
+**Datos**
+
+- Tensión nominal: 208–230 V (menor que 1000 V)
+- Lectura a 1 minuto: $R_1 = 12\,\text{M}\Omega$
+- Lectura a 10 minutos: $R_{10} = 15{,}6\,\text{M}\Omega$
+- Clase térmica del aislamiento: 155 (F)
+- Temperatura del devanado durante la prueba: 32 °C
+
+**Se pide**
+
+1. La tensión de prueba que recomienda IEEE 43 para este motor.
+2. El índice de polarización (IP). Este es el valor que comprueba el campo.
+3. Compara el IP y la resistencia a 1 minuto con los mínimos de IEEE 43 y decide si el motor se puede energizar.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Tensión de prueba.** <Revision id="ej-m2-a-r09" tipo="normativa" severidad="media" ref="IEEE 43-2013, Tabla 1" confianza="media" estado="pendiente" motivo="Tensión de prueba tomada de la tabla ieee-43-aislamiento, transcrita de fuentes secundarias y sin verificar; IEEE 43 es práctica recomendada, no norma venezolana.">Para devanados de tensión nominal menor que 1000 V, IEEE 43 recomienda <ValorTabla tabla="ieee-43-aislamiento" fila="tp-menor-1000" columna="valor" /> V de corriente continua.</Revision>
+
+**Paso 2. Índice de polarización.**
+
+$$
+IP = \frac{R_{10}}{R_1} = \frac{15{,}6\,\text{M}\Omega}{12\,\text{M}\Omega} = 1{,}3
+$$
+
+El IP no tiene unidades y no necesita corrección por temperatura: el factor de corrección afecta por igual a las dos lecturas y se cancela en el cociente.
+
+**Paso 3. Comparación con los mínimos.**
+
+<Revision id="ej-m2-a-r10" tipo="normativa" severidad="media" ref="IEEE 43-2013, Tablas 3 y 4" confianza="media" estado="pendiente" motivo="Mínimos de IP y de resistencia a 1 minuto de la tabla ieee-43-aislamiento (sin verificar). La corrección de 0,5 por cada 10 °C es la de IEEE 43-2000; la edición 2013 la conserva solo para aislamientos termoplásticos y da otros factores para epoxi y poliéster (Tabla 2, no transcrita). Confirmar que con esos factores la resistencia corregida de este ejercicio también supera el mínimo.">
+
+- **IP mínimo para la clase 155 (F):** <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-f" columna="valor" />. El motor tiene 1,3: **no cumple**.
+- **Resistencia mínima a 1 minuto, corregida a 40 °C, para devanados aleatorios:** <ValorTabla tabla="ieee-43-aislamiento" fila="ir-aleatorio-bt" columna="valor" /> MΩ. Con la regla de corrección de IEEE 43-2000 (la resistencia se reduce a la mitad por cada 10 °C de aumento), 12 MΩ a 32 °C equivalen a unos $12 \cdot 0{,}5^{(40-32)/10} \approx 6{,}9\,\text{M}\Omega$ a 40 °C: **cumple, pero con poco margen**. La edición 2013 da factores algo distintos para aislamientos de epoxi o poliéster, como el de este motor clase F, y con ellos el resultado también cumple.
+
+</Revision>
+
+**Decisión: todavía no se energiza.** La resistencia a 1 minuto pasa, pero el IP bajo dice que la resistencia casi no sube con el tiempo. Es lo típico de un aislamiento húmedo o sucio, donde la corriente de fuga corre por la superficie. Hay que limpiar y secar el motor (por ejemplo, en el horno de un taller de rebobinado) y repetir la prueba hasta que el IP pase el mínimo. Anota los valores: la tendencia de una prueba a otra dice más que una sola lectura.
+
+**Resultado:** tensión de prueba de <ValorTabla tabla="ieee-43-aislamiento" fila="tp-menor-1000" columna="valor" /> V de c.c.; **IP = 1,3**, por debajo del mínimo para la clase F. El motor se seca y se vuelve a probar antes de energizarlo.
+
+<Seguridad nivel="advertencia">
+
+<Revision id="ej-m2-a-r11" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Práctica de medición con megóhmetro, sin pasos de bloqueo; el procedimiento completo está en M2-L05 y en el Módulo 6.">
+
+La prueba se hace con el motor desenergizado y bloqueado, desconectado del arrancador y de cualquier variador de frecuencia o electrónica, que la tensión de prueba puede dañar. Al terminar, descarga el devanado a tierra y comprueba que la tensión bajó a cero antes de tocar los bornes: el aislamiento queda cargado como un condensador.
+
+</Revision>
+
+</Seguridad>
+
+**Errores frecuentes**
+
+- **Probar con el variador o un arrancador electrónico conectado.** La tensión de prueba daña la electrónica, y la lectura incluye sus componentes.
+- **Quedarse solo con la lectura de 1 minuto.** Aquí pasa el mínimo, pero el IP revela la humedad.
+- **Corregir el IP por temperatura.** No hace falta: la corrección se cancela en el cociente.
+- **Energizar el motor «para que se seque con el calor».** Un devanado húmedo puede fallar a tierra al arrancar.
+
+**Norma:** IEEE 43-2013 (práctica recomendada para la prueba de resistencia de aislamiento de máquinas rotativas), referencia internacional usada en la industria venezolana; no forma parte del CEN.
+
+</Solucion>
+</Ejercicio>
+
+### Resistencia de puesta a tierra
+
+<Ejercicio id="EJ-M2-008" dificultad={1} tipo="diseno" respuesta={{valor:24.8, unidad:'m', tolerancia:{abs:0.1}}} verificar={{expr:'0.62*40'}}>
+<Enunciado>
+
+En el galpón nuevo de una carpintería de Barquisimeto (Lara), el electrodo de puesta a tierra es una sola barra de 2,44 m (8 pies), todavía sin conectar a la instalación. En plena temporada seca vas a medir su resistencia con un telurómetro (medidor de resistencia de puesta a tierra) por el método de caída de potencial de tres puntos. Detrás del galpón hay un terreno libre, en línea recta, de 50 m.
+
+**Datos**
+
+- Electrodo bajo prueba E: una barra de 2,44 m, desconectada
+- Distancia de E al electrodo auxiliar de corriente (C): 40 m, en línea recta
+- Lecturas del telurómetro al mover el electrodo auxiliar de potencial (P): 21,6 Ω (P más cerca de E), 22,0 Ω (P en el punto del 62 %) y 22,5 Ω (P más lejos)
+
+**Se pide**
+
+1. A qué distancia de E clavas el electrodo P. Este es el valor que comprueba el campo.
+2. Las otras dos posiciones de P para comprobar la medición, a 10 % de la distancia E–C hacia cada lado.
+3. Con las tres lecturas, ¿la medición es válida? ¿Cuál es la resistencia del electrodo?
+4. Según el criterio de resistencia del Código Eléctrico Nacional (CEN, FONDONORMA 200:2009), Sección 250.56, ¿la barra sola es suficiente o hace falta un electrodo suplementario?
+5. ¿Por qué conviene medir en temporada seca?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Ubica P con la regla del 62 %.** En un suelo uniforme, la lectura es la resistencia real del electrodo cuando P está al 62 % de la distancia entre E y C, y los tres puntos están en línea recta:
+
+$$
+d_P = 0{,}62 \cdot d_C = 0{,}62 \cdot 40\,\text{m} = 24{,}8\,\text{m}
+$$
+
+**Paso 2. Posiciones de comprobación.** El 10 % de la distancia E–C es $0{,}10 \cdot 40 = 4\,\text{m}$. Mueve P a $24{,}8 - 4 = 20{,}8\,\text{m}$ y a $24{,}8 + 4 = 28{,}8\,\text{m}$ de E (52 % y 72 % de la distancia E–C).
+
+**Paso 3. ¿Hay meseta?** Las tres lecturas (21,6; 22,0 y 22,5 Ω) difieren menos de 3 % del valor central. P está en la zona plana de la curva (la meseta), fuera de la influencia de E y de C. La medición es válida y la resistencia de la barra es de unos **22,0 Ω**. Si las lecturas cambiaran mucho, C estaría demasiado cerca: aléjalo y repite.
+
+**Paso 4. Criterio del CEN.** <Revision id="ej-m2-a-r12" tipo="normativa" severidad="alta" ref="CEN, Sección 250.56" confianza="media" estado="pendiente" motivo="Valor de 25 ohmios y redacción tomados de NEC 2005/2008, 250.56, base del CEN 2009; confirmar con el texto del CEN impreso.">El CEN, Sección 250.56, pide que un electrodo único de barra, tubo o placa cuya resistencia a tierra no sea de 25 Ω o menos se complemente con un electrodo adicional.</Revision> Con 22,0 Ω, la barra sola cumple ese requisito y no necesita electrodo suplementario.
+
+<Revision id="ej-m2-a-r15" tipo="normativa" severidad="media" ref="CEN, Sección 250.50" confianza="media" estado="pendiente" motivo="Obligación de unir todos los electrodos presentes en la edificación, tomada de NEC 2005/2008, 250.50, base del CEN 2009; confirmar con el texto del CEN impreso.">
+
+Ojo: esto responde solo al criterio de resistencia de un electrodo único. El CEN, Sección 250.50, pide además unir entre sí todos los electrodos presentes en la edificación (por ejemplo, el acero de refuerzo de las fundaciones del galpón) para formar el sistema de electrodos de puesta a tierra.
+
+</Revision>
+
+**Paso 5. Temporada seca.** La resistencia del suelo sube cuando está seco. Medir en sequía da el peor valor del año: si cumple ahora, con las lluvias dará menos. Una barra que apenas cumple en temporada de lluvias podría dejar de cumplir la Sección 250.56 en la sequía.
+
+**Resultado:** P a **24,8 m** de E; comprobaciones a 20,8 m y 28,8 m; resistencia de unos 22,0 Ω, válida porque hay meseta. Por el criterio de resistencia de la Sección 250.56 del CEN, la barra sola no necesita electrodo suplementario.
+
+**Errores frecuentes**
+
+- **Medir el 62 % desde C o sobre otra distancia.** Se mide desde E, sobre la distancia E–C.
+- **Confiar en una sola lectura.** Sin mover P no sabes si estás en la meseta.
+- **Medir el electrodo conectado a la instalación.** Con todo conectado mides el conjunto en paralelo, no la barra. <Revision id="ej-m2-a-r13" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Remisión a procedimiento; la medición en instalaciones en servicio se trata en M2-L06.">En una instalación en servicio, desconectar un electrodo es un trabajo que se planifica con procedimiento; no lo hagas por tu cuenta.</Revision>
+- <Revision id="ej-m2-a-r14" tipo="normativa" severidad="alta" ref="CEN, Sección 250.56" confianza="media" estado="pendiente" motivo="Interpretación de NEC 2005/2008, 250.56 (el electrodo suplementario no tiene que lograr 25 ohmios); confirmar con el texto del CEN 2009.">**Creer que con dos electrodos el CEN exige bajar de 25 Ω.** La Sección 250.56 pide añadir el electrodo suplementario si la barra sola pasa de 25 Ω; no exige que el conjunto baje de ese valor.</Revision>
+
+**Norma:** CEN, Sección 250.56 (resistencia de electrodos de barra, tubo y placa).
+
+</Solucion>
+</Ejercicio>

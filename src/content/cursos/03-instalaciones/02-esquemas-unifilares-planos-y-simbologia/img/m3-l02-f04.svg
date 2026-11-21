@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 286" role="img" font-family="JetBrains Mono, monospace" font-size="12">
+<title>Carga por fase del subtablero ST-1 antes y después de pasar el circuito C2 de L1 a L2: el desbalance baja de 19,1 % a 1,5 % y la corriente del neutro, de 13,0 A a 1,0 A</title>
+<!-- Línea base -->
+<path d="M70 214 H470" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<!-- Promedio: 4080 VA -->
+<path d="M70 88 H470" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="10" y="84" fill="var(--muted)">promedio</text>
+<text x="10" y="100" fill="var(--muted)">4080 VA</text>
+<!-- Barras (150 px = 4860 VA) -->
+<g stroke="var(--fg)" stroke-width="2">
+<rect x="82" y="64" width="54" height="150" fill="var(--accent)" fill-opacity="0.85"/>
+<rect x="150" y="112.1" width="54" height="101.9" fill="var(--fg-2)" fill-opacity="0.35"/>
+<rect x="302" y="86.2" width="54" height="127.8" fill="var(--accent)" fill-opacity="0.85"/>
+<rect x="370" y="89.9" width="54" height="124.1" fill="var(--fg-2)" fill-opacity="0.35"/>
+</g>
+<!-- Valores -->
+<g fill="var(--fg)" text-anchor="middle">
+<text x="109" y="40">4860 VA</text>
+<text x="109" y="56">40,5 A</text>
+<text x="177" y="136">3300 VA</text>
+<text x="177" y="152">27,5 A</text>
+<text x="329" y="40">4140 VA</text>
+<text x="329" y="56">34,5 A</text>
+<text x="397" y="40">4020 VA</text>
+<text x="397" y="56">33,5 A</text>
+</g>
+<path d="M329 60 V84 M397 60 V88" fill="none" stroke="var(--muted)" stroke-width="1"/>
+<g fill="var(--fg)" text-anchor="middle" font-weight="500">
+<text x="109" y="232">L1</text>
+<text x="177" y="232">L2</text>
+<text x="329" y="232">L1</text>
+<text x="397" y="232">L2</text>
+<text x="143" y="256" font-size="13">Antes · D = 19,1 %</text>
+<text x="363" y="256" font-size="13">Después · D = 1,5 %</text>
+</g>
+<g fill="var(--muted)" text-anchor="middle">
+<text x="143" y="276">neutro: 13,0 A</text>
+<text x="363" y="276">neutro: 1,0 A</text>
+</g>
+<path d="M253 20 V280" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 5"/>
+</svg>

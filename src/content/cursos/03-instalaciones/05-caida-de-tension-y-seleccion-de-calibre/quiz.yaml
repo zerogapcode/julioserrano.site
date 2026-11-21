@@ -1,0 +1,98 @@
+# Autoevaluación de M3-L05 · Caída de tensión y selección del calibre
+# 8 preguntas: p01–p05 y p08 sobre la lección; p06 y p07 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: numerica
+    enunciado: "Un circuito ramal monofásico de 120 V alimenta una carga de 16 A con FP 1. La carga está a 25 m del tablero, en un solo sentido, y el conductor tiene una resistencia de 6,6 Ω/km. ¿Cuál es la caída de tensión en porcentaje?"
+    respuesta: { valor: 4.4, unidad: "%", tolerancia: { abs: 0.1 }, decimales: 1 }
+    verificar: { expr: "2*16*0.025*6.6/120*100" }
+    erroresComunes:
+      - { valor: 2.2, tolerancia: { abs: 0.1 }, retro: "Te faltó el factor 2: en monofásico la corriente recorre la fase y el neutro, y los dos conductores restan tensión." }
+      - { valor: 8.8, tolerancia: { abs: 0.1 }, retro: "Usaste 50 m (ida y vuelta) y además el factor 2: contaste el regreso dos veces. La longitud va en un solo sentido." }
+      - { valor: 5.28, tolerancia: { abs: 0.05 }, retro: "5,28 V es la caída en voltios. La pregunta pide el porcentaje: 5,28 V / 120 V · 100." }
+    explicacion: "ΔV = 2 · I · L · R = 2 · 16 A · 0,025 km · 6,6 Ω/km = 5,28 V. En porcentaje: 5,28 / 120 · 100 = 4,4 %. Pasa del 3 % que recomienda el CEN para un circuito ramal."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Un alimentador trifásico de 480 V lleva 50 A, con carga equilibrada, hasta un tablero a 200 m. La impedancia eficaz del conductor es 1,0 Ω/km. ¿Cuál es la caída de tensión entre fases, en voltios?"
+    respuesta: { valor: 17.3, unidad: "V", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "sqrt(3)*50*0.2*1.0" }
+    erroresComunes:
+      - { valor: 20, tolerancia: { abs: 0.2 }, retro: "Usaste el factor 2 del monofásico. En trifásico equilibrado el factor es √3." }
+      - { valor: 30, tolerancia: { abs: 0.2 }, retro: "Usaste 3 como factor. La caída entre fases es √3 veces la de un conductor, no 3 veces." }
+      - { valor: 10, tolerancia: { abs: 0.2 }, retro: "Esa es la caída en un solo conductor. Entre fases es √3 veces mayor." }
+      - { valor: 3.6, tolerancia: { abs: 0.1 }, retro: "3,6 % es la caída en porcentaje. La pregunta pide los voltios." }
+    explicacion: "ΔV = √3 · I · L · Z = 1,732 · 50 A · 0,2 km · 1,0 Ω/km = 17,3 V, el 3,6 % de 480 V."
+    dificultad: 2
+
+  - id: p03
+    tipo: opcion-unica
+    enunciado: "A un motor de inducción le llega el 92 % de su tensión nominal. ¿Qué par puede desarrollar, comparado con el que da a tensión nominal?"
+    opciones:
+      - { texto: "Alrededor del 85 %.", correcta: true, retro: "Correcto: el par varía con el cuadrado de la tensión, 0,92² = 0,85." }
+      - { texto: "El 92 %, porque el par baja en proporción a la tensión.", retro: "El par no es proporcional a la tensión, sino a su cuadrado: baja más rápido que la tensión." }
+      - { texto: "Alrededor del 78 %.", retro: "Ese es 0,92³. El par varía con el cuadrado de la tensión, no con el cubo." }
+      - { texto: "Más del 100 %, porque el motor toma más corriente.", retro: "El motor sí toma más corriente con la misma carga, pero eso lo calienta; no le da más par. Su par disponible baja." }
+    explicacion: "En el motor de inducción, el par a cualquier velocidad es proporcional al cuadrado de la tensión aplicada: (0,92)² = 0,846. Una caída de 8 % le quita unos 15 % de par, justo cuando más lo necesita, en el arranque."
+    dificultad: 2
+
+  - id: p04
+    tipo: verdadero-falso
+    enunciado: "Según el CEN, un circuito ramal con 4 % de caída de tensión incumple el código."
+    respuesta: false
+    retroVerdadero: "Es falso: el 3 % para el ramal y el 5 % en total están en Notas informativas (Sección 210.19(A), Nota 4, y Sección 215.2, Nota 2). Recomiendan, no obligan."
+    retroFalso: "Correcto: superar el 3 % no incumple el CEN, porque esa cifra está en una Nota informativa. Es una mala práctica que conviene corregir, y puede ser obligatoria si la pide el proyecto."
+    explicacion: "El CEN recomienda una caída de hasta 3 % en el ramal o el alimentador y de 5 % en total, en Notas informativas. Una Nota no es exigible por sí sola. El límite puede volverse obligatorio por contrato, y algunas secciones concretas, como la de bombas contra incendio, sí fijan límites obligatorios. Esta numeración está en revisión técnica contra el texto del CEN 2009."
+    dificultad: 1
+
+  - id: p05
+    tipo: ordenar
+    enunciado: "Ordena los pasos para elegir el calibre de un circuito largo."
+    elementos:
+      - "Calcula la corriente de la carga (y el 125 % si es carga continua o motor)."
+      - "Elige el calibre mínimo por ampacidad con la Tabla 310.16."
+      - "Calcula la caída de tensión con ese calibre y la corriente de la carga."
+      - "Si la caída pasa de la meta, sube de calibre y vuelve a calcular."
+      - "Aumenta el conductor de puesta a tierra de equipos en la misma proporción."
+    explicacion: "Primero la corriente, luego la ampacidad, que da el calibre mínimo para no calentar el conductor. Después la caída, que en recorridos largos suele obligar a subir el calibre. Si lo subes, el conductor de puesta a tierra de equipos se aumenta en la misma proporción de área (CEN, Sección 250.122(B), en revisión técnica)."
+    dificultad: 2
+
+  - id: p06
+    tipo: numerica
+    repasoDe: M1-L02
+    enunciado: "Un tramo de conductor tiene 0,25 Ω de resistencia y lleva 20 A. ¿Qué potencia se convierte en calor en él?"
+    respuesta: { valor: 100, unidad: "W", tolerancia: { rel: 0.02 }, decimales: 0 }
+    verificar: { expr: "20^2*0.25" }
+    erroresComunes:
+      - { valor: 5, tolerancia: { abs: 0.1 }, retro: "5 V es la caída de tensión en el conductor (I · R). La potencia es I² · R, o ΔV · I." }
+      - { valor: 1600, tolerancia: { rel: 0.02 }, retro: "Dividiste I² entre R. La potencia en una resistencia es I² · R." }
+      - { valor: 80, tolerancia: { rel: 0.02 }, retro: "Revisa la fórmula: P = I² · R = 20² · 0,25." }
+    explicacion: "P = I² · R = (20 A)² · 0,25 Ω = 100 W. También P = ΔV · I = 5 V · 20 A = 100 W. Esa energía calienta el conductor y se pierde: es otra razón para limitar la caída."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M3-L04
+    enunciado: "Un conductor THHN, de 90 °C, se conecta a un interruptor cuyos terminales están marcados para 75 °C. ¿Qué columna de la Tabla 310.16 usas para su ampacidad?"
+    opciones:
+      - { texto: "La de 75 °C.", correcta: true, retro: "Correcto: manda la temperatura más baja del conjunto, y aquí son los terminales." }
+      - { texto: "La de 90 °C, porque es la del aislamiento.", retro: "La columna de 90 °C sirve como punto de partida para aplicar los factores de corrección, pero el resultado no puede pasar de lo que admiten los terminales de 75 °C." }
+      - { texto: "La de 60 °C, siempre que sea un interruptor.", retro: "La de 60 °C se usa cuando los terminales no están marcados para 75 °C en circuitos pequeños; aquí sí lo están." }
+      - { texto: "Cualquiera, porque la ampacidad no depende de la temperatura.", retro: "La ampacidad depende justo de la temperatura que soportan el aislamiento y los terminales; por eso la tabla tiene tres columnas." }
+    explicacion: "La ampacidad se limita por el punto más débil: conductor, terminales o equipo. Con terminales de 75 °C se usa la columna de 75 °C, aunque el aislamiento soporte 90 °C (CEN, Sección 110.14(C), en revisión técnica). La caída de tensión se calcula aparte: la Tabla 310.16 no la tiene en cuenta."
+    dificultad: 2
+
+  - id: p08
+    tipo: opcion-multiple
+    enunciado: "Una bomba lejana tiene 6 % de caída de tensión. ¿Cuáles de estas medidas reducen la caída? Marca todas las correctas."
+    opciones:
+      - { texto: "Instalar un conductor de mayor calibre.", correcta: true, retro: "Sí: más sección, menos resistencia y menos impedancia por kilómetro." }
+      - { texto: "Acercar el tablero a la carga con un subtablero.", correcta: true, retro: "Sí: la caída es proporcional a la longitud del tramo." }
+      - { texto: "Alimentar la carga a una tensión mayor, si el equipo lo admite.", correcta: true, retro: "Sí: con más tensión baja la corriente para la misma potencia, y el porcentaje baja aún más porque se divide entre una tensión mayor." }
+      - { texto: "Cambiar el interruptor por uno de mayor capacidad.", retro: "No: el interruptor protege el conductor, pero no cambia su resistencia ni la corriente de la carga." }
+      - { texto: "Usar aluminio del mismo calibre en lugar de cobre.", retro: "No: a igual calibre, el aluminio tiene más resistencia que el cobre y la caída aumenta." }
+    explicacion: "ΔV = k · I · L · Z. Baja si baja Z (mayor calibre, mejor material), si baja L (subtablero más cerca) o si baja I (tensión mayor para la misma potencia). El interruptor no aparece en la fórmula."
+    dificultad: 1

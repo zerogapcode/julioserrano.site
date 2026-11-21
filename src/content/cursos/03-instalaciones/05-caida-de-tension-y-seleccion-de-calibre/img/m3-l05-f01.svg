@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 336" role="img" font-family="JetBrains Mono, monospace">
+<title>La caída de tensión se reparte a lo largo del circuito</title>
+<desc>Circuito monofásico de 120 V: el tablero alimenta una carga a 30 m por la fase L y el neutro N. Entre L y N se leen 120 V en el tablero, 118 V a 10 m, 116 V a 20 m y 114 V en la carga. Debajo, un gráfico de la tensión entre L y N frente a la distancia: baja en línea recta de 120 a 114 V y cruza el límite del 3 % (116,4 V) a 18 m. Cae 3 V en cada conductor: 6 V en total, el 5 %.</desc>
+<rect x="8" y="30" width="70" height="80" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="43" y="64" font-size="12" fill="var(--fg)" text-anchor="middle" font-weight="600">Tablero</text>
+<text x="43" y="82" font-size="12" fill="var(--fg-2)" text-anchor="middle">120 V</text>
+<line x1="78" y1="45" x2="392" y2="45" stroke="var(--accent)" stroke-width="2"/>
+<line x1="78" y1="95" x2="392" y2="95" stroke="var(--fg-2)" stroke-width="2"/>
+<rect x="392" y="30" width="60" height="80" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="422" y="75" font-size="12" fill="var(--fg)" text-anchor="middle" font-weight="600">Carga</text>
+<text x="86" y="38" font-size="12" fill="var(--accent)">L</text>
+<text x="86" y="113" font-size="12" fill="var(--fg-2)">N</text>
+<polygon points="150,45 143,40.8 143,49.2" fill="var(--accent)"/>
+<text x="140" y="38" font-size="12" fill="var(--accent)" text-anchor="middle">I</text>
+<polygon points="140,95 147,90.8 147,99.2" fill="var(--fg-2)"/>
+<text x="150" y="113" font-size="12" fill="var(--fg-2)" text-anchor="middle">I</text>
+<line x1="100" y1="45" x2="100" y2="95" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="100" cy="45" r="3" fill="var(--accent)"/>
+<circle cx="100" cy="95" r="3" fill="var(--fg-2)"/>
+<rect x="75" y="61" width="50" height="18" fill="var(--line-2)" stroke="none"/>
+<text x="100" y="74" font-size="12" fill="var(--fg)" text-anchor="middle">120 V</text>
+<text x="100" y="128" font-size="12" fill="var(--muted)" text-anchor="middle">0 m</text>
+<line x1="184" y1="45" x2="184" y2="95" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="184" cy="45" r="3" fill="var(--accent)"/>
+<circle cx="184" cy="95" r="3" fill="var(--fg-2)"/>
+<rect x="159" y="61" width="50" height="18" fill="var(--line-2)" stroke="none"/>
+<text x="184" y="74" font-size="12" fill="var(--fg)" text-anchor="middle">118 V</text>
+<text x="184" y="128" font-size="12" fill="var(--muted)" text-anchor="middle">10 m</text>
+<line x1="268" y1="45" x2="268" y2="95" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="268" cy="45" r="3" fill="var(--accent)"/>
+<circle cx="268" cy="95" r="3" fill="var(--fg-2)"/>
+<rect x="243" y="61" width="50" height="18" fill="var(--line-2)" stroke="none"/>
+<text x="268" y="74" font-size="12" fill="var(--fg)" text-anchor="middle">116 V</text>
+<text x="268" y="128" font-size="12" fill="var(--muted)" text-anchor="middle">20 m</text>
+<line x1="352" y1="45" x2="352" y2="95" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="352" cy="45" r="3" fill="var(--accent)"/>
+<circle cx="352" cy="95" r="3" fill="var(--fg-2)"/>
+<rect x="327" y="61" width="50" height="18" fill="var(--line-2)" stroke="none"/>
+<text x="352" y="74" font-size="12" fill="var(--fg)" text-anchor="middle">114 V</text>
+<text x="352" y="128" font-size="12" fill="var(--muted)" text-anchor="middle">30 m</text>
+<text x="8" y="154" font-size="12" fill="var(--fg)" font-weight="600">Tensión entre L y N (V)</text>
+<line x1="100" y1="180.5" x2="352" y2="180.5" stroke="var(--line-2)" stroke-width="1"/>
+<text x="92" y="184.5" font-size="12" fill="var(--muted)" text-anchor="end">120</text>
+<line x1="100" y1="205.5" x2="352" y2="205.5" stroke="var(--line-2)" stroke-width="1"/>
+<text x="92" y="209.5" font-size="12" fill="var(--muted)" text-anchor="end">118</text>
+<line x1="100" y1="230.5" x2="352" y2="230.5" stroke="var(--line-2)" stroke-width="1"/>
+<text x="92" y="234.5" font-size="12" fill="var(--muted)" text-anchor="end">116</text>
+<line x1="100" y1="255.5" x2="352" y2="255.5" stroke="var(--line-2)" stroke-width="1"/>
+<text x="92" y="259.5" font-size="12" fill="var(--muted)" text-anchor="end">114</text>
+<line x1="100" y1="164" x2="100" y2="268" stroke="var(--muted)" stroke-width="1"/>
+<line x1="100" y1="268" x2="362" y2="268" stroke="var(--muted)" stroke-width="1"/>
+<line x1="100" y1="268" x2="100" y2="273" stroke="var(--muted)" stroke-width="1"/>
+<text x="100" y="286" font-size="12" fill="var(--muted)" text-anchor="middle">0 m</text>
+<line x1="184" y1="268" x2="184" y2="273" stroke="var(--muted)" stroke-width="1"/>
+<text x="184" y="286" font-size="12" fill="var(--muted)" text-anchor="middle">10 m</text>
+<line x1="268" y1="268" x2="268" y2="273" stroke="var(--muted)" stroke-width="1"/>
+<text x="268" y="286" font-size="12" fill="var(--muted)" text-anchor="middle">20 m</text>
+<line x1="352" y1="268" x2="352" y2="273" stroke="var(--muted)" stroke-width="1"/>
+<text x="352" y="286" font-size="12" fill="var(--muted)" text-anchor="middle">30 m</text>
+<line x1="100" y1="225.5" x2="362" y2="225.5" stroke="var(--fault)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="366" y="229.5" font-size="12" fill="var(--fault)">3 %</text>
+<line x1="100" y1="180.5" x2="352" y2="255.5" stroke="var(--accent)" stroke-width="2.5"/>
+<circle cx="251.2" cy="225.5" r="4" fill="var(--fault)"/>
+<text x="259.2" y="217.5" font-size="12" fill="var(--fault)">18 m</text>
+<text x="8" y="308" font-size="12" fill="var(--fg-2)">Cae 3 V en L y 3 V en N: a la carga llegan 114 V.</text>
+<text x="8" y="326" font-size="12" fill="var(--fg-2)">Caída total: 6 V, el 5 % de 120 V.</text>
+</svg>

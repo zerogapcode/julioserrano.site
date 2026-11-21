@@ -1,0 +1,93 @@
+# Autoevaluación de M3-L07 · Sobrecorriente: fusibles e interruptores automáticos
+# 8 preguntas; p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "En un taller, el aislamiento entre fase y neutro de una extensión se rompe y los dos conductores se tocan antes de llegar al esmeril. ¿Qué tipo de sobrecorriente es y qué parte del interruptor debe actuar?"
+    opciones:
+      - { texto: "Un cortocircuito: actúa el disparo magnético, en milisegundos.", correcta: true, retro: "Correcto: la corriente no pasa por la carga, solo la limitan el transformador y los cables, y llega a muchas veces In. La bobina del disparo magnético abre sin retardo." }
+      - { texto: "Una sobrecarga: actúa el bimetal, en unos minutos.", retro: "La sobrecarga ocurre en un circuito sano, con la corriente pasando por las cargas. Aquí los conductores se tocan sin carga de por medio: es un cortocircuito." }
+      - { texto: "Una sobrecarga: actúa la bobina, porque la corriente es moderada.", retro: "Dos errores: no es sobrecarga, y la bobina responde a corrientes muy altas, no moderadas. La sobrecarga la detecta el bimetal." }
+      - { texto: "Ninguna: el esmeril sigue funcionando, así que no hay sobrecorriente.", retro: "Que la carga quede sin corriente no quita la falla: toda la corriente circula por el punto de contacto y es muy alta." }
+    explicacion: "En un cortocircuito dos conductores a distinto potencial se tocan sin carga de por medio. La corriente puede ser de decenas a cientos de veces la nominal y produce arco y calor en milisegundos, así que debe actuar el disparo magnético (instantáneo). El bimetal es para sobrecargas: excesos moderados que dañan lentamente."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Un banco de transformadores trifásico de 112,5 kVA, 208Y/120 V, tiene una impedancia de 2,5 %. Suponiendo red infinita aguas arriba y sin restar los cables, ¿cuál es la corriente de cortocircuito disponible en sus bornes, en kA?"
+    respuesta: { valor: 12.49, unidad: "kA", tolerancia: { rel: 0.02 }, decimales: 1 }
+    verificar: { expr: "112500/(sqrt(3)*208)/0.025/1000" }
+    erroresComunes:
+      - { valor: 0.312, tolerancia: { rel: 0.02 }, retro: "Esa es la corriente nominal del banco (312 A), no la de cortocircuito. Falta dividir entre la impedancia en tanto por uno (0,025)." }
+      - { valor: 21.63, tolerancia: { rel: 0.02 }, retro: "Olvidaste el √3: en trifásico la corriente nominal es S / (√3 · V)." }
+    explicacion: "I_n = 112 500 VA / (√3 · 208 V) = 312,3 A. I_cc ≈ I_n / 0,025 = 12 491 A ≈ 12,5 kA. Un interruptor de 10 kA no alcanzaría en ese tablero (CEN, Sección 110.9)."
+    dificultad: 2
+
+  - id: p03
+    tipo: opcion-unica
+    enunciado: "Un compresor de 20 A arranca con unas 8 veces su corriente nominal durante un par de segundos. Si lo alimentas con un interruptor IEC de 20 A, ¿qué curva lo deja arrancar sin disparo instantáneo?"
+    opciones:
+      - { texto: "Curva D (10 a 20 In).", correcta: true, retro: "Correcto: 8 In queda por debajo del escalón magnético de la curva D, que empieza en 10 In." }
+      - { texto: "Curva C (5 a 10 In).", retro: "8 In cae dentro del escalón de la curva C (5 a 10 In): puede disparar al instante en cada arranque." }
+      - { texto: "Curva B (3 a 5 In).", retro: "8 In supera todo el escalón de la curva B: disparará siempre al arrancar." }
+      - { texto: "Cualquiera, porque el arranque dura poco.", retro: "El disparo magnético no tiene retardo: si la corriente supera el umbral, abre en milisegundos aunque el arranque dure dos segundos." }
+    explicacion: "8 × 20 A = 160 A = 8 In. Curva B: 3–5 In; C: 5–10 In; D: 10–20 In. Solo la D deja pasar 8 In sin disparo instantáneo. En motores, además, la protección se calcula con la Sección 430 del CEN (M4-L05)."
+    dificultad: 2
+
+  - id: p04
+    tipo: verdadero-falso
+    enunciado: "En un tablero donde la corriente de cortocircuito disponible es de 14 kA puedes instalar un interruptor de 20 A con capacidad de interrupción de 10 kA, porque la carga del circuito es de solo 12 A."
+    respuesta: false
+    retroVerdadero: "Es falso: la carga no tiene nada que ver con la capacidad de interrupción. Si hay una falla, el interruptor tiene que abrir 14 kA y solo está hecho para 10 kA."
+    retroFalso: "Correcto: la capacidad de interrupción se compara con la corriente de cortocircuito disponible en sus terminales de línea, no con la carga."
+    explicacion: "La corriente nominal (20 A) se elige por la carga y el conductor. La capacidad de interrupción (10 kA) debe ser igual o mayor que la corriente de cortocircuito disponible donde se instala (CEN, Sección 110.9). Con 14 kA hace falta un aparato de 14 kA o más."
+    dificultad: 1
+
+  - id: p05
+    tipo: opcion-multiple
+    enunciado: "¿Cuáles de estas afirmaciones sobre fusibles son correctas? Marca todas las correctas."
+    opciones:
+      - { texto: "El fusible aM solo protege contra cortocircuito; el motor necesita además un relé térmico.", correcta: true, retro: "Sí: el aM es de acompañamiento de motor, aguanta el arranque y no abre ante sobrecargas moderadas." }
+      - { texto: "El fusible gG protege un cable contra sobrecarga y cortocircuito.", correcta: true, retro: "Sí: es el fusible de uso general, de rango completo." }
+      - { texto: "Un fusible limitador abre antes del primer pico de la corriente de falla.", correcta: true, retro: "Sí: abre en menos de medio ciclo (8,3 ms a 60 Hz) y la corriente no llega al pico presunto." }
+      - { texto: "Un clase H puede reemplazar a un RK5 sin problema si es del mismo amperaje.", retro: "No: el clase H no limita y su capacidad de interrupción es mucho menor. Por eso los portafusibles clase R tienen rechazo y no lo aceptan." }
+      - { texto: "Si un fusible se funde a menudo, se puede puentear con alambre mientras llega el repuesto.", retro: "Nunca: el puente elimina la protección del conductor y del equipo, y una falla puede causar un incendio." }
+    explicacion: "gG = uso general (cables, rango completo); aM = solo cortocircuito en motores, con relé térmico aparte. Los fusibles limitadores (RK5, J) abren antes del primer pico. Un fusible se reemplaza siempre por otro de la misma clase y corriente, nunca por un puente."
+    dificultad: 2
+
+  - id: p06
+    tipo: relacionar
+    enunciado: "Relaciona cada parte del interruptor automático con su función."
+    pares:
+      - { izquierda: "Lámina bimetálica", derecha: "Detecta la sobrecarga calentándose: disparo de tiempo inverso" }
+      - { izquierda: "Bobina del disparo magnético", derecha: "Detecta el cortocircuito: abre en milisegundos" }
+      - { izquierda: "Cámara de extinción", derecha: "Divide y enfría el arco entre placas metálicas" }
+      - { izquierda: "Mecanismo de disparo libre", derecha: "Abre aunque se sujete la palanca en «ON»" }
+    explicacion: "El bimetal y la bobina son los dos disparadores y actúan sobre el mismo cerrojo. La cámara de extinción apaga el arco que se forma al separarse los contactos. El disparo libre impide que alguien mantenga cerrado el interruptor sobre una falla."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M3-L04
+    enunciado: "Un conductor de cobre 12 AWG tiene en la Tabla 310.16 más ampacidad que el tope que le fija la Sección 240.4(D). ¿Qué valor manda al elegir su interruptor?"
+    opciones:
+      - { texto: "El tope de 240.4(D), aunque la tabla dé más.", correcta: true, retro: "Correcto: 240.4(D) dice que la protección «no excederá» ese valor, salvo los casos de 240.4(E) a (G), como los motores." }
+      - { texto: "La ampacidad de la columna de 90 °C, porque el THHN es de 90 °C.", retro: "La columna de 90 °C solo sirve para aplicar factores de corrección; los terminales y 240.4(D) limitan después." }
+      - { texto: "El valor normalizado inmediato superior a la ampacidad, por 240.4(B).", retro: "240.4(B) no pasa por encima de 240.4(D): en 14, 12 y 10 AWG el tope de 240.4(D) se respeta." }
+      - { texto: "Cualquier valor que no dispare con la carga.", retro: "El interruptor protege primero el conductor: que no dispare con la carga no basta." }
+    explicacion: "En M3-L04 viste que la ampacidad sale de la Tabla 310.16, corregida y limitada por la temperatura de los terminales. Para 14, 12 y 10 AWG, el CEN, Sección 240.4(D) fija además un tope a la protección que se aplica aunque la ampacidad sea mayor."
+    dificultad: 2
+
+  - id: p08
+    tipo: numerica
+    repasoDe: M1-L02
+    enunciado: "Una sobrecarga hace que la corriente por un conductor pase a 1,5 veces su valor normal. ¿Cuántas veces aumenta el calor que se produce en el conductor?"
+    respuesta: { valor: 2.25, unidad: "veces", tolerancia: { abs: 0.02 }, decimales: 2 }
+    verificar: { expr: "1.5^2" }
+    erroresComunes:
+      - { valor: 1.5, tolerancia: { abs: 0.02 }, retro: "La potencia en el conductor no es proporcional a la corriente sino a su cuadrado: P = I² · R." }
+      - { valor: 3, tolerancia: { abs: 0.02 }, retro: "Multiplicaste por 2 en vez de elevar al cuadrado: 1,5² = 2,25." }
+    explicacion: "P = I² · R, con R constante: (1,5)² = 2,25. Por eso una sobrecarga moderada calienta mucho el aislamiento, y por eso el bimetal, que también se calienta con I², dispara antes cuanto mayor es la corriente."
+    dificultad: 1

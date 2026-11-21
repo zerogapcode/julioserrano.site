@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" font-family="JetBrains Mono, monospace">
+<title>Megóhmetro conectado entre el devanado del motor y la carcasa: L a los bornes U1, V1 y W1 unidos, E al borne de tierra de la carcasa</title>
+<!-- megóhmetro -->
+<rect x="16" y="36" width="150" height="168" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="91" y="56" font-size="13" text-anchor="middle" fill="var(--fg)">MEGÓHMETRO</text>
+<rect x="28" y="66" width="108" height="60" fill="none" stroke="var(--line-2)" stroke-width="2"/>
+<text x="82" y="94" font-size="18" text-anchor="middle" fill="var(--accent)">120 MΩ</text>
+<text x="82" y="115" font-size="12" text-anchor="middle" fill="var(--muted)">500 V c.c.</text>
+<rect x="40" y="146" width="84" height="30" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="82" y="166" font-size="12" text-anchor="middle" fill="var(--fg)">PRUEBA</text>
+<g font-size="14" fill="var(--fg)" text-anchor="end">
+<text x="154" y="85">L</text>
+<text x="154" y="130">G</text>
+<text x="154" y="175">E</text>
+</g>
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<circle cx="166" cy="80" r="6"/>
+<circle cx="166" cy="125" r="6"/>
+<circle cx="166" cy="170" r="6"/>
+</g>
+<text x="180" y="129" font-size="12" fill="var(--muted)">sin usar</text>
+<!-- cables de alimentación sueltos -->
+<text x="340" y="16" font-size="12" text-anchor="middle" fill="var(--muted)">cables de alimentación sueltos</text>
+<g stroke="var(--off)" stroke-width="2" fill="none">
+<line x1="315" y1="24" x2="315" y2="44"/>
+<line x1="350" y1="24" x2="350" y2="44"/>
+<line x1="385" y1="24" x2="385" y2="44"/>
+<circle cx="315" cy="48" r="4"/>
+<circle cx="350" cy="48" r="4"/>
+<circle cx="385" cy="48" r="4"/>
+</g>
+<!-- caja de bornes -->
+<rect x="290" y="60" width="120" height="60" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<line x1="315" y1="80" x2="385" y2="80" stroke="var(--accent)" stroke-width="3"/>
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<circle cx="315" cy="80" r="5"/>
+<circle cx="350" cy="80" r="5"/>
+<circle cx="385" cy="80" r="5"/>
+</g>
+<g font-size="12" fill="var(--fg)" text-anchor="middle">
+<text x="315" y="104">U1</text>
+<text x="350" y="104">V1</text>
+<text x="385" y="104">W1</text>
+</g>
+<!-- carcasa -->
+<rect x="250" y="120" width="190" height="122" rx="10" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<rect x="440" y="172" width="16" height="16" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<rect x="266" y="242" width="30" height="10" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<rect x="394" y="242" width="30" height="10" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<!-- devanado -->
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<polyline points="315,85 315,92"/>
+<polyline points="385,85 385,92"/>
+<polyline points="290,140 315,140"/>
+<polyline points="385,140 410,140"/>
+<path d="M290,140 V172 a10,10 0 0 1 20,0 a10,10 0 0 1 20,0 a10,10 0 0 1 20,0 a10,10 0 0 1 20,0 a10,10 0 0 1 20,0 a10,10 0 0 1 20,0 V140"/>
+</g>
+<line x1="315" y1="120" x2="315" y2="140" stroke="var(--fg)" stroke-width="2"/>
+<line x1="385" y1="120" x2="385" y2="140" stroke="var(--fg)" stroke-width="2"/>
+<rect x="280" y="150" width="140" height="34" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="350" y="146" font-size="12" text-anchor="middle" fill="var(--muted)">devanado</text>
+<text x="300" y="202" font-size="12" fill="var(--muted)">aislamiento</text>
+<line x1="400" y1="186" x2="400" y2="228" stroke="var(--fault)" stroke-width="2"/>
+<polygon points="400,238 394,226 406,226" fill="var(--fault)"/>
+<text x="394" y="222" font-size="12" text-anchor="end" fill="var(--fault)">I fuga</text>
+<text x="262" y="234" font-size="12" fill="var(--fg-2)">carcasa</text>
+<!-- borne de tierra de la carcasa -->
+<circle cx="250" cy="200" r="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<g stroke="var(--fg-2)" stroke-width="2">
+<line x1="228" y1="214" x2="228" y2="224"/>
+<line x1="218" y1="224" x2="238" y2="224"/>
+<line x1="222" y1="229" x2="234" y2="229"/>
+<line x1="226" y1="234" x2="230" y2="234"/>
+</g>
+<!-- puntas -->
+<polyline points="172,80 230,80 230,80 309,80" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<polyline points="172,170 210,170 210,200 244,200" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<line x1="228" y1="200" x2="228" y2="214" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="200" y="72" font-size="12" text-anchor="middle" fill="var(--accent)">punta L</text>
+<text x="196" y="192" font-size="12" text-anchor="middle" fill="var(--fg-2)">punta E</text>
+<line x1="20" y1="262" x2="440" y2="262" stroke="var(--line-2)" stroke-width="1"/>
+<text x="230" y="288" font-size="13" text-anchor="middle" fill="var(--fg)">L a los bornes unidos · E a la carcasa</text>
+</svg>

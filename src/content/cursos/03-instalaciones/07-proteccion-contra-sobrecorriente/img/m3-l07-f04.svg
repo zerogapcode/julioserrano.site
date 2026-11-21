@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 346" role="img" font-family="JetBrains Mono, monospace" font-size="12">
+<title>Selectividad entre el interruptor -Q1 de 100 A del tablero principal y el -Q2 de 20 A del subtablero</title>
+<!-- unifilar -->
+<g stroke="var(--fg)" stroke-width="5" stroke-linecap="square">
+<path d="M14 40 H120"/>
+<path d="M14 160 H120"/>
+</g>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2">
+<path d="M60 40 V62 M60 90 V160 M60 160 V182 M60 210 V250"/>
+</g>
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<path d="M60 62 A14 14 0 0 1 60 90"/>
+<path d="M60 182 A14 14 0 0 1 60 210"/>
+</g>
+<g fill="var(--fg)"><circle cx="60" cy="62" r="2.5"/><circle cx="60" cy="90" r="2.5"/><circle cx="60" cy="182" r="2.5"/><circle cx="60" cy="210" r="2.5"/></g>
+<path d="M50 246 L70 266 M70 246 L50 266" stroke="var(--fault)" stroke-width="3"/>
+<g fill="var(--fg)">
+<text x="14" y="30">TP</text>
+<text x="80" y="72">-Q1</text><text x="80" y="88">100 A</text>
+<text x="14" y="150">ST-1</text>
+<text x="80" y="192">-Q2</text><text x="80" y="208">20 A</text>
+<text x="80" y="261">falla</text>
+</g>
+<g fill="var(--muted)">
+<text x="14" y="118">aguas</text><text x="14" y="132">arriba</text>
+<text x="14" y="288">aguas abajo</text>
+</g>
+<!-- grafico -->
+<g stroke="var(--line-2)" stroke-width="1">
+<path d="M302.0 290 V50.0"/><path d="M382.0 290 V50.0"/><path d="M462.0 290 V50.0"/>
+<path d="M222 242.0 H462.0"/><path d="M222 194.0 H462.0"/><path d="M222 146.0 H462.0"/><path d="M222 98.0 H462.0"/><path d="M222 50.0 H462.0"/>
+</g>
+<path d="M222 42.0 V290 H462.0" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<g fill="var(--muted)">
+<text x="222.0" y="306" text-anchor="middle">10</text><text x="302.0" y="306" text-anchor="middle">100</text><text x="382.0" y="306" text-anchor="middle">1000</text><text x="462.0" y="306" text-anchor="end">10 000</text>
+<text x="216" y="294.0" text-anchor="end">0,01</text><text x="216" y="246.0" text-anchor="end">0,1</text><text x="216" y="198.0" text-anchor="end">1</text><text x="216" y="150.0" text-anchor="end">10</text><text x="216" y="102.0" text-anchor="end">100</text><text x="216" y="54.0" text-anchor="end">1000</text>
+</g>
+<text x="462.0" y="324" fill="var(--fg-2)" text-anchor="end">I (A)</text>
+<text x="216" y="36.0" fill="var(--fg-2)" text-anchor="end">t (s)</text>
+<!-- fallas -->
+<g stroke="var(--fault)" stroke-width="1.5" stroke-dasharray="4 4">
+<path d="M357.9 290 V50.0"/>
+<path d="M420.2 290 V50.0"/>
+</g>
+<g fill="var(--fg)" text-anchor="middle">
+<text x="357.9" y="32.0">A: 500 A</text>
+<text x="416.2" y="46.0">B: 3 kA</text>
+</g>
+<!-- curvas -->
+<path d="M257.8 50.0 L259.1 60.3 L260.5 68.8 L261.9 76.2 L263.2 82.7 L264.6 88.5 L265.9 93.8 L267.3 98.6 L268.7 103.2 L270.0 107.4 L271.4 111.4 L272.8 115.2 L274.1 118.8 L275.5 122.2 L276.8 125.5 L278.2 128.7 L279.6 131.8 L280.9 134.8 L282.3 137.6 L283.7 140.4 L285.0 143.1 L286.4 145.8 L287.8 148.4 L289.1 150.9 L290.5 153.4 L291.8 155.8 L293.2 158.2 L294.6 160.6 L295.9 162.9 L297.3 165.2 L298.7 167.4 L300.0 169.6 L301.4 171.8 L302.7 173.9 L304.1 176.1 L305.5 178.2 L306.8 180.2 L308.2 182.3 L309.6 184.3 L310.9 186.3 L312.3 188.3 L313.6 190.3 L315.0 192.3 L316.4 194.2 L317.7 196.2 L319.1 198.1 L320.5 200.0 L321.8 201.9 L323.2 203.8 L324.5 205.7 L325.9 207.5 L326.1 207.8 L326.1 290.0 L462.0 290.0" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+<path d="M313.7 50.0 L315.1 60.3 L316.4 68.8 L317.8 76.2 L319.1 82.7 L320.5 88.5 L321.9 93.8 L323.2 98.6 L324.6 103.2 L326.0 107.4 L327.3 111.4 L328.7 115.2 L330.0 118.8 L331.4 122.2 L332.8 125.5 L334.1 128.7 L335.5 131.8 L336.9 134.8 L338.2 137.6 L339.6 140.4 L340.9 143.1 L342.3 145.8 L343.7 148.4 L345.0 150.9 L346.4 153.4 L347.8 155.8 L349.1 158.2 L350.5 160.6 L351.8 162.9 L353.2 165.2 L354.6 167.4 L355.9 169.6 L357.3 171.8 L358.7 173.9 L360.0 176.1 L361.4 178.2 L362.7 180.2 L364.1 182.3 L365.5 184.3 L366.8 186.3 L368.2 188.3 L369.6 190.3 L370.9 192.3 L372.3 194.2 L373.6 196.2 L375.0 198.1 L376.4 200.0 L377.7 201.9 L379.1 203.8 L380.5 205.7 L381.8 207.5 L382.0 207.8 L382.0 275.6 L462.0 275.6" fill="none" stroke="var(--fg)" stroke-width="2.5" stroke-dasharray="8 4"/>
+<g fill="var(--fg)">
+<text x="258.2" y="75.1">-Q2</text>
+<text x="320.3" y="75.1">-Q1</text>
+</g>
+<g fill="var(--fg-2)">
+<text x="14" y="320">A: solo abre -Q2 (hay selectividad)</text>
+<text x="14" y="336">B: pueden abrir ambos</text>
+</g>
+</svg>

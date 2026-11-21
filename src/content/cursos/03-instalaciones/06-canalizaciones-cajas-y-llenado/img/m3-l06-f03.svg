@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 310" role="img" font-family="JetBrains Mono, monospace">
+<title>Porcentaje de llenado: conductores dentro de una EMT de 1 pulg</title>
+<desc>Corte a escala de una EMT de 1 pulg con cuatro conductores THHN de 6 AWG y uno de 10 AWG apoyados en el fondo. A tubo es el área interna del tubo; A c es la suma de las áreas de los conductores con su aislamiento. El porcentaje de llenado es A c entre A tubo por 100 y se compara con el límite de la Tabla 1.</desc>
+<circle cx="118" cy="150" r="97.1" fill="none" stroke="var(--fg-2)" stroke-width="8"/>
+<circle cx="118" cy="150" r="93.1" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="118.0" cy="220.5" r="21.6" fill="var(--off)" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="118.0" cy="220.5" r="16.3" fill="var(--accent)"/>
+<circle cx="72.8" cy="204.2" r="21.6" fill="var(--off)" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="72.8" cy="204.2" r="16.3" fill="var(--accent)"/>
+<circle cx="163.2" cy="204.2" r="21.6" fill="var(--off)" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="163.2" cy="204.2" r="16.3" fill="var(--accent)"/>
+<circle cx="108.4" cy="176.4" r="21.6" fill="var(--off)" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="108.4" cy="176.4" r="16.3" fill="var(--accent)"/>
+<circle cx="145.3" cy="171.6" r="13.6" fill="var(--off)" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="145.3" cy="171.6" r="10.3" fill="var(--accent)"/>
+<text x="250" y="40" font-size="12" fill="var(--fg)" font-weight="700">EMT de 1 pulg, a escala</text>
+<text x="250" y="66" font-size="12" fill="var(--muted)">A tubo: área interna</text>
+<text x="250" y="82" font-size="12" fill="var(--muted)">del tubo (Tabla 4)</text>
+<text x="250" y="112" font-size="12" fill="var(--accent)">A c: suma de áreas</text>
+<text x="250" y="128" font-size="12" fill="var(--accent)">con aislamiento (Tabla 5)</text>
+<text x="250" y="150" font-size="12" fill="var(--fg)">4 × 6 AWG THHN</text>
+<text x="250" y="166" font-size="12" fill="var(--fg)">1 × 10 AWG THHN (tierra)</text>
+<text x="250" y="214" font-size="12" fill="var(--fg)" font-weight="700">% llenado =</text>
+<text x="250" y="232" font-size="12" fill="var(--fg)" font-weight="700">A c / A tubo × 100</text>
+<text x="250" y="258" font-size="12" fill="var(--fg-2)">se compara con el</text>
+<text x="250" y="274" font-size="12" fill="var(--fg-2)">límite de la Tabla 1</text>
+<line x1="185.0" y1="85.8" x2="244" y2="70" stroke="var(--muted)" stroke-width="1"/>
+<line x1="159.9" y1="171.6" x2="244" y2="162" stroke="var(--fg-2)" stroke-width="1"/>
+<line x1="179.0" y1="188.3" x2="244" y2="146" stroke="var(--fg-2)" stroke-width="1"/>
+</svg>

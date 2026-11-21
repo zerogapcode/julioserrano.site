@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" font-family="JetBrains Mono, monospace">
+<title>Fasor giratorio y onda senoidal: la proyección vertical del fasor da el valor instantáneo v = Vp·sen θ</title>
+<g stroke="var(--line-2)" stroke-width="1">
+<line x1="252" y1="84" x2="252" y2="208"/>
+<line x1="318" y1="84" x2="318" y2="208"/>
+<line x1="384" y1="84" x2="384" y2="208"/>
+<line x1="450" y1="84" x2="450" y2="208"/>
+<line x1="186" y1="84" x2="450" y2="84"/>
+<line x1="186" y1="208" x2="450" y2="208"/>
+</g>
+<circle cx="92" cy="146" r="62" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="20" y1="146" x2="164" y2="146" stroke="var(--muted)" stroke-width="1"/>
+<line x1="186" y1="76" x2="186" y2="216" stroke="var(--fg-2)" stroke-width="1.5"/>
+<line x1="186" y1="146" x2="462" y2="146" stroke="var(--fg-2)" stroke-width="1.5"/>
+<path d="M470 146 L461 150 L461 142 Z" fill="var(--fg-2)"/>
+<path d="M186 146 L188.2 142.8 L190.4 139.5 L192.6 136.3 L194.8 133.1 L197 130 L199.2 126.8 L201.4 123.8 L203.6 120.8 L205.8 117.9 L208 115 L210.2 112.2 L212.4 109.6 L214.6 107 L216.8 104.5 L219 102.2 L221.2 99.9 L223.4 97.8 L225.6 95.8 L227.8 94 L230 92.3 L232.2 90.8 L234.4 89.4 L236.6 88.1 L238.8 87 L241 86.1 L243.2 85.4 L245.4 84.8 L247.6 84.3 L249.8 84.1 L252 84 L254.2 84.1 L256.4 84.3 L258.6 84.8 L260.8 85.4 L263 86.1 L265.2 87 L267.4 88.1 L269.6 89.4 L271.8 90.8 L274 92.3 L276.2 94 L278.4 95.8 L280.6 97.8 L282.8 99.9 L285 102.2 L287.2 104.5 L289.4 107 L291.6 109.6 L293.8 112.2 L296 115 L298.2 117.9 L300.4 120.8 L302.6 123.8 L304.8 126.8 L307 130 L309.2 133.1 L311.4 136.3 L313.6 139.5 L315.8 142.8 L318 146 L320.2 149.2 L322.4 152.5 L324.6 155.7 L326.8 158.9 L329 162 L331.2 165.2 L333.4 168.2 L335.6 171.2 L337.8 174.1 L340 177 L342.2 179.8 L344.4 182.4 L346.6 185 L348.8 187.5 L351 189.8 L353.2 192.1 L355.4 194.2 L357.6 196.2 L359.8 198 L362 199.7 L364.2 201.2 L366.4 202.6 L368.6 203.9 L370.8 205 L373 205.9 L375.2 206.6 L377.4 207.2 L379.6 207.7 L381.8 207.9 L384 208 L386.2 207.9 L388.4 207.7 L390.6 207.2 L392.8 206.6 L395 205.9 L397.2 205 L399.4 203.9 L401.6 202.6 L403.8 201.2 L406 199.7 L408.2 198 L410.4 196.2 L412.6 194.2 L414.8 192.1 L417 189.8 L419.2 187.5 L421.4 185 L423.6 182.4 L425.8 179.8 L428 177 L430.2 174.1 L432.4 171.2 L434.6 168.2 L436.8 165.2 L439 162 L441.2 158.9 L443.4 155.7 L445.6 152.5 L447.8 149.2 L450 146" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M114 146 L113.9 144.1 L113.7 142.2 L113.3 140.3 L112.7 138.5 L111.9 136.7 L111.1 135 L110 133.4 L108.9 131.9 L107.6 130.4 L106.1 129.1 L104.6 128 L103 126.9" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="121.7" y="135.5" font-size="13" fill="var(--fg)">θ</text>
+<path d="M20.9 166.4 L22 170.1 L23.4 173.7 L24.9 177.3 L26.7 180.7 L28.6 184.1 L30.7 187.4 L32.9 190.5 L35.3 193.6 L37.9 196.5 L40.6 199.2 L43.5 201.8 L46.4 204.3 L49.6 206.6 L52.8 208.8 L56.1 210.7 L59.6 212.5" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<path d="M65 215 L55.2 214.9 L58.4 207.6 Z" fill="var(--fg-2)"/>
+<text x="26" y="238" font-size="12" fill="var(--muted)" text-anchor="middle">giro</text>
+<line x1="92" y1="146" x2="119" y2="99.2" stroke="var(--accent)" stroke-width="2.5"/>
+<path d="M123 92.3 L121.9 103.2 L114.1 98.7 Z" fill="var(--accent)"/>
+<circle cx="92" cy="146" r="3" fill="var(--fg)"/>
+<text x="78" y="60" font-size="12" fill="var(--accent)" text-anchor="middle">fasor (largo Vp)</text>
+<line x1="123" y1="92.3" x2="230" y2="92.3" stroke="var(--fg-2)" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="230" y1="92.3" x2="230" y2="146" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="230" cy="92.3" r="3.5" fill="var(--fg)"/>
+<text x="224" y="139.2" font-size="13" fill="var(--fg)" text-anchor="end">v</text>
+<text x="252" y="76" font-size="12" fill="var(--fg-2)" text-anchor="middle">+Vp</text>
+<text x="384" y="226" font-size="12" fill="var(--fg-2)" text-anchor="middle">−Vp</text>
+<text x="252" y="164" font-size="12" fill="var(--muted)" text-anchor="middle">semiciclo +</text>
+<text x="384" y="136" font-size="12" fill="var(--muted)" text-anchor="middle">semiciclo −</text>
+<g font-size="12" fill="var(--muted)" text-anchor="middle">
+<text x="186" y="244">0°</text>
+<text x="252" y="244">90°</text>
+<text x="318" y="244">180°</text>
+<text x="384" y="244">270°</text>
+<text x="450" y="244">360°</text>
+</g>
+<text x="474" y="288" font-size="12" fill="var(--muted)" text-anchor="end">θ (grados eléctricos)</text>
+<text x="186" y="24" font-size="13" fill="var(--fg)">v = Vp · sen θ</text>
+</svg>

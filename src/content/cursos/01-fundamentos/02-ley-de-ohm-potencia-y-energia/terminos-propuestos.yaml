@@ -1,0 +1,27 @@
+# Términos que usa M1-L02 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: vatio
+    termino: "vatio"
+    ingles: "watt"
+    categoria: fundamentos
+    definicion: "Unidad de potencia del Sistema Internacional, de símbolo W: la potencia que convierte 1 julio de energía en 1 segundo. En una carga resistiva, 1 W = 1 V · 1 A."
+    sinonimos: ["vatios"]
+    relacionados: [potencia, potencia-activa, kilovatio-hora]
+    leccion: M1-L02
+  - slug: carga-resistiva
+    termino: "carga resistiva"
+    ingles: "resistive load"
+    categoria: fundamentos
+    definicion: "Carga que se comporta como una resistencia pura, como un calentador, un horno o una lámpara incandescente: su corriente está en fase con la tensión y su factor de potencia es 1."
+    sinonimos: ["cargas resistivas"]
+    relacionados: [carga-inductiva, carga-capacitiva, factor-de-potencia, efecto-joule]
+    leccion: M1-L02
+  - slug: valor-nominal
+    termino: "valor nominal"
+    ingles: "rated value"
+    categoria: fundamentos
+    definicion: "Valor de tensión, corriente, potencia o frecuencia para el que el fabricante diseña un equipo y con el que garantiza su funcionamiento; aparece en la placa de datos."
+    sinonimos: ["valores nominales", "valor asignado", "valores asignados"]
+    relacionados: [placa-de-datos, corriente-de-placa]
+    leccion: M1-L02

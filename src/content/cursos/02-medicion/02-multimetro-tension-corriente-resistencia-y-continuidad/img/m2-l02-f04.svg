@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 306" role="img" font-family="JetBrains Mono, monospace">
+<title>Tensión fantasma: un conductor sin conexión, junto a L1 dentro de la misma tubería, marca 48 V con un multímetro de 10 MΩ y 0 V en modo LoZ</title>
+<rect x="70" y="52" width="330" height="94" rx="10" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+<text x="396" y="44" font-size="12" fill="var(--muted)" text-anchor="end">tubería</text>
+<line x1="34" y1="78" x2="440" y2="78" stroke="var(--accent)" stroke-width="2"/>
+<g stroke="var(--off)" stroke-width="2" fill="none">
+<polyline points="370.5,118 50,118 50,176"/>
+<circle cx="374" cy="118" r="3.5"/>
+</g>
+<circle cx="50" cy="178" r="4" fill="var(--off)"/>
+<g stroke="var(--muted)" stroke-width="1.5" fill="none">
+<line x1="130" y1="78" x2="130" y2="94" stroke-dasharray="3 2"/>
+<line x1="120" y1="94" x2="140" y2="94"/>
+<line x1="120" y1="102" x2="140" y2="102"/>
+<line x1="130" y1="102" x2="130" y2="118" stroke-dasharray="3 2"/>
+<line x1="196" y1="78" x2="196" y2="94" stroke-dasharray="3 2"/>
+<line x1="186" y1="94" x2="206" y2="94"/>
+<line x1="186" y1="102" x2="206" y2="102"/>
+<line x1="196" y1="102" x2="196" y2="118" stroke-dasharray="3 2"/>
+</g>
+<g font-size="12" fill="var(--muted)">
+<text x="218" y="96">acoplamiento</text>
+<text x="218" y="110">capacitivo</text>
+<text x="374" y="106" text-anchor="middle">abierto</text>
+</g>
+<g font-size="14" font-weight="600" fill="var(--fg)">
+<text x="8" y="83">L1</text>
+<text x="12" y="295">N</text>
+</g>
+<text x="84" y="70" font-size="12" fill="var(--accent)">L1 · 120 V</text>
+<text x="84" y="138" font-size="12" fill="var(--fg-2)">conductor sin conexión (flotante)</text>
+<line x1="30" y1="290" x2="440" y2="290" stroke="var(--fg-2)" stroke-width="2"/>
+<g stroke="var(--accent)" stroke-width="2" fill="none">
+<polyline points="50,182 50,214 110,214"/>
+<polyline points="150,214 180,214 180,290"/>
+<circle cx="130" cy="214" r="20"/>
+</g>
+<circle cx="180" cy="290" r="4" fill="var(--accent)"/>
+<text x="130" y="220" font-size="16" font-weight="600" fill="var(--accent)" text-anchor="middle">V</text>
+<rect x="226" y="176" width="226" height="94" rx="8" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<g font-size="12">
+<text x="238" y="198" fill="var(--fg)">Multímetro normal (10 MΩ)</text>
+<text x="238" y="216" fill="var(--fault)">→ 48 V: tensión fantasma</text>
+<text x="238" y="240" fill="var(--fg)">Modo LoZ (pocos kΩ)</text>
+<text x="238" y="258" fill="var(--ok)">→ ≈ 0 V: no hay tensión real</text>
+</g>
+</svg>

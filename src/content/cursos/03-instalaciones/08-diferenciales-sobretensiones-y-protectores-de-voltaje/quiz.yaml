@@ -1,0 +1,94 @@
+# Autoevaluación de M3-L08 · Diferenciales, sobretensiones y protectores de voltaje
+# 8 preguntas; p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "¿Qué compara el núcleo toroidal de un GFCI o de un interruptor diferencial?"
+    opciones:
+      - { texto: "La corriente que sale por la fase con la que regresa por el neutro.", correcta: true, retro: "Correcto: los dos conductores activos atraviesan juntos el toroide. Si la corriente de ida y la de vuelta son iguales, sus campos se anulan; si no, la diferencia es la corriente residual." }
+      - { texto: "La corriente del circuito con la corriente nominal del interruptor.", retro: "Eso lo hacen los disparos térmico y magnético del interruptor automático, que reaccionan a amperios. El diferencial no mira cuánta corriente toma la carga, sino si toda regresa." }
+      - { texto: "La tensión entre fase y neutro con la tensión nominal.", retro: "Eso lo hace el protector de tensión. El diferencial no vigila la tensión: vigila la diferencia entre las corrientes de ida y de vuelta." }
+      - { texto: "La corriente del conductor de puesta a tierra de equipos con cero.", retro: "El conductor de puesta a tierra de equipos no pasa por el toroide. El diferencial detecta la corriente que falta en el neutro, sea cual sea el camino por el que se escapó: el conductor de tierra, el agua o una persona." }
+    explicacion: "El diferencial aplica la ley de corrientes de Kirchhoff: en un circuito sano, lo que sale por la fase regresa por el neutro. Si hay una falla a tierra, parte de la corriente vuelve por otro camino, y la diferencia (la corriente residual) produce un flujo neto en el toroide que hace disparar el dispositivo."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "La carcasa de una bomba de 120 V queda con tensión por un aislamiento dañado. Una persona descalza la toca; la resistencia total del trayecto cuerpo–piso es de 2400 Ω. ¿Qué corriente circula por la persona, en mA?"
+    respuesta: { valor: 50, unidad: "mA", tolerancia: { rel: 0.02 }, decimales: 0 }
+    verificar: { expr: "120/2400*1000" }
+    erroresComunes:
+      - { valor: 0.05, tolerancia: { abs: 0.001 }, retro: "Ese es el valor en amperios. La pregunta pide miliamperios: 0,05 A = 50 mA." }
+      - { valor: 20, tolerancia: { abs: 0.5 }, retro: "Dividiste la resistencia entre la tensión. Por la ley de Ohm, I = V/R = 120 V / 2400 Ω." }
+    explicacion: "I = V/R = 120 V / 2400 Ω = 0,05 A = 50 mA. Es más de 8 veces el umbral superior de un GFCI Clase A (6 mA) y supera los 30 mA de un diferencial IEC, así que los dos disparan. Un interruptor automático de 20 A no se entera de esos 50 mA."
+    dificultad: 1
+
+  - id: p03
+    tipo: verdadero-falso
+    enunciado: "Un GFCI protege a una persona aislada del piso que toca a la vez la fase y el neutro, aguas abajo del dispositivo."
+    respuesta: false
+    retroVerdadero: "Es falso: la corriente entra por la fase, pasa por la persona y vuelve por el neutro; las dos atraviesan el toroide y no hay corriente residual. El GFCI no distingue a esa persona de una carga."
+    retroFalso: "Correcto: sin camino a tierra no hay corriente residual. Para el GFCI, la persona entre fase y neutro es una carga más."
+    explicacion: "El diferencial solo detecta la corriente que se escapa por un camino distinto de los conductores activos. Un contacto entre fase y neutro, sin camino a tierra, no produce corriente residual. Por eso el GFCI es una protección adicional y nunca sustituye al trabajo sin tensión."
+    dificultad: 2
+
+  - id: p04
+    tipo: opcion-multiple
+    enunciado: "En una vivienda, ¿cuáles de estos tomacorrientes de 125 V, 15 o 20 A, deben tener protección GFCI según el CEN, Sección 210.8(A)? Marca todos los correctos."
+    opciones:
+      - { texto: "El del baño.", correcta: true, retro: "Sí: los baños están en la lista de 210.8(A)." }
+      - { texto: "El del garaje.", correcta: true, retro: "Sí: los garajes están en la lista de 210.8(A)." }
+      - { texto: "El del patio exterior.", correcta: true, retro: "Sí: los tomacorrientes exteriores están en la lista de 210.8(A)." }
+      - { texto: "Los que sirven la encimera de la cocina.", correcta: true, retro: "Sí: los que sirven las encimeras de la cocina requieren GFCI." }
+      - { texto: "El de un dormitorio.", retro: "No por 210.8: en los dormitorios lo que el CEN pide es el AFCI (Sección 210.12), que previene incendios por arcos." }
+    explicacion: "La Sección 210.8(A) lista lugares húmedos o con contacto probable con tierra: baños, garajes, exteriores, sótanos sin acabar, espacios de acceso, encimeras de cocina y tomacorrientes cercanos a fregaderos de lavadero o de bar. Esta lista está en revisión técnica contra el texto del CEN 2009."
+    dificultad: 2
+
+  - id: p05
+    tipo: ordenar
+    enunciado: "Ordena lo que hace el protector de tensión de una nevera durante un bajón, desde que cae la tensión hasta que el compresor vuelve a trabajar."
+    elementos:
+      - "La tensión de red baja de V mín por un bajón."
+      - "El protector abre su relé y desconecta la nevera."
+      - "La tensión regresa a la banda entre V mín y V máx."
+      - "El protector cuenta el retardo de reconexión (unos 3 min, según el fabricante)."
+      - "El protector cierra su relé y el compresor arranca con las presiones igualadas."
+    explicacion: "El protector desconecta en cuanto la tensión sale de la banda. Cuando vuelve, no reconecta de inmediato: espera el retardo de reconexión, que da tiempo a que se igualen las presiones del refrigerante. Así el compresor no arranca con el rotor bloqueado contra la presión alta."
+    dificultad: 1
+
+  - id: p06
+    tipo: opcion-unica
+    enunciado: "En una instalación con DPS en cascada, ¿dónde va el DPS Tipo 2?"
+    opciones:
+      - { texto: "En el lado de carga del interruptor principal y en los subtableros.", correcta: true, retro: "Correcto: el Tipo 2 recorta lo que dejó pasar el Tipo 1 de la acometida y protege los circuitos de cada tablero." }
+      - { texto: "En la acometida, antes del interruptor principal.", retro: "Antes del principal solo se permite el Tipo 1, preparado para soportar parte de la corriente de un rayo. El Tipo 2 va después del principal." }
+      - { texto: "En serie con cada computadora, dentro de su cordón.", retro: "Ningún DPS va en serie: se conecta en paralelo, entre los conductores activos y tierra. Junto al equipo va el Tipo 3." }
+      - { texto: "En la punta captadora del techo.", retro: "El captador es parte del sistema de protección contra rayos, que protege la estructura. Los DPS van en los tableros y junto a los equipos." }
+    explicacion: "La cascada empieza con el Tipo 1 en la acometida, sigue con el Tipo 2 en el lado de carga del principal y en los subtableros, y termina con el Tipo 3 junto al equipo, al menos a 10 m de conductor del tablero. Cada etapa deja pasar menos sobretensión que la anterior."
+    dificultad: 2
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M3-L07
+    enunciado: "En un interruptor automático termomagnético, ¿qué elemento actúa ante un cortocircuito franco?"
+    opciones:
+      - { texto: "El disparo magnético, que abre en forma instantánea.", correcta: true, retro: "Correcto: la bobina del disparo magnético atrae su armadura en cuanto la corriente supera varias veces la nominal." }
+      - { texto: "El bimetal del disparo térmico, que se curva al calentarse.", retro: "El bimetal actúa ante sobrecargas, con un retardo que depende de cuánto se pase la corriente. Ante un cortocircuito, el magnético abre antes." }
+      - { texto: "El núcleo toroidal, que compara la fase con el neutro.", retro: "El toroide es del diferencial y detecta corriente residual, no sobrecorriente." }
+      - { texto: "El varistor, que conduce ante la sobretensión.", retro: "El varistor es parte del DPS: limita sobretensiones transitorias, no corta cortocircuitos." }
+    explicacion: "El interruptor termomagnético tiene dos disparos: el térmico (bimetal) para sobrecargas, con retardo, y el magnético (bobina) para cortocircuitos, instantáneo. Los dos reaccionan a amperios, y por eso no protegen a una persona por la que circulan miliamperios."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M2-L03
+    enunciado: "Abrazas con la pinza de fuga la fase y el neutro juntos del circuito de una lavadora en marcha, y marca 3 mA. ¿Qué indica esa lectura?"
+    opciones:
+      - { texto: "Que unos 3 mA regresan por otro camino, como el conductor de puesta a tierra: es la corriente de fuga.", correcta: true, retro: "Correcto: con los dos conductores activos dentro, las corrientes de la carga se anulan y la pinza muestra solo lo que no regresa por ellos." }
+      - { texto: "Que la lavadora consume 3 mA.", retro: "La corriente de la lavadora va por la fase y vuelve por el neutro: al abrazar los dos, se anula. Para leerla tendrías que abrazar solo la fase." }
+      - { texto: "Que la pinza está dañada, porque debería marcar la corriente de la lavadora.", retro: "La pinza funciona: al abrazar fase y neutro juntos, la corriente de ida y la de vuelta se anulan. Lo que queda es la fuga." }
+      - { texto: "Que por el neutro circulan 3 mA.", retro: "Por el neutro circula casi toda la corriente de la lavadora. Los 3 mA son la diferencia entre la fase y el neutro." }
+    explicacion: "Si abrazas todos los conductores activos, sus corrientes suman casi cero; lo que sobra es la corriente de fuga, la misma corriente residual que vigila un diferencial. Con 3 mA, un diferencial de 30 mA está lejos de disparar, pero un GFCI Clase A (4 a 6 mA) quedaría cerca de su umbral."
+    dificultad: 2

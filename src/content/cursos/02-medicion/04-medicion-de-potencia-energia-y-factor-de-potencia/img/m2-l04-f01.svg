@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" font-family="JetBrains Mono, monospace" font-size="13">
+<title>Vatímetro monofásico: bobina de corriente en serie con la carga y bobina de tensión en paralelo, con sus marcas de polaridad del lado de la fuente</title>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M50 126 V70 H160"/>
+<path d="M230 70 H430 V124"/>
+<path d="M50 174 V230 H430 V176"/>
+<path d="M270 70 V118"/>
+<path d="M270 174 V230"/>
+<circle cx="50" cy="150" r="24"/>
+<path d="M38 150 q6 -10 12 0 t12 0"/>
+<circle cx="430" cy="150" r="26"/>
+</g>
+<g fill="none" stroke="var(--fg)" stroke-width="2.5">
+<rect x="160" y="62" width="70" height="16"/>
+<rect x="262" y="118" width="16" height="56"/>
+</g>
+<rect x="130" y="36" width="180" height="176" rx="6" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<g fill="var(--fg)">
+<circle cx="270" cy="70" r="4"/>
+<circle cx="270" cy="230" r="4"/>
+</g>
+<text x="220" y="26" text-anchor="middle" fill="var(--fg)" font-weight="500">Vatímetro</text>
+<g fill="var(--accent)" font-size="16" font-weight="500">
+<text x="158" y="56" text-anchor="middle">±</text>
+<text x="290" y="124" text-anchor="middle">±</text>
+</g>
+<g fill="var(--fg)" text-anchor="middle">
+<text x="195" y="98">corriente</text>
+<text x="430" y="146">M</text>
+<text x="430" y="163" font-size="12">1~</text>
+</g>
+<g fill="var(--muted)" font-size="12">
+<text x="195" y="114" text-anchor="middle">(en serie)</text>
+<text x="254" y="140" text-anchor="end" fill="var(--fg)" font-size="13">tensión</text>
+<text x="254" y="156" text-anchor="end">(en paralelo)</text>
+</g>
+<g fill="var(--fg)">
+<text x="62" y="60">L</text>
+<text x="62" y="250">N</text>
+<text x="80" y="146">120 V</text>
+<text x="80" y="164">60 Hz</text>
+<text x="360" y="154" text-anchor="middle">V = 120 V</text>
+</g>
+<polygon points="356,70 342,63 342,77" fill="var(--accent)"/>
+<text x="372" y="56" text-anchor="middle" fill="var(--accent)">I = 10 A</text>
+<text x="200" y="196" text-anchor="middle" fill="var(--accent)" font-size="15" font-weight="500">P = 960 W</text>
+<text x="240" y="264" text-anchor="middle" fill="var(--fg)">S = V·I = 1200 VA · FP = 0,80</text>
+<text x="240" y="288" text-anchor="middle" fill="var(--muted)" font-size="12">± = marca de polaridad, del lado de la fuente</text>
+</svg>

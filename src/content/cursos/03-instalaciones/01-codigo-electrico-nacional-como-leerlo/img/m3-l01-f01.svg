@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 749" role="img" font-family="JetBrains Mono, monospace">
+<title>Mapa del Código Eléctrico Nacional: la Sección 90 de introducción, los capítulos 1 a 4 de reglas generales, los capítulos 5 a 7 que las complementan o modifican, el capítulo 8 de comunicaciones aparte, el capítulo 9 de tablas y los anexos informativos</title>
+<rect x="10" y="8" width="440" height="48" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="22" y="28" font-size="13" fill="var(--fg)">Sección 90 · Introducción</text>
+<text x="22" y="46" font-size="12" fill="var(--muted)">propósito, alcance y cómo se aplica el código</text>
+<text x="10" y="80" font-size="12" font-weight="700" fill="var(--accent)">Capítulos 1 a 4: aplican a toda instalación</text>
+<rect x="10" y="88" width="440" height="252" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="2"/>
+<rect x="20" y="99" width="60" height="22" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="50" y="114" font-size="12" fill="var(--fg)" text-anchor="middle">Cap. 1</text>
+<text x="92" y="115" font-size="13" fill="var(--fg)">Generalidades</text>
+<text x="92" y="133" font-size="12" fill="var(--fg-2)">100 Definiciones · 110 Requisitos</text>
+<rect x="20" y="152" width="60" height="22" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="50" y="167" font-size="12" fill="var(--fg)" text-anchor="middle">Cap. 2</text>
+<text x="92" y="168" font-size="13" fill="var(--fg)">Alambrado y protección</text>
+<text x="92" y="186" font-size="12" fill="var(--fg-2)">210 Circuitos ramales · 230 Acometidas</text>
+<text x="92" y="204" font-size="12" fill="var(--fg-2)">240 Sobrecorriente · 250 Puesta a tierra</text>
+<rect x="20" y="223" width="60" height="22" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="50" y="238" font-size="12" fill="var(--fg)" text-anchor="middle">Cap. 3</text>
+<text x="92" y="239" font-size="13" fill="var(--fg)">Métodos y materiales de alambrado</text>
+<text x="92" y="257" font-size="12" fill="var(--fg-2)">310 Conductores · 314 Cajas · 358 EMT</text>
+<rect x="20" y="276" width="60" height="22" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="50" y="291" font-size="12" fill="var(--fg)" text-anchor="middle">Cap. 4</text>
+<text x="92" y="292" font-size="13" fill="var(--fg)">Equipos de uso general</text>
+<text x="92" y="310" font-size="12" fill="var(--fg-2)">408 Tableros · 430 Motores</text>
+<text x="92" y="328" font-size="12" fill="var(--fg-2)">450 Transformadores</text>
+<text x="10" y="364" font-size="12" font-weight="700" fill="var(--accent)">Capítulos 5 a 7: complementan o modifican 1 a 4</text>
+<rect x="10" y="372" width="440" height="163" fill="var(--accent)" fill-opacity="0.06" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="8 4"/>
+<rect x="20" y="383" width="60" height="22" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="50" y="398" font-size="12" fill="var(--fg)" text-anchor="middle">Cap. 5</text>
+<text x="92" y="399" font-size="13" fill="var(--fg)">Ambientes especiales</text>
+<text x="92" y="417" font-size="12" fill="var(--fg-2)">500 Áreas clasificadas · 517 Salud</text>
+<rect x="20" y="436" width="60" height="22" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="50" y="451" font-size="12" fill="var(--fg)" text-anchor="middle">Cap. 6</text>
+<text x="92" y="452" font-size="13" fill="var(--fg)">Equipos especiales</text>
+<text x="92" y="470" font-size="12" fill="var(--fg-2)">690 Fotovoltaica · 695 Bombas contra incendio</text>
+<rect x="20" y="489" width="60" height="22" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="50" y="504" font-size="12" fill="var(--fg)" text-anchor="middle">Cap. 7</text>
+<text x="92" y="505" font-size="13" fill="var(--fg)">Condiciones especiales</text>
+<text x="92" y="523" font-size="12" fill="var(--fg-2)">700 Sistemas de emergencia</text>
+<text x="10" y="559" font-size="12" font-weight="700" fill="var(--fg-2)">Capítulo 8: aparte; solo lo que cite de 1 a 7</text>
+<rect x="10" y="567" width="440" height="57" fill="none" stroke="var(--fg-2)" stroke-width="1.5" stroke-dasharray="2 4"/>
+<rect x="20" y="578" width="60" height="22" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="50" y="593" font-size="12" fill="var(--fg)" text-anchor="middle">Cap. 8</text>
+<text x="92" y="594" font-size="13" fill="var(--fg)">Sistemas de comunicaciones</text>
+<text x="92" y="612" font-size="12" fill="var(--fg-2)">800 Circuitos de comunicaciones</text>
+<text x="10" y="648" font-size="12" font-weight="700" fill="var(--fg-2)">Capítulo 9: se usan donde una sección las cita</text>
+<rect x="10" y="656" width="440" height="57" fill="var(--muted)" fill-opacity="0.10" stroke="var(--muted)" stroke-width="1.5"/>
+<rect x="20" y="667" width="60" height="22" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="50" y="682" font-size="12" fill="var(--fg)" text-anchor="middle">Cap. 9</text>
+<text x="92" y="683" font-size="13" fill="var(--fg)">Tablas</text>
+<text x="92" y="701" font-size="12" fill="var(--fg-2)">Tabla 1 Llenado · Tabla 8 Conductores</text>
+<text x="10" y="739" font-size="12" fill="var(--muted)">Anexos: información y ejemplos; no son obligatorios.</text>
+</svg>

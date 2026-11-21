@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 470" role="img" font-family="JetBrains Mono, monospace">
+<title>Tipos de tubería: EMT, IMC, RMC, PVC y flexible</title>
+<desc>Cortes de cinco tuberías. EMT: acero de pared delgada, unión de tornillo o compresión, a la vista sin golpe severo. IMC: pared intermedia, roscada, golpes e intemperie. RMC: pared gruesa, roscada, golpe severo y enterrada. PVC: sin metal, unión con cemento, embutida, enterrada o con salitre; no conduce y lleva conductor de puesta a tierra. Flexible: fleje en espiral, unión con conector, tramo corto a motores que vibran. Espesores ilustrativos.</desc>
+<path d="M50 72a30 30 0 1 0 60 0a30 30 0 1 0 -60 0Z M52.5 72a27.5 27.5 0 1 0 55.0 0a27.5 27.5 0 1 0 -55.0 0Z" fill="var(--fg-2)" fill-rule="evenodd" stroke="var(--fg)" stroke-width="2"/>
+<text x="80" y="124" font-size="14" font-weight="700" fill="var(--accent)" text-anchor="middle">EMT</text>
+<text x="80" y="140" font-size="12" fill="var(--muted)" text-anchor="middle">Sección 358</text>
+<text x="80" y="156" font-size="12" fill="var(--fg)" text-anchor="middle">pared delgada</text>
+<text x="80" y="172" font-size="12" fill="var(--fg)" text-anchor="middle">unión: tornillo</text>
+<text x="80" y="188" font-size="12" fill="var(--fg)" text-anchor="middle">o compresión</text>
+<text x="80" y="204" font-size="12" fill="var(--fg)" text-anchor="middle">uso: a la vista,</text>
+<text x="80" y="220" font-size="12" fill="var(--fg)" text-anchor="middle">sin golpe severo</text>
+<path d="M200 72a30 30 0 1 0 60 0a30 30 0 1 0 -60 0Z M205 72a25 25 0 1 0 50 0a25 25 0 1 0 -50 0Z" fill="var(--fg-2)" fill-rule="evenodd" stroke="var(--fg)" stroke-width="2"/>
+<text x="230" y="124" font-size="14" font-weight="700" fill="var(--accent)" text-anchor="middle">IMC</text>
+<text x="230" y="140" font-size="12" fill="var(--muted)" text-anchor="middle">Sección 342</text>
+<text x="230" y="156" font-size="12" fill="var(--fg)" text-anchor="middle">pared intermedia</text>
+<text x="230" y="172" font-size="12" fill="var(--fg)" text-anchor="middle">unión: roscada</text>
+<text x="230" y="188" font-size="12" fill="var(--fg)" text-anchor="middle">uso: golpes,</text>
+<text x="230" y="204" font-size="12" fill="var(--fg)" text-anchor="middle">intemperie</text>
+<path d="M350 72a30 30 0 1 0 60 0a30 30 0 1 0 -60 0Z M358 72a22 22 0 1 0 44 0a22 22 0 1 0 -44 0Z" fill="var(--fg-2)" fill-rule="evenodd" stroke="var(--fg)" stroke-width="2"/>
+<text x="380" y="124" font-size="14" font-weight="700" fill="var(--accent)" text-anchor="middle">RMC</text>
+<text x="380" y="140" font-size="12" fill="var(--muted)" text-anchor="middle">Sección 344</text>
+<text x="380" y="156" font-size="12" fill="var(--fg)" text-anchor="middle">pared gruesa</text>
+<text x="380" y="172" font-size="12" fill="var(--fg)" text-anchor="middle">unión: roscada</text>
+<text x="380" y="188" font-size="12" fill="var(--fg)" text-anchor="middle">uso: golpe severo,</text>
+<text x="380" y="204" font-size="12" fill="var(--fg)" text-anchor="middle">enterrada</text>
+<path d="M125 284a30 30 0 1 0 60 0a30 30 0 1 0 -60 0Z M130 284a25 25 0 1 0 50 0a25 25 0 1 0 -50 0Z" fill="var(--off)" fill-rule="evenodd" stroke="var(--muted)" stroke-width="2"/>
+<text x="155" y="336" font-size="14" font-weight="700" fill="var(--accent)" text-anchor="middle">PVC</text>
+<text x="155" y="352" font-size="12" fill="var(--muted)" text-anchor="middle">Sección 352</text>
+<text x="155" y="368" font-size="12" fill="var(--fg)" text-anchor="middle">sin metal</text>
+<text x="155" y="384" font-size="12" fill="var(--fg)" text-anchor="middle">unión: cemento</text>
+<text x="155" y="400" font-size="12" fill="var(--fg)" text-anchor="middle">uso: embutida,</text>
+<text x="155" y="416" font-size="12" fill="var(--fg)" text-anchor="middle">enterrada, salitre</text>
+<text x="155" y="432" font-size="12" fill="var(--fg)" text-anchor="middle">no conduce: lleva</text>
+<text x="155" y="448" font-size="12" fill="var(--fg)" text-anchor="middle">conductor de</text>
+<text x="155" y="464" font-size="12" fill="var(--fg)" text-anchor="middle">puesta a tierra</text>
+<circle cx="305" cy="284" r="30" fill="none" stroke="var(--fg-2)" stroke-width="4" stroke-dasharray="5 3"/>
+<circle cx="305" cy="284" r="25" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="305" y="336" font-size="14" font-weight="700" fill="var(--accent)" text-anchor="middle">Flexible</text>
+<text x="305" y="352" font-size="12" fill="var(--muted)" text-anchor="middle">Secciones 348/350</text>
+<text x="305" y="368" font-size="12" fill="var(--fg)" text-anchor="middle">fleje en espiral</text>
+<text x="305" y="384" font-size="12" fill="var(--fg)" text-anchor="middle">unión: conector</text>
+<text x="305" y="400" font-size="12" fill="var(--fg)" text-anchor="middle">uso: tramo corto</text>
+<text x="305" y="416" font-size="12" fill="var(--fg)" text-anchor="middle">a motores que</text>
+<text x="305" y="432" font-size="12" fill="var(--fg)" text-anchor="middle">vibran</text>
+<line x1="10" y1="240" x2="450" y2="240" stroke="var(--line-2)" stroke-width="1"/>
+</svg>

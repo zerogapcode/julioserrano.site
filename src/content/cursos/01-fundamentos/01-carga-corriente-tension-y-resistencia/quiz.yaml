@@ -1,0 +1,94 @@
+# Autoevaluación de M1-L01 · Carga, corriente, tensión y resistencia
+# 8 preguntas. Es la primera lección del curso: no hay preguntas de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "¿Qué quiere decir que por un conductor circula una corriente de 1 A?"
+    opciones:
+      - { texto: "Que cada segundo pasa por cualquier punto del conductor una carga de 1 culombio.", correcta: true, retro: "Correcto: 1 A = 1 C/s. Con 5 A pasarían 5 culombios por segundo." }
+      - { texto: "Que el conductor contiene 1 culombio de electrones libres.", retro: "Un conductor tiene muchísimos más electrones libres. La corriente mide cuánta carga pasa por segundo, no cuánta hay." }
+      - { texto: "Que cada electrón avanza 1 metro por segundo.", retro: "Los electrones avanzan mucho más despacio, menos de 1 mm por segundo. El amperio mide carga por tiempo, no velocidad." }
+      - { texto: "Que la fuente entrega 1 julio a cada culombio.", retro: "Eso es 1 voltio: la tensión mide la energía por unidad de carga (1 V = 1 J/C)." }
+    explicacion: "La corriente es la carga que pasa por unidad de tiempo: $I = Q/t$. Un amperio es un culombio por segundo, unos $6{,}24 \\cdot 10^{18}$ electrones por segundo a través de cada punto del circuito."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Un cargador entrega una corriente constante de 2 A a una batería durante 30 minutos. ¿Cuánta carga recibe la batería, en culombios?"
+    respuesta: { valor: 3600, unidad: "C", tolerancia: { rel: 0.01 }, decimales: 0 }
+    verificar: { expr: "2*30*60" }
+    erroresComunes:
+      - { valor: 60, tolerancia: { abs: 0.5 }, retro: "Usaste el tiempo en minutos. En Q = I · t el tiempo va en segundos: 30 min = 1800 s." }
+      - { valor: 1, tolerancia: { abs: 0.01 }, retro: "Calculaste en amperios-hora: 2 A · 0,5 h = 1 A·h. La pregunta pide culombios: 1 A·h = 3600 C." }
+      - { valor: 900, tolerancia: { abs: 1 }, retro: "Dividiste el tiempo entre la corriente. La carga es corriente por tiempo: Q = I · t." }
+    explicacion: "Q = I · t = 2 A · (30 · 60 s) = 2 A · 1800 s = 3600 C. Es 1 amperio-hora (A·h), la unidad con que se indica la capacidad de las baterías: 1 A·h = 3600 C."
+    dificultad: 2
+
+  - id: p03
+    tipo: verdadero-falso
+    enunciado: "En un cable de cobre, los electrones se mueven en el mismo sentido en que se dibuja la corriente en los esquemas."
+    respuesta: false
+    retroVerdadero: "Es falso: en los esquemas se dibuja el sentido convencional, de + a − por fuera de la fuente; los electrones de un metal van al revés, de − a +."
+    retroFalso: "Correcto: el sentido convencional va de + a − por el circuito y los electrones del cobre se mueven de − a +."
+    explicacion: "El sentido convencional se fijó antes de que se conociera el electrón y se mantuvo por costumbre. Los esquemas, los libros técnicos y este curso lo usan; lo importante es no mezclar los dos sentidos en un mismo dibujo."
+    dificultad: 1
+
+  - id: p04
+    tipo: numerica
+    enunciado: "Un conductor de cobre mide 100 m y tiene una sección de 4 mm². Con ρ = 0,0172 Ω·mm²/m a 20 °C, ¿cuál es su resistencia?"
+    respuesta: { valor: 0.43, unidad: "Ω", tolerancia: { rel: 0.02 }, decimales: 2 }
+    verificar: { expr: "0.0172*100/4" }
+    erroresComunes:
+      - { valor: 6.88, tolerancia: { rel: 0.02 }, retro: "Multiplicaste por la sección. En R = ρ · L / S la sección divide: un conductor más grueso tiene menos resistencia." }
+      - { valor: 2.33, tolerancia: { rel: 0.02 }, retro: "Invertiste la fórmula y calculaste S / (ρ · L). La resistencia es ρ · L / S." }
+      - { valor: 0.86, tolerancia: { rel: 0.02 }, retro: "Duplicaste la longitud. Aquí te dan la longitud del conductor, no la distancia a un equipo con ida y vuelta." }
+    explicacion: "R = ρ · L / S = 0,0172 Ω·mm²/m · 100 m / 4 mm² = 0,43 Ω. Los metros y los mm² se cancelan y queda Ω."
+    dificultad: 2
+
+  - id: p05
+    tipo: opcion-multiple
+    enunciado: "¿Cuáles de estos materiales son aislantes? Marca todos los correctos."
+    opciones:
+      - { texto: "El PVC de la cubierta de un cable.", correcta: true, retro: "Sí: es el aislante más común en los cables de baja tensión." }
+      - { texto: "La porcelana de un aislador.", correcta: true, retro: "Sí: por eso se usa en los aisladores de las líneas aéreas." }
+      - { texto: "El aluminio.", retro: "No: es un conductor; se usa en líneas aéreas y acometidas." }
+      - { texto: "El silicio.", retro: "No: es un semiconductor; conduce más que un aislante y menos que un metal, y su conducción se puede controlar." }
+      - { texto: "El agua de un charco.", retro: "No: el agua con sales y suciedad conduce, y cuando moja un aislante le quita buena parte de su efecto." }
+    explicacion: "Los aislantes casi no tienen electrones libres: PVC, caucho, porcelana, vidrio, aire seco. Ninguno es perfecto: con tensión suficiente, humedad o suciedad, conducen."
+    dificultad: 1
+
+  - id: p06
+    tipo: relacionar
+    enunciado: "Relaciona cada magnitud con su unidad."
+    pares:
+      - { izquierda: "Carga eléctrica", derecha: "culombio (C)" }
+      - { izquierda: "Corriente", derecha: "amperio (A)" }
+      - { izquierda: "Tensión", derecha: "voltio (V)" }
+      - { izquierda: "Resistencia", derecha: "ohmio (Ω)" }
+      - { izquierda: "Resistividad", derecha: "Ω·mm²/m" }
+    explicacion: "1 A = 1 C/s y 1 V = 1 J/C. La resistividad se da en Ω·mm²/m para usar en $R = \\rho \\cdot L / S$ la longitud en metros y la sección en mm²."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-unica
+    enunciado: "Un cable de cobre tiene 0,50 Ω a 20 °C. Con la carga en marcha, el conductor llega a 75 °C. ¿Cuál es ahora su resistencia, aproximadamente?"
+    opciones:
+      - { texto: "Unos 0,61 Ω.", correcta: true, retro: "Correcto: R = 0,50 Ω · [1 + 0,00393 · (75 − 20)] = 0,50 Ω · 1,216 ≈ 0,61 Ω." }
+      - { texto: "0,50 Ω: la resistencia no depende de la temperatura.", retro: "En los metales sí depende: al calentarse, los átomos vibran más y estorban el paso de los electrones." }
+      - { texto: "Unos 0,41 Ω.", retro: "Dividiste entre el factor de temperatura. En el cobre la resistencia sube con la temperatura, no baja." }
+      - { texto: "Unos 1,88 Ω, porque 75 °C es 3,75 veces 20 °C.", retro: "La resistencia no es proporcional a la temperatura: en el cobre sube un 0,393 % por cada grado, no se multiplica por el cociente de las temperaturas." }
+    explicacion: "En el cobre, $R_T = R_{20} \\cdot [1 + \\alpha \\cdot (T - 20)]$ con α = 0,00393 por °C. De 20 °C a 75 °C la resistencia sube un 21,6 %: 0,50 Ω pasa a unos 0,61 Ω."
+    dificultad: 2
+
+  - id: p08
+    tipo: opcion-unica
+    enunciado: "Un cable sale de un interruptor cerrado y está cortado en la punta, sin nada conectado. ¿Qué es cierto?"
+    opciones:
+      - { texto: "No circula corriente, pero la punta sigue con tensión respecto del neutro y de tierra.", correcta: true, retro: "Correcto: sin circuito cerrado no hay corriente, pero la diferencia de potencial sigue ahí. Si la tocas, tu cuerpo puede cerrar el circuito." }
+      - { texto: "No hay tensión, porque no circula corriente.", retro: "Es el error más peligroso: la tensión existe aunque no haya corriente. La corriente necesita un circuito cerrado; la tensión, no." }
+      - { texto: "Por la punta se escapa corriente al aire, como el agua de un tubo roto.", retro: "Es justo un límite de la analogía del agua: el aire seco es aislante y la electricidad no se derrama." }
+      - { texto: "La tensión de la punta baja a la mitad.", retro: "Si no circula corriente, el cable no pierde tensión: la punta queda a la tensión de la fuente." }
+    explicacion: "La tensión es una diferencia de potencial: existe entre dos puntos aunque no los una ningún camino. La corriente aparece solo cuando un camino cerrado une esos puntos, y ese camino puede ser tu cuerpo."
+    dificultad: 2

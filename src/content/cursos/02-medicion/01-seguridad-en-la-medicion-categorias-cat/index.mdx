@@ -1,6 +1,243 @@
 ---
 codigo: M2-L01
-titulo: "Seguridad en la medición: categorías CAT y prueba vivo–muerto–vivo"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Medición segura: categorías CAT y vivo–muerto–vivo"
+descripcion: "Cómo elegir un instrumento con la categoría y la tensión correctas, revisarlo antes de medir y verificar la ausencia de tensión con la prueba vivo–muerto–vivo."
+nivel: basico
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Elegir la categoría de medición (CAT II, III o IV) y la tensión nominal del instrumento según el punto donde vas a medir."
+  - "Explicar cómo un transitorio puede convertir un instrumento inadecuado en un arco eléctrico."
+  - "Inspeccionar el multímetro, sus puntas y sus fusibles antes de medir."
+  - "Aplicar la prueba vivo–muerto–vivo con un probador de tensión de dos polos."
+  - "Distinguir para qué sirve y para qué no sirve un detector de tensión sin contacto."
+terminosClave:
+  - { slug: categoria-de-medicion, definicion: "Clasificación CAT II, III o IV que indica en qué zona de la instalación puede medir un instrumento sin peligro ante los transitorios." }
+  - { slug: transitorio, definicion: "Sobretensión muy breve, de microsegundos, que puede llegar a miles de voltios; la causan rayos y maniobras en la red." }
+  - { slug: prueba-vivo-muerto-vivo, definicion: "Comprobar el probador en una fuente conocida, medir el circuito que debe estar sin tensión y volver a comprobar el probador en la fuente." }
+  - { slug: probador-de-tension, definicion: "Instrumento de dos polos hecho solo para indicar si hay tensión; tiene pocas funciones para reducir los errores de uso." }
+  - { slug: detector-de-tension-sin-contacto, definicion: "Aparato que avisa de una tensión alterna cercana por su campo eléctrico, sin tocar el conductor; no sirve para confirmar que no hay tensión." }
+  - { slug: fusible-hrc, definicion: "Fusible de alta capacidad de interrupción que protege las entradas de corriente del multímetro y corta una falla sin reventar." }
+prerrequisitos: [M1-L04, M1-L09]
+repasoDe: [M1-L04, M1-L06, M1-L09]
+herramientas:
+  - { tipo: simulador, id: diagnostico, retos: [r2] }
+practicas: [P01]
+fichas: [F12]
+normas: ["IEC 61010-1", "IEC 61010-2-030", "IEC 61010-031", "IEC 61243-3", "IEC 60664-1", "NFPA 70E-2024"]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-19
 ---
+
+## ¿Por qué importa?
+
+Es una tarde de lluvia en una planta de Carabobo. Un ayudante mide en el tablero principal de 480 V con el multímetro de su casa, marcado «CAT II 300 V». Cae un rayo cerca de la línea de la planta y por las barras entra un pico de miles de voltios. Dentro del instrumento salta un arco, y el tablero lo alimenta. Esta lección te enseña a evitarlo.
+
+## Antes de empezar
+
+<Comprueba pregunta="Una vía de mando de 120 V tiene un solo contacto abierto y la bobina no recibe corriente. ¿Qué tensión hay entre los bornes del contacto abierto?">Los 120 V completos. Sin corriente, la bobina no tiene caída y toda la tensión queda en el contacto abierto (M1-L04). Que algo no funcione no quiere decir que no tenga tensión.</Comprueba>
+
+<Comprueba pregunta="En un sistema 480Y/277 V, ¿qué tensión marca un voltímetro entre dos fases y entre una fase y el neutro?">480 V entre fases y 277 V entre fase y neutro: la tensión de línea es √3 veces la de fase, 277 V × 1,732 ≈ 480 V (M1-L09).</Comprueba>
+
+## Transitorios: el peligro que la pantalla no muestra
+
+La pantalla del multímetro muestra la tensión eficaz: 480 V en un tablero de planta, por ejemplo. Pero sobre esa onda llegan a veces <Termino slug="transitorio">transitorios</Termino>: sobretensiones que duran microsegundos y alcanzan miles de voltios. La pantalla no los registra; el aislamiento interno del instrumento sí los recibe.
+
+Los producen los rayos sobre las líneas aéreas o cerca de ellas, la conexión de bancos de capacitores, la desconexión de motores y transformadores, y las transferencias entre la red y el grupo electrógeno.
+
+Si un transitorio supera el aislamiento del instrumento, salta una chispa por dentro o entre las puntas. El aire ionizado conduce y, desde ese instante, el arco lo alimenta la instalación con toda la corriente de cortocircuito disponible. Cerca del transformador pueden ser miles de amperios: un arco eléctrico a centímetros de tus manos y tu cara.
+
+El riesgo crece con el tamaño de los transitorios y con la energía disponible detrás de ellos, y las dos cosas aumentan cuanto más cerca estás de la fuente. Un instrumento seguro aguanta esos impulsos sin que salte el arco; la categoría de medición dice para qué punto de la instalación se diseñó.
+
+<Figura src="./img/m2-l01-f01.svg" alt="Onda de 480 V eficaces con picos de 679 V y un transitorio de 6000 V dibujado a la misma escala vertical: el transitorio es unas 8,8 veces mayor que el pico normal." pie="Un transitorio de ejemplo sobre la onda de 480 V. La pantalla solo muestra los 480 V eficaces; el aislamiento del instrumento recibe el pico completo." />
+
+<Comprueba pregunta="¿Por qué un multímetro inadecuado es más peligroso en el tablero principal que en un tomacorriente de oficina, si en los dos hay tensión de red?">Porque cerca de la fuente los transitorios son mayores y hay mucha más corriente de cortocircuito: si salta un arco dentro del instrumento, el tablero lo alimenta con miles de amperios. En el tomacorriente, la impedancia del circuito ramal limita esa energía.</Comprueba>
+
+## Categorías de medición: CAT II, CAT III y CAT IV
+
+<Revision id="m2-l01-r01" tipo="normativa" severidad="media" ref="IEC 61010-1; IEC 61010-2-030; IEC 61010-031" confianza="media" estado="pendiente" motivo="Desde la 3.ª edición de la IEC 61010-1 (2010), las categorías de medición se definen en la parte 2-030 y las puntas en la IEC 61010-031. Confirmar las ediciones vigentes.">
+La serie IEC 61010 fija la seguridad de los instrumentos de medida: la parte 2-030 define las categorías de medición y la IEC 61010-031 trata las puntas de prueba <Norma ref="IEC 61010-2-030" />.
+</Revision>
+
+Cada categoría corresponde a una zona, desde la fuente hacia los puntos de uso:
+
+<Revision id="m2-l01-r02" tipo="normativa" severidad="media" ref="IEC 61010-2-030" confianza="media" estado="pendiente" motivo="Resumen de las definiciones de CAT II, III y IV con ejemplos de planta; cotejar la redacción con la norma.">
+<Tabla titulo="Categorías de medición en una planta">
+
+| Categoría | Zona | Ejemplos |
+|---|---|---|
+| CAT IV | Origen de la instalación de baja tensión | Acometida, medidor de energía y protección principal |
+| CAT III | Distribución fija del edificio | Tableros, subtableros, centros de control de motores (CCM), barras, alimentadores, motores y equipos fijos |
+| CAT II | Circuitos que alimentan puntos de uso | Tomacorrientes y equipos que se enchufan |
+
+</Tabla>
+</Revision>
+
+<Figura src="./img/m2-l01-f02.svg" alt="Esquema de una planta desde el transformador: la acometida, el medidor y la protección principal son CAT IV; el tablero de distribución, el CCM y el motor fijo son CAT III; el tomacorriente y el equipo enchufado son CAT II. La energía disponible y los transitorios crecen hacia el transformador." pie="Zonas de medición en una planta. Cuanto más cerca de la fuente, mayor es la categoría que necesitas." />
+
+Para elegir el instrumento aplica tres reglas:
+
+<Revision id="m2-l01-r03" tipo="seguridad" severidad="alta" ref="IEC 61010-2-030; IEC 61010-031" confianza="alta" estado="pendiente" motivo="Criterio de selección del instrumento. La norma expresa la tensión de la categoría respecto a tierra o neutro; el curso pide cubrir la mayor tensión entre puntas (fase–fase), criterio conservador que coincide con la tensión máxima de entrada que declaran los fabricantes.">
+1. **Categoría igual o mayor que la del punto.** Un CAT IV sirve también en CAT III y CAT II; un CAT II no sirve en un tablero. Ante la duda, la categoría más alta.
+2. **Tensión nominal igual o mayor que la mayor tensión entre las puntas.** En un sistema de 480 V cuentan los 480 V entre fases, aunque entre fase y neutro haya 277 V.
+3. **El conjunto vale lo que su parte más débil.** Un multímetro CAT IV 600 V con puntas CAT II 1000 V forma un conjunto CAT II.
+</Revision>
+
+<Revision id="m2-l01-r04" tipo="tabla" severidad="alta" ref="IEC 61010-2-030; IEC 60664-1" confianza="media" estado="pendiente" motivo="Tensiones de impulso de ensayo por categoría y tensión nominal, de memoria (IEC 61010-2-030 e IEC 60664-1); no hay archivo en src/data/tablas. Cotejar valores y la afirmación sobre la energía del ensayo de CAT II.">
+Dentro de una categoría, más tensión nominal es más aguante: un CAT III 600 V se ensaya con impulsos de 6000 V; un CAT III 1000 V o un CAT IV 600 V, con 8000 V. Entre categorías no compares solo voltios: un CAT II 1000 V se ensaya con impulsos de menos energía y no reemplaza a un CAT III 600 V en un tablero.
+</Revision>
+
+<Comprueba pregunta="Tu multímetro dice «CAT III 600 V» y sus puntas «CAT IV 600 V / CAT III 1000 V». ¿Puedes medir en la protección principal de la planta, junto al medidor?">No. Ese punto es CAT IV y el conjunto vale lo que el multímetro, CAT III 600 V. Con él sí puedes medir en tableros y CCM de hasta 600 V.</Comprueba>
+
+## El instrumento y sus puntas: qué revisar
+
+La categoría no sirve de nada si el instrumento está dañado. Antes de cada jornada, revisa:
+
+- **Caja:** sin grietas ni tornillos faltantes, con la tapa de la batería cerrada. Si se cayó o se mojó, revísalo antes de usarlo.
+- **Marcas:** categoría y tensión en el instrumento, en cada punta y en cada accesorio.
+- **Aislamiento de las puntas:** sin cortes ni partes derretidas. Si se ve la capa interior de otro color, cámbialas: no se remiendan.
+- **Protector de dedos y conectores con funda:** tus dedos van siempre detrás del protector, y el conector que entra al instrumento no deja metal a la vista.
+- **Capuchones:** <Revision id="m2-l01-r05" tipo="normativa" severidad="media" ref="IEC 61010-031" confianza="media" estado="pendiente" motivo="Límite de parte metálica expuesta de la punta para CAT III y CAT IV según IEC 61010-031:2015; confirmar el valor y la edición.">la IEC 61010-031 limita a 4 mm la parte metálica expuesta de las puntas para CAT III y CAT IV; muchas lo cumplen con un capuchón y, sin él, quedan en CAT II.</Revision> La punta corta también evita puentear dos barras.
+- **Continuidad de las puntas:** en Ω y con las puntas unidas, casi 0 Ω. Si marca OL o salta al mover el cable, hay un conductor roto.
+
+Las entradas de corriente (A y mA) llevan fusibles HRC, de alta capacidad de interrupción, para el error más común: tocar dos puntos con tensión con una punta en la entrada A, donde el instrumento es casi un cortocircuito. Un fusible de vidrio común no corta esa falla: el arco sigue dentro y el multímetro puede reventar.
+
+<Revision id="m2-l01-r06" tipo="fabricante" severidad="media" ref="Manual del fabricante del instrumento" confianza="alta" estado="pendiente" motivo="Los valores del fusible (corriente, tensión y capacidad de interrupción) los fija cada fabricante para su modelo.">
+Repón un fusible fundido solo con el que indica el fabricante: misma corriente, misma tensión y misma capacidad de interrupción. Nunca uno de vidrio ni un puente de alambre.
+</Revision>
+
+<Figura src="./img/m2-l01-f03.svg" alt="Multímetro con sus puntos de revisión: caja sana, selector en la función correcta, entradas A y mA con fusibles HRC y marca CAT III 1000 V / CAT IV 600 V. Detalle de una punta: conector con funda, capa interior del aislamiento que avisa del desgaste, marca de categoría propia, protector de dedos y capuchón que deja poco metal expuesto." pie="Antes de medir: el instrumento, las puntas y los accesorios deben estar sanos y tener la categoría del punto." />
+
+<Comprueba pregunta="Al revisar tus puntas ves, en una zona del cable, una capa de otro color bajo el aislamiento exterior. ¿Qué haces?">Las retiras y las cambias por otras de igual o mayor categoría y tensión: la capa interior a la vista indica que el aislamiento exterior ya no protege.</Comprueba>
+
+## Verificar la ausencia de tensión: vivo–muerto–vivo
+
+Antes de tocar un conductor que dejaste sin tensión, demuestra que no la tiene. Ver el motor parado no basta: un polo puede quedar pegado, puede haber otra fuente o una energización inversa, y un elemento abierto tiene toda la tensión entre sus bornes (M1-L04).
+
+El instrumento también puede engañarte: con una punta rota, la batería agotada o el selector mal puesto, marca 0 V aunque haya 480 V. Por eso se verifica en tres pasos, la prueba vivo–muerto–vivo:
+
+<Revision id="m2-l01-r07" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, 120.6(7)" confianza="alta" estado="pendiente" motivo="Procedimiento de verificación de ausencia de tensión; debe coincidir con M6-L03, M6-L04 y la ficha F12.">
+<Pasos>
+1. **Vivo.** Comprueba el probador en una fuente con tensión conocida y de valor parecido: un punto que sabes energizado o una fuente de prueba portátil. Debe indicar la tensión.
+2. **Muerto.** Mide donde vas a trabajar, del lado de la carga del equipo que abriste y bloqueaste: entre cada par de fases, entre cada fase y el neutro, y entre cada conductor y tierra. Todas las lecturas deben ser 0 V.
+3. **Vivo otra vez.** Vuelve a la misma fuente. Si el probador ya no indica tensión, falló y el paso 2 no vale: repáralo o cámbialo y repite los tres pasos.
+</Pasos>
+</Revision>
+
+<Revision id="m2-l01-r08" tipo="normativa" severidad="media" ref="NFPA 70E-2024, 120.6(7)" confianza="media" estado="pendiente" motivo="Resumen del requisito de prueba con instrumento adecuado y comprobación antes y después en una fuente conocida. Numeración de la edición 2024: cotejar con la edición 2027.">
+La NFPA 70E, referencia internacional usada en la industria venezolana, pide probar cada conductor entre fases y contra tierra con un instrumento adecuado, comprobado en una fuente conocida antes y después de cada prueba <Norma ref="NFPA 70E-2024, 120.6(7)" />.
+</Revision>
+
+Para verificar conviene un probador de tensión de dos polos: hace una sola cosa, sin selector ni rangos. Con el multímetro es fácil equivocarse: en V CC puede marcar casi 0 V sobre una tensión alterna, en Ω o con una punta en la entrada A no mide tensión, y su alta impedancia puede mostrar tensiones fantasma (M2-L02).
+
+<Revision id="m2-l01-r09" tipo="fabricante" severidad="media" ref="IEC 61243-3; manual del probador" confianza="media" estado="pendiente" motivo="Funciones que dependen del modelo: carga de baja impedancia e indicación sin batería. Confirmar también que IEC 61243-3 es la norma de producto de los probadores de dos polos de baja tensión.">
+Muchos probadores ponen una carga de baja impedancia que descarta esas lecturas, y algunos indican la tensión peligrosa aun sin batería. Revisa el manual del tuyo: que cumpla la IEC 61243-3 <Norma ref="IEC 61243-3" /> y tenga la categoría del punto.
+</Revision>
+
+El detector de tensión sin contacto, con forma de lápiz, suena o se enciende al captar el campo eléctrico de una tensión alterna cercana. Si suena, hay tensión: trátala como tal.
+
+<Revision id="m2-l01-r10" tipo="seguridad" severidad="alta" confianza="alta" estado="pendiente" motivo="Límites del detector de tensión sin contacto; práctica de seguridad crítica: nunca se usa para declarar un circuito sin tensión.">
+Si no suena, no demuestra nada: no detecta tensión continua ni la de cables apantallados, armados o en tubería metálica, y su sensibilidad cambia con la batería, la distancia y tu contacto con tierra (con guantes y botas dieléctricas detecta menos). Nunca lo uses para dar un circuito por desenergizado.
+</Revision>
+
+<Figura src="./img/m2-l01-f04.svg" alt="Secuencia de la prueba vivo–muerto–vivo: primero el probador indica 120 V en una fuente conocida; después indica 0 V en el punto de trabajo bloqueado, fase–fase, fase–neutro y cada conductor contra tierra; por último vuelve a indicar 120 V en la fuente conocida. Si en el tercer paso no indica tensión, el segundo no vale." pie="La prueba vivo–muerto–vivo: el probador demuestra que funciona antes y después de la medición que importa." />
+
+<Comprueba pregunta="El probador marca 120 V en la fuente conocida, 0 V en todas las combinaciones del circuito y, al volver a la fuente, no enciende. ¿Puedes trabajar?">No. El probador falló en algún momento y los 0 V pueden ser falsos. Repáralo o cámbialo y repite los tres pasos; mientras, el circuito se trata como energizado.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Elegir el instrumento para medir en un CCM de 480 V" verificar={[{expr:'480/sqrt(3)', esperado:277.1}, {expr:'480*sqrt(2)', esperado:678.8}, {expr:'6000/(480*sqrt(2))', esperado:8.84}]}>
+  <Datos>Planta con sistema 480Y/277 V · Vas a medir la tensión de llegada al CCM de las bombas · Multímetro A: «CAT II 600 V» · Multímetro B: «CAT III 1000 V / CAT IV 600 V», con puntas «CAT IV 600 V / CAT III 1000 V» y capuchón.</Datos>
+  <Paso n="1" titulo="Ubica el punto en la instalación">El CCM es parte de la distribución: CAT III. <Porque>Está después de la protección principal, pero sus barras y alimentadores tienen mucha energía disponible.</Porque></Paso>
+  <Paso n="2" titulo="Busca la mayor tensión entre las puntas">$V_L = 480\ \text{V}$; $V_F = \dfrac{480\ \text{V}}{\sqrt{3}} = 277{,}1\ \text{V}$ <Porque>Vas a medir entre fases, así que el conjunto debe cubrir 480 V aunque la tensión respecto a tierra sea 277,1 V.</Porque></Paso>
+  <Paso n="3" titulo="Calcula el pico de la onda sana">$V_p = 480\ \text{V} \cdot \sqrt{2} = 678{,}8\ \text{V}$ <Porque>Es lo máximo que alcanza entre fases la onda normal de 480 V eficaces.</Porque></Paso>
+  <Paso n="4" titulo="Compáralo con el impulso de ensayo">
+
+    <Revision id="m2-l01-r11" tipo="tabla" severidad="alta" ref="IEC 61010-2-030; IEC 60664-1" confianza="media" estado="pendiente" motivo="Mismo valor que m2-l01-r04 (impulso de 6000 V para CAT III 600 V), de memoria; no hay archivo en src/data/tablas.">El mínimo aceptable aquí sería CAT III 600 V, que se ensaya con impulsos de 6000 V.</Revision>
+
+    $\dfrac{6000\ \text{V}}{678{,}8\ \text{V}} = 8{,}84$
+
+    <Porque>Un transitorio puede ser casi nueve veces el pico normal: por eso la categoría pesa tanto como la tensión.</Porque>
+
+  </Paso>
+  <Paso n="5" titulo="Descarta y elige">El A queda fuera: CAT II no sirve en un CCM, aunque sus 600 V cubran los 480 V. El B sirve: su CAT III 1000 V cubre el punto y la tensión, y sus puntas también. <Porque>Se cumplen las tres reglas: categoría, tensión y conjunto.</Porque></Paso>
+  <Resultado>Multímetro B con sus puntas y el capuchón puesto. El A queda para tomacorrientes y equipos enchufados (CAT II).</Resultado>
+  <Comprobacion>Categoría: III en un punto CAT III ✓. Tensión: 1000 V ≥ 480 V ✓. Conjunto: instrumento y puntas CAT III 1000 V ✓. En la acometida (CAT IV, 480 V) también serviría: los dos marcan CAT IV 600 V ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Del tomacorriente del taller al subtablero de 208Y/120 V">
+  <Paso n="1" visible>Vas a medir en un tomacorriente de 120 V del taller y después en el subtablero 208Y/120 V que lo alimenta. Tienes un multímetro «CAT III 300 V» con puntas «CAT III 600 V».</Paso>
+  <Paso n="2" oculto pregunta="¿Qué categoría tiene cada punto?">El tomacorriente es CAT II, un punto de uso. El subtablero es CAT III, parte de la distribución.</Paso>
+  <Paso n="3" oculto respuesta="207.8" unidad="V" tolerancia="0.5">Calcula la mayor tensión entre las puntas en el subtablero: $V_L = \sqrt{3} \cdot 120\ \text{V}$.</Paso>
+  <Paso n="4" oculto pregunta="¿Te sirve ese conjunto en los dos puntos? ¿Y en el CCM de 480 V del ejemplo?">En los dos puntos, sí: el conjunto vale lo que el multímetro, CAT III 300 V, que cubre CAT III y CAT II y supera los 207,8 V. En el CCM de 480 V, no: 300 V no cubre los 480 V entre fases.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m2-l01-r12" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Descripción general de la actividad de rayos (relámpago del Catatumbo), de las redes aéreas de distribución y de las perturbaciones frecuentes; sin estadística citada. Regionalismo «planta eléctrica».">
+En buena parte del país la temporada de lluvias trae muchos rayos, sobre todo en el Zulia, con el relámpago del Catatumbo. Las redes de 13,8 kV y 34,5 kV son en su mayoría aéreas, y los cortes, el regreso de la energía y las transferencias a la planta eléctrica son frecuentes. Todo eso produce transitorios: aquí la categoría importa más, no menos.
+</Revision>
+
+<Revision id="m2-l01-r13" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Práctica comercial observada (instrumentos sin certificar en el mercado informal y en ventas por internet) y regionalismo «teipe».">
+En el mercado informal y en internet abundan multímetros baratos con marcas CAT que nadie ensayó. Compra en distribuidores reconocidos y desconfía de una categoría alta con precio de juguete. Una punta dañada no se remienda con cinta aislante (teipe): se cambia.
+</Revision>
+
+<Revision id="m2-l01-r14" tipo="normativa" severidad="baja" ref="Marcado CE (directiva europea de baja tensión)" confianza="alta" estado="pendiente" motivo="El marcado CE de un instrumento de medida es una declaración del fabricante; no implica ensayo por un laboratorio independiente.">
+Busca el símbolo de un laboratorio de ensayo independiente: la marca CE es una declaración del propio fabricante.
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="Medir con tensión es trabajo energizado">
+- <Revision id="m2-l01-r15" tipo="seguridad" severidad="alta" confianza="alta" estado="pendiente" motivo="Condiciones para medir con tensión y EPP durante la verificación; el análisis de riesgo y la selección del EPP se tratan en M6-L05 y M6-L06.">Medir en un tablero con tensión lo hace solo personal calificado, con el EPP que indique el análisis de riesgo y un procedimiento escrito (M6-L05 y M6-L06). Hasta terminar la prueba vivo–muerto–vivo, el circuito se trata como energizado.</Revision>
+- Instrumento, puntas y accesorios, siempre con categoría y tensión iguales o mayores que las del punto.
+- <Revision id="m2-l01-r16" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Buenas prácticas de conexión de las puntas y de manos libres recomendadas por fabricantes de instrumentos; confirmar redacción.">Conecta primero la punta negra (COM) al neutro o a tierra y después la roja; al retirar, quita primero la roja. Si puedes, cuelga o apoya el instrumento en vez de sostenerlo.</Revision>
+- Para practicar, usa el simulador o un circuito de 24 V; con tensión de red, solo con instructor.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Usar en el tablero el multímetro de la casa** → instrumento, puntas y accesorios con categoría y tensión iguales o mayores que las del punto.
+- **Comparar solo voltios: «mi CAT II 1000 V aguanta más que un CAT III 600 V»** → entre categorías distintas manda la categoría; en un tablero, CAT III como mínimo.
+- **Dar un circuito por muerto porque el detector sin contacto no suena** → ese detector solo avisa; la ausencia de tensión se verifica con un probador de dos polos y la prueba vivo–muerto–vivo.
+- **Saltarse el segundo «vivo»** → si el probador falló durante la medición, los 0 V no valen.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="simulador" id="diagnostico" reto="r2">En nivel intermedio, resuelve una avería que necesite el óhmetro. Antes de medir resistencia, abre -Q1, coloca el candado y verifica la ausencia de tensión. Resultado esperado: el registro confirma 0 V entre L1 y N y entre las fases a la salida de -Q1, y el óhmetro mide sin descontarte puntos.</Herramienta>
+
+En el taller, con instructor, lo aplicas en la práctica P01.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- Los transitorios llegan a miles de voltios; si hacen saltar un arco dentro del instrumento, la instalación lo alimenta.
+- CAT IV es el origen de la instalación, CAT III la distribución y CAT II los puntos de uso; usa la categoría del punto o una mayor.
+- La tensión nominal cubre la mayor tensión entre las puntas, y el conjunto vale lo que su parte más débil.
+- Antes de medir revisa caja, puntas, protectores, capuchones y fusibles HRC; una punta dañada se cambia.
+- La ausencia de tensión se verifica con un probador de dos polos y la prueba vivo–muerto–vivo; el detector sin contacto solo avisa.
+</Resumen>
+
+<FichaDescarga id="f12-medicion-segura" />
+
+## Normas y fuentes
+
+<Revision id="m2-l01-r17" tipo="normativa" severidad="baja" ref="Catálogo IEC" confianza="media" estado="pendiente" motivo="Ediciones citadas de memoria; confirmar las vigentes en el catálogo de la IEC.">
+- IEC 61010-1:2010 y enmienda 1:2016: seguridad de los equipos de medida, control y laboratorio.
+- IEC 61010-2-030:2017: circuitos de prueba y medida; categorías de medición.
+- IEC 61010-031:2015: puntas y sondas de medida de mano.
+- IEC 61243-3:2014: detectores de tensión de dos polos.
+- IEC 60664-1:2020: coordinación de aislamiento.
+</Revision>
+
+- NFPA 70E-2024: 120.6(7), verificación de ausencia de tensión. Referencia internacional usada en la industria venezolana.
+- Simulador «Diagnóstico de fallas con multímetro» del sitio: modelo didáctico.

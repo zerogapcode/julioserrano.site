@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 290" role="img" font-family="JetBrains Mono, monospace" font-size="13">
+  <title>Circuito serie: tres resistencias con una fuente de 24 V CC</title>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 122 V60 H100"/>
+    <rect x="100" y="50" width="60" height="20"/>
+    <path d="M160 60 H210"/>
+    <rect x="210" y="50" width="60" height="20"/>
+    <path d="M270 60 H320"/>
+    <rect x="320" y="50" width="60" height="20"/>
+    <path d="M380 60 H410 V210 H50 V138"/>
+    <path d="M30 122 H70"/>
+    <path d="M40 138 H60" stroke-width="5"/>
+  </g>
+  <g fill="var(--accent)">
+    <polygon points="86,60 74,54 74,66"/>
+    <polygon points="244,210 256,204 256,216"/>
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="22" y="120">+</text>
+    <text x="22" y="146">−</text>
+    <text x="130" y="40">R1 = 2 Ω</text>
+    <text x="240" y="40">R2 = 4 Ω</text>
+    <text x="350" y="40">R3 = 6 Ω</text>
+  </g>
+  <text x="80" y="135" fill="currentColor">24 V CC</text>
+  <g fill="var(--accent)" text-anchor="middle">
+    <text x="130" y="92">V1 = 4 V</text>
+    <text x="240" y="92">V2 = 8 V</text>
+    <text x="350" y="92">V3 = 12 V</text>
+    <text x="250" y="234">I = 2 A en todo el circuito</text>
+  </g>
+  <g fill="var(--fg-2)" text-anchor="middle">
+    <text x="230" y="262">Req = 2 Ω + 4 Ω + 6 Ω = 12 Ω</text>
+    <text x="230" y="282">4 V + 8 V + 12 V = 24 V</text>
+  </g>
+</svg>

@@ -1,0 +1,97 @@
+# Autoevaluación de M3-L02 · Esquemas unifilares, multifilares y planos (NTF 398)
+# 8 preguntas: p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: ordenar
+    enunciado: "Ordena los elementos del unifilar del taller, desde la fuente hasta el compresor."
+    elementos:
+      - "Transformador de distribución de la empresa eléctrica"
+      - "Acometida"
+      - "Medidor de energía"
+      - "Interruptor principal del tablero TP"
+      - "Alimentador de 60 A hacia el subtablero ST-1"
+      - "Interruptor del circuito C5 en el ST-1"
+      - "Compresor de 240 V"
+    explicacion: "El unifilar se lee de la fuente a la carga: el transformador de la empresa entrega la energía por la acometida, el medidor la registra y el interruptor principal la deja entrar al TP. De ahí sale el alimentador al ST-1, y en el ST-1 el interruptor C5 protege el circuito ramal que llega al compresor."
+    dificultad: 1
+
+  - id: p02
+    tipo: relacionar
+    enunciado: "Relaciona cada documento con la pregunta que responde mejor."
+    pares:
+      - { izquierda: "Esquema unifilar", derecha: "¿Qué protección alimenta cada tablero y cada circuito?" }
+      - { izquierda: "Esquema multifilar", derecha: "¿A qué barra y a qué borne llega cada conductor?" }
+      - { izquierda: "Plano de planta", derecha: "¿Dónde está cada salida y por dónde va la tubería?" }
+      - { izquierda: "Cuadro de cargas", derecha: "¿Cuántos VA lleva cada fase del tablero?" }
+      - { izquierda: "Esquema funcional", derecha: "¿Cómo trabaja el mando de un motor?" }
+    explicacion: "Cada documento responde una pregunta: el unifilar, la jerarquía de fuentes y protecciones; el multifilar, la conexión de cada conductor; el plano, la ubicación de salidas y tuberías; el cuadro de cargas, la carga de cada circuito y de cada fase; el funcional (M5-L01), cómo trabaja un mando."
+    dificultad: 1
+
+  - id: p03
+    tipo: opcion-unica
+    enunciado: "En el unifilar del taller se dispara el interruptor de 2P y 60 A del tablero TP. ¿Qué se queda sin energía?"
+    opciones:
+      - { texto: "Todo el subtablero ST-1, con sus seis circuitos; la oficina sigue con energía.", correcta: true, retro: "Correcto: ese interruptor protege el alimentador del ST-1. Todo lo que cuelga del ST-1 se apaga; el ST-2 sigue alimentado por su propio interruptor de 40 A." }
+      - { texto: "Todo el local, oficina incluida.", retro: "Eso pasaría si abriera el interruptor principal de 100 A, que está antes del TP. El de 60 A solo alimenta el ST-1." }
+      - { texto: "Solo el circuito del compresor.", retro: "El compresor tiene su propio interruptor, el C5, dentro del ST-1. El de 60 A está aguas arriba y apaga todos los circuitos del ST-1." }
+      - { texto: "Solo la oficina.", retro: "La oficina, el ST-2, se alimenta por el interruptor de 40 A del TP, no por el de 60 A." }
+    explicacion: "En el unifilar, todo lo que está aguas abajo de una protección depende de ella. El interruptor de 60 A alimenta el ST-1, así que su disparo apaga los seis circuitos del taller y deja con energía todo lo demás."
+    dificultad: 1
+
+  - id: p04
+    tipo: numerica
+    enunciado: "Un aire acondicionado de 240 V con 10 A de placa se conecta con un interruptor de 2P a un subtablero de 120/240 V. ¿Cuántos VA anotas en la columna de L1 del cuadro de cargas?"
+    respuesta: { valor: 1200, unidad: "VA", tolerancia: { abs: 1 }, decimales: 0 }
+    verificar: { expr: "240*10/2" }
+    erroresComunes:
+      - { valor: 2400, tolerancia: { abs: 1 }, retro: "2400 VA es la carga total del equipo. Al ser de 240 V, toma la misma corriente por L1 y por L2: en cada columna va la mitad." }
+      - { valor: 4800, tolerancia: { abs: 1 }, retro: "Multiplicaste por 2 en lugar de dividir. El equipo consume 240 V × 10 A = 2400 VA en total, repartidos entre las dos fases." }
+    explicacion: "El equipo consume S = 240 V × 10 A = 2400 VA. Como está entre L1 y L2, en cada fase se anota la mitad: 1200 VA. Comprobación: 1200 VA / 120 V = 10 A, la misma corriente de placa que pasa por cada fase."
+    dificultad: 1
+
+  - id: p05
+    tipo: numerica
+    enunciado: "En un subtablero de 120/240 V, L1 suma 3600 VA y L2 suma 2400 VA. ¿Cuál es el desbalance de carga respecto del promedio?"
+    respuesta: { valor: 20.0, unidad: "%", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "(3600-(3600+2400)/2)/((3600+2400)/2)*100" }
+    erroresComunes:
+      - { valor: 33.3, tolerancia: { abs: 0.2 }, retro: "Dividiste la diferencia entre fases (1200 VA) entre la fase mayor. El desbalance compara la mayor desviación (600 VA) con el promedio (3000 VA)." }
+      - { valor: 50.0, tolerancia: { abs: 0.2 }, retro: "Dividiste la diferencia entre fases entre la fase menor. Usa la mayor desviación respecto del promedio, dividida entre el promedio." }
+      - { valor: 10.0, tolerancia: { abs: 0.2 }, retro: "Dividiste entre el total (6000 VA) en lugar de entre el promedio de las fases (3000 VA)." }
+    explicacion: "Promedio: (3600 + 2400) / 2 = 3000 VA. Mayor desviación: 3600 − 3000 = 600 VA. Desbalance: 600 / 3000 × 100 = 20,0 %. Para bajarlo, pasa a L2 un circuito de 120 V de unos 600 VA."
+    dificultad: 2
+
+  - id: p06
+    tipo: verdadero-falso
+    enunciado: "Los conductores que van desde un interruptor del tablero principal hasta las barras de un subtablero forman un circuito ramal."
+    respuesta: false
+    retroVerdadero: "Es falso: esos conductores terminan en otro tablero, con más protecciones, así que forman un alimentador. El circuito ramal empieza en el último dispositivo de sobrecorriente."
+    retroFalso: "Correcto: son un alimentador. El circuito ramal va desde el último dispositivo de sobrecorriente, en el subtablero, hasta las salidas."
+    explicacion: "El alimentador va desde la acometida u otra fuente hasta el último dispositivo de sobrecorriente antes de los circuitos ramales (CEN, Sección 215). El circuito ramal va desde ese dispositivo hasta las salidas (CEN, Sección 210). Estas definiciones están en revisión técnica contra el texto del CEN 2009."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M3-L01
+    enunciado: "El CEN, Sección 210.19(A), trae una Nota que recomienda que la caída de tensión de un circuito ramal no pase de 3 %. ¿Qué valor tiene esa Nota?"
+    opciones:
+      - { texto: "Es informativa: recomienda, pero no es un requisito obligatorio.", correcta: true, retro: "Correcto: las Notas explican o recomiendan; lo obligatorio es el texto que dice «debe»." }
+      - { texto: "Es obligatoria, igual que el texto que dice «debe».", retro: "No: las Notas son informativas. El 3 % es una recomendación de buen diseño, no un requisito." }
+      - { texto: "Solo es obligatoria en instalaciones industriales.", retro: "El tipo de instalación no cambia la naturaleza de una Nota: sigue siendo informativa." }
+      - { texto: "Anula el texto de la sección si se contradicen.", retro: "Al revés: si hubiera conflicto, manda el texto obligatorio. La Nota solo aclara o recomienda." }
+    explicacion: "En el CEN, el texto con «debe» es obligatorio y las Notas son informativas. Por eso los límites de 3 % y 5 % de caída de tensión (210.19(A) Nota 4 y 215.2 Nota 2) se dicen «recomendados». Los verás aplicados en M3-L05."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M1-L09
+    enunciado: "En el ST-1, de 120/240 V monofásico trifilar, ¿qué deberías leer con un voltímetro entre la barra L1 y la de neutro, y entre las barras L1 y L2?"
+    opciones:
+      - { texto: "120 V y 240 V.", correcta: true, retro: "Correcto: cada mitad del secundario da 120 V respecto del neutro, y entre los extremos, que están en oposición, se suman 240 V." }
+      - { texto: "120 V y 208 V.", retro: "208 V es la tensión entre fases de un sistema trifásico 208Y/120 V, donde las fases están desfasadas 120°. En el monofásico trifilar están a 180° y suman 240 V." }
+      - { texto: "240 V y 480 V.", retro: "Esas tensiones no son de este sistema: entre fase y neutro hay 120 V." }
+      - { texto: "120 V y 0 V, porque L1 y L2 son la misma fase.", retro: "L1 y L2 son las dos mitades del secundario, en oposición: entre ellas hay 240 V, no 0 V." }
+    explicacion: "En 120/240 V monofásico trifilar, el neutro sale de la toma central del secundario: 120 V entre cada fase y el neutro, y 240 V entre L1 y L2. Es una medición en tensión: la hace solo personal calificado, con EPP y procedimiento."
+    dificultad: 1

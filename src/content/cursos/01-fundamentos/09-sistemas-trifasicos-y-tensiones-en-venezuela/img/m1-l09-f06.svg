@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 344" role="img" font-family="JetBrains Mono, monospace">
+<title>Secundario en estrella de cuatro hilos: lecturas del voltímetro en 208Y/120 V y en 480Y/277 V</title>
+<desc>Tres devanados en estrella con el punto común como neutro N puesto a tierra; salen L1, L2, L3 y N. En 208Y/120 V se miden 120 V entre fase y neutro y 208 V entre fases. En 480Y/277 V, 277 V entre fase y neutro y 480 V entre fases. Entre fase y tierra se mide lo mismo que entre fase y neutro, y entre neutro y tierra casi 0 V.</desc>
+<path d="M0 0 H18 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 H84" transform="translate(110 112) rotate(-90)" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<circle cx="110" cy="23" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M0 0 H18 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 H84" transform="translate(110 112) rotate(150)" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<circle cx="32.9" cy="156.5" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M0 0 H18 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 H84" transform="translate(110 112) rotate(30)" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<circle cx="187.1" cy="156.5" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="110" cy="112" r="3.5" fill="var(--fg)"/>
+<text x="122" y="28" font-size="14" text-anchor="start" fill="var(--fg)">L1</text>
+<text x="32.9" y="180.5" font-size="14" text-anchor="middle" fill="var(--fg)">L2</text>
+<text x="187.1" y="180.5" font-size="14" text-anchor="middle" fill="var(--fg)">L3</text>
+<line x1="110" y1="112" x2="232" y2="112" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="210" cy="112" r="3.5" fill="var(--fg)"/>
+<line x1="210" y1="112" x2="210" y2="124" stroke="var(--fg)" stroke-width="2"/>
+<line x1="198" y1="124" x2="222" y2="124" stroke="var(--fg)" stroke-width="2"/>
+<line x1="202" y1="129" x2="218" y2="129" stroke="var(--fg)" stroke-width="2"/>
+<line x1="206" y1="134" x2="214" y2="134" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="237" cy="112" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="249" y="117" font-size="14" text-anchor="start" fill="var(--fg)">N</text>
+<text x="272" y="34" font-size="13" text-anchor="start" fill="var(--fg-2)">Secundario en estrella</text>
+<text x="272" y="54" font-size="13" text-anchor="start" fill="var(--fg-2)">de 4 hilos: L1, L2, L3</text>
+<text x="272" y="74" font-size="13" text-anchor="start" fill="var(--fg-2)">y N. El neutro se une</text>
+<text x="272" y="94" font-size="13" text-anchor="start" fill="var(--fg-2)">a tierra.</text>
+<rect x="2" y="200" width="456" height="142" fill="none" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="12" y="224" font-size="13" text-anchor="start" fill="var(--muted)">Voltímetro entre</text>
+<text x="316" y="224" font-size="13" text-anchor="middle" fill="var(--accent)" font-weight="500">208Y/120</text>
+<text x="408" y="224" font-size="13" text-anchor="middle" fill="var(--accent)" font-weight="500">480Y/277</text>
+<line x1="2" y1="234" x2="458" y2="234" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="12" y="258" font-size="13" text-anchor="start" fill="var(--fg)">fase y neutro</text>
+<text x="316" y="258" font-size="13" text-anchor="middle" fill="var(--fg)">120 V</text>
+<text x="408" y="258" font-size="13" text-anchor="middle" fill="var(--fg)">277 V</text>
+<text x="12" y="282" font-size="13" text-anchor="start" fill="var(--fg)">dos fases</text>
+<text x="316" y="282" font-size="13" text-anchor="middle" fill="var(--fg)">208 V</text>
+<text x="408" y="282" font-size="13" text-anchor="middle" fill="var(--fg)">480 V</text>
+<text x="12" y="306" font-size="13" text-anchor="start" fill="var(--fg)">fase y tierra</text>
+<text x="316" y="306" font-size="13" text-anchor="middle" fill="var(--fg)">120 V</text>
+<text x="408" y="306" font-size="13" text-anchor="middle" fill="var(--fg)">277 V</text>
+<text x="12" y="330" font-size="13" text-anchor="start" fill="var(--fg)">neutro y tierra</text>
+<text x="316" y="330" font-size="13" text-anchor="middle" fill="var(--fg)">≈ 0 V</text>
+<text x="408" y="330" font-size="13" text-anchor="middle" fill="var(--fg)">≈ 0 V</text>
+</svg>

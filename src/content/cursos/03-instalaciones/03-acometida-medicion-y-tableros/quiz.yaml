@@ -1,0 +1,101 @@
+# Autoevaluación de M3-L03 · Del poste al tablero: acometida, medición y tableros
+# 8 preguntas; p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: ordenar
+    enunciado: "Ordena el recorrido de la energía, desde la red de la empresa eléctrica hasta un circuito ramal."
+    elementos:
+      - "Red de distribución de media tensión (13,8 kV)"
+      - "Transformador de distribución"
+      - "Acometida"
+      - "Medidor de energía"
+      - "Interruptor principal"
+      - "Barras del tablero"
+      - "Interruptor del circuito ramal"
+    explicacion: "El transformador baja la media tensión a la tensión de uso; la acometida lleva la energía hasta el medidor y de ahí al equipo de acometida, cuyo interruptor principal alimenta las barras del tablero. De las barras salen los interruptores de cada circuito ramal."
+    dificultad: 1
+
+  - id: p02
+    tipo: opcion-unica
+    enunciado: "Abres el interruptor principal de un tablero de acometida. ¿Qué sigue con tensión?"
+    opciones:
+      - { texto: "Los bornes de entrada del principal, el medidor y la acometida.", correcta: true, retro: "Correcto: entre el transformador y el principal no hay ningún interruptor del usuario. Ese tramo solo lo puede desenergizar la empresa eléctrica." }
+      - { texto: "Las barras de fase del tablero.", retro: "Las barras están aguas abajo del principal: quedan sin tensión si no hay otra fuente. Igual lo compruebas antes de tocar." }
+      - { texto: "Solo la barra de neutro.", retro: "El neutro no queda con tensión por abrir el principal; lo que sigue energizado es todo lo que está antes del principal." }
+      - { texto: "Nada: el principal desconecta todo el inmueble.", retro: "Desconecta lo que sale de él, no lo que llega: sus bornes de entrada, el medidor y la acometida siguen energizados." }
+    explicacion: "El interruptor principal es el primer medio de desconexión del usuario. Todo lo que está antes de él (acometida, medidor y sus bornes de entrada) sigue con tensión aunque esté abierto, y allí la corriente de cortocircuito es la mayor de la instalación."
+    dificultad: 1
+
+  - id: p03
+    tipo: opcion-unica
+    enunciado: "Un tablero de 480Y/277 V, con sus partes energizadas encerradas, queda frente a una pared de bloque de concreto. Para la Tabla 110.26(A)(1) del CEN, ¿qué fila y qué condición aplicas?"
+    opciones:
+      - { texto: "Fila de 151–600 V, condición 2.", correcta: true, retro: "Correcto: la tensión a tierra es 277 V y la pared de bloque cuenta como puesta a tierra." }
+      - { texto: "Fila de 0–150 V, condición 2.", retro: "La fila se elige por la tensión a tierra del tablero: 480 / √3 = 277 V, que cae en 151–600 V." }
+      - { texto: "Fila de 151–600 V, condición 1.", retro: "La condición 1 exige que enfrente no haya partes puestas a tierra; una pared de concreto, ladrillo o baldosa cuenta como puesta a tierra." }
+      - { texto: "Fila de 151–600 V, condición 3.", retro: "La condición 3 es para partes energizadas expuestas a ambos lados, con el trabajador en medio; aquí enfrente hay una pared." }
+    explicacion: "En 480Y/277 V la tensión a tierra es la de fase a neutro, 277 V: fila de 151–600 V. Con partes energizadas de un lado y una pared de bloque, que se considera puesta a tierra, del otro, es la condición 2."
+    dificultad: 2
+
+  - id: p04
+    tipo: numerica
+    enunciado: "Por un borne flojo pasan 30 A y su resistencia de contacto es de 8 mΩ. ¿Qué potencia se disipa en el borne?"
+    respuesta: { valor: 7.2, unidad: "W", tolerancia: { rel: 0.02 }, decimales: 1 }
+    verificar: { expr: "30^2*0.008" }
+    erroresComunes:
+      - { valor: 0.24, tolerancia: { rel: 0.02 }, retro: "Eso es la tensión que cae en el borne (V = I · R). La potencia es P = I² · R." }
+      - { valor: 7200, tolerancia: { rel: 0.02 }, retro: "Usaste 8 Ω en lugar de 8 mΩ = 0,008 Ω." }
+      - { valor: 240, tolerancia: { rel: 0.02 }, retro: "Calculaste I · R con 8 Ω: eso es una tensión, no una potencia, y además faltó pasar los mΩ a Ω. Usa P = I² · R con R = 0,008 Ω." }
+    explicacion: "P = I² · R = (30 A)² · 0,008 Ω = 7,2 W, concentrados en un punto pequeño: suficiente para recalentar el borne y el interruptor."
+    dificultad: 2
+
+  - id: p05
+    tipo: opcion-multiple
+    enunciado: "En un subtablero alimentado desde el tablero principal, ¿qué afirmaciones son correctas? Marca todas las correctas."
+    opciones:
+      - { texto: "La barra de neutro va aislada del gabinete.", correcta: true, retro: "Sí: la unión entre neutro y gabinete solo va en el equipo de acometida." }
+      - { texto: "La barra de puesta a tierra va unida al gabinete.", correcta: true, retro: "Sí: recibe los conductores de puesta a tierra de equipos y está atornillada al gabinete." }
+      - { texto: "Cada neutro va en su propio borne de la barra de neutro.", correcta: true, retro: "Sí: dos neutros no comparten borne." }
+      - { texto: "Se une la barra de neutro al gabinete con un puente, igual que en el principal.", retro: "No: el puente de unión principal va solo en el equipo de acometida. En un subtablero haría circular corriente del neutro por el gabinete y las tierras." }
+      - { texto: "Neutros y conductores de puesta a tierra pueden ir mezclados en la misma barra.", retro: "No: en un subtablero cada uno va a su barra; solo en el equipo de acometida se permite unirlos." }
+    explicacion: "En un subtablero el neutro y la tierra van separados: neutro aislado del gabinete, un neutro por borne, y tierras en su barra unida al gabinete. La unión entre neutro y tierra se hace una sola vez, en el equipo de acometida (M3-L09)."
+    dificultad: 2
+
+  - id: p06
+    tipo: relacionar
+    enunciado: "Relaciona cada grado de protección o tipo de gabinete con su uso."
+    pares:
+      - { izquierda: "IP20", derecha: "Impide tocar partes con los dedos; no protege del agua" }
+      - { izquierda: "IP65", derecha: "Hermético al polvo; aguanta chorros de agua" }
+      - { izquierda: "NEMA 1", derecha: "Interior, uso general" }
+      - { izquierda: "NEMA 3R", derecha: "Exterior con lluvia" }
+      - { izquierda: "NEMA 4X", derecha: "Lavado a manguera y ambiente corrosivo" }
+      - { izquierda: "NEMA 12", derecha: "Interior industrial con polvo y goteo" }
+    explicacion: "En el código IP, la primera cifra indica la protección contra sólidos y dedos y la segunda contra el agua. Los tipos NEMA describen el ambiente: 1 interior general, 3R exterior con lluvia, 4X agua a presión y corrosión, 12 industria con polvo y goteo."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M1-L09
+    enunciado: "En un tablero de 208Y/120 V, ¿qué tensión mide un voltímetro entre la barra L2 y la barra de puesta a tierra?"
+    opciones:
+      - { texto: "Unos 120 V.", correcta: true, retro: "Correcto: es la tensión de fase a neutro, y el neutro está puesto a tierra." }
+      - { texto: "Unos 208 V.", retro: "208 V es la tensión entre dos fases; entre una fase y tierra hay 208 / √3 ≈ 120 V." }
+      - { texto: "0 V, porque la barra de tierra no lleva corriente.", retro: "Que no lleve corriente no quiere decir que no haya tensión: la barra de tierra está al potencial del neutro y la fase está a 120 V de él." }
+      - { texto: "Unos 240 V.", retro: "240 V es la tensión entre fases del sistema monofásico trifilar 120/240 V, no de un sistema 208Y/120 V." }
+    explicacion: "En estrella, V_F = V_L / √3 = 208 / 1,732 ≈ 120 V. Como el neutro está puesto a tierra, esa es la tensión a tierra; por eso un tablero de 208Y/120 V usa la fila de 0–150 V de la Tabla 110.26(A)(1)."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M2-L01
+    enunciado: "Un electricista calificado, con EPP y procedimiento, debe medir la tensión en los bornes de entrada del interruptor principal, junto al medidor. ¿Qué categoría mínima debe tener el conjunto de multímetro y puntas?"
+    opciones:
+      - { texto: "CAT IV.", correcta: true, retro: "Correcto: la acometida, el medidor y la protección principal son el origen de la instalación, CAT IV." }
+      - { texto: "CAT III.", retro: "CAT III es para tableros de distribución y equipos fijos, aguas abajo del principal; no para el origen de la instalación." }
+      - { texto: "CAT II.", retro: "CAT II es para tomacorrientes y equipos enchufados: muy por debajo de lo que exige la acometida." }
+      - { texto: "Cualquiera, si es de 1000 V.", retro: "La tensión nominal no reemplaza a la categoría: un CAT II 1000 V aguanta transitorios de menos energía que un CAT IV 600 V." }
+    explicacion: "Cuanto más cerca de la fuente, más energía tienen los transitorios y las fallas. La acometida, el medidor y la protección principal son CAT IV, y el conjunto vale lo que su parte más débil (M2-L01)."
+    dificultad: 1

@@ -1,0 +1,89 @@
+# Autoevaluación de M1-L05 · Magnetismo, electromagnetismo e inducción
+# 7 preguntas: p06 y p07 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: ordenar
+    enunciado: "Ordena lo que ocurre en el electroimán de un contactor, desde que llega la tensión de mando hasta que se quita."
+    elementos:
+      - "Llega la tensión de mando a los bornes A1-A2 de la bobina."
+      - "La corriente de la bobina crea un flujo en el núcleo fijo."
+      - "El flujo cruza el entrehierro y atrae la armadura, venciendo al resorte."
+      - "La armadura arrastra el portacontactos: cierran los contactos principales y los auxiliares."
+      - "Al quitar la tensión, el flujo cae y el resorte separa la armadura."
+    explicacion: "Primero hace falta corriente en la bobina; esa corriente crea el flujo, el flujo atrae la armadura y la armadura mueve los contactos. Sin tensión, el flujo cae casi a cero y el resorte devuelve la armadura y los contactos a su reposo."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "El flujo que atraviesa una bobina de 400 espiras pasa de 1,5 mWb a cero en 3 ms. ¿Cuál es la tensión inducida media?"
+    respuesta: { valor: 200, unidad: "V", tolerancia: { rel: 0.02 }, decimales: 0 }
+    verificar: { expr: "400*0.0015/0.003" }
+    erroresComunes:
+      - { valor: 0.5, tolerancia: { abs: 0.01 }, retro: "Olvidaste multiplicar por el número de espiras: cada espira da 0,5 V y hay 400 en serie." }
+      - { valor: 200000, tolerancia: { rel: 0.02 }, retro: "Pasaste los milisegundos a segundos, pero no los miliwebers a webers: 1,5 mWb = 0,0015 Wb." }
+      - { valor: 0.0018, tolerancia: { abs: 0.0002 }, retro: "Multiplicaste por el tiempo. La ley de Faraday divide el cambio de flujo entre el tiempo que tarda: cuanto más rápido, más tensión." }
+    explicacion: "e = N·ΔΦ/Δt = 400 × 0,0015 Wb ÷ 0,003 s = 200 V. También sale con mWb y ms, porque los «mili» se cancelan: 400 × 1,5 ÷ 3 = 200 V."
+    dificultad: 2
+
+  - id: p03
+    tipo: opcion-unica
+    enunciado: "¿Para qué sirve la espira de sombra en el núcleo de un contactor de CA?"
+    opciones:
+      - { texto: "Mantiene una fuerza de atracción cuando el flujo principal pasa por cero, para que la armadura no vibre.", correcta: true, retro: "Correcto: su corriente inducida retrasa el flujo de una parte de la cara polar, y la fuerza total nunca llega a cero." }
+      - { texto: "Limita la corriente de la bobina al cerrar.", retro: "No: la corriente alta del cierre baja sola cuando la armadura asienta y el entrehierro desaparece." }
+      - { texto: "Apaga el arco de los contactos principales.", retro: "Eso lo hacen las cámaras de extinción de los contactos, no el núcleo del electroimán." }
+      - { texto: "Protege la bobina contra el pico de tensión al abrir su circuito.", retro: "Eso lo hace un supresor conectado a la bobina: un diodo en CC, o un módulo RC o un varistor en CA." }
+    explicacion: "En CA, el flujo y la fuerza de atracción pasan por cero 120 veces por segundo a 60 Hz. La espira de sombra es un anillo de cobre en cortocircuito: la corriente que se induce en ella retrasa el flujo de su zona. Cuando el flujo principal vale cero, el de la espira no, y la armadura sigue atraída sin vibrar."
+    dificultad: 1
+
+  - id: p04
+    tipo: relacionar
+    enunciado: "Relaciona cada ley, regla o pieza con lo que dice o hace."
+    pares:
+      - { izquierda: "Regla de la mano derecha", derecha: "Da el sentido del campo alrededor de una corriente" }
+      - { izquierda: "Ley de Faraday", derecha: "Un flujo que cambia induce una tensión" }
+      - { izquierda: "Ley de Lenz", derecha: "La tensión inducida se opone al cambio que la produce" }
+      - { izquierda: "F = B·I·L", derecha: "Fuerza sobre un conductor con corriente dentro de un campo" }
+      - { izquierda: "Núcleo de chapas aisladas", derecha: "Reduce las corrientes parásitas y el calentamiento" }
+    explicacion: "La regla de la mano derecha da el sentido del campo (pulgar = corriente). Faraday dice cuánta tensión se induce y Lenz, en qué sentido. F = B·I·L es el principio del motor. Las chapas aisladas cortan el camino de las corrientes parásitas en los núcleos de CA."
+    dificultad: 1
+
+  - id: p05
+    tipo: opcion-multiple
+    enunciado: "¿Cuáles de estos equipos funcionan gracias a la inducción electromagnética? Marca todos los correctos."
+    opciones:
+      - { texto: "Transformador de mando", correcta: true, retro: "Sí: el flujo alterno del primario induce la tensión del secundario." }
+      - { texto: "Generador de un grupo electrógeno (planta eléctrica)", correcta: true, retro: "Sí: sus devanados cortan un campo que gira y en ellos se induce la tensión." }
+      - { texto: "Motor de inducción trifásico", correcta: true, retro: "Sí: el campo giratorio del estator induce las corrientes del rotor, que luego reciben fuerza." }
+      - { texto: "Pinza amperimétrica que mide solo CA", correcta: true, retro: "Sí: funciona como un transformador de corriente; el conductor abrazado es el primario." }
+      - { texto: "Calentador de agua de resistencia", retro: "No: convierte la corriente en calor por efecto Joule en su resistencia; no necesita un flujo que cambie." }
+      - { texto: "Lámpara incandescente (bombillo)", retro: "No: su filamento se pone incandescente por efecto Joule." }
+    explicacion: "Transformadores, generadores, motores de inducción y pinzas de CA necesitan un flujo que cambie para inducir tensión. Los calentadores y las lámparas incandescentes solo aprovechan el efecto Joule de la corriente en una resistencia."
+    dificultad: 2
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M1-L04
+    enunciado: "En la vía de mando de 120 V de un arranque directo mantienes pulsado -S2 y todos los contactos están cerrados, pero -K1 no cierra porque su bobina está cortada. ¿Qué marca un voltímetro entre A1 y A2?"
+    opciones:
+      - { texto: "Unos 120 V.", correcta: true, retro: "Correcto: la bobina cortada es el único punto abierto de la vía y se queda con toda la tensión." }
+      - { texto: "0 V, porque no circula corriente.", retro: "Sin corriente, los contactos cerrados marcan 0 V, pero el punto abierto se queda con toda la tensión de la vía." }
+      - { texto: "Unos 60 V, la mitad de la vía.", retro: "La tensión solo se reparte cuando circula corriente. Aquí no circula: los elementos cerrados no tienen caída." }
+      - { texto: "Depende de la resistencia nominal de la bobina.", retro: "Cortada, su resistencia es prácticamente infinita: toda la tensión aparece entre A1 y A2, sea cual sea su valor nominal." }
+    explicacion: "Por la ley de tensiones de Kirchhoff, las tensiones de la vía suman 120 V. Sin corriente, ningún elemento cerrado tiene caída, así que los 120 V aparecen entre los bornes del único elemento abierto: la bobina cortada. Medir con tensión es trabajo de personal calificado, con EPP y procedimiento; con el tablero desenergizado, el óhmetro confirma la bobina abierta."
+    dificultad: 2
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M1-L02
+    enunciado: "La bobina de un relé de 24 V CC tiene una resistencia de 160 Ω. Una vez estable la corriente, ¿cuánta corriente toma?"
+    respuesta: { valor: 0.15, unidad: "A", tolerancia: { abs: 0.005 }, decimales: 2 }
+    verificar: { expr: "24/160" }
+    erroresComunes:
+      - { valor: 6.67, tolerancia: { abs: 0.05 }, retro: "Dividiste la resistencia entre la tensión. La ley de Ohm es I = V/R." }
+      - { valor: 3840, tolerancia: { rel: 0.02 }, retro: "Multiplicaste V por R. La corriente es I = V/R." }
+      - { valor: 3.6, tolerancia: { abs: 0.05 }, retro: "Eso es la potencia en vatios (P = V²/R = 3,6 W). La corriente es I = V/R." }
+    explicacion: "En CC, con la corriente ya estable, la bobina solo se opone con la resistencia de su cobre: I = V/R = 24 V ÷ 160 Ω = 0,15 A, y consume 24 V × 0,15 A = 3,6 W. En CA cuenta además la oposición de la bobina a los cambios de corriente, que verás en M1-L07."
+    dificultad: 1

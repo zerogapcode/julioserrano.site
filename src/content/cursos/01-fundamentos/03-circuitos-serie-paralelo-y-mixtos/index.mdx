@@ -1,6 +1,249 @@
 ---
 codigo: M1-L03
 titulo: "Circuitos serie, paralelo y mixtos"
-estado: borrador
-actualizado: 2026-11-18
+descripcion: "Calcula la resistencia equivalente, las corrientes y las tensiones de circuitos serie, paralelo y mixtos, y lee los contactos en serie y en paralelo como lógica Y y O."
+nivel: basico
+duracionMin: 35
+lecturaMin: 11
+objetivos:
+  - "Calcular la resistencia equivalente de circuitos serie, paralelo y mixtos."
+  - "Calcular la corriente y la tensión de cada resistencia con la ley de Ohm, el divisor de tensión y el divisor de corriente."
+  - "Explicar por qué las cargas de una vivienda o un taller se conectan en paralelo y cómo suman corriente."
+  - "Identificar en un esquema de mando los contactos en serie como lógica Y y los contactos en paralelo como lógica O."
+  - "Verificar un circuito mixto con la calculadora de resistencias."
+terminosClave:
+  - { slug: circuito-serie, definicion: "Circuito con un solo camino: la misma corriente atraviesa todos sus elementos y la tensión de la fuente se reparte entre ellos." }
+  - { slug: circuito-paralelo, definicion: "Circuito en el que cada rama se conecta a los mismos dos puntos: todas tienen la misma tensión y sus corrientes se suman." }
+  - { slug: resistencia-equivalente, definicion: "Resistencia única que, puesta en lugar de un grupo, toma de la fuente la misma corriente con la misma tensión." }
+  - { slug: divisor-de-tension, definicion: "Reparto de la tensión entre resistencias en serie, en proporción a cada resistencia." }
+  - { slug: divisor-de-corriente, definicion: "Reparto de la corriente entre ramas en paralelo: la rama de menor resistencia lleva más corriente." }
+  - { slug: logica-y, definicion: "Función en la que la salida se activa solo si todas las condiciones se cumplen; en mando, contactos en serie." }
+prerrequisitos: [M1-L01, M1-L02]
+repasoDe: [M1-L01, M1-L02]
+herramientas:
+  - { tipo: calculadora, id: resistencias-serie-paralelo }
+practicas: []
+fichas: [F01]
+normas: ["IEC 60617", "IEC 60947-5-1", "IEC 60050-131"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-19
 ---
+
+## ¿Por qué importa?
+
+En un taller de Barquisimeto, un técnico enchufa una pistola de calor en la misma extensión larga donde ya trabajaba una lámpara incandescente, y la lámpara baja su brillo. En el tablero de al lado, un contactor no cierra porque uno de tres contactos en serie está abierto. Son dos situaciones distintas con una misma explicación: cómo se reparten la tensión y la corriente cuando los elementos van en serie o en paralelo.
+
+## Antes de empezar
+
+<Comprueba pregunta="Un calentador de 1500 W trabaja a 120 V. ¿Cuál es la resistencia de su elemento?">$R = V^2/P = (120\ \text{V})^2 / 1500\ \text{W} = 9{,}6\ \Omega$ (M1-L02). La vas a usar en el ejemplo resuelto.</Comprueba>
+
+<Comprueba pregunta="Si abres el circuito en cualquier punto, ¿qué le pasa a la corriente?">Deja de circular en todo el circuito: la corriente necesita un camino cerrado que salga de la fuente y vuelva a ella (M1-L01).</Comprueba>
+
+## El circuito serie: un solo camino
+
+En un circuito serie los elementos van uno detrás de otro y la corriente tiene un solo camino. De ahí salen tres reglas que vas a usar siempre:
+
+- **La corriente es la misma en todos los elementos.** Pongas el amperímetro donde lo pongas, lee lo mismo.
+- **Las resistencias se suman.** La resistencia equivalente es la que, sola, tomaría la misma corriente de la fuente.
+- **La tensión se reparte.** Cada resistencia tiene su caída de tensión, y la suma de las caídas es igual a la tensión de la fuente.
+
+<Formula nombre="Resistencia equivalente en serie" variables={[{s:'R_{eq}', d:'resistencia equivalente', u:'Ω'}, {s:'R_1 \\dots R_n', d:'resistencias en serie', u:'Ω'}]}>
+
+$$
+R_{eq} = R_1 + R_2 + \dots + R_n
+$$
+
+</Formula>
+
+En la figura, tres resistencias de 2 Ω, 4 Ω y 6 Ω están en serie con una fuente de 24 V CC. La equivalente es 12 Ω, así que la corriente es $I = 24\ \text{V} / 12\ \Omega = 2\ \text{A}$. Cada caída sale de la ley de Ohm: $V_1 = 2\ \text{A} \cdot 2\ \Omega = 4\ \text{V}$, $V_2 = 8\ \text{V}$ y $V_3 = 12\ \text{V}$. Suman 24 V.
+
+<Figura src="./img/m1-l03-f01.svg" alt="Circuito serie: una fuente de 24 V CC alimenta R1 de 2 Ω, R2 de 4 Ω y R3 de 6 Ω, una detrás de otra. La misma corriente de 2 A recorre todo el circuito y las caídas de 4 V, 8 V y 12 V suman los 24 V de la fuente." pie="Circuito serie: la corriente es la misma en todo el circuito y la tensión de la fuente se reparte en proporción a cada resistencia." />
+
+La resistencia mayor se queda con la mayor parte de la tensión. Esa es la idea del divisor de tensión, que te da la caída de una resistencia sin calcular antes la corriente:
+
+<Formula nombre="Divisor de tensión" variables={[{s:'V_k', d:'caída de tensión en la resistencia k', u:'V'}, {s:'V', d:'tensión aplicada al grupo en serie', u:'V'}, {s:'R_k', d:'resistencia k', u:'Ω'}, {s:'R_{eq}', d:'resistencia equivalente del grupo en serie', u:'Ω'}]}>
+
+$$
+V_k = V \cdot \frac{R_k}{R_{eq}}
+$$
+
+</Formula>
+
+Por ejemplo, $V_3 = 24\ \text{V} \cdot 6/12 = 12\ \text{V}$. El punto débil del circuito serie es que, si un elemento se abre, la corriente se corta en todo el circuito. Por eso el interruptor y el fusible van en serie con la <Termino slug="carga">carga</Termino> que controlan o protegen: justamente para poder cortarle la corriente.
+
+<Comprueba pregunta="En el circuito de la figura, R2 se abre. ¿Cuánta corriente circula y qué tensión marca un voltímetro entre los bornes de R2?">No circula corriente (0 A). Sin corriente, R1 y R3 no tienen caída, así que entre los bornes de R2 aparecen los 24 V completos de la fuente. Lo vas a usar para buscar fallas en M1-L04.</Comprueba>
+
+## El circuito paralelo: la misma tensión en cada rama
+
+En un circuito paralelo cada carga se conecta directamente a los dos conductores que vienen de la fuente. Hay tantos caminos como ramas, y las reglas cambian:
+
+- **Todas las ramas tienen la misma tensión**: la de la fuente.
+- **Cada rama toma su propia corriente**, según su resistencia: $I_k = V / R_k$.
+- **La corriente total es la suma** de las corrientes de las ramas.
+
+Así se conectan las cargas de una vivienda o de un taller. La lámpara, la nevera y el horno microondas reciben cada uno sus 120 V y funcionan por su cuenta: si una lámpara se funde, lo demás sigue trabajando. Pero cada carga que enchufas suma su corriente, y el total pasa por los mismos conductores y el mismo interruptor automático (breaker) del tablero.
+
+<Formula nombre="Resistencia equivalente en paralelo" variables={[{s:'R_{eq}', d:'resistencia equivalente', u:'Ω'}, {s:'R_1 \\dots R_n', d:'resistencias de las ramas', u:'Ω'}]}>
+
+$$
+\frac{1}{R_{eq}} = \frac{1}{R_1} + \frac{1}{R_2} + \dots + \frac{1}{R_n} \qquad R_{eq} = \frac{R_1 \cdot R_2}{R_1 + R_2}\ \text{(dos ramas)}
+$$
+
+</Formula>
+
+La resistencia equivalente de un paralelo siempre es menor que la menor de las ramas, porque cada rama nueva abre otro camino a la corriente. Si las $n$ ramas son iguales, $R_{eq} = R/n$.
+
+En la figura, tres cargas de 60 Ω, 40 Ω y 24 Ω están conectadas a 120 V. Toman 2 A, 3 A y 5 A; la fuente entrega 10 A y la equivalente es $120\ \text{V} / 10\ \text{A} = 12\ \Omega$, menos que los 24 Ω de la rama más pequeña.
+
+<Figura src="./img/m1-l03-f02.svg" alt="Circuito paralelo: una fuente de 120 V alimenta tres ramas conectadas entre L y N, R1 de 60 Ω, R2 de 40 Ω y R3 de 24 Ω. Cada rama tiene 120 V y toma 2 A, 3 A y 5 A; la fuente entrega la suma, 10 A, y la resistencia equivalente es 12 Ω." pie="Circuito paralelo: cada rama tiene la tensión de la fuente y la corriente total es la suma de las corrientes de las ramas." />
+
+Con dos ramas, la corriente se reparte al revés que la tensión en serie: la rama de menor resistencia lleva más corriente. Es el divisor de corriente:
+
+<Formula nombre="Divisor de corriente (dos ramas)" variables={[{s:'I_1', d:'corriente de la rama 1', u:'A'}, {s:'I', d:'corriente que entra al paralelo', u:'A'}, {s:'R_1,\\ R_2', d:'resistencias de las ramas 1 y 2', u:'Ω'}]}>
+
+$$
+I_1 = I \cdot \frac{R_2}{R_1 + R_2}
+$$
+
+</Formula>
+
+Si entran 5 A a un paralelo de 60 Ω y 40 Ω, por la de 60 Ω pasan $5\ \text{A} \cdot 40/100 = 2\ \text{A}$ y por la de 40 Ω, los 3 A restantes. Fíjate que en la fórmula de $I_1$ va arriba $R_2$, la resistencia de la *otra* rama.
+
+<Comprueba pregunta="Al circuito de la figura le agregas una cuarta carga de 24 Ω. ¿Qué pasa con la corriente total y con las otras ramas?">La corriente total sube de 10 A a 15 A, porque la nueva rama toma 5 A, y la equivalente baja a 8 Ω. Las otras ramas no cambian si la fuente mantiene los 120 V: siguen con sus 2 A, 3 A y 5 A.</Comprueba>
+
+## Circuitos mixtos: reducir y volver
+
+Un circuito mixto combina tramos en serie y en paralelo. No necesitas fórmulas nuevas: lo resuelves por partes con las reglas que ya conoces.
+
+1. Busca los grupos que están claramente en serie o en paralelo, empezando por los más internos.
+2. Cambia cada grupo por su resistencia equivalente y vuelve a dibujar el circuito.
+3. Repite hasta que quede una sola resistencia, $R_{eq}$, y calcula la corriente total: $I = V / R_{eq}$.
+4. Devuélvete por los dibujos: en cada tramo en serie usa la corriente para hallar las caídas; en cada paralelo usa su tensión para hallar las corrientes de las ramas.
+
+En la figura, $R_1 = 4\ \Omega$ está en serie con el paralelo de $R_2 = 6\ \Omega$ y $R_3 = 12\ \Omega$, a 24 V. El paralelo equivale a $R_{23} = 6 \cdot 12 / 18 = 4\ \Omega$, la serie suma 8 Ω y la corriente total es 3 A. De vuelta al circuito original, $R_1$ se queda con $3\ \text{A} \cdot 4\ \Omega = 12\ \text{V}$ y al paralelo le llegan los otros 12 V: pasan 2 A por $R_2$ y 1 A por $R_3$.
+
+<Figura src="./img/m1-l03-f03.svg" alt="Circuito mixto de 24 V: R1 de 4 Ω en serie con el paralelo de R2 de 6 Ω y R3 de 12 Ω. Primero el paralelo se reduce a R23 de 4 Ω; después la serie suma 8 Ω y la corriente total es 3 A. De vuelta: 12 V en R1, 12 V en el paralelo, 2 A por R2 y 1 A por R3." pie="Circuito mixto: se reduce por grupos hasta una sola resistencia y se vuelve al circuito original para hallar cada tensión y cada corriente." />
+
+Cierra siempre con dos comprobaciones: las caídas en serie suman la tensión de la fuente (12 V + 12 V = 24 V) y las corrientes de las ramas suman la que entra al paralelo (2 A + 1 A = 3 A). Son las leyes de Kirchhoff, que verás en la próxima lección.
+
+Un caso muy común es una extensión, o el conductor de un circuito, que alimenta varias cargas. Sus conductores tienen una resistencia pequeña en serie con el paralelo de las cargas y se quedan con una parte de la tensión. Esa es la caída de tensión, que calcularás en detalle en M3-L05.
+
+<Comprueba pregunta="En el circuito de la figura se abre R3. ¿Cuál es la nueva corriente total?">Queda $R_1$ en serie con $R_2$: $R_{eq} = 4 + 6 = 10\ \Omega$ e $I = 24\ \text{V} / 10\ \Omega = 2{,}4\ \text{A}$. La corriente baja porque se perdió un camino.</Comprueba>
+
+## Contactos en serie y en paralelo: lógica Y y lógica O
+
+Un contacto cerrado es casi un cable (resistencia casi cero) y uno abierto es un corte (resistencia enorme). Por eso las reglas de serie y paralelo deciden si una carga recibe tensión o no. Es la base de todos los esquemas de mando del módulo 5.
+
+- **Contactos en serie = <Termino slug="logica-y">lógica Y</Termino>.** La corriente tiene que atravesarlos todos: la carga funciona solo si están cerrados A **y** B.
+- **Contactos en paralelo = <Termino slug="logica-o">lógica O</Termino>.** Basta con un camino cerrado: la carga funciona si está cerrado A **o** B, o los dos.
+
+En la figura, los cuatro pulsadores tienen contactos NA (13-14), que se cierran mientras los pulsas. La lámpara -H3 de la vía 1 enciende solo con -S1 y -S2 pulsados a la vez. La lámpara -H4 de la vía 2 enciende con -S3, con -S4 o con los dos.
+
+```esquema titulo="Contactos en serie (lógica Y) y en paralelo (lógica O)" id="m1-l03-f04"
+alimentacion: 120 V CA, F3
+F3 = fusible
+S1 = pulsador "A"
+S2 = pulsador "B"
+S3 = pulsador "C"
+S4 = pulsador "D"
+H3 = lampara blanco "A y B"
+H4 = lampara blanco "C o D"
+via: S1[13-14] S2[13-14] H3
+via: ( S3[13-14] | S4[13-14] ) H4
+```
+
+<Tabla titulo="Contactos NA en serie y en paralelo: estado de la lámpara">
+
+| Contacto A | Contacto B | En serie (Y) | En paralelo (O) |
+|---|---|---|---|
+| abierto | abierto | apagada | apagada |
+| cerrado | abierto | apagada | encendida |
+| abierto | cerrado | apagada | encendida |
+| cerrado | cerrado | encendida | encendida |
+
+</Tabla>
+
+Esta regla explica decisiones de diseño que verás en el módulo 5. Los pulsadores de paro van en serie, porque cualquiera de ellos debe poder cortar; las marchas van en paralelo, porque cualquiera debe poder arrancar. Y una bomba de tanque elevado arranca solo si el selector está en «Automático» **y** el flotador pide agua: dos contactos en serie.
+
+<Comprueba pregunta="Quieres que una lámpara de aviso encienda si se abre cualquiera de tres puertas. Cada puerta tiene un final de carrera con un contacto que se cierra al abrirla. ¿Conectas los tres contactos en serie o en paralelo?">En paralelo: basta con que se abra una puerta (lógica O) para que haya un camino cerrado hasta la lámpara. En serie, la lámpara solo encendería con las tres puertas abiertas a la vez.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Pistola de calor y lámpara en una extensión larga" verificar={[{expr:'120^2/100', esperado:144}, {expr:'9.6*144/(9.6+144)', esperado:9}, {expr:'0.6+9', esperado:9.6}, {expr:'120/9.6', esperado:12.5}, {expr:'12.5*0.6', esperado:7.5}, {expr:'120-7.5', esperado:112.5}, {expr:'12.5*9', esperado:112.5}, {expr:'112.5/9.6', esperado:11.72}, {expr:'112.5/144', esperado:0.78}, {expr:'11.72+0.78', esperado:12.5}, {expr:'112.5^2/9.6', esperado:1318.4}, {expr:'112.5^2/144', esperado:87.9}, {expr:'12.5^2*0.6', esperado:93.75}, {expr:'93.75+1318.4+87.9', esperado:1500}, {expr:'120*12.5', esperado:1500}]}>
+  <Datos>Tomacorriente de 120 V · pistola de calor de 1500 W a 120 V ($R_P = 9{,}6\ \Omega$) · lámpara incandescente de 100 W a 120 V · los dos conductores de la extensión, ida y vuelta, suman $r = 0{,}6\ \Omega$.</Datos>
+  <Paso n="1" titulo="Resistencia de la lámpara">$R_L = \dfrac{V^2}{P} = \dfrac{(120\ \text{V})^2}{100\ \text{W}} = 144\ \Omega$ <Porque>Sale de los datos de placa, como en M1-L02. Supón que las resistencias no cambian con la tensión: en un filamento real cambian un poco con la temperatura, y el ventilador de la pistola consume muy poco.</Porque></Paso>
+  <Paso n="2" titulo="Reduce el paralelo">$R_{PL} = \dfrac{9{,}6 \cdot 144}{9{,}6 + 144} = 9\ \Omega$ <Porque>Las dos cargas están conectadas entre los mismos dos conductores, al final de la extensión: tienen la misma tensión.</Porque></Paso>
+  <Paso n="3" titulo="Suma la serie">$R_{eq} = r + R_{PL} = 0{,}6\ \Omega + 9\ \Omega = 9{,}6\ \Omega$ <Porque>Toda la corriente de las cargas pasa por los conductores de la extensión: están en serie con el paralelo.</Porque></Paso>
+  <Paso n="4" titulo="Corriente total">$I = \dfrac{120\ \text{V}}{9{,}6\ \Omega} = 12{,}5\ \text{A}$ <Porque>Ley de Ohm aplicada al circuito reducido. Supón que el tomacorriente mantiene sus 120 V.</Porque></Paso>
+  <Paso n="5" titulo="Caídas de tensión">$V_r = 12{,}5\ \text{A} \cdot 0{,}6\ \Omega = 7{,}5\ \text{V}$ y $V_{PL} = 120\ \text{V} - 7{,}5\ \text{V} = 112{,}5\ \text{V}$ <Porque>En serie, las caídas suman la tensión de la fuente. También sale directo: $12{,}5\ \text{A} \cdot 9\ \Omega = 112{,}5\ \text{V}$.</Porque></Paso>
+  <Paso n="6" titulo="Corrientes de las ramas">$I_P = \dfrac{112{,}5\ \text{V}}{9{,}6\ \Omega} = 11{,}72\ \text{A}$ e $I_L = \dfrac{112{,}5\ \text{V}}{144\ \Omega} = 0{,}78\ \text{A}$ <Porque>Las dos ramas tienen los mismos 112,5 V; la de menor resistencia, la pistola, lleva casi toda la corriente.</Porque></Paso>
+  <Resultado>Las cargas reciben 112,5 V, no 120 V. Corriente total: 12,5 A; pistola de calor: 11,7 A; lámpara: 0,78 A. La pistola entrega unos 1318 W en vez de 1500 W, y la lámpara baja su brillo.</Resultado>
+  <Comprobacion>Corrientes: 11,72 A + 0,78 A = 12,5 A ✓. Potencias: 93,75 W en la extensión + 1318,4 W en la pistola + 87,9 W en la lámpara = 1500 W = 120 V × 12,5 A ✓. Esos 93,75 W calientan la extensión.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="La misma extensión, solo con la lámpara">
+  <Paso n="1" visible>Desenchufas la pistola de calor. Queda la lámpara de 144 Ω en serie con los 0,6 Ω de la extensión: $R_{eq} = 144{,}6\ \Omega$.</Paso>
+  <Paso n="2" oculto respuesta="0.83" unidad="A" tolerancia="0.01">Calcula la corriente: $I = 120\ \text{V} / 144{,}6\ \Omega$.</Paso>
+  <Paso n="3" oculto respuesta="119.5" unidad="V" tolerancia="0.1">Calcula la tensión en la lámpara: $V_L = I \cdot 144\ \Omega$.</Paso>
+  <Paso n="4" oculto pregunta="¿Por qué ahora la extensión casi no le quita tensión a la lámpara?">Porque su caída es $V_r = I \cdot r$. Con 0,83 A, la extensión se queda con unos 0,5 V; con 12,5 A se quedaba con 7,5 V. La caída crece con la corriente: por eso se nota cuando conectas cargas grandes.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m1-l03-r01" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Regionalismos «serie» (tira de luces de Navidad), «bombillito» y «regleta (multitoma)»; confirmar uso local.">
+En Venezuela a la tira de luces de Navidad se le dice «serie», y el nombre tiene su razón: en las series de bombillitos incandescentes, los bombillitos van conectados en serie. La regleta (multitoma), en cambio, es un paralelo: cada aparato que enchufas en ella recibe los 120 V y suma su corriente a la del cable que la alimenta.
+</Revision>
+
+<Revision id="m1-l03-r02" tipo="fabricante" severidad="baja" ref="Datos del fabricante de cada serie" confianza="media" estado="pendiente" motivo="Número de bombillitos, tensión por bombillito, derivación interna y circuito de las series de LED dependen del fabricante.">
+En una serie de 50 bombillitos iguales conectada a 120 V, cada uno recibe $120\ \text{V} / 50 = 2{,}4\ \text{V}$: es un divisor de tensión. Muchas traen en cada bombillito una derivación interna que lo puentea cuando se funde, para que los demás sigan encendidos; las series de LED reparten la tensión con resistencias o con un pequeño circuito, según el fabricante.
+</Revision>
+
+Si una serie vieja se apaga completa, desenchúfala y busca el bombillito flojo o fundido: en serie, un solo punto abierto corta todo el circuito.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Cargas en paralelo y mediciones de resistencia">
+- Cada carga que conectas en paralelo suma su corriente. Una extensión o una regleta que lleva más corriente de la que indica su etiqueta se calienta aunque cada aparato funcione bien: reparte las cargas en otros circuitos.
+- <Revision id="m1-l03-r03" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Práctica general de medición con óhmetro y de iniciación con baja tensión; el procedimiento para dejar un circuito sin tensión se trata en los módulos 2 y 6.">El óhmetro mide con su propia pila: úsalo solo en un circuito sin tensión. Cómo dejar un circuito sin tensión de forma segura lo verás en los módulos 2 y 6. Para practicar estos cálculos midiendo, usa una fuente de 12 V o 24 V CC y resistencias, con instructor, nunca la tensión de un tomacorriente.</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Sumar las resistencias de un paralelo** → en paralelo se suman los inversos; el resultado siempre es menor que la rama más pequeña.
+- **Creer que en serie la corriente «se gasta» en cada resistencia** → la corriente es la misma en todo el circuito serie; lo que se reparte es la tensión.
+- **Quedarse con la resistencia equivalente** → $R_{eq}$ solo da la corriente total; las caídas y las corrientes de cada rama se hallan devolviéndote al circuito original.
+- **Medir con el óhmetro una resistencia que sigue conectada** → lees el paralelo con todo lo que está unido a ella; con el circuito sin tensión, suelta uno de sus extremos antes de medir.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="resistencias-serie-paralelo">Pulsa el ejemplo «Mixto» o escribe `4 + (6 // 12)` con 24 V: es el circuito mixto de esta lección. Resultado esperado: $R_{eq} = 8\ \Omega$, $I = 3\ \text{A}$, 12 V en la resistencia de 4 Ω y en el paralelo, 2 A por la de 6 Ω y 1 A por la de 12 Ω.</Herramienta>
+
+<Herramienta tipo="calculadora" id="resistencias-serie-paralelo">Escribe `0,6 + (9,6 // 144)` con 120 V, el circuito del ejemplo resuelto. Resultado esperado: $R_{eq} = 9{,}6\ \Omega$, $I = 12{,}5\ \text{A}$, 7,5 V en la extensión, 112,5 V en las cargas, 11,72 A en la pistola y unos 781 mA en la lámpara.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- Serie: un solo camino y la misma corriente; las resistencias se suman y las caídas suman la tensión de la fuente (divisor de tensión).
+- Paralelo: la misma tensión en cada rama; las corrientes se suman y $R_{eq}$ es menor que la rama más pequeña (divisor de corriente).
+- Mixto: reduce por grupos hasta $R_{eq}$, calcula la corriente total y devuélvete al circuito original; cierra comprobando las sumas.
+- Las cargas de casas y talleres van en paralelo: cada una recibe sus 120 V, pero todas suman corriente en el mismo circuito, extensión o regleta.
+- Contactos en serie = lógica Y; contactos en paralelo = lógica O: por eso los paros van en serie y las marchas en paralelo.
+</Resumen>
+
+<FichaDescarga id="f01-formulas-esenciales-de-electricidad" />
+
+## Normas y fuentes
+
+- IEC 60050-131: Vocabulario Electrotécnico Internacional, parte de teoría de circuitos.
+- IEC 60617: símbolos gráficos para esquemas (equivalente a DIN EN 60617), usados en las figuras.
+- IEC 60947-5-1: pulsadores, contactos auxiliares y marcado de bornes (13-14 = contacto NA).
+- Calculadora «Resistencias en serie, paralelo y mixtas» del sitio (C02): modelo ideal con resistencias fijas.

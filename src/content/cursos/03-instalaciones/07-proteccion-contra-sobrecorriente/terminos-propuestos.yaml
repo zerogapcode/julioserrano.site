@@ -1,0 +1,38 @@
+# Términos que usa M3-L07 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: corriente-presunta
+    termino: "corriente presunta"
+    ingles: "prospective current"
+    categoria: instalaciones
+    definicion: "Corriente que circularía en un cortocircuito si la protección se sustituyera por un conductor de impedancia despreciable; sirve para comparar con la corriente limitada."
+    relacionados: [corriente-de-cortocircuito, fusible-limitador-de-corriente]
+    leccion: M3-L07
+  - slug: fusible-limitador-de-corriente
+    termino: "fusible limitador de corriente"
+    ingles: "current-limiting fuse"
+    categoria: instalaciones
+    definicion: "Fusible que, dentro de su rango limitador, abre un cortocircuito en menos de medio ciclo, antes de que la corriente alcance su pico presunto."
+    relacionados: [fusible, corriente-presunta, fusible-clase-j, fusible-clase-rk5]
+    leccion: M3-L07
+  - slug: camara-de-extincion
+    termino: "cámara de extinción"
+    ingles: "arc chute"
+    categoria: instalaciones
+    definicion: "Parte de un interruptor automático o contactor formada por placas metálicas que dividen, alargan y enfrían el arco para apagarlo al abrir."
+    relacionados: [interruptor-automatico]
+    leccion: M3-L07
+  - slug: carga-continua
+    termino: "carga continua"
+    ingles: "continuous load"
+    categoria: normativa
+    definicion: "Carga cuya corriente máxima se mantiene durante 3 horas o más; el CEN la cuenta al 125 % para dimensionar conductores y protecciones."
+    relacionados: [interruptor-automatico, ampacidad]
+    leccion: M3-L07
+  - slug: corriente-de-cortocircuito-disponible
+    termino: "corriente de cortocircuito disponible"
+    ingles: "available fault current"
+    categoria: instalaciones
+    definicion: "Corriente máxima que puede circular en un punto de la instalación durante un cortocircuito franco; con ella se comprueba la capacidad de interrupción."
+    relacionados: [capacidad-de-interrupcion, corriente-de-cortocircuito]
+    leccion: M3-L07

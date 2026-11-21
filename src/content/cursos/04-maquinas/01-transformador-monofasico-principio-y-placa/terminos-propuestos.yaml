@@ -1,0 +1,35 @@
+# Términos que usa M4-L01 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: derivacion-del-transformador
+    termino: "derivación del transformador"
+    ingles: "tap"
+    categoria: maquinas
+    definicion: "Toma intermedia de un devanado, casi siempre el de alta, que cambia un poco la relación de transformación para corregir una tensión de red alta o baja; en distribución se cambia sin tensión."
+    sinonimos: ["derivaciones", "tap", "taps"]
+    relacionados: [transformador, relacion-de-transformacion, placa-de-datos]
+    leccion: M4-L01
+  - slug: corriente-de-excitacion
+    termino: "corriente de excitación"
+    ingles: "exciting current"
+    categoria: maquinas
+    definicion: "Corriente pequeña que toma el primario de un transformador con el secundario abierto; magnetiza el núcleo y cubre las pérdidas en el hierro."
+    sinonimos: ["corriente de vacío"]
+    relacionados: [transformador, perdidas-en-el-hierro, devanado-primario]
+    leccion: M4-L01
+  - slug: nivel-basico-de-aislamiento-al-impulso
+    termino: "nivel básico de aislamiento al impulso"
+    sigla: NBI
+    ingles: "basic impulse insulation level (BIL)"
+    categoria: maquinas
+    definicion: "Valor de cresta de la sobretensión de impulso, como la de un rayo, que el aislamiento de un equipo soporta sin perforarse; figura en la placa de los transformadores."
+    sinonimos: ["BIL"]
+    relacionados: [transformador, placa-de-datos]
+    leccion: M4-L01
+  - slug: rendimiento-del-transformador
+    termino: "rendimiento del transformador"
+    ingles: "transformer efficiency"
+    categoria: maquinas
+    definicion: "Cociente entre la potencia activa que entrega el transformador y la que toma; es máximo cuando las pérdidas en el cobre igualan a las del hierro."
+    relacionados: [eficiencia, perdidas-en-el-hierro, perdidas-en-el-cobre]
+    leccion: M4-L01

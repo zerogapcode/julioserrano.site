@@ -1,6 +1,233 @@
 ---
 codigo: M2-L02
-titulo: "El multímetro: tensión, corriente, resistencia y continuidad"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Multímetro: tensión, corriente, resistencia y continuidad"
+descripcion: "Conecta bien el multímetro para medir tensión, corriente, resistencia, continuidad y diodos, evita el cortocircuito del borne A y reconoce las lecturas engañosas."
+nivel: basico
+duracionMin: 35
+lecturaMin: 13
+objetivos:
+  - "Conectar el multímetro en paralelo para medir tensión y en serie para medir corriente, con las puntas en los bornes correctos."
+  - "Medir resistencia, continuidad y diodos solo en circuitos sin tensión y con el elemento aislado."
+  - "Comprobar la bobina de un contactor con el voltímetro y con el óhmetro."
+  - "Identificar una tensión fantasma y confirmarla con el modo LoZ."
+  - "Calcular cuánto se equivoca un multímetro de respuesta promedio con una corriente a pulsos."
+terminosClave:
+  - { slug: multimetro, definicion: "Instrumento que reúne voltímetro, amperímetro y óhmetro, más funciones como continuidad y prueba de diodos; el selector y los bornes deciden qué mide." }
+  - { slug: verdadero-valor-eficaz, definicion: "Valor eficaz real de una onda de cualquier forma, no solo senoidal; lo calculan los multímetros TRMS." }
+  - { slug: tension-fantasma, definicion: "Lectura falsa en un conductor sin conexión, causada por su acoplamiento capacitivo con conductores energizados vecinos; no puede entregar corriente." }
+  - { slug: modo-de-baja-impedancia, definicion: "Función del multímetro que baja la impedancia de entrada del voltímetro a unos pocos kilohmios para que desaparezcan las tensiones fantasma." }
+  - { slug: prueba-de-continuidad, definicion: "Medición de resistencia, sin tensión, con un aviso sonoro cuando hay un camino de baja resistencia entre dos puntos." }
+  - { slug: prueba-de-diodos, definicion: "Función que hace pasar una corriente pequeña por un diodo y muestra su caída de tensión directa; en sentido inverso marca OL." }
+prerrequisitos: [M1-L02, M1-L04, M2-L01]
+repasoDe: [M1-L04, M1-L06, M2-L01]
+herramientas:
+  - { tipo: simulador, id: diagnostico, retos: [r2, r3] }
+practicas: [P01]
+fichas: [F12]
+normas: ["IEC 61010-1", "IEC 61010-2-033", "IEC 60050-300"]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-19
 ---
+
+## ¿Por qué importa?
+
+En el taller de una embotelladora de Barquisimeto, un técnico mide la corriente de un solenoide con la punta roja en el borne A. Después apoya las mismas puntas en un tomacorriente para ver si hay tensión. Un chasquido y la pantalla se apaga: el fusible interno cortó un cortocircuito. En un tablero de 480 V pudo ser un arco en la cara. El multímetro es tu herramienta más usada y la que más se conecta mal.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿Qué representan los 120 V de un tomacorriente y cuál es el valor pico de esa onda?">Son el valor eficaz: la tensión continua que calentaría igual una resistencia. En una senoide el pico es √2 veces mayor: unos 170 V (M1-L06).</Comprueba>
+
+<Comprueba pregunta="Antes de dar por muerto un circuito con tu multímetro, ¿qué compruebas antes y después de medir?">Que el instrumento funciona: lo pruebas en una fuente con tensión conocida, mides el circuito y lo vuelves a probar en la fuente. Es la prueba vivo-muerto-vivo de M2-L01.</Comprueba>
+
+## Bornes, rangos y las tres conexiones
+
+El multímetro reúne voltímetro, amperímetro y óhmetro, más la prueba de continuidad y la de diodos. Dos cosas deciden qué mide: el selector, que elige la función, y los bornes donde enchufas las puntas, que eligen el camino interno.
+
+<Revision id="m2-l02-r01" tipo="fabricante" severidad="media" ref="Manuales de multímetros digitales" confianza="media" estado="pendiente" motivo="Distribución típica de bornes, corrientes máximas y fusibles de multímetros digitales; varían según el modelo y el fabricante.">
+La punta negra va siempre en COM. La roja va en V Ω para tensión, resistencia, continuidad y diodos; en mA para corrientes pequeñas, de unos cientos de miliamperios como máximo; y en A para corrientes de hasta unos 10 A. Cada borne de corriente tiene su propio fusible, del valor y el tipo que indica el fabricante.
+</Revision>
+
+Si el multímetro no tiene autorrango, empieza en el rango más alto y baja. «OL» quiere decir que la magnitud supera el rango; en el óhmetro, que el circuito está abierto. Elige también el tipo de tensión: la posición de alterna (V~) o la de continua.
+
+Las tres conexiones básicas:
+
+- **Tensión, en paralelo.** Apoyas las puntas en dos puntos del circuito energizado, sin abrir nada. <Revision id="m2-l02-r02" tipo="fabricante" severidad="baja" ref="Manuales de multímetros digitales" confianza="alta" estado="pendiente" motivo="Impedancia de entrada típica de la función de tensión de un multímetro digital; depende del modelo.">El voltímetro tiene una impedancia de entrada muy alta, del orden de 10 MΩ en la mayoría de los multímetros digitales, así que casi no toma corriente ni altera lo que mide.</Revision>
+- **Corriente, en serie.** Abres el circuito y lo cierras a través del multímetro: toda la corriente de la carga pasa por él. El amperímetro tiene una resistencia casi nula para no robarle tensión a la carga.
+- **Resistencia, sin tensión.** El óhmetro hace circular su propia corriente y calcula R = V/I; una tensión externa falsea la lectura y puede dañarlo.
+
+<Figura src="./img/m2-l02-f01.svg" alt="Tres circuitos con una fuente de 120 V y una carga: el voltímetro conectado entre los extremos de la carga energizada, el amperímetro intercalado en el conductor abierto y el óhmetro sobre la carga con el interruptor abierto y un cable suelto." pie="Tensión en paralelo, corriente en serie y resistencia sin tensión, con el selector y los bornes de cada caso." />
+
+Antes de conectar, revisa la categoría de medición y la tensión nominal del multímetro y de sus puntas: tienen que ser las del punto donde vas a medir (M2-L01).
+
+<Comprueba pregunta="Vas a medir la tensión de un tomacorriente. ¿Dónde van las puntas y en qué posición el selector?">Negra en COM, roja en V Ω y selector en V~. Apoyas las puntas en los dos contactos, en paralelo, sin abrir nada.</Comprueba>
+
+## Corriente en serie y el error del borne A
+
+Para medir corriente con las puntas hay que abrir el circuito: soltar un cable e intercalar el multímetro. Por dentro, la corriente pasa por el fusible del borne y por un shunt, una resistencia de centésimas de ohmio. El instrumento mide la pequeña caída de tensión en el shunt y la convierte en amperios.
+
+Por eso el borne A es peligroso. Si olvidas la punta roja en A y la apoyas en dos puntos con tensión, conectas un trozo de cable grueso entre ellos: un cortocircuito. La corriente solo la limitan la impedancia de la red y las centésimas de ohmio del multímetro, y solo la corta su fusible.
+
+<Figura src="./img/m2-l02-f02.svg" alt="Multímetro con la punta roja en el borne A y la negra en COM, apoyadas entre L1 y N: la corriente de cortocircuito atraviesa el fusible HRC y el shunt de unas centésimas de ohmio; la punta roja debía ir en el borne V Ω." pie="El error que más accidentes causa: en el borne A, el multímetro une L1 con N casi sin resistencia." />
+
+<Revision id="m2-l02-r03" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Descripción del riesgo de arco con el borne de corriente y del papel del fusible HRC; las categorías de medición y el EPP se tratan, con sus marcas propias, en M2-L01 y M6-L06.">
+En un tomacorriente de 120 V ese corto puede llegar a cientos de amperios; en un tablero de 480 V, a miles, con un arco que quema manos y cara. Lo detiene el fusible de alta capacidad de ruptura (HRC) del borne A, hecho para cortar esa corriente sin estallar. Si lo cambias, usa el del valor, la tensión y la capacidad de interrupción que indica el fabricante; nunca un fusible de vidrio común ni un puente.
+</Revision>
+
+Tres hábitos te protegen:
+
+- Al terminar de medir corriente, devuelve la punta roja a V Ω de inmediato.
+- Antes de apoyar las puntas, mira a la vez el selector y los bornes. <Revision id="m2-l02-r04" tipo="fabricante" severidad="baja" ref="Manuales de multímetros digitales" confianza="media" estado="pendiente" motivo="La alerta de borne de corriente existe solo en algunos modelos.">Algunos modelos pitan si la punta está en A y el selector no está en corriente.</Revision>
+- <Revision id="m2-l02-r05" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Práctica recomendada: limitar la medición de corriente en serie a circuitos de poca energía y usar la pinza para el resto.">Mide en serie solo circuitos de poca energía: bobinas de mando, lazos de 4 a 20 mA, cargas pequeñas. Para la corriente de motores y alimentadores usa la pinza amperimétrica, que mide sin abrir el circuito (M2-L03).</Revision>
+
+<Comprueba pregunta="Con el selector en A y la punta roja en el borne A, ¿qué resistencia hay entre las puntas? ¿Qué pasa si las apoyas en un tomacorriente?">Centésimas de ohmio: las del shunt, el fusible y las puntas. En el tomacorriente harías un cortocircuito que tendría que abrir el fusible HRC.</Comprueba>
+
+## Resistencia, continuidad, diodos y la bobina del contactor
+
+En resistencia, continuidad y diodos, el multímetro inyecta una corriente propia, pequeña, y mide la tensión que aparece: solo funcionan sin tensión y con los capacitores descargados.
+
+- **Resistencia.** Lee en Ω, kΩ o MΩ; «OL» es circuito abierto. El óhmetro lee también los caminos en paralelo, incluso tu cuerpo si sostienes las dos puntas: para medir un elemento solo, suelta uno de sus extremos.
+- **Continuidad.** Resistencia con pitido: suena con un camino de baja resistencia, <Revision id="m2-l02-r06" tipo="fabricante" severidad="baja" ref="Manuales de multímetros digitales" confianza="alta" estado="pendiente" motivo="El umbral del aviso de continuidad cambia de un modelo a otro.">por debajo de un umbral que fija el fabricante</Revision>. Sirve para identificar conductores o probar un fusible fuera de su base. El pitido dice que hay camino, no que la unión sea buena: un borne flojo de pocos ohmios también suena, y con carga se calienta.
+- **Diodos.** La pantalla muestra la caída directa: de 0,5 V a 0,8 V en un diodo de silicio, y OL con las puntas invertidas. Casi 0 V en los dos sentidos es un diodo en corto; OL en los dos, abierto. Así revisas el diodo de supresión de una bobina de 24 V CC.
+
+La prueba de la bobina de un contactor junta todo. En la figura, la bobina de -K1 va de A1 (conductor 4) a A2 (neutro). Si -K1 no cierra al pulsar la marcha:
+
+```esquema titulo="Vía de -K1 con los conductores numerados para medir" id="m2-l02-f03"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] {5} H1
+via: F2[97-98] {6} H2
+potencia: directo Q1 K1 F2 M1
+```
+
+<Pasos>
+1. Con -S2 pulsado, mide la tensión entre A1 y A2 (con tensión: personal calificado, con EPP). Si no llegan 120 V, la falla está en la vía o en el retorno a N: síguela con el voltímetro respecto a N, como en M1-L04.
+2. <Revision id="m2-l02-r07" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Remite al procedimiento de trabajo sin tensión; el procedimiento completo, con sus marcas de severidad alta, está en M2-L01, M6-L03 y M6-L04.">Si llegan y -K1 no cierra, sospecha de la bobina o de su mecánica. Abre el interruptor que alimenta el tablero (-Q1 en el simulador), bloquéalo, etiquétalo y verifica la ausencia de tensión con la prueba vivo-muerto-vivo.</Revision>
+3. Suelta el conductor de A2 para aislar la bobina.
+4. Con el selector en Ω, mide entre A1 y A2.
+5. <Revision id="m2-l02-r08" tipo="fabricante" severidad="media" ref="Datos de la bobina del fabricante" confianza="media" estado="pendiente" motivo="La resistencia de una bobina depende del modelo y de su tensión; el criterio de espiras en corto es orientativo.">Compara: OL es bobina abierta; un valor muy por debajo del de una bobina igual sana o del dato del fabricante indica espiras en corto. Si es normal, revisa la armadura y la tensión de placa de la bobina.</Revision>
+</Pasos>
+
+<Comprueba pregunta="Con -S2 pulsado mediste 120 V entre A1 y A2, y bajo bloqueo el óhmetro marca OL en la bobina. ¿Qué concluyes?">Bobina abierta: recibe tensión, pero no deja pasar corriente. Antes de cambiarla, averigua por qué se quemó: tensión equivocada, calor o un contactor que no cerraba del todo.</Comprueba>
+
+## Lecturas engañosas: tensión fantasma y valor eficaz
+
+Un voltímetro de 10 MΩ es tan sensible que puede marcar tensión donde no la hay. Un conductor sin conexión que corre junto a conductores energizados, en la misma tubería o cable, se acopla con ellos por capacitancia. El voltímetro casi no carga ese acoplamiento y marca una tensión fantasma, de decenas de voltios o incluso cerca de la de la red, que no puede entregar corriente.
+
+<Figura src="./img/m2-l02-f04.svg" alt="Un conductor sin conexión, abierto en un extremo, comparte tubería con L1 a 120 V y se acopla con él por capacitancia: el multímetro de 10 MΩ marca 48 V entre ese conductor y N, y en modo LoZ marca casi 0 V." pie="Tensión fantasma: el acoplamiento capacitivo engaña al voltímetro de alta impedancia; el modo LoZ la hace desaparecer." />
+
+<Revision id="m2-l02-r09" tipo="fabricante" severidad="media" ref="Manuales de multímetros con función LoZ" confianza="media" estado="pendiente" motivo="Impedancia del modo LoZ y sus limitaciones según manuales de fabricantes; varían según el modelo.">
+El modo de baja impedancia (LoZ) baja la entrada del voltímetro a unos pocos kilohmios. La tensión fantasma cae a casi 0 V; una tensión real se mantiene. Como el LoZ toma algo de corriente, no lo uses en circuitos electrónicos sensibles, y recuerda que entre una fase y el conductor de puesta a tierra de equipos puede hacer disparar un interruptor diferencial.
+</Revision>
+
+<Revision id="m2-l02-r10" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Criterio de seguridad para interpretar lecturas intermedias del voltímetro.">
+Nunca descartes una lectura por «fantasma» sin comprobarla con LoZ o con un probador de tensión: una lectura intermedia también puede ser una tensión real.
+</Revision>
+
+<Comprueba pregunta="Un conductor desconectado marca 52 V respecto a N con el multímetro normal y 0 V en LoZ. ¿Qué concluyes?">Era tensión fantasma: el conductor no está conectado a la fuente y solo se acopla con sus vecinos. Si en LoZ siguiera marcando 52 V, sería una tensión real.</Comprueba>
+
+El otro engaño está en el valor eficaz: el valor continuo que calentaría igual una resistencia (M1-L06). Un multímetro de respuesta promedio rectifica la señal, saca su promedio y lo multiplica por 1,11, el factor que convierte promedio en valor eficaz en una senoide.
+
+<Formula nombre="Lectura de un multímetro de respuesta promedio" variables={[{s:'I_{\\text{lect}}', d:'valor que muestra la pantalla', u:'A'}, {s:'I_{\\text{prom}}', d:'promedio de la onda rectificada', u:'A'}]}>
+
+$$
+I_{\text{lect}} = \frac{\pi}{2\sqrt{2}} \cdot I_{\text{prom}} \approx 1{,}11 \cdot I_{\text{prom}}
+$$
+
+</Formula>
+
+Con una senoide pura acierta. Con la corriente de variadores de frecuencia, fuentes conmutadas, luminarias LED y UPS, que la toman a pulsos (M2-L08), se equivoca: en la figura marca 2,2 A donde circulan 4,0 A eficaces. Un multímetro de verdadero valor eficaz (TRMS) calcula el valor eficaz real, sea cual sea la forma de la onda.
+
+<Figura src="./img/m2-l02-f05.svg" alt="Corriente a pulsos de 8 A durante el 25 % del tiempo comparada con una senoide; ambas tienen 4,0 A eficaces. El multímetro TRMS marca 4,0 A en las dos; el de respuesta promedio marca 4,0 A en la senoide y 2,2 A en los pulsos." pie="La misma corriente eficaz con dos formas de onda: el multímetro de respuesta promedio solo acierta con la senoide." />
+
+<Revision id="m2-l02-r11" tipo="fabricante" severidad="baja" ref="Manuales de multímetros TRMS" confianza="media" estado="pendiente" motivo="El factor de cresta máximo y el ancho de banda de un TRMS dependen del modelo.">
+El TRMS también tiene límites que da el fabricante: el factor de cresta máximo (pico entre valor eficaz) y el ancho de banda.
+</Revision>
+
+<Comprueba pregunta="Un multímetro que no es TRMS marca 9 A en un circuito de computadoras. ¿Es esa la corriente que calienta el conductor?">Probablemente no. Las fuentes de las computadoras toman la corriente a pulsos y un multímetro de respuesta promedio marca de menos: el valor eficaz real puede ser bastante mayor. Mide con un TRMS.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="La misma corriente medida con un TRMS y con un multímetro de respuesta promedio" verificar={[{expr:'8*sqrt(0.25)', esperado:4}, {expr:'8^2', esperado:64}, {expr:'8^2*0.25', esperado:16}, {expr:'sqrt(16)', esperado:4}, {expr:'0.25*8', esperado:2}, {expr:'pi/(2*sqrt(2))', esperado:1.111}, {expr:'pi/(2*sqrt(2))*0.25*8', esperado:2.22}, {expr:'(2.22-4)/4*100', esperado:-44.5}, {expr:'(pi/(2*sqrt(2))*0.25*8-4)/4*100', esperado:-44.5}, {expr:'8/4', esperado:2}, {expr:'120*sqrt(2)', esperado:169.7}, {expr:'2/pi*120*sqrt(2)', esperado:108.0}, {expr:'pi/(2*sqrt(2))*2/pi*120*sqrt(2)', esperado:120}]}>
+  <Datos>Entrada de un variador monofásico pequeño, en un modelo simplificado: en cada semiciclo circula un pulso de 8 A durante el 25 % del tiempo (D = 0,25) y nada el resto · red de 60 Hz.</Datos>
+  <Paso n="1" titulo="Valor eficaz real, el que mide el TRMS">$I_{\text{ef}} = I_p \cdot \sqrt{D} = 8\ \text{A} \cdot \sqrt{0{,}25} = 4{,}0\ \text{A}$ <Porque>El valor eficaz es la raíz del promedio del cuadrado. El cuadrado vale 64 A² durante el 25 % del tiempo y 0 el resto: su promedio es 16 A² y la raíz, 4 A.</Porque></Paso>
+  <Paso n="2" titulo="Promedio de la onda rectificada">$I_{\text{prom}} = D \cdot I_p = 0{,}25 \cdot 8\ \text{A} = 2{,}0\ \text{A}$ <Porque>Al rectificar, los pulsos negativos pasan a positivos: 8 A durante el 25 % del tiempo dan un promedio de 2 A.</Porque></Paso>
+  <Paso n="3" titulo="Lectura del multímetro de respuesta promedio">$I_{\text{lect}} = 1{,}111 \cdot 2{,}0\ \text{A} = 2{,}22\ \text{A}$ <Porque>El instrumento aplica el factor de la senoide aunque la onda no sea senoidal.</Porque></Paso>
+  <Paso n="4" titulo="Error de la lectura">$\dfrac{2{,}22\ \text{A} - 4{,}0\ \text{A}}{4{,}0\ \text{A}} \cdot 100 = -44{,}5\ \%$ <Porque>Lo que calienta conductores, bornes y fusibles es el valor eficaz: ese multímetro esconde casi la mitad de la corriente.</Porque></Paso>
+  <Resultado>TRMS: 4,0 A. Respuesta promedio: 2,2 A, un 44,5 % por debajo. Factor de cresta de la onda: 8 A / 4,0 A = 2.</Resultado>
+  <Comprobacion>Con una senoide de 120 V el multímetro de respuesta promedio acierta: pico 120 V × √2 = 169,7 V; promedio rectificado 2/π × 169,7 V = 108,0 V; lectura 1,111 × 108,0 V = 120,0 V ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="La fuente de 24 V CC de un tablero de control">
+  <Paso n="1" visible>Modelo simplificado de la corriente que toma una fuente conmutada: pulsos de 6 A durante el 36 % del tiempo (D = 0,36). El promedio de la onda rectificada es $0{,}36 \cdot 6\ \text{A} = 2{,}16\ \text{A}$.</Paso>
+  <Paso n="2" oculto respuesta="3.6" unidad="A" tolerancia="0.05">Calcula el valor eficaz real, el que marcaría un TRMS: $I_{\text{ef}} = I_p \cdot \sqrt{D}$.</Paso>
+  <Paso n="3" oculto respuesta="2.4" unidad="A" tolerancia="0.05">Calcula la lectura del multímetro de respuesta promedio: $I_{\text{lect}} = 1{,}111 \cdot I_{\text{prom}}$.</Paso>
+  <Paso n="4" oculto pregunta="¿Con cuál de las dos lecturas compruebas si el conductor y el interruptor del circuito tienen margen, y por qué?">Con la del TRMS, 3,6 A, porque el calentamiento depende del valor eficaz. La otra, 2,4 A, queda un 33 % por debajo y te haría creer que sobra capacidad.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m2-l02-r12" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Observación general sobre el mercado local de instrumentos y el regionalismo «tester»; confirmar con la experiencia del dueño.">
+En el taller al multímetro se le dice «tester». En ferreterías y tiendas en línea abundan modelos económicos que traen impresa una categoría alta, pero con fusibles de vidrio comunes, sin fusible en el borne A o sin la separación interna que esa categoría requiere.
+</Revision>
+
+Antes de comprar, busca la marca de certificación de un laboratorio independiente y, con las puntas desconectadas, revisa que los fusibles sean HRC del valor que dice el manual. Para trabajo industrial elige un TRMS: variadores, fuentes conmutadas e iluminación LED ya son comunes en plantas y edificios.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="Un multímetro mal conectado puede provocar un arco">
+- Medir con tensión es trabajo de personal calificado, con EPP, un instrumento de la categoría adecuada y un procedimiento. Para practicar, usa el simulador o un mando de 24 V con instructor.
+- Antes de cada medición, mira el selector y los bornes: para tensión, la punta roja va en V Ω, nunca en A ni en mA.
+- <Revision id="m2-l02-r13" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Regla de uso del óhmetro; el procedimiento de trabajo sin tensión está en M2-L01 y en el módulo 6.">No midas resistencia, continuidad ni diodos en un circuito energizado: abre, bloquea y verifica la ausencia de tensión antes de usar el óhmetro (M2-L01 y módulo 6).</Revision>
+- Un 0 V solo vale si el instrumento funciona antes y después de medir (vivo-muerto-vivo) y si el selector está en la función correcta: en la posición de continua, la red de alterna puede marcar casi 0 V.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Medir la red con el selector en continua** → la alterna promedia cero y el multímetro marca casi 0 V con 120 V presentes. Pon el selector en V~ y comprueba el instrumento en una fuente conocida.
+- **Dejar la punta roja en A después de medir corriente** → la siguiente medición de tensión será un cortocircuito. Devuelve la punta a V Ω en cuanto termines.
+- **Medir una bobina o un contacto sin aislarlos** → el óhmetro lee también los caminos en paralelo, como lámparas o el secundario de un transformador de mando. Suelta un extremo del elemento.
+- **Calcular la corriente de una bobina de CA con el valor del óhmetro** → el óhmetro mide la resistencia en continua; en alterna la bobina tiene además reactancia (M1-L07) y, con el contactor cerrado, toma mucho menos que V/R. Usa los datos del fabricante.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="simulador" id="diagnostico" reto="r3">En nivel avanzado, cuando el voltímetro marque una lectura intermedia, ni 0 V ni 120 V, repítela con LoZ. Resultado esperado: la lectura, de unos 48 V en el modelo, cae a 0 V; ese tramo está flotando porque un conductor está cortado o suelto.</Herramienta>
+
+<Herramienta tipo="simulador" id="diagnostico" reto="r2">En nivel intermedio, confirma una bobina abierta sin perder puntos: abre -Q1, coloca el candado, verifica la ausencia de tensión y mide entre A1 y A2. Resultado esperado: una bobina sana marca unos 80 Ω en el modelo y una abierta, OL.</Herramienta>
+
+En el taller, con instructor, mides tensión y continuidad en un circuito ramal en la práctica P01.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- Punta negra en COM; la roja va en V Ω para tensión, resistencia, continuidad y diodos, y en mA o A solo para medir corriente.
+- Tensión en paralelo, con el circuito energizado; corriente en serie, abriendo el circuito; resistencia sin tensión y con el elemento aislado.
+- Con la punta en A sobre una fuente, el multímetro es un cortocircuito que solo detiene su fusible HRC.
+- Una lectura intermedia en un conductor sin conexión puede ser tensión fantasma: confírmala con LoZ antes de descartarla.
+- Con cargas electrónicas, solo un TRMS da el valor eficaz real; uno de respuesta promedio puede marcar casi la mitad.
+</Resumen>
+
+<FichaDescarga id="f12-medicion-segura" />
+
+## Normas y fuentes
+
+- IEC 61010-1:2010 (enmienda 1 de 2016): seguridad de los equipos eléctricos de medida. Referencia internacional usada en la industria venezolana.
+- IEC 61010-2-033: requisitos particulares para multímetros portátiles que miden la tensión de la red.
+- IEC 60050-300: Vocabulario Electrotécnico Internacional, medidas e instrumentos de medida.
+- Manuales de fabricantes de multímetros: impedancia de entrada, LoZ, umbral de continuidad, factor de cresta y fusibles.
+- Simulador «Diagnóstico de fallas con multímetro» del sitio: modelo didáctico con valores aproximados.

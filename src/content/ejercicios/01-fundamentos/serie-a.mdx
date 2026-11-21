@@ -1,7 +1,759 @@
 ---
 modulo: fundamentos
 serie: A
-titulo: "Serie A — Fundamentos"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Serie A — Fundamentos: nivel básico"
+descripcion: "Doce ejercicios básicos: ley de Ohm y potencia, serie y paralelo, Kirchhoff con el voltímetro, valor eficaz, impedancia, factor de potencia y sistema trifásico."
+estado: generado
+actualizado: 2026-11-19
 ---
+
+Doce ejercicios de dificultad 1, uno o más por cada tema del módulo. Lee el enunciado, resuelve con calculadora y escribe tu resultado en el campo (acepta coma o punto decimal). Después abre la solución y compara paso a paso, con las unidades.
+
+<Seguridad nivel="advertencia" titulo="Las lecturas son datos del ejercicio">
+
+<Revision id="ej-m1-a-r12" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Recordatorio general para mediciones con tensión (guía de estilo); no describe un procedimiento de trabajo.">
+En esta serie, las tensiones y corrientes medidas vienen dadas. En una instalación real, toda medición con tensión la hace solo personal calificado, con EPP, un instrumento de la categoría adecuada y un procedimiento de trabajo. Si estás aprendiendo, practica con un mando de 24 V y con tu instructor.
+</Revision>
+
+</Seguridad>
+
+### Ley de Ohm, potencia y energía
+
+<Ejercicio id="EJ-M1-001" dificultad={1} tipo="calculo" respuesta={{valor:216, unidad:'kWh', tolerancia:{rel:0.01}}} verificar={{expr:'3600/1000*2*30'}}>
+<Enunciado>
+
+En una casa de Maracay con servicio monofásico trifilar de 120/240 V, el calentador de agua tiene esta placa: 3600 W, 240 V. Está conectado entre L1 y L2, y la familia lo usa unas 2 horas al día.
+
+**Datos**
+
+- Potencia de placa: $P = 3600\,\text{W}$
+- Tensión de placa: $V = 240\,\text{V}$ (entre L1 y L2)
+- Uso: 2 h al día durante un mes de 30 días
+
+**Se pide**
+
+1. La corriente que toma el calentador.
+2. La resistencia del elemento calefactor.
+3. La energía que consume en el mes, en kWh. Este es el valor que comprueba el campo.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Corriente.** Con la potencia y la tensión de placa:
+
+$$
+I = \frac{P}{V} = \frac{3600\,\text{W}}{240\,\text{V}} = 15\,\text{A}
+$$
+
+**Paso 2. Resistencia.** Con la ley de Ohm:
+
+$$
+R = \frac{V}{I} = \frac{240\,\text{V}}{15\,\text{A}} = 16\,\Omega
+$$
+
+Compruébalo con otra fórmula de potencia: $P = V^2/R = 240^2/16 = 3600\,\text{W}$. Cuadra.
+
+**Paso 3. Energía del mes.** Pasa la potencia a kilovatios y multiplica por las horas de uso:
+
+$$
+E = P \cdot t = 3{,}6\,\text{kW} \cdot (2\,\text{h/día} \cdot 30\,\text{días}) = 3{,}6\,\text{kW} \cdot 60\,\text{h} = 216\,\text{kWh}
+$$
+
+**Resultado:** 15 A, 16 Ω y **216 kWh** al mes.
+
+<Nota tipo="en-campo">
+
+Si alguien conectara este calentador entre fase y neutro (120 V), la resistencia sería la misma, pero la potencia bajaría a $P = 120^2/16 = 900\,\text{W}$: la cuarta parte. El agua tardaría cuatro veces más en calentarse. La potencia de placa solo vale a la tensión de placa.
+
+</Nota>
+
+**Errores frecuentes**
+
+- **Dividir entre 120 V.** El calentador es de 240 V; con 120 V obtendrías 30 A, una corriente que no existe.
+- **Escribir 216 000 kWh.** 3600 W · 60 h = 216 000 Wh = 216 kWh: pasa los W a kW antes de multiplicar.
+- **Confundir kW con kWh.** El kW mide potencia (qué tan rápido se usa la energía); el kWh mide energía (cuánta se usó).
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-002" dificultad={1} tipo="consulta-normativa" respuesta={{valor:3.9, unidad:'V', tolerancia:{rel:0.02}}} verificar={{expr:'12*2*25*6.5/1000'}}>
+<Enunciado>
+
+En una carpintería de Barquisimeto, un tomacorriente de 120 V está a 25 m del tablero. El circuito es de cobre 12 AWG (<ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="area_mm2" /> mm²), cableado de 7 hilos. Allí se conecta un calefactor para secar barniz que toma 12 A. El dueño se queja de que «el calefactor calienta poco» y quiere saber cuánta tensión se pierde en el cable.
+
+**Datos**
+
+- Conductor: cobre sin recubrir, 12 AWG, cableado
+- <Revision id="ej-m1-a-r09" tipo="tabla" severidad="media" ref="CEN, Capítulo 9, Tabla 8" confianza="media" estado="pendiente" motivo="Valor transcrito del NEC 2008, sin cotejar con el CEN 2009.">Resistencia del cobre 12 AWG cableado, según el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009), Capítulo 9, Tabla 8: <ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="cu_ohm_km" /> Ω/km</Revision>
+- Distancia del tablero al tomacorriente: 25 m
+- Corriente del calefactor: 12 A
+- Tensión en el tablero: 120 V entre fase y neutro
+
+**Se pide**
+
+1. Ubica ese valor en la tabla del CEN y anota en qué condiciones vale: tipo de corriente, temperatura del conductor y si el cobre está recubierto o no.
+2. Calcula la resistencia de los dos conductores del circuito (fase y neutro).
+3. Calcula la caída de tensión en el cable. Este es el valor que comprueba el campo.
+4. Calcula la tensión que le llega al calefactor y el porcentaje de caída respecto a 120 V.
+
+</Enunciado>
+<Solucion>
+
+<Revision id="ej-m1-a-r01" tipo="tabla" severidad="media" ref="CEN, Capítulo 9, Tabla 8" confianza="media" estado="pendiente" motivo="Resistencia del 12 AWG de cobre transcrita del NEC 2008 (base del CEN 2009), sin cotejar con el CEN impreso. Si cambia, recalcula 0,325 Ω, 3,9 V, 116,1 V, 3,3 % y 46,8 W, y la expresión de verificar (6.5).">
+
+**Paso 1. De dónde sale el dato.** En el CEN, Capítulo 9, Tabla 8, fila 12 AWG, columna de cobre sin recubrir, la resistencia es <ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="cu_ohm_km" /> Ω/km. Vale en corriente continua, con el conductor a 75 °C. En calibres pequeños como este, la resistencia en corriente alterna es prácticamente igual, así que el valor sirve para el cálculo.
+
+**Paso 2. Resistencia del circuito.** La corriente va por la fase y regresa por el neutro, así que el recorrido es 2 × 25 m = 50 m = 0,050 km. Entonces la resistencia del cable es <ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="cu_ohm_km" /> Ω/km × 0,050 km = 0,325 Ω.
+
+</Revision>
+
+**Paso 3. Caída de tensión.** Aplica la ley de Ohm al cable:
+
+$$
+\Delta V = I \cdot R_c = 12\,\text{A} \cdot 0{,}325\,\Omega = 3{,}9\,\text{V}
+$$
+
+**Paso 4. Tensión en el calefactor y porcentaje.**
+
+$$
+V_{\text{carga}} = 120 - 3{,}9 = 116{,}1\,\text{V} \qquad \%\Delta V = \frac{3{,}9}{120} \cdot 100 = 3{,}25\,\% \approx 3{,}3\,\%
+$$
+
+El cable, además, convierte en calor $P = I^2 R_c = 12^2 \cdot 0{,}325 = 46{,}8\,\text{W}$ que el calefactor no aprovecha. Y como la potencia de una resistencia varía con el cuadrado de la tensión, el calefactor entrega cerca de 6 % menos que a 120 V.
+
+La caída explica una parte de la queja. Si el calefactor calienta mucho menos, revisa también los bornes del tomacorriente y del interruptor automático (breaker): una conexión floja añade caída y se calienta. Ese apriete se hace sin tensión.
+
+**Interpretación.** <Revision id="ej-m1-a-r02" tipo="normativa" severidad="media" ref="CEN, Sección 210.19(A), Nota 4" confianza="media" estado="pendiente" motivo="Número y redacción de la Nota tomados del NEC 2008 (210.19(A)(1), FPN No. 4); confirmar en el CEN 2009.">El CEN recomienda, en una Nota informativa, que la caída de tensión de un circuito ramal no pase de 3 %. Es una recomendación, no una obligación.</Revision> Este circuito queda un poco por encima: si el calefactor trabaja muchas horas, conviene un calibre mayor o acercar la carga al tablero.
+
+**Errores frecuentes**
+
+- **Usar solo 25 m.** En un circuito monofásico la corriente va por la fase y vuelve por el neutro: el recorrido es de 50 m.
+- **No pasar los metros a kilómetros.** Ω/km × m da un resultado 1000 veces mayor.
+- **Tomar la columna de aluminio.** El conductor es de cobre.
+- **Leer el 3 % como una obligación.** Es una recomendación de una Nota informativa del CEN.
+
+**Norma:** CEN, Capítulo 9, Tabla 8 (propiedades de los conductores); CEN, Sección 210.19(A), Nota 4 (recomendación de caída de tensión).
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-003" dificultad={1} tipo="escenario" respuesta={{valor:8000, unidad:'W', tolerancia:{rel:0.01}}} verificar={{expr:'240^2/(120^2/2000)'}}>
+<Enunciado>
+
+En una panadería de Cumaná, el horno eléctrico tiene tres resistencias calefactoras de 2000 W, 240 V cada una. Se quemó una. El ayudante consiguió un repuesto más barato que «es igualito»: la placa dice 2000 W, pero 120 V. Quiere instalarlo en el mismo lugar, conectado a los mismos 240 V.
+
+**Datos**
+
+- Resistencia original: 2000 W a 240 V
+- Repuesto: 2000 W a 120 V
+- Tensión en el horno: 240 V
+
+**Se pide**
+
+1. La resistencia, en ohmios, de la original y del repuesto.
+2. La potencia que disiparía el repuesto conectado a 240 V. Este es el valor que comprueba el campo.
+3. La corriente que tomaría, y tu decisión: ¿se instala o no?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Resistencia de cada elemento.** Despeja $R$ de $P = V^2/R$ con los datos de placa:
+
+$$
+R_{\text{original}} = \frac{240^2}{2000} = \frac{57\,600}{2000} = 28{,}8\,\Omega \qquad R_{\text{repuesto}} = \frac{120^2}{2000} = \frac{14\,400}{2000} = 7{,}2\,\Omega
+$$
+
+**Paso 2. Potencia del repuesto a 240 V.** La resistencia es la misma; lo que cambia es la tensión aplicada:
+
+$$
+P = \frac{V^2}{R} = \frac{240^2}{7{,}2} = \frac{57\,600}{7{,}2} = 8000\,\text{W}
+$$
+
+Es cuatro veces su potencia de placa: el doble de tensión da el cuádruple de potencia.
+
+**Paso 3. Corriente.** $I = V/R = 240/7{,}2 = 33{,}3\,\text{A}$, contra $2000/240 = 8{,}3\,\text{A}$ de la resistencia original.
+
+**Decisión: no se instala.** El repuesto disiparía 8000 W en un elemento hecho para 2000 W: se pone al rojo y se quema en poco tiempo, y los 33,3 A pueden dañar el cableado interno del horno. Hace falta un repuesto de **2000 W y 240 V**, igual al original.
+
+<Seguridad nivel="advertencia">
+
+<Revision id="ej-m1-a-r03" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Remisión al trabajo sin tensión; el procedimiento completo está en el Módulo 6.">
+
+El cambio de una resistencia se hace siempre sin tensión, siguiendo el procedimiento de bloqueo y etiquetado del Módulo 6.
+
+</Revision>
+
+</Seguridad>
+
+**Errores frecuentes**
+
+- **Creer que «misma potencia» es «mismo repuesto».** La potencia de placa solo vale a la tensión de placa.
+- **Calcular el doble (4000 W).** La potencia varía con el cuadrado de la tensión: el doble de tensión da cuatro veces la potencia.
+- **Usar la corriente de la resistencia original (8,3 A) para el repuesto.** Cada elemento tiene su propia resistencia; calcula con la del repuesto.
+
+</Solucion>
+</Ejercicio>
+
+### Circuitos serie y paralelo
+
+<Ejercicio id="EJ-M1-004" dificultad={1} tipo="calculo" respuesta={{valor:7.2, unidad:'V', tolerancia:{rel:0.01}}} verificar={{expr:'24*30/(20+30+50)'}}>
+<Enunciado>
+
+En el taller de un centro de formación de Puerto Ordaz montas, en el tablero de prácticas, tres resistencias en serie alimentadas con una fuente de 24 V de corriente continua.
+
+**Datos**
+
+- $R_1 = 20\,\Omega$, $R_2 = 30\,\Omega$ y $R_3 = 50\,\Omega$, en serie
+- Fuente: 24 V CC
+- Las tres resistencias son de 2 W de potencia nominal
+
+**Se pide**
+
+1. La resistencia equivalente.
+2. La corriente del circuito.
+3. La tensión en $R_2$. Este es el valor que comprueba el campo.
+4. ¿Alguna resistencia trabaja por encima de su potencia nominal?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Resistencia equivalente.** En serie, las resistencias se suman:
+
+$$
+R_{eq} = R_1 + R_2 + R_3 = 20 + 30 + 50 = 100\,\Omega
+$$
+
+**Paso 2. Corriente.** Es la misma en las tres:
+
+$$
+I = \frac{V}{R_{eq}} = \frac{24\,\text{V}}{100\,\Omega} = 0{,}24\,\text{A} = 240\,\text{mA}
+$$
+
+**Paso 3. Tensión en R2.** Con la ley de Ohm, o directamente con el divisor de tensión:
+
+$$
+V_2 = I \cdot R_2 = 0{,}24 \cdot 30 = 7{,}2\,\text{V} \qquad V_2 = V \cdot \frac{R_2}{R_{eq}} = 24 \cdot \frac{30}{100} = 7{,}2\,\text{V}
+$$
+
+Comprobación: $V_1 = 0{,}24 \cdot 20 = 4{,}8\,\text{V}$ y $V_3 = 0{,}24 \cdot 50 = 12\,\text{V}$. La suma $4{,}8 + 7{,}2 + 12 = 24\,\text{V}$ es igual a la tensión de la fuente.
+
+**Paso 4. Potencia en cada resistencia.**
+
+$$
+P_1 = 4{,}8 \cdot 0{,}24 = 1{,}152\,\text{W} \qquad P_2 = 7{,}2 \cdot 0{,}24 = 1{,}728\,\text{W} \qquad P_3 = 12 \cdot 0{,}24 = 2{,}88\,\text{W}
+$$
+
+$R_3$ disipa 2,88 W y es de 2 W: se recalienta. Cámbiala por una de mayor potencia nominal, por ejemplo de 5 W. La suma, 5,76 W, coincide con $V \cdot I = 24 \cdot 0{,}24$.
+
+**Resultado:** 100 Ω; 0,24 A; **7,2 V** en $R_2$; $R_3$ trabaja sobrecargada.
+
+**Errores frecuentes**
+
+- **Sumar las inversas.** Eso es para paralelo; en serie las resistencias se suman.
+- **Poner 24 V en cada resistencia.** En serie la corriente es la misma y la tensión se reparte en proporción a cada resistencia.
+- **Revisar solo los ohmios.** Una resistencia correcta en ohmios, pero de poca potencia nominal, se quema.
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-005" dificultad={1} tipo="diseno" respuesta={{valor:8.33, unidad:'A', tolerancia:{rel:0.01}}} verificar={{expr:'240/((240^2/1000)/2)'}}>
+<Enunciado>
+
+Un taller de cerámica de Mérida necesita una estufa de 2000 W para secar piezas, conectada a 240 V entre L1 y L2. En el almacén hay dos resistencias calefactoras iguales cuya placa dice 1000 W, 240 V. Te toca decidir cómo conectarlas.
+
+**Datos**
+
+- Dos resistencias iguales: 1000 W, 240 V cada una
+- Tensión disponible: 240 V
+- Potencia buscada: 2000 W
+
+**Se pide**
+
+1. La resistencia de cada elemento.
+2. La potencia que se obtiene con las dos en serie y con las dos en paralelo. ¿Qué conexión eliges?
+3. La corriente total con la conexión elegida. Este es el valor que comprueba el campo.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Resistencia de cada elemento.**
+
+$$
+R = \frac{V^2}{P} = \frac{240^2}{1000} = \frac{57\,600}{1000} = 57{,}6\,\Omega
+$$
+
+**Paso 2. Compara las dos conexiones.**
+
+- En serie: $R_s = 2 \cdot 57{,}6 = 115{,}2\,\Omega$, así que $P_s = 240^2/115{,}2 = 500\,\text{W}$.
+- En paralelo: $R_p = 57{,}6/2 = 28{,}8\,\Omega$, así que $P_p = 240^2/28{,}8 = 2000\,\text{W}$.
+
+Eliges **paralelo**: cada resistencia recibe sus 240 V de placa y entrega sus 1000 W.
+
+**Paso 3. Corriente total.**
+
+$$
+I = \frac{V}{R_p} = \frac{240\,\text{V}}{28{,}8\,\Omega} = 8{,}33\,\text{A}
+$$
+
+Compruébalo con la ley de corrientes: cada rama toma $240/57{,}6 = 4{,}167\,\text{A}$, y $2 \cdot 4{,}167 = 8{,}33\,\text{A}$. También $I = P/V = 2000/240 = 8{,}33\,\text{A}$.
+
+**Resultado:** conexión en paralelo, **8,3 A**. La conexión en serie te da una posición «baja» de 500 W: la cuarta parte, no la mitad.
+
+**Errores frecuentes**
+
+- **Esperar 1000 W en serie (la mitad).** En serie cada resistencia recibe 120 V y da la cuarta parte de su potencia: 250 W cada una, 500 W en total.
+- **Sumar las resistencias en paralelo.** En paralelo la resistencia equivalente es menor que la menor de las ramas.
+- **Conectar cada resistencia entre fase y neutro (120 V).** Cada una recibiría la mitad de su tensión de placa y daría solo 250 W.
+
+</Solucion>
+</Ejercicio>
+
+### Kirchhoff y tensiones en un mando con falla
+
+<Ejercicio id="EJ-M1-006" dificultad={1} tipo="lectura-de-esquema" respuesta={{valor:120, unidad:'V', tolerancia:{abs:1}}} verificar={{expr:'120-0-0-0'}}>
+<Enunciado>
+
+En un taller de latonería y pintura de Valencia, el extractor de la cabina de pintura arranca con el mando de la figura, a 120 V CA entre L1 y N. Los conductores 2, 3 y 4 de la vía 1 están numerados. El extractor está parado, nadie pulsa nada, el fusible -F3 está sano y el relé térmico -F2 no ha disparado.
+
+```esquema titulo="Mando del extractor de la cabina de pintura" id="ej-m1-006-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Extractor"
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+potencia: directo Q1 K1 F2 M1
+```
+
+**Se pide** (con el extractor parado; todas las tensiones respecto a N)
+
+1. La tensión en el conductor 2, en el conductor 3 y en el conductor 4.
+2. La tensión entre los conductores 3 y 4, es decir, en los bornes del paralelo formado por -S2 (13-14) y -K1 (13-14). Este es el valor que comprueba el campo.
+3. Cómo cambian esas lecturas con el extractor en marcha, una vez soltado -S2.
+
+<Seguridad nivel="advertencia">
+
+<Revision id="ej-m1-a-r04" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Práctica de medición con tensión: condición de personal calificado, EPP y procedimiento; recomendación de practicar a 24 V.">
+
+Medir en un mando energizado a 120 V es trabajo con tensión: solo lo hace personal calificado, con EPP y procedimiento. Para practicar estas lecturas, usa un tablero de 24 V con tu instructor.
+
+</Revision>
+
+</Seguridad>
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Ley de tensiones en la vía 1.** De L1 a N, la suma de las tensiones en los elementos es igual a la tensión de alimentación:
+
+$$
+120\,\text{V} = V_{F2} + V_{S1} + V_{3\text{-}4} + V_{K1}
+$$
+
+**Paso 2. Contactos cerrados.** El 95-96 de -F2 y el 11-12 de -S1 son contactos NC y están cerrados. Un contacto cerrado tiene una resistencia casi nula, así que su tensión es 0 V. Por eso los conductores 2 y 3 están al mismo potencial que L1: **120 V respecto a N**.
+
+**Paso 3. Bobina sin corriente.** -S2 y el 13-14 de -K1 están abiertos, así que no circula corriente por la vía. Sin corriente, la bobina no tiene tensión entre sus bornes ($V = I \cdot Z = 0$): el conductor 4 queda unido a N a través de la bobina y marca **0 V**.
+
+**Paso 4. El contacto abierto.** Despeja de la ley de tensiones:
+
+$$
+V_{3\text{-}4} = 120 - 0 - 0 - 0 = 120\,\text{V}
+$$
+
+En una vía sana, un contacto abierto tiene **toda la tensión** entre sus bornes.
+
+**Paso 5. Con el extractor en marcha.** El 13-14 de -K1 queda cerrado y circula corriente. Ahora toda la tensión queda en la carga, la bobina: el conductor 4 pasa a 120 V y entre 3 y 4 se leen 0 V. -H1 enciende por el 43-44 de -K1.
+
+| Medición | Extractor parado | Extractor en marcha |
+|---|---|---|
+| Conductor 2 – N | 120 V | 120 V |
+| Conductor 3 – N | 120 V | 120 V |
+| Conductor 4 – N | 0 V | 120 V |
+| Entre 3 y 4 | 120 V | 0 V |
+
+**Errores frecuentes**
+
+- **Esperar 0 V en un contacto abierto.** Si el resto de la vía está sano, el contacto abierto tiene toda la tensión.
+- **Pensar que la bobina «se queda» con tensión aunque no circule corriente.** Sin corriente, $V = I \cdot Z = 0$.
+- **Leer 0 V en un contacto cerrado y concluir que «no llega tensión».** Es lo normal. Para saber si llega tensión, mide contra N.
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-007" dificultad={1} tipo="diagnostico" respuesta={{valor:24, unidad:'V', tolerancia:{abs:0.5}}} verificar={{expr:'24-0-0-0'}}>
+<Enunciado>
+
+En el tablero de prácticas de 24 V CA de un centro de formación de Barcelona (Anzoátegui), el instructor preparó una falla en el mando de la figura. Al pulsar -S2 (Marcha), -K1 no cierra y -H1 no enciende. -H2 (Falla) está apagada. Con -S2 pulsado, mides con el voltímetro respecto a la barra inferior del mando (N):
+
+```esquema titulo="Tablero de prácticas a 24 V: arranque con retención" id="ej-m1-007-f01"
+alimentacion: 24 V CA, T1, F3
+T1 = transformador
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+```
+
+| Punto (respecto a N) | Lectura |
+|---|---|
+| Barra superior, después de -F3 | 24 V |
+| Conductor 2 | 24 V |
+| Conductor 3 | 0 V |
+| Conductor 4 | 0 V |
+
+**Se pide**
+
+1. ¿Entre qué puntos está abierto el circuito y qué elemento es el sospechoso?
+2. Si el contacto 11-12 de -S1 está abierto, ¿qué tensión lees entre sus bornes 11 y 12, con -S2 pulsado? Este es el valor que comprueba el campo.
+3. ¿Por qué hay que mantener pulsado -S2 mientras mides?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Sigue la tensión desde arriba.** Hay 24 V después de -F3: el transformador y el fusible están bien. En el conductor 2 también hay 24 V: el contacto 95-96 de -F2 está cerrado, lo que cuadra con -H2 apagada (el térmico no disparó).
+
+**Paso 2. Ubica dónde se pierde.** En el conductor 3 la tensión cae a 0 V. La apertura está entre los conductores 2 y 3: el contacto NC 11-12 de -S1, sus bornes o las puntas de cable que llegan a él.
+
+**Paso 3. Tensión en el contacto abierto.** Con -S2 pulsado, la ley de tensiones en la vía 1 da:
+
+$$
+V_{S1} = 24 - V_{F2} - V_{S2} - V_{K1} = 24 - 0 - 0 - 0 = 24\,\text{V}
+$$
+
+Toda la tensión aparece en los bornes del elemento abierto. Si lees 24 V entre 11 y 12, la falla está en el contacto de -S1.
+
+Si entre 11 y 12 leyeras 0 V, el contacto está cerrado y la apertura está en una punta de cable: mide entre el borne 11 y el conductor 2, y entre el borne 12 y el conductor 3. Donde leas 24 V está la conexión floja.
+
+**Paso 4. Por qué pulsar -S2.** Con -S2 suelto, el conductor 3 queda aislado: de un lado está -S1 abierto y del otro, -S2 y el 13-14 de -K1, también abiertos. Un punto «al aire» no tiene una tensión definida: entre los bornes de -S1 leerías cerca de 0 V aunque el contacto esté abierto, y lo darías por bueno. Al pulsar -S2, el conductor 3 queda unido a N a través de la bobina y la lectura sí dice algo.
+
+<Revision id="ej-m1-a-r05" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Práctica de medición: confirmación sin tensión con el óhmetro y presencia del instructor en el tablero de 24 V.">
+
+**Confirmación sin tensión.** Con el tablero desconectado y comprobada la ausencia de tensión con el voltímetro, mide -S1 (11-12) con el óhmetro: un NC sano marca casi 0 Ω; si marca circuito abierto, revisa los bornes y cambia el bloque de contacto. Aunque el tablero sea de 24 V, las mediciones con tensión se hacen con el instructor presente.
+
+</Revision>
+
+**Errores frecuentes**
+
+- **Cambiar la bobina porque el contactor «no pega».** La bobina ni siquiera recibe tensión (conductor 4 en 0 V): la falla está antes.
+- **Medir con -S2 suelto.** El conductor 3 queda al aire y la lectura engaña.
+- **Descartar -S1 porque «los NC no fallan».** Un bloque de contacto suelto o sucio, o un borne flojo, abren el circuito igual.
+
+</Solucion>
+</Ejercicio>
+
+### Corriente alterna: valor eficaz y período
+
+<Ejercicio id="EJ-M1-008" dificultad={1} tipo="calculo" respuesta={{valor:169.7, unidad:'V', tolerancia:{rel:0.005}}} verificar={{expr:'120*sqrt(2)'}}>
+<Enunciado>
+
+En la sala de bombas de un edificio de Maracaibo, el multímetro marca 120 V entre L1 y N en el tablero de las bombas. Un ayudante comenta que «la tensión de verdad es más alta que eso» y te pide que lo expliques con números.
+
+**Datos**
+
+- Tensión eficaz (la que marca el multímetro): $V_{\text{rms}} = 120\,\text{V}$
+- Frecuencia: $f = 60\,\text{Hz}$
+- Onda senoidal
+
+**Se pide**
+
+1. La tensión de pico $V_p$. Este es el valor que comprueba el campo.
+2. La tensión pico a pico $V_{pp}$.
+3. El período $T$, en milisegundos.
+4. ¿Cuántos ciclos completos ocurren en 100 ms?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Tensión de pico.**
+
+$$
+V_p = V_{\text{rms}} \cdot \sqrt{2} = 120 \cdot 1{,}414 = 169{,}7\,\text{V}
+$$
+
+**Paso 2. Pico a pico.** La onda sube a +169,7 V y baja a −169,7 V:
+
+$$
+V_{pp} = 2 \cdot V_p = 2 \cdot 169{,}7 = 339{,}4\,\text{V}
+$$
+
+**Paso 3. Período.**
+
+$$
+T = \frac{1}{f} = \frac{1}{60\,\text{Hz}} = 0{,}01667\,\text{s} = 16{,}67\,\text{ms}
+$$
+
+**Paso 4. Ciclos en 100 ms.** $100\,\text{ms} / 16{,}67\,\text{ms} = 6$ ciclos. Es lo mismo que $0{,}1\,\text{s} \cdot 60\,\text{Hz} = 6$.
+
+<Onda fases={1} ciclos={2} valorEficaz={120} frecuencia={60} etiquetas mostrarPeriodo pie="Tensión de 120 V eficaces a 60 Hz: pico de 169,7 V y período de 16,67 ms." />
+
+**Respuesta al ayudante.** Tiene algo de razón: la tensión instantánea llega a 169,7 V dos veces por ciclo, una en positivo y otra en negativo. Pero los 120 V eficaces son los que producen el mismo calentamiento que 120 V de corriente continua; por eso las placas y los multímetros trabajan con el valor eficaz. El aislamiento de cables y equipos, en cambio, tiene que aguantar el pico.
+
+**Errores frecuentes**
+
+- **Dividir entre √2 en vez de multiplicar.** El pico es mayor que el eficaz; 120/√2 = 84,9 V no tiene sentido aquí.
+- **Confundir pico con pico a pico.** $V_{pp} = 2 \cdot V_p$.
+- **Escribir T = 0,0167 ms.** 1/60 s = 0,01667 s = 16,67 ms: revisa las unidades.
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-009" dificultad={1} tipo="diagnostico" respuesta={{valor:58.82, unidad:'Hz', tolerancia:{rel:0.005}}} verificar={{expr:'1/(3.4*5/1000)'}}>
+<Enunciado>
+
+En una clínica de San Cristóbal, el grupo electrógeno alimenta las bombas y los ascensores durante los cortes. En la prueba semanal con carga, <Revision id="ej-m1-a-r10" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Medición con tensión: personal calificado, EPP, instrumento de categoría adecuada y procedimiento.">el técnico de mantenimiento, calificado, con EPP, un instrumento de la categoría adecuada y su procedimiento de trabajo, conecta un analizador de redes portátil a la salida del generador</Revision> y lo pone en modo osciloscopio. En la pantalla, la base de tiempo está en 5 ms por división y un ciclo completo de la onda ocupa 3,4 divisiones.
+
+<Revision id="ej-m1-a-r06" tipo="dato-local" severidad="baja" confianza="alta" estado="pendiente" motivo="Frecuencia de la red venezolana (60 Hz) y uso local de «planta eléctrica» por grupo electrógeno.">
+
+En Venezuela la red trabaja a 60 Hz, y el grupo electrógeno, que en el trabajo diario se llama «planta eléctrica» o simplemente «planta», debe entregar esa misma frecuencia.
+
+</Revision>
+
+**Datos**
+
+- Base de tiempo: 5 ms/div
+- Un ciclo: 3,4 divisiones
+- Generador de 4 polos (dato de placa)
+- Frecuencia esperada: 60 Hz
+
+**Se pide**
+
+1. El período de la onda.
+2. La frecuencia. Este es el valor que comprueba el campo.
+3. ¿Cuánto se aparta de 60 Hz y qué indica sobre la velocidad del motor de la planta?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Período.** Multiplica las divisiones por la base de tiempo:
+
+$$
+T = 3{,}4\,\text{div} \cdot 5\,\text{ms/div} = 17\,\text{ms} = 0{,}017\,\text{s}
+$$
+
+**Paso 2. Frecuencia.**
+
+$$
+f = \frac{1}{T} = \frac{1}{0{,}017\,\text{s}} = 58{,}82\,\text{Hz}
+$$
+
+Compara el resultado con la frecuencia que muestra el analizador en su pantalla de medidas: deben coincidir.
+
+**Paso 3. Diagnóstico.** La diferencia es $58{,}82 - 60 = -1{,}18\,\text{Hz}$, un 2,0 % por debajo de lo esperado. La frecuencia de un generador es proporcional a la velocidad de giro:
+
+$$
+n_s = \frac{120 \cdot f}{P} = \frac{120 \cdot 58{,}82}{4} = 1765\,\text{rpm} \qquad \text{en vez de} \qquad \frac{120 \cdot 60}{4} = 1800\,\text{rpm}
+$$
+
+donde $P$ es el número de polos. El motor de la planta gira lento: puede ser el regulador de velocidad mal ajustado, o un motor que no da la potencia que pide la carga. Con 58,8 Hz, los motores de las bombas también giran más lento y algunos equipos sensibles pueden fallar.
+
+<Revision id="ej-m1-a-r07" tipo="fabricante" severidad="baja" confianza="alta" estado="pendiente" motivo="El ajuste de velocidad y la tolerancia de frecuencia dependen del fabricante del grupo electrógeno; aquí no se da ningún valor.">
+
+El valor de ajuste y la tolerancia de frecuencia los indica el fabricante de la planta: corrígelos según su manual.
+
+</Revision>
+
+**Errores frecuentes**
+
+- **Tomar las divisiones como si fueran milisegundos.** Multiplica por la base de tiempo antes de calcular.
+- **No pasar los ms a s.** Si divides 1 entre 17 sin pasar a segundos, obtienes 0,0588, que estaría en kHz. Con $T = 0{,}017\,\text{s}$, $f = 58{,}82\,\text{Hz}$.
+- **Revisar solo la tensión.** Una planta puede dar la tensión correcta con la frecuencia mal: mide las dos.
+
+</Solucion>
+</Ejercicio>
+
+### Impedancia
+
+<Ejercicio id="EJ-M1-010" dificultad={1} tipo="calculo" respuesta={{valor:1538, unidad:'Ω', tolerancia:{rel:0.01}}} verificar={{expr:'sqrt(300^2+(2*pi*60*4)^2)'}}>
+<Enunciado>
+
+En una planta procesadora de alimentos de Barinas revisas la bobina de un contactor de 120 V CA, 60 Hz. Sin tensión, el óhmetro marca 300 Ω entre A1 y A2. En este ejemplo, con la armadura cerrada, la bobina tiene una inductancia de 4 H. Modélala como una resistencia y una inductancia en serie.
+
+**Datos**
+
+- $R = 300\,\Omega$ (medida con el óhmetro)
+- $L = 4\,\text{H}$ (armadura cerrada)
+- $V = 120\,\text{V}$, $f = 60\,\text{Hz}$
+
+**Se pide**
+
+1. La reactancia inductiva $X_L$.
+2. La impedancia $Z$. Este es el valor que comprueba el campo.
+3. La corriente de la bobina y el ángulo de desfase $\varphi$.
+4. La corriente que tomaría si, por error, la conectaras a 120 V de corriente continua.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Reactancia inductiva.**
+
+$$
+X_L = 2\pi f L = 2\pi \cdot 60 \cdot 4 = 1508\,\Omega
+$$
+
+**Paso 2. Impedancia.** $R$ y $X_L$ están a 90° entre sí: se combinan como los catetos de un triángulo rectángulo.
+
+$$
+Z = \sqrt{R^2 + X_L^2} = \sqrt{300^2 + 1508^2} = 1538\,\Omega
+$$
+
+**Paso 3. Corriente y desfase.**
+
+$$
+I = \frac{V}{Z} = \frac{120\,\text{V}}{1538\,\Omega} = 0{,}0780\,\text{A} = 78{,}0\,\text{mA} \qquad \varphi = \arctan\frac{X_L}{R} = \arctan\frac{1508}{300} = 78{,}7^\circ
+$$
+
+La corriente atrasa 78,7° respecto a la tensión: la bobina es una carga casi puramente inductiva.
+
+<Fasores vectores={[{mod:1, ang:0, rot:'V'}, {mod:0.65, ang:-78.7, rot:'I'}]} pie="La corriente de la bobina atrasa 78,7° respecto a la tensión." />
+
+**Paso 4. Con corriente continua.** En CC la frecuencia es 0 y no hay reactancia: solo limita la resistencia.
+
+$$
+I_{CC} = \frac{V}{R} = \frac{120\,\text{V}}{300\,\Omega} = 0{,}4\,\text{A}
+$$
+
+Es unas cinco veces la corriente en CA. La bobina se recalienta y se quema: una bobina de CA no se alimenta con CC de la misma tensión.
+
+<Nota tipo="dato">
+
+Con la armadura abierta, en el instante de cerrar, la inductancia es mucho menor y la corriente de llamada es varias veces mayor. Por eso un contactor que no termina de cerrar, por una armadura trabada o sucia, quema la bobina.
+
+</Nota>
+
+**Errores frecuentes**
+
+- **Sumar $R$ y $X_L$ directamente (1808 Ω).** Están a 90°: $Z = \sqrt{R^2 + X_L^2}$.
+- **Usar 60 en lugar de 2π · 60.** Sin el 2π obtienes 240 Ω.
+- **Creer que el óhmetro mide la impedancia.** El óhmetro mide $R$ con corriente continua; $X_L$ solo aparece en corriente alterna.
+
+</Solucion>
+</Ejercicio>
+
+### Factor de potencia
+
+<Ejercicio id="EJ-M1-011" dificultad={1} tipo="escenario" respuesta={{valor:0.75, tolerancia:{abs:0.01}}} verificar={{expr:'3600/(240*20)'}}>
+<Enunciado>
+
+En una herrería de Cabimas, el compresor de aire tiene un motor monofásico conectado a 240 V. Con el compresor a plena carga, <Revision id="ej-m1-a-r11" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Medición con tensión: personal calificado, EPP, instrumento de categoría adecuada y procedimiento.">el electricista de mantenimiento, calificado, con EPP, instrumentos de la categoría adecuada y su procedimiento de trabajo, mide 20 A con la pinza amperimétrica, y un analizador de redes indica 3,6 kW de potencia activa.</Revision> El dueño pregunta por qué la pinza marca «tanto» si el motor solo usa 3,6 kW.
+
+**Datos**
+
+- $V = 240\,\text{V}$, $I = 20\,\text{A}$
+- $P = 3{,}6\,\text{kW}$
+
+**Se pide**
+
+1. La potencia aparente $S$.
+2. El factor de potencia (FP). Este es el valor que comprueba el campo.
+3. La potencia reactiva $Q$.
+4. La corriente en el circuito, desde el tablero, si el FP del conjunto se corrigiera a 0,95 con capacitores junto al motor.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Potencia aparente.**
+
+$$
+S = V \cdot I = 240\,\text{V} \cdot 20\,\text{A} = 4800\,\text{VA} = 4{,}8\,\text{kVA}
+$$
+
+**Paso 2. Factor de potencia.**
+
+$$
+FP = \frac{P}{S} = \frac{3{,}6\,\text{kW}}{4{,}8\,\text{kVA}} = 0{,}75
+$$
+
+Es inductivo: la corriente del motor atrasa respecto a la tensión. Con ondas senoidales, $FP = \cos\varphi$, así que $\varphi = \arccos 0{,}75 = 41{,}4^\circ$.
+
+**Paso 3. Potencia reactiva.**
+
+$$
+Q = \sqrt{S^2 - P^2} = \sqrt{4{,}8^2 - 3{,}6^2} = \sqrt{23{,}04 - 12{,}96} = \sqrt{10{,}08} = 3{,}17\,\text{kVAR}
+$$
+
+**Paso 4. Corriente del circuito con FP 0,95.** La potencia activa sigue siendo 3,6 kW:
+
+$$
+I = \frac{P}{V \cdot FP} = \frac{3600\,\text{W}}{240\,\text{V} \cdot 0{,}95} = 15{,}8\,\text{A}
+$$
+
+<TrianguloPotencias P={3.6} Q={3.175} unidad="kW" corregido={1.183} pie="Compresor: 3,6 kW con FP 0,75 (Q = 3,17 kVAR) y el conjunto motor más capacitores con FP 0,95 (Q = 1,18 kVAR)." />
+
+**Respuesta al dueño.** La pinza mide la corriente total. Una parte alimenta el campo magnético del motor (la potencia reactiva): no hace trabajo útil, pero recorre y calienta los cables.
+
+Con capacitores que lleven el FP a 0,95, el circuito llevaría 4,2 A menos para los mismos 3,6 kW. Como las pérdidas en los conductores van con el cuadrado de la corriente, $(15{,}8/20)^2 = 0{,}62$: cerca de 38 % menos pérdidas. La reducción se da en los conductores entre el tablero y los capacitores; el motor sigue tomando sus 20 A. Los capacitores se calculan en la lección de factor de potencia.
+
+**Errores frecuentes**
+
+- **Calcular S/P = 1,33.** El FP es P/S y nunca pasa de 1.
+- **Sumar P + Q para obtener S (6,77 kVA).** S es la hipotenusa del triángulo: $S = \sqrt{P^2 + Q^2}$.
+- **Dar por hecho que kW y kVA son lo mismo.** Solo coinciden con FP = 1, como en las cargas de resistencias.
+- **Esperar que la pinza marque menos en los cables del motor al poner capacitores.** El motor sigue tomando 20 A; la corriente baja solo entre el tablero y los capacitores.
+
+</Solucion>
+</Ejercicio>
+
+### Sistemas trifásicos
+
+<Ejercicio id="EJ-M1-012" dificultad={1} tipo="calculo" respuesta={{valor:33.3, unidad:'A', tolerancia:{rel:0.01}}} verificar={{expr:'12000/(sqrt(3)*208*1)'}}>
+<Enunciado>
+
+Una lavandería de Caracas tiene servicio trifásico de 208Y/120 V. La secadora industrial calienta con resistencias y su placa dice: 12 kW, 208 V, trifásica. Como es una carga de resistencias, su factor de potencia es 1.
+
+<Revision id="ej-m1-a-r08" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Uso habitual del sistema 208Y/120 V en edificaciones venezolanas; confirmar con la práctica de la distribuidora.">
+
+El sistema 208Y/120 V es habitual en los edificios comerciales y residenciales de Venezuela que reciben servicio trifásico.
+
+</Revision>
+
+**Datos**
+
+- Sistema: 208Y/120 V, 60 Hz
+- Secadora: 12 kW, 208 V, trifásica, FP = 1, con tres resistencias iguales, una por fase
+
+**Se pide**
+
+1. ¿Qué tensión debe marcar el voltímetro entre dos fases y entre una fase y el neutro?
+2. La corriente de línea de la secadora. Este es el valor que comprueba el campo.
+3. Si las tres resistencias están conectadas en estrella, ¿qué tensión y qué potencia tiene cada una?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Tensiones del sistema.** Entre dos fases (L1-L2, L2-L3 o L3-L1) se leen 208 V. Entre una fase y el neutro:
+
+$$
+V_F = \frac{V_L}{\sqrt{3}} = \frac{208\,\text{V}}{1{,}732} = 120\,\text{V}
+$$
+
+Eso es justamente lo que quiere decir «208Y/120 V»: 208 V entre fases y 120 V de fase a neutro, en estrella.
+
+**Paso 2. Corriente de línea.**
+
+$$
+I_L = \frac{P}{\sqrt{3} \cdot V_L \cdot FP} = \frac{12\,000\,\text{W}}{1{,}732 \cdot 208\,\text{V} \cdot 1} = \frac{12\,000}{360{,}3} = 33{,}3\,\text{A}
+$$
+
+**Paso 3. Cada resistencia en estrella.** Cada una queda entre una fase y el punto común de la estrella, así que recibe 120 V y entrega un tercio de la potencia: $12/3 = 4\,\text{kW}$. Comprobación: $I_F = 4000/120 = 33{,}3\,\text{A}$, igual a la corriente de línea, como corresponde a una conexión en estrella.
+
+**Resultado:** 208 V entre fases y 120 V de fase a neutro; **33,3 A** por línea; 120 V y 4 kW en cada resistencia.
+
+**Errores frecuentes**
+
+- **Olvidar la √3.** 12 000/208 = 57,7 A es la fórmula monofásica.
+- **Multiplicar por 3 la tensión de línea.** 12 000/(3 × 208) = 19,2 A. El factor 3 va con la tensión de fase: 12 000/(3 × 120) = 33,3 A.
+- **Pensar que 208 V son «220 V bajos».** En un sistema 208Y/120 V, 208 V entre fases es lo correcto. Un equipo de resistencias de 240 V (calentador, horno) conectado a 208 V entrega solo el 75 % de su potencia, porque $(208/240)^2 = 0{,}75$. Un motor, en cambio, toma más corriente para mover la misma carga.
+
+</Solucion>
+</Ejercicio>

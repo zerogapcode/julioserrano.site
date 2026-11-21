@@ -1,0 +1,38 @@
+# Términos que usa M1-L08 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: energia-reactiva
+    termino: "energía reactiva"
+    ingles: "reactive energy"
+    categoria: fundamentos
+    definicion: "Integral de la potencia reactiva en el tiempo; se expresa en kVARh y la registran los medidores de clientes con medición de demanda."
+    relacionados: [potencia-reactiva, medidor-de-energia, kilovatio-hora]
+    leccion: M1-L08
+  - slug: sobrecompensacion
+    termino: "sobrecompensación"
+    ingles: "overcompensation"
+    categoria: fundamentos
+    definicion: "Exceso de potencia reactiva capacitiva instalada respecto a la que piden las cargas: el FP queda capacitivo y la tensión de la instalación sube."
+    relacionados: [correccion-del-factor-de-potencia, banco-de-capacitores, factor-de-potencia]
+    leccion: M1-L08
+  - slug: autoexcitacion-del-motor
+    termino: "autoexcitación del motor"
+    ingles: "motor self-excitation"
+    categoria: maquinas
+    definicion: "Fenómeno por el que un motor de inducción con un capacitor demasiado grande en sus bornes sigue generando tensión al desconectarlo de la red, con riesgo de sobretensiones."
+    relacionados: [correccion-del-factor-de-potencia, motor-de-induccion, capacitor]
+    leccion: M1-L08
+  - slug: resistencia-de-descarga
+    termino: "resistencia de descarga"
+    ingles: "discharge resistor"
+    categoria: instalaciones
+    definicion: "Resistencia conectada en los bornes de un capacitor que lo descarga después de desconectarlo, para que la tensión residual baje a un valor seguro."
+    relacionados: [capacitor, banco-de-capacitores]
+    leccion: M1-L08
+  - slug: banco-desintonizado
+    termino: "banco desintonizado"
+    ingles: "detuned capacitor bank"
+    categoria: fundamentos
+    definicion: "Banco de capacitores con reactores en serie que sintonizan el conjunto por debajo de los armónicos presentes, para evitar la resonancia con ellos."
+    relacionados: [banco-de-capacitores, armonico, reactor-de-linea]
+    leccion: M1-L08

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 390" role="img" font-family="JetBrains Mono, monospace" font-size="12">
+<title>Corte esquemático de un interruptor automático de un polo con su disparo magnético, su disparo térmico, sus contactos y su cámara de extinción</title>
+<!-- caja -->
+<rect x="172" y="32" width="156" height="346" rx="10" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<!-- palanca -->
+<rect x="190" y="8" width="14" height="30" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<!-- terminales -->
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<rect x="230" y="42" width="40" height="20"/>
+<circle cx="250" cy="52" r="5"/>
+<rect x="230" y="346" width="40" height="20"/>
+<circle cx="250" cy="356" r="5"/>
+</g>
+<!-- camino de corriente -->
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linejoin="round">
+<path d="M250 62 V78"/>
+<path d="M250 128 V166"/>
+<path d="M205 212 C205 240 250 228 250 250"/>
+<path d="M250 314 V346"/>
+</g>
+<!-- bobina con armadura -->
+<rect x="245" y="84" width="10" height="40" fill="var(--muted)"/>
+<path d="M250 78 C276 78 276 90 250 90 C276 90 276 102 250 102 C276 102 276 114 250 114 C276 114 276 126 250 128" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<!-- contactos -->
+<rect x="240" y="166" width="22" height="8" fill="var(--fg)"/>
+<rect x="240" y="176" width="22" height="8" fill="var(--fg)"/>
+<path d="M248 184 L205 212" stroke="var(--fg)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="205" cy="212" r="4" fill="var(--fg)"/>
+<!-- camara de extincion -->
+<g stroke="var(--fg)" stroke-width="2">
+<path d="M276 152 H316 M276 162 H316 M276 172 H316 M276 182 H316 M276 192 H316"/>
+</g>
+<rect x="272" y="146" width="48" height="52" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<!-- bimetal -->
+<rect x="245" y="250" width="10" height="64" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<path d="M250 252 V312" stroke="var(--fg)" stroke-width="1.5"/>
+<!-- mecanismo y cerrojo -->
+<rect x="184" y="226" width="40" height="24" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<g fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3">
+<path d="M197 38 V226"/>
+<path d="M246 124 L222 226"/>
+<path d="M245 282 L224 248"/>
+<path d="M212 226 L208 216"/>
+</g>
+<!-- rótulos izquierda -->
+<g fill="var(--fg)" text-anchor="end">
+<text x="162" y="22">Palanca</text>
+<text x="162" y="56">Terminal de línea</text>
+<text x="162" y="174">Contactos fijo</text>
+<text x="162" y="189">y móvil</text>
+<text x="162" y="234">Mecanismo y</text>
+<text x="162" y="249">cerrojo</text>
+<text x="162" y="360">Terminal de carga</text>
+</g>
+<g stroke="var(--fg-2)" stroke-width="1">
+<path d="M166 18 H190"/>
+<path d="M166 52 H230"/>
+<path d="M166 178 H240"/>
+<path d="M166 238 H184"/>
+<path d="M166 356 H230"/>
+</g>
+<!-- rótulos derecha -->
+<g fill="var(--fg)">
+<text x="342" y="100">Bobina: disparo</text>
+<text x="342" y="115">magnético</text>
+<text x="342" y="166">Cámara de</text>
+<text x="342" y="181">extinción</text>
+<text x="342" y="280">Bimetal: disparo</text>
+<text x="342" y="295">térmico</text>
+</g>
+<g stroke="var(--fg-2)" stroke-width="1">
+<path d="M338 104 H272"/>
+<path d="M338 170 H320"/>
+<path d="M338 284 H255"/>
+</g>
+</svg>

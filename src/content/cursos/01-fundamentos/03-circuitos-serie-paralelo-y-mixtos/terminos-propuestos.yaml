@@ -1,0 +1,11 @@
+# Términos que usa M1-L03 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: circuito-mixto
+    termino: "circuito mixto"
+    ingles: "series-parallel circuit"
+    categoria: fundamentos
+    definicion: "Circuito que combina tramos en serie y en paralelo; se resuelve reduciendo sus grupos a resistencias equivalentes y volviendo luego al circuito original."
+    sinonimos: ["circuitos mixtos", "circuito serie-paralelo"]
+    relacionados: [circuito-serie, circuito-paralelo, resistencia-equivalente]
+    leccion: M1-L03

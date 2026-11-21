@@ -1,0 +1,147 @@
+categoria: b-normas-y-guias-internacionales
+titulo: "Normas y guías internacionales de libre consulta"
+orden: 2
+descripcion: "Textos oficiales y guías de organismos extranjeros que puedes consultar gratis: NFPA, IEC, OSHA, el INSST de España y otros. Sirven de referencia y comparación, nunca son ley en Venezuela: aquí mandan el CEN, la LOPCYMAT y la NT-04-2023. Cada enlace indica el idioma y si pide registro."
+enlaces:
+  - titulo: "NFPA 70E: Norma para la seguridad eléctrica en lugares de trabajo (lectura gratuita)"
+    url: "https://www.nfpa.org/codes-and-standards/nfpa-70e-standard-development/70e"
+    descripcion: "En «Free Access» lees gratis, en inglés y en modo solo lectura (no se descarga ni se imprime), la edición 2024 que cita el curso y la 2027 vigente. Trata la condición de trabajo eléctricamente segura, las fronteras de aproximación, el arco eléctrico y el EPP. Necesitas una cuenta gratuita de NFPA."
+    idioma: en
+    tipo: norma
+    costo: gratis-con-registro
+    registro: true
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M6-L03, M6-L04, M6-L05, M6-L06]
+
+  - titulo: "NFPA 70 (NEC), código eléctrico de EE. UU.: lectura gratuita"
+    url: "https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70"
+    descripcion: "Consulta gratis, en inglés y en modo solo lectura, el NEC: el código estadounidense del que deriva la estructura del CEN. Trae la edición 2026 vigente y otras antiguas, como 2005 y 2008, útiles para comparar con el CEN 2009. En Venezuela manda el CEN. Necesitas una cuenta gratuita de NFPA."
+    idioma: en
+    tipo: norma
+    costo: gratis-con-registro
+    registro: true
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M3-L01, M3-L04, M3-L07, M4-L05]
+
+  - titulo: "Electropedia: Vocabulario Electrotécnico Internacional (IEC 60050)"
+    url: "https://www.electropedia.org/"
+    descripcion: "Base de datos oficial de la IEC con miles de términos electrotécnicos y sus definiciones, ordenados por áreas: instalaciones, máquinas rotativas, equipos de maniobra, puesta a tierra y más. Muchas entradas traen el equivalente en español. Te sirve para llamar cada cosa por su nombre correcto."
+    idioma: en
+    tipo: norma
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L01, M3-L02, M5-L01]
+
+  - titulo: "OSHA: hoja de datos «Bloqueo y etiquetado» (en español)"
+    url: "https://www.osha.gov/sites/default/files/publications/LOCKOUT-TAGOUT-SPANISH.pdf"
+    descripcion: "Resumen oficial en español (FS-4416, 2022) de lo que exigen las normas 1910.147 y 1910.333 de OSHA: programa de control de energía, candados y tarjetas, quién retira el bloqueo, bloqueo en grupo, cambios de turno y entrenamiento. PDF de 2 páginas, ideal para leer antes de la lección de LOTO."
+    idioma: es
+    tipo: articulo
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M6-L03, M6-L04]
+
+  - titulo: "OSHA 29 CFR 1910.147: control de energía peligrosa (texto oficial)"
+    url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147"
+    descripcion: "Texto completo, en inglés, de la norma estadounidense de bloqueo y etiquetado: definiciones, procedimiento de control de energía, dispositivos, inspección periódica, capacitación, bloqueo en grupo y cambio de turno. Su Apéndice A trae un procedimiento mínimo de bloqueo que sirve de modelo."
+    idioma: en
+    tipo: norma
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M6-L04]
+
+  - titulo: "OSHA 29 CFR 1910.333: prácticas de trabajo eléctrico (texto oficial)"
+    url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333"
+    descripcion: "Norma estadounidense, en inglés, sobre cómo trabajar en o cerca de partes energizadas: desenergizar como regla general, bloqueo y etiquetado de circuitos, verificación de ausencia de tensión por una persona calificada, distancias a líneas aéreas y uso de escaleras y objetos conductores."
+    idioma: en
+    tipo: norma
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M6-L03, M6-L04, M6-L06]
+
+  - titulo: "OSHA eTool de Construcción: incidentes eléctricos (en español)"
+    url: "https://www.osha.gov/etools/construction-sp/electrical-incidents"
+    descripcion: "Módulo de OSHA en español sobre los accidentes eléctricos más comunes en obra: contacto con líneas aéreas, falta de protección contra fallas a tierra (GFCI), conductor de puesta a tierra interrumpido, equipos mal usados y extensiones dañadas. Cada peligro trae casos reales y cómo evitarlos."
+    idioma: es
+    tipo: curso
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M6-L01, M3-L08, M3-L09]
+
+  - titulo: "Real Decreto 614/2001 (España): protección frente al riesgo eléctrico"
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2001-11881"
+    descripcion: "Texto consolidado en el BOE. Su Anexo II fija las cinco etapas del trabajo sin tensión (las «cinco reglas de oro») y otros anexos tratan trabajos en tensión, maniobras y mediciones, y trabajos en proximidad. Es un reglamento español, no venezolano, pero es la fuente clásica de este método."
+    idioma: es
+    tipo: norma
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M6-L03, M6-L06]
+
+  - titulo: "INSST: Guía técnica para la evaluación y prevención del riesgo eléctrico"
+    url: "https://www.insst.es/documentacion/catalogo-de-publicaciones/guia-tecnica-para-la-evaluacion-y-prevencion-de-los-riesgos-relacionados-con-la-proteccion-frente-al-riesgo-electrico"
+    descripcion: "Guía oficial y gratuita (edición 2020) que comenta, punto por punto, el Real Decreto 614/2001: trabajador autorizado y cualificado, trabajos sin tensión, en tensión y en proximidad, maniobras y mediciones. Explica el porqué de cada regla con criterios técnicos. El PDF se descarga desde la ficha."
+    idioma: es
+    tipo: libro
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M2-L01, M6-L03, M6-L06]
+
+  - titulo: "INSST NTP 400: Corriente eléctrica, efectos al atravesar el organismo humano"
+    url: "https://www.insst.es/documentacion/colecciones-tecnicas/ntp-notas-tecnicas-de-prevencion/11-serie-ntp-numeros-366-a-400-ano-1996/ntp-400-corriente-electrica-efectos-al-atravesar-el-organismo-humano"
+    descripcion: "Nota técnica sobre electrización y electrocución, fibrilación ventricular, zonas tiempo-corriente y factores como impedancia del cuerpo, trayecto y duración, con un ejemplo de interruptor diferencial. Es de 1996 y usa una edición antigua de la IEC 60479: úsala para entender, no para tomar valores."
+    idioma: es
+    tipo: articulo
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M6-L01, M3-L08]
+
+  - titulo: "INSST: preguntas técnicas frecuentes sobre riesgo eléctrico"
+    url: "https://www.insst.es/documentacion/material-tecnico/preguntas-tecnicas-frecuentes-gestion-prl/seguridad-en-el-trabajo/riesgo-electrico"
+    descripcion: "Respuestas breves del instituto español a dudas reales: diferencia entre trabajador autorizado y cualificado, si hace falta autorización con la instalación sin tensión, señalización de tableros y protección contra contactos directos e indirectos. Útil para aterrizar las reglas en casos de taller."
+    idioma: es
+    tipo: articulo
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M6-L03, M6-L07, M3-L08]
+
+  - titulo: "HSE HSG85: Electricity at work, safe working practices (Reino Unido)"
+    url: "https://www.hse.gov.uk/pubns/books/hsg85.htm"
+    descripcion: "Guía oficial británica gratuita (3.ª edición, 2013). Detalla el trabajo sin tensión: identificar, desconectar, bloquear la desconexión (seccionamiento seguro), señalizar, comprobar la ausencia de tensión y poner a tierra. También trata el trabajo en tensión y trae un modelo de permiso de trabajo."
+    idioma: en
+    tipo: libro
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M2-L01, M6-L03, M6-L06]
+
+  - titulo: "NOM-029-STPS-2011 (México): mantenimiento de instalaciones eléctricas, condiciones de seguridad"
+    url: "https://dof.gob.mx/nota_detalle.php?codigo=5227363&fecha=29/12/2011"
+    descripcion: "Norma oficial mexicana vigente, gratis en el Diario Oficial. Exige plan de trabajo, procedimientos de seguridad, candados y tarjetas, EPP, medidas para trabajos energizados y plan de emergencias. No rige en Venezuela, pero muestra en español cómo se ordena un programa de seguridad eléctrica."
+    idioma: es
+    tipo: norma
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M6-L04, M6-L05, M6-L09]

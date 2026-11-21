@@ -1,6 +1,261 @@
 ---
 codigo: M2-L05
 titulo: "Resistencia de aislamiento con megóhmetro"
-estado: borrador
-actualizado: 2026-11-18
+descripcion: "Mide el aislamiento de motores y cables con el megóhmetro, corrige la lectura a 40 °C, calcula el índice de polarización y haz la prueba sin riesgo."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Elegir la tensión de prueba según la tensión nominal del equipo y conectar el megóhmetro entre el devanado y la carcasa."
+  - "Corregir a 40 °C la lectura a 1 minuto y compararla con el mínimo recomendado por IEEE 43."
+  - "Calcular e interpretar el índice de polarización (IP) y la relación de absorción dieléctrica (DAR)."
+  - "Probar el aislamiento de un cable entre conductores y contra tierra, con guarda cuando haga falta."
+  - "Aplicar la secuencia segura: equipo sin tensión, electrónica desconectada y descarga a tierra al terminar."
+terminosClave:
+  - { slug: megohmetro, definicion: "Instrumento que aplica una tensión continua alta (500 V, 1000 V o más) y mide resistencias de megaohmios o gigaohmios." }
+  - { slug: resistencia-de-aislamiento, definicion: "Resistencia que opone el aislamiento al paso de corriente entre un conductor y tierra, o entre conductores; se mide en MΩ o GΩ." }
+  - { slug: corriente-de-fuga, definicion: "Corriente pequeña y constante que atraviesa el aislamiento o recorre su superficie hacia tierra." }
+  - { slug: indice-de-polarizacion, definicion: "Cociente entre la lectura a 10 minutos y la lectura a 1 minuto; indica si el aislamiento está seco y limpio." }
+  - { slug: relacion-de-absorcion-dielectrica, definicion: "Cociente entre la lectura a 60 segundos y la lectura a 30 segundos; versión rápida del índice de polarización." }
+prerrequisitos: [M2-L01, M2-L02]
+repasoDe: [M1-L02, M1-L03, M2-L01, M2-L02]
+herramientas:
+  - { tipo: calculadora, id: resistencia-de-aislamiento }
+practicas: [P03]
+fichas: [F12]
+normas: ["IEEE 43-2013", "IEC 60085", "IEC 61557-2", "CEN, Sección 110.7"]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-19
 ---
+
+## ¿Por qué importa?
+
+En una planta de agua de Lara, una bomba de 30 HP pasó tres meses parada esperando un repuesto. Hoy el supervisor quiere arrancarla. Si el devanado absorbió humedad, al darle tensión puede fallar a tierra, disparar la protección y terminar en el taller de rebobinado. Con un megóhmetro y quince minutos sabes, antes de arrancar, si el aislamiento aguanta. En esta lección aprendes a hacer esa prueba, a leerla y a hacerla sin riesgo.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿Por qué el óhmetro del multímetro solo se usa en circuitos sin tensión?">Porque el óhmetro inyecta su propia corriente y calcula R = V/I: una tensión externa falsea la lectura y puede dañarlo. El megóhmetro, además, genera cientos de voltios.</Comprueba>
+
+<Comprueba pregunta="Acabas de abrir y bloquear el interruptor de un motor. ¿Cómo confirmas que no hay tensión antes de tocar sus bornes?">Con la prueba vivo–muerto–vivo: compruebas el probador en una fuente conocida, mides entre fases y de cada fase a tierra en el punto de trabajo, y vuelves a comprobar el probador en la fuente conocida.</Comprueba>
+
+## Qué mide el megóhmetro
+
+El aislamiento separa los conductores entre sí y de la carcasa: esmalte y barniz en el alambre del motor, PVC o XLPE en los cables. Ningún aislamiento es perfecto: deja pasar una corriente diminuta. Su resistencia, la resistencia de aislamiento, se mide en megaohmios (MΩ) o gigaohmios (GΩ).
+
+El óhmetro del multímetro trabaja con pocos voltios: con eso, casi cualquier aislamiento parece infinito, y un punto débil, como una grieta húmeda en el barniz, no aparece. El megóhmetro lo esfuerza con una tensión continua de prueba (500, 1000 V o más), mide la corriente en microamperios (µA) y calcula la resistencia con la ley de Ohm.
+
+<Formula nombre="Resistencia de aislamiento" variables={[{s:'R_{ais}', d:'resistencia de aislamiento', u:'MΩ'}, {s:'V_p', d:'tensión continua de prueba', u:'V'}, {s:'I', d:'corriente total medida', u:'µA'}]}>
+
+$$
+R_{ais} = \frac{V_p}{I}
+$$
+
+</Formula>
+
+La corriente medida tiene tres partes. La de carga capacitiva carga el devanado como un capacitor y se apaga en segundos. La de absorción, mientras las moléculas del aislamiento se orientan, baja durante minutos. La de fuga, por dentro del material y por la superficie sucia o húmeda, se queda. Como la suma baja con el tiempo, la lectura sube: importa cuándo lees.
+
+El instrumento tiene tres bornes: L (línea), al conductor que pruebas; E (tierra), a la carcasa; y G (guarda), que verás con los cables. La tensión de prueba depende de la tensión nominal del devanado (en un motor trifásico, la de línea a línea). La referencia es IEEE 43, práctica recomendada internacional usada en la industria venezolana para máquinas rotativas de 750 W (1 HP) o más.
+
+<Revision id="m2-l05-r01" tipo="tabla" severidad="alta" ref="IEEE 43-2013, Tabla 1" confianza="media" estado="pendiente" motivo="Tabla ieee-43-aislamiento reconstruida de fuentes secundarias (NETA MTS/ATS y guías técnicas); falta cotejarla con el texto de IEEE 43-2013. Alcance de 750 W tomado de las mismas fuentes.">
+
+<Tabla titulo="Tensión continua de prueba de devanados" fuente="IEEE 43-2013, Tabla 1">
+
+| Tensión nominal del devanado | Tensión de prueba |
+|---|---|
+| Menos de 1000 V | <ValorTabla tabla="ieee-43-aislamiento" fila="tp-menor-1000" columna="valor" /> V c.c. |
+| De 1000 a 2500 V | <ValorTabla tabla="ieee-43-aislamiento" fila="tp-1000-2500" columna="valor" /> V c.c. |
+| De 2501 a 5000 V | <ValorTabla tabla="ieee-43-aislamiento" fila="tp-2501-5000" columna="valor" /> V c.c. |
+| De 5001 a 12 000 V | <ValorTabla tabla="ieee-43-aislamiento" fila="tp-5001-12000" columna="valor" /> V c.c. |
+| Más de 12 000 V | <ValorTabla tabla="ieee-43-aislamiento" fila="tp-mayor-12000" columna="valor" /> V c.c. |
+
+</Tabla>
+
+</Revision>
+
+Los motores de 208, 230 o 460 V caen en la primera fila. Más tensión no da una lectura «mejor»: puede esforzar de más un devanado viejo.
+
+<Figura src="./img/m2-l05-f01.svg" alt="Megóhmetro con su borne L conectado a los bornes U1, V1 y W1 del motor, unidos con un puente y con los cables de alimentación sueltos, y su borne E conectado al borne de tierra de la carcasa. La corriente de fuga atraviesa el aislamiento del devanado hacia la carcasa; el borne G queda sin usar." pie="Prueba del devanado completo contra masa: L a los bornes unidos, E a la carcasa." />
+
+<Comprueba pregunta="El megóhmetro aplica 500 V y mide 2 µA. ¿Cuánto vale la resistencia de aislamiento?">R = 500 V / 2 µA = 250 MΩ. Dividir voltios entre microamperios da megaohmios directamente.</Comprueba>
+
+## La prueba puntual en un motor
+
+La prueba básica es la prueba puntual: aplicas la tensión durante un minuto exacto y anotas la lectura a 1 minuto, que llamaremos $R_1$. A esa hora la corriente de carga ya se apagó y todos miden en el mismo instante: las lecturas se pueden comparar.
+
+<Revision id="m2-l05-r02" tipo="seguridad" severidad="alta" ref="IEEE 43-2013; NFPA 70E-2024" confianza="media" estado="pendiente" motivo="Secuencia de preparación de la prueba (trabajo sin tensión, equipos que se desconectan y accesorios que se ponen a tierra); cotejar con IEEE 43-2013 y con el procedimiento de la planta. NFPA 70E citada en su edición 2024: cotejar con 2027.">
+Antes de conectar nada, abre el interruptor, bloquea, etiqueta y verifica la ausencia de tensión con la prueba vivo–muerto–vivo. Desconecta lo que la tensión de prueba puede dañar o que falsea la lectura: variadores de frecuencia, arrancadores suaves, capacitores de corrección del factor de potencia, supresores de sobretensión y relés electrónicos. Los sensores de temperatura y las resistencias anticondensación del motor se conectan a la carcasa.
+</Revision>
+
+En la caja de bornes, suelta los cables de alimentación. Con los puentes de estrella o de triángulo puestos, las tres fases quedan unidas por el devanado; puedes unir además U1, V1 y W1. Conecta L a los bornes y E a la carcasa, en metal limpio: pruebas todo el devanado contra masa en una sola medición.
+
+Anota la temperatura del devanado: la resistencia de aislamiento cambia mucho con ella, y los mínimos de IEEE 43 están referidos a 40 °C.
+
+<Revision id="m2-l05-r03" tipo="normativa" severidad="media" ref="IEEE 43-2013, cláusula 6" confianza="media" estado="pendiente" motivo="Regla de la mitad por cada 10 °C de IEEE 43-2000; la edición 2013 la conserva solo para aislamientos termoplásticos y da factores propios (su Tabla 2, no transcrita) para los termoestables. Leído en fuentes secundarias (notas de la tabla ieee-43-aislamiento).">
+Como regla aproximada, se reduce a la mitad por cada 10 °C de aumento; IEEE 43-2013 la conserva para aislamientos antiguos y da otros factores para los de epoxi o poliéster. Para seguir la tendencia, mide siempre a temperatura parecida, y nunca con el devanado por debajo del punto de rocío: se condensa agua sobre él.
+</Revision>
+
+<Formula nombre="Corrección a 40 °C" variables={[{s:'K_T', d:'factor de corrección'}, {s:'T', d:'temperatura del devanado', u:'°C'}, {s:'R_1', d:'lectura a 1 minuto a la temperatura T', u:'MΩ'}, {s:'R_{40}', d:'lectura corregida a 40 °C', u:'MΩ'}]}>
+
+$$
+K_T = 0{,}5^{(40 - T)/10} \qquad R_{40} = K_T \cdot R_1
+$$
+
+</Formula>
+
+<Revision id="m2-l05-r04" tipo="tabla" severidad="alta" ref="IEEE 43-2013, Tabla 4" confianza="media" estado="pendiente" motivo="Tabla ieee-43-aislamiento reconstruida de fuentes secundarias; los inducidos de c.c. cambian de fila entre las ediciones 2000 y 2013.">
+IEEE 43 recomienda que $R_{40}$ no baje de <ValorTabla tabla="ieee-43-aislamiento" fila="ir-aleatorio-bt" columna="valor" /> MΩ en la mayoría de los motores de baja tensión (devanado aleatorio, de alambre redondo, o preformado de menos de 1 kV); de <ValorTabla tabla="ieee-43-aislamiento" fila="ir-preformadas-ca" columna="valor" /> MΩ en devanados de c.a. de bobinas preformadas posteriores a 1970, y de <ValorTabla tabla="ieee-43-aislamiento" fila="ir-antes-1970" columna="valor" /> MΩ, con la tensión nominal en kV, en los anteriores.
+</Revision>
+
+<Revision id="m2-l05-r05" tipo="normativa" severidad="media" ref="IEEE 43-2013, cláusula 12" confianza="media" estado="pendiente" motivo="Recomendación general de IEEE 43 leída en fuentes secundarias; confirmar redacción.">
+Por debajo del mínimo, IEEE 43 recomienda no poner la máquina en servicio ni hacerle otras pruebas de tensión hasta limpiarla, secarla y volver a medir.
+</Revision>
+
+<Figura src="./img/m2-l05-f02.svg" alt="Gráfico de barras: el mismo devanado lee 480 MΩ a 20 °C, 240 MΩ a 30 °C, 120 MΩ a 40 °C, 60 MΩ a 50 °C y 30 MΩ a 60 °C. Con los factores 0,25; 0,5; 1; 2 y 4, todas las lecturas corregidas dan 120 MΩ a 40 °C." pie="Regla aproximada: la lectura se reduce a la mitad por cada 10 °C. Corregir a 40 °C permite comparar pruebas hechas en frío y en caliente." />
+
+<Nota tipo="en-campo">Si pruebas desde el arrancador, mides motor y cable juntos. Si la lectura sale baja, sepáralos en la caja de bornes y mide cada uno.</Nota>
+
+<Comprueba pregunta="Mides 80 MΩ con el devanado a 50 °C. ¿Cuánto vale la lectura corregida a 40 °C?">$K_T = 0{,}5^{(40 - 50)/10} = 2$, así que $R_{40} = 2 \cdot 80 = 160\ \text{M}\Omega$. A 40 °C leerías el doble.</Comprueba>
+
+## Índice de polarización y DAR
+
+Una sola lectura depende de la temperatura y del día. La forma de la curva dice más. En un aislamiento seco y limpio, la corriente de absorción tarda minutos en apagarse y la lectura sigue subiendo. En uno húmedo o sucio manda la corriente de fuga, que no cambia: la lectura queda casi plana desde el principio.
+
+El índice de polarización (IP; en inglés, PI) mide esa subida: es la lectura a 10 minutos dividida entre la de 1 minuto. Las dos se toman a la misma temperatura, así que el factor $K_T$ se cancela y el IP no se corrige. Si la lectura baja con el tiempo, el IP sale menor que 1: algo conduce cada vez más y no debes energizar.
+
+<Formula nombre="Índice de polarización y relación de absorción dieléctrica" variables={[{s:'IP', d:'índice de polarización'}, {s:'R_{10}', d:'lectura a 10 minutos', u:'MΩ'}, {s:'R_1', d:'lectura a 1 minuto', u:'MΩ'}, {s:'DAR', d:'relación de absorción dieléctrica'}, {s:'R_{60s}', d:'lectura a 60 segundos', u:'MΩ'}, {s:'R_{30s}', d:'lectura a 30 segundos', u:'MΩ'}]}>
+
+$$
+IP = \frac{R_{10}}{R_1} \qquad DAR = \frac{R_{60s}}{R_{30s}}
+$$
+
+</Formula>
+
+<Revision id="m2-l05-r06" tipo="tabla" severidad="alta" ref="IEEE 43-2013, Tabla 3" confianza="media" estado="pendiente" motivo="Tabla ieee-43-aislamiento reconstruida de fuentes secundarias; el límite de 5000 MΩ sale de una nota de la tabla (cláusula 12.2.2), no de una fila.">
+IEEE 43 recomienda un IP mínimo según la clase térmica del aislamiento: <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-a" columna="valor" /> en la clase 105 (A), <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-b" columna="valor" /> en la 130 (B), <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-f" columna="valor" /> en la 155 (F) y <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-h" columna="valor" /> en la 180 (H). Si $R_{40}$ pasa de 5000 MΩ, el IP puede no reflejar el estado del aislamiento y no se usa como criterio.
+</Revision>
+
+<Revision id="m2-l05-r07" tipo="normativa" severidad="media" ref="IEEE 43-2013, cláusula 12" confianza="baja" estado="pendiente" motivo="Confirmar en IEEE 43-2013 si el criterio de aceptación es conjunto (IR y IP) o alternativo (IR o IP). La calculadora C10 exige los dos.">
+En la práctica se piden las dos cosas: $R_{40}$ por encima de su mínimo y el IP por encima del de su clase.
+</Revision>
+
+<Revision id="m2-l05-r08" tipo="fabricante" severidad="media" ref="Manual del instrumento" confianza="media" estado="pendiente" motivo="Definición de la DAR y sus criterios de interpretación varían según el fabricante del instrumento (60 s/30 s o 60 s/15 s).">
+La relación de absorción dieléctrica (DAR) aplica la misma idea en menos tiempo: la lectura a 60 segundos entre la de 30 segundos. Sirve en motores pequeños o cuando no puedes esperar diez minutos. Sus criterios los dan sobre todo los fabricantes de instrumentos, y algunos usan 15 segundos en vez de 30: revisa el manual del tuyo.
+</Revision>
+
+<Figura src="./img/m2-l05-f03.svg" alt="Gráfico de la resistencia de aislamiento contra el tiempo, de 0 a 10 minutos, en escala logarítmica. El devanado seco y limpio sube de 120 MΩ a 1 minuto a 310 MΩ a 10 minutos, IP 2,58. El devanado húmedo queda casi plano, de 3,4 MΩ a 3,9 MΩ, IP 1,15." pie="La curva sube mientras se apaga la corriente de absorción. Si la fuga manda, la curva queda plana y el IP se acerca a 1." />
+
+<Comprueba pregunta="Un motor de clase F da 600 MΩ a 1 minuto y 1500 MΩ a 10 minutos. ¿Cuál es su IP y qué te dice?">IP = 1500 / 600 = 2,5: supera el mínimo de la clase F y la curva sube. El aislamiento está seco y limpio.</Comprueba>
+
+## Cables, guarda y descarga
+
+En un cable trifásico, cada conductor se prueba contra los demás unidos a tierra: L1 contra L2, L3 y el conductor de puesta a tierra de equipos juntos; luego L2 y luego L3. Así revisas a la vez el aislamiento entre conductores y contra tierra. El cable se suelta en sus dos extremos.
+
+<Revision id="m2-l05-r09" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Práctica de seguridad para el extremo lejano del cable durante la prueba; cotejar con el procedimiento de la planta.">
+El extremo lejano también recibe la tensión de prueba: separa allí los conductores, protege las puntas, pon barrera y aviso, y deja a alguien vigilando, comunicado por radio o teléfono.
+</Revision>
+
+<Revision id="m2-l05-r10" tipo="normativa" severidad="media" ref="ANSI/NETA ATS; fabricante del cable" confianza="media" estado="pendiente" motivo="Tensión de prueba habitual de cables de baja tensión según prácticas de puesta en servicio (NETA); no proviene de una tabla transcrita.">
+La tensión de prueba de un cable la fija la especificación o su fabricante; en cables de 600 V se suele usar 500 o 1000 V c.c.
+</Revision>
+
+Si la punta del cable está sucia o húmeda, la fuga superficial se suma y baja la lectura. Para apartarla, enrolla un alambre desnudo sobre el aislamiento, cerca del corte, y llévalo al borne G (guarda): esa corriente vuelve al instrumento sin pasar por su medidor.
+
+La longitud también cuenta: cada metro es un camino de fuga en paralelo con los demás, así que el doble de cable da la mitad de megaohmios. Para comparar tramos, multiplica la lectura por la longitud: 400 MΩ en 250 m son 100 MΩ·km.
+
+<Revision id="m2-l05-r11" tipo="seguridad" severidad="alta" ref="IEEE 43-2013" confianza="media" estado="pendiente" motivo="Tiempo de puesta a tierra después de la prueba (cuatro veces el tiempo de aplicación) según fuentes secundarias sobre IEEE 43; cotejar con la norma y con el manual del instrumento.">
+Al terminar, el cable o el devanado queda cargado como un capacitor; un cable largo, con mucha carga. Casi todos los megóhmetros descargan solos y muestran la tensión que baja: no sueltes las puntas hasta que marque casi 0 V. Después une el conductor a tierra con un puente de descarga al menos cuatro veces el tiempo que duró la prueba; si lo sueltas antes, la carga absorbida vuelve a subir la tensión.
+</Revision>
+
+Anota cada prueba: fecha, tensión, temperatura, humedad y lecturas a 1 y a 10 minutos. Una caída fuerte frente a las pruebas anteriores avisa antes que el mínimo y te deja programar el mantenimiento.
+
+<Figura src="./img/m2-l05-f04.svg" alt="Prueba de un cable trifásico desconectado en sus dos extremos. En el extremo de prueba, el borne L del megóhmetro va a L1; L2, L3 y el conductor de tierra se unen entre sí y al borne E; un anillo de guarda sobre el aislamiento de L1 va al borne G. En el extremo lejano las cuatro puntas quedan separadas, con aviso de peligro." pie="Cada conductor contra los demás unidos a tierra. La guarda desvía la fuga superficial y el extremo lejano queda separado y vigilado." />
+
+<Comprueba pregunta="Terminaste la prueba de un cable largo y el megóhmetro ya marca 0 V. ¿Puedes quitar las puntas y tocar los conductores?">Todavía no. Si dejas el conductor aislado, la carga absorbida vuelve a subir la tensión. Ponlo a tierra con el puente de descarga el tiempo recomendado y verifica con el probador antes de tocar.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="La bomba de 30 HP que pasó tres meses parada" verificar={[{expr:'30*0.7457', esperado:22.4}, {expr:'0.5^((40-25)/10)', esperado:0.3536}, {expr:'0.5^((40-25)/10)*120', esperado:42.4}, {expr:'310/120', esperado:2.58}, {expr:'120/90', esperado:1.33}]}>
+  <Datos>Motor trifásico de 30 HP (22,4 kW), 460 V, devanado de alambre redondo, clase 155 (F) · prueba a 500 V c.c. con el devanado a 25 °C · $R_{30s}$ = 90 MΩ · $R_1$ = 120 MΩ · $R_{10}$ = 310 MΩ.</Datos>
+  <Paso n="1" titulo="Revisa la tensión de prueba">460 V es menos de 1000 V: corresponden <ValorTabla tabla="ieee-43-aislamiento" fila="tp-menor-1000" columna="valor" /> V c.c. <Porque>En un motor trifásico se toma la tensión nominal de línea a línea.</Porque></Paso>
+  <Paso n="2" titulo="Corrige a 40 °C">$K_T = 0{,}5^{(40 - 25)/10} = 0{,}5^{1{,}5} = 0{,}3536$, así que $R_{40} = 0{,}3536 \cdot 120\ \text{M}\Omega = 42{,}4\ \text{M}\Omega$. <Porque>A 25 °C el aislamiento está más frío que la referencia y lee más alto; a 40 °C leería menos.</Porque></Paso>
+  <Paso n="3" titulo="Compara con el mínimo"><Revision id="m2-l05-r12" tipo="tabla" severidad="alta" ref="IEEE 43-2013, Tablas 3 y 4" confianza="media" estado="pendiente" motivo="Mínimos de la tabla ieee-43-aislamiento, reconstruida de fuentes secundarias.">Alambre redondo: mínimo <ValorTabla tabla="ieee-43-aislamiento" fila="ir-aleatorio-bt" columna="valor" /> MΩ, y 42,4 MΩ lo supera. Clase F: IP mínimo <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-f" columna="valor" />.</Revision> <Porque>Se juzga la lectura corregida, no la del instrumento.</Porque></Paso>
+  <Paso n="4" titulo="Calcula el IP y la DAR">$IP = \dfrac{310\ \text{M}\Omega}{120\ \text{M}\Omega} = 2{,}58$ y $DAR = \dfrac{120\ \text{M}\Omega}{90\ \text{M}\Omega} = 1{,}33$. <Porque>Las dos son cocientes de lecturas a la misma temperatura: no se corrigen.</Porque></Paso>
+  <Resultado>$R_{40}$ = 42,4 MΩ e IP = 2,58: los dos superan su mínimo. El aislamiento está apto; anota los valores como punto de partida de la tendencia.</Resultado>
+  <Comprobacion>La lectura sube con el tiempo (90, 120 y 310 MΩ), como en un aislamiento seco ✓. Y $R_{40}$ salió menor que la lectura a 25 °C, como debe ser al corregir hacia una temperatura más alta ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="El motor de una estación de bombeo que se inundó">
+  <Paso n="1" visible>Motor de 15 HP (11,2 kW), 460 V, alambre redondo, clase 155 (F). Lo pruebas con el devanado a 30 °C: $R_1$ = 3,4 MΩ y $R_{10}$ = 3,9 MΩ. A 30 °C, $K_T = 0{,}5^{(40 - 30)/10} = 0{,}5$.</Paso>
+  <Paso n="2" oculto respuesta="1.7" unidad="MΩ" tolerancia="0.05">Calcula la lectura corregida: $R_{40} = K_T \cdot R_1$.</Paso>
+  <Paso n="3" oculto respuesta="1.15" tolerancia="0.02">Calcula el índice de polarización: $IP = R_{10} / R_1$.</Paso>
+  <Paso n="4" oculto pregunta="¿Qué concluyes y qué haces con el motor?">$R_{40}$ = 1,7 MΩ queda por debajo del mínimo de <ValorTabla tabla="ieee-43-aislamiento" fila="ir-aleatorio-bt" columna="valor" /> MΩ, y el IP de 1,15, por debajo del <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-f" columna="valor" /> de la clase F. La curva plana apunta a humedad. No lo energices: hay que limpiarlo, secarlo con calor controlado y volver a medir hasta que los dos valores se recuperen. Si no se recuperan, va a rebobinado.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m2-l05-r13" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Regionalismos de taller: «meguear» y «megger» (nombre tomado de una marca).">
+En el taller se dice «meguear» un motor, y al megóhmetro muchos lo llaman «megger», un nombre tomado de una marca.
+</Revision>
+
+<Revision id="m2-l05-r14" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Descripción general del clima y de prácticas locales de mantenimiento; confirmar el periodo de la temporada de lluvias.">
+La humedad de las costas y la temporada de lluvias, más o menos de mayo a noviembre, castigan a los motores parados: bombas de reserva, equipos de temporada y motores que pasaron por una inundación. Muchos traen resistencias anticondensación, que deben quedar encendidas mientras el motor está parado.
+</Revision>
+
+Antes de arrancar un motor que pasó semanas parado, mide su aislamiento. Y si lo mandas a rebobinar, pide al taller el informe con la lectura a 1 minuto, el IP y la temperatura: será el primer punto de su tendencia.
+
+<Revision id="m2-l05-r15" tipo="normativa" severidad="media" ref="CEN, Sección 110.7" confianza="media" estado="pendiente" motivo="Título y texto tomados del NEC 2005 (110.7, «Insulation Integrity»); confirmar contra el texto del CEN 2009.">
+El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) exige que las instalaciones terminadas queden libres de cortocircuitos y de puestas a tierra no permitidas <Norma ref="CEN, Sección 110.7" />, pero no fija un valor en megaohmios.
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="Alta tensión continua y carga almacenada">
+- <Revision id="m2-l05-r16" tipo="seguridad" severidad="alta" confianza="alta" estado="pendiente" motivo="Condición previa de trabajo sin tensión; el procedimiento completo de bloqueo y etiquetado se trata en el módulo 6.">Haz la prueba solo con el equipo desenergizado, bloqueado y etiquetado, y después de verificar la ausencia de tensión. Nunca conectes el megóhmetro a un circuito con tensión.</Revision>
+- Durante la prueba, las puntas y todo lo conectado tienen cientos o miles de voltios: no los toques y aleja a las demás personas.
+- <Revision id="m2-l05-r17" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Riesgo de carga almacenada después de la prueba; ver también m2-l05-r11.">Al terminar, descarga a tierra y verifica con el probador antes de tocar. Un cable largo o un motor grande guardan carga suficiente para un choque peligroso.</Revision>
+- <Revision id="m2-l05-r18" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Requisito general para áreas clasificadas; el permiso concreto depende del procedimiento de cada instalación.">En áreas clasificadas, con gases o vapores inflamables, como en instalaciones petroleras, la prueba necesita el permiso de trabajo de la instalación: una chispa de descarga puede causar una ignición.</Revision>
+- Esta prueba la hace solo personal calificado, con EPP y procedimiento.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Probar el motor con el variador conectado** → suelta los cables del motor en los bornes de salida del variador y prueba motor y cable por separado; la tensión de prueba puede dañar sus semiconductores.
+- **Comparar lecturas a distinta temperatura** → corrige a 40 °C o mide en condiciones parecidas; el mismo motor caliente lee menos.
+- **Leer a los pocos segundos** → la corriente de carga aún baja la lectura; la de referencia es a 1 minuto.
+- **Juzgar un cable largo con el número de uno corto** → más metros dan menos megaohmios; compara por longitud y con las pruebas anteriores.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="resistencia-de-aislamiento">Motor de 460 V, devanado de alambre redondo, clase 155 (F), probado a <ValorTabla tabla="ieee-43-aislamiento" fila="tp-menor-1000" columna="valor" /> V c.c. con el devanado a 50 °C: 40 MΩ a 1 minuto y 72 MΩ a 10 minutos. Resultado esperado: $R_{40}$ = 80 MΩ, que supera el mínimo, pero IP = 1,8, por debajo del mínimo de la clase F; veredicto «no cumple».</Herramienta>
+
+En el taller, con instructor, haces esta prueba en un motor real en la práctica P03.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El megóhmetro aplica tensión continua y calcula R = V/I; la tensión de prueba depende de la tensión nominal del equipo.
+- La lectura a 1 minuto se corrige a 40 °C antes de compararla con el mínimo (aproximadamente, la mitad por cada 10 °C).
+- El IP (10 min entre 1 min) y la DAR (60 s entre 30 s) muestran la curva: si sube, aislamiento seco y limpio; si queda plana, humedad o suciedad.
+- En un cable, cada conductor se prueba contra los demás unidos a tierra; la guarda aparta la fuga superficial.
+- Al empezar, sin tensión y sin electrónica conectada; al terminar, descarga a tierra y anota todo para seguir la tendencia.
+</Resumen>
+
+<FichaDescarga id="f12-medicion-segura" />
+
+## Normas y fuentes
+
+- IEEE Std 43-2013, práctica recomendada para la prueba de resistencia de aislamiento de máquinas rotativas, Tablas 1, 3 y 4. Referencia internacional usada en la industria venezolana; IEEE la declaró inactiva en 2024 mientras la revisa.
+- IEC 60085: clases térmicas del aislamiento eléctrico, 105 (A), 130 (B), 155 (F) y 180 (H).
+- IEC 61557-2: equipos para medir la resistencia de aislamiento en baja tensión.
+- ANSI/NETA ATS: pruebas de aceptación de equipos y cables (referencia internacional).
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009), Sección 110.7: integridad del aislamiento.
+- Calculadora «Resistencia de aislamiento e índice de polarización» del sitio y práctica P03.

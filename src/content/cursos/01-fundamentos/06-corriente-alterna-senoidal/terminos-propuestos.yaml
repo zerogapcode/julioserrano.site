@@ -1,0 +1,59 @@
+# Términos que usa M1-L06 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: fasor
+    termino: "fasor"
+    ingles: "phasor"
+    categoria: fundamentos
+    definicion: "Flecha que representa una magnitud senoidal: su largo es el valor eficaz (o el pico) y su ángulo, la fase. Al girar a la frecuencia de la onda, su altura da el valor instantáneo."
+    sinonimos: ["fasores"]
+    relacionados: [onda-senoidal, angulo-de-fase, valor-eficaz]
+    leccion: M1-L06
+  - slug: valor-instantaneo
+    termino: "valor instantáneo"
+    ingles: "instantaneous value"
+    categoria: fundamentos
+    definicion: "Valor que tiene una magnitud variable en un instante dado. En corriente alterna se escribe en minúscula: v para la tensión, i para la corriente."
+    sinonimos: ["valores instantáneos"]
+    relacionados: [onda-senoidal, valor-pico, valor-eficaz]
+    leccion: M1-L06
+  - slug: semiciclo
+    termino: "semiciclo"
+    ingles: "half cycle"
+    categoria: fundamentos
+    definicion: "Mitad de un ciclo de una onda alterna: el positivo o el negativo. En cada semiciclo la corriente circula en un sentido; a 60 Hz dura 8,33 ms."
+    sinonimos: ["semiciclos", "alternancia", "alternancias"]
+    relacionados: [ciclo, periodo, onda-senoidal]
+    leccion: M1-L06
+  - slug: grado-electrico
+    termino: "grado eléctrico"
+    ingles: "electrical degree"
+    categoria: fundamentos
+    definicion: "Cada una de las 360 partes de un ciclo de una onda alterna. En una máquina de P polos, una vuelta del eje equivale a P/2 ciclos, es decir, P/2 × 360 grados eléctricos."
+    sinonimos: ["grados eléctricos"]
+    relacionados: [ciclo, angulo-de-fase, numero-de-polos]
+    leccion: M1-L06
+  - slug: frecuencia-angular
+    termino: "frecuencia angular"
+    ingles: "angular frequency"
+    categoria: fundamentos
+    definicion: "Magnitud ω = 2π·f, en radianes por segundo; es la rapidez con que gira el fasor. Para 60 Hz vale 377 rad/s. Aparece en las reactancias X_L y X_C."
+    sinonimos: ["pulsación", "velocidad angular eléctrica"]
+    relacionados: [frecuencia, reactancia-inductiva, reactancia-capacitiva]
+    leccion: M1-L06
+  - slug: multimetro-de-respuesta-promedio
+    termino: "multímetro de respuesta promedio"
+    ingles: "average-responding meter"
+    categoria: medicion
+    definicion: "Multímetro que mide el promedio de la onda rectificada y lo multiplica por 1,11. Da el valor eficaz correcto solo con ondas senoidales; con ondas deformadas se equivoca."
+    sinonimos: ["multímetros de respuesta promedio", "multímetro de valor medio"]
+    relacionados: [verdadero-valor-eficaz, multimetro, valor-eficaz]
+    leccion: M1-L06
+  - slug: osciloscopio
+    termino: "osciloscopio"
+    ingles: "oscilloscope"
+    categoria: medicion
+    definicion: "Instrumento que dibuja en una pantalla cómo varía una tensión con el tiempo. En los de banco comunes, la referencia de la sonda está unida a tierra: no se conectan directamente a la red."
+    sinonimos: ["osciloscopios"]
+    relacionados: [analizador-de-redes, onda-senoidal]
+    leccion: M1-L06

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 512" role="img" font-family="JetBrains Mono, monospace" font-size="12">
+<title>Esquema unifilar de un taller pequeño: transformador de la empresa, acometida, medidor, interruptor principal, tablero principal TP con dos alimentadores y subtablero ST-1 con seis circuitos ramales</title>
+<!-- Conductores -->
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linecap="round">
+<path d="M80 6 V20"/>
+<path d="M80 70 V113"/>
+<path d="M80 147 V166"/>
+<path d="M80 194 V222"/>
+<path d="M80 222 V240"/>
+<path d="M80 268 V356"/>
+<path d="M380 222 V240"/>
+<path d="M380 268 V294"/>
+<path d="M70 356 V370 M70 398 V412"/>
+<path d="M140 356 V370 M140 398 V412"/>
+<path d="M210 356 V370 M210 398 V412"/>
+<path d="M280 356 V370 M280 398 V412"/>
+<path d="M350 356 V370 M350 398 V412"/>
+<path d="M420 356 V370 M420 398 V412"/>
+</g>
+<!-- Transformador, medidor e interruptores (arco) -->
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<circle cx="80" cy="34" r="14"/>
+<circle cx="80" cy="56" r="14"/>
+<circle cx="80" cy="130" r="17"/>
+<path d="M80 166 A14 14 0 0 1 80 194"/>
+<path d="M80 240 A14 14 0 0 1 80 268"/>
+<path d="M380 240 A14 14 0 0 1 380 268"/>
+<path d="M70 370 A14 14 0 0 1 70 398"/>
+<path d="M140 370 A14 14 0 0 1 140 398"/>
+<path d="M210 370 A14 14 0 0 1 210 398"/>
+<path d="M280 370 A14 14 0 0 1 280 398"/>
+<path d="M350 370 A14 14 0 0 1 350 398"/>
+<path d="M420 370 A14 14 0 0 1 420 398"/>
+</g>
+<g fill="var(--fg)">
+<circle cx="80" cy="166" r="2.5"/><circle cx="80" cy="194" r="2.5"/>
+<circle cx="80" cy="240" r="2.5"/><circle cx="80" cy="268" r="2.5"/>
+<circle cx="380" cy="240" r="2.5"/><circle cx="380" cy="268" r="2.5"/>
+<circle cx="70" cy="370" r="2.5"/><circle cx="70" cy="398" r="2.5"/>
+<circle cx="140" cy="370" r="2.5"/><circle cx="140" cy="398" r="2.5"/>
+<circle cx="210" cy="370" r="2.5"/><circle cx="210" cy="398" r="2.5"/>
+<circle cx="280" cy="370" r="2.5"/><circle cx="280" cy="398" r="2.5"/>
+<circle cx="350" cy="370" r="2.5"/><circle cx="350" cy="398" r="2.5"/>
+<circle cx="420" cy="370" r="2.5"/><circle cx="420" cy="398" r="2.5"/>
+</g>
+<!-- Barras de los tableros -->
+<g stroke="var(--fg)" stroke-width="5" stroke-linecap="square">
+<path d="M30 222 H450"/>
+<path d="M30 356 H450"/>
+</g>
+<!-- Marcas de número de conductores -->
+<g stroke="var(--fg-2)" stroke-width="2">
+<path d="M72 89 L88 81 M72 96 L88 88 M72 103 L88 95"/>
+<path d="M72 296 L88 288 M72 303 L88 295 M72 310 L88 302 M72 317 L88 309"/>
+</g>
+<!-- Caja del subtablero de la oficina -->
+<rect x="322" y="294" width="116" height="38" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="80" y="134" text-anchor="middle" fill="var(--fg)">kWh</text>
+<g fill="var(--fg)">
+<text x="106" y="38">Transformador de distribución</text>
+<text x="106" y="54">13,8 kV / 120/240 V</text>
+<text x="106" y="96">Acometida: L1, L2 y N</text>
+<text x="106" y="134">Medidor</text>
+<text x="106" y="177">Interruptor principal</text>
+<text x="106" y="193">2P 100 A</text>
+<text x="450" y="212" text-anchor="end" font-weight="500">TP · tablero principal</text>
+<text x="102" y="259">2P 60 A</text>
+<text x="360" y="259" text-anchor="end">2P 40 A</text>
+<text x="380" y="310" text-anchor="middle">ST-2 · oficina</text>
+<text x="106" y="309">L1, L2 y N: 6 AWG Cu</text>
+<text x="106" y="325">T: 10 AWG Cu</text>
+<text x="450" y="346" text-anchor="end" font-weight="500">ST-1 · subtablero del taller</text>
+</g>
+<g fill="var(--muted)">
+<text x="106" y="70">de la empresa eléctrica</text>
+<text x="380" y="325" text-anchor="middle">(4 circuitos)</text>
+</g>
+<text x="106" y="293" fill="var(--accent)" font-weight="500">Alimentador</text>
+<text x="372" y="287" text-anchor="end" fill="var(--accent)" font-weight="500">Alimentador</text>
+<!-- Circuitos ramales del ST-1 -->
+<g fill="var(--fg)" text-anchor="middle" font-weight="500" font-size="13">
+<text x="70" y="429">C1</text><text x="140" y="429">C2</text><text x="210" y="429">C3</text>
+<text x="280" y="429">C4</text><text x="350" y="429">C5</text><text x="420" y="429">C6</text>
+</g>
+<g fill="var(--muted)" text-anchor="middle">
+<text x="70" y="445">1P 20 A</text><text x="140" y="445">1P 20 A</text><text x="210" y="445">1P 20 A</text>
+<text x="280" y="445">1P 20 A</text><text x="350" y="445">2P 30 A</text><text x="420" y="445">2P 20 A</text>
+</g>
+<g fill="var(--fg)" text-anchor="middle">
+<text x="70" y="462">Alumbrado</text><text x="140" y="462">Tomas</text><text x="210" y="462">Tomas</text>
+<text x="280" y="462">Esmeril</text><text x="350" y="462">Compresor</text><text x="420" y="462">Sierra</text>
+<text x="140" y="477">banco</text><text x="210" y="477">pared</text>
+<text x="350" y="477">240 V</text><text x="420" y="477">240 V</text>
+</g>
+<path d="M40 486 V492 H450 V486" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="245" y="508" text-anchor="middle" fill="var(--accent)" font-weight="500">circuitos ramales</text>
+</svg>

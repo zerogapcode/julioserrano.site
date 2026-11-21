@@ -1,7 +1,934 @@
 ---
 modulo: fundamentos
 serie: B
-titulo: "Serie B — Fundamentos"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Serie B — Fundamentos: cálculos y diagnóstico de nivel intermedio"
+descripcion: "Doce ejercicios intermedios: Ohm y potencia, circuitos mixtos, Kirchhoff y tensiones de falla, valor eficaz, impedancia, factor de potencia y trifásico."
+estado: generado
+actualizado: 2026-11-19
 ---
+
+Doce ejercicios de nivel intermedio. Cada uno junta dos o más ideas del módulo en una situación de planta, taller o edificio. Resuélvelo en papel, escribe tu resultado en el campo y después abre la solución para comparar paso a paso.
+
+Los temas siguen el orden de las lecciones: ley de Ohm, potencia y energía (EJ-M1-013 a 015), circuitos serie, paralelo y mixtos (016 y 017), Kirchhoff y tensiones de falla (018 y 019), valor eficaz y período (020 y 021), impedancia (022), factor de potencia (023) y sistemas trifásicos (024).
+
+<Seguridad nivel="advertencia" titulo="Las lecturas son datos del ejercicio">
+
+<Revision id="ej-m1-b-r01" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Recordatorio general para mediciones con tensión (guía de estilo); no describe un procedimiento de trabajo.">
+En esta serie, las tensiones y corrientes medidas vienen dadas. En una instalación real, toda medición con tensión la hace solo personal calificado, con EPP, un instrumento de la categoría adecuada y un procedimiento de trabajo. Si estás aprendiendo, practica con un mando de 24 V y con tu instructor.
+</Revision>
+
+</Seguridad>
+
+<Ejercicio id="EJ-M1-013" dificultad={2} tipo="escenario" respuesta={{valor:31.5, unidad:'kWh', tolerancia:{rel:0.01}}} verificar={{expr:'9*0.5+9*0.4*(8-0.5)'}}>
+<Enunciado>
+
+El dueño de una panadería de Valera quiere saber cuánta energía gasta su horno de convección en un turno. La placa del banco de resistencias dice 9 kW a 240 V. El horno está conectado entre L1 y L2 de un servicio 120/240 V.
+
+El horno no calienta todo el tiempo. Al encenderlo, las resistencias quedan conectadas sin parar durante 30 min, hasta llegar a la temperatura. Después, el termostato las conecta y las desconecta: un registrador de datos muestra que, en el resto del turno de 8 h, están conectadas el 40 % del tiempo.
+
+Supón que la resistencia de los elementos no cambia con la temperatura.
+
+<Datos>Placa: 9 kW a 240 V · Turno: 8 h · Calentamiento: 30 min, conectadas todo el tiempo · Resto del turno: conectadas el 40 % del tiempo · Carga resistiva</Datos>
+
+**Se pide:**
+
+1. La resistencia del banco y la corriente cada vez que el termostato lo conecta.
+2. La energía que consume el horno en un turno, en kWh.
+3. La potencia media del turno, y cuánto se equivoca quien calcula la energía con 9 kW durante las 8 h.
+
+En el campo, escribe la energía de un turno.
+
+</Enunciado>
+<Solucion>
+
+**1. Resistencia y corriente.** Salen de los datos de placa:
+
+$$
+R = \frac{V^2}{P} = \frac{(240\ \text{V})^2}{9000\ \text{W}} = 6{,}4\ \Omega
+$$
+
+$$
+I = \frac{V}{R} = \frac{240\ \text{V}}{6{,}4\ \Omega} = 37{,}5\ \text{A}
+$$
+
+Comprobación: $I = P / V = 9000\ \text{W} / 240\ \text{V} = 37{,}5\ \text{A}$. El termostato no baja la potencia: cada vez que conecta, el horno toma los 9 kW y los 37,5 A completos. Lo que decide es cuánto tiempo quedan conectadas las resistencias.
+
+**2. Energía del turno.** Separa el turno en dos tramos y calcula la energía de cada uno con $E = P \cdot t$:
+
+- Calentamiento: $9\ \text{kW} \cdot 0{,}5\ \text{h} = 4{,}5\ \text{kWh}$.
+- Resto del turno: quedan $8 - 0{,}5 = 7{,}5\ \text{h}$, y las resistencias están conectadas el 40 % de ese tiempo, $0{,}4 \cdot 7{,}5\ \text{h} = 3\ \text{h}$. Energía: $9\ \text{kW} \cdot 3\ \text{h} = 27\ \text{kWh}$.
+
+$$
+E = 4{,}5\ \text{kWh} + 27\ \text{kWh} = 31{,}5\ \text{kWh}
+$$
+
+**3. Potencia media y error.** Repartida en las 8 h del turno:
+
+$$
+P_{\text{media}} = \frac{E}{t} = \frac{31{,}5\ \text{kWh}}{8\ \text{h}} = 3{,}94\ \text{kW}
+$$
+
+Con 9 kW durante las 8 h saldrían 72 kWh: 2,3 veces la energía real. Cada dato sirve para algo distinto. La potencia de placa y los 37,5 A dicen qué tiene que soportar el circuito cada vez que el termostato conecta. Para la energía cuenta el tiempo que las resistencias están conectadas de verdad.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Multiplicar la potencia de placa por las 8 h (72 kWh)** → el termostato desconecta las resistencias buena parte del turno; cuenta solo el tiempo conectado.
+- **Aplicar el 40 % a todo el turno (28,8 kWh)** → durante el calentamiento las resistencias están conectadas todo el tiempo.
+- **Pensar que el termostato baja la corriente** → cuando conecta, el horno toma sus 37,5 A completos. El circuito tiene que soportar esa corriente, no la media.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-014" dificultad={2} tipo="calculo" respuesta={{valor:410.6, unidad:'kWh', tolerancia:{rel:0.01}}} verificar={{expr:'3*745.7/0.85*6*26/1000'}}>
+<Enunciado>
+
+En un taller de latonería y pintura de Barquisimeto, el compresor de aire tiene un motor de 3 HP (2,24 kW) con una eficiencia de placa de 85 %. El encargado anotó que el motor trabaja a plena carga unas 6 h por día, 26 días al mes. Quiere saber cuánta energía consume ese motor en un mes.
+
+<Datos>Potencia de placa: 3 HP · 1 HP = 745,7 W · Eficiencia: 85 % · Uso: 6 h/día, 26 días/mes</Datos>
+
+**Se pide:**
+
+1. La potencia que el motor entrega en el eje, en W.
+2. La potencia que toma de la red.
+3. La energía que consume en un mes, en kWh.
+
+En el campo, escribe la energía mensual.
+
+</Enunciado>
+<Solucion>
+
+**1. Potencia en el eje (salida).** La placa de un motor indica la potencia mecánica que entrega en el eje:
+
+$$
+P_{\text{salida}} = 3 \cdot 745{,}7\ \text{W} = 2237\ \text{W}
+$$
+
+**2. Potencia de entrada.** La eficiencia es la razón entre la potencia de salida y la de entrada:
+
+$$
+P_{\text{entrada}} = \frac{P_{\text{salida}}}{\eta} = \frac{2237\ \text{W}}{0{,}85} = 2632\ \text{W} = 2{,}632\ \text{kW}
+$$
+
+La diferencia, unos 395 W, se convierte en calor dentro del motor.
+
+**3. Energía mensual.** El motor trabaja $6\ \text{h} \cdot 26 = 156\ \text{h}$ al mes:
+
+$$
+E = P_{\text{entrada}} \cdot t = 2{,}632\ \text{kW} \cdot 156\ \text{h} = 410{,}6\ \text{kWh}
+$$
+
+Es un valor tope: un compresor rara vez trabaja todo el tiempo exactamente a plena carga.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Multiplicar la potencia de placa por las horas ($2{,}237\ \text{kW} \cdot 156\ \text{h} = 349\ \text{kWh}$)** → la placa da la salida; la red entrega la entrada, que siempre es mayor.
+- **Multiplicar por la eficiencia en vez de dividir** → $2237 \cdot 0{,}85 = 1901\ \text{W}$ sería menos que la salida, algo imposible.
+- **Dejar la energía en Wh** → los medidores y la factura usan kWh: potencia en kW por tiempo en h.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-015" dificultad={2} tipo="consulta-normativa" respuesta={{valor:7.3, unidad:'%', tolerancia:{abs:0.15}}} verificar={{expr:'100*(1800/120)*(6.5*2*45/1000)/120'}}>
+<Enunciado>
+
+En una planta de alimentos de Maracay van a instalar una selladora térmica de 1800 W a 120 V (carga resistiva) al final de una línea de empaque. El circuito sale del tablero con conductores de cobre cableado 12 AWG (<ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="area_mm2" /> mm²) y recorre 45 m hasta la máquina.
+
+Para estimar la caída de tensión usas la resistencia del conductor que da el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) en su Capítulo 9, Tabla 8.
+
+<Datos>Carga: 1800 W a 120 V, resistiva · Longitud: 45 m (un sentido) · Conductor: cobre 12 AWG cableado · Resistencia: CEN, Capítulo 9, Tabla 8 (c.c., 75 °C)</Datos>
+
+**Se pide:**
+
+1. La resistencia de los dos conductores del circuito.
+2. La caída de tensión en V y en %, con la corriente nominal de la carga.
+3. Si pasa de la recomendación de 3 % para un circuito ramal, el calibre de cobre más pequeño que la cumple.
+
+En el campo, escribe la caída de tensión en %.
+
+</Enunciado>
+<Solucion>
+
+**1. Resistencia de los conductores.** El circuito monofásico tiene dos conductores: la corriente va y vuelve, así que recorre 2 · 45 m = 90 m = 0,090 km.
+
+<Revision id="ej-m1-b-r03" tipo="tabla" severidad="media" ref="CEN, Capítulo 9, Tabla 8" confianza="alta" estado="pendiente" motivo="Resistencia en c.c. a 75 °C transcrita del NEC 2008 (base del CEN 2009); la tabla del proyecto aún no está cotejada con el CEN impreso. Si cambian los valores de la tabla (12, 10 y 8 AWG), recalcula 0,585 Ω, 8,78 V, 7,3 %, 132 W, 14,0 A, 8,2 V, 6,8 %, 4,6 %, 2,9 % y 3,7 %, y la expresión de verificar (6.5).">
+Según el CEN, Capítulo 9, Tabla 8, el cobre 12 AWG cableado tiene <ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="cu_ohm_km" /> Ω/km a 75 °C. Para los dos conductores: R = <ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="cu_ohm_km" /> Ω/km × 0,090 km = 0,585 Ω.
+</Revision>
+
+**2. Corriente y caída de tensión.**
+
+$$
+I = \frac{P}{V} = \frac{1800\ \text{W}}{120\ \text{V}} = 15{,}0\ \text{A}
+$$
+
+$$
+\Delta V = I \cdot R = 15{,}0\ \text{A} \cdot 0{,}585\ \Omega = 8{,}78\ \text{V}
+$$
+
+$$
+\Delta V\% = \frac{8{,}78\ \text{V}}{120\ \text{V}} \cdot 100 = 7{,}3\ \%
+$$
+
+En los conductores se pierden $I^2 R = (15{,}0\ \text{A})^2 \cdot 0{,}585\ \Omega = 132\ \text{W}$ en forma de calor.
+
+La selladora recibe menos tensión, así que su corriente real baja a unos 14,0 A y la caída real queda en 8,2 V (6,8 %). Calcular con la corriente nominal da un valor un poco mayor, del lado seguro.
+
+**3. Calibre que cumple 3 %.**
+
+<Revision id="ej-m1-b-r04" tipo="normativa" severidad="media" ref="CEN, Sección 210.19(A), Nota 4" confianza="media" estado="pendiente" motivo="Porcentajes de la nota informativa tomados del NEC 2008; confirmar numeración y texto en el CEN 2009.">
+El CEN recomienda, en una nota informativa, que la caída en un circuito ramal no pase de 3 % y que la suma de alimentador y ramal no pase de 5 % <Norma ref="CEN, Sección 210.19(A), Nota 4" />. Es una recomendación de buena práctica, no una exigencia.
+</Revision>
+
+Con 3 %, la caída máxima es $0{,}03 \cdot 120\ \text{V} = 3{,}6\ \text{V}$. La resistencia máxima de los dos conductores es $3{,}6\ \text{V} / 15{,}0\ \text{A} = 0{,}24\ \Omega$, es decir, $0{,}24\ \Omega / 0{,}090\ \text{km} = 2{,}67\ \Omega/\text{km}$.
+
+<Revision id="ej-m1-b-r05" tipo="tabla" severidad="media" ref="CEN, Capítulo 9, Tabla 8" confianza="alta" estado="pendiente" motivo="Mismo origen que ej-m1-b-r03 (NEC 2008, sin cotejar con el CEN 2009 impreso). Si cambian los valores de la tabla (12, 10 y 8 AWG), recalcula 0,585 Ω, 8,78 V, 7,3 %, 132 W, 14,0 A, 8,2 V, 6,8 %, 4,6 %, 2,9 % y 3,7 %, y la expresión de verificar (6.5).">
+En la misma tabla, el cobre 10 AWG tiene <ValorTabla tabla="cen-cap9-tabla-8" fila="10" columna="cu_ohm_km" /> Ω/km (caída de 4,6 %) y el 8 AWG, <ValorTabla tabla="cen-cap9-tabla-8" fila="8" columna="cu_ohm_km" /> Ω/km (caída de 2,9 %).
+</Revision>
+
+El calibre más pequeño que cumple la recomendación es el **8 AWG**. La ampacidad y la protección del circuito se revisan aparte, como verás en el módulo 3.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Usar 45 m en vez de 90 m** → en un circuito monofásico cuentan los dos conductores. Con 45 m la caída saldría a la mitad (3,7 %).
+- **Tratar el 3 % como obligatorio** → es una nota informativa del CEN: una recomendación, aunque muy sensata.
+- **Elegir el calibre solo por caída de tensión** → también tiene que cumplir la ampacidad y coordinar con la protección.
+
+</ErroresComunes>
+
+**Norma:** <Norma ref="CEN, Capítulo 9, Tabla 8" /> <Norma ref="CEN, Sección 210.19(A), Nota 4" />
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-016" dificultad={2} tipo="diseno" respuesta={{valor:160, unidad:'V', tolerancia:{rel:0.01}}} verificar={{expr:'240*19.2/(19.2+19.2/2)'}}>
+<Enunciado>
+
+En un taller de serigrafía de San Cristóbal, el horno de curado tiene tres resistencias iguales con placa de 3000 W a 240 V cada una. Se alimenta a 240 V, entre L1 y L2 de un servicio 120/240 V. Para la etapa de mantenimiento de temperatura, el dueño quiere unos 2000 W usando las mismas tres resistencias, sin comprar otras. Supón que la resistencia no varía con la temperatura.
+
+<Datos>3 resistencias iguales, 3000 W a 240 V cada una · Alimentación: 240 V · Potencia buscada: unos 2000 W</Datos>
+
+**Se pide:**
+
+1. La resistencia de cada elemento.
+2. La conexión de las tres resistencias que da 2000 W. Justifícala comparando con las otras conexiones posibles.
+3. La tensión y la potencia de cada resistencia en esa conexión.
+
+En el campo, escribe la tensión en la resistencia que queda sola en serie.
+
+</Enunciado>
+<Solucion>
+
+**1. Resistencia de cada elemento.**
+
+$$
+R = \frac{V^2}{P} = \frac{(240\ \text{V})^2}{3000\ \text{W}} = 19{,}2\ \Omega
+$$
+
+**2. Busca la conexión.** A 240 V, la potencia total es $P = V^2 / R_{eq}$. Para 2000 W necesitas:
+
+$$
+R_{eq} = \frac{(240\ \text{V})^2}{2000\ \text{W}} = 28{,}8\ \Omega
+$$
+
+Compara las conexiones posibles:
+
+<Tabla titulo="Conexiones de tres resistencias de 19,2 Ω a 240 V">
+
+| Conexión | $R_{eq}$ | Potencia total |
+|---|---|---|
+| Una sola | 19,2 Ω | 3000 W |
+| Dos en serie | 38,4 Ω | 1500 W |
+| Tres en serie | 57,6 Ω | 1000 W |
+| Una en serie con dos en paralelo | 28,8 Ω | 2000 W |
+| Dos en serie, en paralelo con la tercera | 12,8 Ω | 4500 W |
+| Dos en paralelo | 9,6 Ω | 6000 W |
+| Tres en paralelo | 6,4 Ω | 9000 W |
+
+</Tabla>
+
+La conexión es **mixta**: $R_1$ en serie con el paralelo de $R_2$ y $R_3$.
+
+$$
+R_{eq} = R_1 + \frac{R_2 \cdot R_3}{R_2 + R_3} = 19{,}2 + \frac{19{,}2 \cdot 19{,}2}{19{,}2 + 19{,}2} = 19{,}2 + 9{,}6 = 28{,}8\ \Omega
+$$
+
+**3. Tensión y potencia de cada resistencia.** La corriente total es $I = 240\ \text{V} / 28{,}8\ \Omega = 8{,}33\ \text{A}$. Con el divisor de tensión:
+
+$$
+V_1 = V \cdot \frac{R_1}{R_{eq}} = 240\ \text{V} \cdot \frac{19{,}2\ \Omega}{28{,}8\ \Omega} = 160\ \text{V}
+$$
+
+$$
+V_2 = V_3 = 240\ \text{V} - 160\ \text{V} = 80\ \text{V}
+$$
+
+$$
+P_1 = \frac{(160\ \text{V})^2}{19{,}2\ \Omega} = 1333\ \text{W}
+$$
+
+$$
+P_2 = P_3 = \frac{(80\ \text{V})^2}{19{,}2\ \Omega} = 333\ \text{W}
+$$
+
+Comprobación: 1333 W + 333 W + 333 W = 2000 W (con redondeo). Por $R_2$ y $R_3$ pasan 4,17 A cada una, y 4,17 A + 4,17 A = 8,33 A, la corriente de $R_1$.
+
+Ninguna resistencia se sobrecarga: $R_1$ trabaja al 44 % de su placa y las otras dos, al 11 %. Eso sí, el calor no se reparte igual: $R_1$ da dos tercios del total. Tenlo en cuenta al ubicarla dentro del horno.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Sumar potencias de placa como si cada resistencia recibiera 240 V** → en una conexión mixta cada una recibe una tensión distinta; calcula con $R_{eq}$.
+- **Repartir la tensión en partes iguales** → en serie, la tensión se reparte en proporción a la resistencia: el paralelo vale 9,6 Ω, la mitad de $R_1$, y recibe la mitad de la tensión que recibe $R_1$.
+- **Confundir «dos en serie en paralelo con la tercera» con «una en serie con dos en paralelo»** → dan 4500 W y 2000 W. Dibuja el circuito antes de calcular.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-017" dificultad={2} tipo="lectura-de-esquema" respuesta={{valor:120, unidad:'V', tolerancia:{abs:1}}} verificar={{expr:'120-0-0-0'}}>
+<Enunciado>
+
+En el sótano de un edificio de Maracaibo, una bomba de achique saca el agua que se acumula en un foso. El mando trabaja a 120 V CA. Los flotadores se dibujan en reposo, con el foso vacío:
+
+- el NA 13-14 de -B1 se cierra cuando el agua llega al nivel alto;
+- el NA 13-14 de -B2 está cerrado mientras el agua esté por encima del nivel mínimo;
+- el selector -S5 cierra su 13-14 en la posición «Manual». En «Automático» queda abierto.
+
+```esquema titulo="Bomba de achique con dos flotadores" id="ej-m1-b-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S5 = selector "Manual"
+B1 = flotador "Nivel alto"
+B2 = flotador "Nivel mínimo"
+K1 = contactor "Bomba"
+H1 = lampara verde "Bomba en marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} ( S5[13-14] | B1[13-14] | K1[13-14] ) {3} B2[13-14] {4} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+```
+
+**Se pide:**
+
+1. Escribe con «Y» y «O» la condición que energiza la bobina de -K1.
+2. En automático, el agua sube hasta -B1. ¿Arranca la bomba? Después el nivel baja de -B1: ¿qué la mantiene en marcha? ¿Cuándo se detiene?
+3. Un operador pone -S5 en «Manual» con el foso seco. ¿Arranca la bomba? ¿Por qué? ¿Qué tensión hay entre los bornes 13 y 14 de -B2?
+4. ¿Qué pasaría si -B2 se conectara en paralelo con -S5, en vez de en serie con todo el grupo?
+
+En el campo, escribe la tensión entre los bornes 13 y 14 de -B2 en el caso del punto 3.
+
+</Enunciado>
+<Solucion>
+
+**1. Condición lógica.** En una vía, los contactos en serie se leen «Y» y los que están en paralelo, «O». Siguiendo la vía 1 desde L1, -K1 se energiza si:
+
+-F2 (95-96) cerrado **Y** [ -S5 en «Manual» **O** -B1 en nivel alto **O** -K1 (13-14) cerrado ] **Y** -B2 con agua sobre el mínimo.
+
+**2. Ciclo en automático.**
+
+1. El agua llega a -B1 y se cierra su 13-14. Como hay agua, -B2 ya está cerrado, y -F2 está sano: la bobina de -K1 recibe tensión y la bomba arranca. -K1 cierra su 13-14 (retención) y su 43-44 enciende -H1.
+2. El nivel baja y -B1 se abre. La bobina sigue alimentada por -K1 (13-14), que está en paralelo con -B1: la bomba sigue.
+3. El agua llega al mínimo y -B2 se abre. Está en serie con todo, así que corta la vía: -K1 cae, se abre su 13-14 y la bomba queda parada hasta que el agua vuelva a -B1.
+
+Así la bomba trabaja entre dos niveles, en vez de arrancar y parar cada pocos segundos alrededor de un solo punto.
+
+**3. Manual con el foso seco.** No arranca. -S5 cierra una rama del paralelo, pero -B2 está abierto y está en serie con todo el paralelo: con un solo contacto en serie abierto, la vía no conduce. Esa es la protección contra la marcha en seco, que daña el sello mecánico de la bomba.
+
+Sin corriente, ningún elemento sano tiene caída. El conductor 3 queda al potencial de L1, a través de -F2 y -S5 cerrados, y el conductor 4 queda al de N, a través de la bobina. Con la ley de tensiones:
+
+$$
+120\ \text{V} = \underbrace{0}_{\text{-F2}} + \underbrace{0}_{\text{-S5}} + V_{\text{-B2}} + \underbrace{0}_{\text{bobina}} \quad\Rightarrow\quad V_{\text{-B2}} = 120\ \text{V}
+$$
+
+El contacto abierto de -B2 se queda con los 120 V completos.
+
+**4. -B2 en paralelo con -S5.** Pasaría a ser una rama «O» más, y la vía no tendría ningún contacto de nivel en serie. La bomba arrancaría en cuanto el agua pase del mínimo, sin esperar a -B1, que dejaría de servir. Una vez en marcha, -K1 (13-14) mantendría la bomba funcionando con el foso seco, porque nada abriría la vía. Solo pararía con -F2, y una bomba en seco suele tomar menos corriente que la nominal, así que el relé térmico no la protege.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Leer el paralelo como «Y»** → basta una rama cerrada: -S5, -B1 y -K1 (13-14) son alternativas.
+- **Pensar que -K1 (13-14) solo sirve para pulsadores** → aquí es la retención que mantiene la bomba entre el nivel alto y el mínimo.
+- **Confiar en -F2 para la marcha en seco** → el relé térmico vigila la sobrecarga; la falta de agua la detecta -B2.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-018" dificultad={2} tipo="diagnostico" respuesta={{valor:120, unidad:'V', tolerancia:{abs:1}}} verificar={{expr:'120-0'}}>
+<Enunciado>
+
+En una planta de alimento balanceado de Acarigua, el molino de martillos se detuvo en pleno turno y no vuelve a arrancar: al pulsar -S2, -K1 no cierra. El operador asegura que «no es el térmico», porque la lámpara de falla -H2 está apagada. El fusible -F3 está sano y el pulsador de parada de emergencia -S0 está desenclavado.
+
+<Revision id="ej-m1-b-r02" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Medición con el mando energizado: personal calificado, EPP y procedimiento de la planta (guía de estilo).">
+Un electricista calificado, con su EPP y según el procedimiento de la planta, mide con un voltímetro mientras un compañero mantiene pulsado -S2. Todas las lecturas se toman contra la barra N del tablero.
+</Revision>
+
+```esquema titulo="Mando del molino con parada de emergencia" id="ej-m1-b-f02"
+alimentacion: 120 V CA, F3
+F3 = fusible
+S0 = pulsador-emergencia "Emergencia"
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Molino"
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: S0[11-12] {2} F2[95-96] {3} S1[11-12] {4} ( S2[13-14] | K1[13-14] ) {5} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+```
+
+<Tabla titulo="Lecturas contra N con -S2 pulsado">
+
+| Punto de medición | Lectura |
+|---|---|
+| Salida de -F3 | 120 V |
+| Conductor 2 | 120 V |
+| Conductor 3 | 0 V |
+| Conductor 4 | 0 V |
+| Conductor 5 (borne A1 de -K1) | 0 V |
+| Borne 97 de -F2 | 120 V |
+| Borne 98 de -F2 (X1 de -H2) | 120 V |
+| X2 de -H2 | 0 V |
+
+</Tabla>
+
+**Se pide:**
+
+1. Con la ley de tensiones de Kirchhoff en la vía 1, ubica la interrupción.
+2. Haz lo mismo en la vía 3. ¿Por qué está apagada -H2?
+3. ¿Tiene razón el operador? ¿Qué haces antes de volver a arrancar el molino?
+
+En el campo, escribe la tensión entre los bornes X1 y X2 de -H2.
+
+</Enunciado>
+<Solucion>
+
+**1. Vía 1.** La bobina no cierra, así que por la vía no circula corriente y ningún elemento sano tiene caída ($V = I \cdot R$ con $I = 0$). Cada punto unido a L1 por contactos cerrados marca 120 V, y cada punto unido a N, a través de la bobina, marca 0 V.
+
+La caída de cada tramo es la diferencia entre las lecturas de sus extremos. Recorre la malla desde L1 hasta N:
+
+$$
+120\ \text{V} = \underbrace{0}_{\text{-S0}} + \underbrace{120\ \text{V}}_{\text{-F2 (95-96)}} + \underbrace{0}_{\text{-S1}} + \underbrace{0}_{\text{-S2}} + \underbrace{0}_{\text{bobina}}
+$$
+
+Los 120 V completos aparecen entre los conductores 2 y 3: el contacto 95-96 de -F2 está abierto. El punto abierto se queda con toda la tensión.
+
+**2. Vía 3.** El borne 97 está unido a la barra y marca 120 V. El borne 98 también marca 120 V, así que el contacto 97-98 no tiene caída: está **cerrado**. Entre X1 y X2 de -H2:
+
+$$
+V_{X1\text{–}X2} = 120\ \text{V} - 0\ \text{V} = 120\ \text{V}
+$$
+
+La lámpara tiene su tensión completa y no enciende: está abierta. Puede estar fundida o floja en su base. Con 120 V entre sus bornes, la vía 3 está sana hasta la lámpara.
+
+**3. Diagnóstico.** El operador no tiene razón. El 95-96 abierto y el 97-98 cerrado a la vez dicen que el relé térmico **disparó**: sus dos contactos cambiaron juntos, como corresponde a un disparo. -H2 no avisó porque está fundida.
+
+Antes de rearmar -F2, busca por qué disparó: un atasco del molino por exceso de grano, un rodamiento dañado o una tensión de alimentación baja o desequilibrada. Si rearmas sin corregir la causa, el relé vuelve a disparar o el motor se daña.
+
+<Revision id="ej-m1-b-r06" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Práctica de trabajo (reparación sin tensión); no describe el procedimiento de bloqueo, que se remite al módulo 6.">
+La lámpara se cambia y la causa del disparo se revisa con el mando y el motor sin tensión, con el procedimiento de bloqueo y etiquetado que verás en el módulo 6.
+</Revision>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Dar el térmico por sano porque -H2 está apagada** → una lámpara apagada no prueba nada: puede estar fundida. Mide la tensión entre sus bornes.
+- **Cambiar la bobina porque marca 0 V** → sin corriente, la bobina no tiene caída; la tensión se queda en el contacto abierto.
+- **Rearmar -F2 y arrancar sin buscar la causa** → el relé disparó por algo. Si no lo corriges, vuelve a disparar o el motor se daña.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-019" dificultad={2} tipo="escenario" respuesta={{valor:126.9, unidad:'W', tolerancia:{rel:0.02}}} verificar={{expr:'(240/(240^2/7200+0.1+0.15))^2*0.15'}}>
+<Enunciado>
+
+En la cocina de un restaurante de Maturín, la freidora eléctrica tiene placa de 7,2 kW a 240 V y está conectada entre L1 y L2. La freidora funciona normal y su interruptor automático (breaker) nunca ha disparado.
+
+<Revision id="ej-m1-b-r11" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Medición de resistencia sin tensión; el bloqueo y la verificación de ausencia de tensión se remiten al módulo 6.">
+En el mantenimiento anual, con el tablero desenergizado y bloqueado, el electricista encuentra ennegrecido el borne de L1 del interruptor de la freidora. El tornillo está flojo y el aislamiento del conductor, endurecido junto al terminal. Antes de rehacer la conexión, mide su resistencia con un micro-ohmímetro: 0,15 Ω.
+</Revision>
+
+La resistencia de los dos conductores del circuito, ida y vuelta, es 0,10 Ω. Modela la freidora como una resistencia fija, calculada con su placa.
+
+<Datos>Freidora: 7,2 kW a 240 V, resistiva · Tensión en el tablero: 240 V · Conductores, ida y vuelta: 0,10 Ω · Borne flojo: 0,15 Ω</Datos>
+
+**Se pide:**
+
+1. La resistencia de la freidora, y la corriente y la tensión en la freidora con la conexión sana.
+2. Con el borne flojo: la corriente y la caída de tensión en los conductores, en el borne y en la freidora. Comprueba el resultado con la ley de tensiones de Kirchhoff.
+3. El calor que se produce en el borne. ¿Por qué se quemó el terminal, si la freidora funcionaba y el interruptor no disparaba?
+
+En el campo, escribe la potencia que se disipa en el borne flojo, en W.
+
+</Enunciado>
+<Solucion>
+
+**1. Conexión sana.** La resistencia de la freidora sale de su placa:
+
+$$
+R_f = \frac{V^2}{P} = \frac{(240\ \text{V})^2}{7200\ \text{W}} = 8{,}0\ \Omega
+$$
+
+Con la conexión sana, solo los conductores quedan en serie con la freidora:
+
+$$
+I = \frac{240\ \text{V}}{8{,}0\ \Omega + 0{,}10\ \Omega} = 29{,}6\ \text{A}
+\qquad
+V_f = 29{,}63\ \text{A} \cdot 8{,}0\ \Omega = 237{,}0\ \text{V}
+$$
+
+**2. Con el borne flojo.** Conductores, borne y freidora forman una sola malla, en serie:
+
+$$
+I = \frac{240\ \text{V}}{0{,}10\ \Omega + 0{,}15\ \Omega + 8{,}0\ \Omega} = \frac{240\ \text{V}}{8{,}25\ \Omega} = 29{,}09\ \text{A}
+$$
+
+Caída en cada tramo, con $V = I \cdot R$:
+
+- Conductores: $29{,}09\ \text{A} \cdot 0{,}10\ \Omega = 2{,}91\ \text{V}$.
+- Borne: $29{,}09\ \text{A} \cdot 0{,}15\ \Omega = 4{,}36\ \text{V}$.
+- Freidora: $29{,}09\ \text{A} \cdot 8{,}0\ \Omega = 232{,}73\ \text{V}$.
+
+Ley de tensiones: $2{,}91 + 4{,}36 + 232{,}73 = 240{,}00\ \text{V}$. Los tres tramos son resistencias, así que sus tensiones están en fase y se suman como números.
+
+**3. Calor en el borne.**
+
+$$
+P_{\text{borne}} = I^2 \cdot R = (29{,}09\ \text{A})^2 \cdot 0{,}15\ \Omega = 126{,}9\ \text{W}
+$$
+
+Comprobación: $V \cdot I = 4{,}36\ \text{V} \cdot 29{,}09\ \text{A} = 126{,}9\ \text{W}$. La freidora recibe $(29{,}09\ \text{A})^2 \cdot 8{,}0\ \Omega = 6770\ \text{W}$, un 3,6 % menos que con la conexión sana: en la cocina nadie lo nota.
+
+El interruptor automático tampoco ve la falla. La corriente no sube; hasta baja un poco (29,1 A frente a 29,6 A). Pero en el borne se disipan unos 127 W en pocos centímetros cúbicos: más que un cautín de 100 W encendido todo el día.
+
+El calor oxida las superficies de contacto y afloja más la unión: sube la resistencia y, con ella, el calor. Los 0,15 Ω se midieron al final de ese proceso. Una conexión sana y bien apretada tiene milésimas de ohmio: con 0,001 Ω disiparía menos de 1 W.
+
+<Seguridad nivel="advertencia" titulo="Un borne recalentado puede iniciar un incendio">
+
+<Revision id="ej-m1-b-r07" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Conducta ante una conexión recalentada; la reparación sin tensión se remite al módulo 6 y el par de apriete, al fabricante.">
+Si ves un terminal ennegrecido o aislamiento derretido, o hueles a quemado en un tablero, desconecta ese circuito y avisa a personal calificado. La reparación se hace sin tensión, con el procedimiento de bloqueo del módulo 6. Se corta el tramo de conductor dañado, se cambia el borne o el interruptor si está deteriorado, y se aprieta al par que indica el fabricante.
+</Revision>
+
+</Seguridad>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Esperar que el interruptor automático dispare** → la corriente no sube. El interruptor protege contra sobrecorriente, no contra una conexión floja.
+- **Juzgar la conexión por la tensión en la carga** → la freidora recibe 232,7 V en vez de 237,0 V, casi lo mismo. El problema es dónde se convierte en calor la tensión que se pierde.
+- **Calcular el calor del borne con la tensión de la red ($240^2 / 0{,}15$)** → el borne no está a 240 V: solo tiene su caída, 4,36 V. Usa $I^2 \cdot R$ o $V_{\text{borne}} \cdot I$.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-020" dificultad={2} tipo="calculo" respuesta={{valor:272.2, unidad:'V', tolerancia:{abs:0.5}}} verificar={{expr:'385/sqrt(2)'}}>
+<Enunciado>
+
+En una planta de Barcelona (Anzoátegui), el registro de un analizador de redes en el tablero de 480Y/277 V muestra la forma de onda de la tensión entre L1 y N. En la captura lees un valor pico de 385 V y ves que dos ciclos completos ocupan 33,3 ms.
+
+<Datos>Valor pico: 385 V · 2 ciclos en 33,3 ms · Sistema nominal: 480Y/277 V</Datos>
+
+**Se pide:**
+
+1. El valor eficaz (rms) de la tensión entre L1 y N.
+2. El valor pico a pico, el período y la frecuencia.
+3. La diferencia con los 277 V nominales y la tensión entre líneas, si el sistema está equilibrado.
+
+En el campo, escribe el valor eficaz.
+
+</Enunciado>
+<Solucion>
+
+**1. Valor eficaz.** Para una onda senoidal:
+
+$$
+V_{\text{rms}} = \frac{V_p}{\sqrt{2}} = \frac{385\ \text{V}}{\sqrt{2}} = 272{,}2\ \text{V}
+$$
+
+**2. Pico a pico, período y frecuencia.**
+
+$$
+V_{pp} = 2 \cdot V_p = 2 \cdot 385\ \text{V} = 770\ \text{V}
+$$
+
+$$
+T = \frac{33{,}3\ \text{ms}}{2} = 16{,}65\ \text{ms}
+$$
+
+$$
+f = \frac{1}{T} = \frac{1}{0{,}01665\ \text{s}} = 60{,}1\ \text{Hz}
+$$
+
+La red trabaja a 60 Hz; la pequeña diferencia viene de leer la pantalla.
+
+**3. Comparación y tensión entre líneas.**
+
+$$
+\frac{272{,}2\ \text{V} - 277\ \text{V}}{277\ \text{V}} \cdot 100 = -1{,}7\ \%
+$$
+
+La tensión está 1,7 % por debajo de la nominal. Si el sistema está equilibrado:
+
+$$
+V_L = \sqrt{3} \cdot V_F = 1{,}732 \cdot 272{,}2\ \text{V} = 471{,}5\ \text{V}
+$$
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Dividir el pico entre 2 (192,5 V)** → el valor eficaz de una senoidal es $V_p / \sqrt{2}$, no $V_p / 2$.
+- **Tomar 33,3 ms como período** → ahí hay dos ciclos. Con 33,3 ms saldría 30 Hz, imposible en la red.
+- **Aplicar $V_p / \sqrt{2}$ a una onda distorsionada** → solo vale para senoidales; con distorsión, usa la lectura rms verdadero del instrumento (módulo 2).
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-021" dificultad={2} tipo="diagnostico" respuesta={{valor:180, unidad:'°', tolerancia:{abs:2}}} verificar={{expr:'360*8.33/16.67'}}>
+<Enunciado>
+
+En un edificio de Mérida, la placa del tablero general está borrada y nadie sabe si el servicio es monofásico trifilar 120/240 V o trifásico 208Y/120 V. Un técnico calificado conecta un osciloscopio con dos sondas diferenciales: el canal 1 entre L1 y N, y el canal 2 entre L2 y N.
+
+Las dos ondas tienen 120 V rms y un período de 16,67 ms. El cruce por cero ascendente de la onda de L2 ocurre 8,33 ms después que el de L1.
+
+<Datos>Período: 16,67 ms · Retardo entre cruces por cero: 8,33 ms · Las dos tensiones a N: 120 V rms</Datos>
+
+**Se pide:**
+
+1. El desfase entre las dos tensiones, en grados.
+2. Qué sistema es y qué tensión debe marcar un voltímetro entre L1 y L2.
+3. Qué retardo y qué tensión entre L1 y L2 habrías visto con el otro sistema, con secuencia L1-L2-L3.
+
+En el campo, escribe el desfase en grados.
+
+</Enunciado>
+<Solucion>
+
+**1. Desfase.** Un ciclo completo son 360°, así que:
+
+$$
+\varphi = 360^\circ \cdot \frac{\Delta t}{T} = 360^\circ \cdot \frac{8{,}33\ \text{ms}}{16{,}67\ \text{ms}} = 179{,}9^\circ \approx 180^\circ
+$$
+
+**2. Sistema y tensión entre L1 y L2.** Un desfase de 180° corresponde al servicio monofásico trifilar 120/240 V: las dos mitades del secundario del transformador están en oposición. Entre L1 y L2 las dos tensiones se suman:
+
+$$
+V_{L1\text{–}L2} = 120\ \text{V} + 120\ \text{V} = 240\ \text{V}
+$$
+
+<Onda fases={1} ciclos={2} desfase={180} valorEficaz={120} etiquetas mostrarPeriodo rotulos={['L1–N', 'L2–N']} pie="Tensiones de L1 y L2 respecto de N en un servicio 120/240 V: están en oposición (180°)." />
+
+**3. El otro sistema.** En 208Y/120 V las fases están a 120°. Con secuencia L1-L2-L3, la onda de L2 cruza por cero 120° después que la de L1:
+
+$$
+\Delta t = \frac{120^\circ}{360^\circ} \cdot 16{,}67\ \text{ms} = 5{,}56\ \text{ms}
+$$
+
+Con la secuencia inversa verías 240°, es decir, 11,11 ms. En ningún caso 8,33 ms, y en los dos casos la tensión entre L1 y L2 es 208 V.
+
+La tensión entre dos fases no es la suma, porque las ondas no están en oposición:
+
+$$
+V_{L1\text{–}L2} = \sqrt{3} \cdot 120\ \text{V} = 207{,}8\ \text{V} \approx 208\ \text{V}
+$$
+
+Además, en 208Y/120 V hay una tercera fase, L3, también a 120 V de N. En la práctica basta un voltímetro entre L1 y L2 para distinguir los dos sistemas (240 V o 208 V); el osciloscopio te muestra por qué.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Mezclar unidades de tiempo** → usa $\varphi = 360^\circ \cdot \Delta t / T$ con $\Delta t$ y $T$ en la misma unidad.
+- **Pensar que 208 V = 120 V + 120 V** → con 120° entre fases, la tensión entre líneas es $\sqrt{3} \cdot 120\ \text{V}$.
+- **Concluir que hay una falla porque las ondas están «al revés»** → en 120/240 V, las dos tensiones a N están en oposición por construcción.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-022" dificultad={2} tipo="calculo" respuesta={{valor:140.8, unidad:'Ω', tolerancia:{rel:0.01}}} verificar={{expr:'sqrt((120/(70/120))^2-150^2)'}}>
+<Enunciado>
+
+En una procesadora de arroz de Calabozo, el contactor del elevador de cangilones empezó a zumbar fuerte y, al rato, su bobina se quemó. Al desarmarlo, sin tensión, encuentras polvo de cascarilla compactado entre el núcleo y la armadura: la armadura no llegaba a cerrar.
+
+La bobina de repuesto es igual a la quemada: 120 V CA, 60 Hz. Con el ohmímetro, sin tensión, mides 150 Ω entre A1 y A2. El catálogo indica, a 120 V, un consumo de llamada de 70 VA, con la armadura abierta, y uno de retención de 8,4 VA, con la armadura cerrada. Son valores de este ejercicio; los de un contactor real están en la hoja del fabricante.
+
+Modela la bobina como la resistencia del cobre en serie con $X_L$ y desprecia las pérdidas en el núcleo.
+
+<Datos>Bobina: 120 V CA, 60 Hz · Resistencia: 150 Ω · Llamada (armadura abierta): 70 VA · Retención (armadura cerrada): 8,4 VA</Datos>
+
+**Se pide:**
+
+1. La corriente y la impedancia de la bobina con la armadura cerrada y con la armadura abierta.
+2. La reactancia $X_L$ y la inductancia $L$ en los dos casos. ¿Por qué cambian tanto?
+3. El calor en el cobre en los dos casos. ¿Por qué se quema la bobina si la armadura no cierra?
+
+En el campo, escribe $X_L$ con la armadura abierta.
+
+</Enunciado>
+<Solucion>
+
+**1. Corriente e impedancia.** Con la armadura cerrada (retención):
+
+$$
+I_{\text{ret}} = \frac{8{,}4\ \text{VA}}{120\ \text{V}} = 0{,}070\ \text{A}
+\qquad
+Z_{\text{ret}} = \frac{120\ \text{V}}{0{,}070\ \text{A}} = 1714\ \Omega
+$$
+
+Con la armadura abierta (llamada):
+
+$$
+I_{\text{llam}} = \frac{70\ \text{VA}}{120\ \text{V}} = 0{,}5833\ \text{A}
+\qquad
+Z_{\text{llam}} = \frac{120\ \text{V}}{0{,}5833\ \text{A}} = 205{,}7\ \Omega
+$$
+
+**2. Reactancia e inductancia.** $R$ y $X_L$ son los catetos del triángulo de impedancias y $Z$ es la hipotenusa. $R$ vale 150 Ω en los dos casos, porque el cobre es el mismo.
+
+Armadura cerrada:
+
+$$
+X_L = \sqrt{1714^2 - 150^2} = 1708\ \Omega
+\qquad
+L = \frac{X_L}{2 \pi f} = \frac{1708\ \Omega}{2 \pi \cdot 60\ \text{Hz}} = 4{,}53\ \text{H}
+$$
+
+Armadura abierta:
+
+$$
+X_L = \sqrt{205{,}7^2 - 150^2} = 140{,}8\ \Omega
+\qquad
+L = \frac{140{,}8\ \Omega}{2 \pi \cdot 60\ \text{Hz}} = 0{,}373\ \text{H}
+$$
+
+La inductancia baja unas 12 veces. Con la armadura abierta, el campo magnético tiene que cruzar un espacio de aire (entrehierro), que se le opone mucho más que el hierro. Con la armadura cerrada, el camino es casi todo de hierro y la inductancia es alta.
+
+En este modelo, con la armadura cerrada la bobina es casi una inductancia pura ($\varphi = 85{,}0^\circ$, $FP = 0{,}0875$). La bobina real tiene además pérdidas en el núcleo, y su FP de retención es algo mayor. Con la armadura abierta, en cambio, $R$ pesa casi tanto como $X_L$: $\varphi = 43{,}2^\circ$ y $FP = 150 / 205{,}7 = 0{,}729$.
+
+**3. Calor en el cobre.**
+
+$$
+P_{\text{ret}} = (0{,}070\ \text{A})^2 \cdot 150\ \Omega = 0{,}74\ \text{W}
+\qquad
+P_{\text{llam}} = (0{,}5833\ \text{A})^2 \cdot 150\ \Omega = 51{,}0\ \text{W}
+$$
+
+Con la armadura abierta, la corriente es 8,3 veces mayor y el calor en el cobre, unas 69 veces mayor. En un contactor sano, la llamada dura solo un instante, mientras la armadura se mueve. Con la armadura trabada, la bobina se queda en llamada: 51 W en una bobina hecha para disipar alrededor de 1 W. El esmalte del alambre se quema en minutos.
+
+El zumbido fuerte era la otra señal: la armadura vibraba sin asentar contra el núcleo.
+
+<Revision id="ej-m1-b-r10" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Práctica de mantenimiento sin tensión; el bloqueo se remite al módulo 6 y la limpieza, al manual del fabricante.">
+Antes de montar la bobina nueva, con el mando sin tensión y bloqueado (módulo 6), limpia el núcleo y la armadura según el manual del fabricante y comprueba que la armadura se mueve libre.
+</Revision>
+
+Si el polvo sigue ahí, la bobina nueva se quema igual.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Restar $Z - R$ (205,7 − 150 = 55,7 Ω)** → $R$ y $X_L$ están a 90°: se combinan con Pitágoras, no se suman ni se restan.
+- **Tomar la inductancia como un dato fijo de la bobina** → depende del circuito magnético: con la armadura abierta, el entrehierro la baja unas 12 veces.
+- **Cambiar solo la bobina quemada** → si la armadura sigue sin cerrar, la nueva se quema igual. Busca la causa: polvo, una pieza trabada o una tensión de mando demasiado baja.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-023" dificultad={2} tipo="diseno" respuesta={{valor:32.8, unidad:'kW', tolerancia:{rel:0.02}}} verificar={{expr:'112.5*75/sqrt(75^2+(75*tan(acos(0.72))-50)^2)-75'}}>
+<Enunciado>
+
+Un taller metalmecánico de Guarenas tiene su propio transformador trifásico de 112,5 kVA, con secundario de 480 V. Con el analizador instalado en el tablero principal, el técnico registró en la hora de mayor demanda 75 kW con FP de 0,72 inductivo.
+
+La gerencia quiere instalar un torno nuevo y teme que el transformador ya no aguante. Antes de pensar en cambiarlo, te pide estudiar un banco de capacitores en el tablero principal para llevar el FP a 0,95 o más. El proveedor ofrece bancos fijos de 40, 45, 50 y 60 kVAR a 480 V.
+
+<Datos>Transformador: 112,5 kVA, 480 V · P = 75 kW · FP actual: 0,72 inductivo · FP buscado: 0,95 o más · Bancos fijos: 40, 45, 50 y 60 kVAR</Datos>
+
+**Se pide:**
+
+1. La potencia reactiva y la potencia aparente actuales, y el porcentaje de carga del transformador.
+2. La potencia del banco $Q_c$ que lleva el FP a 0,95.
+3. El banco comercial más pequeño que lleva el FP a 0,95 o más, el FP que resulta y los kVA que se liberan en el transformador.
+4. Cuánta potencia activa más puede tomar el taller sin pasar de los 112,5 kVA, si el FP del conjunto se mantiene en el valor del punto 3.
+
+En el campo, escribe la potencia activa adicional del punto 4, en kW.
+
+</Enunciado>
+<Solucion>
+
+**1. Situación actual.**
+
+$$
+\varphi_1 = \arccos 0{,}72 = 43{,}9^\circ \quad \tan\varphi_1 = 0{,}9639
+$$
+
+$$
+Q_1 = P \cdot \tan\varphi_1 = 75\ \text{kW} \cdot 0{,}9639 = 72{,}3\ \text{kVAR}
+$$
+
+$$
+S_1 = \frac{P}{FP_1} = \frac{75\ \text{kW}}{0{,}72} = 104{,}2\ \text{kVA}
+$$
+
+El transformador trabaja al $104{,}2 / 112{,}5 = 92{,}6\ \%$ de su capacidad, aunque los 75 kW son solo dos tercios de 112,5. Lo que carga al transformador es la potencia aparente, es decir, la corriente.
+
+**2. Banco necesario.**
+
+$$
+\varphi_2 = \arccos 0{,}95 = 18{,}2^\circ \quad \tan\varphi_2 = 0{,}3287
+$$
+
+$$
+Q_c = P \cdot (\tan\varphi_1 - \tan\varphi_2) = 75 \cdot (0{,}9639 - 0{,}3287) = 47{,}6\ \text{kVAR}
+$$
+
+**3. Banco comercial y kVA liberados.** Con 45 kVAR quedarían $72{,}3 - 45 = 27{,}3$ kVAR y el FP sería $75 / \sqrt{75^2 + 27{,}3^2} = 0{,}940$: no llega a la meta. Con **50 kVAR**:
+
+$$
+Q_2 = 72{,}3 - 50 = 22{,}3\ \text{kVAR}
+$$
+
+$$
+S_2 = \sqrt{75^2 + 22{,}3^2} = 78{,}24\ \text{kVA}
+\qquad
+FP_2 = \frac{75}{78{,}24} = 0{,}9586 \approx 0{,}96
+$$
+
+El de 60 kVAR también llega a la meta, pero compensa de más. Un banco fijo deja el FP capacitivo cuando la potencia reactiva de la carga baja de la del banco, y con 60 kVAR eso pasa antes (con menos de 60 kVAR de carga reactiva, frente a 50 kVAR). Eliges el menor que cumple, 50 kVAR. Si la carga varía mucho, se usa un banco automático por pasos.
+
+<TrianguloPotencias P={75} Q={72.3} unidad="kW" corregido={22.3} pie="Triángulo de potencias del taller antes y después del banco de 50 kVAR." />
+
+El banco está en el tablero principal, aguas abajo del transformador, así que el transformador ve la carga ya corregida. Pasa de 104,2 kVA a 78,24 kVA: se liberan unos **26 kVA** y la carga baja al 69,5 % de su capacidad.
+
+**4. Potencia activa adicional.** Con el FP del conjunto en 0,9586, el transformador a plena capacidad puede entregar:
+
+$$
+P_{\text{máx}} = S_n \cdot FP_2 = 112{,}5\ \text{kVA} \cdot 0{,}9586 = 107{,}8\ \text{kW}
+$$
+
+$$
+\Delta P = 107{,}8\ \text{kW} - 75\ \text{kW} = 32{,}8\ \text{kW}
+$$
+
+Otra forma: quedan $112{,}5 - 78{,}24 = 34{,}26$ kVA libres, y con el mismo FP son $34{,}26 \cdot 0{,}9586 = 32{,}8$ kW. Sin corregir, con FP 0,72, el transformador solo admitiría $112{,}5 \cdot 0{,}72 = 81$ kW, es decir, 6 kW más.
+
+La corrección multiplica por más de cinco el margen del transformador. Fíjate en la condición: el FP del conjunto solo se mantiene si el torno nuevo llega también compensado, porque el banco fijo ya está en uso. El alimentador y la protección principal se revisan aparte, con lo que verás en el módulo 3.
+
+<Revision id="ej-m1-b-r08" tipo="dato-local" severidad="media" confianza="baja" estado="pendiente" motivo="Verificar si CORPOELEC penaliza el FP bajo en la facturación de clientes industriales, con qué umbral y en qué norma o contrato.">
+Además, la distribuidora puede cobrar recargos por FP bajo a los clientes industriales. Revisa las condiciones de tu contrato con CORPOELEC.
+</Revision>
+
+<Revision id="ej-m1-b-r09" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Precaución general con capacitores; la exigencia del CEN sobre el medio de descarga y el procedimiento de trabajo sin tensión se tratan en otros contenidos (Serie C y módulo 6).">
+Si algún día intervienes el banco, recuerda que un capacitor conserva carga después de desconectado. Espera el tiempo de descarga que indica el fabricante y comprueba la ausencia de tensión antes de tocar sus bornes.
+</Revision>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Multiplicar P por la diferencia de FP (0,95 − 0,72)** → los kVAR salen de la diferencia de tangentes, no de la diferencia de FP.
+- **Restar kW de kVA (112,5 − 75 = 37,5 kW de margen)** → el transformador se limita por kVA. Con FP 0,72 solo admite 81 kW: 6 kW más que hoy.
+- **Elegir el banco más grande «por si acaso»** → un banco fijo sobredimensionado deja el FP capacitivo durante más horas de poca carga y puede subir la tensión. Elige el menor que cumple o un banco automático.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-024" dificultad={2} tipo="escenario" respuesta={{valor:9.6, unidad:'kW', tolerancia:{rel:0.01}}} verificar={{expr:'3*(480/sqrt(3))^2/24/1000'}}>
+<Enunciado>
+
+En una planta de plásticos de Guacara, el horno de una extrusora tiene tres resistencias de 24 Ω conectadas en triángulo a una red de 480 V (sistema 480Y/277 V). Después de un mantenimiento, el horno «no llega a temperatura».
+
+Al abrir la caja de conexiones ves que el técnico unió un extremo de las tres resistencias en un punto común, sin neutro, y llevó los otros tres extremos a L1, L2 y L3: quedaron en estrella.
+
+<Datos>3 resistencias de 24 Ω · Tensión de línea: 480 V · Antes: triángulo · Ahora: estrella sin neutro</Datos>
+
+**Se pide:**
+
+1. En triángulo: la tensión y la corriente de cada resistencia, la corriente de línea y la potencia total.
+2. En estrella: las mismas magnitudes.
+3. La relación entre las dos potencias y su causa.
+
+En el campo, escribe la potencia total en estrella, en kW.
+
+</Enunciado>
+<Solucion>
+
+**1. Triángulo.** Cada resistencia queda entre dos líneas: $V_F = V_L = 480\ \text{V}$.
+
+$$
+I_F = \frac{480\ \text{V}}{24\ \Omega} = 20{,}0\ \text{A}
+$$
+
+$$
+I_L = \sqrt{3} \cdot I_F = 1{,}732 \cdot 20{,}0\ \text{A} = 34{,}6\ \text{A}
+$$
+
+$$
+P_\Delta = 3 \cdot V_F \cdot I_F = 3 \cdot 480\ \text{V} \cdot 20{,}0\ \text{A} = 28{,}8\ \text{kW}
+$$
+
+Comprobación con la fórmula de línea (FP = 1 en resistencias): $\sqrt{3} \cdot 480\ \text{V} \cdot 34{,}6\ \text{A} = 28{,}8\ \text{kW}$.
+
+**2. Estrella.** Cada resistencia queda entre una línea y el punto común:
+
+$$
+V_F = \frac{V_L}{\sqrt{3}} = \frac{480\ \text{V}}{1{,}732} = 277{,}1\ \text{V}
+$$
+
+$$
+I_F = I_L = \frac{277{,}1\ \text{V}}{24\ \Omega} = 11{,}5\ \text{A}
+$$
+
+$$
+P_Y = 3 \cdot \frac{V_F^2}{R} = 3 \cdot \frac{(277{,}1\ \text{V})^2}{24\ \Omega} = 9{,}6\ \text{kW}
+$$
+
+**3. Relación.**
+
+$$
+\frac{P_Y}{P_\Delta} = \frac{9{,}6\ \text{kW}}{28{,}8\ \text{kW}} = \frac{1}{3}
+$$
+
+En estrella cada resistencia recibe $1/\sqrt{3}$ de la tensión que tenía en triángulo. Como $P = V^2 / R$, la potencia baja a $(1/\sqrt{3})^2 = 1/3$. El horno entrega un tercio del calor: por eso no llega a temperatura. Hay que volver a conectarlo en triángulo.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Creer que en estrella la potencia baja a la mitad, o a $1/\sqrt{3}$** → baja a 1/3, porque la potencia de una resistencia depende del cuadrado de la tensión.
+- **Tomar $I_L = I_F$ en triángulo** → en triángulo, $I_L = \sqrt{3} \cdot I_F$; solo en estrella son iguales.
+- **Usar 277 V como tensión de cada resistencia en triángulo** → en triángulo cada resistencia está entre dos líneas: 480 V.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>

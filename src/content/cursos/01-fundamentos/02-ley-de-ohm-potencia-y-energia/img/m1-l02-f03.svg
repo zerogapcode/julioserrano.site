@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 352" role="img" font-family="JetBrains Mono, monospace">
+<title>Dos calentadores de 1500 W: de 120 V y de 240 V, y el error de conectar el de 120 V a 240 V</title>
+<rect x="8" y="8" width="214" height="236" fill="none" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="115.0" y="32" font-size="14" font-weight="500" text-anchor="middle" fill="var(--fg)">Calentador de 120 V</text>
+<text x="115.0" y="51" font-size="13" text-anchor="middle" fill="var(--accent)">placa: 1500 W · 120 V</text>
+<path d="M48 82 H120 V109.0" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M48 196 H120 V169.0" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="109" y="109.0" width="22" height="60" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+<text x="138" y="144.0" font-size="13" fill="var(--fg)">R = 9,6 Ω</text>
+<circle cx="42" cy="82" r="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="30" y="87" font-size="13" text-anchor="end" fill="var(--fg)">L1</text>
+<circle cx="42" cy="196" r="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="30" y="201" font-size="13" text-anchor="end" fill="var(--fg)">N</text>
+<line x1="42" y1="94" x2="42" y2="184" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="50" y="144.0" font-size="13" fill="var(--fg)">120 V</text>
+<path d="M95.0 82 l-12 -5.5 v11 z" fill="var(--fg)"/>
+<text x="115.0" y="226" font-size="14" text-anchor="middle" fill="var(--fg)">I = 12,5 A</text>
+<rect x="238" y="8" width="214" height="236" fill="none" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="345.0" y="32" font-size="14" font-weight="500" text-anchor="middle" fill="var(--fg)">Calentador de 240 V</text>
+<text x="345.0" y="51" font-size="13" text-anchor="middle" fill="var(--accent)">placa: 1500 W · 240 V</text>
+<path d="M278 82 H350 V109.0" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M278 196 H350 V169.0" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="339" y="109.0" width="22" height="60" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+<text x="368" y="144.0" font-size="13" fill="var(--fg)">R = 38,4 Ω</text>
+<circle cx="272" cy="82" r="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="260" y="87" font-size="13" text-anchor="end" fill="var(--fg)">L1</text>
+<circle cx="272" cy="196" r="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="260" y="201" font-size="13" text-anchor="end" fill="var(--fg)">L2</text>
+<line x1="272" y1="94" x2="272" y2="184" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="280" y="144.0" font-size="13" fill="var(--fg)">240 V</text>
+<path d="M325.0 82 l-12 -5.5 v11 z" fill="var(--fg)"/>
+<text x="345.0" y="226" font-size="14" text-anchor="middle" fill="var(--fg)">I = 6,25 A</text>
+<rect x="8" y="258" width="444" height="86" fill="var(--fault)" fill-opacity="0.08" stroke="var(--fault)" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="22" y="281" font-size="13" font-weight="500" fill="var(--fault)">ERROR: el de 120 V (9,6 Ω) conectado a 240 V</text>
+<text x="22" y="304" font-size="13" fill="var(--fg)">I = 240 V / 9,6 Ω = 25 A (el doble)</text>
+<text x="22" y="327" font-size="13" fill="var(--fg)">P = 240 V × 25 A = 6000 W (4 veces): se quema</text>
+</svg>

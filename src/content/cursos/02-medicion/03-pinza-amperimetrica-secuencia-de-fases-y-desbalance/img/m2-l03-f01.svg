@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 316" role="img" font-family="JetBrains Mono, monospace">
+<title>Cómo abrazar el conductor con la pinza amperimétrica: con fase y neutro juntos la lectura es casi 0 A; con solo la fase dentro de las mandíbulas, la pinza mide su corriente</title>
+<line x1="240" y1="12" x2="240" y2="300" stroke="var(--line-2)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="120" y="26" font-size="14" fill="var(--fault)" text-anchor="middle" font-weight="500">Mal: cable completo</text>
+<path d="M64 110 a56 56 0 1 0 112 0 a56 56 0 1 0 -112 0 Z M78 110 a42 42 0 1 0 84 0 a42 42 0 1 0 -84 0 Z" fill="var(--fg-2)" fill-opacity="0.14" fill-rule="evenodd" stroke="var(--fg-2)" stroke-width="2"/>
+<line x1="120" y1="54" x2="120" y2="68" stroke="var(--fg-2)" stroke-width="2"/>
+<rect x="74" y="168" width="92" height="8" rx="3" fill="var(--fg-2)" fill-opacity="0.35" stroke="var(--fg-2)" stroke-width="1.5"/>
+<rect x="86" y="176" width="68" height="92" rx="8" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<rect x="93" y="188" width="54" height="28" rx="3" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+<text x="120" y="207" font-size="14" fill="var(--fg)" text-anchor="middle" font-weight="500">0,0 A</text>
+<circle cx="120" cy="242" r="12" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+<line x1="120" y1="242" x2="120" y2="232" stroke="var(--muted)" stroke-width="2"/>
+<rect x="86" y="93" width="68" height="34" rx="17" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+<circle cx="104" cy="110" r="12" fill="var(--accent)" fill-opacity="0.15" stroke="var(--accent)" stroke-width="2"/><text x="104" y="114.5" font-size="13" fill="var(--accent)" text-anchor="middle" font-weight="500">L</text>
+<circle cx="136" cy="110" r="12" fill="var(--fg-2)" fill-opacity="0.15" stroke="var(--fg-2)" stroke-width="2"/><text x="136" y="114.5" font-size="13" fill="var(--fg-2)" text-anchor="middle" font-weight="500">N</text>
+<text x="120" y="290" font-size="12" fill="var(--muted)" text-anchor="middle">L (ida) y N (vuelta) se</text>
+<text x="120" y="306" font-size="12" fill="var(--muted)" text-anchor="middle">anulan: marca casi 0 A</text>
+<text x="360" y="26" font-size="14" fill="var(--ok)" text-anchor="middle" font-weight="500">Bien: un solo conductor</text>
+<path d="M304 110 a56 56 0 1 0 112 0 a56 56 0 1 0 -112 0 Z M318 110 a42 42 0 1 0 84 0 a42 42 0 1 0 -84 0 Z" fill="var(--fg-2)" fill-opacity="0.14" fill-rule="evenodd" stroke="var(--fg-2)" stroke-width="2"/>
+<line x1="360" y1="54" x2="360" y2="68" stroke="var(--fg-2)" stroke-width="2"/>
+<rect x="314" y="168" width="92" height="8" rx="3" fill="var(--fg-2)" fill-opacity="0.35" stroke="var(--fg-2)" stroke-width="1.5"/>
+<rect x="326" y="176" width="68" height="92" rx="8" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<rect x="333" y="188" width="54" height="28" rx="3" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+<text x="360" y="207" font-size="14" fill="var(--accent)" text-anchor="middle" font-weight="500">8,4 A</text>
+<circle cx="360" cy="242" r="12" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+<line x1="360" y1="242" x2="360" y2="232" stroke="var(--muted)" stroke-width="2"/>
+<circle cx="360" cy="110" r="12" fill="var(--accent)" fill-opacity="0.15" stroke="var(--accent)" stroke-width="2"/><text x="360" y="114.5" font-size="13" fill="var(--accent)" text-anchor="middle" font-weight="500">L</text>
+<circle cx="444" cy="110" r="12" fill="var(--fg-2)" fill-opacity="0.15" stroke="var(--fg-2)" stroke-width="2"/><text x="444" y="114.5" font-size="13" fill="var(--fg-2)" text-anchor="middle" font-weight="500">N</text>
+<text x="444" y="90" font-size="12" fill="var(--muted)" text-anchor="middle">fuera</text>
+<line x1="407" y1="172" x2="422" y2="186" stroke="var(--muted)" stroke-width="1"/>
+<text x="424" y="198" font-size="12" fill="var(--muted)" text-anchor="middle">barrera</text>
+<text x="424" y="212" font-size="12" fill="var(--muted)" text-anchor="middle">táctil</text>
+<text x="360" y="290" font-size="12" fill="var(--muted)" text-anchor="middle">Solo la fase L dentro:</text>
+<text x="360" y="306" font-size="12" fill="var(--muted)" text-anchor="middle">mide su corriente real</text>
+</svg>

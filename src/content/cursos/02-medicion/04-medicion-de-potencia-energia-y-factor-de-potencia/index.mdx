@@ -1,6 +1,242 @@
 ---
 codigo: M2-L04
-titulo: "Potencia, energía y factor de potencia: vatímetro, medidor y analizador de redes"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Medición de potencia, energía y factor de potencia"
+descripcion: "Cómo medir potencia, factor de potencia, energía y demanda con vatímetro, medidor y analizador de redes, y por qué un TC nunca se deja abierto."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 13
+objetivos:
+  - "Conectar un vatímetro monofásico con el circuito de corriente en serie, el de tensión en paralelo y las marcas de polaridad del lado de la fuente."
+  - "Calcular la potencia de una carga trifásica con el método de los dos vatímetros e interpretar una lectura negativa."
+  - "Calcular la energía y la demanda a partir de las lecturas de un medidor con TC y su factor de multiplicación."
+  - "Conectar un analizador de redes en un sistema de cuatro hilos y verificar fases, flechas de las pinzas y relación de los TC."
+  - "Explicar por qué el secundario de un TC no se abre con carga y cómo se cortocircuita antes de retirar un instrumento."
+terminosClave:
+  - { slug: vatimetro, definicion: "Instrumento que mide la potencia activa, en W, con un circuito de corriente en serie y uno de tensión en paralelo con la carga." }
+  - { slug: metodo-de-los-dos-vatimetros, definicion: "Medición de la potencia de una carga trifásica de tres hilos con dos vatímetros: la potencia total es la suma de sus lecturas, con signo." }
+  - { slug: medidor-de-energia, definicion: "Instrumento que acumula la energía activa consumida, en kWh; con él factura la empresa distribuidora." }
+  - { slug: demanda-electrica, definicion: "Potencia promedio que toma una instalación en un intervalo fijo: la energía de ese intervalo dividida entre su duración." }
+  - { slug: analizador-de-redes, definicion: "Instrumento que mide y registra en el tiempo, fase por fase, tensión, corriente, P, Q, S, FP y energía." }
+  - { slug: transformador-de-corriente, definicion: "Transformador que entrega en su secundario una copia reducida de la corriente del primario, por ejemplo 5 A por cada 200 A, para medidores y relés." }
+prerrequisitos: [M1-L08, M1-L09, M2-L01, M2-L03]
+repasoDe: [M1-L08, M2-L03]
+herramientas:
+  - { tipo: calculadora, id: triangulo-de-potencias-y-correccion-fp }
+practicas: []
+fichas: [F12, F01]
+normas: ["IEC 61010-1", "IEC 61869-2", "IEEE C57.13", "IEC 62053-21", "IEC 61000-4-30"]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-19
 ---
+
+## ¿Por qué importa?
+
+En una fábrica de tuberías plásticas de Guarenas, la pinza marca 144 A en el alimentador de la sala de compresores. El gerente quiere saber si cabe otro compresor y si conviene instalar un banco de capacitores. La corriente sola no lo dice: faltan los kW que se convierten en trabajo, el factor de potencia y la demanda máxima del día. Para eso están el vatímetro, el medidor de energía y el analizador de redes.
+
+## Antes de empezar
+
+<Comprueba pregunta="Un motor toma 12 kW con FP 0,80. ¿Cuánto valen su potencia aparente y su potencia reactiva?">$S = P / \text{FP} = 12 / 0{,}80 = 15\ \text{kVA}$ y $Q = \sqrt{15^2 - 12^2} = 9\ \text{kVAR}$. Es el triángulo de potencias de M1-L08.</Comprueba>
+
+<Comprueba pregunta="¿Por qué la pinza amperimétrica se cierra alrededor de un solo conductor y no del cable completo?">Porque dentro del cable van la ida y la vuelta de la corriente, o las tres fases: sus campos magnéticos se cancelan y la pinza marca casi 0 A. Con un solo conductor dentro, lee la corriente de ese conductor (M2-L03).</Comprueba>
+
+## El vatímetro: potencia activa en un circuito monofásico
+
+En corriente continua, la potencia es tensión por corriente. En alterna, el producto $V \cdot I$ que sale de un voltímetro y un amperímetro es la potencia aparente S, en VA. La potencia activa P, la que se convierte en trabajo y calor, es menor cuando la carga desfasa la corriente respecto a la tensión.
+
+<Formula nombre="Potencia activa monofásica" variables={[{s:'P', d:'potencia activa', u:'W'}, {s:'V', d:'tensión', u:'V'}, {s:'I', d:'corriente', u:'A'}, {s:'\\text{FP}', d:'factor de potencia (P/S)', u:'—'}]}>
+
+$$
+P = V \cdot I \cdot \text{FP}
+$$
+
+</Formula>
+
+El vatímetro mide P de forma directa. Tiene dos circuitos. El de corriente va en serie con la carga, como un amperímetro, y tiene impedancia muy baja. El de tensión va en paralelo, como un voltímetro, y tiene impedancia alta. El instrumento multiplica en cada instante la tensión por la corriente y promedia el resultado: eso es P, sea cual sea el desfase.
+
+Cada circuito tiene una marca de polaridad (± o un asterisco). Las dos marcas van del lado de la fuente: por el ± del circuito de corriente entra la corriente que viene de la fuente, y el ± del circuito de tensión se conecta a esa misma línea. Si inviertes uno de los dos circuitos, la aguja de un vatímetro analógico intenta ir hacia atrás y uno digital muestra potencia negativa.
+
+Un vatímetro tiene límites de corriente y de tensión, no solo una escala en vatios. Con un FP bajo, el circuito de corriente puede pasar su límite mientras la lectura en vatios es pequeña. En campo se usa mucho la pinza vatimétrica: una pinza amperimétrica con puntas de tensión que calcula W, VA, VAR y FP.
+
+<Figura src="./img/m2-l04-f01.svg" alt="Vatímetro conectado a un motor monofásico de 120 V: el circuito de corriente en serie con L y el de tensión entre L y N, con las marcas ± del lado de la fuente. Con 10 A y FP 0,80 marca 960 W." pie="El vatímetro mide P = 960 W. El voltímetro y el amperímetro solo darían S = 1200 VA." />
+
+<Comprueba pregunta="En el motor de la figura, un voltímetro marca 120 V y un amperímetro 10 A. ¿Por qué el vatímetro no marca 1200 W?">Porque 120 V × 10 A = 1200 VA es la potencia aparente. El motor desfasa la corriente: con FP 0,80, la potencia activa es $1200 \cdot 0{,}80 = 960\ \text{W}$. Solo en una carga resistiva (FP = 1) coinciden.</Comprueba>
+
+## Potencia trifásica: tres elementos o dos vatímetros
+
+En un sistema de cuatro hilos, como 480Y/277 V o 208Y/120 V, se usan tres vatímetros, uno por fase. Cada uno lleva la corriente de su línea y la tensión entre esa línea y el neutro. La potencia total es la suma de los tres, aunque las fases estén desbalanceadas.
+
+En una carga de tres hilos, como un motor de 480 V, bastan dos: es el método de los dos vatímetros. W1 lleva la corriente de L1 y la tensión L1-L2; W2, la corriente de L3 y la tensión L3-L2. L2 es la referencia común y no lleva circuito de corriente. La suma de las dos lecturas es la potencia total, con carga balanceada o no.
+
+La regla general es el teorema de Blondel: con n hilos hacen falta n − 1 elementos de medida. El analizador de redes aplica la misma regla por dentro: dos elementos en tres hilos y tres en cuatro hilos.
+
+<Formula nombre="Potencia trifásica de tres hilos" variables={[{s:'W_1,\\ W_2', d:'lecturas de los dos vatímetros, con su signo', u:'W'}, {s:'V_L', d:'tensión entre fases', u:'V'}, {s:'I_L', d:'corriente de línea', u:'A'}, {s:'\\text{FP}', d:'factor de potencia', u:'—'}]}>
+
+$$
+P = W_1 + W_2 \qquad P = \sqrt{3} \cdot V_L \cdot I_L \cdot \text{FP}
+$$
+
+</Formula>
+
+La primera fórmula vale para cualquier carga de tres hilos; la segunda, solo para cargas balanceadas (M1-L09).
+
+Las dos lecturas también delatan el FP de una carga balanceada. Si son iguales, el FP es 1; cuanto más bajo el FP, más se separan. Con FP 0,5, una marca cero. Con FP menor que 0,5, como en un motor casi en vacío, esa lectura sale negativa: en un vatímetro de aguja hay que invertir su circuito de tensión para leerla, y luego se resta.
+
+<Figura src="./img/m2-l04-f02.svg" alt="Método de los dos vatímetros en un motor de 480 V sin neutro: W1, con la corriente de L1 y la tensión L1-L2, marca 8 kW; W2, con la corriente de L3 y la tensión L3-L2, marca 4 kW. La potencia total es 12 kW." pie="En tres hilos bastan dos vatímetros: P = W1 + W2." />
+
+<Comprueba pregunta="Con los vatímetros de la figura, W1 = 8 kW y W2 = 4 kW. ¿Qué potencia toma el motor? ¿Su FP es 1?">$P = 8 + 4 = 12\ \text{kW}$. El FP no es 1, porque las lecturas son distintas. En una carga balanceada, $\tan\varphi = \sqrt{3} \cdot (W_1 - W_2) / (W_1 + W_2) = \sqrt{3} \cdot 4 / 12 = 0{,}577$: φ = 30° y FP = 0,87.</Comprueba>
+
+## Energía y demanda: lo que cuenta el medidor
+
+<Revision id="m2-l04-r01" tipo="dato-local" severidad="baja" confianza="alta" estado="pendiente" motivo="Regionalismo «medidor de luz» para el medidor de energía.">
+El medidor de energía («medidor de luz», en el habla de todos los días) suma la potencia activa a lo largo del tiempo y muestra el total en kWh.
+</Revision>
+
+Los de disco giran a una velocidad proporcional a P, y su constante dice cuántas vueltas da el disco por kWh. Los electrónicos muestrean tensión y corriente como un analizador y tienen un LED que destella un número fijo de veces por kWh. <Revision id="m2-l04-r02" tipo="fabricante" severidad="baja" confianza="alta" estado="pendiente" motivo="La constante de impulsos (imp/kWh) varía con el modelo; 1000 imp/kWh es solo un ejemplo.">Ese número viene impreso en la placa, por ejemplo 1000 imp/kWh, y depende del fabricante.</Revision> Contar destellos con un cronómetro te da la potencia de ese momento.
+
+La energía de un período es la diferencia entre dos lecturas. En instalaciones grandes, el medidor no recibe la corriente de la carga, sino la de transformadores de corriente (TC). Un TC 200/5 entrega 5 A cuando por el primario pasan 200 A: su relación es K = 40. Si el medidor no tiene programada la relación, la diferencia de lecturas se multiplica por un factor de multiplicación.
+
+<Formula nombre="Energía con medición por TC" variables={[{s:'E', d:'energía del período', u:'kWh'}, {s:'L_2,\\ L_1', d:'lecturas actual y anterior del registro', u:'—'}, {s:'K', d:'factor de multiplicación: relación del TC, por la del TP si lo hay', u:'—'}]}>
+
+$$
+E = (L_2 - L_1) \cdot K
+$$
+
+</Formula>
+
+<Revision id="m2-l04-r03" tipo="normativa" severidad="baja" ref="IEC 61869-2" confianza="alta" estado="pendiente" motivo="Marcado de bornes del TC según IEC 61869-2 (P1, P2, S1, S2); en equipos ANSI la polaridad se marca H1 y X1.">
+El TC se instala con su borne P1 hacia la fuente, y sus bornes S1 y S2 alimentan el circuito de corriente del instrumento. Si queda invertido, la potencia de esa fase sale con el signo cambiado, igual que con un vatímetro mal conectado.
+</Revision>
+
+<Revision id="m2-l04-r04" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Intervalo de demanda de 15 minutos y uso de la demanda máxima en la facturación: práctica habitual que depende del contrato y del pliego tarifario.">
+La demanda es la potencia promedio en un intervalo fijo, por lo general de 15 minutos: la energía del intervalo dividida entre su duración. La demanda máxima, la del intervalo más cargado del mes, dimensiona transformadores y alimentadores y, en muchos contratos, también se factura.
+</Revision>
+
+<Formula nombre="Demanda de un intervalo" variables={[{s:'D', d:'demanda', u:'kW'}, {s:'E_{\\text{int}}', d:'energía registrada en el intervalo', u:'kWh'}, {s:'t', d:'duración del intervalo (15 min = 0,25 h)', u:'h'}]}>
+
+$$
+D = \frac{E_{\text{int}}}{t}
+$$
+
+</Formula>
+
+Un arranque de pocos segundos casi no mueve la demanda; un compresor que trabaja todo el intervalo, sí. Por eso dos plantas con la misma energía al mes pueden tener demandas muy distintas. El secundario de un TC tiene, además, una regla de seguridad propia: la adelanta la figura y la verás en «Seguridad».
+
+<Figura src="./img/m2-l04-f03.svg" alt="Transformador de corriente 200/5 con P1 hacia la fuente: por el primario pasan 200 A y por el secundario S1-S2 circulan 5 A hasta el medidor, a través de una bornera de prueba con un puente de cortocircuito. Un recuadro de peligro advierte que no se abra el secundario con carga." pie="Un TC 200/5 reduce 200 A a 5 A (K = 40). El puente de la bornera se cierra antes de retirar el medidor." />
+
+<Comprueba pregunta="El LED de un medidor de 1000 imp/kWh destella 30 veces en un minuto. ¿Qué potencia toma la instalación en ese momento?">30 destellos son 30/1000 = 0,03 kWh en 1/60 h: $P = 0{,}03\ \text{kWh} \div \tfrac{1}{60}\ \text{h} = 1{,}8\ \text{kW}$. Es una forma rápida de ver si una carga que apagaste dejó de sumar.</Comprueba>
+
+## El analizador de redes: pinzas, TC y registro
+
+El analizador de redes reúne todo lo anterior: mide por fase tensión, corriente, P, Q, S, FP y energía, guarda tendencias durante días y muestra el diagrama fasorial. Sus pinzas pueden ser rígidas, flexibles (bobinas de Rogowski, para barras y cables gruesos; solo miden alterna) o de 5 A, que abrazan los cables del secundario de un TC sin abrir el circuito.
+
+Muestra el FP verdadero, P/S, y el cos φ; con variadores y mucha electrónica, el FP queda por debajo del cos φ (M1-L08 y M2-L08). Para conectarlo:
+
+<Pasos>
+
+1. <Revision id="m2-l04-r05" tipo="seguridad" severidad="media" ref="IEC 61010-1; IEC 61010-2-032" confianza="alta" estado="pendiente" motivo="Selección de la categoría de medición del analizador, las puntas y las pinzas; los criterios completos están en M2-L01.">Comprueba que el analizador, sus puntas y sus pinzas tengan una categoría CAT y una tensión iguales o mayores que las del punto de medición (M2-L01).</Revision>
+2. Configura el tipo de conexión (cuatro hilos, o tres hilos con dos elementos), la tensión nominal, 60 Hz, el tipo de pinza y la relación de los TC si mides en sus secundarios.
+3. <Revision id="m2-l04-r06" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Instalación de puntas de tensión en un tablero energizado: condiciones de trabajo, EPP y orden de conexión recomendado por fabricantes de analizadores; el análisis de riesgo y el EPP se tratan en M6-L05 y M6-L06.">Conecta las puntas con el tablero sin tensión siempre que puedas, con bloqueo y etiquetado, y energiza después. Si hay que hacerlo con tensión, lo hace solo personal calificado, con el EPP que indique el análisis de riesgo y con procedimiento: primero la punta de N y después L1, L2 y L3. Al retirar, en orden inverso.</Revision>
+4. Cierra cada pinza alrededor de un solo conductor de su fase, con la flecha hacia la carga: la pinza I1 en la misma fase que la punta V1, y así con las otras.
+5. Antes de registrar, revisa el diagrama fasorial: secuencia L1-L2-L3, cada corriente cerca de su tensión (no a 120° de ella) y P positiva en las tres fases.
+6. Elige el intervalo (de 1 s a 1 min para ver arranques y huecos; 10 o 15 min para demanda y energía), pon el analizador en hora y déjalo un ciclo completo de trabajo: un turno, o una semana si la carga cambia de un día a otro.
+
+</Pasos>
+
+Una pinza al revés da potencia negativa en su fase. Una pinza en otra fase compara su corriente con la tensión equivocada: el FP sale absurdo, aunque las corrientes se vean bien.
+
+<Figura src="./img/m2-l04-f04.svg" alt="Analizador de redes en un sistema trifásico de cuatro hilos: las puntas de tensión V1, V2, V3 y N van a L1, L2, L3 y N, y las pinzas I1, I2 e I3 abrazan L1, L2 y L3 con la flecha hacia la carga." pie="Cada pinza va en la fase de su punta de tensión, con la flecha hacia la carga." />
+
+<Comprueba pregunta="En un motor balanceado, el analizador marca P1 = 30 kW, P2 = 30 kW y P3 = −30 kW. ¿Qué pasó y cuánto toma el motor?">La pinza de L3 está al revés. El motor toma 30 + 30 + 30 = 90 kW; el total del analizador, 30 kW, es la tercera parte. Voltea la pinza, con el mismo cuidado y EPP con que la instalaste, y comprueba de nuevo.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Lecturas del analizador en el alimentador de los compresores" verificar={[{expr:'200/5', esperado:40}, {expr:'3.6*40', esperado:144}, {expr:'sqrt(3)*480*144/1000', esperado:119.7}, {expr:'95.8/(sqrt(3)*480*144/1000)', esperado:0.80}, {expr:'sqrt(119.7^2-95.8^2)', esperado:71.8}, {expr:'sqrt(3)*480*144*0.80/1000', esperado:95.8}]}>
+  <Datos>Tablero de 480Y/277 V, 60 Hz · TC 200/5 en el alimentador · pinzas de 5 A del analizador en los secundarios de los TC: 3,60 A en cada fase · tensión entre fases: 480 V · potencia activa total en el analizador: 95,8 kW.</Datos>
+  <Paso n="1" titulo="Relación del TC">$K = \dfrac{200\ \text{A}}{5\ \text{A}} = 40$ <Porque>El TC entrega 5 A cuando por el primario pasan 200 A: todo lo que se mide en el secundario se multiplica por 40.</Porque></Paso>
+  <Paso n="2" titulo="Corriente en el primario">$I = 3{,}60\ \text{A} \cdot 40 = 144\ \text{A}$ <Porque>Coincide con los 144 A que marcó la pinza en el cable del alimentador: la relación del TC es la de su placa.</Porque></Paso>
+  <Paso n="3" titulo="Potencia aparente">$S = \sqrt{3} \cdot V_L \cdot I = \sqrt{3} \cdot 480\ \text{V} \cdot 144\ \text{A} = 119{,}7\ \text{kVA}$ <Porque>La carga trifásica está balanceada: se usan la tensión entre fases y la corriente de línea.</Porque></Paso>
+  <Paso n="4" titulo="Factor de potencia">$\text{FP} = \dfrac{P}{S} = \dfrac{95{,}8\ \text{kW}}{119{,}7\ \text{kVA}} = 0{,}80$ <Porque>El FP es siempre P/S. El analizador lo calcula igual, con la potencia activa que mide.</Porque></Paso>
+  <Paso n="5" titulo="Potencia reactiva">$Q = \sqrt{S^2 - P^2} = \sqrt{119{,}7^2 - 95{,}8^2} = 71{,}8\ \text{kVAR}$ <Porque>P, Q y S forman el triángulo de potencias. Con ondas senoidales, Q es la potencia que va y viene entre la red y los campos magnéticos de los motores.</Porque></Paso>
+  <Resultado>I = 144 A · S = 119,7 kVA · FP = 0,80 · Q = 71,8 kVAR. El alimentador es candidato a una corrección del FP.</Resultado>
+  <Comprobacion>$\sqrt{3} \cdot 480\ \text{V} \cdot 144\ \text{A} \cdot 0{,}80 = 95{,}8\ \text{kW}$: lo mismo que muestra el analizador ✓</Comprobacion>
+</EjemploResuelto>
+
+<TrianguloPotencias P={95.8} Q={71.8} unidad="kW" pie="Triángulo de potencias del alimentador de los compresores: P = 95,8 kW, Q = 71,8 kVAR, S = 119,7 kVA y FP = 0,80." />
+
+## Ahora tú
+
+<EjemploGuiado titulo="Energía y demanda en el medidor de un taller metalmecánico">
+  <Paso n="1" visible>El medidor de la acometida recibe la corriente por TC 400/5 y no tiene programada la relación: su factor de multiplicación es K = 400/5 = 80.</Paso>
+  <Paso n="2" oculto respuesta="30400" unidad="kWh" tolerancia="10">Lectura del 01-10: 15 230. Lectura del 01-11: 15 610. Calcula la energía del mes con $E = (L_2 - L_1) \cdot K$.</Paso>
+  <Paso n="3" oculto respuesta="166.4" unidad="kW" tolerancia="0.5">En el intervalo de 15 min más cargado, el registro avanzó 0,52 kWh sin multiplicar. Calcula la demanda máxima: pasa a kWh reales con K y divide entre 0,25 h.</Paso>
+  <Paso n="4" oculto pregunta="¿Qué habrías reportado si olvidabas el factor, y cómo lo habrías notado?">380 kWh en el mes y 2,1 kW de demanda: 80 veces menos. Lo notas al comparar con la factura o con la carga del taller: un solo compresor ya pasa de 2 kW.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m2-l04-r07" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Práctica general de medición de CORPOELEC: medición directa e indirecta, uso de TP en 13,8 kV, precintos y tipos de medidor instalados; confirmar con las normas de la distribuidora.">
+CORPOELEC instala y precinta el medidor de cada suministro. En viviendas y comercios pequeños, el medidor se conecta directo a la línea; en industrias con corrientes grandes se usa medición indirecta con TC y, en 13,8 kV, también con transformadores de potencial (TP). En instalaciones viejas aún hay medidores de disco; en las nuevas, electrónicos. La caja del medidor y sus TC no se abren: para medir, usa los TC del tablero o tus pinzas aguas abajo del interruptor principal.
+</Revision>
+
+<Revision id="m2-l04-r08" tipo="dato-local" severidad="media" confianza="baja" estado="pendiente" motivo="Estructura de facturación por demanda y recargo por FP bajo según el tipo de contrato; confirmar con el pliego tarifario vigente de CORPOELEC (ver también m1-l08-r04).">
+En los contratos de mayor potencia, la factura suele incluir, además de la energía en kWh, un cargo por la demanda máxima, y el medidor registra también la energía reactiva (kVARh) para vigilar el FP (M1-L08). Las condiciones exactas están en tu contrato.
+</Revision>
+
+Antes de comprar un banco de capacitores o de sumar una máquina, registra una semana con el analizador y compara sus kWh con los del medidor. Si difieren mucho, revisa primero tu montaje: TC, flechas y fases.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="Nunca abras el secundario de un TC con carga">
+<Revision id="m2-l04-r09" tipo="seguridad" severidad="alta" ref="IEEE C57.13; IEC 61869-2" confianza="alta" estado="pendiente" motivo="Procedimiento crítico para la vida: apertura del secundario de un TC con corriente en el primario y uso de la bornera de cortocircuito al retirar o conectar instrumentos.">
+Un TC trabaja con su secundario casi en cortocircuito, a través del medidor. Si lo abres con corriente en el primario, nada se opone ya al flujo del primario: el núcleo se satura y entre S1 y S2 pueden aparecer picos de miles de voltios. Hay riesgo de choque y de arco, y el TC puede quedar dañado.
+
+Para retirar un medidor, un relé o un analizador conectado en serie con el secundario, primero cierra el puente de la bornera de prueba (o une S1 y S2 con un puente firme) y después desconecta el instrumento. Al volver, conecta el instrumento y solo entonces abre el puente. Un TC sin instrumento queda siempre con su secundario en cortocircuito.
+</Revision>
+</Seguridad>
+
+<Seguridad nivel="advertencia" titulo="Instrumentos en tableros con tensión">
+- Medir en un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento. Las pinzas no tocan el conductor, pero tus manos sí entran al tablero.
+- Para practicar, usa la calculadora o un circuito de 120 V con instructor.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Calcular la potencia como V × I en alterna** → eso es la potencia aparente, en VA. La activa es $P = V \cdot I \cdot \text{FP}$: mídela con vatímetro o analizador.
+- **Poner una pinza con la flecha hacia la fuente o en otra fase** → esa fase marca potencia negativa o un FP absurdo, y el total sale mal. Flecha hacia la carga y cada pinza con la tensión de su misma fase.
+- **Olvidar la relación del TC o el factor del medidor** → las lecturas salen 40 u 80 veces menores. Configura la relación en el analizador y multiplica la diferencia de lecturas por el factor.
+- **Sumar sin signo las lecturas de dos vatímetros** → si una es negativa, porque el FP es menor que 0,5, se resta: $P = W_1 + W_2$ con su signo.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="triangulo-de-potencias-y-correccion-fp">Elige «Trifásico» y «Conozco V, I y FP», y escribe las lecturas del ejemplo resuelto: 480 V, 144 A y FP 0,80, con un FP deseado de 0,95. Resultado esperado: P = 95,8 kW, un banco de unos 40,4 kVAR, y la corriente baja de 144 A a 121,3 A.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El vatímetro mide P con el circuito de corriente en serie y el de tensión en paralelo, marcas ± del lado de la fuente. V × I solo da S.
+- En tres hilos bastan dos vatímetros: $P = W_1 + W_2$, con signo. En cuatro hilos se usan tres elementos.
+- El medidor acumula kWh; con TC, la diferencia de lecturas se multiplica por el factor (200/5 = 40). La demanda es la energía de un intervalo entre su duración.
+- En el analizador, cada pinza va en su fase con la flecha hacia la carga, la relación de los TC se configura y el registro cubre un ciclo de trabajo completo.
+- Nunca abras el secundario de un TC con carga: cierra el puente de la bornera antes de retirar el instrumento.
+</Resumen>
+
+<FichaDescarga id="f12-medicion-segura" />
+
+<FichaDescarga id="f01-formulas-esenciales-de-electricidad" />
+
+## Normas y fuentes
+
+- IEC 61010-1:2010 (con la enmienda 1:2016) e IEC 61010-2-032:2019: seguridad de los instrumentos de medida y de las pinzas; categorías CAT (M2-L01).
+- IEC 61869-2:2012: transformadores de corriente para medida y protección; marcado de bornes P1, P2, S1 y S2.
+- IEEE C57.13-2016: requisitos de los transformadores de medida.
+- IEC 62053-21:2020: medidores electrónicos de energía activa.
+- IEC 61000-4-30:2015: métodos de medida de los analizadores de calidad de energía.
+- Las normas IEC e IEEE son referencias internacionales usadas en la industria venezolana, no leyes.
+- Calculadora «Triángulo de potencias y corrección del FP» del sitio.

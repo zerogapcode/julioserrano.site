@@ -1,0 +1,95 @@
+# Autoevaluación de M2-L07 · Termografía infrarroja para mantenimiento predictivo
+# 8 preguntas: 6 de la lección y 2 de repaso espaciado (p07 de M1-L02 y p08 de M2-L06).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "En un tablero con carga alta, una barra de cobre pulida marca 30 °C y el aislamiento del cable atornillado a ella marca 62 °C. ¿Qué concluyes?"
+    opciones:
+      - { texto: "La lectura de la barra no es confiable: su emisividad es baja y la cámara ve sobre todo el reflejo del entorno.", correcta: true, retro: "Correcto: el metal brillante emite poco y refleja mucho. El aislamiento, de emisividad alta, da la lectura que vale; la barra puede estar igual de caliente o más." }
+      - { texto: "La barra está fría porque el cobre conduce bien el calor y lo disipa.", retro: "La barra y el cable están unidos y casi a la misma temperatura. La diferencia en la imagen viene de la emisividad, no de la conducción del calor." }
+      - { texto: "El cable tiene una sobrecarga y la barra no.", retro: "La barra y el cable llevan la misma corriente. Lo que cambia es la superficie: el aislamiento emite bien y el cobre pulido refleja." }
+      - { texto: "Hay que poner la emisividad de la cámara en 1,0 para medir bien la barra.", retro: "Con 1,0 la cámara supone que no hay reflejo y la barra saldría aún más fría. Ese ajuste solo se usa para medir la temperatura reflejada con papel de aluminio." }
+    explicacion: "La cámara mide radiación y calcula la temperatura con la emisividad configurada. Un metal pulido tiene una emisividad de 0,1 o menos: casi todo lo que llega a la cámara es reflejo del entorno. Por eso se mide sobre el aislamiento, la pintura o una cinta de emisividad alta."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Los tres terminales de salida de un interruptor llevan corrientes parecidas. El de L1 marca 52 °C y los de L2 y L3, 38 °C. El aire junto al tablero está a 31 °C. ¿Cuál es el ΔT entre componentes similares?"
+    respuesta: { valor: 14, unidad: "°C", tolerancia: { abs: 0.5 }, decimales: 0 }
+    verificar: { expr: "52-38" }
+    erroresComunes:
+      - { valor: 21, tolerancia: { abs: 0.5 }, retro: "Restaste la temperatura del aire: eso es el ΔT sobre el ambiente. Entre componentes similares se compara L1 con L2 o L3." }
+      - { valor: 7, tolerancia: { abs: 0.5 }, retro: "Restaste el aire de las fases sanas (38 − 31). El ΔT entre componentes compara la fase caliente con una fase sana." }
+    explicacion: "ΔT entre componentes similares = 52 °C − 38 °C = 14 °C. La referencia es el mismo punto en otra fase con carga parecida; el aire solo se usa en la otra comparación (52 − 31 = 21 °C sobre el ambiente)."
+    dificultad: 1
+
+  - id: p03
+    tipo: opcion-unica
+    enunciado: "Entre dos fases con la misma carga mides un ΔT de 18 °C. ¿Qué acción sugiere la tabla de NETA?"
+    opciones:
+      - { texto: "Discrepancia mayor: reparar inmediatamente.", correcta: true, retro: "Correcto: entre componentes similares, más de 15 °C es el rango más severo de la tabla." }
+      - { texto: "Probable deficiencia: reparar cuando el tiempo lo permita.", retro: "Esa acción corresponde a un ΔT entre componentes de 4 a 15 °C. Con 18 °C ya pasaste ese rango." }
+      - { texto: "Monitorear hasta que se puedan aplicar medidas correctivas.", retro: "Esa acción solo existe en la columna del ambiente (21 a 40 °C sobre el aire). En la de componentes similares no hay fila de monitoreo." }
+      - { texto: "Posible deficiencia: amerita investigación.", retro: "Ese es el rango más leve: de 1 a 3 °C entre componentes similares." }
+    explicacion: "Un ΔT entre fases se lee en la columna de componentes similares: más de 15 °C es discrepancia mayor y se repara de inmediato, en la primera parada posible. Los rangos vienen de la Tabla 100.18 de la ANSI/NETA MTS, que está en revisión técnica en este curso."
+    dificultad: 2
+
+  - id: p04
+    tipo: numerica
+    enunciado: "En una inspección con 30 A por fase mides un ΔT de 5 °C entre fases. Con la aproximación del cuadrado de la corriente, ¿qué ΔT estimas si la corriente sube a 60 A?"
+    respuesta: { valor: 20, unidad: "°C", tolerancia: { abs: 0.5 }, decimales: 0 }
+    verificar: { expr: "5*(60/30)^2" }
+    erroresComunes:
+      - { valor: 10, tolerancia: { abs: 0.5 }, retro: "Lo escalaste en proporción directa. El calor por efecto Joule crece con el cuadrado de la corriente: el doble de corriente da unas cuatro veces el ΔT." }
+      - { valor: 2.5, tolerancia: { abs: 0.2 }, retro: "Invertiste la relación: con más corriente el ΔT sube, no baja." }
+    explicacion: "ΔT₂ ≈ ΔT₁ · (I₂/I₁)² = 5 °C · (60/30)² = 5 °C · 4 = 20 °C. Es una estimación: no reemplaza repetir la inspección con más carga."
+    dificultad: 2
+
+  - id: p05
+    tipo: ordenar
+    enunciado: "Ordena los pasos de una inspección termográfica de rutina, desde la oficina hasta el cierre."
+    elementos:
+      - "Preparar la lista de equipos, los permisos, el EPP y la hora de mayor carga."
+      - "Configurar en la cámara la emisividad y la temperatura reflejada."
+      - "Anotar en cada equipo la corriente de cada fase y la temperatura del aire."
+      - "Tomar el termograma y la foto visible, con la ubicación exacta."
+      - "Calcular los ΔT y clasificar cada hallazgo con la tabla."
+      - "Entregar el informe y repetir la inspección después de reparar."
+    explicacion: "Primero se prepara la ruta y se elige la hora de mayor carga; luego se configura la cámara. En cada punto se anotan la carga y el aire, que hacen falta para calcular y clasificar. El ciclo se cierra con el informe y con una nueva inspección que confirme la reparación."
+    dificultad: 1
+
+  - id: p06
+    tipo: opcion-multiple
+    enunciado: "¿Cuáles de estas prácticas son correctas al termografiar un tablero con tensión? Marca todas las correctas."
+    opciones:
+      - { texto: "Inspeccionar por una ventana infrarroja, con su factor de transmisión configurado en la cámara.", correcta: true, retro: "Sí: la imagen se toma con el tablero cerrado y la transmisión corrige la parte de la radiación que la ventana no deja pasar." }
+      - { texto: "Quedarse con la cámara y las manos fuera de la frontera de aproximación restringida.", correcta: true, retro: "Sí: así la termografía se hace sin acercarse a partes con tensión." }
+      - { texto: "Quitar la tapa atornillada sin EPP para arco, porque la imagen se toma desde lejos.", retro: "No: quitar una tapa que deja expuestas partes con tensión es justo la tarea con probabilidad de arco. Exige personal calificado, evaluación de riesgos y EPP para arco." }
+      - { texto: "Reapretar en el momento el terminal caliente con una herramienta aislada.", retro: "No: un hallazgo nunca se corrige con tensión. Se repara con el equipo sin tensión, bloqueado y etiquetado." }
+      - { texto: "Sostener el papel de aluminio junto a las barras para medir la temperatura reflejada.", retro: "No: el aluminio conduce. Se sostiene fuera del tablero, frente al equipo, nunca cerca de partes con tensión." }
+    explicacion: "El riesgo de la termografía está en abrir el tablero, no en tomar la imagen. Las ventanas infrarrojas permiten inspeccionar cerrado, y la cámara se usa fuera de la frontera de aproximación restringida. Las correcciones se hacen siempre sin tensión y con bloqueo. Estos criterios resumen la NFPA 70E (2024), referencia internacional en revisión técnica en este curso."
+    dificultad: 2
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M1-L02
+    enunciado: "Un borne flojo tiene una resistencia de contacto de 0,01 Ω y por él pasan 50 A. ¿Cuánta potencia convierte en calor?"
+    opciones:
+      - { texto: "25 W", correcta: true, retro: "Correcto: P = I² · R = (50 A)² · 0,01 Ω = 25 W, concentrados en un punto pequeño." }
+      - { texto: "0,5 W", retro: "Multiplicaste I · R: eso da la caída de tensión en el borne (0,5 V), no la potencia." }
+      - { texto: "2500 W", retro: "Elevaste la corriente al cuadrado, pero faltó multiplicar por la resistencia de 0,01 Ω." }
+    explicacion: "Por efecto Joule, P = I² · R = 2500 · 0,01 = 25 W. Parece poco, pero son 25 W concentrados en un borne: suficientes para calentarlo, oxidarlo y, con el tiempo, quemarlo."
+    dificultad: 1
+
+  - id: p08
+    tipo: numerica
+    repasoDe: M2-L06
+    enunciado: "Mides la resistencia de un electrodo de puesta a tierra por caída de potencial. El electrodo auxiliar de corriente está a 40 m del electrodo bajo prueba. Según la regla del 62 %, ¿a qué distancia del electrodo bajo prueba clavas la pica de potencial?"
+    respuesta: { valor: 24.8, unidad: "m", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "0.62*40" }
+    erroresComunes:
+      - { valor: 15.2, tolerancia: { abs: 0.2 }, retro: "Esa es la distancia medida desde el electrodo de corriente (38 % de 40 m). La regla del 62 % se mide desde el electrodo bajo prueba." }
+    explicacion: "La pica de potencial va al 62 % de la distancia entre el electrodo bajo prueba y el de corriente: 0,62 · 40 m = 24,8 m. Después se mueve un poco hacia cada lado para confirmar que la lectura está en la meseta."
+    dificultad: 1

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 500" role="img" font-family="JetBrains Mono, monospace">
+<title>Qué revisar en un multímetro y sus puntas: categoría y tensión, entradas de corriente con fusibles HRC, caja, aislamiento de los cables, protector de dedos, capuchón y conector con funda</title>
+<g stroke="var(--fg-2)" stroke-width="2" fill="none">
+<rect x="20" y="16" width="160" height="314" rx="12"/>
+<rect x="38" y="34" width="124" height="54" rx="3"/>
+<circle cx="100" cy="150" r="38"/>
+<circle cx="44" cy="250" r="9"/>
+<circle cx="78" cy="250" r="9"/>
+<circle cx="122" cy="250" r="9"/>
+<circle cx="156" cy="250" r="9"/>
+</g>
+<line x1="100" y1="150" x2="100" y2="118" stroke="var(--accent)" stroke-width="3"/>
+<circle cx="100" cy="150" r="5" fill="var(--fg-2)"/>
+<rect x="106" y="232" width="68" height="54" rx="6" fill="none" stroke="var(--fault)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="150" y="72" font-size="24" fill="var(--fg)" text-anchor="end">120,4</text>
+<text x="152" y="72" font-size="13" fill="var(--fg)">V</text>
+<g font-size="12" fill="var(--fg)" text-anchor="middle">
+<text x="100" y="106">V~</text>
+<text x="100" y="206">OFF</text>
+<text x="44" y="276">VΩ</text>
+<text x="78" y="276">COM</text>
+<text x="122" y="276">mA</text>
+<text x="156" y="276">A</text>
+</g>
+<text x="52" y="155" font-size="12" fill="var(--fg)" text-anchor="end">Ω</text>
+<text x="138" y="198" font-size="12" fill="var(--fg)">A</text>
+<g font-size="12" fill="var(--accent)" text-anchor="middle">
+<text x="100" y="304">CAT III 1000 V</text>
+<text x="100" y="320">CAT IV 600 V</text>
+</g>
+<g stroke="var(--muted)" stroke-width="1" fill="none">
+<line x1="180" y1="44" x2="204" y2="44"/>
+<line x1="138" y1="150" x2="204" y2="150"/>
+<line x1="174" y1="250" x2="204" y2="250"/>
+<line x1="160" y1="310" x2="204" y2="310"/>
+</g>
+<g font-size="13" fill="var(--fg)">
+<text x="210" y="40">Caja sana: sin grietas,</text>
+<text x="210" y="58">tapa y tornillos en su</text>
+<text x="210" y="76">lugar</text>
+<text x="210" y="146">Selector en la función</text>
+<text x="210" y="164">correcta antes de tocar</text>
+<text x="210" y="246">Entradas de corriente</text>
+<text x="210" y="264">con fusibles HRC</text>
+<text x="210" y="306">Categoría y tensión</text>
+<text x="210" y="324">del instrumento</text>
+</g>
+<line x1="20" y1="350" x2="440" y2="350" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="20" y="376" font-size="13" fill="var(--muted)">Punta de prueba (detalle)</text>
+<g stroke="var(--fg-2)" stroke-width="2" fill="none" stroke-linejoin="round">
+<rect x="20" y="418" width="50" height="24" rx="3"/>
+<line x1="70" y1="424" x2="200" y2="424"/>
+<line x1="70" y1="436" x2="200" y2="436"/>
+<rect x="200" y="416" width="140" height="28" rx="6"/>
+<rect x="340" y="406" width="9" height="48" rx="2"/>
+</g>
+<rect x="116" y="426" width="34" height="8" fill="var(--accent)"/>
+<rect x="349" y="422" width="68" height="16" rx="3" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3"/>
+<line x1="417" y1="430" x2="432" y2="430" stroke="var(--fg)" stroke-width="3"/>
+<polygon points="432,427 440,430 432,433" fill="var(--fg)"/>
+<text x="270" y="434" font-size="12" fill="var(--accent)" text-anchor="middle">CAT III 1000 V</text>
+<g stroke="var(--muted)" stroke-width="1" fill="none">
+<line x1="45" y1="442" x2="45" y2="458"/>
+<line x1="133" y1="438" x2="133" y2="458"/>
+<line x1="344" y1="454" x2="344" y2="464"/>
+<line x1="400" y1="422" x2="400" y2="404"/>
+<line x1="270" y1="416" x2="270" y2="410"/>
+</g>
+<g font-size="12" fill="var(--fg)">
+<text x="20" y="474">Conector</text>
+<text x="20" y="490">con funda</text>
+<text x="100" y="474">Capa interior a la</text>
+<text x="100" y="490">vista: cámbiala</text>
+<text x="344" y="478" text-anchor="middle">Protector</text>
+<text x="344" y="494" text-anchor="middle">de dedos</text>
+<text x="440" y="382" text-anchor="end">Capuchón: poco</text>
+<text x="440" y="398" text-anchor="end">metal expuesto</text>
+<text x="270" y="404" text-anchor="middle">Su propia CAT</text>
+</g>
+</svg>
