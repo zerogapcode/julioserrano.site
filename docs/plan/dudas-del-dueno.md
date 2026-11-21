@@ -394,3 +394,27 @@
 - Niveles de distribución 13,8 y 34,5 kV y tensión que usa cada tipo de usuario: confirmar con CORPOELEC.
 ### M1-L07 (revisada: números correctos; recortada de 2297 a 2185 palabras (el validador exige un <Comprueba> por bloque); reordenadas respuestas del quiz; fecha)
 - Valores R y L de la bobina del contactor didácticos. Descarga de capacitores remitida a M6-L03. La anécdota de Puerto Ordaz es ilustrativa.
+### M2-L04 (revisada: números correctos; RETENIDA por m2-l04-r06 y r09 seguridad alta)
+- Decisión tuya: r06 (conectar puntas con tablero energizado, orden N-L1-L2-L3) ¿se mantiene alta o baja a media? Si baja, solo la retiene r09 (secundario abierto del TC / puente de bornera).
+- Medición directa/indirecta, TP a 13,8 kV y cargo por demanda y FP con CORPOELEC (r07, r08 confianza baja). Texto 2422 palabras (validador).
+### M2-L01 (revisada: números correctos; RETENIDA por seguridad alta r03, r07, r10, r15; corregida cita: categorías de medición las define IEC 61010-1 (la 2-030 las aplica a circuitos de prueba); unificada cita NFPA 70E «120.6»)
+- DUDA GLOBAL: el revisor recuerda que el proceso de condición eléctricamente segura está en NFPA 70E 120.5 (ediciones recientes), no 120.6. Todo el curso (M2-L01, M6-L03, prácticas, fichas) usa 120.6: VERIFICAR contra la edición vigente y unificar.
+- Tensiones de impulso de ensayo (6000 V CAT III 600 V; 8000 V CAT III 1000 V y CAT IV 600 V) sin tabla: cotejar con IEC 61010-1 (r04, r11). Ediciones IEC de la sección final (r17).
+### M2-L02 (revisada: números y retos coinciden con el simulador diagnostico; título acortado a «Multímetro: tensión, corriente y resistencia»; recortados 3 <Comprueba>; fecha)
+- Sigue en ~2300 palabras (sobre 1400–1900): se puede recortar parte de «En Venezuela» y algunos <Comprueba>.
+- Regionalismo «tester» y multímetros baratos con categoría falsa (r12): confirmar con tu experiencia.
+### M2-L06 (revisada: números correctos; RETENIDA por seguridad alta r13 (soltar el electrodo); se quitó nota de proceso visible al alumno en la explicación de p05; fecha)
+- Redacción y numeración 250.56 (25 Ω, electrodo suplementario, 1,8 m), 250.24(A) y 250.4(A)(5) en CEN 2009 (base NEC).
+- Decisión tuya: ¿se mantiene en la lección el procedimiento r13 (soltar el conductor del electrodo con corriente medida) o se remite solo al módulo 6?
+- Criterio «pocos por ciento» para la comprobación al 52 % y 72 % (r04). El objetivo de Wenner (resistividad) no tiene pregunta en el quiz. 2504 palabras.
+### M2-L05 (revisada: números correctos; RETENIDA por 6 marcas de seguridad alta; aclarado que sensores y resistencias anticondensación se desenergizan y se unen a la carcasa; quitada nota interna de p02; «IEEE 43 inactiva desde 2024» → «su revisión está en curso»)
+- Cotejar con IEEE 43-2013 la tabla ieee-43-aislamiento (reconstruida de fuentes secundarias): IP mínimo 2,0 clases B/F/H; ¿criterio «IR e IP» o «IR o IP»? (r07). Sección 110.7 del CEN 2009.
+- El quiz no evalúa DAR ni la guarda (objetivos de la lección). 2383 palabras.
+### M2-L07 (revisada: números correctos; RETENIDA por seguridad alta r06 (arco en termografía), r11 (apertura de tableros); reforzado el método del papel de aluminio para temperatura reflejada (no acercar conductor a tablero con tensión); repasoDe alineado; quitadas notas internas visibles al lector)
+- Verificar en NFPA 70E 2024 la Tabla 130.5(C) y la entrada de termografía «fuera de la frontera de aproximación restringida»; recomendación NFPA 70B de inspeccionar con ≥ 40 % de carga.
+- Tabla neta-termografia de fuentes secundarias. Aluminio común en acometidas de plantas venezolanas (r10). Los SVG no se renderizaron en PNG.
+### M2-L08 (revisada: sin errores; solo fecha; no retenida)
+- Cotejar umbrales de IEEE 1159-2019 y la Figura 14-1 de NEMA MG 1 (factores de reducción; relación de 6 a 10 veces); numeración 310.15(B)(4)(c) en CEN 2009 (base NEC 2005/2008). Esquema -F4 leído en código, sin renderizar PNG. 2386 palabras.
+### M2-L03 (revisada: números correctos; sustituida p05 por pregunta numérica del neutro (10,4 A) para evaluar el objetivo sin pregunta; reescrito el «sensor tipo A» de IEC 61010-2-032 (no se pudo confirmar); aclarada la frase del fusible del multímetro; corregido «va sobrecargada»; no retenida)
+- NEMA MG 1 (14.36): relación «calentamiento ≈ 2 × desbalance²» (r07) y factores de la curva; la tabla nema-mg1-desbalance se leyó de una reproducción de la figura (2,5 % da 0,92 y no 0,925 como cita el DOE).
+- Convención de giro IEC 60034-8 (r03); clasificación de sensores IEC 61010-2-032; bancos en delta abierto y práctica local de relés de supervisión (r11, r12); ventana de la función Inrush (~100 ms) según fabricante.

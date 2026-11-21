@@ -25,7 +25,7 @@ preguntas:
       - { valor: 240, tolerancia: { abs: 1 }, retro: "Corregiste al revés. A 40 °C el devanado está más caliente que a 20 °C y conduce más: la lectura corregida es menor, no mayor." }
       - { valor: 30, tolerancia: { abs: 0.5 }, retro: "Aplicaste un solo paso de 10 °C. De 20 °C a 40 °C hay dos pasos: la lectura se reduce a la mitad dos veces." }
       - { valor: 60, tolerancia: { abs: 0.5 }, retro: "Esa es la lectura sin corregir. Los mínimos están referidos a 40 °C, así que hay que aplicar $K_T$." }
-    explicacion: "$K_T = 0{,}5^{(40 - 20)/10} = 0{,}25$, y $R_{40} = 0{,}25 \\cdot 60\\ \\text{M}\\Omega = 15\\ \\text{M}\\Omega$. El mismo aislamiento, más caliente, conduce más y lee menos. La regla de la mitad por cada 10 °C es aproximada y está en revisión técnica."
+    explicacion: "$K_T = 0{,}5^{(40 - 20)/10} = 0{,}25$, y $R_{40} = 0{,}25 \\cdot 60\\ \\text{M}\\Omega = 15\\ \\text{M}\\Omega$. El mismo aislamiento, más caliente, conduce más y lee menos. La regla de la mitad por cada 10 °C es aproximada."
     dificultad: 2
 
   - id: p03

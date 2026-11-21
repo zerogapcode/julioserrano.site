@@ -54,7 +54,7 @@ preguntas:
     respuesta: true
     retroVerdadero: "Correcto: la sección pide el electrodo suplementario cuando una varilla sola pasa de 25 Ω; instalado, no exige llegar a 25 Ω."
     retroFalso: "Es verdadero: el CEN no exige 25 Ω en toda puesta a tierra. Pide un electrodo suplementario si una varilla sola pasa de 25 Ω, y con él instalado no exige bajar de ese valor."
-    explicacion: "Los 25 Ω de la Sección 250.56 deciden si hace falta un segundo electrodo, separado al menos 1,8 m; no son una meta de diseño. Un proyecto o un equipo sensible puede pedir valores menores. Este criterio está en revisión técnica contra el texto del CEN 2009."
+    explicacion: "Los 25 Ω de la Sección 250.56 deciden si hace falta un segundo electrodo, separado al menos 1,8 m; no son una meta de diseño. Un proyecto o un equipo sensible puede pedir valores menores."
     dificultad: 2
 
   - id: p06

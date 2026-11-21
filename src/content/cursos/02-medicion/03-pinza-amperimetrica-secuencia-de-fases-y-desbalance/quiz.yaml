@@ -49,13 +49,15 @@ preguntas:
     dificultad: 2
 
   - id: p05
-    tipo: verdadero-falso
-    enunciado: "Una pinza de solo CA, que trabaja como transformador de corriente, puede medir la corriente continua de un banco de baterías si la pones a cero antes."
-    respuesta: false
-    retroVerdadero: "Es falso: un transformador necesita un flujo que varíe. La corriente continua crea un campo constante que la pinza de solo CA no ve; hace falta una pinza de CA y CC, con sensor de efecto Hall."
-    retroFalso: "Correcto: la pinza de solo CA no ve la corriente continua. Para CC se usa una pinza con sensor de efecto Hall, y el cero se hace antes de cada medición."
-    explicacion: "La pinza de solo CA funciona como transformador de corriente: el conductor es el primario de una espira y solo hay corriente en el secundario si el flujo cambia. El sensor de efecto Hall da una tensión proporcional al campo, sea alterno o continuo; por eso la pinza de CA y CC sí mide la corriente de un banco de baterías."
-    dificultad: 1
+    tipo: numerica
+    enunciado: "Un subtablero de 208Y/120 V alimenta cargas resistivas monofásicas. Con la pinza mides 24 A, 18 A y 12 A en las fases. ¿Cuánto lleva el neutro, en A?"
+    respuesta: { valor: 10.39, unidad: "A", tolerancia: { abs: 0.1 }, decimales: 1 }
+    verificar: { expr: "sqrt(24^2+18^2+12^2-24*18-18*12-12*24)" }
+    erroresComunes:
+      - { valor: 54, tolerancia: { abs: 0.1 }, retro: "Sumaste las tres corrientes. Están desfasadas 120°: el neutro lleva su suma fasorial, no la aritmética." }
+      - { valor: 0, tolerancia: { abs: 0.05 }, retro: "El neutro solo es casi cero si las tres corrientes son iguales; aquí son distintas y sobra una parte." }
+    explicacion: "I_N = raíz de (24² + 18² + 12² − 24·18 − 18·12 − 12·24) = raíz de 108 = 10,4 A. Con cargas lineales del mismo factor de potencia, el neutro lleva la suma fasorial de las tres corrientes."
+    dificultad: 2
 
   - id: p06
     tipo: relacionar

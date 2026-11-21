@@ -33,7 +33,7 @@ preguntas:
       - { texto: "Probable deficiencia: reparar cuando el tiempo lo permita.", retro: "Esa acción corresponde a un ΔT entre componentes de 4 a 15 °C. Con 18 °C ya pasaste ese rango." }
       - { texto: "Monitorear hasta que se puedan aplicar medidas correctivas.", retro: "Esa acción solo existe en la columna del ambiente (21 a 40 °C sobre el aire). En la de componentes similares no hay fila de monitoreo." }
       - { texto: "Posible deficiencia: amerita investigación.", retro: "Ese es el rango más leve: de 1 a 3 °C entre componentes similares." }
-    explicacion: "Un ΔT entre fases se lee en la columna de componentes similares: más de 15 °C es discrepancia mayor y se repara de inmediato, en la primera parada posible. Los rangos vienen de la Tabla 100.18 de la ANSI/NETA MTS, que está en revisión técnica en este curso."
+    explicacion: "Un ΔT entre fases se lee en la columna de componentes similares: más de 15 °C es discrepancia mayor y se repara de inmediato, en la primera parada posible. Los rangos vienen de la Tabla 100.18 de la ANSI/NETA MTS."
     dificultad: 2
 
   - id: p04
@@ -69,7 +69,7 @@ preguntas:
       - { texto: "Quitar la tapa atornillada sin EPP para arco, porque la imagen se toma desde lejos.", retro: "No: quitar una tapa que deja expuestas partes con tensión es justo la tarea con probabilidad de arco. Exige personal calificado, evaluación de riesgos y EPP para arco." }
       - { texto: "Reapretar en el momento el terminal caliente con una herramienta aislada.", retro: "No: un hallazgo nunca se corrige con tensión. Se repara con el equipo sin tensión, bloqueado y etiquetado." }
       - { texto: "Sostener el papel de aluminio junto a las barras para medir la temperatura reflejada.", retro: "No: el aluminio conduce. Se sostiene fuera del tablero, frente al equipo, nunca cerca de partes con tensión." }
-    explicacion: "El riesgo de la termografía está en abrir el tablero, no en tomar la imagen. Las ventanas infrarrojas permiten inspeccionar cerrado, y la cámara se usa fuera de la frontera de aproximación restringida. Las correcciones se hacen siempre sin tensión y con bloqueo. Estos criterios resumen la NFPA 70E (2024), referencia internacional en revisión técnica en este curso."
+    explicacion: "El riesgo de la termografía está en abrir el tablero, no en tomar la imagen. Las ventanas infrarrojas permiten inspeccionar cerrado, y la cámara se usa fuera de la frontera de aproximación restringida. Las correcciones se hacen siempre sin tensión y con bloqueo. Estos criterios resumen la NFPA 70E (2024), referencia internacional (no es ley en Venezuela)."
     dificultad: 2
 
   - id: p07

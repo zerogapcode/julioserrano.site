@@ -26,7 +26,7 @@ fichas: [F12]
 normas: ["IEC 61010-2-032", "NEMA MG 1, 12.45 y 14.36", "IEC 60034-8"]
 seguridadCritica: false
 estado: generado
-actualizado: 2026-11-19
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -35,7 +35,7 @@ En una estación de bombeo de Barquisimeto, el relé térmico de una bomba de 40
 
 ## Antes de empezar
 
-<Comprueba pregunta="Para medir corriente con el multímetro, ¿cómo lo conectas? ¿Qué pasa si dejas las puntas en el borne A y las pones entre dos fases?">En serie, abriendo el circuito. Entre dos fases, el borne A es casi un cortocircuito: tiene que abrir el fusible del multímetro y, si no es el adecuado, se forma un arco. La pinza evita los dos problemas.</Comprueba>
+<Comprueba pregunta="Para medir corriente con el multímetro, ¿cómo lo conectas? ¿Qué pasa si dejas las puntas en el borne A y las pones entre dos fases?">En serie, abriendo el circuito. Entre dos fases, el borne A es casi un cortocircuito: la corriente tiene que abrir el fusible del multímetro y, si ese fusible no es el original, puede formarse un arco. La pinza evita los dos problemas.</Comprueba>
 
 <Comprueba pregunta="En un sistema trifásico de 60 Hz, ¿qué quiere decir que la secuencia de fases sea L1-L2-L3?">Que las tensiones llegan a su máximo en ese orden: primero L1, 120° después L2 (unos 5,6 ms) y otros 120° después L3. Si el orden es L1-L3-L2, la secuencia está invertida.</Comprueba>
 
@@ -144,7 +144,7 @@ Con cargas no lineales, como computadoras, luminarias LED y variadores, los arm�
   <Paso n="1" titulo="Promedio de las tensiones">$V_{\text{prom}} = \dfrac{(471 + 477 + 492)\ \text{V}}{3} = \dfrac{1440\ \text{V}}{3} = 480\ \text{V}$ <Porque>NEMA divide entre el promedio medido, no entre la tensión nominal.</Porque></Paso>
   <Paso n="2" titulo="Desviación máxima">$|471 - 480| = 9\ \text{V}$; $|477 - 480| = 3\ \text{V}$; $|492 - 480| = 12\ \text{V}$. La mayor es 12 V. <Porque>Cuenta la desviación más grande, por encima o por debajo del promedio.</Porque></Paso>
   <Paso n="3" titulo="Desbalance de tensión">$D_V = 100 \cdot \dfrac{12\ \text{V}}{480\ \text{V}} = 2{,}5\ \%$ <Porque>Pasa de 1 %, el límite de NEMA que viste arriba: hay que desclasificar el motor.</Porque></Paso>
-  <Paso n="4" titulo="Potencia admisible"><Revision id="m2-l03-r09" tipo="tabla" severidad="media" ref="NEMA MG 1, 14.36 (Figura 14-1)" confianza="media" estado="pendiente" motivo="Factor de la tabla nema-mg1-desbalance, sin verificar. Si cambia, recalcula 36,8 HP y 27,4 kW y las expresiones de verificar (0.92).">Con 2,5 %, la curva da $f$ = <ValorTabla tabla="nema-mg1-desbalance" fila="2.5" columna="factor" />, así que $P_{\text{adm}} = 0{,}92 \cdot 40\ \text{HP} = 36{,}8\ \text{HP}$ (27,4 kW).</Revision> <Porque>La corriente promedio, 46 A, está cerca de los 48 A de placa: la bomba pide casi toda su potencia, y con este desbalance va sobrecargada.</Porque></Paso>
+  <Paso n="4" titulo="Potencia admisible"><Revision id="m2-l03-r09" tipo="tabla" severidad="media" ref="NEMA MG 1, 14.36 (Figura 14-1)" confianza="media" estado="pendiente" motivo="Factor de la tabla nema-mg1-desbalance, sin verificar. Si cambia, recalcula 36,8 HP y 27,4 kW y las expresiones de verificar (0.92).">Con 2,5 %, la curva da $f$ = <ValorTabla tabla="nema-mg1-desbalance" fila="2.5" columna="factor" />, así que $P_{\text{adm}} = 0{,}92 \cdot 40\ \text{HP} = 36{,}8\ \text{HP}$ (27,4 kW).</Revision> <Porque>La corriente promedio, 46 A, está cerca de los 48 A de placa: la bomba pide casi toda su potencia. Si pide más de 36,8 HP, con este desbalance va sobrecargada.</Porque></Paso>
   <Paso n="5" titulo="Desbalance de corriente">$I_{\text{prom}} = 46\ \text{A}$; la mayor desviación es $|53 - 46| = 7\ \text{A}$; $D_I = 100 \cdot \dfrac{7\ \text{A}}{46\ \text{A}} = 15{,}2\ \%$, unas 6 veces el de tensión. <Porque>L3, con 53 A, supera la corriente de placa: es la fase que más calienta el devanado.</Porque></Paso>
   <Resultado>Desbalance de tensión de 2,5 % y de corriente de 15,2 %. Mientras se corrige la causa, la bomba no debería dar más de 36,8 HP.</Resultado>
   <Comprobacion>Las desviaciones con signo suman cero: −9 V − 3 V + 12 V = 0 ✓. Y el 2,5 % de 480 V son 12 V, la desviación máxima ✓.</Comprobacion>
@@ -177,7 +177,7 @@ Después de un cambio de transformador o de una reconexión de la acometida, la 
 
 <Seguridad nivel="advertencia" titulo="Medir cerca de partes energizadas">
 - La pinza no abre el circuito, pero tus manos y sus mandíbulas entran en un tablero energizado: medir corriente o secuencia con tensión es trabajo de personal calificado, con EPP y procedimiento. Para aprender, haz la práctica P02 con instructor.
-- <Revision id="m2-l03-r13" tipo="seguridad" severidad="media" ref="IEC 61010-2-032" confianza="media" estado="pendiente" motivo="Prácticas de medición con pinza; tipo A según IEC 61010-2-032 (sensor apto para conductores desnudos energizados). Confirmar con la edición vigente.">Usa una pinza y un secuencímetro con la categoría de medición del punto donde mides (M2-L01). Mantén la mano detrás de la barrera táctil y abraza solo conductores aislados, salvo que la pinza esté marcada para conductores desnudos energizados (sensor tipo A de la IEC 61010-2-032).</Revision>
+- <Revision id="m2-l03-r13" tipo="seguridad" severidad="media" ref="IEC 61010-2-032" confianza="media" estado="pendiente" motivo="Prácticas de medición con pinza; la aptitud para conductores desnudos energizados la declara el fabricante según IEC 61010-2-032. Confirmar con la edición vigente.">Usa una pinza y un secuencímetro con la categoría de medición del punto donde mides (M2-L01). Mantén la mano detrás de la barrera táctil y abraza solo conductores aislados, salvo que el manual y el marcado de la pinza la declaren apta para conductores desnudos energizados (IEC 61010-2-032).</Revision>
 - <Revision id="m2-l03-r14" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Prácticas de conexión del secuencímetro y de cambio de fases; el procedimiento completo de bloqueo y etiquetado se trata en el módulo 6.">Cuando el procedimiento lo permita, conecta las puntas del secuencímetro con el circuito desenergizado y bloqueado, y lee después de energizar. Para intercambiar fases, desenergiza, bloquea y verifica la ausencia de tensión, como verás en el módulo 6.</Revision>
 - <Revision id="m2-l03-r15" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Prueba de sentido de giro por impulso: condiciones generales; las particulares dependen de la máquina.">Si compruebas el giro con un arranque breve, hazlo con la carga desacoplada cuando se pueda, las guardas puestas y nadie cerca del eje. En equipos que se dañan al girar al revés, comprueba antes el giro con el motor desenergizado.</Revision>
 </Seguridad>

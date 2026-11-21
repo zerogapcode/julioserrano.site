@@ -18,14 +18,14 @@ terminosClave:
   - { slug: criterio-de-severidad, definicion: "Regla que asigna una acción de mantenimiento a cada rango de ΔT, como la Tabla 100.18 de NETA." }
   - { slug: ventana-infrarroja, definicion: "Visor instalado en la tapa de un tablero que deja pasar la radiación infrarroja para inspeccionar sin abrirlo." }
 prerrequisitos: [M1-L02, M2-L01, M2-L03]
-repasoDe: [M1-L02, M2-L03, M2-L06]
+repasoDe: [M1-L02, M2-L06]
 herramientas: []
 practicas: []
 fichas: [F19]
 normas: ["ANSI/NETA MTS, Tabla 100.18", "NFPA 70B (2023)", "NFPA 70E (2024)", "ISO 18434-1", "ASTM E1934", "ASTM E1862"]
 seguridadCritica: true
 estado: generado
-actualizado: 2026-11-19
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -57,7 +57,7 @@ En una superficie brillante, la cámara ve sobre todo el reflejo del entorno: l�
 La temperatura reflejada es la temperatura aparente de ese entorno. La cámara la usa para restar el reflejo, y pesa más cuanto más baja es la emisividad.
 
 <Revision id="m2-l07-r02" tipo="seguridad" severidad="media" ref="ASTM E1862; ISO 18434-1" confianza="media" estado="pendiente" motivo="Método del reflector de aluminio resumido de guías de termografía; la condición de sostenerlo fuera del tablero es una adaptación propia para equipos con tensión.">
-Para medirla, arruga y vuelve a estirar un trozo de papel de aluminio, y colócalo frente al equipo, orientado como la superficie que vas a medir. Con la emisividad en 1,0, lee la temperatura promedio del papel y anótala en la cámara. El aluminio conduce: sostenlo fuera del tablero, lejos de partes con tensión.
+Para medirla, arruga y vuelve a estirar un trozo de papel de aluminio, y colócalo frente al equipo, orientado como la superficie que vas a medir. Con la emisividad en 1,0, lee la temperatura promedio del papel y anótala en la cámara. El aluminio conduce: hazlo con las puertas cerradas o con el equipo sin tensión, sostenlo fuera del tablero y nunca lo acerques a partes con tensión.
 </Revision>
 
 Si un punto caliente se mueve cuando tú te mueves, es un reflejo: cambia el ángulo. Y la cámara no ve a través del vidrio ni del acrílico: frente a una tapa transparente, solo mide la tapa.
@@ -135,7 +135,7 @@ Una inspección útil se prepara en la oficina. Con el diagrama unifilar, haz la
 6. Entrega el informe y, después de cada reparación, repite la inspección con carga.
 </Pasos>
 
-En los motores, compara la carcasa con la de motores iguales con carga parecida. Un cojinete más caliente que el resto apunta a lubricación o alineación; toda la carcasa caliente, a sobrecarga, ventilación obstruida o desbalance de tensión (M2-L03). La caja de bornes se inspecciona cerrada.
+En los motores, compara la carcasa con la de motores iguales con carga parecida. Un cojinete más caliente que el resto apunta a lubricación o alineación; toda la carcasa caliente, a sobrecarga, ventilación obstruida o desbalance de tensión (M2-L03). La caja de bornes se inspecciona cerrada: la cámara solo mide su superficie exterior.
 
 <Figura src="./img/m2-l07-f03.svg" alt="Ruta de inspección en seis paradas, de la acometida hacia las cargas: 1, transformador y acometida; 2, tablero principal, por ventana infrarroja; 3, centro de control de motores; 4, tableros de distribución; 5, motores, con la caja de bornes cerrada; 6, informe con ΔT, criterio, acción y fotos. Antes de salir: unifilar, lista de equipos, permisos, EPP y hora de mayor carga. En cada punto: corriente, aire, emisividad, temperatura reflejada y ubicación." pie="Ruta de inspección típica de una planta. El orden puede ser por áreas; lo importante es no saltarse equipos y anotar los mismos datos en cada punto." />
 
@@ -226,7 +226,7 @@ Todas son referencias internacionales usadas en la industria venezolana; ninguna
 
 - ANSI/NETA MTS, pruebas de mantenimiento de equipos eléctricos: Tabla 100.18, acciones según el ΔT.
 - NFPA 70B (edición 2023), mantenimiento de equipos eléctricos: inspección termográfica y carga.
-- NFPA 70E (edición 2024), seguridad eléctrica en el trabajo: Tabla 130.5(C), probabilidad de arco por tarea; cotejar con la edición 2027.
+- NFPA 70E (edición 2024), seguridad eléctrica en el trabajo: Tabla 130.5(C), probabilidad de arco por tarea.
 - ISO 18434-1:2008, termografía para el monitoreo de condición de máquinas: procedimientos generales.
 - ASTM E1934, examen de equipos eléctricos y mecánicos con termografía infrarroja.
 - ASTM E1862, medición y compensación de la temperatura reflejada.

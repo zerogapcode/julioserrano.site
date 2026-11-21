@@ -26,7 +26,7 @@ fichas: [F12]
 normas: ["IEEE 43-2013", "IEC 60085", "IEC 61557-2", "CEN, Sección 110.7"]
 seguridadCritica: true
 estado: generado
-actualizado: 2026-11-19
+actualizado: 2026-11-21
 ---
 
 ## ¿Por qué importa?
@@ -84,10 +84,10 @@ Los motores de 208, 230 o 460 V caen en la primera fila. Más tensión no da una
 La prueba básica es la prueba puntual: aplicas la tensión durante un minuto exacto y anotas la lectura a 1 minuto, que llamaremos $R_1$. A esa hora la corriente de carga ya se apagó y todos miden en el mismo instante: las lecturas se pueden comparar.
 
 <Revision id="m2-l05-r02" tipo="seguridad" severidad="alta" ref="IEEE 43-2013; NFPA 70E-2024" confianza="media" estado="pendiente" motivo="Secuencia de preparación de la prueba (trabajo sin tensión, equipos que se desconectan y accesorios que se ponen a tierra); cotejar con IEEE 43-2013 y con el procedimiento de la planta. NFPA 70E citada en su edición 2024: cotejar con 2027.">
-Antes de conectar nada, abre el interruptor, bloquea, etiqueta y verifica la ausencia de tensión con la prueba vivo–muerto–vivo. Desconecta lo que la tensión de prueba puede dañar o que falsea la lectura: variadores de frecuencia, arrancadores suaves, capacitores de corrección del factor de potencia, supresores de sobretensión y relés electrónicos. Los sensores de temperatura y las resistencias anticondensación del motor se conectan a la carcasa.
+Antes de conectar nada, abre el interruptor, bloquea, etiqueta y verifica la ausencia de tensión con la prueba vivo–muerto–vivo. Desconecta lo que la tensión de prueba puede dañar o que falsea la lectura: variadores de frecuencia, arrancadores suaves, capacitores de corrección del factor de potencia, supresores de sobretensión y relés electrónicos. Los sensores de temperatura y las resistencias anticondensación del motor tienen su propia alimentación: desenergízalos y únelos a la carcasa para que la tensión de prueba no los dañe.
 </Revision>
 
-En la caja de bornes, suelta los cables de alimentación. Con los puentes de estrella o de triángulo puestos, las tres fases quedan unidas por el devanado; puedes unir además U1, V1 y W1. Conecta L a los bornes y E a la carcasa, en metal limpio: pruebas todo el devanado contra masa en una sola medición.
+En la caja de bornes, suelta los cables de alimentación. Con los puentes de estrella o de triángulo puestos, une además U1, V1 y W1. Conecta L a los bornes y E a la carcasa, en metal limpio: pruebas todo el devanado contra masa en una sola medición.
 
 Anota la temperatura del devanado: la resistencia de aislamiento cambia mucho con ella, y los mínimos de IEEE 43 están referidos a 40 °C.
 
@@ -202,7 +202,7 @@ En el taller se dice «meguear» un motor, y al megóhmetro muchos lo llaman «m
 </Revision>
 
 <Revision id="m2-l05-r14" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Descripción general del clima y de prácticas locales de mantenimiento; confirmar el periodo de la temporada de lluvias.">
-La humedad de las costas y la temporada de lluvias, más o menos de mayo a noviembre, castigan a los motores parados: bombas de reserva, equipos de temporada y motores que pasaron por una inundación. Muchos traen resistencias anticondensación, que deben quedar encendidas mientras el motor está parado.
+La humedad de las costas y la temporada de lluvias, más o menos de mayo a noviembre, castigan a los motores parados: bombas de reserva, equipos de temporada y motores que pasaron por una inundación. Muchos traen resistencias anticondensación, que conviene mantener energizadas mientras el motor está parado, y que desenergizas y unes a la carcasa solo durante la prueba.
 </Revision>
 
 Antes de arrancar un motor que pasó semanas parado, mide su aislamiento. Y si lo mandas a rebobinar, pide al taller el informe con la lectura a 1 minuto, el IP y la temperatura: será el primer punto de su tendencia.
@@ -253,7 +253,7 @@ En el taller, con instructor, haces esta prueba en un motor real en la práctica
 
 ## Normas y fuentes
 
-- IEEE Std 43-2013, práctica recomendada para la prueba de resistencia de aislamiento de máquinas rotativas, Tablas 1, 3 y 4. Referencia internacional usada en la industria venezolana; IEEE la declaró inactiva en 2024 mientras la revisa.
+- IEEE Std 43-2013, práctica recomendada para la prueba de resistencia de aislamiento de máquinas rotativas, Tablas 1, 3 y 4. Referencia internacional usada en la industria venezolana; su revisión está en curso.
 - IEC 60085: clases térmicas del aislamiento eléctrico, 105 (A), 130 (B), 155 (F) y 180 (H).
 - IEC 61557-2: equipos para medir la resistencia de aislamiento en baja tensión.
 - ANSI/NETA ATS: pruebas de aceptación de equipos y cables (referencia internacional).
