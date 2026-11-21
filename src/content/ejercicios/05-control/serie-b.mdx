@@ -761,7 +761,7 @@ Después prueba, con el agitador sin carga: arranque con -S2; retención al solt
 
 En el galpón de una distribuidora de alimentos de Maracay (Aragua), el portón corredizo lo mueve un motor trifásico -M1 de 1 HP (0,75 kW) a 208 V, con inversión de giro: -K1 lo abre y -K2 lo cierra.
 
-Dos finales de carrera lo detienen: -B3, que se acciona con el portón abierto, y -B4, con el portón cerrado. Esta semana el motor volvió del rebobinado y lo conectaron otra vez.
+Dos finales de carrera lo detienen: -S4, que se acciona con el portón abierto, y -S5, con el portón cerrado. Esta semana el motor volvió del rebobinado y lo conectaron otra vez.
 
 ```esquema titulo="Portón corredizo: inversión de giro con finales de carrera" id="ej-m5-021-f01"
 alimentacion: 120 V CA, F3
@@ -770,15 +770,15 @@ F2 = rele-termico
 S1 = pulsador "Paro"
 S2 = pulsador "Abrir"
 S3 = pulsador "Cerrar"
-B3 = final-de-carrera "Abierto"
-B4 = final-de-carrera "Cerrado"
+S4 = final-de-carrera "Abierto"
+S5 = final-de-carrera "Cerrado"
 K1 = contactor "Abrir"
 K2 = contactor "Cerrar"
 H1 = lampara verde "Abriendo"
 H3 = lampara blanco "Cerrando"
 H2 = lampara ambar "Falla"
-via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} B3[11-12] {5} K2[21-22] K1
-via: {3} ( S3[13-14] | K2[13-14] ) {6} B4[11-12] {7} K1[21-22] K2
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} S4[11-12] {5} K2[21-22] K1
+via: {3} ( S3[13-14] | K2[13-14] ) {6} S5[11-12] {7} K1[21-22] K2
 via: K1[43-44] H1
 via: K2[43-44] H3
 via: F2[97-98] H2
@@ -790,37 +790,37 @@ potencia: inversion Q1 K1 K2 F2 M1
 
 **Se pide**
 
-1. Con el esquema, explica por qué -B4 no detuvo el portón al llegar a cerrado.
+1. Con el esquema, explica por qué -S5 no detuvo el portón al llegar a cerrado.
 2. ¿Qué habría pasado si la primera prueba hubiera sido con «Cerrar»?
-3. ¿Cuál es la corrección? ¿Por qué no sirve cambiar los rótulos de -S2 y -S3, ni intercambiar los cables de -B3 y -B4?
+3. ¿Cuál es la corrección? ¿Por qué no sirve cambiar los rótulos de -S2 y -S3, ni intercambiar los cables de -S4 y -S5?
 4. ¿Cómo compruebas el sentido de giro y los finales de carrera, sin riesgo, cada vez que se toca la potencia?
 
 </Enunciado>
 <Solucion>
 
-**Paso 1. Cada final de carrera corta solo a su contactor.** -B3 (11-12) está en la vía 1, en serie con -K1 «Abrir»; -B4 está en la vía 2, con -K2 «Cerrar». Al conectar el motor rebobinado quedaron cambiadas dos fases: ahora -K1 hace girar el motor en el sentido de cierre.
+**Paso 1. Cada final de carrera corta solo a su contactor.** -S4 (11-12) está en la vía 1, en serie con -K1 «Abrir»; -S5 está en la vía 2, con -K2 «Cerrar». Al conectar el motor rebobinado quedaron cambiadas dos fases: ahora -K1 hace girar el motor en el sentido de cierre.
 
-Al llegar a cerrado, el portón acciona -B4, que abre la vía 2, donde -K2 ya estaba sin tensión. Nada abre la vía 1: -K1 sigue retenido por su 13-14 y el motor queda bloqueado contra el tope, con la corriente de arranque, hasta que dispara -F2.
+Al llegar a cerrado, el portón acciona -S5, que abre la vía 2, donde -K2 ya estaba sin tensión. Nada abre la vía 1: -K1 sigue retenido por su 13-14 y el motor queda bloqueado contra el tope, con la corriente de arranque, hasta que dispara -F2.
 
-**Paso 2. Con «Cerrar».** -K2 haría girar el motor en el sentido de apertura. Al llegar a abierto, el portón accionaría -B3, que está en la vía de -K1: no tendría efecto. El portón chocaría contra el tope de apertura o se saldría del riel. Es el caso más peligroso: un portón pesado fuera de su guía puede caer.
+**Paso 2. Con «Cerrar».** -K2 haría girar el motor en el sentido de apertura. Al llegar a abierto, el portón accionaría -S4, que está en la vía de -K1: no tendría efecto. El portón chocaría contra el tope de apertura o se saldría del riel. Es el caso más peligroso: un portón pesado fuera de su guía puede caer.
 
-**Paso 3. La corrección va en la potencia.** <Revision id="ej-m5-b-r18" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Trabajo en el circuito de potencia sin tensión; el procedimiento completo de bloqueo y etiquetado está en el Módulo 6.">Con -Q1 abierto y bloqueado y la ausencia de tensión verificada, intercambia dos conductores en la caja de bornes del motor, por ejemplo los de U1 y W1.</Revision> Así -K1 vuelve a abrir el portón, y -B3, que está en su vía, lo detiene en abierto.
+**Paso 3. La corrección va en la potencia.** <Revision id="ej-m5-b-r18" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Trabajo en el circuito de potencia sin tensión; el procedimiento completo de bloqueo y etiquetado está en el Módulo 6.">Con -Q1 abierto y bloqueado y la ausencia de tensión verificada, intercambia dos conductores en la caja de bornes del motor, por ejemplo los de U1 y W1.</Revision> Así -K1 vuelve a abrir el portón, y -S4, que está en su vía, lo detiene en abierto.
 
-- Cambiar los rótulos no sirve: el pulsador rotulado «Abrir» mandaría a -K2, que ahora abre, pero en la vía de -K2 está -B4, que solo se acciona en cerrado. El portón chocaría al abrir.
-- Intercambiar los cables de -B3 y -B4 detendría el portón, pero -K1 «Abrir» lo cerraría, -H1 «Abriendo» encendería al cerrar y el tablero ya no coincidiría con el plano. El próximo técnico se equivocaría.
+- Cambiar los rótulos no sirve: el pulsador rotulado «Abrir» mandaría a -K2, que ahora abre, pero en la vía de -K2 está -S5, que solo se acciona en cerrado. El portón chocaría al abrir.
+- Intercambiar los cables de -S4 y -S5 detendría el portón, pero -K1 «Abrir» lo cerraría, -H1 «Abriendo» encendería al cerrar y el tablero ya no coincidiría con el plano. El próximo técnico se equivocaría.
 
 La regla: el sentido de giro se corrige en la potencia, y el mando se deja como dice el plano.
 
 **Paso 4. La prueba después de tocar la potencia.** <Revision id="ej-m5-b-r19" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Práctica de puesta en marcha de un portón con finales de carrera; confirmar con el procedimiento de la empresa y con las instrucciones del fabricante del portón.">Despeja la zona del portón y deja a una persona lista en -S1. Con el portón a mitad de recorrido, da un toque a «Abrir» y comprueba que abre.</Revision>
 
-<Revision id="ej-m5-b-r20" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Prueba de los finales de carrera con el portón detenido, accionándolos a mano durante la puesta en marcha; confirmar con el procedimiento de la empresa y con el fabricante del portón.">Luego, con el portón detenido a mitad de recorrido, mantén accionada a mano la palanca de -B3 y pulsa «Abrir»: -K1 no debe cerrar ni -H1 encender. Suelta -B3 y repite con -B4 y «Cerrar». Solo después deja que haga el recorrido completo, con la zona despejada y una persona lista en -S1, y comprueba que cada final de carrera lo detiene.</Revision>
+<Revision id="ej-m5-b-r20" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Prueba de los finales de carrera con el portón detenido, accionándolos a mano durante la puesta en marcha; confirmar con el procedimiento de la empresa y con el fabricante del portón.">Luego, con el portón detenido a mitad de recorrido, mantén accionada a mano la palanca de -S4 y pulsa «Abrir»: -K1 no debe cerrar ni -H1 encender. Suelta -S4 y repite con -S5 y «Cerrar». Solo después deja que haga el recorrido completo, con la zona despejada y una persona lista en -S1, y comprueba que cada final de carrera lo detiene.</Revision>
 
 **Errores frecuentes**
 
 <ErroresComunes>
 
 - **Rearmar -F2 y probar otra vez** → el portón vuelve a chocar: -F2 disparó por el motor bloqueado, no por una falla del relé.
-- **Cambiar -B4 por «dañado»** → abrió bien, pero en la vía del contactor que no estaba trabajando.
+- **Cambiar -S5 por «dañado»** → abrió bien, pero en la vía del contactor que no estaba trabajando.
 - **Corregir en el mando una falla de la potencia** → el plano deja de servir y la próxima intervención sale mal.
 - **Probar el sentido de giro con el portón cerca de un tope** → no da tiempo de parar; prueba siempre desde la mitad del recorrido.
 

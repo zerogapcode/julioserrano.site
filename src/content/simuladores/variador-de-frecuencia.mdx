@@ -288,9 +288,9 @@ estado: generado
 
 ## Cómo usar
 
-El simulador arranca en reposo: red de 480 V, -Q1 y -K2 cerrados, variador -T1 listo y motor -M1 parado. Los parámetros son los de fábrica: mando y referencia por el teclado, rampas de 10 s y P02 con la corriente del variador (14 A), no la de la placa (12,5 A).
+El simulador arranca en reposo: red de 480 V, -Q1 y -K2 cerrados, variador -T1 listo y motor -M1 parado. Los parámetros son los de fábrica del modelo, con un motor de 10 HP (7,5 kW, 12,5 A) distinto del de 1 HP de la práctica P16: mando y referencia por el teclado, rampas de 10 s y P02 con la corriente del variador (14 A), no la de la placa (12,5 A).
 
-En el monitor del teclado, ▲ y ▼ recorren las variables: frecuencia, referencia, corriente, bus de CC, tensión de salida, velocidad, térmico del motor y entradas. **MENÚ** abre los parámetros P01 a P11; **OK** edita y guarda. **I** arranca, **O** para y rearma las fallas, y **⇄** invierte el giro. Con P09 = 1 el mando pasa a los bornes: los selectores -S1 (adelante, DI1) y -S2 (atrás, DI2) y el pulsador -S3 (rearme, DI3). Con P10 = 1, la frecuencia la fija el potenciómetro -R1 en la entrada AI1 de 0-10 V.
+En el monitor del teclado, ▲ y ▼ recorren las variables: frecuencia, referencia, corriente, bus de CC, tensión de salida, velocidad, térmico del motor y entradas. **MENÚ** abre los parámetros P01 a P11 (numeración propia del simulador: en un variador real los códigos y los valores de fábrica los define cada fabricante); **OK** edita y guarda. **I** arranca, **O** para y rearma las fallas, y **⇄** invierte el giro. Con P09 = 1 el mando pasa a los bornes: los selectores -S1 (adelante, DI1) y -S2 (atrás, DI2) y el pulsador -S3 (rearme, DI3). Con P10 = 1, la frecuencia la fija el potenciómetro -R1 en la entrada AI1 de 0-10 V.
 
 Con **Potencia** y **Red y carga** cambias la carga, provocas huecos y pérdidas de fase, abres -Q1 o -K2 y conectas la resistencia de frenado -R2. El esquema de potencia muestra si la energía va al motor o regresa al bus de CC.
 

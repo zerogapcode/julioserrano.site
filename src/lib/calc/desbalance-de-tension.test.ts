@@ -165,6 +165,13 @@ describe('desbalance de un trío (definición de NEMA MG 1)', () => {
 });
 
 describe('calcularDesbalance', () => {
+  it('P02: 196, 200 y 204 V, 1 HP → 2,0 %, 0,95 HP (no se redondea a «1 HP»)', () => {
+    const r = ok(calcularDesbalance(V(196, 200, 204, { P: 1, unidadP: 'HP' }), curva));
+    expect(r.tension?.reduccion.factor).toBe(0.95);
+    expect(r.cifras.find((c) => c.titulo === 'Potencia admisible')).toMatchObject({ valor: '0,95\u00A0HP' });
+    expect(r.dictamen.texto).toContain('0,95\u00A0HP de sus 1\u00A0HP');
+  });
+
   it('ACEPTACIÓN (ejemplo de la página): 194, 204 y 202 V, 10 HP → 3,0 %, factor de la fila 3 %, 8,8 HP', () => {
     const r = ok(calcularDesbalance(V(194, 204, 202, { P: 10, unidadP: 'HP' }), curva));
     expect(r.tension?.promedio).toBe(200);

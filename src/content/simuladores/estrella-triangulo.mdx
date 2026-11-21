@@ -9,7 +9,7 @@ motor: personalizado
 componente: estrella-triangulo
 modos: [libre, guiado, diagnostico]
 # Mando del simulador (el mismo DSL de los esquemas). La potencia la dibuja el componente con -F2 en
-# los devanados (-K3 se deriva aguas arriba de -F2) para que el ajuste correcto sea In/√3.
+# los devanados (-K3 se deriva a la salida de -K1, antes de -F2, igual que la plantilla compartida) para que el ajuste correcto sea In/√3.
 circuito: |
   titulo: Arranque estrella-triángulo
   alimentacion: 120 V CA, F3

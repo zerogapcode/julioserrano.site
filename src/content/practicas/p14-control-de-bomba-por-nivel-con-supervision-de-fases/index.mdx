@@ -57,9 +57,7 @@ Medición segura (M2-L01), arranque con retención (M5-L04, P10), relés de supe
 
 </Tabla>
 
-Equipos: multímetro CAT III, detector de tensión, secuencímetro, pinza, cronómetro, candado y etiqueta; herramientas aisladas; cisterna y tanque de 200 L.
-
-Equipos: multímetro CAT III, secuencímetro, pinza amperimétrica, cronómetro, candado y etiqueta. Herramientas: destornilladores aislados, pelacables y crimpadora.
+Equipos: multímetro CAT III, detector de tensión, secuencímetro, pinza amperimétrica, cronómetro, candado y etiqueta. Herramientas: destornilladores aislados, pelacables y crimpadora; cisterna y tanque de 200 L.
 
 El motor de 1 HP a 208 V tiene una corriente a plena carga de <ValorTabla tabla="cen-430-250" fila="1" columna="v208" /> A en la tabla del CEN; con ella se calculan los conductores (125 %: 1,25 × 4,6 = 5,75 A). Un conductor de 14 AWG (2,08 mm²) admite <ValorTabla tabla="cen-310-16" fila="14 AWG" columna="cu75" /> A a 75 °C.
 
@@ -73,7 +71,7 @@ La placa de 3,8 A es un ejemplo: usa la de tu motor. El dial de -F2 va en la cor
 El tope del relé de sobrecarga es 125 % de la corriente de placa en los motores con factor de servicio de 1,15 o más, y 115 % en los demás <Norma ref="CEN, Sección 430.32(A)(1)" />.
 </Revision>
 
-**Variante de mando a 24 V (recomendada para iniciarse):** un transformador -T1 de 208 V a 24 V CA, con fusible en el primario, alimenta el mando; -K1, las lámparas y -K5 se eligen para 24 V. La potencia sigue a 208 V, así que el bloqueo y la verificación de ausencia de tensión no cambian.
+**Variante de mando a 24 V (recomendada para iniciarse):** un transformador -T1 de 208 V a 24 V CA, con fusible en el primario, alimenta el mando; -K1, las lámparas y -K5 se eligen para 24 V. La potencia sigue a 208 V, así que el bloqueo y la verificación de ausencia de tensión no cambian. -T1 se alimenta por su propio interruptor -Q2 (2 polos, con candado), tomado antes de -Q1, como en P10 y P19; ambos se abren y se bloquean.
 
 <Revision id="p14-r03" tipo="fabricante" severidad="media" ref="Hoja técnica del relé de nivel y del relé de supervisión" confianza="media" estado="pendiente" motivo="No todos los relés de nivel admiten alimentación de 24 V; la designación de bornes de -F4 y -K5 varía según el modelo.">
 Comprueba en las hojas técnicas la alimentación de -K5, la tensión de los electrodos y los bornes de -F4.

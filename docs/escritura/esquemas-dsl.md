@@ -239,7 +239,7 @@ Añade una segunda figura con el circuito de potencia (L1, L2, L3) de la plantil
 |---|---|---|
 | `directo` | interruptor, contactor, térmico, motor | -Q1 → -K1 → -F2 → -M1 (U1, V1, W1) |
 | `inversion` | interruptor, contactor adelante, contactor atrás, térmico, motor | -K1 conecta L1-L2-L3 a U1-V1-W1; -K2 intercambia L1 y L3 |
-| `estrella-triangulo` | interruptor, contactor de línea, de estrella, de triángulo, térmico, motor | -K1 línea → -F2 → U1-V1-W1; -K2 une U2-V2-W2; -K3 conecta U1-W2, V1-U2, W1-V2 |
+| `estrella-triangulo` | interruptor, contactor de línea, de estrella, de triángulo, térmico, motor | -K1 línea → -F2 → U1-V1-W1; -K2 une U2-V2-W2; -K3 (derivado de la salida de -K1, antes de -F2) conecta T1-W2, T2-U2, T3-V2 (U1-W2, V1-U2, W1-V2) |
 
 - Los contactores se asignan en el orden en que los escribes (en estrella–triángulo: línea,
   estrella, triángulo). Deben estar declarados y su bobina tiene que estar en alguna vía.

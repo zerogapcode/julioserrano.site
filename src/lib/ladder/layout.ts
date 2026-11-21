@@ -949,16 +949,23 @@ export function disponerPotencia(p: Programa): Plano | null {
     y += 16;
     ops.push(tripolar('contactor-3p', k1, 0, y, p));
     y += 50;
-    const nLinea = termico ? nU : nT;
+    // -K3 se deriva a la salida de -K1 (T1-T2-T3), ANTES de -F2: cada polo de -F2 lleva solo la corriente
+    // de un devanado (ajuste In/√3), igual que en SIM-04, M5-L06 y P13.
+    const nLinea = nT;
+    const nMot = termico ? nU : nT;
+    const yTap = [y + 30, y + 20, y + 10]; // L1 más abajo: las derivaciones no se cruzan entre sí
     if (termico) {
-      ops.push(...tresCables(xs, y, y + 16, nT));
-      y += 16;
+      ops.push(...tresCables(xs, y, y + 46, nT));
+      y += 46;
       ops.push(tripolar('rele-termico-3p', termico, 0, y, p));
       y += 50;
+      ops.push(...tresCables(xs, y, y + 16, nU));
+      y += 16;
+    } else {
+      ops.push(...tresCables(xs, y, y + 46, nT));
+      y += 46;
     }
-    const yTap = [y + 30, y + 20, y + 10];
-    const yM = y + 46;
-    ops.push(...tresCables(xs, y, yM, nLinea));
+    const yM = y;
     ops.push(...motorEn(yM, true));
     const yB = [yM + 100, yM + 110, yM + 120]; // barras U2, V2, W2
     const xK3 = aLaDerecha(ops, (x) => [tripolar('contactor-3p', k3, x, yM, p)], 2 * P + 70);
@@ -967,7 +974,7 @@ export function disponerPotencia(p: Programa): Plano | null {
     const xK2 = aLaDerecha(ops, (x) => [tripolar('contactor-3p', k2, x, yM, p)], xK3 + 2 * P + 60);
     const x2 = [xK2, xK2 + P, xK2 + 2 * P];
     ops.push(tripolar('contactor-3p', k2, xK2, yM, p));
-    // Derivaciones de U1, V1, W1 a la parte superior de K3 (triángulo).
+    // Derivaciones de la salida de K1 (T1, T2, T3) a la parte superior de K3 (triángulo).
     FASES.forEach((_, k) => {
       const yt = yTap[k] ?? y;
       const n = nLinea[k] ?? '';

@@ -2,10 +2,10 @@
  * SIM-04 · Circuito de potencia del arranque estrella–triángulo con el relé térmico -F2 EN LOS
  * DEVANADOS (se ajusta a In/√3 ≈ 0,58·In).
  *
- * Diferencia con la plantilla compartida `potencia: estrella-triangulo` de src/lib/ladder/layout.ts:
- * allí -K3 se deriva de U1-V1-W1, aguas abajo de -F2, y entonces -F2 lleva la corriente de LÍNEA en
- * triángulo. Aquí -K3 se deriva de la salida de -K1 (T1-T2-T3), aguas arriba de -F2: cada polo de
- * -F2 lleva solo la corriente de un devanado, que es lo que enseña el simulador (ajuste 0,58·In).
+ * Misma disposición que la plantilla compartida `potencia: estrella-triangulo` de
+ * src/lib/ladder/layout.ts: -K3 se deriva de la salida de -K1 (T1-T2-T3), aguas arriba de -F2, así que
+ * cada polo de -F2 lleva solo la corriente de un devanado (ajuste 0,58·In). Este plano propio solo
+ * difiere en la geometría (separación de bloques).
  *
  *   L1 L2 L3 → -Q1 → -K1 → T1 T2 T3 ─┬─ -F2 → U1 V1 W1 → -M1 → U2 V2 W2 ─┬─ -K2 (punto de estrella)
  *                                    └─ -K3: T1→W2, T2→U2, T3→V2 ───────┘

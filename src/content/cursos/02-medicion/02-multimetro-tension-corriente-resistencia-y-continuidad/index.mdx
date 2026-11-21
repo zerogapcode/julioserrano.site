@@ -110,8 +110,8 @@ potencia: directo Q1 K1 F2 M1
 <Pasos>
 1. Con -S2 pulsado, mide la tensión entre A1 y A2 (con tensión: personal calificado, con EPP). Si no llegan 120 V, la falla está en la vía o en el retorno a N: síguela con el voltímetro respecto a N, como en M1-L04.
 2. <Revision id="m2-l02-r07" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Remite al procedimiento de trabajo sin tensión; el procedimiento completo, con sus marcas de severidad alta, está en M2-L01, M6-L03 y M6-L04.">Si llegan y -K1 no cierra, sospecha de la bobina o de su mecánica. Abre el interruptor que alimenta el tablero (-Q1 en el simulador), bloquéalo, etiquétalo y verifica la ausencia de tensión con la prueba vivo-muerto-vivo.</Revision>
-3. Suelta el conductor de A2 para aislar la bobina.
-4. Con el selector en Ω, mide entre A1 y A2.
+3. En el banco real, suelta el conductor de A2 para aislar la bobina; en el simulador no se puede, porque el óhmetro mide en circuito y lee también los caminos en paralelo.
+4. Con el selector en Ω, mide entre A1 y A2 (en el simulador, con la bobina en su sitio).
 5. <Revision id="m2-l02-r08" tipo="fabricante" severidad="media" ref="Datos de la bobina del fabricante" confianza="media" estado="pendiente" motivo="La resistencia de una bobina depende del modelo y de su tensión; el criterio de espiras en corto es orientativo.">Compara: OL es bobina abierta; un valor muy por debajo del de una bobina igual sana o del dato del fabricante indica espiras en corto. Si es normal, revisa la armadura y la tensión de placa de la bobina.</Revision>
 </Pasos>
 
@@ -204,7 +204,7 @@ Antes de comprar, busca la marca de certificación de un laboratorio independien
 
 <Herramienta tipo="simulador" id="diagnostico" reto="r3">En nivel avanzado, cuando el voltímetro marque una lectura intermedia, ni 0 V ni 120 V, repítela con LoZ. Resultado esperado: la lectura, de unos 48 V en el modelo, cae a 0 V; ese tramo está flotando porque un conductor está cortado o suelto.</Herramienta>
 
-<Herramienta tipo="simulador" id="diagnostico" reto="r2">En nivel intermedio, confirma una bobina abierta sin perder puntos: abre -Q1, coloca el candado, verifica la ausencia de tensión y mide entre A1 y A2. Resultado esperado: una bobina sana marca unos 80 Ω en el modelo y una abierta, OL.</Herramienta>
+<Herramienta tipo="simulador" id="diagnostico" reto="r2">En nivel intermedio, confirma una bobina abierta sin perder puntos: abre -Q1, coloca el candado, verifica la ausencia de tensión y mide entre A1 y A2. Resultado esperado: la bobina abierta (D06) marca OL; los unos 80 Ω de una bobina sana del modelo no salen en D06: los ves al medir la bobina en las demás fallas y en el texto de la lección.</Herramienta>
 
 En el taller, con instructor, mides tensión y continuidad en un circuito ramal en la práctica P01.
 

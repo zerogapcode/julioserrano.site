@@ -145,7 +145,7 @@ describe('componentes sueltos', () => {
   it('ValorTabla: coma decimal, marca visible si no está verificada, error si falta', async () => {
     const h = await render('ValorTabla', { tabla: 'cen-310-15-b-2-a', fila: '4-6', columna: 'porcentaje' });
     // Texto visible «sin verificar» en un botón que abre un popover con la fuente (nada depende del hover).
-    expect(h).toMatch(/^<span class="mx-valor-tabla"[^>]*>80 <button type="button" class="mx-chip mx-vt-pend" popovertarget="(vt-[\w-]+)" data-pagefind-ignore>sin verificar<\/button><span class="mx-tt-pop" id="\1" popover/);
+    expect(h).toMatch(/^<span class="mx-valor-tabla"[^>]*>80<button type="button" class="mx-chip mx-vt-pend" popovertarget="(vt-[\w-]+)" data-pagefind-ignore>sin verificar<\/button><span class="mx-tt-pop" id="\1" popover/);
     expect(h).toContain('Valor pendiente de verificación.');
     expect(h).toContain('Factores de ajuste para más de tres conductores portadores de corriente — Porcentaje de los valores de las Tablas 310.16 a 310.19 (%), fila «4–6»');
     expect(h).toContain('popovertargetaction="hide">Cerrar</button>');
@@ -178,7 +178,7 @@ describe('componentes sueltos', () => {
     expect(linea).toContain('Referencia: CEN, Sección 430.32');
     // Botón visible que abre (toque/teclado) un popover con tipo y referencia; nada en title.
     expect(linea).toMatch(
-      /data-revision-ref="CEN, Sección 430.32">frase <button type="button" class="mx-chip mx-rev-chip" popovertarget="rev-m1-l02-r01" data-pagefind-ignore>En revisión técnica<\/button><span class="mx-tt-pop" id="rev-m1-l02-r01" popover/,
+      /data-revision-ref="CEN, Sección 430.32">frase<button type="button" class="mx-chip mx-rev-chip" popovertarget="rev-m1-l02-r01" data-pagefind-ignore>En revisión técnica<\/button><span class="mx-tt-pop" id="rev-m1-l02-r01" popover/,
     );
     expect(linea).toContain('Tipo: Norma. Referencia: CEN, Sección 430.32.');
     expect(linea).not.toContain(' title=');

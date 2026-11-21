@@ -263,6 +263,8 @@ export class SimBomba {
   private tAgua0 = 0;
   private tOtras: number | null = null;
   private etapaPrev = 'parado';
+  /** -K5 estuvo sin alimentación mientras -S5 estaba en Automático (su rearranque posterior es automático). */
+  private k5SinAlimentacion = false;
   private avisoTension = false;
   /** Eventos (los más recientes al final) y total emitido desde el inicio. */
   eventos: SimEvent[] = [];
@@ -301,6 +303,7 @@ export class SimBomba {
     this.plan = [];
     this.tOtras = null;
     this.etapaPrev = 'parado';
+    this.k5SinAlimentacion = false;
     this.avisoTension = false;
     this.eventos = [];
     this.totalEventos = 0;
@@ -418,8 +421,9 @@ export class SimBomba {
     const e1 = !this.cortados.has('E1') && this.p.cisterna >= ELECTRODO_ALTO - EPS;
     const e2 = !this.cortados.has('E2') && this.p.cisterna >= ELECTRODO_BAJO - EPS;
     const k5 = alimentado && (e1 || (this.p.k5 && e2));
+    if (!alimentado && this.inp.latched.has('S5')) this.k5SinAlimentacion = true;
     if (k5 !== this.p.k5) {
-      if (k5) this.evento('aviso', '-K5: el agua toca el electrodo alto E1: cierra 13-14 y abre 11-12 (cisterna con agua)', 'K5');
+      if (k5) this.evento('aviso', '-K5: el agua toca el electrodo alto E1: cierra 13-14 y abre 21-22 (cisterna con agua)', 'K5');
       else if (!alimentado) this.evento('aviso', '-K5 sin alimentación: pierde la memoria y abre 13-14', 'K5');
       else this.evento('aviso', '-K5: el nivel bajó del electrodo E2: abre 13-14 y para la bomba (protección contra marcha en seco)', 'K5');
       this.p.k5 = k5;
@@ -471,8 +475,15 @@ export class SimBomba {
       this.p.arranques++;
       this.p.tArranques.push(this.s.t);
       if (this.p.tArranques.length > 200) this.p.tArranques.shift();
+      // -K5 se alimenta por el 11-14 de -F4: cuando vuelve la alimentación, -K5 cierra después del retardo y es
+      // él quien arranca la bomba; el motor genérico no lo ve como rearranque, así que se avisa aquí.
+      const yaAvisado = this.eventos.some((e) => e.t === this.s.t && /Arranque automático/.test(e.texto));
+      if (this.k5SinAlimentacion && !yaAvisado) {
+        this.evento('aviso', 'Arranque automático de -M1 sin orden del operador (mando de 2 hilos): por eso, antes de tocar la bomba, se abre -Q1 y se bloquea', 'M1');
+      }
     }
     this.etapaPrev = et;
+    if (EN_MARCHA.has(et) && this.k5SinAlimentacion) this.k5SinAlimentacion = false;
   }
 
   /* ---------------------------------------------------------------- tiempo */
@@ -640,7 +651,10 @@ export class SimBomba {
   /** Selector -S5: Automático (true) o 0. */
   selector(on: boolean): void {
     if (this.inp.latched.has('S5') === on) return;
-    if (on) this.inp.latched.add('S5');
+    if (on) {
+      this.inp.latched.add('S5');
+      this.k5SinAlimentacion = false;
+    }
     else this.inp.latched.delete('S5');
     this.evento('aviso', on ? '-S5 girado a Automático: el mando queda en manos de -K5 y -B2' : '-S5 girado a 0', 'S5');
     this.asentar();

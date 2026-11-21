@@ -1,7 +1,9 @@
 /**
  * Plantilla «estrella-triangulo» (orden: `Q1 K1 K2 K3 F2 M1` = línea, estrella, triángulo), según
  * el circuito canónico de SIM-04: -K1 lleva L1-L2-L3 a U1-V1-W1; -K2 une U2-V2-W2 (estrella);
- * -K3 cierra el triángulo aguas abajo de -K1 (U1–W2, V1–U2, W1–V2). Se analiza polo por polo:
+ * -K3 cierra el triángulo derivado de la salida de -K1, ANTES de -F2 (U1–W2, V1–U2, W1–V2), como en
+ * SIM-04, M5-L06 y P13: -F2 lleva solo la corriente de un devanado (ajuste In/√3). Aquí -F2 es
+ * transparente (no se modela como nodo), así que el análisis eléctrico no depende de ese punto. Se analiza polo por polo:
  *  - línea + estrella  → ESTRELLA (≈ 1/3 de corriente y de par);
  *  - solo línea        → CONMUTACIÓN (devanados abiertos: el eje sigue por inercia);
  *  - línea + triángulo → TRIÁNGULO (con un polo de -K3 abierto: triángulo abierto, desequilibrio);

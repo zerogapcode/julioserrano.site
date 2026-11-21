@@ -124,8 +124,8 @@
   text-align: left;
   vertical-align: top;
 }
-.prose th[align="right"], .prose td[align="right"] { text-align: right; }
-.prose th[align="center"], .prose td[align="center"] { text-align: center; }
+.prose th.al-d, .prose td.al-d, .prose th[align="right"], .prose td[align="right"] { text-align: right; }
+.prose th.al-c, .prose td.al-c, .prose th[align="center"], .prose td[align="center"] { text-align: center; }
 .prose thead th {
   background: var(--card);
   font-family: var(--display);
@@ -673,6 +673,8 @@ respuesta-numerica[data-estado="correcto"] .mx-rn-input { border-color: var(--ok
 }
 .mx-valor-tabla { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mx-vt-pend { margin-left: .25em; }
+/* Valores largos (texto): pueden partirse en líneas; los numéricos cortos no. */
+.mx-valor-tabla.mx-vt-largo { white-space: normal; }
 
 /* =================================================================== 13. Tabla y figura */
 
@@ -691,7 +693,7 @@ respuesta-numerica[data-estado="correcto"] .mx-rn-input { border-color: var(--ok
 .mx-tabla-desplazable th,
 .mx-tabla-desplazable td { white-space: normal; min-width: 6em; overflow-wrap: break-word; hyphens: auto; }
 .mx-tabla-desplazable td:first-child { min-width: 7em; }
-.mx-tabla-desplazable :is(th, td):is([align="right"], .num) { white-space: nowrap; min-width: 0; hyphens: manual; }
+.mx-tabla-desplazable :is(th, td):is([align="right"], .al-d, .num) { white-space: nowrap; min-width: 0; hyphens: manual; }
 .mx-tabla-fuente { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
 
 .mx-figura-lienzo { background: var(--panel); border: 1px solid var(--line); padding: 12px; color: var(--fg); }

@@ -7,8 +7,9 @@
  *  - «tanque»: flotador -B2 del tanque elevado (11-12 abre con el tanque lleno);
  *  - «hidroneumatico»: presostato -B2 del tanque hidroneumático (11-12 abre con la presión alta).
  *
- * -K5 (relé de nivel por electrodos) se alimenta en la vía 1, directo después de -F3: así una falla
- * de red que haga caer -F4 no le borra la memoria (solo un corte total o -F3 fundido).
+ * -K5 (relé de nivel por electrodos) se alimenta por el 11-14 de -F4 (conductor 1), igual que en M5-L07 y P14:
+ * si -F4 abre (falta de fase, tensión fuera de banda o retardo de reconexión), -K5 pierde su memoria de
+ * histéresis. -H4 va por el NC 21-22 de -K5, tomado del mismo conductor 1.
  */
 
 export type Instalacion = 'tanque' | 'hidroneumatico';
@@ -28,12 +29,12 @@ H2 = lampara ambar "Falla"
 H3 = lampara ambar "Falla de red"
 H4 = lampara ambar "Cisterna sin agua"
 retardo: F4 5s
-via: K5
-via: F4[11-14] {1} F2[95-96] {2} S5[13-14] {3} K5[13-14] {4} B2[11-12] {5} K1
+via: F4[11-14] {1} K5
+via: {1} F2[95-96] {2} S5[13-14] {3} K5[13-14] {4} B2[11-12] {5} K1
+via: {1} K5[21-22] H4
 via: K1[43-44] H1
 via: F2[97-98] H2
 via: F4[11-12] H3
-via: K5[11-12] H4
 potencia: directo Q1 K1 F2 M1
 `;
 

@@ -245,6 +245,8 @@ export function cifras(x: number, n = 4): string {
 
 /** Lectura o resultado a 0,1 como máximo, sin ceros sobrantes («460», «460,7»). */
 const corto = (x: number): string => formatearNumero(redondear(x, 1));
+/** Potencias: 3 cifras significativas, para no redondear 0,95 HP a «1 HP». */
+const cifras3 = (x: number): string => cifras(x, 3);
 const conUnidad = (texto: string, unidad: string): string => `${texto}${NBSP}${unidad}`;
 const conSigno = (x: number, texto: string): string => `${x > EPS ? '+' : x < -EPS ? MENOS : ''}${texto}`;
 
@@ -499,8 +501,11 @@ export function potenciaAdmisible(P: number, unidad: UnidadPotencia, factor: num
   return { nominal: P, unidad, admisible, admisibleKW, admisibleHP };
 }
 
+/** Equivalente entre paréntesis: a 0,1, salvo por debajo de 1 (0,95 HP no es «1 HP»). */
+const secundaria = (x: number): string => (Math.abs(x) < 1 ? cifras3(x) : corto(x));
+
 const otraUnidad = (p: PotenciaAdmisible): string =>
-  p.unidad === 'HP' ? conUnidad(corto(p.admisibleKW), 'kW') : conUnidad(corto(p.admisibleHP), 'HP');
+  p.unidad === 'HP' ? conUnidad(secundaria(p.admisibleKW), 'kW') : conUnidad(secundaria(p.admisibleHP), 'HP');
 
 /** Calcula todo a partir de los campos del formulario y la curva de reducción. */
 export function calcularDesbalance(e: Entrada, curva: CurvaReduccion): Resultado | Fallo {
@@ -579,13 +584,13 @@ export function calcularDesbalance(e: Entrada, curva: CurvaReduccion): Resultado
         potencia = potenciaAdmisible(e.P, unidad, red.factor);
         cifrasOut.push({
           titulo: 'Potencia admisible',
-          valor: conUnidad(corto(potencia.admisible), unidad),
-          detalle: `De ${conUnidad(corto(e.P), unidad)} de placa (${otraUnidad(potencia)})`,
+          valor: conUnidad(cifras3(potencia.admisible), unidad),
+          detalle: `De ${conUnidad(cifras3(e.P), unidad)} de placa (${otraUnidad(potencia)})`,
           revision: red.revision,
         });
         pasos.push({
           titulo: 'Potencia admisible',
-          html: `<i>P</i><sub>adm</sub> = <i>f</i> · <i>P</i> = ${fmtFactor(red.factor)} · ${conUnidad(cifras(e.P), unidad)} = <strong>${conUnidad(corto(potencia.admisible), unidad)}</strong> (${otraUnidad(potencia)})`,
+          html: `<i>P</i><sub>adm</sub> = <i>f</i> · <i>P</i> = ${fmtFactor(red.factor)} · ${conUnidad(cifras(e.P), unidad)} = <strong>${conUnidad(cifras3(potencia.admisible), unidad)}</strong> (${otraUnidad(potencia)})`,
           nota: 'Es la potencia que el motor puede dar sin sobrecalentarse mientras dure el desbalance.',
           revision: red.revision,
         });
@@ -680,7 +685,7 @@ export function calcularDesbalance(e: Entrada, curva: CurvaReduccion): Resultado
     } else {
       const f = r.factor!;
       const cuanto = potencia
-        ? `${conUnidad(corto(potencia.admisible), potencia.unidad)} de sus ${conUnidad(corto(potencia.nominal), potencia.unidad)} de placa`
+        ? `${conUnidad(cifras3(potencia.admisible), potencia.unidad)} de sus ${conUnidad(cifras3(potencia.nominal), potencia.unidad)} de placa`
         : `el ${conUnidad(formatearNumero(redondear(f * 100, 0)), '%')} de su potencia de placa`;
       const enRevision = r.revision ? ' (en revisión técnica)' : '';
       if (f >= 1) {

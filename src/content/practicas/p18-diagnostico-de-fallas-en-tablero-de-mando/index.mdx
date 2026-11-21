@@ -44,7 +44,7 @@ Lecciones M1-L04, M2-L01, M2-L02, M5-L04 y M6-L03 a M6-L05, y la práctica P10 (
 
 <Herramienta tipo="simulador" id="diagnostico" reto="r1">Resuelve tres averías básicas, anotando antes de cada medición la lectura que esperas. Resultado esperado: llegas a la avería siguiendo la tensión, sin adivinar.</Herramienta>
 
-<Herramienta tipo="simulador" id="diagnostico" reto="r4">Resuelve las dos averías en que Paro no detiene el motor. Resultado esperado: con -S1 pulsado, la tensión en su borne 12 separa el pulsador trabado del cableado mal hecho.</Herramienta>
+<Herramienta tipo="simulador" id="diagnostico" reto="r4">Resuelve las dos averías en que Paro no detiene el motor. Resultado esperado: con -S1 pulsado, la tensión en su borne 12 separa el pulsador trabado del cableado mal hecho (en el simulador, con LoZ).</Herramienta>
 
 Las fallas D09 (contactor soldado) y D10 (falta de una fase) solo se practican aquí, en el simulador: no se inyectan en el taller. El simulador usa 120 V en el mando: en el tablero de 24 V cambia la escala, no los patrones.
 
@@ -62,7 +62,7 @@ Las fallas D09 (contactor soldado) y D10 (falta de una fase) solo se practican a
 
 </Tabla>
 
-Con -K1 retenido, la bobina consume unos 8 VA: 8 VA ÷ 24 V = 0,33 A. Con las lámparas (2 × 2 W = 0,17 A) el mando suma unos 0,5 A, lejos de los 4,2 A del transformador de 100 VA.
+Con -K1 retenido, la bobina consume unos 8 VA (0,33 A); con las lámparas el mando suma unos 0,5 A, lejos de los 4,2 A del transformador de 100 VA.
 
 <Revision id="p18-r02" tipo="fabricante" severidad="media" ref="Manual de -K1, -T1 y -F3" confianza="media" estado="pendiente" motivo="Consumo de la bobina, fusible del secundario y resistencia de la bobina dependen del fabricante.">
 La resistencia de la bobina y el fusible de -F3 son los del fabricante: antes de la práctica, con -Q1 y -Q2 bloqueados y -F3 retirado, mide y anota la resistencia de la bobina sana.
@@ -234,7 +234,7 @@ Una hoja por falla, con fecha, integrantes e instructor: síntoma recibido, hip�
 
 <Comprueba pregunta="Con -S2 pulsado hay 24 V en A1 y 24 V en A2. ¿Está dañada la bobina?">No. Entre A1 y A2 hay 0 V: el neutro no llega a A2. Es el retorno suelto (D07).</Comprueba>
 
-<Comprueba pregunta="Paro no detiene el motor. ¿Qué medición separa el pulsador trabado del cableado mal hecho?">Con -K1 retenido y -S1 pulsado, mide -S1 (12): 24 V, el contacto no abrió (D14, solo simulador); 0 V, el pulsador abrió y la retención puentea el paro (D11).</Comprueba>
+<Comprueba pregunta="Paro no detiene el motor. ¿Qué medición separa el pulsador trabado del cableado mal hecho?">Con -K1 retenido y -S1 pulsado, mide -S1 (12): 24 V, el contacto no abrió (D14, solo simulador); 0 V, el pulsador abrió y la retención puentea el paro (D11). En el tablero real de 24 V el D11 da 0 V sin LoZ; en el simulador, solo con LoZ.</Comprueba>
 
 <Comprueba pregunta="¿Por qué se bloquea el tablero antes del óhmetro?">El óhmetro inyecta su propia corriente y se daña con tensión; además, tocar bornes vivos es un riesgo.</Comprueba>
 
@@ -255,8 +255,6 @@ Una hoja por falla, con fecha, integrantes e instructor: síntoma recibido, hip�
 
 </Tabla>
 
-Un fallo en los criterios 1 y 2 repite la práctica.
-
 ## Variante sin taller
 
-En el simulador «Diagnóstico de fallas con multímetro» resuelve una falla por nivel, incluidas D09 y D10. Dibuja el esquema, numera los conductores y anota en la ficha F16 las mediciones (120 V del simulador equivalen a los 24 V del tablero). Completa la hoja de registro y resuelve los retos r1, r4 y r6.
+En el simulador «Diagnóstico de fallas con multímetro» resuelve una falla por nivel, incluidas D09 y D10. Dibuja el esquema, numera los conductores y anota en la ficha F16 las mediciones (120 V del simulador equivalen a los 24 V del tablero). Resuelve los retos r1, r4 y r6.

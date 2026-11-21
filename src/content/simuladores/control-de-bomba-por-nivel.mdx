@@ -251,9 +251,12 @@ escenarios:
         espera: { K1: false, H3: false, K5alimentado: false }
         texto: "El mando se alimenta entre L1 y N: sin L1 no enciende ni la lámpara de falla de red, y -K5 pierde su memoria."
       - accion: "restaurar L1"
-        espera: { F4: reconexion, K5: true }
+        espera: { F4: reconexion, K5: false, K1: false }
+        texto: "Vuelve L1, pero -K5 cuelga del 11-14 de -F4: sigue sin alimentación hasta que termina el retardo."
       - accion: "esperar 5,5 s"
-        espera: { K1: true }
+        espera: { K5: true, K1: true }
+        texto: "-F4 cierra su 11-14, -K5 se energiza (con agua en E1) y la bomba arranca sola."
+
   - id: hidroneumatico
     titulo: "Hidroneumático: el presostato arranca a 20 psi y para a 40 psi"
     pasos:
@@ -299,7 +302,7 @@ El simulador arranca en reposo: red sana, -Q1 cerrado, cisterna al 80 %, tanque 
 
 Con los controles de **Agua** decides si llega agua de la calle, cuánto consume el edificio y si el diferencial de -B2 es amplio o estrecho. Con los de **Red eléctrica** provocas cortes, un retorno inestable, tensión baja, muy baja o alta y la pérdida de una fase, y ajustas el retardo de reconexión de -F4. Los **puentes** muestran lo que pasa cuando alguien anula una protección.
 
-La vista **Potencial** colorea todo lo que tiene tensión respecto de N; la vista **Corriente**, solo el camino por donde circula. La línea de estado y el registro de eventos lo dicen también en texto, y la gráfica suma la corriente de la bomba y la del resto del edificio. Los tiempos y caudales son de un modelo didáctico: usa la velocidad rápida para no esperar, la cámara lenta para ver el orden de los contactos y **Pausa** para congelar todo.
+La vista **Potencial** colorea todo lo que tiene tensión respecto de N; la vista **Corriente**, solo el camino por donde circula. La línea de estado y el registro de eventos lo dicen también en texto, y la gráfica suma la corriente de la bomba y la del resto del edificio. El mando del simulador es de 120 V (L1-N), como en la práctica P14 con mando de red; si la armas a 24 V con -T1, la lógica es la misma y las mediciones dan 24 V en lugar de 120 V. Los tiempos y caudales son de un modelo didáctico: usa la velocidad rápida para no esperar, la cámara lenta para ver el orden de los contactos y **Pausa** para congelar todo.
 
 ## Modos de práctica
 
@@ -322,7 +325,7 @@ En muchas zonas el agua de la calle llega por días y la energía puede irse y v
 </EnVenezuela>
 
 <Revision id="sim-06-r02" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="La banda de ±10 % y los retardos de 1 a 20 s son valores didácticos; los rangos ajustables y el comportamiento del relé de nivel al energizarse dependen del modelo.">
-En el simulador, -F4 cae si la tensión se aparta más de ±10 % de la nominal y reconecta después del retardo elegido; -K5 pierde su memoria si se queda sin alimentación. En un relé real, la banda, el retardo y ese comportamiento se ajustan o se consultan según el fabricante.
+En el simulador, -F4 cae si la tensión se aparta más de ±10 % de la nominal y reconecta después del retardo elegido; -K5 se alimenta por el 11-14 de -F4 y pierde su memoria cuando -F4 abre (falta de fase, tensión fuera de banda o retardo de reconexión) o cuando se va el mando. En un relé real, la banda, el retardo y ese comportamiento se ajustan o se consultan según el fabricante.
 </Revision>
 
 ## Retos
@@ -330,7 +333,7 @@ En el simulador, -F4 cae si la tensión se aparta más de ±10 % de la nominal y
 Los seis retos de la columna lateral recorren la histéresis, la marcha en seco, el rearranque escalonado, la calidad de la tensión, la pérdida de fase y el hidroneumático. Antes de cada prueba escribe qué esperas y compruébalo con las lámparas, la línea de estado y el registro.
 
 <Seguridad nivel="advertencia" titulo="Esto es un modelo">
-El simulador ayuda a entender el circuito, pero no reemplaza la práctica supervisada. Una bomba automática puede arrancar sola en cualquier momento: nunca confíes en que está parada. Toda intervención o medición en el tablero la hace solo personal calificado, con equipo de protección y procedimiento.
+El simulador ayuda a entender el circuito, pero no reemplaza la práctica supervisada. Una bomba automática puede arrancar sola en cualquier momento: nunca confíes en que está parada. Toda intervención o medición en el tablero la hace solo personal calificado, con equipo de protección y procedimiento. Herramienta educativa; no reemplaza el diseño profesional ni la consulta del CEN.
 </Seguridad>
 
 ## Lecciones relacionadas
