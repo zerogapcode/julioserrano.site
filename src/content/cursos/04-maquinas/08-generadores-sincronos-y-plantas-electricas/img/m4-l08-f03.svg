@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" font-family="JetBrains Mono, monospace">
+<title>Tensión de la planta cuando arranca un motor: caída transitoria y recuperación</title>
+<desc>La tensión está en 100 %. Al arrancar el motor, en el segundo 1, cae de golpe hasta cerca de 73 %, una caída transitoria de unos 27 %, por encima de la línea de 70 % que marca el límite típico de 30 %. En uno o dos segundos el AVR y el gobernador la recuperan hasta 100 %.</desc>
+<path d="M60 30 V240 H446" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="52" y="244.0" font-size="12" text-anchor="end" fill="var(--muted)">40 %</text>
+<path d="M56 240.0 H60" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="52" y="158.3" font-size="12" text-anchor="end" fill="var(--muted)">70 %</text>
+<path d="M56 154.3 H60" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="52" y="72.6" font-size="12" text-anchor="end" fill="var(--muted)">100 %</text>
+<path d="M56 68.6 H60" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="60.0" y="258" font-size="12" text-anchor="middle" fill="var(--muted)">0</text>
+<text x="136.0" y="258" font-size="12" text-anchor="middle" fill="var(--muted)">1</text>
+<text x="212.0" y="258" font-size="12" text-anchor="middle" fill="var(--muted)">2</text>
+<text x="288.0" y="258" font-size="12" text-anchor="middle" fill="var(--muted)">3</text>
+<text x="364.0" y="258" font-size="12" text-anchor="middle" fill="var(--muted)">4</text>
+<text x="440.0" y="258" font-size="12" text-anchor="middle" fill="var(--muted)">5</text>
+<text x="440" y="276" font-size="12" text-anchor="end" fill="var(--muted)">tiempo (s)</text>
+<text x="10" y="22" font-size="12" fill="var(--muted)">tensión</text>
+<path d="M60 68.6 H440" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M60 154.3 H440" stroke="var(--fault)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="440" y="148.3" font-size="12" text-anchor="end" fill="var(--fault)">límite típico: 30 % de caída</text>
+<path d="M60.0 68.6 L136.0 68.6 L136.0 145.7 L139.8 137.2 L143.6 128.9 L147.4 120.9 L151.2 113.3 L155.0 106.3 L158.8 99.9 L162.6 94.0 L166.4 88.8 L170.2 84.1 L174.0 80.1 L177.8 76.6 L181.6 73.6 L185.4 71.1 L189.2 69.1 L193.0 67.4 L196.8 66.1 L200.6 65.1 L204.4 64.4 L208.2 63.9 L212.0 63.7 L215.8 63.5 L219.6 63.5 L223.4 63.7 L227.2 63.9 L231.0 64.1 L234.8 64.4 L238.6 64.8 L242.4 65.1 L246.2 65.5 L250.0 65.9 L253.8 66.2 L257.6 66.5 L261.4 66.8 L265.2 67.1 L269.0 67.4 L272.8 67.6 L276.6 67.8 L280.4 68.0 L284.2 68.2 L288.0 68.3 L291.8 68.4 L295.6 68.5 L299.4 68.6 L303.2 68.6 L307.0 68.7 L310.8 68.7 L314.6 68.8 L318.4 68.8 L322.2 68.8 L326.0 68.8 L329.8 68.8 L333.6 68.8 L337.4 68.8 L341.2 68.8 L345.0 68.7 L348.8 68.7 L352.6 68.7 L356.4 68.7 L360.2 68.7 L364.0 68.7 L367.8 68.7 L371.6 68.6 L375.4 68.6 L379.2 68.6 L383.0 68.6 L386.8 68.6 L390.6 68.6 L394.4 68.6 L398.2 68.6 L402.0 68.6 L405.8 68.6 L409.6 68.6 L413.4 68.6 L417.2 68.6 L421.0 68.6 L424.8 68.6 L428.6 68.6 L432.4 68.6 L436.2 68.6 L440.0 68.6 L443.8 68.6" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+<path d="M126.0 68.6 V145.7" stroke="var(--fg)" stroke-width="1.5"/>
+<path d="M0 0 l-7 -3.5 v7 z" transform="translate(126.0 145.7) rotate(90)" fill="var(--fg)"/>
+<text x="120.0" y="102.9" font-size="12" text-anchor="end" fill="var(--fg)">≈ 27 %</text>
+<text x="136.0" y="58.6" font-size="12" text-anchor="middle" fill="var(--fg)">arranca el motor</text>
+<text x="147.4" y="174.3" font-size="12" fill="var(--accent)">caída transitoria</text>
+<text x="234.8" y="111.4" font-size="12" fill="var(--fg)">recuperación:</text>
+<text x="234.8" y="126.4" font-size="12" fill="var(--muted)">AVR y gobernador</text>
+</svg>

@@ -1,0 +1,34 @@
+# Términos que usa M4-L09 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: cadena-fotovoltaica
+    termino: "cadena fotovoltaica"
+    ingles: "string"
+    categoria: maquinas
+    definicion: "Conjunto de módulos fotovoltaicos conectados en serie, cuyas tensiones se suman, que entra como una unidad al inversor."
+    sinonimos: ["cadenas fotovoltaicas", "string"]
+    relacionados: [modulo-fotovoltaico, sistema-fotovoltaico, inversor]
+    leccion: M4-L09
+  - slug: seguidor-del-punto-de-maxima-potencia
+    termino: "seguidor del punto de máxima potencia"
+    sigla: MPPT
+    ingles: "maximum power point tracker"
+    categoria: maquinas
+    definicion: "Circuito del inversor o del regulador de carga que ajusta la tensión de trabajo de la cadena fotovoltaica para extraer la mayor potencia posible con la luz disponible."
+    relacionados: [inversor, cadena-fotovoltaica, modulo-fotovoltaico]
+    leccion: M4-L09
+  - slug: sistema-de-gestion-de-baterias
+    termino: "sistema de gestión de baterías"
+    sigla: BMS
+    ingles: "battery management system"
+    categoria: maquinas
+    definicion: "Electrónica de un banco de litio que vigila tensión, corriente y temperatura de cada celda y corta la carga o la descarga cuando salen de rango."
+    relacionados: [profundidad-de-descarga, inversor-hibrido]
+    leccion: M4-L09
+  - slug: proteccion-antiisla
+    termino: "protección antiisla"
+    ingles: "anti-islanding protection"
+    categoria: maquinas
+    definicion: "Función de un inversor de conexión a red que lo desconecta cuando falta la red, para no energizar la línea de distribución."
+    relacionados: [inversor-de-conexion-a-red, energizacion-inversa]
+    leccion: M4-L09

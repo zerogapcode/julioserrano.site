@@ -1,0 +1,32 @@
+# Términos que usa M4-L03 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: entrehierro
+    termino: "entrehierro"
+    ingles: "air gap"
+    categoria: maquinas
+    definicion: "Espacio de aire, muy pequeño, entre el estator y el rotor de una máquina rotativa; por él pasa el flujo del campo giratorio."
+    relacionados: [estator, rotor-jaula-de-ardilla, motor-de-induccion]
+    leccion: M4-L03
+  - slug: motor-cerrado-con-ventilacion-exterior
+    termino: "motor cerrado con ventilación exterior"
+    sigla: TEFC
+    ingles: "totally enclosed fan-cooled motor"
+    categoria: maquinas
+    definicion: "Motor de carcasa cerrada con aletas, enfriado por un ventilador montado en su propio eje bajo una tapa con rejilla; es el tipo más común en planta."
+    relacionados: [motor-de-induccion, grado-de-proteccion-ip]
+    leccion: M4-L03
+  - slug: par-maximo
+    termino: "par máximo"
+    ingles: "breakdown torque"
+    categoria: maquinas
+    definicion: "Mayor par que entrega un motor de inducción en su curva par-velocidad; si la carga lo supera, el motor se frena y se cala."
+    relacionados: [curva-par-velocidad, par-motor, par-de-arranque]
+    leccion: M4-L03
+  - slug: frecuencia-del-rotor
+    termino: "frecuencia del rotor"
+    ingles: "rotor frequency"
+    categoria: maquinas
+    definicion: "Frecuencia de las corrientes inducidas en el rotor, igual al deslizamiento por la frecuencia de la red (f_r = s · f): 60 Hz al arrancar y pocos hercios en marcha."
+    relacionados: [deslizamiento, motor-de-induccion]
+    leccion: M4-L03

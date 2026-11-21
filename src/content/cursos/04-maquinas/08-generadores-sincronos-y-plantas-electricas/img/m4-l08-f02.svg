@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 380" role="img" font-family="JetBrains Mono, monospace">
+<title>Diagrama de bloques de una planta eléctrica: motor, gobernador, alternador, AVR, controlador e interruptor de salida</title>
+<desc>El combustible alimenta el motor diésel; el gobernador ajusta el combustible para mantener la velocidad y con ella la frecuencia. El eje mueve el alternador; el AVR mide la tensión de salida y ajusta la excitación. El controlador, alimentado por la batería, arranca y para el motor, vigila sus protecciones y mide tensión, corriente y frecuencia. La salida pasa por el interruptor -Q1 hacia la transferencia y la carga.</desc>
+<rect x="10" y="30" width="110" height="50" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="65.0" y="52.0" font-size="13" text-anchor="middle" fill="var(--fg)">Combustible</text>
+<text x="65.0" y="68.0" font-size="12" text-anchor="middle" fill="var(--muted)">gasoil</text>
+<rect x="160" y="30" width="120" height="50" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="220.0" y="52.0" font-size="13" text-anchor="middle" fill="var(--fg)">Motor</text>
+<text x="220.0" y="68.0" font-size="12" text-anchor="middle" fill="var(--muted)">diésel</text>
+<rect x="320" y="30" width="120" height="50" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="380.0" y="52.0" font-size="13" text-anchor="middle" fill="var(--accent)">Alternador</text>
+<text x="380.0" y="68.0" font-size="12" text-anchor="middle" fill="var(--muted)">síncrono</text>
+<path d="M120 55 H151" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(160 55) rotate(0)" fill="var(--fg)"/>
+<path d="M280 55 H311" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(320 55) rotate(0)" fill="var(--fg)"/>
+<text x="300" y="47" font-size="12" text-anchor="middle" fill="var(--muted)">eje</text>
+<rect x="160" y="120" width="120" height="50" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="220.0" y="142.0" font-size="13" text-anchor="middle" fill="var(--fg)">Gobernador</text>
+<text x="220.0" y="158.0" font-size="12" text-anchor="middle" fill="var(--muted)">velocidad → f</text>
+<rect x="320" y="120" width="120" height="50" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="380.0" y="142.0" font-size="13" text-anchor="middle" fill="var(--accent)">AVR</text>
+<text x="380.0" y="158.0" font-size="12" text-anchor="middle" fill="var(--muted)">tensión → V</text>
+<path d="M200 120 V89" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(200 80) rotate(270)" fill="var(--fg)"/>
+<text x="196" y="105" font-size="12" text-anchor="end" fill="var(--muted)">gas</text>
+<path d="M240 80 V111" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(240 120) rotate(90)" fill="var(--fg)"/>
+<text x="246" y="105" font-size="12" fill="var(--muted)">rpm</text>
+<path d="M360 120 V89" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(360 80) rotate(270)" fill="var(--accent)"/>
+<text x="356" y="105" font-size="12" text-anchor="end" fill="var(--muted)">campo</text>
+<path d="M400 80 V111" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(400 120) rotate(90)" fill="var(--accent)"/>
+<text x="406" y="105" font-size="12" fill="var(--muted)">V</text>
+<rect x="160" y="215" width="280" height="56" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="300.0" y="240.0" font-size="13" text-anchor="middle" fill="var(--fg)">Controlador</text>
+<text x="300.0" y="256.0" font-size="12" text-anchor="middle" fill="var(--muted)">arranque, paro, alarmas</text>
+<rect x="10" y="215" width="110" height="56" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="65.0" y="240.0" font-size="13" text-anchor="middle" fill="var(--fg)">Batería</text>
+<text x="65.0" y="256.0" font-size="12" text-anchor="middle" fill="var(--muted)">12 V o 24 V</text>
+<path d="M120 243 H151" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(160 243) rotate(0)" fill="var(--fg)"/>
+<path d="M170 215 V190 H140 V70 H160" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="178" y="206" font-size="12" fill="var(--muted)">aceite, T°</text>
+<path d="M420 215 V170" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="414" y="200" font-size="12" text-anchor="end" fill="var(--muted)">V, I, f</text>
+<path d="M440 45 H452 V330 H400" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(391 330) rotate(180)" fill="var(--fg)"/>
+<rect x="330" y="310" width="60" height="40" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="360.0" y="335.0" font-size="13" text-anchor="middle" fill="var(--fg)">-Q1</text>
+<path d="M330 330 H251" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(242 330) rotate(180)" fill="var(--fg)"/>
+<rect x="40" y="310" width="200" height="40" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="140.0" y="335.0" font-size="13" text-anchor="middle" fill="var(--fg)">Transferencia y carga</text>
+<text x="360" y="372" font-size="12" text-anchor="middle" fill="var(--muted)">protección y desconexión</text>
+</svg>

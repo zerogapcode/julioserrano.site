@@ -1,0 +1,27 @@
+# Términos que usa M4-L04 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: carcasa-del-motor
+    termino: "carcasa del motor"
+    ingles: "frame"
+    categoria: maquinas
+    definicion: "Tamaño normalizado del cuerpo del motor que fija sus medidas de montaje y la altura del eje: 254T en NEMA, 160M en IEC."
+    sinonimos: ["tamaño de carcasa", "armazón"]
+    relacionados: [placa-de-datos, motor-de-induccion]
+    leccion: M4-L04
+  - slug: envolvente-tefc
+    termino: "envolvente TEFC"
+    ingles: "totally enclosed fan-cooled"
+    categoria: maquinas
+    definicion: "Motor totalmente cerrado y enfriado por un ventilador propio montado en el eje; en IEC corresponde al método de refrigeración IC 411."
+    sinonimos: ["TEFC", "totalmente cerrado con ventilador"]
+    relacionados: [placa-de-datos, grado-de-proteccion-ip]
+    leccion: M4-L04
+  - slug: temperatura-ambiente-de-placa
+    termino: "temperatura ambiente de placa"
+    ingles: "rated ambient temperature"
+    categoria: maquinas
+    definicion: "Temperatura máxima del aire que rodea al motor para la que valen sus datos de placa, casi siempre 40 °C hasta 1000 m de altitud."
+    sinonimos: []
+    relacionados: [clase-de-aislamiento, placa-de-datos]
+    leccion: M4-L04

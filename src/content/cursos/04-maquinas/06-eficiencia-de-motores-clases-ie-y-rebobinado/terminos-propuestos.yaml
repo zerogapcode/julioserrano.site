@@ -1,0 +1,24 @@
+# Términos que usa M4-L06 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: costo-del-ciclo-de-vida
+    termino: "costo del ciclo de vida"
+    ingles: "life-cycle cost"
+    categoria: maquinas
+    definicion: "Suma de todo lo que cuesta un equipo en sus años de servicio: compra, instalación, mantenimiento y energía; en motores de muchas horas la energía es la mayor parte."
+    relacionados: [eficiencia, kilovatio-hora, rebobinado]
+    leccion: M4-L06
+  - slug: perdidas-adicionales-con-carga
+    termino: "pérdidas adicionales con carga"
+    ingles: "stray load losses"
+    categoria: maquinas
+    definicion: "Pérdidas de un motor que no son de cobre, hierro ni mecánicas, causadas por flujos de dispersión y armónicos del campo; crecen con la carga."
+    relacionados: [eficiencia, motor-de-induccion, perdidas-en-el-cobre]
+    leccion: M4-L06
+  - slug: motor-sobredimensionado
+    termino: "motor sobredimensionado"
+    ingles: "oversized motor"
+    categoria: maquinas
+    definicion: "Motor que trabaja muy por debajo de su potencia nominal, por lo general a menos del 40 % de carga, con menor eficiencia y peor factor de potencia."
+    relacionados: [eficiencia, factor-de-potencia, motor-de-induccion]
+    leccion: M4-L06

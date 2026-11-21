@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 350" role="img" font-family="JetBrains Mono, monospace">
+<title>Devanados de un motor NEMA de 9 puntas conectado en estrella</title>
+<desc>Cada fase tiene dos mitades de devanado. Las mitades interiores terminan en T7, T8 y T9 y sus otros extremos están unidos dentro del motor, en una estrella que no se puede abrir. Las mitades exteriores salen completas: T1-T4, T2-T5 y T3-T6.</desc>
+<line x1="230.0" y1="196.0" x2="230.0" y2="126.0" stroke="var(--fg-2)" stroke-width="2"/>
+<polygon points="237.0,178.0 237.0,144.0 223.0,144.0 223.0,178.0" fill="var(--line-2)" stroke="var(--fg-2)" stroke-width="2"/>
+<line x1="230.0" y1="92.0" x2="230.0" y2="36.0" stroke="var(--fg-2)" stroke-width="2"/>
+<polygon points="237.0,81.0 237.0,47.0 223.0,47.0 223.0,81.0" fill="var(--line-2)" stroke="var(--fg-2)" stroke-width="2"/>
+<circle cx="230.0" cy="126.0" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="246.0" y="130.0" font-size="13" text-anchor="start" fill="var(--fg)" font-weight="600">T7</text><circle cx="230.0" cy="92.0" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="214.0" y="96.0" font-size="13" text-anchor="end" fill="var(--fg)" font-weight="600">T4</text><circle cx="230.0" cy="36.0" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="230.0" y="21.0" font-size="13" text-anchor="middle" fill="var(--fg)" font-weight="600">T1</text><line x1="230.0" y1="196.0" x2="290.6" y2="231.0" stroke="var(--fg-2)" stroke-width="2"/>
+<polygon points="242.1,211.1 271.5,228.1 278.5,215.9 249.1,198.9" fill="var(--line-2)" stroke="var(--fg-2)" stroke-width="2"/>
+<line x1="320.1" y1="248.0" x2="368.6" y2="276.0" stroke="var(--fg-2)" stroke-width="2"/>
+<polygon points="326.1,259.6 355.5,276.6 362.5,264.4 333.1,247.4" fill="var(--line-2)" stroke="var(--fg-2)" stroke-width="2"/>
+<circle cx="290.6" cy="231.0" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="282.6" y="248.9" font-size="13" text-anchor="end" fill="var(--fg)" font-weight="600">T8</text><circle cx="320.1" cy="248.0" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="328.1" y="238.1" font-size="13" text-anchor="start" fill="var(--fg)" font-weight="600">T5</text><circle cx="368.6" cy="276.0" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="385.9" y="291.0" font-size="13" text-anchor="middle" fill="var(--fg)" font-weight="600">T2</text><line x1="230.0" y1="196.0" x2="169.4" y2="231.0" stroke="var(--fg-2)" stroke-width="2"/>
+<polygon points="210.9,198.9 181.5,215.9 188.5,228.1 217.9,211.1" fill="var(--line-2)" stroke="var(--fg-2)" stroke-width="2"/>
+<line x1="139.9" y1="248.0" x2="91.4" y2="276.0" stroke="var(--fg-2)" stroke-width="2"/>
+<polygon points="126.9,247.4 97.5,264.4 104.5,276.6 133.9,259.6" fill="var(--line-2)" stroke="var(--fg-2)" stroke-width="2"/>
+<circle cx="169.4" cy="231.0" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="161.4" y="221.1" font-size="13" text-anchor="end" fill="var(--fg)" font-weight="600">T9</text><circle cx="139.9" cy="248.0" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="147.9" y="265.9" font-size="13" text-anchor="start" fill="var(--fg)" font-weight="600">T6</text><circle cx="91.4" cy="276.0" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="74.1" y="291.0" font-size="13" text-anchor="middle" fill="var(--fg)" font-weight="600">T3</text><circle cx="230" cy="196" r="5" fill="var(--accent)"/>
+<line x1="230" y1="204" x2="230" y2="266" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="230.0" y="280.0" font-size="12" text-anchor="middle" fill="var(--accent)">unión interna</text><text x="230.0" y="340.0" font-size="12" text-anchor="middle" fill="var(--muted)">T7, T8 y T9 se unen dentro del motor</text></svg>

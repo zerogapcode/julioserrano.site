@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 368" role="img" font-family="JetBrains Mono, monospace">
+<title>Banco en delta abierto: dos transformadores monofásicos alimentan una carga trifásica de 240 V y cargas de 120/240 V</title>
+<desc>Arriba, la red de 13,8 kV con L1, L2 y L3. El transformador -T1 tiene el primario entre L1 y L2 y el -T2 entre L2 y L3; el lugar del tercer transformador está vacío. En el secundario, -T1 va entre X1 y X2 con su toma central al neutro N puesto a tierra, y -T2 va entre X2 y X3. Lecturas: 240 V entre cualquier par de fases X1, X2 y X3; 120 V de X1 o X2 al neutro; 208 V de X3 al neutro, la fase alta.</desc>
+<line x1="40" y1="34" x2="400" y2="34" stroke="var(--fg)" stroke-width="2"/>
+<text x="32" y="39" font-size="13" text-anchor="end" fill="var(--fg)">L1</text>
+<line x1="40" y1="52" x2="400" y2="52" stroke="var(--fg)" stroke-width="2"/>
+<text x="32" y="57" font-size="13" text-anchor="end" fill="var(--fg)">L2</text>
+<line x1="40" y1="70" x2="400" y2="70" stroke="var(--fg)" stroke-width="2"/>
+<text x="32" y="75" font-size="13" text-anchor="end" fill="var(--fg)">L3</text>
+<text x="400" y="24" font-size="13" text-anchor="end" fill="var(--fg)">13,8 kV</text>
+<line x1="110" y1="34" x2="110" y2="112" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="110" cy="34" r="3.5" fill="var(--fg)"/>
+<line x1="170" y1="52" x2="170" y2="112" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="170" cy="52" r="3.5" fill="var(--fg)"/>
+<line x1="110" y1="112" x2="116" y2="112" stroke="var(--fg)" stroke-width="2"/>
+<line x1="164" y1="112" x2="170" y2="112" stroke="var(--fg)" stroke-width="2"/>
+<path d="M-24 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0" transform="translate(140 112) rotate(0)" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="114" y1="122" x2="166" y2="122" stroke="var(--fg)" stroke-width="2"/>
+<line x1="114" y1="127" x2="166" y2="127" stroke="var(--fg)" stroke-width="2"/>
+<path d="M-24 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0" transform="translate(140 137) rotate(0)" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="110" y1="137" x2="116" y2="137" stroke="var(--fg)" stroke-width="2"/>
+<line x1="164" y1="137" x2="170" y2="137" stroke="var(--fg)" stroke-width="2"/>
+<text x="102" y="120" font-size="14" text-anchor="end" fill="var(--fg)" font-weight="500">-T1</text>
+<text x="102" y="138" font-size="12" text-anchor="end" fill="var(--fg-2)">toma central</text>
+<line x1="140" y1="143" x2="140" y2="150" stroke="var(--fg)" stroke-width="2"/>
+<line x1="270" y1="52" x2="270" y2="112" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="270" cy="52" r="3.5" fill="var(--fg)"/>
+<line x1="330" y1="70" x2="330" y2="112" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="330" cy="70" r="3.5" fill="var(--fg)"/>
+<line x1="270" y1="112" x2="276" y2="112" stroke="var(--fg)" stroke-width="2"/>
+<line x1="324" y1="112" x2="330" y2="112" stroke="var(--fg)" stroke-width="2"/>
+<path d="M-24 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0" transform="translate(300 112) rotate(0)" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="274" y1="122" x2="326" y2="122" stroke="var(--fg)" stroke-width="2"/>
+<line x1="274" y1="127" x2="326" y2="127" stroke="var(--fg)" stroke-width="2"/>
+<path d="M-24 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0" transform="translate(300 137) rotate(0)" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="270" y1="137" x2="276" y2="137" stroke="var(--fg)" stroke-width="2"/>
+<line x1="324" y1="137" x2="330" y2="137" stroke="var(--fg)" stroke-width="2"/>
+<text x="338" y="120" font-size="14" text-anchor="start" fill="var(--fg)" font-weight="500">-T2</text>
+<text x="338" y="138" font-size="12" text-anchor="start" fill="var(--fg-2)">sin toma</text>
+<line x1="60" y1="196" x2="400" y2="196" stroke="var(--fg)" stroke-width="2"/>
+<text x="406" y="201" font-size="13" text-anchor="start" fill="var(--fg)">X1</text>
+<line x1="60" y1="216" x2="400" y2="216" stroke="var(--fg)" stroke-width="2"/>
+<text x="406" y="221" font-size="13" text-anchor="start" fill="var(--fg)">N</text>
+<line x1="60" y1="236" x2="400" y2="236" stroke="var(--fg)" stroke-width="2"/>
+<text x="406" y="241" font-size="13" text-anchor="start" fill="var(--fg)">X2</text>
+<line x1="60" y1="256" x2="400" y2="256" stroke="var(--fg)" stroke-width="2"/>
+<text x="406" y="261" font-size="13" text-anchor="start" fill="var(--fg)">X3</text>
+<line x1="110" y1="137" x2="110" y2="196" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="110" cy="196" r="3.5" fill="var(--fg)"/>
+<line x1="140" y1="150" x2="140" y2="216" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="140" cy="216" r="3.5" fill="var(--fg)"/>
+<line x1="170" y1="137" x2="170" y2="236" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="170" cy="236" r="3.5" fill="var(--fg)"/>
+<line x1="270" y1="137" x2="270" y2="236" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="270" cy="236" r="3.5" fill="var(--fg)"/>
+<line x1="330" y1="137" x2="330" y2="256" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="330" cy="256" r="3.5" fill="var(--fg)"/>
+<line x1="80" y1="216" x2="80" y2="266" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="80" cy="216" r="3.5" fill="var(--fg)"/>
+<line x1="80" y1="266" x2="80" y2="280" stroke="var(--fg)" stroke-width="2"/><line x1="69" y1="280" x2="91" y2="280" stroke="var(--fg)" stroke-width="2"/><line x1="73" y1="285" x2="87" y2="285" stroke="var(--fg)" stroke-width="2"/><line x1="77" y1="290" x2="83" y2="290" stroke="var(--fg)" stroke-width="2"/>
+<rect x="196" y="100" width="50" height="50" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="221" y="172" font-size="12" text-anchor="middle" fill="var(--muted)">falta</text>
+<text x="20" y="316" font-size="13" text-anchor="start" fill="var(--fg)">X1–X2, X2–X3, X3–X1: 240 V (trifásico)</text>
+<text x="20" y="336" font-size="13" text-anchor="start" fill="var(--fg)">X1–N y X2–N: 120 V (alumbrado)</text>
+<text x="20" y="356" font-size="13" text-anchor="start" fill="var(--accent)">X3–N: 208 V, fase alta: nunca a 120 V</text>
+</svg>

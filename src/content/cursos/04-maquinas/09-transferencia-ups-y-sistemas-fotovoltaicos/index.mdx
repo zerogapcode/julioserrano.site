@@ -1,6 +1,200 @@
 ---
 codigo: M4-L09
-titulo: "Energía de respaldo: transferencia, UPS y sistemas fotovoltaicos con baterías"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Energía de respaldo: transferencia, UPS y fotovoltaica"
+descripcion: "Conecta una planta sin energizar la red, compara planta, UPS y sistema fotovoltaico con baterías y calcula el banco que necesita un corte."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Explicar por qué una fuente de respaldo solo se conecta a través de un interruptor de transferencia."
+  - "Distinguir la transferencia de 3 polos y la de 4 polos y su efecto en la puesta a tierra."
+  - "Comparar las UPS fuera de línea, interactiva y en línea según su tiempo de transferencia."
+  - "Identificar módulo, cadena e inversores de conexión a red, aislado e híbrido en un esquema unifilar."
+  - "Calcular los Ah de un banco de baterías con la energía del corte, la DoD y el rendimiento."
+terminosClave:
+  - { slug: energizacion-inversa, definicion: "Energía que vuelve a la red de distribución desde una planta o un inversor conectados sin transferencia." }
+  - { slug: interruptor-de-transferencia, definicion: "Equipo que conecta las cargas a la red o a la fuente de respaldo, nunca a las dos a la vez." }
+  - { slug: sistema-de-alimentacion-ininterrumpida, definicion: "Equipo con baterías e inversor que alimenta cargas críticas sin corte o con un corte de milisegundos." }
+  - { slug: sistema-fotovoltaico, definicion: "Conjunto de módulos, inversor, protecciones y, a veces, baterías que convierte la luz del sol en energía eléctrica." }
+  - { slug: inversor-hibrido, definicion: "Inversor que maneja a la vez módulos fotovoltaicos, baterías, red y, a veces, planta, y pasa de una fuente a otra." }
+  - { slug: profundidad-de-descarga, definicion: "Fracción de la capacidad de una batería que se usa en cada ciclo; limita los Ah aprovechables." }
+prerrequisitos: [M4-L01, M4-L08, M3-L09]
+repasoDe: [M4-L01, M4-L08]
+herramientas:
+  - { tipo: calculadora, id: respaldo-baterias-y-planta }
+practicas: [P09]
+fichas: []
+normas: ["CEN, Sección 700", "CEN, Sección 701", "CEN, Sección 702", "CEN, Sección 690", "CEN, Sección 480", "CEN, Sección 250.30", "IEC 62040-3"]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-20
 ---
+
+## ¿Por qué importa?
+
+<Revision id="m4-l09-r01" tipo="dato-local" severidad="baja" confianza="alta" estado="pendiente" motivo="Descripción general de los cortes y del uso de plantas e inversores en Venezuela; regionalismo «planta».">
+En un sector de Maracaibo se va la luz y un vecino conecta su planta eléctrica a un tomacorriente de la casa con un cable «macho-macho». Las lámparas encienden. A dos cuadras, una cuadrilla trabaja en la línea que cree sin tensión.
+</Revision>
+
+Esa planta pequeña, a través del transformador del poste, pone miles de voltios en la línea. En esta lección aprendes a conectar el respaldo de forma segura y a elegir entre planta, UPS y sistema fotovoltaico con baterías.
+
+## Antes de empezar
+
+<Comprueba pregunta="Un transformador de poste es de 13 800/240 V. Si le aplicas 240 V por el secundario, ¿qué tensión aparece en el primario?">Unos 13 800 V. El transformador funciona en los dos sentidos: la relación de transformación a = 13 800/240 = 57,5 se cumple igual si lo alimentas por el lado de baja (M4-L01).</Comprueba>
+
+<Comprueba pregunta="¿Por qué no se dimensiona una planta solo con la suma de las potencias en marcha?">Porque al arrancar un motor la planta tiene que dar varias veces su potencia en marcha durante unos segundos; si no, la tensión cae tanto que el motor no arranca o se disparan otras cargas (M4-L08).</Comprueba>
+
+## La energización inversa y la transferencia
+
+Una fuente de respaldo (planta, inversor o UPS grande) nunca se conecta en paralelo con la red de la distribuidora sin un equipo hecho para eso. Si lo haces, la energía sale por la acometida, pasa por el medidor y llega al transformador del poste. Eso es la energización inversa (en inglés, *backfeed*).
+
+El transformador eleva la tensión en la misma relación en que la reduce. Con 240 V en el secundario de un transformador de 13 800/240 V aparecen unos 13 800 V en la línea. El liniero que abrió el seccionador aguas arriba cree que la línea está muerta, y no lo está.
+
+Hay más daños. Cuando la red regresa, encuentra la planta conectada y fuera de fase: el choque de las dos fuentes puede destruir el alternador, quemar el cableado o hacer que la planta intente alimentar todo el sector y se dispare. Por eso se usa el interruptor de transferencia.
+
+<Figura src="./img/m4-l09-f01.svg" alt="Energización inversa: una planta de 240 V conectada sin transferencia alimenta el tablero, sale por el medidor y el transformador del poste la eleva a unos 13 800 V en la línea de distribución donde trabaja un liniero que cree la línea sin tensión." pie="Energización inversa: sin transferencia, el transformador del poste eleva los 240 V de la planta a unos 13 800 V en la línea." />
+
+<Seguridad nivel="peligro" titulo="Nunca conectes una planta a un tomacorriente">
+<Revision id="m4-l09-r02" tipo="seguridad" severidad="alta" confianza="alta" estado="pendiente" motivo="Prohibición de la conexión de una fuente de respaldo sin transferencia; riesgo de muerte para el personal de la distribuidora y para quien manipula el cable.">
+No alimentes una instalación desde una planta o un inversor por un tomacorriente, con un cable de dos enchufes macho ni con puentes en el tablero. Las patas del enchufe libre quedan con tensión al aire, y la energía vuelve a la red. Toda fuente de respaldo fija se conecta a través de un interruptor de transferencia instalado por personal calificado.
+</Revision>
+</Seguridad>
+
+<Comprueba pregunta="Abres el interruptor principal del tablero antes de conectar la planta con un cable. ¿Eso resuelve el problema?">No del todo. Evita la energización inversa mientras nadie lo cierre, pero no hay nada que impida cerrarlo con la planta conectada, y el cable sigue con patas vivas al aire. La transferencia lo impide por construcción.</Comprueba>
+
+## Transferencia manual, automática y el neutro
+
+El interruptor de transferencia tiene tres posiciones: «Red», «0» y «Planta». Su mecanismo impide que las dos fuentes queden conectadas a la vez. <Revision id="m4-l09-r03" tipo="normativa" severidad="media" ref="CEN, Sección 702.5" confianza="media" estado="pendiente" motivo="Requisito del equipo de transferencia tomado del NEC 2008 (702.5; 702.6 en el NEC 2005); confirmar numeración y texto en FONDONORMA 200:2009.">El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) pide que el equipo de transferencia de un sistema de reserva impida la interconexión accidental de la fuente normal y la alternativa <Norma ref="CEN, Sección 702.5" />.</Revision>
+
+En la transferencia manual, una persona arranca la planta, espera que estabilice y pasa la palanca. En la automática (ATS), un controlador vigila la red: si falta, da la orden de arranque y transfiere cuando la planta tiene tensión y frecuencia correctas; al volver la red, espera un tiempo, retransfiere y deja la planta enfriándose sin carga.
+
+<Revision id="m4-l09-r04" tipo="normativa" severidad="media" ref="CEN, Secciones 700, 701 y 702" confianza="media" estado="pendiente" motivo="Clasificación y tiempos (10 s y 60 s) tomados del NEC 2005/2008 (700.12 y 701.11); confirmar en el CEN 2009.">
+El CEN distingue tres tipos de respaldo. Los sistemas de emergencia (Sección 700), como la iluminación de evacuación, deben dar energía en no más de 10 s. Los de reserva legalmente requeridos (Sección 701), en no más de 60 s. Los de reserva opcionales (Sección 702) protegen procesos o comodidad, como la planta de un comercio.
+</Revision>
+
+En un sistema trifásico de 4 hilos, la transferencia de 3 polos conmuta las fases y deja el neutro unido de forma sólida. La de 4 polos conmuta también el neutro. La diferencia decide dónde va el puente entre neutro y tierra.
+
+<Revision id="m4-l09-r05" tipo="normativa" severidad="media" ref="CEN, Secciones 250.20(D) y 250.30" confianza="media" estado="pendiente" motivo="Criterio tomado de la Nota de 250.20(D) y de 250.30 del NEC 2005/2008; confirmar texto y numeración en el CEN 2009.">
+Con 3 polos, la planta no es un sistema derivado separadamente: su neutro no se une a tierra en la planta, porque ya está unido en el tablero de acometida. Con 4 polos sí lo es, y la planta lleva su propio puente de unión y su conexión a tierra <Norma ref="CEN, Sección 250.30" />. Unir el neutro en los dos sitios con 3 polos crea corrientes por los conductores de tierra.
+</Revision>
+
+<Figura src="./img/m4-l09-f02.svg" alt="Unifilar: la red llega por el medidor y el interruptor principal a la posición Red del interruptor de transferencia; la planta llega con su interruptor a la posición Planta; la salida común alimenta el tablero de cargas. Una nota indica que con 3 polos el neutro es sólido y se une a tierra solo en la acometida, y con 4 polos el neutro se conmuta y la planta lleva su propio puente." pie="Unifilar de una planta con interruptor de transferencia: las cargas ven una sola fuente a la vez." />
+
+<Comprueba pregunta="Una planta se instala con transferencia de 3 polos y el técnico deja puesto el puente neutro-tierra que trae de fábrica. ¿Qué problema crea?">El neutro queda unido a tierra en dos puntos (acometida y planta). Parte de la corriente del neutro vuelve por los conductores de puesta a tierra y las canalizaciones, y un diferencial puede disparar. Con 3 polos, ese puente se retira en la planta.</Comprueba>
+
+## UPS: fuera de línea, interactiva y en línea
+
+La UPS (sistema de alimentación ininterrumpida) guarda energía en baterías y la entrega con un inversor. Cubre los segundos o minutos que no cubre una planta: computadoras, servidores, equipos médicos, controladores y cámaras. La norma IEC 62040-3 la clasifica en tres tipos, según cómo trata la red.
+
+- **Fuera de línea** (*offline*, o en espera): la carga toma la red directamente. Si la red falla, un relé pasa la carga al inversor. Hay un corte breve.
+- **Interactiva** (*line-interactive*): igual, pero con un autotransformador que sube o baja la tensión en los «bajones» sin gastar batería.
+- **En línea** (doble conversión): un rectificador pasa la red a corriente continua y el inversor rehace la corriente alterna todo el tiempo. Si la red falla, la batería ya está en el bus de CC: no hay corte. Tiene un desvío (*bypass*) para mantenimiento.
+
+<Revision id="m4-l09-r06" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Tiempos de transferencia y rendimientos típicos de catálogo; cada fabricante publica los de su equipo.">
+Una UPS fuera de línea o interactiva tarda típicamente de 2 a 10 ms en transferir; la mayoría de las fuentes de computadora lo aguantan, pero un variador o un controlador sensible puede reiniciarse. La en línea no transfiere, a cambio de calentarse más y perder unos puntos de rendimiento.
+</Revision>
+
+<Figura src="./img/m4-l09-f03.svg" alt="Diagramas de bloques de tres UPS. Fuera de línea: la red pasa por un conmutador a la carga, y el cargador, la batería y el inversor esperan aparte. Interactiva: igual, con un regulador de tensión en el camino de la red. En línea: la red pasa siempre por rectificador, bus de CC con batería e inversor hasta la carga, con un desvío para mantenimiento." pie="Tres tipos de UPS: solo la de doble conversión alimenta siempre la carga desde el inversor." />
+
+Una UPS no reemplaza a la planta: su autonomía depende de las baterías y suele ser corta. En plantas y edificios se combinan: la UPS sostiene lo crítico durante el corte y el arranque de la planta, y la planta da las horas.
+
+<Comprueba pregunta="Un servidor se reinicia cada vez que la planta toma la carga, aunque tiene una UPS fuera de línea. ¿Qué cambiarías?">Una UPS en línea (doble conversión): el servidor siempre se alimenta del inversor y no ve ni el corte ni la transferencia de la planta. También conviene revisar el estado de las baterías de la UPS actual.</Comprueba>
+
+## Sistemas fotovoltaicos con baterías
+
+El módulo fotovoltaico (panel solar) convierte la luz en corriente continua. Varios módulos en serie forman una cadena (*string*), que suma sus tensiones; varias cadenas en paralelo suman corriente. El inversor convierte esa CC en CA a 60 Hz y, con su seguidor del punto de máxima potencia (MPPT), saca de la cadena la mayor potencia posible.
+
+Hay tres tipos de inversor. El de conexión a red se sincroniza con la red y se apaga si ella falta (antiisla): sin red, no da energía. El aislado trabaja solo, con baterías, sin red. El híbrido maneja módulos, baterías, red y, a veces, una planta, y pasa de una fuente a otra; es el más usado hoy para respaldo.
+
+<Figura src="./img/m4-l09-f04.svg" alt="Unifilar de un sistema híbrido: la cadena fotovoltaica pasa por un seccionador de CC al inversor híbrido; el banco de baterías LiFePO4 con su BMS se conecta al inversor por un fusible de CC; la red y la planta entran por la entrada de CA del inversor; la salida de respaldo alimenta el tablero de cargas críticas." pie="Sistema híbrido: módulos, baterías, red y planta se encuentran en el inversor, que alimenta las cargas críticas." />
+
+<Revision id="m4-l09-r07" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Profundidad de descarga, ciclos y tensiones de celda típicos; dependen del fabricante y de la temperatura.">
+Las baterías de plomo-ácido (2 V por celda) son baratas, pero solo admiten unos 50 % de profundidad de descarga (DoD) para durar, y pesan mucho. Las de litio ferrofosfato (LiFePO4, 3,2 V por celda) admiten 80 % o más, duran varias veces más ciclos y necesitan un sistema de gestión (BMS) que corte la carga y la descarga fuera de rango.
+</Revision>
+
+<Revision id="m4-l09-r08" tipo="normativa" severidad="media" ref="CEN, Sección 690" confianza="media" estado="pendiente" motivo="El CEN 2009 se basa en el NEC 2005/2008; el apagado rápido (690.12) y el almacenamiento de energía (Sección 706) aparecen en ediciones posteriores del NEC. Confirmar el alcance de la Sección 690 del CEN 2009.">
+La Sección 690 del CEN trata los sistemas fotovoltaicos, pero su texto de 2009 es anterior a los inversores híbridos, a los bancos de litio y al apagado rápido de los módulos. Para esos equipos se aplica la Sección 690 y se completa con las instrucciones del fabricante y con normas internacionales más recientes.
+</Revision>
+
+<Comprueba pregunta="Una casa tiene módulos y un inversor de conexión a red, sin baterías. Se va la luz al mediodía. ¿Tiene energía?">No. El inversor de conexión a red se apaga en cuanto falta la red (antiisla), para no energizar la línea. Para tener respaldo hacen falta baterías y un inversor híbrido o aislado.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Banco de baterías para un consultorio con cortes de 4 horas" verificar={[{expr:'2*150*4+20*4+6*12*4+120*2', esperado:1808}, {expr:'1808/(48*0.8*0.9)', esperado:52.3}, {expr:'300/0.9+20/0.9+72/0.9+120/0.8', esperado:585.6}, {expr:'1.25*585.56', esperado:731.9}, {expr:'512/(48*0.9)', esperado:11.85}, {expr:'52.3*48*0.8*0.9', esperado:1808}]}>
+  <Datos>2 computadoras de 150 W (FP 0,9; 4 h) · módem de 20 W (FP 0,9; 4 h) · 6 lámparas LED de 12 W (FP 0,9; 4 h) · nevera de vacunas de 120 W (FP 0,8; 2 h de compresor) · banco de 48 V de LiFePO4, DoD 80 %, rendimiento del inversor 90 %.</Datos>
+  <Paso n="1" titulo="Suma la energía del corte">$E = 1200 + 80 + 288 + 240 = 1808\ \text{Wh}$ <Porque>Cada carga aporta cantidad × potencia × horas. La nevera cuenta 2 h porque su compresor arranca y para.</Porque></Paso>
+  <Paso n="2" titulo="Calcula la capacidad del banco">$C = \dfrac{1808\ \text{Wh}}{48\ \text{V} \cdot 0{,}8 \cdot 0{,}9} = 52{,}3\ \text{Ah}$ <Porque><Revision id="m4-l09-r09" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="DoD y rendimiento típicos; usar los de la hoja técnica de la batería y del inversor.">Solo usas el 80 % de la carga para no acortar la vida de la batería, y el inversor pierde un 10 %. Los dos valores salen de las hojas técnicas.</Revision></Porque></Paso>
+  <Paso n="3" titulo="Suma la potencia aparente">$S = 333{,}3 + 22{,}2 + 80 + 150 = 585{,}6\ \text{VA}$ <Porque>El inversor se elige en VA: cada carga aporta P/FP, y todas pueden estar encendidas a la vez.</Porque></Paso>
+  <Paso n="4" titulo="Elige el inversor">$1{,}25 \cdot 585{,}6\ \text{VA} = 731{,}9\ \text{VA}$: un inversor de 1 kVA. <Porque>Así trabaja a no más de 80 % en marcha continua.</Porque></Paso>
+  <Paso n="5" titulo="Corriente de la batería">$I = \dfrac{512\ \text{W}}{48\ \text{V} \cdot 0{,}9} = 11{,}85\ \text{A}$ <Porque>Con esta corriente se eligen el cable y el fusible de CC, según el fabricante del inversor.</Porque></Paso>
+  <Resultado>Banco de 48 V con al menos 52,3 Ah útiles (una batería de 48 V y 100 Ah sobra), inversor de 1 kVA y unos 11,9 A en el lado de CC a plena carga.</Resultado>
+  <Comprobacion>52,3 Ah × 48 V × 0,8 × 0,9 = 1808 Wh, la energía del corte ✓</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="El mismo consultorio con baterías de plomo-ácido">
+  <Paso n="1" visible>La energía no cambia: 1808 Wh. El banco sigue siendo de 48 V y el inversor, de 90 %; pero con plomo-ácido usas una DoD de 50 %.</Paso>
+  <Paso n="2" oculto respuesta="83.7" unidad="Ah" tolerancia="0.5">Calcula la capacidad: $C = E / (V_b \cdot \text{DoD} \cdot \eta)$.</Paso>
+  <Paso n="3" oculto pregunta="¿Cuántas baterías de 12 V necesitas y cómo las conectas?">Cuatro en serie (4 × 12 V = 48 V). Si cada una es de 100 Ah, una sola cadena cubre los 83,7 Ah.</Paso>
+  <Paso n="4" oculto pregunta="¿Por qué el banco de plomo-ácido es más grande que el de LiFePO4 para el mismo corte?">Porque solo aprovechas la mitad de su capacidad: si lo descargas más, su vida se acorta mucho. El LiFePO4 admite 80 % de descarga.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m4-l09-r10" tipo="dato-local" severidad="media" confianza="baja" estado="pendiente" motivo="Prácticas locales de respaldo y requisito de autorización de la distribuidora para conectar inversores a la red; confirmar el marco vigente con CORPOELEC.">
+Con los cortes frecuentes, muchos comercios, edificios y casas combinan planta, inversores con baterías y, cada vez más, módulos fotovoltaicos. En edificios, la planta suele alimentar solo ascensores, bombas e iluminación de áreas comunes a través de un tablero de servicios esenciales. Antes de conectar un inversor que pueda entregar energía a la red, consulta a CORPOELEC: sin autorización, ese inversor solo debe alimentar cargas aisladas de la red.
+</Revision>
+
+Las baterías de plomo-ácido sufren con el calor de la costa y de los Llanos: guárdalas en un sitio ventilado y a la sombra, y revisa la temperatura de trabajo que indica el fabricante.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="Corriente continua de módulos y baterías">
+- <Revision id="m4-l09-r11" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Peligros propios de la CC en sistemas fotovoltaicos y bancos de baterías; confirmar con las instrucciones del fabricante.">Un módulo da tensión siempre que le llega luz: abrir el interruptor de CA no deja sin tensión la cadena. Un arco en CC no se apaga solo, porque la corriente no pasa por cero: usa solo interruptores y fusibles marcados para CC y a la tensión de la cadena, y nunca desconectes un conector con carga.</Revision>
+- Un banco de baterías da miles de amperios en cortocircuito: quítate anillos y reloj y usa herramientas aisladas.
+- <Revision id="m4-l09-r12" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Procedimiento de trabajo sin tensión en un sistema con varias fuentes (red, planta, módulos y baterías); cotejar con el procedimiento de bloqueo y etiquetado del módulo 6.">Antes de trabajar, abre el seccionador de CC y el fusible de baterías, tapa los módulos con una lona opaca si vas a tocar conectores, aplica bloqueo y etiquetado a todas las fuentes (red, planta, módulos y baterías) y verifica la ausencia de tensión en CA y en CC. Es trabajo de personal calificado, con EPP y procedimiento.</Revision>
+</Seguridad>
+
+<Seguridad nivel="advertencia" titulo="Hidrógeno y monóxido de carbono">
+<Revision id="m4-l09-r13" tipo="seguridad" severidad="media" ref="CEN, Sección 480" confianza="media" estado="pendiente" motivo="Ventilación de baterías (480.9 en el NEC 2005/2008) y ubicación de la planta; confirmar en el CEN 2009 y en las instrucciones del fabricante.">
+Las baterías de plomo-ácido desprenden hidrógeno al cargarse: el local debe estar ventilado y sin chispas cerca <Norma ref="CEN, Sección 480" />. La planta produce monóxido de carbono, un gas sin olor que mata: nunca la pongas dentro de la casa, en un garaje cerrado ni junto a ventanas.
+</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Conectar la planta con un cable de dos enchufes macho** → energiza la red y deja patas vivas al aire. La planta fija va con interruptor de transferencia.
+- **Dejar el puente neutro-tierra de la planta con transferencia de 3 polos** → el neutro queda unido en dos puntos. Con 3 polos se une solo en la acometida; con 4 polos, en la planta.
+- **Creer que un inversor de conexión a red da respaldo** → se apaga cuando falta la red. Para respaldo hace falta un inversor híbrido o aislado con baterías.
+- **Calcular el banco sin la DoD ni el rendimiento** → sale pequeño. Divide la energía entre la tensión, la DoD y el rendimiento.
+- **Usar interruptores de CA en el lado de CC** → el arco en CC no se apaga solo. Usa equipos marcados para CC.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="respaldo-baterias-y-planta">Carga las cargas del consultorio del ejemplo (sin marcar ningún motor), 4 h de autonomía, banco de 24 V, DoD 80 % y rendimiento 90 %. Resultado esperado: 1808 Wh y unos 104,6 Ah; el inversor, unos 732 VA.</Herramienta>
+
+En la práctica P09 verás, en demostración supervisada por el instructor, cómo se conecta una planta con transferencia manual.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- Una fuente de respaldo sin transferencia energiza la red: el transformador del poste eleva sus 240 V a miles de voltios.
+- El interruptor de transferencia conecta las cargas a una sola fuente; con 3 polos el neutro se une a tierra solo en la acometida, con 4 polos también en la planta.
+- El CEN separa emergencia (700), reserva legalmente requerida (701) y reserva opcional (702).
+- La UPS en línea no tiene tiempo de transferencia; la fuera de línea y la interactiva sí, de unos milisegundos.
+- Banco de baterías: C = E/(V·DoD·η). El LiFePO4 admite más descarga que el plomo-ácido, y la CC exige equipos y procedimientos propios.
+</Resumen>
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Secciones 250.20(D) y 250.30 (sistemas derivados separadamente), 480 (baterías), 690 (sistemas fotovoltaicos), 700, 701 y 702 (sistemas de emergencia y de reserva). Basado en el NEC 2005/2008; la Sección 690 no cubre la tecnología fotovoltaica y de baterías actual.
+- IEC 62040-3: sistemas de alimentación ininterrumpida, clasificación por funcionamiento. Referencia internacional usada en la industria venezolana.
+- Lecciones M4-L01 (transformador), M4-L08 (plantas eléctricas) y M3-L09 (puesta a tierra); bloqueo y etiquetado en el módulo 6.
+- Calculadora «Respaldo con baterías y planta eléctrica» del sitio.

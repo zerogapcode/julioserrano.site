@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 302" role="img" font-family="JetBrains Mono, monospace">
+<title>Transformador de control de 480/120 V dentro de un arrancador, con sus fusibles</title>
+<desc>Las tres fases de 480 V entran por el seccionador -Q1 y siguen hacia el contactor, el relé térmico y el motor. Después de -Q1, L1 y L2 alimentan el primario H1-H2 del transformador -T1 a través de los dos fusibles -F1. El secundario da 120 V: el borne X1 pasa por el fusible -F3 y forma el L1 del mando; el borne X2 va a tierra, sin fusible, y es el N del mando.</desc>
+<rect x="6" y="6" width="448" height="290" fill="none" stroke="var(--line-2)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="446" y="24" font-size="12" text-anchor="end" fill="var(--muted)">Envolvente del arrancador</text>
+<text x="40" y="26" font-size="13" text-anchor="middle" fill="var(--fg)">L1</text>
+<text x="64" y="26" font-size="13" text-anchor="middle" fill="var(--fg)">L2</text>
+<text x="88" y="26" font-size="13" text-anchor="middle" fill="var(--fg)">L3</text>
+<text x="100" y="46" font-size="12" text-anchor="start" fill="var(--fg-2)">480 V</text>
+<line x1="40" y1="32" x2="40" y2="60" stroke="var(--fg)" stroke-width="2"/>
+<line x1="40" y1="60" x2="50" y2="82" stroke="var(--fg)" stroke-width="2"/>
+<line x1="40" y1="86" x2="40" y2="270" stroke="var(--fg)" stroke-width="2"/>
+<line x1="64" y1="32" x2="64" y2="60" stroke="var(--fg)" stroke-width="2"/>
+<line x1="64" y1="60" x2="74" y2="82" stroke="var(--fg)" stroke-width="2"/>
+<line x1="64" y1="86" x2="64" y2="270" stroke="var(--fg)" stroke-width="2"/>
+<line x1="88" y1="32" x2="88" y2="60" stroke="var(--fg)" stroke-width="2"/>
+<line x1="88" y1="60" x2="98" y2="82" stroke="var(--fg)" stroke-width="2"/>
+<line x1="88" y1="86" x2="88" y2="270" stroke="var(--fg)" stroke-width="2"/>
+<line x1="36" y1="71" x2="96" y2="71" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="104" y="76" font-size="13" text-anchor="start" fill="var(--fg)">-Q1</text>
+<text x="64" y="288" font-size="12" text-anchor="middle" fill="var(--fg-2)">a -K1, -F2, -M1</text>
+<circle cx="40" cy="120" r="3.5" fill="var(--fg)"/>
+<line x1="40" y1="120" x2="140" y2="120" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="64" cy="170" r="3.5" fill="var(--fg)"/>
+<line x1="64" y1="170" x2="140" y2="170" stroke="var(--fg)" stroke-width="2"/>
+<rect x="140" y="114" width="30" height="12" fill="none" stroke="var(--fg)" stroke-width="2"/><line x1="140" y1="120" x2="170" y2="120" stroke="var(--fg)" stroke-width="2"/>
+<rect x="140" y="164" width="30" height="12" fill="none" stroke="var(--fg)" stroke-width="2"/><line x1="140" y1="170" x2="170" y2="170" stroke="var(--fg)" stroke-width="2"/>
+<text x="155" y="108" font-size="13" text-anchor="middle" fill="var(--fg)">-F1</text>
+<line x1="170" y1="120" x2="210" y2="120" stroke="var(--fg)" stroke-width="2"/>
+<line x1="170" y1="170" x2="210" y2="170" stroke="var(--fg)" stroke-width="2"/>
+<path d="M-24 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0" transform="translate(210 145) rotate(90)" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="210" y1="120" x2="210" y2="121" stroke="var(--fg)" stroke-width="2"/>
+<line x1="210" y1="169" x2="210" y2="170" stroke="var(--fg)" stroke-width="2"/>
+<line x1="222" y1="124" x2="222" y2="166" stroke="var(--fg)" stroke-width="2"/>
+<line x1="227" y1="124" x2="227" y2="166" stroke="var(--fg)" stroke-width="2"/>
+<path d="M-24 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0" transform="translate(240 145) rotate(90)" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="240" y1="120" x2="240" y2="121" stroke="var(--fg)" stroke-width="2"/>
+<line x1="240" y1="169" x2="240" y2="170" stroke="var(--fg)" stroke-width="2"/>
+<text x="196" y="116" font-size="12" text-anchor="end" fill="var(--fg)">H1</text>
+<text x="196" y="186" font-size="12" text-anchor="end" fill="var(--fg)">H2</text>
+<text x="254" y="116" font-size="12" text-anchor="start" fill="var(--fg)">X1</text>
+<text x="254" y="186" font-size="12" text-anchor="start" fill="var(--fg)">X2</text>
+<text x="225" y="214" font-size="14" text-anchor="middle" fill="var(--fg)" font-weight="500">-T1</text>
+<text x="225" y="232" font-size="12" text-anchor="middle" fill="var(--fg-2)">480/120 V</text>
+<line x1="240" y1="120" x2="300" y2="120" stroke="var(--fg)" stroke-width="2"/>
+<rect x="300" y="114" width="30" height="12" fill="none" stroke="var(--fg)" stroke-width="2"/><line x1="300" y1="120" x2="330" y2="120" stroke="var(--fg)" stroke-width="2"/>
+<line x1="330" y1="120" x2="400" y2="120" stroke="var(--fg)" stroke-width="2"/>
+<text x="315" y="144" font-size="13" text-anchor="middle" fill="var(--fg)">-F3</text>
+<line x1="240" y1="170" x2="400" y2="170" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="300" cy="170" r="3.5" fill="var(--fg)"/>
+<line x1="300" y1="170" x2="300" y2="184" stroke="var(--fg)" stroke-width="2"/><line x1="289" y1="184" x2="311" y2="184" stroke="var(--fg)" stroke-width="2"/><line x1="293" y1="189" x2="307" y2="189" stroke="var(--fg)" stroke-width="2"/><line x1="297" y1="194" x2="303" y2="194" stroke="var(--fg)" stroke-width="2"/>
+<text x="410" y="108" font-size="12" text-anchor="end" fill="var(--accent)">L1 del mando</text>
+<text x="410" y="158" font-size="12" text-anchor="end" fill="var(--accent)">N del mando</text>
+<circle cx="405" cy="120" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="405" cy="170" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="318" y="212" font-size="12" text-anchor="start" fill="var(--fg-2)">X2 a tierra,</text>
+<text x="318" y="228" font-size="12" text-anchor="start" fill="var(--fg-2)">sin fusible</text>
+<text x="431" y="150" font-size="13" text-anchor="middle" fill="var(--fg)">120 V</text>
+</svg>

@@ -1,6 +1,263 @@
 ---
 codigo: M5-L01
-titulo: "Esquemas de mando y potencia: simbología IEC 60617, pulsadores y señalización"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Esquemas de mando, simbología IEC 60617 y señalización"
+descripcion: "Lee y dibuja esquemas de potencia y de mando con símbolos IEC 60617: vías, designaciones, bornes, números de conductor, espejo de contactos, pulsadores y lámparas."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 11
+objetivos:
+  - "Distinguir el circuito de potencia del de mando y leer un esquema desarrollado vía por vía."
+  - "Identificar los símbolos IEC 60617 y las designaciones -Q, -F, -K, -S, -H y -M de un esquema."
+  - "Interpretar las cifras de los bornes (13-14, 21-22, 95-96, A1-A2) y el espejo de contactos."
+  - "Elegir el color de pulsadores y lámparas según la IEC 60204-1."
+  - "Seguir el camino de la corriente en una vía con los números de conductor."
+terminosClave:
+  - { slug: circuito-de-mando, definicion: "Circuito de poca corriente que decide cuándo se energizan las bobinas: pulsadores, contactos auxiliares, bobinas y lámparas." }
+  - { slug: esquema-desarrollado, definicion: "Esquema que dibuja cada camino de corriente como una vía recta entre dos barras, con los contactos en reposo." }
+  - { slug: designacion-de-referencia, definicion: "Código de letra y número que identifica un aparato en el esquema y en el tablero, como -K1 o -S2." }
+  - { slug: cifra-de-funcion, definicion: "Última cifra del número de un borne auxiliar: 1-2 indica NC, 3-4 indica NA, 5-6 y 7-8, contactos especiales." }
+  - { slug: espejo-de-contactos, definicion: "Tabla bajo cada bobina que lista sus contactos NA y NC y la vía donde está cada uno." }
+  - { slug: pulsador-de-parada-de-emergencia, definicion: "Pulsador rojo de cabeza de seta, sobre fondo amarillo, que queda enclavado al accionarlo y se rearma a mano." }
+prerrequisitos: [M1-L03, M1-L04]
+repasoDe: [M1-L02, M1-L03, M1-L04]
+herramientas:
+  - { tipo: simulador, id: arranque-directo, retos: [r5] }
+practicas: []
+fichas: [F03, F04, F06]
+normas: ["IEC 60617", "IEC 60204-1", "IEC 60947-5-1", "IEC 81346-2", "NTF 398"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-20
 ---
+
+## ¿Por qué importa?
+
+Una bomba de una planta de agua en Lara se para cada madrugada y nadie sabe por qué. El técnico de guardia abre el tablero, saca el esquema de la puerta y en diez minutos sabe qué contacto revisar, en qué vía está y qué número tiene cada cable. Otro técnico, sin saber leer ese papel, desarma media botonera. La diferencia es saber leer un esquema de mando.
+
+## Antes de empezar
+
+<Comprueba pregunta="Dos contactos en serie alimentan una lámpara. ¿Qué tiene que pasar para que encienda? ¿Y si están en paralelo?">En serie, los dos tienen que estar cerrados (lógica Y). En paralelo, basta con uno cerrado (lógica O). Todo esquema de mando se lee con esa regla.</Comprueba>
+
+<Comprueba pregunta="En una vía con un único contacto abierto y una bobina, ¿dónde aparece la tensión de la fuente?">Entre los bornes del contacto abierto. Sin corriente, la bobina no tiene caída de tensión, así que toda la tensión queda en el contacto abierto (ley de tensiones de Kirchhoff).</Comprueba>
+
+## Potencia y mando: dos circuitos en un mismo esquema
+
+Un arrancador de motor tiene dos circuitos. El circuito de potencia lleva la corriente del motor: entra por L1, L2 y L3, pasa por el interruptor -Q1, los contactos principales del contactor -K1 y el relé térmico -F2, y llega a los bornes U1, V1 y W1 del motor -M1. Se dibuja con sus tres conductores: es un esquema multifilar.
+
+El circuito de mando decide cuándo cierra -K1. En este curso trabaja a 120 V CA entre L1 y N, protegido por el fusible -F3. Lleva poca corriente, pero su tensión es tan peligrosa como la de potencia.
+
+El mando se dibuja como esquema desarrollado: una barra arriba (L1) y otra abajo (N), y entre ellas, caminos verticales llamados vías. Cada vía va de L1 a N y termina en una sola carga: una bobina o una lámpara. Las vías se numeran de izquierda a derecha, y ese número aparece debajo de N.
+
+Dentro de una vía se leen los contactos con la lógica de serie y paralelo. En la vía 1 de la figura, la corriente pasa por -F2 (95-96), luego por -S1 (11-12) y después por -S2 (13-14) o por -K1 (13-14), hasta la bobina -K1 (A1-A2).
+
+Una regla que evita muchos errores: los contactos se dibujan siempre en reposo, con las bobinas sin tensión y nada accionado. Un NA aparece abierto aunque, con el motor en marcha, esté cerrado. El esquema muestra cómo está cableado el tablero, no lo que pasa en este momento.
+
+```esquema titulo="Arranque directo: mando y potencia con designaciones, bornes y conductores" id="m5-l01-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+potencia: directo Q1 K1 F2 M1
+```
+
+<Comprueba pregunta="En la figura, -F2 aparece en el circuito de potencia y en el de mando. ¿Son dos aparatos distintos?">No. Es el mismo relé térmico: sus elementos térmicos van en la potencia y sus contactos 95-96 y 97-98, en el mando. La misma designación une todas las partes de un aparato, aunque estén dibujadas lejos.</Comprueba>
+
+## Símbolos IEC 60617 y designaciones
+
+Los símbolos del curso siguen la IEC 60617, la misma que en Europa se publica como DIN EN 60617. Un contacto NA (de cierre) se dibuja con la cuchilla separada del borne fijo; un NC (de apertura), con la cuchilla apoyada en un pequeño gancho. La bobina es un rectángulo con bornes A1-A2, y la lámpara, un círculo con una cruz y bornes X1-X2.
+
+El accionamiento se dibuja a la izquierda, unido a la cuchilla por una línea discontinua (el enlace mecánico): un corchete para el pulsador, media cabeza de seta para la parada de emergencia, una «Z» para el selector y un escalón para el efecto térmico del relé. Los contactos principales del contactor llevan un semicírculo en el borne fijo.
+
+<Figura src="./img/m5-l01-f02.svg" alt="Hoja de símbolos: contacto NA abierto y contacto NC cerrado de -K1, bobina -K1 con bornes A1-A2, lámpara -H1 con X1-X2, pulsador de marcha -S2 (13-14) con corchete, pulsador de paro -S1 (11-12), seta de emergencia -S0 (11-12) con cabeza semicircular, selector -S5 (13-14), fusible -F3, contacto 95-96 del relé térmico -F2 con escalón y los tres contactos principales de -K1 (1-2, 3-4, 5-6) unidos por un enlace." pie="Símbolos IEC 60617 que verás en todos los esquemas del módulo. Cada uno lleva su designación a la derecha y sus bornes a la izquierda." />
+
+Cada aparato lleva una designación de referencia: un guion, una letra y un número. La letra dice qué clase de aparato es y el número lo distingue de los demás. El mismo código va en el esquema, en la tapa del aparato y en el plano del tablero.
+
+<Tabla titulo="Códigos de letra usados en el curso">
+
+| Código | Aparato | Ejemplo |
+|---|---|---|
+| -Q | Maniobra de potencia: interruptor, guardamotor | -Q1 |
+| -F | Protección: fusibles, relé térmico, relé de supervisión | -F2, -F3 |
+| -K | Contactores, relés y temporizadores | -K1 |
+| -S | Pulsadores y selectores | -S1 paro, -S2 marcha |
+| -H | Lámparas y bocinas | -H1 marcha, -H2 falla |
+| -M, -T, -X, -B | Motor, transformador, regleta, sensor | -M1, -T1, -X1, -B1 |
+
+</Tabla>
+
+<Nota tipo="dato">
+<Revision id="m5-l01-r01" tipo="normativa" severidad="media" ref="IEC 81346-2:2019" confianza="media" estado="pendiente" motivo="Asignación de letras resumida de la IEC 81346-2:2019; confirmar las clases de cada aparato contra el texto vigente.">
+La IEC 81346-2:2019 clasifica los aparatos por su función y cambia algunas letras: el contactor que maniobra el motor pasa a ser -Q, la lámpara pasa a -P (presenta información) y los sensores siguen como -B. Este curso usa los códigos clásicos (-K, -H), que son los que verás en la mayoría de los tableros; si encuentras -Q2 dibujado como contactor, ya sabes por qué.
+</Revision>
+</Nota>
+
+<Revision id="m5-l01-r02" tipo="normativa" severidad="media" ref="NEMA ICS 19; NFPA 79" confianza="media" estado="pendiente" motivo="Equivalencias de la práctica estadounidense (diagrama de escalera y códigos de letra) descritas de forma general; confirmar con las normas citadas.">
+En equipos de origen estadounidense verás el diagrama de escalera (ladder): las barras van a los lados y los peldaños son horizontales. El contacto NA se dibuja como dos rayas paralelas, el NC con una diagonal, y la bobina, como un círculo. Las letras también cambian: M para el contactor del motor, CR para un relé de control, PB para un pulsador y OL para el relé de sobrecarga.
+</Revision>
+
+<Comprueba pregunta="En un esquema ves -K3 en una vía y -K3 (21-22) en otra. ¿Qué relación tienen?">Son partes del mismo contactor: la bobina -K3 y uno de sus contactos auxiliares NC. Cuando la bobina recibe tensión, ese 21-22 se abre, aunque esté dibujado en otra vía.</Comprueba>
+
+## Bornes, conductores y espejo de contactos
+
+<Revision id="m5-l01-r03" tipo="normativa" severidad="media" ref="IEC 60947-1; IEC 60947-5-1" confianza="alta" estado="pendiente" motivo="Reglas de marcado de bornes resumidas; confirmar la numeración en la edición vigente de la serie IEC 60947.">
+Los bornes de los contactos principales llevan una cifra: impar del lado de la red y par del lado de la carga (1-2, 3-4, 5-6, a menudo marcados 1/L1 y 2/T1). Los auxiliares llevan dos cifras. La primera es la cifra de orden: solo numera el contacto dentro del aparato. La segunda es la cifra de función: 1-2 es NC, 3-4 es NA, 5-6 es un NC especial y 7-8, un NA especial.
+</Revision>
+
+Así, 13-14 es el primer contacto y es NA; 21-22 es el segundo y es NC; 43-44 es el cuarto y es NA. Los especiales son los temporizados (15-16, 15-18) y los del relé térmico: 95-96 (NC, abre al disparar) y 97-98 (NA, cierra al disparar). La bobina usa A1-A2 y la lámpara, X1-X2.
+
+<Figura src="./img/m5-l01-f03.svg" alt="Contactor con sus bornes: arriba 1/L1, 3/L2, 5/L3, 13, 21 y A1; abajo 2/T1, 4/T2, 6/T3, 14, 22 y A2. Debajo, el borne 23-24 desglosado: la primera cifra (2) es de orden y la segunda (3) es de función, NA." pie="Bornes de un contactor y lectura de un borne auxiliar: la cifra de orden numera, la de función dice si es NA o NC." />
+
+Los conductores del mando también llevan número. Todo lo que está unido sin un contacto de por medio tiene el mismo número, y se marca igual en los dos extremos del cable con anillos o mangas. En la vía 1 de la figura del arranque directo, el conductor 2 une -F2 (96) con -S1 (11); el 3 llega a -S2 (13) y a -K1 (13); y el 4 sale de los dos bornes 14 hacia A1.
+
+Bajo cada bobina se dibuja el espejo de contactos: dos columnas, NA y NC, con cada contacto de ese aparato y la vía donde está. Bajo -K1 se lee «13-14 → vía 1» y «43-44 → vía 2», y «1-6 pot» indica que sus contactos principales están en la potencia. El espejo también te dice qué contactos quedan libres para ampliar el mando.
+
+<Comprueba pregunta="Ves un contacto marcado 33-34 en un relé auxiliar. ¿Es NA o NC, y qué número de contacto es?">Es NA, porque la cifra de función es 3-4. La cifra de orden 3 dice que es el tercer contacto del relé.</Comprueba>
+
+## Pulsadores, selectores, seta y lámparas
+
+Un pulsador vuelve a su posición en cuanto lo sueltas: es momentáneo. El de marcha usa un NA (13-14) y el de paro, un NC (11-12). Un selector, en cambio, se queda en la posición donde lo dejas: «0-1» o «Manual-0-Automático». Por eso se usa para habilitar o elegir un modo, y no para arrancar una máquina con operador.
+
+<Revision id="m5-l01-r04" tipo="normativa" severidad="media" ref="IEC 60947-5-5; ISO 13850" confianza="media" estado="pendiente" motivo="Requisitos generales de los dispositivos de parada de emergencia resumidos; confirmar contra las normas citadas.">
+La seta de emergencia -S0 es un pulsador rojo de cabeza grande, sobre fondo amarillo. Al pulsarla queda enclavada y se rearma girándola o tirando de ella. Sus contactos NC son de apertura positiva: se separan por la fuerza del mecanismo, aunque estén pegados. Rearmarla no debe arrancar la máquina: hace falta pulsar «Marcha».
+</Revision>
+
+```esquema titulo="Mando con seta de emergencia y tres lámparas de señalización" id="m5-l01-f04"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S0 = pulsador-emergencia "Emergencia"
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+H3 = lampara rojo "Emergencia"
+via: F2[95-96] {2} S0[11-12] {3} S1[11-12] {4} ( S2[13-14] | K1[13-14] ) {5} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+via: S0[13-14] H3
+```
+
+Las lámparas de señalización (pilotos) informan del estado de la máquina. El color tiene un significado fijado por la IEC 60204-1, y en el esquema se escribe al lado del símbolo: nunca se confía solo en el color, porque una lámpara apagada no muestra el suyo.
+
+<Tabla titulo="Colores de las lámparas según la IEC 60204-1" fuente="IEC 60204-1, apartado 10.3 (tabla transcrita en el sitio)">
+
+| Color | Significado | En este curso |
+|---|---|---|
+| Verde | <ValorTabla tabla="iec-60204-1-colores" fila="indicador-verde" columna="significado" /> | -H1 marcha |
+| Amarillo (ámbar) | <ValorTabla tabla="iec-60204-1-colores" fila="indicador-amarillo" columna="significado" /> | -H2 falla, siempre |
+| Rojo | <ValorTabla tabla="iec-60204-1-colores" fila="indicador-rojo" columna="significado" /> | -H3 emergencia accionada |
+| Azul | <ValorTabla tabla="iec-60204-1-colores" fila="indicador-azul" columna="significado" /> | rearme pendiente |
+| Blanco | <ValorTabla tabla="iec-60204-1-colores" fila="indicador-blanco" columna="significado" /> | estados secundarios |
+
+</Tabla>
+
+<Revision id="m5-l01-r05" tipo="normativa" severidad="media" ref="IEC 60204-1, apartado 10.2.1" confianza="media" estado="pendiente" motivo="Resumen del texto de 10.2.1 tomado de las notas de la tabla iec-60204-1-colores (verificado: false); cotejar con la edición vigente.">
+Para los pulsadores, la misma norma pide: marcha en blanco, gris, negro o verde, con preferencia por el blanco, y nunca en rojo; paro en negro, gris o blanco, con preferencia por el negro, y nunca en verde. El rojo sobre fondo amarillo queda reservado a la parada de emergencia.
+</Revision>
+
+<Revision id="m5-l01-r06" tipo="normativa" severidad="media" ref="Práctica NEMA en EE. UU." confianza="media" estado="pendiente" motivo="Convención de colores de la práctica estadounidense descrita de forma general; confirmar.">
+Cuidado con los tableros de origen estadounidense: allí es común que la lámpara roja indique «motor en marcha» (circuito energizado) y la verde, «motor parado». Antes de interpretar un piloto, lee su rótulo o el esquema.
+</Revision>
+
+<Comprueba pregunta="En la figura, alguien pulsa la seta y la suelta. ¿Qué lámparas quedan encendidas y por qué?">-H3 (roja), porque la seta queda enclavada con su 13-14 cerrado. -H1 se apaga, porque el 11-12 de -S0 abrió la vía 1 y -K1 soltó. Seguirá así hasta rearmar -S0 y pulsar -S2.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Leer el esquema del arranque directo y estimar la corriente del mando" verificar={[{expr:'70/120', esperado:0.583}, {expr:'(8+1)/120', esperado:0.075}, {expr:'70/8', esperado:8.75}]}>
+  <Datos>Esquema «Arranque directo: mando y potencia» de la primera figura · mando a 120 V CA · bobina de -K1: 70 VA al cerrar y 8 VA retenida · lámpara -H1: 1 VA.</Datos>
+  <Paso n="1" titulo="Ubica alimentación y vías">El mando sale de L1, pasa por -F3 y llega a la barra superior; vuelve por N. Hay tres vías: 1 (bobina -K1), 2 (-H1) y 3 (-H2). <Porque>Cada vía termina en una sola carga; el número de vía está debajo de N.</Porque></Paso>
+  <Paso n="2" titulo="Lee la vía 1 con serie y paralelo">-F2 (95-96, NC) en serie con -S1 (11-12, NC), y después -S2 (13-14, NA) en paralelo con -K1 (13-14, NA), hasta A1-A2. <Porque>Los dos NC están cerrados en reposo; basta con que se cierre una de las dos ramas NA para energizar la bobina.</Porque></Paso>
+  <Paso n="3" titulo="Consulta el espejo de -K1">Bajo la bobina: 13-14 en la vía 1 y 43-44 en la vía 2; sus contactos 1-6 están en la potencia. <Porque>Al energizarse -K1 cierran a la vez el motor, la retención y la lámpara -H1.</Porque></Paso>
+  <Paso n="4" titulo="Corriente al cerrar">
+
+    <Revision id="m5-l01-r07" tipo="fabricante" severidad="media" ref="Datos del fabricante del contactor" confianza="media" estado="pendiente" motivo="Potencias de llamada y de mantenimiento de la bobina y consumo de la lámpara: valores ilustrativos; dependen del fabricante y del tamaño del contactor.">Mientras cierra, la bobina toma su potencia de llamada (70 VA en este ejemplo); retenida, solo la de mantenimiento (8 VA). Ambos datos vienen en el catálogo del fabricante.</Revision>
+
+    $I_{\text{llamada}} = \dfrac{70\ \text{VA}}{120\ \text{V}} = 0{,}58\ \text{A}$
+
+    <Porque>En el instante del cierre, -H1 todavía no enciende: su contacto 43-44 cierra junto con el contactor.</Porque>
+
+  </Paso>
+  <Paso n="5" titulo="Corriente en marcha">$I_{\text{marcha}} = \dfrac{8\ \text{VA} + 1\ \text{VA}}{120\ \text{V}} = 0{,}075\ \text{A} = 75\ \text{mA}$ <Porque>Con el motor en marcha, la vía 1 tiene la bobina retenida y la vía 2, la lámpara verde; la vía 3 está abierta.</Porque></Paso>
+  <Resultado>El mando consume unos 0,58 A durante el cierre y 75 mA en marcha. El fusible -F3 debe soportar el pico de cierre sin fundirse, según los datos del fabricante.</Resultado>
+  <Comprobacion>70 VA / 8 VA = 8,75: el pico de cierre es casi nueve veces la corriente de mantenimiento, un orden de magnitud habitual en contactores de CA ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Lee el mando con seta de emergencia">
+  <Paso n="1" visible>Usa la figura «Mando con seta de emergencia y tres lámparas de señalización». La vía 1 alimenta la bobina -K1; las vías 2, 3 y 4, las lámparas.</Paso>
+  <Paso n="2" oculto respuesta="3" unidad="contactos" tolerancia="0.1">¿Cuántos contactos NC hay en serie en la vía 1 antes del paralelo de marcha?</Paso>
+  <Paso n="3" oculto pregunta="¿Qué número de conductor une -S0 (12) con -S1 (11)?">El conductor 3. El 2 une -F2 (96) con -S0 (11), el 4 va de -S1 (12) al paralelo y el 5, del paralelo a A1.</Paso>
+  <Paso n="4" oculto pregunta="-H2 está encendida y el motor no arranca. ¿Qué contacto de la vía 1 está abierto y por qué lo sabes?">El 95-96 de -F2: -H2 se enciende por el 97-98 del mismo relé, que solo cierra cuando el relé dispara. Al disparar, el 95-96 se abre y corta la vía 1.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m5-l01-r08" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Descripción general de prácticas locales y regionalismos («botonera», «piloto»).">
+En las plantas del país conviven equipos europeos, con esquemas IEC, y equipos de origen estadounidense, sobre todo en la industria petrolera, con diagramas de escalera. Saber leer las dos familias es parte del oficio. En el taller, la estación de pulsadores se llama «botonera» y la lámpara de señalización, «piloto».
+</Revision>
+
+<Revision id="m5-l01-r09" tipo="normativa" severidad="baja" ref="NTF 398:2011" confianza="media" estado="pendiente" motivo="Alcance de la NTF 398 resumido; confirmar título y edición.">
+No confundas estos esquemas con los planos de edificios: los símbolos de tomacorrientes, luminarias y tableros de un plano siguen la NTF 398 (M3-L02). Los esquemas de mando de máquinas usan la IEC 60617.
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="El esquema muestra el reposo, no la ausencia de tensión">
+- Un contacto dibujado abierto puede tener 120 V entre sus bornes. El esquema no dice qué partes están sin tensión: eso solo lo confirma una medición con el circuito seccionado.
+- <Revision id="m5-l01-r10" tipo="seguridad" severidad="media" ref="IEC 60204-1" confianza="alta" estado="pendiente" motivo="Principio general: el paro y la parada de emergencia no son medios de seccionamiento; el procedimiento de bloqueo se trata en el módulo 6.">Ni el pulsador de paro ni la seta de emergencia seccionan el circuito: con la máquina parada, el mando y los bornes de entrada de -K1 siguen con tensión. Para intervenir, abre -Q1 y aplica bloqueo y etiquetado (módulo 6).</Revision>
+- Medir en un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento. Para aprender a leer y seguir vías, usa el simulador o un mando de 24 V con instructor.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Creer que el esquema muestra el estado actual** → los contactos se dibujan en reposo; con el motor en marcha, los NA de -K1 están cerrados aunque se vean abiertos.
+- **Leer 13-14 como «contacto 13»** → son dos bornes de un mismo contacto: la primera cifra es de orden y la segunda, 3-4, dice que es NA.
+- **Confundir el número de conductor con el número de borne** → el conductor 3 es un cable (marcado en sus dos extremos); 13 y 14 son bornes de un aparato.
+- **Usar un pulsador verde para el paro o leer una lámpara solo por su color** → el paro va en negro, gris o blanco; y el significado de un piloto lo da su rótulo, porque en tableros de origen estadounidense el rojo suele indicar marcha.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="simulador" id="arranque-directo">Con el motor parado, activa la vista «Potencial» y señala hasta qué contacto llega la tensión de L1 en la vía 1. Resultado esperado: llega hasta el borne 13 de -S2 y de -K1 (conductor 3); el conductor 4 y A1 quedan sin tensión.</Herramienta>
+
+<Herramienta tipo="simulador" id="arranque-directo" reto="r5">Con el motor en marcha, provoca la pérdida de L1. Resultado esperado: se apagan -K1, -H1 y también -H2, porque todo el mando se alimenta entre L1 y N a través de -F3.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El circuito de potencia lleva la corriente del motor; el de mando, a 120 V CA entre L1 y N, decide cuándo cierra el contactor.
+- El esquema desarrollado dibuja cada camino como una vía numerada entre L1 y N, con los contactos en reposo y una sola carga al final.
+- La designación (-K1, -S2, -H1) une todas las partes de un aparato; los códigos clásicos conviven con los de la IEC 81346-2.
+- En los bornes auxiliares, la primera cifra es de orden y la segunda, de función: 1-2 NC, 3-4 NA; el espejo bajo cada bobina dice en qué vía está cada contacto.
+- Según la IEC 60204-1: verde = normal, amarillo = anomalía, rojo = emergencia; marcha nunca en rojo, paro nunca en verde.
+</Resumen>
+
+<FichaDescarga id="f03-simbologia-iec-60617-para-mando-y-potencia" />
+
+<FichaDescarga id="f04-numeracion-de-bornes" />
+
+<FichaDescarga id="f06-colores-normalizados" />
+
+## Normas y fuentes
+
+- IEC 60617: símbolos gráficos para esquemas (equivalente a DIN EN 60617).
+- IEC 60204-1:2016 (+A1:2021), equipo eléctrico de las máquinas: apartados 10.2 y 10.3, colores de pulsadores e indicadores. Referencia internacional usada en la industria venezolana.
+- IEC 60947-1 e IEC 60947-5-1: marcado de bornes de contactores y aparatos de mando.
+- IEC 60947-5-5 e ISO 13850: dispositivos de parada de emergencia.
+- IEC 81346-2:2019: clasificación de objetos y códigos de letra.
+- NTF 398:2011: símbolos para planos de instalaciones eléctricas en edificaciones.
+- Simulador «Arranque directo» del sitio: modelo didáctico con valores aproximados.

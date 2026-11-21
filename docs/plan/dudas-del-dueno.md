@@ -41,3 +41,42 @@
 - Regla de polaridad IEEE C57.12.00 de memoria; conexión de transformadores de poste CORPOELEC según zona; valores de placa de ejemplo.
 ## Ejercicios M4-B
 - Corriente de arranque de 7 1/2 HP con <ValorTabla> 430.250 (marca ej-m4-b-r35).
+## M4-L02
+- Grupo de conexión predominante en Venezuela: Dyn1 (ANSI) o Dyn11 (IEC).
+- VA de bobinas y de irrupción del ejemplo son ilustrativos.
+- 500 % de 430.72(C)(4) y 125 % de 450.4(A) del NEC (normativa alta).
+- «Fase alta» (high leg) y color naranja: confirmar término y CEN 2009.
+## M4-L05
+- Porcentajes 430.32(A)(1) y (C) (125/115 %, 140/130 %) sin tabla transcrita, del NEC.
+- Numeración 240.4(G), 430.102 (15 m), 430.109, 430.110(A) del NEC.
+- Guardamotor como controlador combinado autoprotegido (430.52(C)(6)); disparo magnético 12–14× según fabricante.
+- Equivalencia IEC (gG, aM) con columnas UL de la Tabla 430.52 no resuelta.
+## M4-L03
+- Convención de giro IEC 60034-8 (L1-L2-L3 en U1-V1-W1 → horario desde accionamiento) de memoria; f04 la sigue.
+- Letras de diseño NEMA de memoria → transcribir NEMA MG 1 parte 12.
+- Curva f03 (180/250/650 %) orientativa; equivalencia IEC N/H ↔ NEMA sin marca.
+## M4-L04
+- Clases de aislamiento B/F/H (130/155/180 °C, IEC 60085) sin tabla transcrita (r03).
+- Grupos de 9 puntas en triángulo (T1-T4-T9, T2-T5-T7, T3-T6-T8) deducidos de NEMA.
+- Sinónimo «armazón» para carcasa del motor.
+## M4-L06
+- Umbrales del árbol de decisión de rebobinado (60 % del precio; retorno < mitad de vida útil) son reglas prácticas (r08).
+- ¿Existe clase IE mínima obligatoria en Venezuela? (r10). Tarifa 0,08 USD/kWh supuesta; factura CORPOELEC (r11).
+- Alcance IEC 60034-30-1 edición 2025 e IE5 (r02).
+## M4-L08 (RETENIDA: seguridad alta r06 CO/ubicación, r09 energización inversa; médico alta r07)
+- Cifras 6,29 / 7,99 / 7,09 (Tabla 430.7(B)) repetidas a mano en fórmulas: corregir si la tabla cambia.
+- Sección 445 y 115 % de 445.13 del NEC.
+- Caída transitoria con X'd = aproximación (igual que C11).
+## M4-L09 (RETENIDA: seguridad alta r02 planta por tomacorriente, r12 trabajo sin tensión con varias fuentes)
+- Numeración CEN 2009 desde NEC 2005/2008: 702.5 (702.6 en 2005), 700.12/701.11 (10 s y 60 s), Nota 250.20(D), 480.9.
+- Temas fuera de la Sección 690 de 2009 (apagado rápido, Sección 706, inversores híbridos): confirmar que son de ediciones posteriores.
+- Marco CORPOELEC para inversores conectados a la red: baja confianza.
+## M5-L01
+- Colores de pulsadores (IEC 60204-1 10.2.1) salen de notas de tabla, no de celdas (r05).
+- Letras IEC 81346-2:2019 (contactor -Q, lámpara -P) y NEMA ICS 19 / NFPA 79 (r02): confianza media.
+- 70 VA, 8 VA, 1 VA del ejemplo ilustrativos.
+- Lámpara roja -H3 «Emergencia» (13-14 de la seta) no está en la tabla canónica de designaciones del módulo.
+## M4-L07 (RETENIDA: seguridad alta r06, procedimiento de descarga del capacitor)
+- Conexión NEMA de cada sentido de giro (T1+T8/T4+T5 vs T1+T5/T4+T8): confirmar con MG 1.
+- Centrífugo 70–80 % de n_s; capacitores 125/165/250 V y 370/440 V, ±5/±6 %; resistencia de descarga 20 kΩ/5 W: práctica habitual.
+- 430.32(A)(2) y (B)(2) (protector térmico integral) del NEC.

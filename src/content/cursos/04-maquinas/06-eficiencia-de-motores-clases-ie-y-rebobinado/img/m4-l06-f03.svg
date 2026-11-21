@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 290" role="img" font-family="JetBrains Mono, monospace">
+<title>Eficiencia de un motor de 15 kW según la carga</title>
+<desc>Eje horizontal: carga de 0 a 125 %. Eje vertical: eficiencia de 70 a 95 %. La curva sube rápido hasta el 50 % de carga (91,0 %), tiene su máximo de 91,7 % cerca del 75 al 80 % y vale 91,5 % a plena carga. Al 25 % vale 86,5 % y al 10 %, 73,6 %.</desc>
+<rect x="212.0" y="30" width="152.0" height="200" fill="var(--ok)" fill-opacity="0.10"/>
+<text x="288.0" y="218" font-size="12" text-anchor="middle" fill="var(--ok)" font-family="Barlow, sans-serif">zona buena: 50 a 100 %</text>
+<line x1="60.0" y1="30" x2="60.0" y2="230" stroke="var(--line-2)" stroke-width="1"/>
+<text x="60.0" y="248" font-size="12" text-anchor="middle" fill="var(--muted)">0</text>
+<line x1="136.0" y1="30" x2="136.0" y2="230" stroke="var(--line-2)" stroke-width="1"/>
+<text x="136.0" y="248" font-size="12" text-anchor="middle" fill="var(--muted)">25</text>
+<line x1="212.0" y1="30" x2="212.0" y2="230" stroke="var(--line-2)" stroke-width="1"/>
+<text x="212.0" y="248" font-size="12" text-anchor="middle" fill="var(--muted)">50</text>
+<line x1="288.0" y1="30" x2="288.0" y2="230" stroke="var(--line-2)" stroke-width="1"/>
+<text x="288.0" y="248" font-size="12" text-anchor="middle" fill="var(--muted)">75</text>
+<line x1="364.0" y1="30" x2="364.0" y2="230" stroke="var(--line-2)" stroke-width="1"/>
+<text x="364.0" y="248" font-size="12" text-anchor="middle" fill="var(--muted)">100</text>
+<line x1="440.0" y1="30" x2="440.0" y2="230" stroke="var(--line-2)" stroke-width="1"/>
+<text x="440.0" y="248" font-size="12" text-anchor="middle" fill="var(--muted)">125</text>
+<line x1="60" y1="230.0" x2="440" y2="230.0" stroke="var(--line-2)" stroke-width="1"/>
+<text x="54" y="234.0" font-size="12" text-anchor="end" fill="var(--muted)">70</text>
+<line x1="60" y1="190.0" x2="440" y2="190.0" stroke="var(--line-2)" stroke-width="1"/>
+<text x="54" y="194.0" font-size="12" text-anchor="end" fill="var(--muted)">75</text>
+<line x1="60" y1="150.0" x2="440" y2="150.0" stroke="var(--line-2)" stroke-width="1"/>
+<text x="54" y="154.0" font-size="12" text-anchor="end" fill="var(--muted)">80</text>
+<line x1="60" y1="110.0" x2="440" y2="110.0" stroke="var(--line-2)" stroke-width="1"/>
+<text x="54" y="114.0" font-size="12" text-anchor="end" fill="var(--muted)">85</text>
+<line x1="60" y1="70.0" x2="440" y2="70.0" stroke="var(--line-2)" stroke-width="1"/>
+<text x="54" y="74.0" font-size="12" text-anchor="end" fill="var(--muted)">90</text>
+<line x1="60" y1="30.0" x2="440" y2="30.0" stroke="var(--line-2)" stroke-width="1"/>
+<text x="54" y="34.0" font-size="12" text-anchor="end" fill="var(--muted)">95</text>
+<line x1="60" y1="230" x2="440" y2="230" stroke="var(--fg-2)" stroke-width="2"/><line x1="60" y1="230" x2="60" y2="30" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="250.0" y="274" font-size="13" text-anchor="middle" fill="var(--fg)" font-family="Barlow, sans-serif">carga (% de la potencia de placa)</text>
+<text x="16" y="130.0" font-size="13" text-anchor="middle" fill="var(--fg)" font-family="Barlow, sans-serif" transform="rotate(-90 16 130.0)">eficiencia (%)</text>
+<polyline points="90.4,201.4 98.0,169.8 105.6,147.0 113.2,129.9 120.8,116.7 128.4,106.2 136.0,97.8 143.6,90.9 151.2,85.1 158.8,80.4 166.4,76.4 174.0,73.0 181.6,70.1 189.2,67.7 196.8,65.6 204.4,63.8 212.0,62.3 219.6,61.0 227.2,59.9 234.8,59.0 242.4,58.3 250.0,57.6 257.6,57.1 265.2,56.8 272.8,56.5 280.4,56.3 288.0,56.1 295.6,56.1 303.2,56.1 310.8,56.1 318.4,56.3 326.0,56.4 333.6,56.6 341.2,56.9 348.8,57.2 356.4,57.5 364.0,57.8 371.6,58.2 379.2,58.6 386.8,59.1 394.4,59.5 402.0,60.0 409.6,60.5 417.2,61.0 424.8,61.6 432.4,62.1 440.0,62.7" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+<circle cx="90.4" cy="201.4" r="4" fill="var(--accent)"/>
+<text x="98.4" y="205.4" font-size="12" text-anchor="start" fill="var(--fg)">73,6 %</text>
+<circle cx="136.0" cy="97.8" r="4" fill="var(--accent)"/>
+<text x="144.0" y="109.8" font-size="12" text-anchor="start" fill="var(--fg)">86,5 %</text>
+<circle cx="298.6" cy="56.1" r="4" fill="var(--accent)"/>
+<text x="298.6" y="44.1" font-size="12" text-anchor="middle" fill="var(--fg)">máx. 91,7 %</text>
+<circle cx="364.0" cy="57.8" r="4" fill="var(--accent)"/>
+<text x="364.0" y="75.8" font-size="12" text-anchor="middle" fill="var(--fg)">91,5 %</text>
+</svg>

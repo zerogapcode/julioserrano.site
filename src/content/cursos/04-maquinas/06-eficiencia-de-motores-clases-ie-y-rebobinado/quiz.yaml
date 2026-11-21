@@ -1,0 +1,95 @@
+# Autoevaluación de M4-L06 · Eficiencia de motores: clases IE, ahorro y rebobinado
+# 8 preguntas; p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: relacionar
+    enunciado: "Relaciona cada grupo de pérdidas del motor con su causa."
+    pares:
+      - { izquierda: "Cobre del estator", derecha: "Corriente que circula por la resistencia del devanado del estator (I²·R)" }
+      - { izquierda: "Rotor", derecha: "Corriente inducida en las barras de la jaula; crece con el deslizamiento" }
+      - { izquierda: "Hierro", derecha: "Histéresis y corrientes parásitas en las chapas del núcleo" }
+      - { izquierda: "Mecánicas", derecha: "Rozamiento de los rodamientos y aire que mueve el ventilador" }
+      - { izquierda: "Adicionales con carga", derecha: "Flujos de dispersión y armónicos del campo" }
+    explicacion: "La IEC 60034-2-1 separa las pérdidas en esos cinco grupos. Hierro y mecánicas casi no cambian con la carga; cobre del estator, rotor y adicionales crecen más o menos con el cuadrado de la carga."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Una bomba con motor de 18,5 kW trabaja al 90 % de carga. El motor actual tiene 89,0 % de eficiencia y el nuevo, 93,6 %. ¿Cuántos kW deja de tomar de la red el motor nuevo?"
+    respuesta: { valor: 0.919, unidad: "kW", tolerancia: { rel: 0.02 }, decimales: 3 }
+    verificar: { expr: "18.5*0.9*(1/0.89-1/0.936)" }
+    erroresComunes:
+      - { valor: 0.766, tolerancia: { rel: 0.02 }, retro: "Multiplicaste la potencia por la diferencia de eficiencias, P·(η2 − η1). La potencia de entrada es P_eje/η: usa ΔP = P_eje·(1/η1 − 1/η2)." }
+      - { valor: 1.022, tolerancia: { rel: 0.02 }, retro: "Usaste los 18,5 kW de placa. El motor trabaja al 90 %: la potencia en el eje es 18,5 × 0,90 = 16,65 kW." }
+    explicacion: "P_eje = 18,5 × 0,90 = 16,65 kW. ΔP = 16,65 × (1/0,89 − 1/0,936) = 16,65 × (1,1236 − 1,0684) ≈ 0,919 kW."
+    dificultad: 2
+
+  - id: p03
+    tipo: ordenar
+    enunciado: "Ordena los pasos para calcular si conviene cambiar un motor por otro más eficiente."
+    elementos:
+      - "Calcula la potencia real en el eje con la carga medida."
+      - "Calcula la potencia que toma cada motor: P_eje dividida entre su eficiencia."
+      - "Resta las dos potencias de entrada para obtener ΔP."
+      - "Multiplica ΔP por las horas al año para obtener los kWh ahorrados."
+      - "Multiplica los kWh por el cargo por energía para obtener el ahorro anual."
+      - "Divide la diferencia de precio entre el ahorro anual para obtener el retorno."
+    explicacion: "Primero la carga real, luego la entrada de cada motor y su diferencia; después se pasa a energía con las horas, a dinero con la tarifa y, por último, al retorno con la inversión adicional."
+    dificultad: 1
+
+  - id: p04
+    tipo: opcion-unica
+    enunciado: "La eficiencia de placa de un motor supera el mínimo de IE2 para su potencia, pero no llega al mínimo de IE3. ¿Qué clase tiene?"
+    opciones:
+      - { texto: "IE2.", correcta: true, retro: "Correcto: pertenece a la clase más alta cuyo mínimo cumple, y esa es IE2." }
+      - { texto: "IE3, porque está más cerca de ese mínimo.", retro: "La clase no se redondea: hay que igualar o superar el mínimo de IE3, y este motor no lo alcanza." }
+      - { texto: "IE1, porque no llega a IE3.", retro: "También cumple IE1, pero se le asigna la clase más alta que alcanza: IE2." }
+      - { texto: "No se puede saber sin la curva de eficiencia a carga parcial.", retro: "La clasificación usa la eficiencia nominal a plena carga; la curva a carga parcial no hace falta." }
+    explicacion: "Cada clase fija un mínimo a plena carga según la potencia, los polos y la frecuencia. Un motor pertenece a la clase más alta cuyo mínimo iguala o supera su eficiencia de placa."
+    dificultad: 1
+
+  - id: p05
+    tipo: opcion-unica
+    enunciado: "Un motor de 37 kW mueve una bomba que pide 9 kW. ¿Qué pasa?"
+    opciones:
+      - { texto: "Trabaja cerca del 24 % de carga, con menor eficiencia y peor factor de potencia.", correcta: true, retro: "Correcto: 9/37 ≈ 0,24. A esa carga las pérdidas fijas pesan mucho y el factor de potencia cae." }
+      - { texto: "Es la mejor opción: un motor grande y con poca carga trabaja con más eficiencia.", retro: "Es al revés: la eficiencia baja por debajo del 40 % de carga, porque las pérdidas fijas (hierro y mecánicas) pesan más frente a la potencia útil." }
+      - { texto: "No cambia nada: la eficiencia de placa vale para cualquier carga.", retro: "La eficiencia de placa vale a plena carga; a carga parcial sigue la curva del motor." }
+      - { texto: "Se quema por sobrecarga.", retro: "Con 9 kW en un motor de 37 kW no hay sobrecarga; el problema es que trabaja sobredimensionado." }
+    explicacion: "El motor está sobredimensionado: trabaja al 24 % de su potencia, en la zona donde la eficiencia y el factor de potencia caen. Un motor de 11 kW trabajaría cerca del 82 %, en la parte plana de la curva."
+    dificultad: 2
+
+  - id: p06
+    tipo: verdadero-falso
+    enunciado: "Un motor rebobinado siempre pierde varios puntos de eficiencia, haga lo que haga el taller."
+    respuesta: false
+    retroVerdadero: "Es falso: con buenas prácticas (mismas espiras y sección, temperatura controlada al quitar el devanado viejo, prueba del núcleo) la eficiencia queda casi igual."
+    retroFalso: "Correcto: la pérdida de eficiencia viene de malas prácticas, como recalentar las chapas o poner menos cobre; con buenas prácticas casi no cambia."
+    explicacion: "El rebobinado puede conservar la eficiencia si el taller sigue buenas prácticas, como las de IEC 60034-23 o ANSI/EASA AR100. Pide el informe con la prueba del núcleo y la corriente en vacío."
+    dificultad: 1
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M1-L02
+    enunciado: "Un motor toma 8,2 kW de la red y entrega 7,5 kW en el eje. ¿Cuál es su eficiencia, en %?"
+    respuesta: { valor: 91.5, unidad: "%", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "7.5/8.2*100" }
+    erroresComunes:
+      - { valor: 109.3, tolerancia: { abs: 0.3 }, retro: "Dividiste la entrada entre la salida. La eficiencia es salida / entrada y nunca pasa de 100 %." }
+      - { valor: 8.5, tolerancia: { abs: 0.2 }, retro: "Eso es el porcentaje de pérdidas (0,7 / 8,2). La eficiencia es lo que sale: 100 % − 8,5 % = 91,5 %." }
+    explicacion: "η = P_salida / P_entrada = 7,5 / 8,2 = 0,915 = 91,5 %. Los 0,7 kW restantes son pérdidas en calor."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M4-L05
+    enunciado: "Cambias un motor rebobinado por uno IE3 de la misma potencia, con otra corriente de placa. ¿Qué haces con el relé térmico -F2?"
+    opciones:
+      - { texto: "Lo reajustas con la corriente de placa del motor nuevo.", correcta: true, retro: "Correcto: la protección contra sobrecarga se calcula con la corriente de placa del motor que está instalado." }
+      - { texto: "Lo dejas igual, porque la potencia es la misma.", retro: "La corriente de placa cambia con la eficiencia y el factor de potencia; un ajuste viejo puede quedar alto o bajo." }
+      - { texto: "Lo ajustas con la corriente de la Tabla 430.250.", retro: "La corriente de tabla sirve para conductores y protección contra cortocircuito; el relé térmico se ajusta con la de placa." }
+      - { texto: "Lo subes al máximo para que no dispare con la mayor corriente de arranque.", retro: "El arranque lo soporta la clase de disparo del relé; subir el ajuste deja el motor sin protección contra sobrecarga." }
+    explicacion: "El CEN pide ajustar la protección contra sobrecarga con la corriente de placa del motor (Sección 430.32). Al cambiar de motor cambia la placa, así que se reajusta -F2. Este criterio está en revisión técnica contra el texto del CEN 2009."
+    dificultad: 2

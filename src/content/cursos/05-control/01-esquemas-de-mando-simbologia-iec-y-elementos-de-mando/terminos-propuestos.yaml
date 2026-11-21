@@ -1,0 +1,22 @@
+# Términos que usa M5-L01 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+terminos:
+  - slug: cifra-de-orden
+    termino: "cifra de orden"
+    categoria: control
+    definicion: "Primera cifra del número de un borne auxiliar: numera el contacto dentro del aparato (13-14 es el primero, 23-24 el segundo)."
+    relacionados: [cifra-de-funcion, numeracion-de-bornes]
+    leccion: M5-L01
+  - slug: apertura-positiva
+    termino: "apertura positiva"
+    ingles: "positive opening"
+    categoria: control
+    definicion: "Separación de un contacto NC por la fuerza del mecanismo, aunque esté pegado; la exigen las setas de emergencia."
+    relacionados: [pulsador-de-parada-de-emergencia, contacto-normalmente-cerrado]
+    leccion: M5-L01
+  - slug: diagrama-de-escalera
+    termino: "diagrama de escalera"
+    ingles: "ladder diagram"
+    categoria: control
+    definicion: "Forma estadounidense del esquema de mando, con las barras a los lados y los peldaños horizontales."
+    relacionados: [esquema-desarrollado, lenguaje-ladder]
+    leccion: M5-L01

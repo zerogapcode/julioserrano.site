@@ -1,0 +1,84 @@
+# Autoevaluación de M4-L09 · Energía de respaldo: transferencia, UPS y fotovoltaica
+# 7 preguntas; p06 y p07 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "¿Cuál es la razón principal para conectar una planta a una instalación solo a través de un interruptor de transferencia?"
+    opciones:
+      - { texto: "Impedir que la planta y la red queden conectadas a la vez y que la planta energice la línea de distribución.", correcta: true, retro: "Correcto: el mecanismo de la transferencia impide la conexión simultánea, y con ella la energización inversa que pone en peligro al liniero." }
+      - { texto: "Proteger la planta contra sobrecarga.", retro: "Eso lo hace el interruptor automático de la planta. La transferencia elige la fuente; no reemplaza la protección contra sobrecorriente." }
+      - { texto: "Subir la tensión de la planta hasta la de la red.", retro: "La transferencia no cambia tensiones: conmuta. La planta ya trabaja a la tensión de la instalación." }
+      - { texto: "Mejorar el factor de potencia de las cargas.", retro: "El factor de potencia depende de las cargas y se corrige con capacitores (M1-L08), no con la transferencia." }
+    explicacion: "Sin transferencia, la energía de la planta sale por la acometida y el transformador del poste la eleva a la tensión de la línea. Además, cuando la red vuelve, encuentra la planta conectada y fuera de fase. La transferencia conecta las cargas a una sola fuente cada vez."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Un corte necesita 2400 Wh. El banco es de 24 V, de LiFePO4 con DoD de 80 %, y el inversor tiene un rendimiento de 90 %. ¿Qué capacidad mínima, en Ah, necesita el banco?"
+    respuesta: { valor: 138.9, unidad: "Ah", tolerancia: { rel: 0.01 }, decimales: 1 }
+    verificar: { expr: "2400/(24*0.8*0.9)" }
+    erroresComunes:
+      - { valor: 100, tolerancia: { rel: 0.01 }, retro: "Dividiste solo entre la tensión. Falta descontar la DoD y el rendimiento del inversor: el banco sale pequeño." }
+      - { valor: 111.1, tolerancia: { rel: 0.01 }, retro: "Olvidaste la DoD: del banco solo aprovechas el 80 % de su carga." }
+      - { valor: 125, tolerancia: { rel: 0.01 }, retro: "Olvidaste el rendimiento del inversor: pierde un 10 % de la energía." }
+    explicacion: "C = E / (V · DoD · η) = 2400 Wh / (24 V · 0,8 · 0,9) = 138,9 Ah."
+    dificultad: 2
+
+  - id: p03
+    tipo: relacionar
+    enunciado: "Relaciona cada equipo con lo que hace cuando falta la red."
+    pares:
+      - { izquierda: "UPS fuera de línea", derecha: "Pasa la carga al inversor con un corte de milisegundos" }
+      - { izquierda: "UPS en línea", derecha: "Sigue alimentando desde el inversor, sin transferencia" }
+      - { izquierda: "Inversor de conexión a red", derecha: "Se apaga para no energizar la línea" }
+      - { izquierda: "Inversor híbrido con baterías", derecha: "Alimenta las cargas críticas desde las baterías y los módulos" }
+      - { izquierda: "Transferencia automática", derecha: "Arranca la planta y transfiere cuando tiene tensión y frecuencia correctas" }
+    explicacion: "La UPS fuera de línea necesita conmutar; la en línea (doble conversión) siempre alimenta desde el inversor. El inversor de conexión a red tiene protección antiisla y se apaga sin red. El híbrido trabaja con baterías. La transferencia automática espera a que la planta esté estable antes de pasarle la carga."
+    dificultad: 2
+
+  - id: p04
+    tipo: verdadero-falso
+    enunciado: "Si abres el interruptor de CA del inversor en un día soleado, los conductores de la cadena fotovoltaica quedan sin tensión."
+    respuesta: false
+    retroVerdadero: "Es falso: los módulos producen tensión siempre que les llega luz. El interruptor de CA no corta la CC de la cadena."
+    retroFalso: "Correcto: la cadena sigue con tensión mientras haya luz. Hay que abrir el seccionador de CC y, para tocar conectores, tapar los módulos."
+    explicacion: "Un módulo es una fuente de CC que no se puede apagar mientras haya luz. Por eso los sistemas fotovoltaicos llevan seccionador de CC, y trabajar en ellos exige bloquear todas las fuentes y verificar la ausencia de tensión en CC."
+    dificultad: 1
+
+  - id: p05
+    tipo: ordenar
+    enunciado: "Se va la luz en un comercio con planta y transferencia manual. Ordena los pasos para pasar la carga a la planta."
+    elementos:
+      - "Comprueba que la transferencia está en «Red» o en «0» y abre los interruptores de las cargas grandes."
+      - "Arranca la planta sin carga."
+      - "Espera a que la tensión y la frecuencia de la planta estén estables."
+      - "Pasa la transferencia a «Planta»."
+      - "Conecta las cargas una por una, empezando por el motor mayor."
+    explicacion: "La planta arranca sin carga y se le pasa la carga cuando está estable. Las cargas se conectan escalonadas, con el motor mayor primero, para que su arranque no tumbe la tensión con todo lo demás encendido (M4-L08). En ningún momento quedan conectadas la red y la planta a la vez."
+    dificultad: 2
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M4-L08
+    enunciado: "Una planta tiene un alternador de 4 polos. ¿A qué velocidad debe girar el motor para dar 60 Hz?"
+    opciones:
+      - { texto: "1800 rpm", correcta: true, retro: "Correcto: n = 120 · f / P = 120 · 60 / 4 = 1800 rpm." }
+      - { texto: "3600 rpm", retro: "Esa es la velocidad de un alternador de 2 polos: 120 · 60 / 2." }
+      - { texto: "1750 rpm", retro: "1750 rpm es una velocidad típica de motor de inducción, con deslizamiento. El alternador es síncrono: gira exactamente a la velocidad que da la frecuencia." }
+      - { texto: "900 rpm", retro: "Esa corresponde a 8 polos: 120 · 60 / 8." }
+    explicacion: "En el alternador síncrono, f = P · n / 120. Para 60 Hz y 4 polos, n = 1800 rpm. Si el regulador de velocidad deja caer las rpm, cae la frecuencia, y la transferencia automática no debe pasar la carga hasta que se estabilice."
+    dificultad: 1
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M4-L01
+    enunciado: "Un transformador de poste de 25 kVA es de 13 800/240 V. ¿Cuál es su corriente nominal en el secundario?"
+    respuesta: { valor: 104.2, unidad: "A", tolerancia: { rel: 0.01 }, decimales: 1 }
+    verificar: { expr: "25000/240" }
+    erroresComunes:
+      - { valor: 1.81, tolerancia: { rel: 0.02 }, retro: "Esa es la corriente del primario, a 13 800 V. La del secundario usa 240 V." }
+      - { valor: 0.104, tolerancia: { rel: 0.02 }, retro: "Dejaste la potencia en kVA: pásala a VA (25 000 VA) antes de dividir." }
+    explicacion: "I₂ = S / V₂ = 25 000 VA / 240 V = 104,2 A. La misma relación que reduce la tensión de 13 800 V a 240 V la eleva si una planta alimenta el secundario: por eso la energización inversa es tan peligrosa."
+    dificultad: 1

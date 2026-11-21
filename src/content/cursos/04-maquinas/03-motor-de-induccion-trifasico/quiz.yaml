@@ -1,0 +1,96 @@
+# Autoevaluación de M4-L03 · Motor de inducción: campo giratorio y deslizamiento
+# 8 preguntas: p06, p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: numerica
+    enunciado: "Un motor de 8 polos trabaja a 60 Hz y su placa marca 870 rpm. ¿Cuál es su deslizamiento a plena carga, en porcentaje?"
+    respuesta: { valor: 3.33, unidad: "%", tolerancia: { abs: 0.05 }, decimales: 2 }
+    verificar: { expr: "(120*60/8-870)/(120*60/8)*100" }
+    erroresComunes:
+      - { valor: 0.0333, tolerancia: { abs: 0.001 }, retro: "Ese es el deslizamiento como fracción. Multiplícalo por 100 para expresarlo en porcentaje: 3,33 %." }
+      - { valor: 3.45, tolerancia: { abs: 0.03 }, retro: "Dividiste entre la velocidad del rotor (870 rpm). El deslizamiento se divide entre la velocidad sincrónica: 30/900." }
+      - { valor: 96.67, tolerancia: { abs: 0.1 }, retro: "Calculaste n/n_s: la velocidad del rotor como porcentaje de la sincrónica. El deslizamiento es lo que falta para llegar al 100 %." }
+    explicacion: "n_s = 120 · 60 / 8 = 900 rpm. s = (900 − 870)/900 = 0,0333 = 3,33 %, dentro del rango normal de 1 % a 5 %."
+    dificultad: 2
+
+  - id: p02
+    tipo: opcion-unica
+    enunciado: "La placa de un motor trifásico marca 60 Hz y 1170 rpm, pero no indica los polos. ¿Cuántos tiene?"
+    opciones:
+      - { texto: "6 polos.", correcta: true, retro: "Correcto: la velocidad sincrónica inmediatamente superior a 1170 rpm es 1200 rpm, que corresponde a 6 polos; el deslizamiento es 2,5 %." }
+      - { texto: "4 polos.", retro: "Con 4 polos n_s = 1800 rpm y el deslizamiento sería 35 %: imposible a plena carga en un motor sano." }
+      - { texto: "8 polos.", retro: "Con 8 polos n_s = 900 rpm. Como motor, el rotor nunca gira por encima de la velocidad sincrónica." }
+      - { texto: "3 polos, uno por fase.", retro: "Los polos siempre van en pares (norte y sur): 2, 4, 6, 8… No hay motores de 3 polos." }
+    explicacion: "Busca la velocidad sincrónica de 60 Hz (3600, 1800, 1200 o 900 rpm) inmediatamente superior a la de placa: 1200 rpm. P = 120 · 60 / 1200 = 6 polos."
+    dificultad: 1
+
+  - id: p03
+    tipo: opcion-unica
+    enunciado: "¿Por qué el rotor de un motor de inducción, trabajando como motor, no puede girar a la velocidad sincrónica?"
+    opciones:
+      - { texto: "Porque sin diferencia de velocidad el campo no corta las barras: no hay tensión inducida, ni corriente, ni par.", correcta: true, retro: "Correcto: el par nace de las corrientes inducidas, y estas necesitan que el campo se mueva respecto del rotor." }
+      - { texto: "Porque el rozamiento de los rodamientos lo frena.", retro: "El rozamiento es una carga más, pero no es la causa: aunque no existiera, a la velocidad sincrónica el rotor no tendría par." }
+      - { texto: "Porque el rotor tiene más polos que el estator.", retro: "El rotor de jaula toma el mismo número de polos que el campo del estator; no tiene polos propios distintos." }
+      - { texto: "Porque la frecuencia del rotor es mayor que la de la red.", retro: "Es al revés: en marcha la frecuencia del rotor es s · f, apenas unos hercios." }
+    explicacion: "El motor de inducción necesita deslizamiento: la diferencia entre n_s y n hace que el campo corte las barras, induzca corrientes y produzca par. Por eso en placa siempre aparece una velocidad algo menor que la sincrónica."
+    dificultad: 1
+
+  - id: p04
+    tipo: verdadero-falso
+    enunciado: "Un motor conectado L1→U1, L2→V1, L3→W1 se reconecta L2→U1, L3→V1, L1→W1. Con ese cambio, el motor gira al revés."
+    respuesta: false
+    retroVerdadero: "Es falso: moviste las tres fases en rotación y la secuencia que ven U1, V1 y W1 sigue siendo L1-L2-L3 desplazada. El giro no cambia."
+    retroFalso: "Correcto: es una rotación de las tres fases; la secuencia no cambia y el motor gira igual. Para invertirlo hay que intercambiar solo dos."
+    explicacion: "El sentido del campo giratorio lo fija el orden de la secuencia. Una rotación cíclica (L1-L2-L3 → L2-L3-L1) conserva ese orden. Intercambiar dos fases, por ejemplo L1 y L3, lo invierte: así lo hace el contactor -K2 de un arrancador inversor."
+    dificultad: 2
+
+  - id: p05
+    tipo: ordenar
+    enunciado: "Ordena los puntos de la curva par-velocidad de un motor de diseño B, desde el rotor parado hasta la velocidad sincrónica."
+    elementos:
+      - "Par de arranque, con el rotor parado (s = 1)."
+      - "Par mínimo, durante la aceleración."
+      - "Par máximo, cerca de la velocidad nominal."
+      - "Punto de trabajo a plena carga (par nominal)."
+      - "Velocidad sincrónica: el par se hace cero."
+    explicacion: "Al arrancar el motor entrega el par de arranque; durante la aceleración pasa por un mínimo y luego sube hasta el par máximo. Pasado ese punto, el par cae casi en línea recta y cruza el par nominal en el punto de trabajo (1 % a 5 % de deslizamiento). A la velocidad sincrónica el par sería cero."
+    dificultad: 2
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M4-L01
+    enunciado: "Un transformador de 480/120 V entrega 20 A en el secundario. Despreciando las pérdidas, ¿qué corriente toma el primario?"
+    opciones:
+      - { texto: "5 A.", correcta: true, retro: "Correcto: a = 480/120 = 4 e I1 = I2/a = 20/4 = 5 A. Los VA se conservan: 480 · 5 = 120 · 20 = 2400 VA." }
+      - { texto: "80 A.", retro: "Multiplicaste por la relación. El lado de mayor tensión lleva menos corriente: I1 = I2/a." }
+      - { texto: "20 A.", retro: "La corriente cambia en proporción inversa a la tensión; solo serían iguales con relación 1:1." }
+      - { texto: "1,25 A.", retro: "Dividiste dos veces entre la relación. I1 = 20/4 = 5 A." }
+    explicacion: "En el transformador I1/I2 = V2/V1: 20 A · 120/480 = 5 A. El motor de inducción funciona parecido: el rotor es un secundario que gira y, cuando su corriente sube con la carga, el estator toma más corriente de la red."
+    dificultad: 1
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M1-L09
+    enunciado: "Un motor trifásico toma 40 A de línea en una red de 480 V con factor de potencia 0,85. ¿Qué potencia activa toma de la red, en kW?"
+    respuesta: { valor: 28.3, unidad: "kW", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "sqrt(3)*480*40*0.85/1000" }
+    erroresComunes:
+      - { valor: 16.32, tolerancia: { abs: 0.2 }, retro: "Te faltó el √3: en trifásico, con tensión y corriente de línea, P = √3 · V_L · I_L · FP." }
+      - { valor: 33.26, tolerancia: { abs: 0.2 }, retro: "Esa es la potencia aparente en kVA: falta multiplicar por el factor de potencia 0,85." }
+      - { valor: 48.96, tolerancia: { abs: 0.2 }, retro: "Multiplicaste por 3 en vez de por √3. El 3 va solo con valores de fase." }
+    explicacion: "P = √3 · 480 V · 40 A · 0,85 = 28 267 W ≈ 28,3 kW. Es la potencia que toma de la red; la del eje es menor por las pérdidas del motor."
+    dificultad: 2
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M1-L05
+    enunciado: "¿Por qué los núcleos del estator y del rotor se hacen con chapas delgadas de acero al silicio, aisladas entre sí?"
+    opciones:
+      - { texto: "Para cortar el camino de las corrientes parásitas y reducir las pérdidas en el hierro.", correcta: true, retro: "Correcto: el flujo alterno induce corrientes en el propio núcleo; las chapas aisladas las encierran en lazos pequeños y las pérdidas bajan mucho." }
+      - { texto: "Para que el motor pese menos.", retro: "El volumen de hierro es el mismo; las chapas no aligeran el núcleo." }
+      - { texto: "Para aislar el devanado de la carcasa.", retro: "Eso lo hace el aislamiento de las ranuras y del alambre esmaltado, no el laminado del núcleo." }
+      - { texto: "Para aumentar la resistencia del devanado.", retro: "El laminado actúa sobre el núcleo, no sobre el cobre del devanado." }
+    explicacion: "Por la ley de Faraday, el flujo que cambia induce tensión en cualquier conductor, también en el hierro. En un núcleo macizo circularían corrientes parásitas grandes que lo calentarían; con chapas aisladas, cada lazo queda dentro de una chapa delgada."
+    dificultad: 1

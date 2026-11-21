@@ -1,6 +1,228 @@
 ---
 codigo: M4-L03
-titulo: "Motor de inducción trifásico: campo giratorio, deslizamiento y par"
-estado: borrador
-actualizado: 2026-11-18
+titulo: "Motor de inducción: campo giratorio y deslizamiento"
+descripcion: "Cómo el campo giratorio del estator mueve el rotor de jaula, por qué el motor gira un poco por debajo de la velocidad sincrónica y cómo se invierte su giro."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 11
+objetivos:
+  - "Identificar las partes de un motor de inducción cerrado con ventilación exterior y distinguir el rotor de jaula del rotor bobinado."
+  - "Explicar cómo tres corrientes desfasadas 120° crean un campo magnético giratorio."
+  - "Calcular la velocidad sincrónica, el número de polos y el deslizamiento con la frecuencia y la velocidad de placa."
+  - "Interpretar la curva par-velocidad y estimar la corriente de arranque de un motor."
+  - "Invertir el sentido de giro intercambiando dos fases y verificarlo sin riesgo para la máquina."
+terminosClave:
+  - { slug: motor-de-induccion, definicion: "Motor de CA en el que el campo giratorio del estator induce las corrientes del rotor; el rotor no recibe corriente de afuera." }
+  - { slug: campo-magnetico-giratorio, definicion: "Campo de valor constante que gira dentro del estator, creado por tres devanados desplazados 120° y alimentados con corrientes trifásicas." }
+  - { slug: velocidad-sincronica, definicion: "Velocidad del campo giratorio: n_s = 120·f/P, con P = número de polos; a 60 Hz, 1800 rpm para 4 polos." }
+  - { slug: deslizamiento, definicion: "Diferencia relativa entre la velocidad sincrónica y la del rotor: s = (n_s − n)/n_s; a plena carga suele estar entre 1 % y 5 %." }
+  - { slug: curva-par-velocidad, definicion: "Gráfico del par que entrega el motor desde rotor parado hasta la velocidad sincrónica: par de arranque, par mínimo, par máximo y punto de trabajo." }
+  - { slug: corriente-de-arranque, definicion: "Corriente que toma el motor mientras acelera; con arranque directo suele ser de 6 a 8 veces la corriente nominal." }
+prerrequisitos: [M1-L05, M1-L09]
+repasoDe: [M1-L05, M1-L09, M4-L01]
+herramientas:
+  - { tipo: calculadora, id: conversor-de-unidades }
+  - { tipo: simulador, id: inversion-de-giro, retos: [r1] }
+practicas: []
+fichas: []
+normas: ["IEC 60034-1", "IEC 60034-8", "IEC 60034-12", "NEMA MG 1"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-20
 ---
+
+## ¿Por qué importa?
+
+En un edificio de Valencia cambian el motor de la bomba del hidroneumático. Arranca, suena normal, pero la presión no sube: la bomba gira al revés. El técnico del turno siguiente mide 1750 rpm en un motor «de 1800» y sospecha que está fallando. Los dos casos se resuelven con lo mismo: entender cómo el estator crea un campo que gira y por qué el rotor lo persigue sin alcanzarlo.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿Qué hace falta para que se induzca tensión en una espira?">Que el flujo que la atraviesa cambie: porque la corriente que lo crea es alterna o porque la espira y el campo se mueven uno respecto del otro (ley de Faraday). Sin cambio de flujo no hay tensión inducida.</Comprueba>
+
+<Comprueba pregunta="En un sistema trifásico, ¿cuántos grados separan las tres tensiones y qué es la secuencia de fases?">Están desfasadas 120°. La secuencia es el orden en que llegan a su máximo: L1-L2-L3 (R-S-T) o la inversa, L1-L3-L2.</Comprueba>
+
+## Partes del motor: estator, rotor y carcasa
+
+El motor de inducción trifásico es la máquina más común de la industria: mueve bombas, ventiladores, compresores, cintas y molinos. Tiene dos partes activas separadas por un entrehierro muy pequeño: el estator, que está quieto, y el rotor, que gira.
+
+El estator es un cilindro hueco de chapas de acero al silicio, aisladas entre sí para frenar las corrientes parásitas. En sus ranuras va un devanado trifásico: tres bobinados iguales, desplazados 120° alrededor del cilindro. Sus seis puntas salen a la caja de bornes como U1-U2, V1-V2 y W1-W2.
+
+<Revision id="m4-l03-r01" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Uso coloquial de «embobinado» por devanado en talleres venezolanos; confirmar.">
+En el taller, al devanado se le dice también «embobinado».
+</Revision>
+
+El rotor de jaula de ardilla es otro paquete de chapas con barras de aluminio o cobre en sus ranuras, unidas en cada extremo por un anillo. No tiene escobillas ni recibe corriente de afuera: sus corrientes se inducen. Las barras suelen ir algo inclinadas para que el motor arranque sin tirones y haga menos ruido.
+
+El rotor bobinado lleva un devanado trifásico que sale por anillos rozantes y escobillas. Con resistencias externas se sube el par de arranque y se baja la corriente. Se usó en grúas, molinos y trituradoras; hoy casi siempre se prefiere un motor de jaula con variador de frecuencia.
+
+El motor más común en planta es el cerrado con ventilación exterior (en inglés, TEFC). Un ventilador en el eje, detrás de una tapa con rejilla, sopla aire sobre las aletas de la carcasa. Los rodamientos van en las tapas: la del lado de accionamiento (LA), donde sale el eje con su chaveta, y la del lado opuesto (LOA).
+
+<Figura src="./img/m4-l03-f01.svg" alt="Despiece de un motor cerrado con ventilación exterior. Arriba, de izquierda a derecha: tapa del lado de accionamiento (LA), carcasa con aletas y caja de bornes que contiene el estator de chapas con su devanado, tapa del lado opuesto (LOA), ventilador y tapa del ventilador con rejilla. Abajo, el rotor de jaula con barras inclinadas y anillos en los extremos, montado en el eje con su chaveta del lado LA y un rodamiento a cada lado." pie="Despiece de un motor cerrado con ventilación exterior: el rotor de jaula va dentro del estator, apoyado en los rodamientos de las dos tapas." />
+
+<Comprueba pregunta="Si el rotor de jaula no tiene escobillas ni conexión eléctrica, ¿de dónde sale la corriente de sus barras?">Se induce: el campo giratorio del estator corta las barras, induce en ellas una tensión y, como los anillos las cortocircuitan, circula corriente. Por eso se llama motor «de inducción».</Comprueba>
+
+## El campo giratorio y la velocidad sincrónica
+
+Cada devanado del estator, solo, crea un campo que pulsa: crece, se anula y se invierte, pero no se mueve. Con los tres devanados desplazados 120° en el espacio y alimentados con corrientes desfasadas 120° en el tiempo, la suma de los tres campos tiene valor constante (1,5 veces el máximo de una fase) y gira.
+
+La figura muestra cuatro instantes separados un cuarto de ciclo. En cada uno, la fase con más corriente «tira» del campo hacia su eje. Al pasar el máximo de L1 a L2 y luego a L3, el campo avanza en ese mismo orden: el sentido de giro lo fija la secuencia de fases.
+
+<Figura src="./img/m4-l03-f02.svg" alt="Arriba, las tres corrientes senoidales L1, L2 y L3 durante un ciclo, con cuatro instantes marcados cada 90°. Abajo, el estator en esos cuatro instantes con los ejes de L1, L2 y L3 separados 120° y la flecha del campo B: en el instante 1 (L1 = 0, L2 = −0,87, L3 = +0,87) apunta hacia abajo; en el 2 (L1 = +1) apunta al eje de L1; en el 3 hacia arriba; en el 4 (L1 = −1) al lado opuesto de L1. El campo da una vuelta completa por ciclo." pie="Estator de 2 polos en cuatro instantes: el campo B conserva su valor y avanza 90° cada cuarto de ciclo, en el orden L1-L2-L3." />
+
+Con un devanado de 2 polos, el campo da una vuelta por cada ciclo: a 60 Hz, 60 vueltas por segundo, o sea 3600 rpm. Si el devanado forma 4 polos, cada ciclo avanza solo media vuelta y el campo gira a 1800 rpm. Esa velocidad del campo es la velocidad sincrónica.
+
+<Formula nombre="Velocidad sincrónica" variables={[{s:'n_s', d:'velocidad sincrónica', u:'rpm'}, {s:'f', d:'frecuencia de la red', u:'Hz'}, {s:'P', d:'número de polos del devanado (siempre par)'}]}>
+
+$$
+n_s = \frac{120 \cdot f}{P}
+$$
+
+</Formula>
+
+A 60 Hz salen cuatro valores que conviene memorizar: 3600 rpm con 2 polos, 1800 con 4, 1200 con 6 y 900 con 8. No hay motores de inducción de 1500 o 3000 rpm a 60 Hz: esas son velocidades de redes de 50 Hz.
+
+<Nota tipo="recuerda">
+Los catálogos IEC escriben $n_s = 60 \cdot f / p$, donde $p$ son los **pares** de polos. Un motor de 4 polos tiene $p = 2$: $60 \cdot 60 / 2 = 1800$ rpm. Es la misma fórmula; el error está en mezclar las dos y meter 2 polos donde van pares.
+</Nota>
+
+<Comprueba pregunta="Un motor de 4 polos se alimenta con 50 Hz. ¿Cuál es su velocidad sincrónica?">$n_s = 120 \cdot 50 / 4 = 1500$ rpm. La velocidad sincrónica es proporcional a la frecuencia: por eso un variador cambia la velocidad cambiando la frecuencia.</Comprueba>
+
+## Deslizamiento, par y corriente de arranque
+
+El rotor no puede alcanzar al campo. Si girara a la velocidad sincrónica, el campo no cortaría las barras, no habría tensión inducida ni corriente, y sin corriente no hay par. Por eso gira un poco más despacio. La diferencia relativa se llama deslizamiento:
+
+<Formula nombre="Deslizamiento y frecuencia del rotor" variables={[{s:'s', d:'deslizamiento (fracción; × 100 para %)'}, {s:'n_s', d:'velocidad sincrónica', u:'rpm'}, {s:'n', d:'velocidad del rotor', u:'rpm'}, {s:'f_r', d:'frecuencia de las corrientes del rotor', u:'Hz'}, {s:'f', d:'frecuencia de la red', u:'Hz'}]}>
+
+$$
+s = \frac{n_s - n}{n_s} \qquad f_r = s \cdot f
+$$
+
+</Formula>
+
+En vacío, el deslizamiento es mínimo y el motor gira casi a la velocidad sincrónica. Al cargarlo, se frena un poco, aumenta el deslizamiento, aumentan la tensión y la corriente del rotor y aumenta el par, hasta equilibrar la carga. A plena carga, un motor industrial suele deslizar entre 1 % y 5 %: el «1750» de la placa es normal.
+
+El motor se comporta como un transformador cuyo secundario gira (M4-L01). Cuando la carga sube la corriente del rotor, el estator toma más corriente de la red, como el primario sigue al secundario.
+
+Al arrancar, el rotor está parado: $s = 1$ y sus corrientes tienen 60 Hz. La tensión inducida es máxima, la corriente es muy alta y el factor de potencia, bajo.
+
+<Revision id="m4-l03-r02" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Rango típico de la corriente de arranque de motores de jaula; el valor exacto de cada motor sale de su letra de código o de los datos del fabricante.">
+Con arranque directo, la corriente de arranque suele ser de 6 a 8 veces la nominal y dura hasta que el motor se acerca a su velocidad. Por eso los motores grandes provocan caídas de tensión al arrancar.
+</Revision>
+
+<Figura src="./img/m4-l03-f03.svg" alt="Gráfico de par y corriente, en porcentaje de los valores nominales, contra la velocidad de 0 a 100 % de la sincrónica. El par (línea continua) arranca en 180 %, baja a un mínimo de unos 155 % hacia el 25 % de velocidad, sube a un máximo de 250 % hacia el 85 % y cae hasta 100 % en el punto de plena carga, cerca del 97 %, y a cero en la velocidad sincrónica. La corriente (línea discontinua) arranca en unos 650 %, se mantiene alta durante casi toda la aceleración y cae a 100 % en plena carga." pie="Curvas típicas de un motor de diseño B, orientativas: los valores de cada motor los da su fabricante." />
+
+La curva par-velocidad tiene cuatro puntos clave. El par de arranque, con el rotor parado. El par mínimo, durante la aceleración. El par máximo, cerca de la velocidad nominal: si la carga lo supera, el motor se frena y se cala. Y el punto de trabajo, donde el par del motor iguala al de la carga.
+
+<Comprueba pregunta="Un motor acelera bien pero, ya en marcha, la carga de una trituradora sube por encima de su par máximo. ¿Qué pasa con la velocidad y con la corriente?">El motor sale de la zona estable: la velocidad cae hacia cero y la corriente sube hacia la de arranque. Si la protección contra sobrecarga no lo desconecta a tiempo, el devanado se recalienta.</Comprueba>
+
+## Sentido de giro y letras de diseño NEMA
+
+El campo gira en el orden de la secuencia que llega a los bornes. Si intercambias dos fases cualesquiera, la secuencia se invierte y el motor gira al revés. Es lo que hace un arrancador inversor: su segundo contactor cambia L1 por L3 (M5-L05). Rotar las tres fases (L1 a V1, L2 a W1, L3 a U1) no cambia nada: la secuencia sigue igual.
+
+<Figura src="./img/m4-l03-f04.svg" alt="Dos conexiones de un motor trifásico. Adelante: L1 a U1, L2 a V1 y L3 a W1, secuencia L1-L2-L3 y giro horario. Atrás: L1 va a W1 y L3 a U1, L2 sigue en V1; al intercambiar dos fases el motor gira en sentido antihorario." pie="Intercambiar dos fases invierte la secuencia y el giro. Sentido visto desde el lado de accionamiento." />
+
+<Revision id="m4-l03-r03" tipo="normativa" severidad="media" ref="IEC 60034-8" confianza="media" estado="pendiente" motivo="Convención de sentido de giro de IEC 60034-8 citada de memoria; NEMA usa otra referencia de observación. Cotejar con la edición vigente.">
+Según la IEC 60034-8, con la secuencia L1-L2-L3 conectada a U1-V1-W1, el motor gira en sentido horario visto desde el lado de accionamiento. Aun así, en la instalación el giro se comprueba siempre, porque nadie garantiza la secuencia de la red.
+</Revision>
+
+Los motores de jaula también se distinguen por su letra de diseño NEMA, que describe la forma de la curva par-velocidad. Los fabricantes la logran con la forma y el material de las barras. La IEC 60034-12 usa los diseños N y H con una idea parecida.
+
+<Revision id="m4-l03-r04" tipo="tabla" severidad="alta" ref="NEMA MG 1, parte 12" confianza="media" estado="pendiente" motivo="Descripción cualitativa y límites de deslizamiento de las letras de diseño tomados de memoria de NEMA MG 1; no hay tabla verificada en src/data/tablas.">
+<Tabla titulo="Letras de diseño NEMA (resumen cualitativo)" fuente="NEMA MG 1, referencia internacional">
+
+| Diseño | Par de arranque | Deslizamiento | Uso típico |
+|---|---|---|---|
+| A | Normal; corriente de arranque sin límite | 5 % o menos | Poco común hoy |
+| B | Normal, con corriente de arranque limitada | 5 % o menos | Bombas, ventiladores, uso general |
+| C | Alto | 5 % o menos | Cintas cargadas, compresores de pistón |
+| D | Muy alto | 5 % o más | Prensas, grúas, cargas de gran inercia |
+
+</Tabla>
+</Revision>
+
+<Revision id="m4-l03-r05" tipo="normativa" severidad="baja" ref="CEN, Sección 430.7(B)" confianza="media" estado="pendiente" motivo="Distinción entre letra de diseño (NEMA MG 1) y letra de código (kVA de rotor bloqueado por HP); numeración tomada del NEC 2005/2008.">
+No la confundas con la letra de código de la placa: esa indica los kVA de rotor bloqueado por HP <Norma ref="CEN, Sección 430.7(B)" /> y la estudias en M4-L04.
+</Revision>
+
+<Comprueba pregunta="Un electricista cambia L1 a V1, L2 a W1 y L3 a U1 para invertir una bomba. ¿Lo logra?">No. Es una rotación de las tres fases: la secuencia que ve el motor sigue siendo la misma y gira igual. Hay que intercambiar solo dos, por ejemplo L1 y L3.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Polos, deslizamiento y corriente de arranque de una bomba" verificar={[{expr:'120*60/1800', esperado:4}, {expr:'(1800-1750)/1800*100', esperado:2.78}, {expr:'(1800-1750)/1800*60', esperado:1.67}, {expr:'6*12.4', esperado:74.4}, {expr:'8*12.4', esperado:99.2}, {expr:'1800*(1-0.02778)', esperado:1750}]}>
+  <Datos>Placa del motor de una bomba centrífuga: 10 HP (7,5 kW), 460 V, 60 Hz, 1750 rpm, corriente nominal 12,4 A. La placa no indica los polos.</Datos>
+  <Paso n="1" titulo="Deduce la velocidad sincrónica y los polos">A 60 Hz, la velocidad sincrónica inmediatamente superior a 1750 rpm es 1800 rpm: $P = \dfrac{120 \cdot 60\ \text{Hz}}{1800\ \text{rpm}} = 4$ polos. <Porque>El rotor siempre gira un poco por debajo de $n_s$, y con 1 % a 5 % de deslizamiento solo 1800 rpm queda cerca.</Porque></Paso>
+  <Paso n="2" titulo="Calcula el deslizamiento">$s = \dfrac{1800 - 1750}{1800} = 0{,}0278 = 2{,}78\ \% \approx 2{,}8\ \%$ <Porque>El rotor va 50 rpm por detrás del campo; esa diferencia es la que induce las corrientes que producen el par.</Porque></Paso>
+  <Paso n="3" titulo="Calcula la frecuencia del rotor">$f_r = s \cdot f = 0{,}0278 \cdot 60\ \text{Hz} = 1{,}67\ \text{Hz}$ <Porque>En marcha, el campo corta las barras despacio: pocos hercios, frente a los 60 Hz del arranque.</Porque></Paso>
+  <Paso n="4" titulo="Estima la corriente de arranque">De $6 \cdot 12{,}4\ \text{A} = 74{,}4\ \text{A}$ a $8 \cdot 12{,}4\ \text{A} = 99{,}2\ \text{A}$ <Porque>Es la corriente con el rotor parado; el valor de cada motor sale de su letra de código o del fabricante.</Porque></Paso>
+  <Resultado>4 polos; $n_s$ = 1800 rpm; s = 2,8 %; $f_r$ = 1,67 Hz; corriente de arranque de unos 74 A a 99 A durante la aceleración.</Resultado>
+  <Comprobacion>$n = n_s \cdot (1 - s) = 1800 \cdot (1 - 0{,}02778) = 1750$ rpm ✓. Un 2,8 % está dentro del rango normal de 1 % a 5 %: el motor no está fallando.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Motor de 6 polos de una cinta transportadora">
+  <Paso n="1" visible>Placa: 6 polos, 60 Hz, 1165 rpm. La velocidad sincrónica es $n_s = 120 \cdot 60 / 6 = 1200$ rpm.</Paso>
+  <Paso n="2" oculto respuesta="2.92" unidad="%" tolerancia="0.05">Calcula el deslizamiento a plena carga en porcentaje: $s = (n_s - n)/n_s \cdot 100$.</Paso>
+  <Paso n="3" oculto respuesta="1.75" unidad="Hz" tolerancia="0.02">Calcula la frecuencia de las corrientes del rotor: $f_r = s \cdot f$.</Paso>
+  <Paso n="4" oculto pregunta="La cinta trabaja a media carga. ¿El motor gira más rápido o más lento que 1165 rpm? ¿Puede llegar a 1200 rpm?">Más rápido: con menos carga hace falta menos par, así que el deslizamiento baja más o menos a la mitad (cerca de 1,5 %) y el motor gira hacia 1182 rpm. Nunca llega a 1200 rpm, porque sin deslizamiento no habría par.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+La red venezolana es de 60 Hz.
+
+<Revision id="m4-l03-r06" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Comportamiento general de un motor de 50 Hz alimentado a 60 Hz; la tensión admisible y la potencia útil dependen de cada fabricante.">
+Algunos equipos importados traen motores de 50 Hz (1500 o 3000 rpm sincrónicas). A 60 Hz giran cerca de 20 % más rápido, y la bomba o el ventilador que mueven piden más potencia. Antes de instalarlos, confirma con el fabricante la tensión y la potencia admisibles a 60 Hz.
+</Revision>
+
+<Revision id="m4-l03-r07" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Práctica local descrita por fuentes secundarias: cambios de secuencia tras trabajos en la red o en la acometida y uso de relés de supervisión en bombeo.">
+Después de trabajos en la red o en la acometida, la secuencia de fases que llega al tablero puede cambiar. Por eso en los sistemas de bombeo de edificios es común un relé de supervisión de fases, que impide arrancar con la secuencia invertida o con una fase perdida (M5-L03).
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Partes que giran y giro equivocado">
+- El eje, la chaveta, el acople y el ventilador atrapan ropa, cabello y dedos. Ningún motor trabaja sin sus guardas ni sin la tapa del ventilador.
+- <Revision id="m4-l03-r08" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de seccionamiento; el procedimiento de bloqueo y etiquetado se trata en el módulo 6.">Para intercambiar fases en la caja de bornes, abre el interruptor del circuito, bloquéalo, etiquétalo y verifica la ausencia de tensión, como verás en el módulo 6. Parar el motor con el pulsador no basta.</Revision>
+- <Revision id="m4-l03-r09" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Práctica general de verificación de giro; algunos equipos (compresores, bombas con impulsor roscado) requieren el procedimiento del fabricante.">Comprueba el sentido de giro antes de poner la máquina en servicio: con un instrumento de secuencia de fases, o con un arranque muy breve y el acople suelto si el giro inverso puede dañar la carga. Hay compresores y bombas que se dañan girando al revés.</Revision>
+- Si un motor zumba y no arranca, desconéctalo: con el rotor bloqueado toma la corriente de arranque sin parar y su devanado se quema en poco tiempo.
+- La carcasa de un motor en marcha puede quemarte la mano. Medir corrientes en un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Meter pares de polos en la fórmula de 120** → $n_s = 120 \cdot f / P$ usa el número de polos; con pares se usa $60 \cdot f / p$. Mezclarlas duplica o divide a la mitad la velocidad.
+- **Creer que un motor de 1750 rpm está fallando porque no da 1800** → el deslizamiento es normal y necesario; preocúpate si la velocidad cae mucho por debajo de la de placa.
+- **Rotar las tres fases para invertir el giro** → la secuencia no cambia; intercambia solo dos.
+- **Pensar que el motor arranca con su corriente de placa** → durante la aceleración toma varias veces la nominal; las protecciones y la caída de tensión se revisan con ese pico (M4-L05).
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="conversor-de-unidades">En «Velocidad de motor», escribe 60 Hz y 1165 rpm y deja «Deducirlo de n». Resultado esperado: 6 polos, $n_s$ = 1200 rpm y s = 2,92 %.</Herramienta>
+
+<Herramienta tipo="simulador" id="inversion-de-giro" reto="r1">Arranca adelante, para y arranca atrás. Mira en el circuito de potencia qué fases intercambia -K2. Resultado esperado: -K2 cambia L1 por L3 y el motor gira al revés.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El estator lleva un devanado trifásico en chapas; el rotor de jaula tiene barras en cortocircuito y recibe su corriente por inducción.
+- Tres devanados a 120° con corrientes desfasadas 120° crean un campo de valor constante que gira a $n_s = 120 \cdot f / P$: 1800 rpm con 4 polos a 60 Hz.
+- El rotor gira un poco más despacio que el campo: $s = (n_s - n)/n_s$, de 1 % a 5 % a plena carga.
+- Al arrancar ($s = 1$) la corriente es de 6 a 8 veces la nominal; la curva par-velocidad muestra par de arranque, mínimo, máximo y punto de trabajo.
+- Intercambiar dos fases invierte el giro; la letra de diseño NEMA describe la forma de la curva de par.
+</Resumen>
+
+## Normas y fuentes
+
+- IEC 60034-1: máquinas eléctricas rotativas, características nominales y de funcionamiento. Referencia internacional usada en la industria venezolana.
+- IEC 60034-8: marcado de terminales y sentido de giro.
+- IEC 60034-12: características de arranque de los motores de jaula (diseños N y H).
+- NEMA MG 1: motores y generadores, letras de diseño A, B, C y D. Referencia internacional usada en la industria venezolana.
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Sección 430.7(B), letra de código (ver M4-L04).
+- Calculadora «Conversor de unidades» y simulador «Inversión de giro» del sitio: modelos didácticos con valores aproximados.

@@ -1,6 +1,247 @@
 ---
 codigo: M4-L04
 titulo: "Placa de datos y conexiones del motor: 6, 9 y 12 puntas"
-estado: borrador
-actualizado: 2026-11-18
+descripcion: "Lee la placa NEMA e IEC de un motor trifásico y conéctalo en estrella o triángulo, a 230 o 460 V, con 6, 9 o 12 puntas."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Interpretar los datos de una placa NEMA y de una IEC: potencia, tensión, corriente, FS, letras de código y de diseño, aislamiento, servicio, IP y carcasa."
+  - "Calcular la corriente de rotor bloqueado aproximada con la letra de código, la potencia y la tensión."
+  - "Conectar un motor de 6 puntas en estrella o en triángulo según la tensión de la red."
+  - "Conectar un motor de 9 puntas a 230 V o a 460 V y explicar por qué no admite arranque estrella-triángulo."
+  - "Identificar con el óhmetro los grupos de puntas de un motor sin marcas."
+terminosClave:
+  - { slug: placa-de-datos, definicion: "Chapa fija en la carcasa del motor con sus valores nominales: potencia, tensión, corriente, velocidad, aislamiento, servicio y conexiones." }
+  - { slug: corriente-de-placa, definicion: "Corriente que toma el motor a plena carga, con la tensión y la frecuencia de placa." }
+  - { slug: factor-de-servicio, definicion: "Multiplicador de la potencia de placa que el motor NEMA aguanta de forma continua, con tensión y frecuencia nominales, calentándose más." }
+  - { slug: letra-de-codigo, definicion: "Letra de la placa que indica el rango de kVA por HP que toma el motor con el rotor bloqueado." }
+  - { slug: marcacion-de-terminales-del-motor, definicion: "Nombres de las puntas del motor: U1-U2, V1-V2, W1-W2 en IEC; T1 a T12 en NEMA." }
+  - { slug: motor-de-9-puntas, definicion: "Motor NEMA de doble tensión con seis medios devanados y tres extremos unidos por dentro; se conecta en serie para 460 V o en paralelo para 230 V." }
+prerrequisitos: [M1-L09, M4-L03]
+repasoDe: [M1-L09, M4-L03]
+herramientas:
+  - { tipo: calculadora, id: conversor-de-unidades }
+  - { tipo: calculadora, id: estrella-triangulo }
+practicas: [P07]
+fichas: [F10]
+normas: ["CEN, Sección 430.7", "NEMA MG 1", "IEC 60034-1", "IEC 60034-8", "IEC 60034-5"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-20
 ---
+
+## ¿Por qué importa?
+
+En una planta de Valencia llega un motor de 15 HP para la bomba de agua de enfriamiento. Trae nueve cables marcados con números y una placa llena de abreviaturas. Si los unes como en el motor viejo de seis puntas, el motor se quema en minutos o no arranca. Antes de tocar la caja de bornes, la placa te dice todo: a qué tensión trabaja, cuánta corriente toma y cómo se conecta. Aquí aprendes a leerla.
+
+## Antes de empezar
+
+<Comprueba pregunta="En una red de 480 V, ¿qué tensión recibe cada devanado de un motor conectado en estrella? ¿Y en triángulo?">En estrella, la tensión de línea entre √3: 480 V / √3 ≈ 277 V. En triángulo, cada devanado recibe la tensión de línea completa: 480 V.</Comprueba>
+
+<Comprueba pregunta="Un motor de 4 polos marca 1765 rpm en la placa. ¿Cuál es su velocidad sincrónica a 60 Hz?">$n_s = 120 \cdot 60 / 4 = 1800$ rpm. La diferencia con 1765 rpm es el deslizamiento: cerca de 1,9 %.</Comprueba>
+
+## La placa de datos: qué dice cada campo
+
+La placa de datos es el documento de identidad del motor. <Revision id="m4-l04-r01" tipo="normativa" severidad="media" ref="CEN, Sección 430.7(A)" confianza="media" estado="pendiente" motivo="Lista de marcas obligatorias resumida del NEC 2005/2008; confirmar texto y numeración en el CEN 2009.">El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) exige que el motor lleve marcados, entre otros datos, la tensión y la corriente de plena carga, la frecuencia y las fases, la velocidad, la clase de aislamiento con la temperatura ambiente, el régimen de servicio, la potencia y la letra de código <Norma ref="CEN, Sección 430.7(A)" />.</Revision>
+
+En Venezuela conviven dos familias de placas. Los motores americanos siguen NEMA MG 1 y marcan la potencia en HP; los europeos, asiáticos y brasileños siguen la IEC 60034-1 y la marcan en kW. Los datos son casi los mismos, con otro nombre.
+
+<Figura src="./img/m4-l04-f01.svg" alt="Placa de un motor NEMA de 15 HP y 9 puntas: 230/460 V, 38/19 A, 1765 rpm, factor de servicio 1,15, letra de código G, diseño B, aislamiento clase F, ambiente 40 °C, servicio continuo, carcasa 254T, envolvente TEFC y tabla de conexiones para 230 y 460 V." pie="Placa NEMA de ejemplo. Los campos resaltados son los que revisas primero: tensión, corriente, FS y letra de código." />
+
+<Tabla titulo="Campos de la placa y qué te dicen">
+
+| Dato | NEMA | IEC | Qué te dice |
+|---|---|---|---|
+| Potencia | HP | kW | Potencia mecánica en el eje, no la eléctrica que toma |
+| Tensión y corriente | V, A (FLA) | U, I por conexión | Una pareja por cada tensión de trabajo |
+| Factor de servicio | SF o FS | casi nunca | Sobrecarga continua admitida |
+| Letra de código | CODE | — | kVA por HP con rotor bloqueado |
+| Letra de diseño | DES | — | Forma de la curva par-velocidad (M4-L03) |
+| Aislamiento y ambiente | INS CL, AMB | Ais. Cl., Ta | Temperatura que aguantan los devanados |
+| Servicio | DUTY: CONT | S1 | Régimen de trabajo |
+| Envolvente | ENCL: TEFC, ODP | IP55, IC 411 | Protección contra polvo, agua y forma de enfriar |
+| Carcasa | FRAME: 254T | 160M | Medidas de montaje y altura del eje |
+
+</Tabla>
+
+La potencia de placa es la que entrega el eje. 1 HP = 745,7 W, así que 15 HP son 11,2 kW. El caballo de vapor (CV) es otra unidad: 735,5 W. La corriente de placa es la que toma el motor a plena carga con su tensión de placa; si la red está baja, sube.
+
+<Revision id="m4-l04-r02" tipo="normativa" severidad="media" ref="NEMA MG 1" confianza="media" estado="pendiente" motivo="Definición del factor de servicio de NEMA MG 1 resumida; confirmar redacción en la edición vigente.">
+Un FS de 1,15 quiere decir que el motor puede entregar de forma continua hasta 1,15 veces su potencia de placa, con tensión y frecuencia nominales, a costa de más temperatura y menos vida del aislamiento. Es un margen para imprevistos, no potencia extra para el día a día.
+</Revision>
+
+<Revision id="m4-l04-r03" tipo="tabla" severidad="alta" ref="IEC 60085; IEC 60034-1" confianza="media" estado="pendiente" motivo="Temperaturas de las clases térmicas tomadas de IEC 60085; no hay tabla transcrita en src/data/tablas.">
+La clase de aislamiento fija la temperatura máxima del devanado: clase B, 130 °C; clase F, 155 °C; clase H, 180 °C.
+</Revision>
+<Revision id="m4-l04-r04" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Condiciones habituales de placa (40 °C y 1000 m); la reducción de potencia por altitud o calor la da cada fabricante.">
+Esos valores suponen el ambiente de placa, casi siempre 40 °C y hasta 1000 m de altitud. Más arriba o más caliente, el fabricante indica cuánta potencia hay que quitarle.
+</Revision>
+
+<Figura src="./img/m4-l04-f02.svg" alt="Placa de un motor IEC de 11 kW y 60 Hz: en triángulo 265 V y 31,6 A, en estrella 460 V y 18,2 A; 1760 min⁻¹, cos φ 0,82, rendimiento 92,6 % IE3, IP55, IC 411, carcasa 160M, aislamiento clase F, servicio S1, ambiente 40 °C hasta 1000 m." pie="Placa IEC de ejemplo: una tensión y una corriente por cada conexión." />
+
+<Revision id="m4-l04-r05" tipo="normativa" severidad="baja" ref="IEC 60034-5; NEMA MG 1" confianza="media" estado="pendiente" motivo="Significado del código IP y regla de la altura del eje en carcasas NEMA de la serie T; confirmar en las normas vigentes.">
+En el código IP, la primera cifra indica la protección contra polvo y la segunda contra agua: IP55 resiste polvo y chorros de agua. En la carcasa IEC 160M, el eje está a 160 mm de la base; en la NEMA 254T, las dos primeras cifras entre 4 dan la altura en pulgadas: 25/4 = 6,25 pulg.
+</Revision>
+
+<Comprueba pregunta="Un motor marca 10 HP y FS 1,0. ¿Puede trabajar de forma continua a 11 HP?">No. Con FS 1,0 la placa no admite sobrecarga continua: a 11 HP se calienta por encima de lo previsto y su aislamiento envejece rápido. Haría falta FS 1,15 o un motor mayor.</Comprueba>
+
+## Letra de código: cuánto pide el motor al arrancar
+
+La letra de código no es la de diseño. Indica cuántos kVA por cada HP toma el motor con el rotor bloqueado, es decir, en el primer instante del arranque. <Revision id="m4-l04-r06" tipo="normativa" severidad="media" ref="CEN, Sección 430.7(B)" confianza="media" estado="pendiente" motivo="Requisito y rangos tomados del NEC 2005/2008 y del CEN 2004; la tabla cen-430-7-b aún no está cotejada con el CEN 2009.">El CEN define cada letra con un rango de la Tabla 430.7(B) <Norma ref="CEN, Tabla 430.7(B)" />: la G, por ejemplo, va de <ValorTabla tabla="cen-430-7-b" fila="G" columna="kva_hp_min" /> a <ValorTabla tabla="cen-430-7-b" fila="G" columna="kva_hp_max" /> kVA por HP.</Revision>
+
+<Formula nombre="Corriente de rotor bloqueado aproximada" variables={[{s:'I_{RB}', d:'corriente de rotor bloqueado', u:'A'}, {s:'k', d:'kVA por HP de la letra de código', u:'kVA/HP'}, {s:'HP', d:'potencia de placa', u:'HP'}, {s:'V', d:'tensión de línea', u:'V'}]}>
+
+$$
+I_{RB} \approx \frac{k \cdot HP \cdot 1000}{\sqrt{3} \cdot V}
+$$
+
+</Formula>
+
+Para dimensionar se toma el máximo del rango. Con ese número estimas la caída de tensión al arrancar, el tamaño de una planta eléctrica (M4-L08) o si conviene un arranque reducido. Una letra alta, como la K o la L, avisa de un arranque más brusco que una F o una G.
+
+<Comprueba pregunta="Dos motores de 20 HP y 460 V: uno con letra F y otro con letra J. ¿Cuál exige más a la red al arrancar?">El de letra J: su rango de kVA por HP con rotor bloqueado es mayor, así que toma más corriente en el arranque.</Comprueba>
+
+## Motor de 6 puntas: estrella o triángulo
+
+Un motor de 6 puntas saca los dos extremos de cada devanado. <Revision id="m4-l04-r07" tipo="normativa" severidad="baja" ref="IEC 60034-8; NEMA MG 1" confianza="alta" estado="pendiente" motivo="Marcación de terminales y equivalencia IEC-NEMA del motor de 6 puntas; confirmar en las ediciones vigentes.">La IEC 60034-8 los marca U1-U2, V1-V2 y W1-W2; NEMA usa T1-T4, T2-T5 y T3-T6. La equivalencia es T1 = U1, T2 = V1, T3 = W1, T4 = U2, T5 = V2 y T6 = W2.</Revision>
+
+En la caja de bornes IEC, la fila de arriba tiene U1, V1 y W1, y la de abajo W2, U2 y V2, corrida a propósito. Así los puentes quedan rectos: uno horizontal para la estrella y tres verticales para el triángulo.
+
+<CajaBornes conexion="estrella" tipo="iec" pie="Estrella: un puente une W2, U2 y V2; la red entra por U1, V1 y W1." />
+
+<CajaBornes conexion="triangulo" tipo="iec" pie="Triángulo: tres puentes verticales unen el final de cada devanado con el principio del siguiente." />
+
+La regla para escoger sale de la placa. La tensión menor es la del triángulo y es la que aguanta cada devanado; la mayor es la de la estrella, √3 veces más. Un motor «230/400 V Δ/Y» va en triángulo en una red de 240 V y en estrella en una de 400 V. El de la figura anterior, «265/460 V Δ/Y», va en estrella en una red de 480 V.
+
+<Revision id="m4-l04-r08" tipo="normativa" severidad="media" ref="NEMA MG 1; IEC 60034-1" confianza="media" estado="pendiente" motivo="Tolerancia general de tensión de los motores; confirmar apartados y límites vigentes de NEMA MG 1 e IEC 60034-1.">
+Como regla general, la tensión de la red no debe apartarse más de 10 % de la tensión de placa de la conexión elegida.
+</Revision>
+
+El arranque estrella-triángulo (M5-L06) necesita un motor que marche en triángulo con la tensión de la red: arranca en estrella, con √3 menos tensión por devanado, y luego pasa a triángulo. Un motor que en esa red ya debe marchar en estrella no sirve.
+
+<Comprueba pregunta="Conectas en triángulo, en una red de 480 V, un motor marcado 265/460 V Δ/Y. ¿Qué pasa?">Cada devanado recibe 480 V en vez de unos 265 V: casi el doble. La corriente de magnetización se dispara, el motor se recalienta y se quema si la protección no actúa.</Comprueba>
+
+## Motor de 9 puntas: 230 V o 460 V
+
+El motor NEMA de doble tensión más común tiene 9 puntas. Cada fase está partida en dos mitades iguales. Las mitades exteriores salen completas (T1-T4, T2-T5, T3-T6); de las interiores solo salen T7, T8 y T9, porque sus otros extremos están unidos dentro del motor en una estrella.
+
+<Figura src="./img/m4-l04-f03.svg" alt="Esquema interno de un motor de 9 puntas en estrella: tres mitades interiores unidas por dentro en un punto común y terminadas en T7, T8 y T9; tres mitades exteriores con sus dos extremos fuera, T1-T4, T2-T5 y T3-T6." pie="Motor de 9 puntas en estrella: la unión de T7, T8 y T9 está dentro y no se puede abrir." />
+
+Para 460 V se ponen las dos mitades de cada fase en serie; para 230 V, en paralelo. En paralelo, cada mitad sigue recibiendo la misma tensión que en serie, unos 133 V por fase en los dos casos.
+
+<Revision id="m4-l04-r09" tipo="fabricante" severidad="media" ref="NEMA MG 1, parte 2" confianza="media" estado="pendiente" motivo="Conexiones normalizadas del motor de 9 puntas en estrella; los motores de 9 puntas en triángulo se conectan distinto en baja tensión. Siempre manda el diagrama de la placa.">
+
+<Tabla titulo="Motor de 9 puntas en estrella">
+
+| Tensión | L1 | L2 | L3 | Une entre sí |
+|---|---|---|---|---|
+| 460 V (serie) | T1 | T2 | T3 | T4-T7, T5-T8, T6-T9 |
+| 230 V (paralelo) | T1 y T7 | T2 y T8 | T3 y T9 | T4-T5-T6 |
+
+</Tabla>
+
+También hay motores de 9 puntas en triángulo. A 460 V se conectan igual, pero a 230 V no: por eso sigue siempre el diagrama de la placa.
+</Revision>
+
+Por la unión interna, un motor de 9 puntas no admite arranque estrella-triángulo. Para pasar de estrella a triángulo hacen falta los seis extremos libres de los devanados, y aquí tres están soldados por dentro. Si necesitas ese arranque, pide un motor de 6 o de 12 puntas. El de 12 puntas saca las dos mitades completas de cada fase: se puede conectar en serie o en paralelo, y en estrella o en triángulo.
+
+<Comprueba pregunta="Un motor de 9 puntas en estrella va a una red de 480 V. ¿Qué puntas unes y cuáles van a la línea?">Conexión serie: L1 a T1, L2 a T2 y L3 a T3; se unen T4 con T7, T5 con T8 y T6 con T9, cada par aislado de los demás.</Comprueba>
+
+## Puntas sin marcas: identificación por continuidad
+
+Después de un rebobinado o de años de servicio, las marcas de las puntas se pierden. El primer paso es el óhmetro, con el motor desconectado y sin tensión. Mide entre todas las parejas de puntas y agrupa las que tienen continuidad. El número de grupos y su tamaño te dicen qué motor tienes.
+
+<Figura src="./img/m4-l04-f04.svg" alt="Grupos con continuidad según el motor: 6 puntas, tres pares; 9 puntas en estrella, tres pares más un trío T7-T8-T9; 9 puntas en triángulo, tres tríos T1-T4-T9, T2-T5-T7 y T3-T6-T8; 12 puntas, seis pares." pie="Lo que encuentra el óhmetro: el número de grupos y su tamaño delatan el tipo de motor." />
+
+<Revision id="m4-l04-r10" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Agrupación por continuidad deducida de las conexiones NEMA de 9 y 12 puntas; la resistencia de cada devanado y la tolerancia entre fases dependen del motor.">
+Un trío en el que las tres resistencias entre puntas son iguales es la estrella interna T7-T8-T9: entre dos de ellas mides dos medios devanados en serie. En un motor sano, los devanados equivalentes marcan casi lo mismo; una diferencia clara entre fases sugiere espiras en corto o una conexión floja.
+</Revision>
+
+La continuidad solo separa los grupos. No dice cuál extremo es el principio ni a qué fase pertenece cada par. Eso se averigua con una prueba a tensión reducida y un voltímetro, que harás con instructor en la práctica P07. Si inviertes un medio devanado, el motor zumba, se calienta y toma corrientes desiguales.
+
+<Comprueba pregunta="El óhmetro encuentra tres grupos de tres puntas cada uno. ¿Qué motor tienes?">Un motor de 9 puntas en triángulo. El de 9 puntas en estrella da tres pares y un trío; el de 6, tres pares; el de 12, seis pares.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Leer la placa y conectar la bomba de 15 HP" verificar={[{expr:'15*0.7457', esperado:11.19}, {expr:'480/460', esperado:1.043}, {expr:'6.29*15*1000/(sqrt(3)*460)', esperado:118.4}, {expr:'118.42/19', esperado:6.23}, {expr:'(1800-1765)/1800*100', esperado:1.94}, {expr:'15*745.7/(sqrt(3)*460*19)', esperado:0.739}]}>
+  <Datos>Placa de la figura: 15 HP · 230/460 V · 38/19 A · 1765 rpm · FS 1,15 · letra de código G · 9 puntas en estrella · red de 480 V, 60 Hz.</Datos>
+  <Paso n="1" titulo="Pasa la potencia a kW">$P = 15 \cdot 0{,}7457\ \text{kW} = 11{,}19\ \text{kW}$ <Porque>1 HP = 745,7 W; es la potencia en el eje.</Porque></Paso>
+  <Paso n="2" titulo="Escoge la tensión y la conexión">$480\ \text{V} / 460\ \text{V} = 1{,}043$: 4,3 % por encima, dentro del 10 %. Conexión serie: L1-T1, L2-T2, L3-T3; une T4-T7, T5-T8, T6-T9. <Porque>La red de 480 V corresponde a la tensión alta de la placa.</Porque></Paso>
+  <Paso n="3" titulo="Lee la corriente que corresponde">$I = 19\ \text{A}$ <Porque>Cada tensión tiene su corriente: 38 A es la de 230 V.</Porque></Paso>
+  <Paso n="4" titulo="Estima la corriente de arranque">Con $k$ = <ValorTabla tabla="cen-430-7-b" fila="G" columna="kva_hp_max" /> kVA/HP: $I_{RB} \approx \dfrac{k \cdot 15 \cdot 1000}{\sqrt{3} \cdot 460\ \text{V}} = 118{,}4\ \text{A}$ <Porque>Se usa el máximo del rango de la letra G de la Tabla 430.7(B).</Porque></Paso>
+  <Paso n="5" titulo="Repasa el deslizamiento">$s = \dfrac{1800 - 1765}{1800} \cdot 100 = 1{,}94\ \%$ <Porque>1765 rpm corresponde a un motor de 4 polos (1800 rpm sincrónicas).</Porque></Paso>
+  <Resultado>Conexión serie de 460 V; corriente de placa 19 A; arranque directo de hasta unos 118 A, unas 6,2 veces la corriente de placa.</Resultado>
+  <Comprobacion>$\eta \cdot FP = \dfrac{11\,186\ \text{W}}{\sqrt{3} \cdot 460\ \text{V} \cdot 19\ \text{A}} = 0{,}739$, y la placa da 0,924 × 0,80 ≈ 0,739 ✓. Los datos de placa son coherentes.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Motor IEC de 11 kW en una red de 480 V">
+  <Paso n="1" visible>Usa la placa IEC de la figura: 265/460 V Δ/Y, 31,6/18,2 A. Cada devanado aguanta 265 V, la tensión del triángulo.</Paso>
+  <Paso n="2" oculto respuesta="277" unidad="V" tolerancia="1">Calcula la tensión que recibe cada devanado si lo conectas en estrella a 480 V: $V_{dev} = 480 / \sqrt{3}$.</Paso>
+  <Paso n="3" oculto pregunta="¿Estrella o triángulo? ¿Qué corriente esperas a plena carga?">Estrella: cada devanado recibe 277 V, 4,5 % por encima de 265 V. La corriente de placa en estrella es 18,2 A. En triángulo recibiría 480 V y se quemaría.</Paso>
+  <Paso n="4" oculto pregunta="¿Sirve este motor para arranque estrella-triángulo en esa red?">No. En 480 V debe marchar en estrella. Para ese arranque necesitas un motor cuya tensión de triángulo sea 460 V, por ejemplo uno marcado 460/800 V Δ/Y.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m4-l04-r11" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Prácticas locales y regionalismos («puntas», «bornera»); mezcla de motores NEMA e IEC según el origen de los equipos.">
+En el taller se habla de «puntas» para los cables del motor y de «bornera» para la caja de bornes. En las plantas conviven motores americanos de 230/460 V y motores europeos, brasileños o asiáticos marcados en kW, a veces con datos para 50 Hz y para 60 Hz. Lee siempre la línea de 60 Hz.
+</Revision>
+
+En edificios con red de 208Y/120 V, un motor de 230 V trabaja 9,6 % por debajo de su tensión: queda justo en el límite y toma más corriente. Busca placas marcadas «208-230/460 V».
+
+<Revision id="m4-l04-r12" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Altitudes aproximadas de ciudades andinas; la reducción de potencia por altitud la fija cada fabricante.">
+En Mérida, San Cristóbal y otras ciudades andinas se pasa de 1000 m de altitud. El aire es menos denso y enfría menos: consulta al fabricante cuánto reducir la potencia.
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Caja de bornes sin tensión y bien cerrada">
+- <Revision id="m4-l04-r13" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de trabajo sin tensión; el procedimiento completo de bloqueo y etiquetado se trata en el módulo 6.">Abre la caja de bornes solo con el motor desconectado, el medio de desconexión bloqueado y etiquetado, y la ausencia de tensión comprobada en los bornes, como verás en el módulo 6.</Revision>
+- <Revision id="m4-l04-r14" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Riesgo de capacitores de corrección conectados al motor; el tiempo y el método de descarga los da el fabricante.">Si el motor tiene capacitores de corrección del factor de potencia conectados en sus bornes, pueden guardar carga después de desconectar: descárgalos según el fabricante antes de medir.</Revision>
+- Aprieta los puentes y las puntas, aísla cada unión de los motores de 9 o 12 puntas y cierra la tapa antes de energizar. La primera puesta en marcha se hace con instructor.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Creer que la tensión mayor de la placa es la del triángulo** → es al revés: la menor es la del triángulo y la del devanado.
+- **Intentar un arranque estrella-triángulo con un motor de 9 puntas** → la estrella interna no se abre; usa un motor de 6 o 12 puntas.
+- **Tomar los kW o HP de placa como la potencia que consume** → son la potencia del eje; la eléctrica es mayor, porque hay que dividir entre el rendimiento.
+- **Usar la corriente de placa para escoger conductores** → <Revision id="m4-l04-r15" tipo="normativa" severidad="media" ref="CEN, Sección 430.6(A)" confianza="media" estado="pendiente" motivo="Criterio tomado del NEC 2005/2008; confirmar en el texto del CEN 2009.">el CEN pide usar la corriente de las Tablas 430.248 y 430.250 para conductores y protección contra cortocircuito; la de placa sirve para la sobrecarga (M4-L05).</Revision>
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="conversor-de-unidades">Convierte los 15 HP de la placa NEMA a kW y a CV. Resultado esperado: 11,19 kW y 15,21 CV.</Herramienta>
+
+<Herramienta tipo="calculadora" id="estrella-triangulo">Escribe un motor de 9 puntas de 19 A en una red de 480 V. Resultado esperado: la calculadora indica que no admite arranque estrella-triángulo. Cámbialo a 6 puntas con tensión de triángulo de 460 V y comprueba que sí lo admite.</Herramienta>
+
+En el taller, con instructor, identificas las puntas de un motor y lo conectas en la práctica P07.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- La placa da la potencia del eje (HP o kW), la tensión y la corriente de cada conexión, el FS, las letras de código y de diseño, el aislamiento, el servicio, el IP y la carcasa.
+- La letra de código da los kVA por HP con rotor bloqueado: con ella estimas la corriente de arranque.
+- En un motor de 6 puntas, la tensión menor de la placa es la del triángulo; la mayor, √3 veces más, la de la estrella.
+- El motor de 9 puntas va en serie a 460 V y en paralelo a 230 V, y no admite arranque estrella-triángulo.
+- Con el óhmetro y el motor sin tensión, los grupos con continuidad revelan si tiene 6, 9 o 12 puntas.
+</Resumen>
+
+<FichaDescarga id="f10-placa-y-conexiones-de-motores" />
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Sección 430.7, marcado del motor y Tabla 430.7(B); Sección 430.6(A).
+- NEMA MG 1: motores y generadores; marcación de terminales y factor de servicio. Referencia internacional usada en la industria venezolana.
+- IEC 60034-1: valores nominales y funcionamiento de máquinas eléctricas rotativas.
+- IEC 60034-8: marcación de terminales y sentido de giro.
+- IEC 60034-5: grados de protección (código IP) de máquinas rotativas.
+- IEC 60085: clases térmicas de los aislamientos.

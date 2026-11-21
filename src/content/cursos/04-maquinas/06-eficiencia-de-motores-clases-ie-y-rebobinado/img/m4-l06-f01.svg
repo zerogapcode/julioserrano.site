@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" font-family="Barlow, sans-serif">
+<title>Flujo de energía de un motor de 15 kW: entrada, pérdidas y salida en el eje</title>
+<desc>Entran 16,39 kW de la red. Se pierden 0,50 kW en el cobre del estator, 0,26 kW en el rotor, 0,30 kW en el hierro, 0,15 kW mecánicos y 0,18 kW adicionales: 1,39 kW en total. Salen 15 kW en el eje, eficiencia 91,5 %.</desc>
+<path d="M16 40 H400 L448 90 L400 140 H16 Z" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="2"/>
+<text x="24" y="30" font-size="13" fill="var(--fg)" font-weight="600">Entrada de la red: 16,39 kW (100 %)</text>
+<text x="436" y="30" font-size="13" text-anchor="end" fill="var(--fg)" font-weight="600">Salida en el eje: 15 kW</text>
+<text x="230" y="86" font-size="16" text-anchor="middle" fill="var(--fg)" font-weight="600">η = 15 / 16,39 = 91,5 %</text>
+<text x="230" y="108" font-size="12" text-anchor="middle" fill="var(--fg-2)">potencia útil que llega al eje</text>
+<path d="M51.0 140 V196 H46.0 L62 214 L78.0 196 H73.0 V140 Z" fill="var(--fault)" fill-opacity="0.25" stroke="var(--fault)" stroke-width="2"/>
+<text x="62" y="234" font-size="13" text-anchor="middle" fill="var(--fg)">Cobre del</text>
+<text x="62" y="249" font-size="13" text-anchor="middle" fill="var(--fg)">estator</text>
+<text x="62" y="265" font-size="12" text-anchor="middle" fill="var(--fg-2)" font-family="JetBrains Mono, monospace">0,50 kW</text>
+<path d="M132.3 140 V196 H127.3 L138 214 L148.7 196 H143.7 V140 Z" fill="var(--fault)" fill-opacity="0.25" stroke="var(--fault)" stroke-width="2"/>
+<text x="138" y="234" font-size="13" text-anchor="middle" fill="var(--fg)">Rotor</text>
+<text x="138" y="250" font-size="12" text-anchor="middle" fill="var(--fg-2)" font-family="JetBrains Mono, monospace">0,26 kW</text>
+<path d="M207.4 140 V196 H202.4 L214 214 L225.6 196 H220.6 V140 Z" fill="var(--fault)" fill-opacity="0.25" stroke="var(--fault)" stroke-width="2"/>
+<text x="214" y="234" font-size="13" text-anchor="middle" fill="var(--fg)">Hierro</text>
+<text x="214" y="250" font-size="12" text-anchor="middle" fill="var(--fg-2)" font-family="JetBrains Mono, monospace">0,30 kW</text>
+<path d="M286.0 140 V196 H281.0 L290 214 L299.0 196 H294.0 V140 Z" fill="var(--fault)" fill-opacity="0.25" stroke="var(--fault)" stroke-width="2"/>
+<text x="290" y="234" font-size="13" text-anchor="middle" fill="var(--fg)">Mecánicas</text>
+<text x="290" y="250" font-size="12" text-anchor="middle" fill="var(--fg-2)" font-family="JetBrains Mono, monospace">0,15 kW</text>
+<path d="M362.0 140 V196 H357.0 L366 214 L375.0 196 H370.0 V140 Z" fill="var(--fault)" fill-opacity="0.25" stroke="var(--fault)" stroke-width="2"/>
+<text x="366" y="234" font-size="13" text-anchor="middle" fill="var(--fg)">Adicionales</text>
+<text x="366" y="250" font-size="12" text-anchor="middle" fill="var(--fg-2)" font-family="JetBrains Mono, monospace">0,18 kW</text>
+<text x="230" y="292" font-size="13" text-anchor="middle" fill="var(--muted)">Pérdidas en calor: 1,39 kW (8,5 %) · anchos de pérdidas ampliados</text>
+</svg>

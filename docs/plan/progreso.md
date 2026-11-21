@@ -1,7 +1,7 @@
 # Progreso de producción (orquestación con agentes; briefs en docs/escritura/encargos/)
-- Redactadas sin revisión independiente: M1-L01..L09, M2-L01..L08, M3-L01..L09, M4-L01 (+ M5-L04 modelo, revisada)
-- En curso: M4-L02..L09, M5-L01, M5-L02
-- Pendientes de redacción: M5-L03, M5-L05..L09, M6-L01..L09, P01..P20
+- Redactadas sin revisión independiente: M1-L01..L09, M2-L01..L08, M3-L01..L09, M4-L01, M4-L02, M4-L03, M4-L04, M4-L05, M4-L06, M4-L08, M4-L07, M4-L09, M5-L01 (+ M5-L04 modelo, revisada)
+- En curso (reanudados tras límite): M5-L02, L03, L05..L09, M5-L01, M5-L02
+- Pendientes de redacción: M6-L01..L09, P01..P20
 - Revisión independiente (revisar.md): todas
 - Herramientas: 7 sims + 14 calcs construidos; falta revisión+corrección
 - W5a hecho: enlaces, 160 ejercicios (M4-B corregida), empieza-aqui/acerca/aviso-legal

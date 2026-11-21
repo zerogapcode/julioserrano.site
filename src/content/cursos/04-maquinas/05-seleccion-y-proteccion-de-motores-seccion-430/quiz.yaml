@@ -1,0 +1,113 @@
+# Autoevaluación de M4-L05 · Selección y protección de motores: Sección 430 del CEN
+# 8 preguntas; p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+# Los porcentajes del CEN y los valores de tabla citados en los enunciados siguen en revisión
+# técnica contra el CEN 2009 impreso (tablas cen-430-52 y cen-240-6-a de src/data/tablas).
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: numerica
+    enunciado: "Un motor trifásico de velocidad y par normales tiene corriente de tabla de 27 A y corriente de placa de 25,2 A. Según la Sección 430.22, ¿qué ampacidad mínima deben tener sus conductores?"
+    respuesta: { valor: 33.75, unidad: "A", tolerancia: { abs: 0.1 }, decimales: 1 }
+    verificar: { expr: "1.25*27" }
+    erroresComunes:
+      - { valor: 31.5, tolerancia: { abs: 0.1 }, retro: "Usaste la corriente de placa. Los conductores se calculan con la corriente de tabla: 1,25 × 27 A." }
+      - { valor: 31.05, tolerancia: { abs: 0.1 }, retro: "Usaste 115 %, que es un tope de sobrecarga o el factor del desconectador. Para conductores el CEN pide 125 % de la corriente de tabla." }
+      - { valor: 27, tolerancia: { abs: 0.1 }, retro: "Falta el factor: los conductores de un motor necesitan 125 % de la corriente de tabla." }
+    explicacion: "Los conductores de un solo motor deben tener una ampacidad no menor que el 125 % de la corriente de tabla: 1,25 × 27 A = 33,75 A, unos 33,8 A. La corriente de placa solo sirve para ajustar la sobrecarga."
+    dificultad: 1
+
+  - id: p02
+    tipo: relacionar
+    enunciado: "Relaciona cada pieza del circuito ramal del motor con la regla que la dimensiona."
+    pares:
+      - { izquierda: "Conductores", derecha: "125 % de la corriente de tabla" }
+      - { izquierda: "Relé de sobrecarga", derecha: "Hasta 115 % o 125 % de la corriente de placa" }
+      - { izquierda: "Protección contra cortocircuito", derecha: "% de la Tabla 430.52 por la corriente de tabla" }
+      - { izquierda: "Desconectador", derecha: "Al menos 115 % de la corriente de tabla" }
+      - { izquierda: "Puesta a tierra de equipos", derecha: "Tabla 250.122 según el dispositivo de cortocircuito" }
+    explicacion: "La corriente de tabla dimensiona conductores (125 %), cortocircuito (porcentaje de la Tabla 430.52) y desconectador (115 %). La sobrecarga es la única que usa la corriente de placa. La puesta a tierra sale de la Tabla 250.122 con el dispositivo de cortocircuito, sin pasar del calibre de las fases."
+    dificultad: 1
+
+  - id: p03
+    tipo: opcion-unica
+    enunciado: "Motor trifásico de jaula de ardilla con corriente de tabla de 7,6 A, protegido con un interruptor automático de tiempo inverso. Datos: la Tabla 430.52 da 250 % para ese caso, y los valores normalizados cercanos son 10 (solo fusibles), 15, 20 y 25 A. ¿Cuál es el interruptor máximo que permite el CEN sin acudir a la Excepción 2?"
+    opciones:
+      - { texto: "20 A", correcta: true, retro: "Correcto: 2,5 × 7,6 A = 19 A, que no es normalizado; la Excepción 1 permite el inmediato superior, 20 A." }
+      - { texto: "15 A", retro: "15 A está por debajo de 19 A: se permite, pero no es el máximo, y podría disparar durante el arranque." }
+      - { texto: "25 A", retro: "Te saltaste un valor: la Excepción 1 solo permite el normalizado inmediato superior a 19 A, que es 20 A." }
+      - { texto: "10 A", retro: "Usaste 125 % (1,25 × 7,6 = 9,5 A): ese factor es de los conductores. Además, 10 A es un valor solo de fusibles." }
+    explicacion: "Máximo = 2,5 × 7,6 A = 19 A. Como 19 A no es un valor normalizado de la Sección 240.6(A), la Excepción 1 de 430.52(C)(1) permite subir al inmediato superior: 20 A."
+    dificultad: 2
+
+  - id: p04
+    tipo: verdadero-falso
+    enunciado: "En el circuito de un motor con su relé de sobrecarga, un conductor 14 AWG de cobre protegido con un interruptor de tiempo inverso de 35 A, calculado con la Tabla 430.52, viola el CEN porque supera el tope de 240.4(D)."
+    respuesta: false
+    retroVerdadero: "Es falso: la Sección 240.4(G) remite los circuitos de motores a la Sección 430, y allí el dispositivo de cortocircuito puede superar la ampacidad del conductor."
+    retroFalso: "Correcto: en motores se aplica la Sección 430 (240.4(G)); el relé de sobrecarga protege al conductor contra el calor y el interruptor solo atiende el cortocircuito."
+    explicacion: "El tope de 240.4(D) para calibres pequeños no se aplica a los circuitos de motores: la Sección 240.4(G) remite a la Sección 430. El conductor queda protegido contra sobrecarga por el relé, y el interruptor, elegido grande para dejar pasar el arranque, solo protege contra cortocircuito y falla a tierra."
+    dificultad: 2
+
+  - id: p05
+    tipo: ordenar
+    enunciado: "Ordena las piezas del circuito ramal de un motor desde el tablero hasta el motor."
+    elementos:
+      - "Desconectador"
+      - "Protección contra cortocircuito y falla a tierra"
+      - "Conductores del circuito ramal"
+      - "Contactor (controlador)"
+      - "Relé de sobrecarga"
+      - "Motor"
+    explicacion: "Primero el desconectador, para poder dejar todo sin tensión; luego los fusibles o el interruptor que protegen contra cortocircuito; los conductores llevan la corriente al arrancador, donde el contactor conecta y el relé de sobrecarga vigila la corriente antes de llegar al motor."
+    dificultad: 1
+
+  - id: p06
+    tipo: encontrar-falla
+    enunciado: "Revisa el arrancador combinado y el síntoma. ¿Qué elemento explica lo que ves?"
+    esquema: |
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      Q1 = guardamotor
+      S1 = pulsador "Paro"
+      S2 = pulsador "Marcha"
+      K1 = contactor
+      H1 = lampara verde "Marcha"
+      H2 = lampara ambar "Disparo"
+      via: Q1[13-14] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+      via: K1[43-44] H1
+      via: Q1[97-98] H2
+      potencia: directo Q1 K1 M1
+    sintoma: "El motor está parado y -H2 encendida. Al pulsar -S2, -K1 no cierra y -H1 sigue apagada."
+    candidatos:
+      - { id: "Q1:13-14", etiqueta: "-Q1 disparado: su auxiliar 13-14 abierto", correcta: true, retro: "Correcto: al disparar, -Q1 abre sus polos y su auxiliar 13-14 y cierra su 97-98, que enciende -H2. Con el 13-14 abierto, la vía 1 no conduce aunque pulses -S2." }
+      - { id: "S1:11-12", etiqueta: "-S1 (11-12)", retro: "Un paro abierto impediría arrancar, pero no encendería -H2: esa lámpara solo depende del 97-98 de -Q1." }
+      - { id: "K1", etiqueta: "Bobina de -K1", retro: "Una bobina abierta impediría que -K1 cierre, pero no explicaría -H2 encendida." }
+      - { id: "F3", etiqueta: "Fusible -F3", retro: "Con -F3 fundido no habría tensión en ninguna vía: -H2 también estaría apagada." }
+      - { id: "K1:13-14", etiqueta: "-K1 (13-14)", retro: "Una retención abierta deja marchar el motor mientras mantienes -S2 pulsado; aquí no arranca ni pulsando." }
+    explicacion: "-H2 encendida indica que -Q1 disparó: su 97-98 se cerró y, con sus polos abiertos, el auxiliar 13-14 cortó el mando. Antes de rearmarlo, busca la causa: sobrecarga, fase perdida o cortocircuito. Al rearmar, el motor queda parado hasta pulsar -S2."
+    dificultad: 2
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M4-L04
+    enunciado: "La placa de un motor marca FS 1,15. ¿Qué te dice ese dato?"
+    opciones:
+      - { texto: "Que puede trabajar de forma continua hasta 1,15 veces su potencia nominal, calentándose más.", correcta: true, retro: "Correcto: por eso el CEN admite un tope de sobrecarga de 125 % de la corriente de placa en esos motores." }
+      - { texto: "Que su rendimiento es del 115 %.", retro: "Ningún motor rinde más del 100 %: el FS habla de cuánta carga aguanta, no del rendimiento." }
+      - { texto: "Que su corriente de arranque es 1,15 veces la nominal.", retro: "La corriente de arranque es de 6 a 8 veces la nominal; se relaciona con la letra de código, no con el FS." }
+      - { texto: "Que la tensión puede subir 15 % sin problema.", retro: "El FS se refiere a la potencia a tensión y frecuencia nominales, no a variaciones de tensión." }
+    explicacion: "El factor de servicio indica cuánta sobrecarga continua admite el motor a tensión y frecuencia nominales. Un FS de 1,15 permite trabajar al 115 % de la potencia, con más calentamiento y menos vida."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M4-L03
+    enunciado: "¿Por qué la Tabla 430.52 permite un dispositivo de cortocircuito de mucho más que la corriente del motor?"
+    opciones:
+      - { texto: "Porque al arrancar el motor toma de 6 a 8 veces su corriente nominal y el dispositivo no debe disparar.", correcta: true, retro: "Correcto: la protección de cortocircuito tiene que dejar pasar el arranque; la sobrecarga la cubre el relé." }
+      - { texto: "Porque los motores no se pueden sobrecargar.", retro: "Sí se sobrecargan: por eso llevan un relé de sobrecarga aparte." }
+      - { texto: "Porque así el conductor queda protegido contra sobrecarga.", retro: "Al revés: un dispositivo tan grande no protege contra sobrecarga; eso lo hace el relé." }
+      - { texto: "Porque la corriente de tabla es menor que la de placa.", retro: "La corriente de tabla suele ser igual o algo mayor que la de placa, y eso no explica el porcentaje alto." }
+    explicacion: "La corriente de arranque, de 6 a 8 veces la nominal durante unos segundos, haría disparar un dispositivo pequeño. Por eso el de cortocircuito se elige grande y la protección contra sobrecarga queda a cargo del relé, ajustado a la corriente de placa."
+    dificultad: 1

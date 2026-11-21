@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 340" role="img" font-family="JetBrains Mono, monospace">
+<title>Unifilar de un sistema fotovoltaico híbrido con baterías, red y planta</title>
+<desc>La cadena fotovoltaica pasa por el seccionador de CC al inversor híbrido. El banco de baterías LiFePO4 con su BMS se conecta al inversor por un fusible de CC. La red y la planta entran por las entradas de CA del inversor. La salida de respaldo alimenta el tablero de cargas críticas.</desc>
+<text x="90" y="20" font-size="12" text-anchor="middle" fill="var(--fg)">Cadena fotovoltaica</text>
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<rect x="20" y="32" width="40" height="40"/><rect x="70" y="32" width="40" height="40"/><rect x="120" y="32" width="40" height="40"/>
+<path d="M60 52 H70 M110 52 H120 M160 52 H196 M262 52 H300 V110"/>
+<rect x="196" y="40" width="66" height="26" rx="3"/>
+<rect x="250" y="110" width="120" height="110" rx="4"/>
+<rect x="30" y="140" width="120" height="50" rx="3"/>
+<path d="M150 165 H185 M215 165 H250"/>
+<rect x="185" y="158" width="30" height="14"/>
+<path d="M440 140 H370 M402 200 H370"/>
+<circle cx="420" cy="200" r="18"/>
+<path d="M310 220 V270"/>
+<rect x="220" y="270" width="180" height="36" rx="3"/>
+</g>
+<g stroke="var(--fg-2)" stroke-width="1">
+<path d="M20 52 H60 M40 32 V72 M70 52 H110 M90 32 V72 M120 52 H160 M140 32 V72"/>
+</g>
+<text x="229" y="57" font-size="12" text-anchor="middle" fill="var(--fg)">Secc.</text>
+<text x="229" y="84" font-size="12" text-anchor="middle" fill="var(--fg-2)">de CC</text>
+<text x="308" y="92" font-size="12" fill="var(--accent)">CC</text>
+<text x="310" y="150" font-size="13" text-anchor="middle" fill="var(--fg)">Inversor</text>
+<text x="310" y="168" font-size="13" text-anchor="middle" fill="var(--fg)">híbrido</text>
+<text x="310" y="190" font-size="12" text-anchor="middle" fill="var(--fg-2)">MPPT</text>
+<text x="90" y="161" font-size="12" text-anchor="middle" fill="var(--fg)">Baterías</text>
+<text x="90" y="177" font-size="12" text-anchor="middle" fill="var(--fg)">LiFePO4 + BMS</text>
+<text x="200" y="190" font-size="12" text-anchor="middle" fill="var(--fg-2)">Fusible CC</text>
+<text x="200" y="152" font-size="12" text-anchor="middle" fill="var(--accent)">CC</text>
+<text x="440" y="130" font-size="12" text-anchor="end" fill="var(--fg)">Red (CA)</text>
+<text x="420" y="197" font-size="14" text-anchor="middle" fill="var(--fg)">G</text>
+<text x="420" y="211" font-size="13" text-anchor="middle" fill="var(--fg)">~</text>
+<text x="420" y="236" font-size="12" text-anchor="middle" fill="var(--fg)">Planta</text>
+<text x="318" y="252" font-size="12" fill="var(--fg-2)">CA</text>
+<text x="310" y="293" font-size="12" text-anchor="middle" fill="var(--fg)">Cargas críticas</text>
+<text x="20" y="232" font-size="12" fill="var(--muted)">El inversor nunca</text>
+<text x="20" y="248" font-size="12" fill="var(--muted)">conecta las cargas</text>
+<text x="20" y="264" font-size="12" fill="var(--muted)">a la red y a la</text>
+<text x="20" y="280" font-size="12" fill="var(--muted)">planta a la vez.</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 294" role="img" font-family="JetBrains Mono, monospace">
+<title>Inversión del sentido de giro de un motor trifásico intercambiando dos fases</title>
+<text x="120" y="22" font-size="13" text-anchor="middle" fill="var(--fg)" font-weight="500">Adelante</text>
+<text x="60" y="46" font-size="12" text-anchor="middle" fill="var(--fg)">L1</text>
+<circle cx="60" cy="56" r="3" fill="var(--fg)"/>
+<text x="120" y="46" font-size="12" text-anchor="middle" fill="var(--fg)">L2</text>
+<circle cx="120" cy="56" r="3" fill="var(--fg)"/>
+<text x="180" y="46" font-size="12" text-anchor="middle" fill="var(--fg)">L3</text>
+<circle cx="180" cy="56" r="3" fill="var(--fg)"/>
+<path d="M60 56 L60 76 L60 112 L60 132" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M120 56 L120 76 L120 112 L120 132" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M180 56 L180 76 L180 112 L180 132" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="60" cy="136" r="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="74" y="128" font-size="12" text-anchor="start" fill="var(--fg-2)">U1</text>
+<circle cx="120" cy="136" r="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="134" y="128" font-size="12" text-anchor="start" fill="var(--fg-2)">V1</text>
+<circle cx="180" cy="136" r="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="194" y="128" font-size="12" text-anchor="start" fill="var(--fg-2)">W1</text>
+<line x1="60" y1="140" x2="99" y2="166" stroke="var(--fg)" stroke-width="2"/>
+<line x1="120" y1="140" x2="120" y2="166" stroke="var(--fg)" stroke-width="2"/>
+<line x1="180" y1="140" x2="141" y2="166" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="120" cy="196" r="32" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="120" y="192" font-size="15" text-anchor="middle" fill="var(--fg)" font-weight="600">M</text>
+<text x="120" y="210" font-size="12" text-anchor="middle" fill="var(--fg)">3~</text>
+<path d="M158.1 218 A44 44 0 0 1 81.9 218" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+<polygon points="80.4,215.4 91.1,221.9 80.7,227.9" fill="var(--accent)" stroke="none"/>
+<text x="120" y="264" font-size="12" text-anchor="middle" fill="var(--accent)" font-weight="500">giro horario</text>
+<text x="120" y="282" font-size="12" text-anchor="middle" fill="var(--muted)">secuencia L1-L2-L3</text>
+<line x1="240" y1="10" x2="240" y2="288" stroke="var(--line-2)" stroke-width="1"/>
+<text x="360" y="22" font-size="13" text-anchor="middle" fill="var(--fg)" font-weight="500">Atrás</text>
+<text x="300" y="46" font-size="12" text-anchor="middle" fill="var(--fg)">L1</text>
+<circle cx="300" cy="56" r="3" fill="var(--fg)"/>
+<text x="360" y="46" font-size="12" text-anchor="middle" fill="var(--fg)">L2</text>
+<circle cx="360" cy="56" r="3" fill="var(--fg)"/>
+<text x="420" y="46" font-size="12" text-anchor="middle" fill="var(--fg)">L3</text>
+<circle cx="420" cy="56" r="3" fill="var(--fg)"/>
+<path d="M300 56 L300 66 L420 102 L420 132" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<path d="M360 56 L360 76 L360 112 L360 132" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M420 56 L420 84 L300 120 L300 132" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<circle cx="300" cy="136" r="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="314" y="128" font-size="12" text-anchor="start" fill="var(--fg-2)">U1</text>
+<circle cx="360" cy="136" r="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="374" y="128" font-size="12" text-anchor="start" fill="var(--fg-2)">V1</text>
+<circle cx="420" cy="136" r="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="434" y="128" font-size="12" text-anchor="start" fill="var(--fg-2)">W1</text>
+<line x1="300" y1="140" x2="339" y2="166" stroke="var(--fg)" stroke-width="2"/>
+<line x1="360" y1="140" x2="360" y2="166" stroke="var(--fg)" stroke-width="2"/>
+<line x1="420" y1="140" x2="381" y2="166" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="360" cy="196" r="32" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="360" y="192" font-size="15" text-anchor="middle" fill="var(--fg)" font-weight="600">M</text>
+<text x="360" y="210" font-size="12" text-anchor="middle" fill="var(--fg)">3~</text>
+<path d="M321.9 218 A44 44 0 0 0 398.1 218" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+<polygon points="399.6,215.4 399.3,227.9 388.9,221.9" fill="var(--accent)" stroke="none"/>
+<text x="360" y="264" font-size="12" text-anchor="middle" fill="var(--accent)" font-weight="500">giro antihorario</text>
+<text x="360" y="282" font-size="12" text-anchor="middle" fill="var(--muted)">se intercambian L1 y L3</text>
+</svg>
