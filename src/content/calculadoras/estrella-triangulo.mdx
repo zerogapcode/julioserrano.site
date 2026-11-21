@@ -1,7 +1,7 @@
 ---
 codigo: C07
 titulo: "Arranque estrella–triángulo"
-descripcion: "Calcula el ajuste del relé térmico, la corriente mínima de los tres contactores y la corriente de arranque en estrella, y comprueba si el motor admite este arranque."
+descripcion: "Calcula el ajuste del relé térmico, la corriente mínima de los contactores según dónde se derive -K3 y la corriente de arranque en estrella, y comprueba el motor."
 categoria: motores
 lecciones: [M5-L06, M4-L04, M5-L03]
 normas: ["CEN, Sección 430.6(A)(2)", "CEN, Sección 430.22(C)", "CEN, Sección 430.32", "IEC 60947-4-1"]
@@ -22,14 +22,14 @@ Aquí obtienes el ajuste de -F2, la corriente mínima de cada contactor, la corr
 
 1. Escribe la corriente de placa $I_n$ a la tensión de la red. <Revision id="c07-r01" tipo="normativa" severidad="media" ref="CEN, Sección 430.6(A)(2)" confianza="media" estado="pendiente" motivo="Criterio tomado del NEC 2005/2008; confirmar numeración y texto en FONDONORMA 200:2009.">Para la sobrecarga vale la corriente de placa, no la de las tablas del Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) <Norma ref="CEN, Sección 430.6(A)(2)" />.</Revision>
 2. Escribe la tensión de la red, las puntas del motor y su tensión de placa en triángulo, para comprobar el motor.
-3. Elige dónde va -F2; en el esquema del curso, después de -K1, en las fases del devanado.
+3. Elige dónde va -F2 y dónde se deriva -K3; en el esquema del curso, -K3 sale de la salida de -K1 y -F2 va después, en las fases del devanado.
 4. Opcional: potencia, multiplicador y par de arranque del catálogo.
 
 </Pasos>
 
 ## Cómo se calcula
 
-En triángulo, cada devanado lleva $I_n/\sqrt{3}$: es la corriente de -K1 y -K3 en marcha, y la de -F2 en las fases del devanado.
+En triángulo, cada devanado lleva $I_n/\sqrt{3}$: es la corriente de -K3 en marcha, y la de -F2 en las fases del devanado. La de -K1 depende de la disposición: si -K3 se deriva a la salida de -K1 (esquema del curso, igual que en el simulador), -K1 lleva la corriente de línea completa, $I_n$; si -K3 se deriva antes de -K1, -K1 lleva un devanado, $I_n/\sqrt{3}$.
 
 <Formula nombre="Corriente de devanado y ajuste de -F2" variables={[{s:'I_{dev}', d:'corriente de cada devanado en triángulo', u:'A'}, {s:'I_n', d:'corriente de placa del motor', u:'A'}]}>
 
@@ -65,9 +65,9 @@ Se admite hasta 10 % de diferencia, como un motor de 460 V en una red de 480 V.
   <Datos>Motor de 10 HP (7,46 kW), 6 puntas, placa 230/400 V, 28 A · red de 240 V · $k = 6$ · -F2 en el devanado.</Datos>
   <Paso n="1" titulo="Comprueba el motor">$240\ \text{V} / 230\ \text{V} = 1{,}043$: dentro del 10 %. <Porque>En triángulo, cada devanado recibe la tensión de la red.</Porque></Paso>
   <Paso n="2" titulo="Ajusta -F2">$I_{F2} = 28\ \text{A} / \sqrt{3} = 16{,}2\ \text{A}$ <Porque>-F2 lleva la corriente de un devanado, no la de línea.</Porque></Paso>
-  <Paso n="3" titulo="Elige los contactores">-K1 y -K3: 16,2 A; -K2: $28\ \text{A} / 3 = 9{,}3\ \text{A}$, mínimos en AC-3.</Paso>
+  <Paso n="3" titulo="Elige los contactores">-K3: 16,2 A; -K1: 28 A, porque en el esquema del curso -K3 se deriva a su salida y -K1 lleva la línea (16,2 A si -K3 se derivara antes); -K2: $28\ \text{A} / 3 = 9{,}3\ \text{A}$, mínimos en AC-3.</Paso>
   <Paso n="4" titulo="Compara los arranques">Directo: $6 \cdot 28\ \text{A} = 168\ \text{A}$. En estrella: $168\ \text{A} / 3 = 56\ \text{A}$.</Paso>
-  <Resultado>-F2 en 16,2 A; -K1 y -K3 de 16,2 A o más; -K2 de 9,3 A o más (AC-3). Arranca con 56 A, no con 168 A.</Resultado>
+  <Resultado>-F2 en 16,2 A; -K3 de 16,2 A o más; -K1 de 28 A o más (con -K3 derivado a su salida; 16,2 A si se deriva antes de -K1); -K2 de 9,3 A o más (AC-3). Arranca con 56 A, no con 168 A.</Resultado>
   <Comprobacion>$16{,}17\ \text{A} \cdot \sqrt{3} = 28\ \text{A}$, la corriente de línea en marcha ✓</Comprobacion>
 </EjemploResuelto>
 

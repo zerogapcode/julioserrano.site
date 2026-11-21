@@ -5,7 +5,10 @@
  * -K3 cierra el triángulo (U1–W2, V1–U2, W1–V2). En triángulo cada devanado lleva I_n/√3.
  *
  *   Corriente de devanado en marcha:  I_dev = I_n / √3  (≈ 0,58 · I_n)
- *   -K1 y -K3 (AC-3)               ≥ I_n / √3          (≈ 0,58 · I_n)
+ *   -K3 (AC-3)                     ≥ I_n / √3          (≈ 0,58 · I_n)
+ *   -K1 (AC-3): si -K3 se deriva a la salida de -K1 (esquema del curso, SIM-04, M5-L06, P13),
+ *               -K1 lleva la corriente de línea completa: ≥ I_n. Si -K3 se deriva antes de -K1,
+ *               -K1 lleva un devanado: ≥ I_n / √3.
  *   -K2 (estrella, AC-3)           ≥ I_n / 3           (≈ 0,33 · I_n)
  *   -F2 en las fases del devanado  =  I_n / √3;   -F2 en la línea  =  I_n
  *   Arranque directo   I_a = k · I_n;   en estrella   I_Y = I_a / 3   (y el par también baja a 1/3)
@@ -22,6 +25,8 @@
 import { formatearNumero, leerNumero } from '../markdown/numeros.ts';
 
 export type PosicionF2 = 'devanado' | 'linea';
+/** Dónde se deriva -K3: a la salida de -K1 (esquema del curso) o antes de -K1. */
+export type DerivacionK3 = 'salida-k1' | 'antes-k1';
 export type UnidadPotencia = 'kW' | 'HP';
 export type Puntas = 6 | 9 | 12;
 export type Campo = 'In' | 'V' | 'P' | 'k' | 'par' | 'Udelta';
@@ -46,6 +51,8 @@ export interface EntradaET {
   Udelta?: number | undefined;
   /** Dónde va el relé térmico -F2 (defecto: en las fases del devanado). */
   posicionF2?: PosicionF2 | undefined;
+  /** Dónde se deriva -K3 (defecto: a la salida de -K1, como en el curso). Solo cambia el mínimo de -K1. */
+  derivacionK3?: DerivacionK3 | undefined;
 }
 
 export interface Contactores {
@@ -79,6 +86,7 @@ export interface ResultadoET {
   V?: number | undefined;
   k: number;
   posicionF2: PosicionF2;
+  derivacionK3: DerivacionK3;
   puntas: Puntas;
   /** Corriente de cada devanado en triángulo (A). */
   Idev: number;
@@ -146,10 +154,14 @@ export function ajusteF2(In: number, posicion: PosicionF2 = 'devanado'): number 
   return In;
 }
 
-/** Corriente mínima AC-3 de los contactores: -K1 y -K3 ≥ I_n/√3; -K2 ≥ I_n/3. */
-export function contactoresMinimos(In: number): Contactores {
+/**
+ * Corriente mínima AC-3 de los contactores: -K3 ≥ I_n/√3; -K2 ≥ I_n/3.
+ * -K1 depende de la disposición: con -K3 derivado a su salida (esquema del curso) lleva la
+ * corriente de línea completa (≥ I_n); con -K3 derivado antes de -K1, un devanado (≥ I_n/√3).
+ */
+export function contactoresMinimos(In: number, derivacion: DerivacionK3 = 'salida-k1'): Contactores {
   const dev = corrienteDevanado(In);
-  return { K1: dev, K2: In * FACTOR_ESTRELLA, K3: dev };
+  return { K1: derivacion === 'salida-k1' ? In : dev, K2: In * FACTOR_ESTRELLA, K3: dev };
 }
 
 /** Corriente de arranque directo (k · I_n) y en estrella (k · I_n / 3). */
@@ -286,7 +298,8 @@ export function calcularET(e: EntradaET): ResultadoET | FalloET {
   const puntas: Puntas = e.puntas ?? 6;
   const Idev = corrienteDevanado(In);
   const F2 = ajusteF2(In, posicionF2);
-  const cont = contactoresMinimos(In);
+  const derivacionK3: DerivacionK3 = e.derivacionK3 ?? 'salida-k1';
+  const cont = contactoresMinimos(In, derivacionK3);
   const arr = corrientesArranque(In, k);
   const avisos: string[] = [];
   const pasos: PasoCalculo[] = [];
@@ -314,9 +327,12 @@ export function calcularET(e: EntradaET): ResultadoET | FalloET {
   pasos.push({
     titulo: 'Corriente mínima AC-3 de los contactores',
     html:
-      `-K1 y -K3: <i>I</i><sub>n</sub> / √3 = <strong>${fmtA(cont.K1)}</strong>; ` +
+      (derivacionK3 === 'salida-k1'
+        ? `-K1 (con -K3 derivado a su salida, lleva la línea): <i>I</i><sub>n</sub> = <strong>${fmtA(cont.K1)}</strong>; `
+        : `-K1 (con -K3 derivado antes de -K1): <i>I</i><sub>n</sub> / √3 = <strong>${fmtA(cont.K1)}</strong>; `) +
+      `-K3: <i>I</i><sub>n</sub> / √3 = <strong>${fmtA(cont.K3)}</strong>; ` +
       `-K2: <i>I</i><sub>n</sub> / 3 = ${u(cifras(In), 'A')} / 3 = <strong>${fmtA(cont.K2)}</strong>`,
-    nota: '-K1 y -K3 llevan la corriente de devanado en marcha; -K2 solo trabaja unos segundos, en estrella. Elige en el catálogo el tamaño inmediato superior en categoría AC-3.',
+    nota: '-K3 lleva la corriente de un devanado en marcha; -K1 depende de dónde se derive -K3 (a su salida, lleva toda la línea; antes de -K1, un devanado); -K2 solo trabaja unos segundos, en estrella. Elige en el catálogo el tamaño inmediato superior en categoría AC-3.',
   });
 
   pasos.push({
@@ -384,6 +400,7 @@ export function calcularET(e: EntradaET): ResultadoET | FalloET {
     V: e.V,
     k,
     posicionF2,
+    derivacionK3,
     puntas,
     Idev,
     F2,

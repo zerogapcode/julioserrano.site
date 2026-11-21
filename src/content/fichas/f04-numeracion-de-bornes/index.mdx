@@ -21,13 +21,12 @@ actualizado: 2026-11-21
 | Borne | Significado | Ejemplo |
 |---|---|---|
 | 1/L1, 3/L2, 5/L3 | Entradas de potencia (impares), del lado de la red | Alimentación del contactor |
-| 2/T1, 4/T2, 6/T3 | Salidas de potencia (pares), del lado de la carga | Hacia el relé y el motor |
+| 2/T1, 4/T2, 6/T3 | Salidas de potencia (pares), del lado de la carga | Al relé y al motor (U1, V1, W1; F10) |
 | Auxiliares: 1.ª y 2.ª cifra | 1.ª cifra: orden del contacto en el aparato. 2.ª: función, 1-2 NC · 3-4 NA · 5-6 NC especial · 7-8 NA especial | 43-44: 4.º contacto, NA · 21-22 NC |
 | A1-A2 · X1-X2 | Bobina de contactores y relés · lámpara de señalización | 120 V CA en el curso · -H1, -H2 |
 | 95-96 y 97-98 | Relé térmico: NC que abre al disparar y NA que cierra | 95-96 en serie con -K1 |
 | 15-16 y 15-18 | Contacto temporizado: común 15, NC 16 y NA 18 | Temporizador a la conexión |
 | 11-12 y 11-14 | Contacto conmutado: común 11, NC 12 y NA 14 | Relé auxiliar o de supervisión |
-| U1, V1, W1 | Bornes del motor trifásico, unidos a 2/T1, 4/T2 y 6/T3 | Detalle en F10 |
 
 </Tabla>
 
@@ -36,7 +35,7 @@ Numeración de contactores y relés de la serie IEC 60947.
 </Revision>
 
 <Revision id="f04-r02" tipo="fabricante" severidad="media" ref="IEC 61812-1; instrucciones del fabricante" confianza="media" estado="pendiente" motivo="Bornes, funciones y alimentación de temporizadores y relés de supervisión varían según el fabricante y el modelo.">
-Los temporizadores y los relés de supervisión cambian de un fabricante a otro (alimentación, borne de orden, número de contactos): confirma los bornes en la tapa y en el diagrama del aparato.
+Temporizadores y relés de supervisión cambian según el fabricante (alimentación, contactos): confirma los bornes en la tapa y el diagrama.
 </Revision>
 
 ## Antes de cablear o probar
@@ -47,7 +46,7 @@ Mide continuidad solo con el equipo sin tensión, bloqueado y verificado (F13).
 </Revision>
 </Seguridad>
 
-- [ ] Compara cada borne de la tapa con el esquema y anota el número antes de soltar un cable.
+- [ ] Compara cada borne de la tapa con el esquema y anótalo antes de soltar un cable.
 - [ ] Sin tensión en la bobina, los contactos ...1-2 deben dar continuidad y los ...3-4 deben dar OL.
 - [ ] Mide la bobina entre A1 y A2: ni OL ni casi 0 Ω; compárala con una igual en buen estado.
-- [ ] Confirma la tensión y la frecuencia de la bobina en la tapa antes de energizar.
+- [ ] Confirma tensión y frecuencia de la bobina en la tapa antes de energizar.

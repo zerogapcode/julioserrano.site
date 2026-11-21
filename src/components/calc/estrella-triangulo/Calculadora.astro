@@ -7,7 +7,7 @@
  * (estilos :global con ámbito en ese nodo).
  */
 const id = 'c07';
-const ej = { In: '28', V: '240', P: '10', unidadP: 'HP', k: '6', par: '', puntas: '6', Udelta: '230', posicionF2: 'devanado' };
+const ej = { In: '28', V: '240', P: '10', unidadP: 'HP', k: '6', par: '', puntas: '6', Udelta: '230', posicionF2: 'devanado', derivacionK3: 'salida-k1' };
 ---
 <calc-estrella-triangulo class="c07" data-ejemplo={JSON.stringify(ej)}>
   <form class="c07-form" novalidate aria-describedby={`${id}-intro`}>
@@ -95,6 +95,13 @@ const ej = { In: '28', V: '240', P: '10', unidadP: 'HP', k: '6', par: '', puntas
         <div class="c07-opciones">
           <label class="c07-op"><input type="radio" name="posicionF2" value="devanado" checked /> En las fases del devanado</label>
           <label class="c07-op"><input type="radio" name="posicionF2" value="linea" /> En la línea</label>
+        </div>
+      </fieldset>
+      <fieldset class="c07-grupo">
+        <legend>Derivación de -K3</legend>
+        <div class="c07-opciones">
+          <label class="c07-op"><input type="radio" name="derivacionK3" value="salida-k1" checked /> A la salida de -K1 (esquema del curso)</label>
+          <label class="c07-op"><input type="radio" name="derivacionK3" value="antes-k1" /> Antes de -K1</label>
         </div>
       </fieldset>
     </div>

@@ -38,10 +38,11 @@ describe('fórmulas', () => {
     expect(ajusteF2(28, 'linea')).toBe(28);
   });
 
-  it('ACEPTACIÓN: -K1 y -K3 ≥ 0,58·I_n; -K2 ≥ 0,33·I_n', () => {
-    const c = contactoresMinimos(28);
+  it('ACEPTACIÓN: -K3 ≥ 0,58·I_n; -K2 ≥ 0,33·I_n; -K1 según derivación de -K3', () => {
+    const c = contactoresMinimos(28, 'antes-k1');
     expect(c.K1).toBeCloseTo(28 / Math.sqrt(3), 9);
     expect(c.K3).toBe(c.K1);
+    expect(contactoresMinimos(28).K1).toBe(28);
     expect(c.K1 / 28).toBeCloseTo(0.58, 2);
     expect(c.K2).toBeCloseTo(9.333, 3);
     expect(c.K2 / 28).toBeCloseTo(0.33, 2);
@@ -121,8 +122,10 @@ describe('calcularET', () => {
     const r = ok(calcularET({ In: 28, V: 240, P: 10, unidadP: 'HP', k: 6, puntas: 6, Udelta: 230, posicionF2: 'devanado' }));
     expect(Number(r.F2.toFixed(1))).toBe(16.2);
     expect(r.Idev).toBeCloseTo(16.17, 2);
-    expect(Number(r.contactores.K1.toFixed(1))).toBe(16.2);
+    expect(r.derivacionK3).toBe('salida-k1');
+    expect(r.contactores.K1).toBe(28);
     expect(Number(r.contactores.K3.toFixed(1))).toBe(16.2);
+    expect(Number(ok(calcularET({ In: 28, derivacionK3: 'antes-k1' })).contactores.K1.toFixed(1))).toBe(16.2);
     expect(Number(r.contactores.K2.toFixed(1))).toBe(9.3);
     expect(r.arranque.directo).toBe(168);
     expect(r.arranque.estrella).toBe(56);
@@ -151,7 +154,7 @@ describe('calcularET', () => {
   it('-F2 en la línea: ajuste = I_n y los contactores no cambian', () => {
     const r = ok(calcularET({ In: 28, posicionF2: 'linea' }));
     expect(r.F2).toBe(28);
-    expect(Number(r.contactores.K1.toFixed(1))).toBe(16.2);
+    expect(Number(r.contactores.K3.toFixed(1))).toBe(16.2);
     expect(r.pasos.some((p) => p.titulo.includes('en la línea'))).toBe(true);
   });
 

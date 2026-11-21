@@ -25,35 +25,35 @@ seguridadCritica: true
 | Grupo | Parejas: uno inspecciona, el otro lee la lista y anota |
 
 <Seguridad nivel="advertencia" titulo="Aquí no se energiza nada">
-Esta práctica no usa tensión de red ni ensayos eléctricos. Los guantes que revisas no se ponen en contacto con ningún circuito. El ensayo eléctrico de un guante lo hace un laboratorio; tú no lo improvises en el taller. Lo que sí es real es la decisión: una pieza dudosa sale de servicio.
+Esta práctica no usa tensión de red ni ensayos eléctricos. El ensayo eléctrico de un guante lo hace un laboratorio; no lo improvises en el taller. Lo que sí es real es la decisión: una pieza dudosa sale de servicio.
 </Seguridad>
 
 ## Objetivo y competencias
 
-Al terminar, sabrás decidir si un guante dieléctrico y el resto del EPP están aptos para usarse, y dejarlo por escrito.
+Al terminar, decidirás por escrito si un guante dieléctrico y el resto del EPP están aptos.
 
 - Leer la etiqueta de un guante: clase, tipo, talla, fabricante, lote y fecha de ensayo.
-- Elegir la clase según la tensión entre fases del sistema.
+- Comparar la tensión máxima de uso de la clase con la tensión entre fases del sistema.
 - Hacer la prueba de aire y la inspección visual sin dañar el guante.
 - Comprobar que el último ensayo está dentro del intervalo.
-- Revisar ropa con clasificación de arco, careta, casco, calzado y herramientas, y sacar de servicio lo defectuoso.
+- Revisar ropa de arco, careta, casco, calzado y herramientas, y sacar de servicio lo defectuoso.
 
 ## Requisitos previos
 
-Haber cursado M6-L01 (riesgo eléctrico), M6-L03 (trabajo sin tensión) y M6-L05 (EPP para trabajos eléctricos), que es la base de esta práctica. Ten a mano la ficha F14.
+Haber cursado M6-L01, M6-L03 y M6-L05 (base de esta práctica). Ten a mano la ficha F14.
 
 <FichaDescarga id="f14-epp-electrico-y-fronteras" />
 
 ## Simúlalo primero
 
-Esta práctica no tiene simulador: se hace con piezas reales o con la variante sin taller. Antes de entrar, resuelve en papel el ejemplo siguiente y compáralo con lo que verás en las etiquetas.
+Sin simulador: resuelve en papel el ejemplo y compáralo luego con las etiquetas reales.
 
 <EjemploResuelto titulo="¿Sirve el guante del armario?" verificar={[{expr:'500-480', esperado:20}, {expr:'225/30.44', esperado:7.39}, {expr:'159/30.44', esperado:5.22}]}>
   <Datos>Guante A: clase 0, último ensayo el 10-04-2026. Guante B: clase 00, último ensayo el 15-06-2026. Fecha de hoy: 21-11-2026. Sistema: tablero de 480 V entre fases.</Datos>
-  <Paso n="1" titulo="Clase">Un 00 llega a <ValorTabla tabla="astm-d120-guantes" fila="00" columna="tension_max_uso_ca_v" /> V, un margen de 500 − 480 = 20 V sobre 480 V. <Porque>Se compara con la tensión entre fases; ambas clases cubren este sistema.</Porque></Paso>
+  <Paso n="1" titulo="Clase">Un 00 llega a <ValorTabla tabla="astm-d120-guantes" fila="00" columna="tension_max_uso_ca_v" /> V, un margen de 500 − 480 = 20 V sobre 480 V. <Porque>Se compara con la tensión entre fases. Ambas clases cubren 480 V en la tabla, pero 20 V es un margen corto: la clase la confirma el instructor.</Porque></Paso>
   <Paso n="2" titulo="Tiempo desde el ensayo">Del 10-04-2026 al 21-11-2026 pasaron 225 días, unos 225 / 30,44 = 7,4 meses. Para B pasaron 159 días: 159 / 30,44 = 5,2 meses. <Porque>Se divide entre 30,44 días, el mes promedio.</Porque></Paso>
-  <Resultado>Compara 7,4 y 5,2 meses con el intervalo de la tabla de la sección «Prueba en frío»: A queda fuera de servicio hasta nuevo ensayo; B puede seguir si pasa la inspección.</Resultado>
-  <Comprobacion>El guante B apto en fecha igual no es apto si la prueba de aire falla: ambas condiciones se cumplen a la vez.</Comprobacion>
+  <Resultado>Compara 7,4 y 5,2 meses con el intervalo de la tabla de la sección «Prueba en frío»: A está fuera del intervalo y queda fuera de servicio hasta un nuevo ensayo; B está dentro y puede seguir si pasa la inspección.</Resultado>
+  <Comprobacion>El guante B, vigente por fecha, no sirve si falla la prueba de aire: fecha e inspección se cumplen a la vez.</Comprobacion>
 </EjemploResuelto>
 
 ## Materiales, equipos y herramientas
@@ -67,17 +67,17 @@ Esta práctica no tiene simulador: se hace con piezas reales o con la variante s
 | Inflador manual de guantes | — | Con boquilla limpia |
 | Careta con clasificación de arco | EPP-1 | Etiqueta legible |
 | Ropa con clasificación de arco (camisa y pantalón u overol) | EPP-2 | Etiqueta con cal/cm² |
-| Casco clase E y calzado dieléctrico (EH) | EPP-3, EPP-4 | Marcado visible |
-| Herramienta aislada | EPP-5 | Marcada para 1000 V |
+| Casco clase E y calzado con marcado EH | EPP-3, EPP-4 | Marcado visible |
+| Herramienta aislada | EPP-5 | Marcado de aislamiento legible |
 
 </Tabla>
 
-Equipos: lupa o linterna, talco neutro sin perfume, bolsa de guardado, etiquetas de «FUERA DE SERVICIO» y hoja de registro. No hacen falta instrumentos de medida ni fuente de tensión.
+Además: lupa o linterna, talco neutro sin perfume, bolsa de guardado, etiquetas de «FUERA DE SERVICIO» y hoja de registro. No hacen falta instrumentos de medida ni fuente de tensión.
 
 ## EPP requerido
 
 <Revision id="p20-r01" tipo="seguridad" severidad="alta" ref="M6-L05; COVENIN 2237-89" confianza="media" estado="pendiente" motivo="EPP básico de taller para manipular piezas sin tensión; el instructor decide si añade más según el taller.">
-Lentes de seguridad, calzado de seguridad y ropa de algodón de manga larga, sin joyas, reloj ni cadenas. Los guantes y demás piezas que inspeccionas son el objeto de la práctica, no tu protección durante ella.
+Lentes de seguridad, calzado de seguridad y ropa de algodón de manga larga, sin joyas, reloj ni cadenas. Las piezas que inspeccionas son el objeto de la práctica, no tu protección.
 </Revision>
 
 ## Análisis de riesgo (ART)
@@ -87,18 +87,18 @@ Lentes de seguridad, calzado de seguridad y ropa de algodón de manga larga, sin
 | Peligro | Consecuencia | Control |
 |---|---|---|
 | Inflar con la boca | Contaminación y humedad dentro del guante | Solo con inflador; nunca con la boca |
-| Inflar de más | Rotura del caucho | Presión suave, un par de vueltas del puño |
+| Inflar de más | Rotura del caucho | Inflar poco, sin forzar el caucho |
 | Aceite, disolvente o talco con perfume | Deterioro del caucho | Limpiar con paño seco; talco neutro |
 | Devolver al uso una pieza dudosa | Choque o quemadura más adelante | Etiqueta de fuera de servicio y aviso al instructor |
-| Uñas, anillos o herramientas cerca | Corte del guante | Manos sin joyas; guantes sobre superficie limpia |
+| Uñas, anillos o herramientas cerca | Corte del guante | Manos sin joyas; superficie limpia |
 
 </Tabla>
 
 ## Esquemas y lista de cables
 
-La práctica no lleva circuito de potencia ni de mando, así que no hay esquema en DSL ni cables que numerar. En su lugar tienes la figura de lo que se lee en el guante y la lista de identificación de las piezas.
+No hay circuito ni cables que numerar. En su lugar tienes la figura de la etiqueta y la lista de identificación de las piezas.
 
-<Figura src="./img/p20-f01.svg" alt="Guante con su etiqueta y cuatro datos a leer: clase con su color, tipo, talla y lote, y la fecha del último ensayo; debajo, la regla de comparar la clase con la tensión entre fases." pie="Qué leer en el guante antes de ponértelo; los valores del dibujo son de ejemplo." />
+<Figura src="./img/p20-f01.svg" alt="Guante con su etiqueta y cuatro datos a leer: clase con su color, tipo con talla y lote, fecha del ensayo y fabricante; debajo, la regla de comparar la tensión máxima de la clase con la tensión entre fases." pie="Qué leer en el guante antes de ponértelo; los valores del dibujo son de ejemplo." />
 
 <Tabla titulo="Lista de identificación (equivalente a la lista de cables)">
 
@@ -108,14 +108,20 @@ La práctica no lleva circuito de potencia ni de mando, así que no hay esquema 
 | 4 a 6 | Protectores G1P a G3P | Estado del cuero, costuras |
 | 7 | Careta EPP-1 | Clasificación de arco, protección envolvente |
 | 8 | Ropa EPP-2 | Etiqueta en cal/cm² |
-| 9, 10 | Casco y calzado | Clase E; marcado EH |
-| 11 | Herramienta EPP-5 | Marcado 1000 V, aislamiento sin cortes |
+| 9, 10 | Casco y calzado | Clase E; marcado EH (el calzado es protección secundaria) |
+| 11 | Herramienta EPP-5 | Marcado de aislamiento, sin cortes |
 
 </Tabla>
 
-<Tabla titulo="Elegir la clase según el sistema (tensión entre fases)">
+Cada fila muestra la primera clase cuya tensión máxima de uso supera la del sistema: es lectura de tabla, no una recomendación para trabajar.
 
-| Sistema | Tensión máxima de uso que debe cubrir | Clase mínima | Tensión máxima de uso de esa clase |
+<Revision id="p20-r05" tipo="seguridad" severidad="alta" ref="OSHA 29 CFR 1910.137, Tabla I-4, nota 1; M6-L05" confianza="media" estado="pendiente" motivo="La clase para un caso real la fija el análisis de riesgo de la empresa; con 480 V la clase 00 deja solo 20 V de margen. No se recomienda una clase concreta.">
+En 480 V la clase 00 deja 500 − 480 = 20 V de margen sobre la tensión entre fases. Antes de elegir la clase para un trabajo real, consulta al instructor o al responsable del análisis de riesgo.
+</Revision>
+
+<Tabla titulo="Clase que cubre cada sistema según la tabla (tensión entre fases)">
+
+| Sistema | Tensión que debe cubrir | Primera clase que la cubre | Tensión máxima de uso de esa clase |
 |---|---|---|---|
 | 208Y/120 V | 208 V | 00 | <ValorTabla tabla="astm-d120-guantes" fila="00" columna="tension_max_uso_ca_v" /> V |
 | 480 V | 480 V | 00 | <ValorTabla tabla="astm-d120-guantes" fila="00" columna="tension_max_uso_ca_v" /> V |
@@ -127,15 +133,15 @@ La práctica no lleva circuito de potencia ni de mando, así que no hay esquema 
 
 ## Montaje paso a paso
 
-El «montaje» es el puesto de inspección: una mesa limpia y bien iluminada, sin herramientas filosas encima.
+El «montaje» es el puesto de inspección: mesa limpia y bien iluminada.
 
 <Pasos>
 
 1. **Prepara la mesa.** Limpia la superficie, quita relojes y anillos, y ordena las piezas por número. Verifica: nada punzante ni aceitoso sobre la mesa.
 2. **Lee la etiqueta de cada guante.** Anota clase, tipo, talla, lote y fecha de ensayo. Verifica: la palabra «clase» está legible; no te guíes solo por el color.
-3. **Compara con el sistema.** El instructor te da la tensión entre fases del caso. Verifica: la clase elegida es igual o mayor que lo que pide la tabla de la sección anterior.
+3. **Compara con el sistema.** El instructor te da la tensión entre fases del caso. Verifica: la tensión máxima de uso de la clase del guante supera la del caso, según la tabla anterior, y el instructor lo confirma.
 4. **Inspecciona a la vista.** Revisa por fuera y por dentro, con linterna y dedo extendido: cortes, grietas, abrasión, hinchazón, pegajosidad, restos de aceite. Verifica: nada raro en toda la superficie, dedos incluidos.
-5. **Prueba de aire.** Con el inflador, llena el guante sin forzarlo y presiona cerca de la cara. Verifica: no escapa aire y el guante conserva la forma al menos unos segundos.
+5. **Prueba de aire.** Con el inflador, llena el guante sin forzarlo, sin cronómetro ni medidor de presión: el procedimiento lo fija el fabricante. Acércalo a la cara y presiona suavemente. Verifica: no escapa aire y el guante conserva su forma.
 6. **Revisa protectores y guardado.** Cuero sin perforaciones, grasa ni humedad; guantes guardados sueltos y en su bolsa. Verifica: ninguna pieza doblada ni aplastada.
 7. **Revisa el resto del EPP.** Careta, ropa, casco, calzado y herramientas, con la lista de identificación. Verifica: cada pieza tiene etiqueta legible y ningún defecto.
 8. **Decide y rotula.** Apto, o fuera de servicio con etiqueta y aviso al instructor. Verifica: la decisión queda anotada con el motivo.
@@ -148,14 +154,14 @@ Inspecciona los guantes antes de cada uso y siempre que sospeches un daño; un g
 
 ## Prueba en frío
 
-En esta práctica la «prueba en frío» es la inspección en sí: no hay medición eléctrica. Compara lo que observas con lo esperado.
+Aquí la «prueba en frío» es la inspección: no hay medición eléctrica.
 
 <Tabla titulo="Valores esperados de la inspección">
 
 | Comprobación | Esperado para estar apto |
 |---|---|
 | Etiqueta | Clase, tipo, lote y ensayo legibles |
-| Clase frente al sistema | Tensión máxima de uso igual o mayor que la del caso |
+| Clase frente al sistema | Tensión máxima de uso mayor que la del caso |
 | Último ensayo | Dentro del intervalo; ver la tabla de abajo |
 | Inspección visual | Sin cortes, grietas, abrasión ni hinchazón |
 | Prueba de aire | Sin fugas |
@@ -167,13 +173,17 @@ En esta práctica la «prueba en frío» es la inspección en sí: no hay medici
 Intervalo de ensayo: <ValorTabla tabla="astm-d120-guantes" fila="0" columna="intervalo_ensayo" />.
 </Revision>
 
+<Revision id="p20-r06" tipo="tabla" severidad="media" ref="OSHA 29 CFR 1910.137, Tabla I-4, nota 2" confianza="media" estado="pendiente" motivo="Dato de la nota 2 de la tabla de guantes (verificado: false); confirmar en el texto vigente de la OSHA.">
+Dato de la tabla: la tensión de ensayo se aplica de forma continua entre 1 y 3 minutos. Es parte del ensayo del laboratorio; aquí no se reproduce.
+</Revision>
+
 <Figura src="./img/p20-f02.svg" alt="Secuencia de decisión: etiqueta y clase, fecha de ensayo, inspección visual y prueba de aire; si cualquiera falla, el guante queda fuera de servicio; si todas pasan, queda apto." pie="Cualquier «no» deja el guante fuera de servicio." />
 
 ## Puesta en servicio
 
-Aquí no se energiza: «puesta en servicio» es devolver al uso las piezas aptas y retirar las demás, siempre con el instructor.
+Aquí «puesta en servicio» es devolver al uso las piezas aptas y retirar las demás, siempre con el instructor.
 
-1. **Mando primero, potencia después.** No hay ninguno: no habrá circuito. Por eso esta práctica queda libre de pasos con tensión.
+1. **Confirma que no hay nada que energizar.** Esta práctica no tiene circuito, fuente ni instrumento conectado, así que no hay nada que seccionar ni bloquear. Pasa directo a decidir el destino de cada pieza.
 2. **Fuera de servicio.** Las piezas rechazadas se etiquetan y se apartan; el instructor decide si van a ensayo, reparación del fabricante o descarte.
 3. **Aptas.** Se guardan en su bolsa, sueltas y secas, con talco neutro si el fabricante lo permite.
 
@@ -203,10 +213,10 @@ La limpieza, el secado, el talco y el guardado de cada guante los indica su fabr
 <ErroresComunes>
 
 - **Dar por bueno un guante porque pasó la prueba de aire** → mira también la fecha del ensayo: la prueba de aire solo detecta fugas.
-- **Elegir la clase por la tensión de fase a neutro** → usa la tensión entre fases del sistema.
-- **Fiarse solo del color de la etiqueta** → lee la palabra «clase».
+- **Elegir la clase por la tensión de fase a neutro** → usa la tensión entre fases.
+- **Fiarse del color de la etiqueta** → lee la palabra «clase».
 - **No notar un poro** → repite la prueba de aire con el guante al revés y escucha cerca del oído.
-- **Aceptar un guante «reparado» con cinta** → fuera de servicio, sin excepción.
+- **Aceptar un guante «reparado» con cinta** → fuera de servicio.
 
 </ErroresComunes>
 
@@ -214,11 +224,11 @@ La limpieza, el secado, el talco y el guardado de cada guante los indica su fabr
 
 <Comprueba pregunta="Un guante clase 00 en un sistema de 480 V pasó el aire, pero lleva ocho meses sin ensayo. ¿Lo usas?">No: supera el intervalo de ensayo y queda fuera de servicio hasta que un laboratorio lo ensaye.</Comprueba>
 
-<Comprueba pregunta="¿Por qué se inspecciona el guante antes de cada uso aunque tenga ensayo vigente?">Porque un golpe o un contacto con aceite después del ensayo puede dañarlo; el ensayo no cubre lo que pasa luego.</Comprueba>
+<Comprueba pregunta="¿Por qué se inspecciona el guante antes de cada uso aunque tenga ensayo vigente?">Porque un golpe o aceite posterior al ensayo puede dañarlo.</Comprueba>
 
 <Comprueba pregunta="¿Qué clase mínima cubre un sistema de 13,8 kV?">La clase 2: su tensión máxima de uso es mayor que 13 800 V; la clase 1 no alcanza.</Comprueba>
 
-<Comprueba pregunta="¿Por qué no se infla el guante con la boca?">Porque mete humedad y contaminación en el interior y puede alterar el caucho.</Comprueba>
+<Comprueba pregunta="¿Por qué no se infla el guante con la boca?">Porque mete humedad y contaminación y puede alterar el caucho.</Comprueba>
 
 ## Rúbrica
 
@@ -241,4 +251,4 @@ La limpieza, el secado, el talco y el guardado de cada guante los indica su fabr
 
 ## Variante sin taller
 
-Sin piezas reales, usa la figura de la etiqueta y tres casos que te dé el instructor, cada uno con clase, fecha de ensayo y sistema. Para cada caso elige la clase con la tabla de la sección de esquemas, calcula los meses desde el ensayo y decide apto o fuera de servicio. Compara con la ficha F14 y la lección M6-L05.
+Con tres casos del instructor (clase, fecha de ensayo y sistema), comprueba la clase con la tabla de esquemas, calcula los meses desde el ensayo y decide apto o fuera de servicio. Compara con F14 y M6-L05.

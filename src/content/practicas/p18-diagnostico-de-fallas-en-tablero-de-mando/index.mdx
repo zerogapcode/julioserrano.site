@@ -16,38 +16,37 @@ seguridadCritica: true
 ---
 
 <Seguridad nivel="peligro" titulo="Tensión de red: solo con instructor">
-<Revision id="p18-r01" tipo="seguridad" severidad="alta" confianza="alta" estado="pendiente" motivo="Frontera de la práctica: qué se hace solo y qué con instructor; debe coincidir con M2-L01, M6-L03 y P10.">
-El mando a 24 V se mide con el tablero energizado solo con el instructor presente. La entrada de -T1 y la potencia del motor son tensión de red: no se tocan ni se miden. Las fallas las inyecta el instructor con el tablero bloqueado, y el óhmetro se usa únicamente bajo bloqueo y con la ausencia de tensión verificada.
+<Revision id="p18-r01" tipo="seguridad" severidad="alta" confianza="alta" estado="pendiente" motivo="Frontera de la práctica: qué se hace solo y qué con instructor; debe coincidir con M2-L01, M6-L03, P10 y P19.">
+El mando a 24 V se mide con el tablero energizado solo con el instructor presente. El primario de -T1, los bornes de -Q1 y -Q2 y la potencia del motor son tensión de red: no se tocan ni se miden. Las fallas las inyecta el instructor con -Q1 y -Q2 abiertos y bloqueados, y el óhmetro se usa únicamente bajo bloqueo y con la ausencia de tensión verificada.
 </Revision>
 </Seguridad>
 
 ## Datos de la práctica
 
 - **Código:** P18 · **Nivel:** avanzado · **Duración:** 180 min · **Modo:** taller supervisado (con variante sin taller).
-- **Grupo:** parejas. Uno mide y otro lee el esquema y anota. Se rotan los papeles en cada falla.
-- **Producto:** al menos cuatro fallas diagnosticadas, reparadas y probadas, con la hoja de registro firmada.
+- **Grupo:** parejas; uno mide y otro lee el esquema y anota; rotan en cada falla.
+- **Producto:** cuatro fallas o más diagnosticadas, reparadas y probadas, con hoja firmada.
 
 ## Objetivo y competencias
 
 Al terminar podrás:
 
-- Seguir la tensión por una vía, punto a punto, hasta el lugar donde se pierde (M1-L04).
-- Distinguir una pieza dañada de un conductor suelto o de un error de cableado.
-- Reconocer una tensión fantasma y confirmarla con el modo de baja impedancia (M2-L02).
+- Seguir la tensión por una vía hasta donde se pierde (M1-L04).
+- Distinguir una pieza dañada de un conductor suelto o un error de cableado, y confirmar una tensión fantasma con LoZ (M2-L02).
 - Bloquear, verificar ausencia de tensión y medir resistencia antes de tocar nada.
-- Documentar cada falla: síntoma, hipótesis, mediciones, causa, reparación y prueba final.
+- Documentar cada falla: síntoma, hipótesis, mediciones, causa, reparación y prueba.
 
 ## Requisitos previos
 
-Lecciones M1-L04, M2-L01, M2-L02, M5-L04 y M6-L03 a M6-L05, y la práctica P10 (el tablero es el de esa práctica). Lleva impresas la ficha F16 (diagnóstico de fallas) y la F12 (medición segura).
+Lecciones M1-L04, M2-L01, M2-L02, M5-L04 y M6-L03 a M6-L05, y la práctica P10 (el tablero es el de esa práctica). Lleva impresas las fichas F16 y F12.
 
 ## Simúlalo primero
 
-<Herramienta tipo="simulador" id="diagnostico" reto="r1">Resuelve tres averías de nivel básico. Antes de cada medición, escribe qué lectura esperas. Resultado esperado: llegas a la avería siguiendo la tensión vía abajo, sin cambiar piezas por adivinar.</Herramienta>
+<Herramienta tipo="simulador" id="diagnostico" reto="r1">Resuelve tres averías básicas, anotando antes de cada medición la lectura que esperas. Resultado esperado: llegas a la avería siguiendo la tensión, sin adivinar.</Herramienta>
 
-<Herramienta tipo="simulador" id="diagnostico" reto="r4">Resuelve las dos averías en que Paro no detiene el motor. Resultado esperado: con el motor en marcha y -S1 pulsado, la tensión en -S1 (12) separa el pulsador trabado del cableado mal hecho.</Herramienta>
+<Herramienta tipo="simulador" id="diagnostico" reto="r4">Resuelve las dos averías en que Paro no detiene el motor. Resultado esperado: con -S1 pulsado, la tensión en su borne 12 separa el pulsador trabado del cableado mal hecho.</Herramienta>
 
-Las fallas D09 (contactor soldado) y D10 (falta de una fase) solo se practican aquí, en el simulador: no se inyectan en el taller.
+Las fallas D09 (contactor soldado) y D10 (falta de una fase) solo se practican aquí, en el simulador: no se inyectan en el taller. El simulador usa 120 V en el mando: en el tablero de 24 V cambia la escala, no los patrones.
 
 ## Materiales, equipos y herramientas
 
@@ -55,25 +54,24 @@ Las fallas D09 (contactor soldado) y D10 (falta de una fase) solo se practican a
 
 | Elemento | Valor nominal | Cantidad |
 |---|---|---|
-| Tablero de arranque directo de P10 | Mando a 24 V CA por -T1, 100 VA | 1 |
-| Repuestos para el instructor | Fusible fundido, lámpara fundida, bloque NA, terminales | 1 juego |
-| Multímetro | CAT III 600 V, con modo LoZ y continuidad | 1 |
-| Candado y etiqueta personales | Un candado y una llave por persona | 1 por persona |
-| Probador de ausencia de tensión | De dos polos | 1 |
-| Destornilladores aislados y anilleros numerados | — | 1 juego |
+| Tablero de arranque directo de P10 | Con -T1 (24 V CA, 100 VA), -F3 y -Q2 (2 polos, con orejas para candado) | 1 |
+| Repuestos del instructor | Fusibles -F3, lámpara, bloque NA, bobina abierta | 1 juego |
+| Multímetro | CAT III 600 V, con LoZ y continuidad | 1 |
+| Candado, etiqueta y pinza múltiple | Un candado por persona; bloquean -Q1 y -Q2 | 1 por persona |
+| Probador de ausencia de tensión; destornilladores aislados | De dos polos | 1 juego |
 
 </Tabla>
 
-Con -K1 retenido, la bobina consume unos 8 VA: 8 VA ÷ 24 V = 0,33 A. Las dos lámparas de 2 W suman 0,17 A y el mando completo, unos 0,5 A, lejos de los 4,2 A que da un transformador de 100 VA (100 VA ÷ 24 V).
+Con -K1 retenido, la bobina consume unos 8 VA: 8 VA ÷ 24 V = 0,33 A. Con las lámparas (2 × 2 W = 0,17 A) el mando suma unos 0,5 A, lejos de los 4,2 A del transformador de 100 VA.
 
 <Revision id="p18-r02" tipo="fabricante" severidad="media" ref="Manual de -K1, -T1 y -F3" confianza="media" estado="pendiente" motivo="Consumo de la bobina, fusible del secundario y resistencia de la bobina dependen del fabricante.">
-La resistencia de la bobina y el fusible de -F3 son los del fabricante: antes de la práctica, mide y anota la resistencia de la bobina sana para compararla.
+La resistencia de la bobina y el fusible de -F3 son los del fabricante: antes de la práctica, con -Q1 y -Q2 bloqueados y -F3 retirado, mide y anota la resistencia de la bobina sana.
 </Revision>
 
 ## EPP requerido
 
 <Revision id="p18-r03" tipo="seguridad" severidad="alta" ref="COVENIN 2237-89; M6-L05" confianza="media" estado="pendiente" motivo="EPP mínimo de taller; el adicional lo define el instructor según el análisis de riesgo.">
-Gafas de seguridad, calzado de seguridad dieléctrico, ropa de algodón de mangas largas, sin anillos, cadenas ni relojes. Para medir con el tablero energizado, el instructor define el EPP adicional y revisa tus puntas de prueba.
+Gafas, calzado dieléctrico, ropa de algodón de mangas largas, sin anillos, cadenas ni relojes. Para medir con tensión, el instructor define el EPP adicional y revisa tus puntas de prueba.
 </Revision>
 
 ## Análisis de riesgo (ART)
@@ -82,18 +80,18 @@ Gafas de seguridad, calzado de seguridad dieléctrico, ropa de algodón de manga
 
 | Peligro | Consecuencia | Control |
 |---|---|---|
-| Primario de -T1 y potencia con tensión de red | Choque eléctrico | No se miden; tapas puestas y -Q1 bloqueado al trabajar |
-| Falla inyectada sin que lo sepas | Sorpresa, cambio de piezas a ciegas | El instructor la inyecta con -Q1 bloqueado; tú aplicas tu candado después |
-| Puntas del multímetro en el borne equivocado | Cortocircuito, chispa | Punta negra fija en N; roja con la mano libre; escala de V~ antes de tocar |
-| Medir resistencia con tensión | Daño del instrumento, riesgo para ti | Bloqueo y verificación de ausencia de tensión antes de usar el óhmetro |
-| Rearranque del motor al reparar | Atrapamiento | Motor desconectado de -F2 durante el diagnóstico |
-| Rearmar -F2 sin buscar la causa | Daño del motor | Mide la corriente y revisa la carga antes de rearmar |
+| Primario de -T1, bornes de -Q1 y -Q2 y potencia con tensión de red | Choque eléctrico, aunque el mando sea de 24 V | No se miden; tapas puestas; -Q1 y -Q2 abiertos y bloqueados al trabajar |
+| -Q2 olvidado sin bloquear | Mando energizado con alguien dentro | Bloquear -Q1 y -Q2; verificar en el primario de -T1 |
+| Falla inyectada sin que lo sepas | Cambio de piezas a ciegas | El instructor la inyecta con -Q1 y -Q2 bloqueados; tú pones tu candado después |
+| Puntas en el borne equivocado | Cortocircuito, chispa | Punta negra fija en N; roja con una mano; V~ antes de tocar |
+| Medir resistencia con tensión | Daño del instrumento, riesgo | Bloqueo y verificación antes del óhmetro |
+| Rearranque del motor al reparar | Atrapamiento | Motor desconectado de -F2; -Q1 abierto |
 
 </Tabla>
 
 ## Esquemas y lista de cables
 
-Es el tablero de P10, con los conductores 2 a 6 numerados como punto de medición.
+Es el tablero de P10, con los conductores 2 a 6 numerados como punto de medición. El primario de -T1 se alimenta por su propio interruptor -Q2, tomado de la red antes de -Q1 (no se dibuja). Los dos puntos de aislamiento, -Q1 y -Q2, se abren y se bloquean (como en P10 y P19).
 
 ```esquema titulo="P18: mando a 24 V y potencia, con conductores numerados" id="p18-f01"
 alimentacion: 24 V CA, T1, F3
@@ -125,148 +123,140 @@ potencia: directo Q1 K1 F2 M1
 
 </Tabla>
 
-La potencia es la de P10: -Q1, -K1 (1-2, 3-4, 5-6), -F2 y -M1, con el motor desconectado durante el diagnóstico.
+La potencia es la de P10: -Q1, -K1, -F2 y -M1, con el motor desconectado y -Q1 abierto: el mando funciona solo con -Q2 cerrado.
 
 ### Banco de fallas del instructor
 
-<Tabla titulo="Cómo se inyecta cada falla (con -Q1 bloqueado)">
+Lecturas del simulador (120 V) llevadas a 24 V y comprobadas contra su motor. Se miden contra N, con -Q1 abierto y -Q2 cerrado.
+
+<Tabla titulo="Cómo se inyecta cada falla (con -Q1 y -Q2 bloqueados)">
 
 | Falla | Se inyecta así | Medición clave a 24 V |
 |---|---|---|
-| D01 | Fusible -F3 fundido | -F3 entrada 24 V; salida 0 V |
-| D02 | Conductor 96 de -F2 flojo | -F2 (95) 24 V; (96) 0 V |
-| D03 | Bloque NA en lugar del NC de -S1 | -S1 (11) 24 V; (12) 0 V |
+| D01 | Fusible -F3 fundido | -F3 entrada 24 V; salida 0 V (en reposo) |
+| D02 | Conductor 96 de -F2 flojo | -F2 (95) 24 V; (96) 0 V (en reposo) |
+| D03 | Bloque NA en lugar del NC de -S1 | -S1 (11) 24 V; (12) 0 V (en reposo) |
 | D04 | Bloque de -S2 retirado | Con -S2 pulsado: (13) 24 V; (14) 0 V |
 | D05 | Conductor 14 de -K1 suelto | Al soltar -S2: -K1 (13) 24 V; (14) 0 V |
-| D06 | Bobina abierta de repuesto | A1-A2 con tensión; sin corriente |
-| D07 | Conductor A2 de -K1 suelto | A1 y A2 a 24 V; entre ellas, 0 V |
-| D08 | Lámpara -H1 fundida | -H1 (X1-X2) 24 V |
+| D06 | Bobina abierta de repuesto | Con -S2 pulsado: A1-A2 24 V; sin corriente. En frío, sin -F3: OL |
+| D07 | Conductor A2 de -K1 suelto | Con -S2 pulsado: A1 y A2 a 24 V; entre ellas, 0 V |
+| D08 | Lámpara -H1 fundida | Con -K1 retenido: -H1 (X1-X2) 24 V |
 | D09, D10 | Solo simulador | — |
-| D11 | Cable 13 de -K1 movido del conductor 3 al 2 | Con -S1 pulsado: -S1 (12) 0 V; -K1 (13) 24 V |
+| D11 | Cable 13 de -K1 movido del conductor 3 al 2 | Con -K1 retenido y -S1 pulsado: -S1 (12) 0 V (con LoZ); -K1 (13) 24 V |
 
 </Tabla>
 
+En D05 el óhmetro necesita -F3 retirado: puesto, lee el camino en paralelo por -T1 y la bobina y el contacto abierto parece tener decenas de ohmios; sin -F3 marca OL. Las resistencias del simulador (bobina de 80 Ω) no son las de tu tablero: compara con el sano.
+
 <Revision id="p18-r04" tipo="seguridad" severidad="media" ref="M6-L04" confianza="media" estado="pendiente" motivo="Reglas de convivencia entre el candado del instructor y los de los alumnos; confirmar con el procedimiento del taller.">
-El instructor inyecta y deja su candado puesto. Tú agregas el tuyo en la pinza múltiple antes de abrir el tablero; él retira el suyo solo cuando tú lo pides para medir con tensión.
+El instructor inyecta y deja su candado en -Q1 y en -Q2. Tú agregas el tuyo en la pinza múltiple de cada uno antes de abrir el tablero; al medir con tensión, los candados se retiran con el instructor, y el suyo es el último.
 </Revision>
 
 ## Montaje paso a paso
 
-Aquí «montar» es preparar el diagnóstico. Sigue el orden para cada falla.
+Aquí «montar» es preparar el diagnóstico, en este orden, para cada falla.
 
 <Pasos>
-1. Sal del taller o date la vuelta mientras el instructor inyecta la falla. **Verifica:** el tablero queda con -Q1 abierto y bloqueado por el instructor.
-2. Recibe el síntoma por escrito. **Verifica:** lo copias en la hoja de registro sin interpretarlo.
-3. Aplica tu candado y tu etiqueta; verifica ausencia de tensión con el probador. **Verifica:** el probador se prueba antes y después en una fuente conocida.
-4. Observa: mira lámparas, relé térmico, pulsadores y bornes. **Verifica:** anotas lo que ves y qué esperas medir en un tablero sano.
-5. Con el instructor, retira los candados y mide tensión desde N hacia cada vía. **Verifica:** cada lectura queda anotada con su punto y su valor esperado.
-6. Con el tablero otra vez bloqueado, mide resistencia en los elementos sospechosos. **Verifica:** el candado es tuyo y la ausencia de tensión está comprobada.
-7. Declara la causa, repara y prueba la función completa. **Verifica:** retención, paro y lámparas como en P10.
+1. Sal del taller o date la vuelta mientras el instructor inyecta la falla. **Verifica:** el tablero queda con -Q1 y -Q2 abiertos y bloqueados por el instructor.
+2. Recibe el síntoma por escrito. **Verifica:** lo copias sin interpretarlo.
+3. Aplica las cinco reglas de oro de «Prueba en frío». **Verifica:** tu candado está en -Q1 y -Q2 y el probador marcó cero.
+4. Observa lámparas, relé térmico, pulsadores y bornes. **Verifica:** anotas lo que ves.
+5. Retira -F3, desconecta el motor de -F2 y mide resistencia en lo sospechoso (valores abajo). **Verifica:** anotas cada lectura con su valor esperado.
+6. Escribe tu hipótesis y la tensión esperada en cada punto. **Verifica:** repones -F3 del valor correcto, con el tablero bloqueado.
 </Pasos>
 
 <Revision id="p18-r05" tipo="normativa" severidad="media" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Porcentajes tomados del NEC 2005/2008; confirmar contra el texto del CEN 2009.">
-Con un relé térmico disparado (D15 del simulador) no subas el dial para que «aguante»: con factor de servicio 1,15 el tope es 125 % de la corriente de placa, 1,25 × 1,9 A = 2,4 A <Norma ref="CEN, Sección 430.32(A)(1)" />. Busca primero por qué disparó.
+Con un relé térmico disparado (D15 del simulador) no subas el dial para que «aguante»: con factor de servicio 1,15 el tope es 125 % de la placa, 1,25 × 1,9 A = 2,4 A <Norma ref="CEN, Sección 430.32(A)(1)" />. Busca primero por qué disparó.
 </Revision>
 
 ## Prueba en frío
 
 <Revision id="p18-r06" tipo="seguridad" severidad="alta" ref="M6-L03; M2-L01" confianza="alta" estado="pendiente" motivo="Procedimiento de trabajo sin tensión y verificación de ausencia de tensión; debe coincidir con las cinco reglas de oro de M6-L03.">
+Aplica las cinco reglas de oro, en este orden:
+
 <Pasos>
-1. Abre -Q1 y desconecta la alimentación del tablero. **Verifica:** el seccionador de la red queda abierto.
-2. Coloca tu candado y tu etiqueta (M6-L04). **Verifica:** -Q1 no se puede cerrar.
-3. Verifica ausencia de tensión con vivo–muerto–vivo (M2-L01). **Verifica:** cero tensión entre bornes de entrada y a tierra.
+1. **Desconecta (secciona).** Abre -Q1 y -Q2. **Verifica:** ambas palancas en «abierto» y ninguna otra fuente llega al tablero.
+2. **Impide la reconexión.** Candado personal y etiqueta en -Q1 y en -Q2 (M6-L04). **Verifica:** ninguno se puede cerrar.
+3. **Verifica la ausencia de tensión** con el probador de dos polos, vivo–muerto–vivo (M2-L01): pruébalo en una fuente conocida, mide y vuelve a probarlo. **Verifica:** cero tensión entre bornes de entrada de -Q1 y de -Q2, entre ellos y a tierra, y en el primario de -T1.
+4. **Pon a tierra y en cortocircuito.** En este banco de baja tensión, sin otra fuente posible, no se instalan puestas a tierra temporales: lo decide el instructor. **Verifica:** el instructor lo confirma.
+5. **Protege frente a elementos próximos en tensión y delimita la zona.** Cubre cualquier parte viva vecina y marca la zona. **Verifica:** nada energizado al alcance.
 </Pasos>
 </Revision>
 
-Con el tablero sano, estos son los valores en continuidad, sin tensión y con -F3 retirado:
+Con el tablero sano, estos son los valores, sin tensión y con -F3 retirado y el motor desconectado:
 
 <Tabla titulo="Valores esperados de un tablero sano">
 
 | Medición | Condición | Esperado |
 |---|---|---|
-| -S1, bornes 11-12 | En reposo; pulsado | Continuidad; abierto |
-| -S2, bornes 13-14 | En reposo; pulsado | Abierto; continuidad |
-| -F2, bornes 95-96 | En reposo | Continuidad (casi 0 Ω) |
+| -S1 (11-12) y -S2 (13-14) | En reposo; pulsados | Continuidad y abierto; abierto y continuidad |
+| -F2, bornes 95-96 y 97-98 | En reposo | Continuidad (casi 0 Ω); abierto |
 | -K1, bornes 13-14 | En reposo; accionado a mano | Abierto; continuidad |
-| -K1, bobina A1-A2 | Sin tensión | Decenas de ohmios, según el fabricante |
+| -K1, bobina A1-A2 | Sin tensión | Decenas de ohmios (fabricante) |
 | Conductor 4 a N | Todo en reposo | Resistencia de la bobina |
 
 </Tabla>
 
-Una lectura distinta de estas, en un tablero «sano», es tu primera pista.
+
 
 ## Puesta en servicio
 
 <Revision id="p18-r07" tipo="seguridad" severidad="alta" ref="M5-L04; M6-L03" confianza="media" estado="pendiente" motivo="Secuencia de energización con instructor: primero mando, luego potencia; criterios de parada.">
 <Pasos>
-1. Con el instructor, retira candados y etiquetas, solo después de que todos se aparten del tablero. **Verifica:** sin herramientas ni cables sueltos.
-2. Energiza solo el mando, con el motor desconectado. **Verifica:** 24 V entre el conductor 1 y N.
-3. Reproduce el síntoma. **Verifica:** coincide con el que te dieron.
-4. Mide con la punta negra en N y la roja en cada punto de la vía. **Verifica:** el punto donde la tensión cae a 0 V encierra la falla.
-5. Repara con el tablero bloqueado, retira candados con el instructor y prueba. **Verifica:** funciona como en P10.
-6. Si el instructor lo decide, conecta el motor sin carga y arráncalo con él presente. **Verifica:** la corriente es menor que 1,9 A, medida con pinza.
+1. Con el instructor, avisa y retira candados y etiquetas, solo con todos apartados del tablero. **Verifica:** sin herramientas ni cables sueltos, y -Q1 y -Q2 abiertos.
+2. Primero el mando, con -Q1 abierto y el motor desconectado: cierra -Q2. **Verifica:** 24 V entre el conductor 1 y N, con el multímetro en V~ y puntas con protección.
+3. Reproduce el síntoma. **Verifica:** coincide con el recibido.
+4. Mide con la punta negra en N y la roja en cada punto de la vía, con -S1 o -S2 pulsados si hace falta; ante una lectura intermedia, repite con LoZ. **Verifica:** el punto donde la tensión cae a 0 V encierra la falla.
+5. Abre -Q2, repite las reglas 1 a 3 de «Prueba en frío» y repara. **Verifica:** tu candado está en -Q1 y -Q2 antes de tocar un conductor.
+6. Retira candados con el instructor, cierra -Q2 y prueba. **Verifica:** funciona como en P10: retención, paro y lámparas.
+7. Si el instructor lo decide, conecta el motor sin carga y arráncalo con él presente. **Verifica:** corriente menor que 1,9 A, medida con pinza.
+8. Para con -S1 y abre -Q1 y -Q2. **Verifica:** -H1 apagada y motor detenido.
 </Pasos>
 </Revision>
 
 ## Hoja de registro
 
-<Tabla titulo="Registro de cada falla (una hoja por falla)">
-
-| Campo | Anotación |
-|---|---|
-| Síntoma recibido | |
-| Hipótesis inicial | |
-| Mediciones (punto, esperado, leído) | |
-| Causa encontrada | |
-| Reparación | |
-| Prueba final y firma del instructor | |
-
-</Tabla>
-
-Anota fecha, integrantes e instructor. Cuenta cuántas mediciones usaste en cada falla.
+Una hoja por falla, con fecha, integrantes e instructor: síntoma recibido, hipótesis inicial, mediciones (punto, esperado, leído), causa, reparación y prueba final con firma del instructor. Cuenta cuántas mediciones usaste.
 
 ## Fallas comunes y cómo encontrarlas
 
 <ErroresComunes>
 - **Cambiar piezas sin medir** → mide primero: una lámpara nueva no enciende si el conductor 5 está cortado.
-- **Medir sin referencia** → fija la punta negra en N; una lectura sin referencia no dice nada.
+- **Medir sin referencia** → punta negra fija en N.
 - **Creer una lectura intermedia** → repite con LoZ: una tensión fantasma cae a 0 V y delata un conductor cortado.
-- **Usar el óhmetro con tensión** → bloquea y verifica antes de medir resistencia.
-- **Medir un pulsador en reposo** → para probar -S2 y -S1, mide con ellos pulsados.
-- **Rearmar -F2 sin más** → busca la causa: carga, rodamientos, tensión de las tres fases y ajuste.
+- **Usar el óhmetro con tensión** → bloquea -Q1 y -Q2 y verifica antes.
+- **Bloquear solo -Q1** → el primario de -T1 sigue vivo por -Q2: bloquea los dos.
+- **Medir un pulsador en reposo** → mide -S1 y -S2 pulsados.
+- **Rearmar -F2 sin más** → busca la causa: carga, rodamientos, tensión de fases y ajuste.
 </ErroresComunes>
 
 ## Preguntas de cierre
 
-<Comprueba pregunta="Con -S2 pulsado hay 24 V en A1 y 24 V en A2. ¿Está dañada la bobina?">No. Entre A1 y A2 hay 0 V porque no circula corriente: el neutro no llega a A2. Es el retorno suelto (D07), no la bobina.</Comprueba>
+<Comprueba pregunta="Con -S2 pulsado hay 24 V en A1 y 24 V en A2. ¿Está dañada la bobina?">No. Entre A1 y A2 hay 0 V: el neutro no llega a A2. Es el retorno suelto (D07).</Comprueba>
 
-<Comprueba pregunta="Paro no detiene el motor. ¿Qué medición separa el pulsador trabado del cableado mal hecho?">Con el motor en marcha y -S1 pulsado, mide -S1 (12). Si hay 24 V, el contacto no abrió (D14). Si hay 0 V, el pulsador abrió y la retención está puenteando el paro (D11).</Comprueba>
+<Comprueba pregunta="Paro no detiene el motor. ¿Qué medición separa el pulsador trabado del cableado mal hecho?">Con -K1 retenido y -S1 pulsado, mide -S1 (12): 24 V, el contacto no abrió (D14, solo simulador); 0 V, el pulsador abrió y la retención puentea el paro (D11).</Comprueba>
 
-<Comprueba pregunta="¿Por qué se bloquea el tablero antes del óhmetro?">El óhmetro inyecta su propia corriente y se daña con tensión; además, tocar bornes con tensión es un riesgo. Se bloquea y se verifica la ausencia de tensión.</Comprueba>
-
-<Comprueba pregunta="La bobina de -K1 retenida pide 8 VA a 24 V. ¿Qué corriente es?">8 VA ÷ 24 V = 0,33 A.</Comprueba>
+<Comprueba pregunta="¿Por qué se bloquea el tablero antes del óhmetro?">El óhmetro inyecta su propia corriente y se daña con tensión; además, tocar bornes vivos es un riesgo.</Comprueba>
 
 ## Rúbrica
 
-<Tabla titulo="Criterios (0, 1 o 2 puntos cada uno; total 20)">
+<Tabla titulo="Criterios (0, 1 o 2 puntos cada uno; total 16)">
 
 | Criterio | Evidencia | Máx. |
 |---|---|---|
 | Seguridad: ART y EPP | Revisados antes de empezar | 2 |
-| Seguridad: bloqueo y verificación | Procedimiento completo en cada falla | 2 |
-| Uso del multímetro | Referencia en N y escala correctas | 2 |
-| Método de diagnóstico | Sigue la tensión vía abajo | 2 |
-| Lectura de resultados | Interpreta bien LoZ y lecturas intermedias | 2 |
-| Cantidad de fallas | Resuelve al menos cuatro | 2 |
+| Seguridad: bloqueo y verificación | Cinco reglas, con -Q1 y -Q2, en cada falla | 2 |
+| Uso del multímetro | Referencia en N y escala correctas; LoZ | 2 |
+| Método de diagnóstico | Sigue la tensión vía abajo; al menos cuatro fallas | 2 |
 | Reparación | Corrige la causa, no el síntoma | 2 |
 | Prueba final | Retención, paro y lámparas | 2 |
 | Registro | Hoja completa y legible | 2 |
-| Orden y trabajo en equipo | Rota papeles y recoge | 2 |
+| Orden y trabajo en equipo | Rota papeles | 2 |
 
 </Tabla>
 
-Un fallo en los criterios 1 y 2 repite la práctica, sin importar el total.
+Un fallo en los criterios 1 y 2 repite la práctica.
 
 ## Variante sin taller
 
-Abre el simulador «Diagnóstico de fallas con multímetro» y resuelve en cada nivel una falla, incluidas D09 y D10. Dibuja el esquema a mano, numera los conductores y anota en la ficha F16 las mediciones del multímetro virtual. Completa la hoja de registro con las mismas columnas y resuelve los retos r1, r4 y r6.
+En el simulador «Diagnóstico de fallas con multímetro» resuelve una falla por nivel, incluidas D09 y D10. Dibuja el esquema, numera los conductores y anota en la ficha F16 las mediciones (120 V del simulador equivalen a los 24 V del tablero). Completa la hoja de registro y resuelve los retos r1, r4 y r6.

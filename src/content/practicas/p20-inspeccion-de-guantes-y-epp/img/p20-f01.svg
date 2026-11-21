@@ -9,7 +9,7 @@
     <text x="180" y="150">2 Tipo, talla, lote</text>
     <text x="180" y="176">3 Fecha del ensayo</text>
     <text x="180" y="202">4 Fabricante</text>
-    <text x="12" y="284">Clase igual o mayor que la tensión entre fases</text>
+    <text x="12" y="284">La tensión máx. de la clase supera la de fases</text>
   </g>
   <path d="M142 120H172M142 146H172M142 172H172M142 198H172" stroke="var(--muted)"/>
 </svg>

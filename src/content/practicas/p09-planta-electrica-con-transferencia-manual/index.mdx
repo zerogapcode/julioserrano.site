@@ -24,7 +24,7 @@ Todo lo que tenga tensión (red o planta) se hace solo con el instructor present
 ## Datos de la práctica
 
 - **Código:** P09 · **Nivel:** intermedio · **Duración:** 150 min · **Modo:** taller supervisado, planta al aire libre (con variante sin taller).
-- **Grupo:** tres personas (planta, transferencia y medición, registro y vigilancia); se rotan.
+- **Grupo:** tres personas que se rotan los papeles.
 - **Producto:** tablero con transferencia manual verificada, mediciones en las dos fuentes y hoja de registro firmada.
 
 ## Objetivo y competencias
@@ -42,10 +42,10 @@ Lecciones M2-L01, M3-L09, M4-L08, M4-L09, M6-L03, M6-L04 y M6-L05 aprobadas. Lle
 
 ## Simúlalo primero
 
-<Herramienta tipo="calculadora" id="respaldo-baterias-y-planta">Escribe las cargas de la práctica (dos de 600 W y una de 1 200 W, todas resistivas con FP 1, 1 h de uso) y mira la potencia recomendada para la planta. Resultado esperado: 2 400 VA en marcha y, con el margen de 1,25, 3 kVA (2 400 × 1,25 = 3 000 VA), menos que los 5 kVA de la planta, que quedaría al 48 % de su capacidad.</Herramienta>
+<Herramienta tipo="calculadora" id="respaldo-baterias-y-planta">Escribe las cargas de la práctica (dos de 600 W y una de 1 200 W, todas resistivas con FP 1, 1 h de uso) y mira la potencia recomendada para la planta. Resultado esperado: 2 400 VA en marcha y, con el margen de 1,25, 3 kVA (2 400 × 1,25 = 3 000 VA), menos que los 5 kVA de la planta (48 % de su capacidad).</Herramienta>
 
 <Revision id="p09-r02" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Planta de 5 kVA con FP nominal 0,8 y gobernador mecánico, elegida como ejemplo; usa la placa de tu equipo.">
-Los números de esta guía son los de una planta portátil de 5 kVA, 120/240 V, 60 Hz. Si la tuya es otra, recalcula con su placa.
+Los números son los de una planta portátil de 5 kVA, 120/240 V, 60 Hz; si la tuya es otra, recalcula con su placa.
 </Revision>
 
 ## Materiales, equipos y herramientas
@@ -75,7 +75,7 @@ El CEN pide que los conductores entre los bornes del generador y la primera prot
 ## EPP requerido
 
 <Revision id="p09-r04" tipo="seguridad" severidad="alta" ref="COVENIN 2237-89; M6-L05" confianza="media" estado="pendiente" motivo="EPP mínimo para la práctica; la clase de guantes y la protección auditiva dependen del análisis del instructor y del fabricante de la planta.">
-Gafas de seguridad, calzado dieléctrico o de seguridad, ropa de algodón de mangas largas sin metal ni cadenas, guantes dieléctricos ya inspeccionados (P20) para operar la transferencia con tensión y protección auditiva junto a la planta. Los anillos, relojes y cadenas se quedan fuera del taller.
+Gafas de seguridad, calzado dieléctrico o de seguridad, ropa de algodón de mangas largas sin metal ni cadenas, guantes dieléctricos ya inspeccionados (P20) para operar la transferencia con tensión y protección auditiva junto a la planta.
 </Revision>
 
 ## Análisis de riesgo (ART)
@@ -100,7 +100,7 @@ La transferencia es mecánica: no hay circuito de mando propio, así que el esqu
 <Figura src="./img/p09-f01.svg" alt="Unifilar: la red entra por -Q1 a los bornes R1 y R2 del interruptor de transferencia -Q2; la planta entra a P1 y P2; la salida C1 y C2 alimenta las cargas. El neutro y la tierra son comunes, y el puente neutro-tierra está solo en el tablero." pie="Transferencia de 2 polos: -Q2 conecta una fuente a la vez; N y PE comunes." />
 
 <Revision id="p09-r05" tipo="normativa" severidad="media" ref="CEN, Secciones 250.34 y 702" confianza="media" estado="pendiente" motivo="Criterio del neutro sólido y de la planta portátil tomado de 250.34 y 702 (NEC 2005/2008; 250.30 aplica si la transferencia conmuta el neutro); si tu transferencia conmuta también el neutro, el puente va en la planta. Confirmar texto en el CEN 2009.">
-Con neutro sólido, la planta no es un sistema derivado separadamente: se retira su puente neutro-tierra, o se confirma que no lo tiene, según el manual <Norma ref="CEN, Secciones 250.34 y 702" />.
+Con neutro sólido, la planta no es un sistema derivado separadamente: se retira su puente neutro-tierra, o se confirma que no lo tiene, <Norma ref="CEN, Secciones 250.34 y 702" />.
 </Revision>
 
 <Tabla titulo="Lista de cables (10 AWG)">
@@ -217,7 +217,7 @@ Anota también la prueba de no puenteo.
 
 ## Preguntas de cierre
 
-<Comprueba pregunta="¿Por qué se pasa siempre por la posición 0 al cambiar de fuente?">Para que las dos fuentes nunca queden conectadas ni se produzca un arco al conmutar con carga.</Comprueba>
+<Comprueba pregunta="¿Por qué se pasa siempre por la posición 0 al cambiar de fuente?">Para que las dos fuentes nunca queden conectadas a la vez y no haya arco al conmutar.</Comprueba>
 
 <Comprueba pregunta="Una planta de 5 kVA a 240 V, ¿cuántos amperios por línea como máximo?">$I = 5000/240 = 20{,}8$ A por línea.</Comprueba>
 

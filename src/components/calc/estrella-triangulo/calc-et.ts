@@ -13,6 +13,7 @@ import {
   type Campo,
   type EntradaET,
   type FalloET,
+  type DerivacionK3,
   type PosicionF2,
   type Puntas,
   type ResultadoET,
@@ -119,6 +120,7 @@ export function definirCalculadoraET(): void {
       }
       this.#marcar('puntas', v['puntas'] ?? '6');
       this.#marcar('posicionF2', v['posicionF2'] ?? 'devanado');
+      this.#marcar('derivacionK3', v['derivacionK3'] ?? 'salida-k1');
       const sel = this.#form?.querySelector<HTMLSelectElement>('select[name="unidadP"]');
       if (sel) sel.value = v['unidadP'] ?? 'HP';
       window.clearTimeout(this.#temporizador);
@@ -140,6 +142,7 @@ export function definirCalculadoraET(): void {
         unidadP: (unidad === 'kW' ? 'kW' : 'HP') satisfies UnidadPotencia,
         puntas: Number(this.#radio('puntas') || 6) as Puntas,
         posicionF2: (this.#radio('posicionF2') === 'linea' ? 'linea' : 'devanado') satisfies PosicionF2,
+        derivacionK3: (this.#radio('derivacionK3') === 'antes-k1' ? 'antes-k1' : 'salida-k1') satisfies DerivacionK3,
       };
       const r = calcularET(entrada);
 
@@ -205,7 +208,12 @@ export function definirCalculadoraET(): void {
           enDevanado ? `0,58 · ${In}, en las fases del devanado` : `= ${In}, en la línea`,
           true,
         ),
-        cifra('-K1 (línea) y -K3 (triángulo)', `≥${NBSP}${fmtA(c.K1)}`, `AC-3; 0,58 · ${In}`),
+        cifra(
+          '-K1 (línea)',
+          `≥${NBSP}${fmtA(c.K1)}`,
+          r.derivacionK3 === 'salida-k1' ? `AC-3; = ${In}: -K3 se deriva a su salida` : `AC-3; 0,58 · ${In}: -K3 se deriva antes de -K1`,
+        ),
+        cifra('-K3 (triángulo)', `≥${NBSP}${fmtA(c.K3)}`, `AC-3; 0,58 · ${In}`),
         cifra('-K2 (estrella)', `≥${NBSP}${fmtA(c.K2)}`, `AC-3; 0,33 · ${In}`),
         cifra('Arranque en estrella', aprox(a.estrella), `${cifras(a.multiplosEstrella, 3)} · ${In}; en directo, ${aprox(a.directo)}`),
       ];
@@ -248,7 +256,7 @@ export function definirCalculadoraET(): void {
 
       // Resumen (aria-live)
       let texto =
-        `Ajusta -F2 a ${fmtA(r.F2)}. Contactores en AC-3: -K1 y -K3 de al menos ${fmtA(c.K1)}; -K2 de al menos ${fmtA(c.K2)}. ` +
+        `Ajusta -F2 a ${fmtA(r.F2)}. Contactores en AC-3: -K1 de al menos ${fmtA(c.K1)}; -K3 de al menos ${fmtA(c.K3)}; -K2 de al menos ${fmtA(c.K2)}. ` +
         `En estrella arranca con unos ${aprox(a.estrella)} en vez de ${aprox(a.directo)}.`;
       if (r.aptitud.estado === 'apto') texto += ' El motor es apto.';
       else if (r.aptitud.estado === 'no-apto') texto += ' Atención: este motor no sirve para estrella–triángulo en esta red.';
