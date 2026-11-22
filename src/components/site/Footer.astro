@@ -1,0 +1,76 @@
+---
+/** Pie del sitio: mapa, derechos, aviso educativo y contacto. */
+import Brand from './Brand.astro';
+import { NAV_PIE, SITIO } from '../../data/site.ts';
+import { t } from '../../i18n/ui.ts';
+
+const correoReal = SITIO.correo.includes('@') && !SITIO.correo.startsWith('[');
+---
+<footer class="pie" data-pagefind-ignore>
+  <div class="wrap">
+    <div class="pie-sup">
+      <div class="pie-marca">
+        <Brand compacta />
+        <p>Cursos gratuitos y abiertos de electricidad industrial para técnicos, estudiantes y electricistas de Venezuela.</p>
+      </div>
+      <nav class="pie-nav" aria-label={t('sitio.navPie')}>
+        {NAV_PIE.map((g) => (
+          <div class="pie-grupo">
+            <p class="pie-grupo-tit">{g.titulo}</p>
+            <ul>
+              {g.enlaces.map((e) => (
+                <li><a href={e.href}>{e.etiqueta}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+    <div class="pie-inf">
+      <p class="pie-aviso">{SITIO.avisoEducativo}</p>
+      <p>{SITIO.derechos}</p>
+      {/* Mientras SITIO.correo sea el marcador «[CORREO DE CONTACTO]» no se muestra la línea de contacto. */}
+      {correoReal ? (
+        <p>
+          {t('sitio.contacto')}: <a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a>
+          <span aria-hidden="true"> · </span>{SITIO.dominio}
+        </p>
+      ) : (
+        <p>{SITIO.dominio}</p>
+      )}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pie { margin-top: auto; border-top: 1px solid var(--line); background: var(--bg); }
+  .pie-sup {
+    display: grid; gap: 32px; padding: 40px 0 32px;
+    grid-template-columns: 1fr;
+  }
+  .pie-marca p { margin: 14px 0 0; max-width: 38ch; color: var(--muted); font-size: 16px; line-height: 1.55; }
+  .pie-nav { display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pie-grupo-tit {
+    margin: 0 0 8px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .pie-grupo ul { list-style: none; margin: 0; padding: 0; }
+  .pie-grupo a {
+    display: inline-flex; align-items: center; min-height: 36px; color: var(--fg-2);
+    font-size: 16px; text-decoration: none;
+  }
+  .pie-grupo a:hover { color: #fff; text-decoration: underline; }
+  .pie-inf {
+    display: flex; flex-direction: column; gap: 6px; padding: 20px 0 40px; border-top: 1px solid var(--line);
+    font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--muted);
+  }
+  .pie-inf p { margin: 0; overflow-wrap: anywhere; }
+  .pie-inf a { color: var(--fg-2); }
+  .pie-aviso { color: var(--fg-2); }
+  @media (min-width: 720px) {
+    .pie-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .pie-sup { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; }
+  }
+</style>

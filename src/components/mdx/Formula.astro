@@ -1,0 +1,61 @@
+---
+/**
+ * <Formula nombre="Potencia trifásica" variables={[{s:'P', d:'potencia activa', u:'W'}, …]}>
+ *
+ * $$
+ * P = \sqrt{3} \cdot V \cdot I \cdot FP
+ * $$
+ *
+ * </Formula>
+ * Figura con el bloque matemático hijo y la leyenda «donde:». `s` se compone con KaTeX en línea.
+ * La expresión va en un contenedor desplazable ENFOCABLE (tabindex=0, role=group, aria-label
+ * «Fórmula: <nombre>»): una fórmula larga a 320 px se puede recorrer con el teclado (WCAG 2.1.1).
+ */
+import katex from 'katex';
+import { comaDecimal } from '../../lib/markdown/remark-decimal-comma.ts';
+
+interface Variable {
+  /** Símbolo en LaTeX: 'P', 'X_L', '\\eta'. */
+  s: string;
+  /** Descripción: «potencia activa». */
+  d: string;
+  /** Unidad: 'W', 'Ω'. Omitir (o «—») si es adimensional. */
+  u?: string;
+}
+interface Props {
+  nombre: string;
+  variables?: Variable[];
+}
+const { nombre, variables = [] } = Astro.props;
+if (!Array.isArray(variables)) throw new Error(`<Formula nombre="${nombre}">: «variables» debe ser una lista [{s, d, u}].`);
+const filas = variables.map((v, i) => {
+  if (!v || typeof v.s !== 'string' || !v.s.trim()) {
+    throw new Error(`<Formula nombre="${nombre}">: a la variable #${i + 1} le falta «s» (símbolo).`);
+  }
+  let html: string;
+  try {
+    html = katex.renderToString(comaDecimal(v.s), { throwOnError: true, output: 'htmlAndMathml', strict: 'ignore' });
+  } catch (err) {
+    throw new Error(`<Formula nombre="${nombre}">: símbolo KaTeX inválido «${v.s}»: ${err instanceof Error ? err.message : String(err)}`);
+  }
+  const u = typeof v.u === 'string' && v.u.trim() && !['—', '-', '1'].includes(v.u.trim()) ? v.u.trim() : undefined;
+  return { html, d: typeof v.d === 'string' ? v.d : '', u };
+});
+---
+<figure class="mx-formula">
+  <figcaption class="mx-formula-nombre"><span class="mx-etq">Fórmula</span> <span>{nombre}</span></figcaption>
+  <div class="mx-formula-expr" tabindex="0" role="group" aria-label={`Fórmula: ${nombre}`}><slot /></div>
+  {filas.length > 0 && (
+    <div class="mx-formula-donde">
+      <p class="mx-donde-titulo">donde:</p>
+      <dl class="mx-donde">
+        {filas.map((f) => (
+          <div class="mx-donde-fila">
+            <dt set:html={f.html} />
+            <dd>{f.d}{f.u && <span class="mx-unidad">, en {f.u}</span>}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )}
+</figure>

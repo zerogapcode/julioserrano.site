@@ -1,0 +1,232 @@
+---
+codigo: M3-L06
+titulo: "Canalizaciones, cajas y porcentaje de llenado"
+descripcion: "Elige la canalización según el ambiente, calcula el llenado de una tubería con las Tablas 1, 4 y 5 del CEN y revisa curvas, soportes y cajas de paso."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 11
+objetivos:
+  - "Elegir entre EMT, IMC, RMC, PVC y tubería flexible según la humedad, la corrosión, el sol y el daño físico del lugar."
+  - "Calcular el porcentaje de llenado de una tubería y su diámetro comercial mínimo con las Tablas 1, 4 y 5 del Capítulo 9 del CEN."
+  - "Verificar que un tramo no pase de 360° de curvas entre puntos de halado y dimensionar una caja de paso recta."
+  - "Explicar cuándo la canalización metálica sirve de camino a la corriente de falla y cuándo hace falta un conductor de puesta a tierra de equipos."
+terminosClave:
+  - { slug: canalizacion, definicion: "Conducto cerrado, metálico o no metálico, hecho para alojar y proteger conductores: tubería EMT, IMC, RMC, PVC o flexible." }
+  - { slug: emt, definicion: "Tubería eléctrica metálica de pared delgada y sin rosca, unida con accesorios de tornillo o de compresión (CEN, Sección 358)." }
+  - { slug: tuberia-de-pvc, definicion: "Tubería rígida de policloruro de vinilo para uso eléctrico; no conduce, así que siempre lleva su conductor de puesta a tierra de equipos." }
+  - { slug: porcentaje-de-llenado, definicion: "Parte del área interna de una tubería que ocupan los conductores, aislamiento incluido; el CEN la limita en el Capítulo 9, Tabla 1." }
+  - { slug: diametro-comercial, definicion: "Nombre del tamaño de una tubería en pulgadas (1/2, 3/4, 1…), con su designación métrica; no es su diámetro interno real." }
+  - { slug: caja-de-paso, definicion: "Caja que se intercala en un tramo de tubería para halar los conductores y cortar la suma de curvas." }
+prerrequisitos: [M3-L01, M3-L04]
+repasoDe: [M1-L02, M3-L04, M3-L05]
+herramientas:
+  - { tipo: calculadora, id: llenado-de-tuberia }
+practicas: []
+fichas: []
+normas: ["CEN, Secciones 300 y 314", "CEN, Secciones 342, 344, 348, 350, 352 y 358", "CEN, Sección 392", "CEN, Sección 250.118", "CEN, Capítulo 9, Tablas 1, 4 y 5"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En un galpón de Barcelona, en Anzoátegui, un electricista necesita pasar tres conductores más por una EMT de 3/4 pulg que ya va llena. Los empuja con la guía, el aislamiento se raspa en la tercera curva y, meses después, el alimentador dispara por una falla a tierra que nadie encuentra. La tubería decide cuánto calor sale, cuánto cuesta ampliar y por dónde regresa la corriente de falla.
+
+## Antes de empezar
+
+<Comprueba pregunta="Un conductor de resistencia R lleva una corriente I. ¿Cuánta potencia se convierte en calor y qué pasa si la corriente se duplica?">$P = I^2 \cdot R$: al duplicar la corriente, el calor se cuadruplica (efecto Joule, M1-L02). Ese calor tiene que salir a través del aislamiento y de la pared del tubo; por eso importa cuánto llenas una tubería.</Comprueba>
+
+<Comprueba pregunta="¿Qué indica la letra W en un aislamiento THWN-2?">Que el conductor es apto para lugares mojados (M3-L04). La vas a necesitar: el interior de una tubería a la intemperie se considera lugar mojado.</Comprueba>
+
+## Tubos metálicos, PVC y flexibles
+
+Una canalización es un conducto cerrado que aloja los conductores y los protege de golpes, humedad y contactos. Cada tipo tiene su sección en el capítulo 3 del CEN, y todas siguen el mismo orden.
+
+<Revision id="m3-l06-r01" tipo="normativa" severidad="media" ref="CEN, Secciones 342, 344, 352 y 358" confianza="media" estado="pendiente" motivo="Orden de las secciones de canalizaciones tomado del NEC 2005/2008 (.10, .12, .20, .24, .26, .28, .30); confirmar que el CEN 2009 conserva la numeración.">
+Busca en .10 los usos permitidos, en .12 los no permitidos, en .20 los diámetros, en .24 y .26 las curvas, en .28 el escariado y en .30 los soportes. Por ejemplo, la Sección 358.26 trata las curvas de la EMT.
+</Revision>
+
+<Revision id="m3-l06-r02" tipo="normativa" severidad="media" ref="CEN, Secciones 342, 344, 348, 350, 352, 356 y 358" confianza="media" estado="pendiente" motivo="Usos permitidos y no permitidos resumidos del NEC 2005/2008 (.10 y .12 de cada sección); confirmar contra el texto del CEN 2009.">
+
+- **EMT** (Sección 358): acero de pared delgada, sin rosca, unido con conectores de tornillo o de compresión. Es la más común a la vista en galpones y comercios. No se usa donde sufrirá daño físico severo.
+- **IMC** (Sección 342): acero de pared intermedia, roscado. Más resistente que la EMT y más liviano que la RMC.
+- **RMC** (Sección 344): acero galvanizado de pared gruesa, roscado. Aguanta golpes, intemperie y enterramiento con la protección adecuada.
+- **Tubería de PVC** (Sección 352): no se oxida y es la más económica. Va embutida en paredes y losas, enterrada o en ambientes corrosivos. A la vista, donde haya daño físico, solo sirve la identificada para ese uso, como la cédula 80.
+- **Tubería flexible**: metálica (Sección 348), metálica hermética a los líquidos (Sección 350) o no metálica hermética (Sección 356). Se usa en el último tramo hacia motores y equipos que vibran o se ajustan, siempre corto.
+
+</Revision>
+
+<Revision id="m3-l06-r03" tipo="tabla" severidad="alta" ref="CEN, Capítulo 9, Tabla 4" confianza="media" estado="pendiente" motivo="Diámetros internos y designaciones métricas de cen-cap9-tabla-4-emt y cen-cap9-tabla-4-pvc40 (CEN 2009, cotejado con el NEC 2008).">
+El tamaño se pide por su diámetro comercial en pulgadas: 1/2, 3/4, 1… Es un nombre, no una medida: por dentro, una EMT de 1 pulg mide <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1" columna="diametro_interno_mm" /> mm y un PVC cédula 40 del mismo tamaño, <ValorTabla tabla="cen-cap9-tabla-4-pvc40" fila="1" columna="diametro_interno_mm" /> mm. El CEN da también la designación métrica: 3/4 pulg es la <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="3/4" columna="designador_metrico" /> y 1 pulg, la <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1" columna="designador_metrico" />.
+</Revision>
+
+<Revision id="m3-l06-r04" tipo="normativa" severidad="media" ref="CEN, Sección 392" confianza="media" estado="pendiente" motivo="Definición, tipos y usos de la bandeja resumidos del NEC 2005/2008, 392.2, 392.3(A) y 392.3(B)(1); confirmar contra el texto del CEN 2009.">
+La bandeja portacables (Sección 392) no es una canalización: es una estructura abierta que soporta cables. Hay de escalera (escalerilla), de fondo ventilado y de fondo sólido. Lleva cables aprobados para bandeja y, en industrias donde solo personal calificado da mantenimiento, conductores sencillos de 1/0 AWG o mayores marcados para ese uso. Disipa mejor el calor y facilita ampliar, pero no protege contra golpes.
+</Revision>
+
+<Figura src="./img/m3-l06-f01.svg" alt="Cortes de cinco tuberías con su unión y su uso: EMT de acero de pared delgada unida con tornillo o compresión, para uso a la vista sin golpes fuertes; IMC de pared intermedia y RMC de pared gruesa, roscadas, para golpes e intemperie; PVC sin metal, pegado con cemento solvente, para embutir, enterrar o ambientes corrosivos, con conductor de puesta a tierra; y flexible de fleje en espiral para el tramo corto a un motor." pie="Los cinco tipos de tubería más usados. Espesores ilustrativos, no a escala." />
+
+<Comprueba pregunta="Desde una EMT en el techo bajas a una bomba que vibra y a veces se moja. ¿Qué usas en el último tramo?">Un tramo corto de tubería flexible metálica hermética a los líquidos, con sus conectores y un conductor de puesta a tierra de equipos por dentro. Un tubo rígido unido a la bomba se aflojaría o se fisuraría con la vibración.</Comprueba>
+
+## Elegir según el ambiente y el camino de falla
+
+Para elegir la tubería, hazte cuatro preguntas sobre el lugar.
+
+- **¿Habrá golpes?** En muelles de carga, pasillos de montacargas o bajantes al alcance de las máquinas, usa RMC o IMC, o PVC identificado para daño físico. La EMT no va donde el daño sea severo.
+- <Revision id="m3-l06-r05" tipo="normativa" severidad="media" ref="CEN, Sección 300.9" confianza="media" estado="pendiente" motivo="Regla incorporada en el NEC 2008 (300.9, que remite a 310.8(C)); confirmar que el CEN 2009 la incluye con esa numeración.">**¿Hay agua?** En lugares mojados sobre el nivel del suelo, el interior de la tubería se considera lugar mojado: los conductores deben ser aptos para ese lugar, como el THWN-2, y las uniones y los conectores, aptos para lugares mojados.</Revision>
+- <Revision id="m3-l06-r06" tipo="normativa" severidad="media" ref="CEN, Sección 300.6" confianza="media" estado="pendiente" motivo="Protección contra la corrosión resumida del NEC 2005/2008, 300.6 y 358.10; confirmar contra el texto del CEN 2009.">**¿Hay corrosión?** Salitre, fertilizantes, químicos o lavado con agua: PVC, o tubería metálica con protección contra la corrosión aprobada para ese ambiente. Los soportes, abrazaderas y tornillos también deben resistirla.</Revision>
+- <Revision id="m3-l06-r07" tipo="normativa" severidad="media" ref="CEN, Secciones 300.6(C), 352.12 y 352.44" confianza="media" estado="pendiente" motivo="Límite de 50 °C, resistencia a la luz solar y juntas de expansión con cambio de longitud de 6 mm o más, tomados del NEC 2005/2008; confirmar valores y numeración en el CEN 2009.">**¿Le da el sol o hace calor?** El PVC al sol debe estar identificado como resistente a la luz solar, no se usa con temperatura ambiente mayor de 50 °C y lleva juntas de expansión cuando el cambio de longitud previsto en un tramo recto es de 6 mm o más.</Revision>
+
+La quinta pregunta es eléctrica. Si una fase toca la carcasa de un equipo, la corriente de falla debe volver al origen por un camino de baja impedancia para que el interruptor automático dispare rápido. Lo estudiarás a fondo en M3-L09.
+
+<Revision id="m3-l06-r08" tipo="normativa" severidad="alta" ref="CEN, Secciones 250.118, 300.10 y 352.60" confianza="media" estado="pendiente" motivo="Tipos de conductor de puesta a tierra de equipos y condiciones de la tubería flexible resumidos del NEC 2005/2008, 250.118(2) a (6); confirmar contra el texto del CEN 2009.">
+La EMT, la IMC y la RMC pueden servir como conductor de puesta a tierra de equipos si todas sus uniones y conectores quedan firmes y la continuidad no se interrumpe. La tubería flexible metálica solo sirve en tramos cortos y con condiciones de longitud y de protección del circuito. El PVC no conduce: dentro de él siempre va un conductor de puesta a tierra de equipos.
+</Revision>
+
+Por eso muchas especificaciones piden el conductor de puesta a tierra también dentro de la EMT. Una unión floja u oxidada convierte la tubería en una resistencia: la carcasa queda con tensión y el interruptor no dispara.
+
+<Figura src="./img/m3-l06-f02.svg" alt="Dos tramos entre un tablero y un equipo con una fase en falla contra la carcasa. Arriba, en EMT o RMC, la corriente de falla regresa al tablero por la pared metálica de la tubería, a través de uniones firmes, y el interruptor dispara. Abajo, en PVC, la tubería no conduce y la corriente regresa por el conductor de puesta a tierra de equipos que va dentro." pie="La canalización metálica continua puede ser el camino de retorno de la falla; en PVC ese camino es el conductor de puesta a tierra de equipos." />
+
+<Comprueba pregunta="Una EMT a la vista quedó con una unión floja que suma 2 Ω entre el tablero y un motor. Si el motor tiene una falla a tierra en un circuito de 120 V a tierra, ¿qué pasa?">Por la ley de Ohm, la corriente de falla no pasa de $120\ \text{V} / 2\ \Omega = 60\ \text{A}$, y en la práctica es menor. Un interruptor de 100 A no dispara: la carcasa del motor y la tubería quedan con tensión y la unión se calienta. Se evita apretando todas las uniones y, mejor aún, con un conductor de puesta a tierra de equipos dentro del tubo.</Comprueba>
+
+## Porcentaje de llenado
+
+Si metes demasiados conductores en un tubo, el aislamiento se raspa al halarlos, el calor no sale y cambiar un cable después es casi imposible. Por eso el CEN limita qué parte del área interna pueden ocupar.
+
+<Revision id="m3-l06-r09" tipo="tabla" severidad="alta" ref="CEN, Capítulo 9, Tabla 1" confianza="media" estado="pendiente" motivo="Porcentajes de cen-cap9-tabla-1 (CEN 2004 cotejado con el NEC 2005/2008); confirmar contra el CEN 2009 impreso.">
+La Tabla 1 del Capítulo 9 permite ocupar <ValorTabla tabla="cen-cap9-tabla-1" fila="1" columna="porcentaje" /> % con un conductor, <ValorTabla tabla="cen-cap9-tabla-1" fila="2" columna="porcentaje" /> % con dos y <ValorTabla tabla="cen-cap9-tabla-1" fila="más de 2" columna="porcentaje" /> % con más de dos. Con dos el límite es menor porque, lado a lado, ocupan todo el diámetro y se traban en las curvas.
+</Revision>
+
+<Formula nombre="Porcentaje de llenado" variables={[{s:'A_c', d:'suma de las áreas de los conductores, con aislamiento (Tabla 5)', u:'mm²'}, {s:'A_{tubo}', d:'área interna total del diámetro comercial (Tabla 4)', u:'mm²'}]}>
+
+$$
+\%\,\text{llenado} = \frac{A_c}{A_{tubo}} \cdot 100
+$$
+
+</Formula>
+
+El procedimiento tiene tres pasos:
+
+<Revision id="m3-l06-r10" tipo="normativa" severidad="media" ref="CEN, Capítulo 9, Notas a las Tablas" confianza="media" estado="pendiente" motivo="Notas generales (3) y (6) a las Tablas del Capítulo 9, según el texto del CEN 2004 transcrito en cen-cap9-tabla-1; confirmar redacción y numeración en el CEN 2009.">
+
+1. Suma el área de cada conductor, aislamiento incluido, con la Tabla 5: fases, neutro y también el conductor de puesta a tierra de equipos.
+2. Elige el porcentaje de la Tabla 1 según cuántos conductores van.
+3. En la Tabla 4 de tu tipo de tubería, busca el primer diámetro comercial cuya área permitida no quede por debajo de $A_c$. Cada tipo tiene la suya: EMT, PVC y RMC del mismo tamaño no tienen la misma área interna.
+
+</Revision>
+
+<Revision id="m3-l06-r11" tipo="tabla" severidad="alta" ref="CEN, Capítulo 9, Tabla 5" confianza="media" estado="pendiente" motivo="Áreas de cen-cap9-tabla-5 (NEC 2008 cotejado con el CEN 2004). Si cambian, recalcula el 36 %.">
+El aislamiento pesa: un THW de 12 AWG ocupa <ValorTabla tabla="cen-cap9-tabla-5" fila="THW · 12" columna="area_mm2" /> mm² y un THHN del mismo calibre, <ValorTabla tabla="cen-cap9-tabla-5" fila="THHN/THWN-2 · 12" columna="area_mm2" /> mm²: el THW ocupa un 36 % más de área que el THHN.
+</Revision>
+
+El llenado no reemplaza el ajuste de ampacidad. Si en el tubo van más de tres conductores portadores de corriente, aplicas el factor de agrupamiento de M3-L04, aunque el tubo cumpla la Tabla 1.
+
+<Figura src="./img/m3-l06-f03.svg" alt="Corte a escala de una EMT de 1 pulg con cuatro conductores THHN de 6 AWG y uno de 10 AWG apoyados en el fondo. Se rotulan el área interna del tubo, A tubo, y la suma de las áreas de los conductores con su aislamiento, A c. El porcentaje de llenado es A c entre A tubo por 100 y se compara con el límite de la Tabla 1." pie="El llenado compara el área de los conductores, aislamiento incluido, con el área interna del tubo. Es el caso del ejemplo resuelto." />
+
+<Comprueba pregunta="En un tubo van solo dos conductores. ¿Qué límite aplicas y por qué es menor que con tres?">El de dos conductores, <ValorTabla tabla="cen-cap9-tabla-1" fila="2" columna="porcentaje" /> %. Dos conductores lado a lado ocupan todo el diámetro del tubo y se traban con facilidad al pasar las curvas; tres o más se acomodan mejor.</Comprueba>
+
+## Curvas, soportes y cajas
+
+Cada curva aumenta la fuerza necesaria para halar los conductores, y no de forma proporcional: la fricción se multiplica en cada una. Por eso el CEN limita las curvas de un tramo.
+
+<Revision id="m3-l06-r12" tipo="normativa" severidad="media" ref="CEN, Secciones 342.26, 344.26, 352.26 y 358.26" confianza="alta" estado="pendiente" motivo="Regla de 360° entre puntos de halado tomada del NEC 2005/2008; confirmar contra el texto del CEN 2009.">
+Entre dos puntos de halado, como cajas o cuerpos de conduit, no puede haber más curvas que el equivalente a cuatro de 90°: 360° en total. Cuentan todas: las de 90°, las de cada desvío y las de cada silla.
+</Revision>
+
+<Revision id="m3-l06-r13" tipo="normativa" severidad="media" ref="CEN, Secciones 358.24, 358.28 y 358.30" confianza="media" estado="pendiente" motivo="Curvado, escariado y distancias de sujeción de la EMT (900 mm y 3 m) tomados del NEC 2005/2008; confirmar valores y numeración en el CEN 2009.">
+Las curvas se hacen con dobladora, sin aplastar el tubo ni reducir su diámetro interno. Cada extremo cortado se escaría para quitar las rebabas que pelan el aislamiento. La EMT se sujeta a no más de 900 mm de cada caja, con soportes separados como máximo 3 m.
+</Revision>
+
+<Revision id="m3-l06-r14" tipo="normativa" severidad="media" ref="CEN, Secciones 300.15, 314.16 y 314.29" confianza="media" estado="pendiente" motivo="Empalmes en cajas accesibles y reglas de conteo de 314.16(B) resumidas del NEC 2008; confirmar contra el texto del CEN 2009.">
+Los empalmes y derivaciones se hacen solo dentro de cajas (cajetines) que queden accesibles, nunca dentro del tubo. Una caja también tiene un límite de llenado.
+
+La Sección 314.16 asigna un volumen por conductor según su calibre. Cada conductor que entra y termina o se empalma cuenta uno; cada dispositivo, como un tomacorriente, cuenta dos; todos los conductores de puesta a tierra juntos cuentan uno. La suma no debe pasar del volumen de la caja.
+</Revision>
+
+<Revision id="m3-l06-r15" tipo="normativa" severidad="media" ref="CEN, Sección 314.28(A)" confianza="alta" estado="pendiente" motivo="Factores 8 y 6 para cajas de paso con conductores de 4 AWG o mayores tomados del NEC 2005/2008; confirmar contra el texto del CEN 2009.">
+Con conductores de 4 AWG o mayores, la caja de paso tiene tamaño mínimo. En un halado recto, su largo es por lo menos 8 veces el diámetro comercial del tubo mayor. En un halado en ángulo o en U, la distancia hasta la pared opuesta es por lo menos 6 veces el tubo mayor de la fila, más la suma de los demás tubos de esa fila.
+</Revision>
+
+<Figura src="./img/m3-l06-f04.svg" alt="Tramo de tubería desde un tablero hasta un motor. Del tablero a la caja de paso hay una curva de 90°, un desvío de dos curvas de 45°, otra de 90° y una tercera de 90°: 360°, el máximo. La caja de paso es el punto de halado que reinicia la cuenta; de ella al motor hay dos curvas de 90°, 180°. Agregar otra curva antes de la caja haría pasar el primer tramo de 360°." pie="La cuenta de curvas se reinicia en cada punto de halado: caja de paso o cuerpo de conduit." />
+
+<Comprueba pregunta="Un tramo tiene tres curvas de 90° y un desvío con dos curvas de 45°. ¿Cumple? ¿Y si agregas una curva de 30° para esquivar una viga?">Suma 3 × 90° + 2 × 45° = 360°: cumple justo. Con la curva de 30° llegaría a 390°, así que necesitas una caja de paso o un cuerpo de conduit antes de esa curva.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="EMT para el alimentador de un subtablero" verificar={[{expr:'4*32.71+13.61', esperado:144.45}, {expr:'144.45/343*100', esperado:42.11}, {expr:'144.45/556*100', esperado:25.98}, {expr:'0.40*556', esperado:222.4}]}>
+  <Datos>Subtablero de un taller en Valencia, 208Y/120 V · tres fases y neutro de 6 AWG THHN · conductor de puesta a tierra de equipos de 10 AWG THHN · EMT a la vista, en un tramo de 25 m con dos curvas de 90°.</Datos>
+  <Paso n="1" titulo="Suma las áreas"><Revision id="m3-l06-r16" tipo="tabla" severidad="alta" ref="CEN, Capítulo 9, Tabla 5" confianza="media" estado="pendiente" motivo="Áreas de cen-cap9-tabla-5. Si cambian, recalcula 144,45 mm², 42,1 % y 26,0 %, y las expresiones de verificar (32.71 y 13.61).">La Tabla 5 da <ValorTabla tabla="cen-cap9-tabla-5" fila="THHN/THWN-2 · 6" columna="area_mm2" /> mm² para el 6 AWG y <ValorTabla tabla="cen-cap9-tabla-5" fila="THHN/THWN-2 · 10" columna="area_mm2" /> mm² para el 10 AWG.</Revision> $A_c = 4 \cdot 32{,}71 + 13{,}61 = 144{,}45\ \text{mm}^2$. <Porque>Son cinco conductores: tres fases, el neutro y el de puesta a tierra, que también cuenta.</Porque></Paso>
+  <Paso n="2" titulo="Elige el límite">Con más de dos conductores, el límite es <ValorTabla tabla="cen-cap9-tabla-1" fila="más de 2" columna="porcentaje" /> % del área interna. <Porque>La Tabla 1 depende solo de cuántos conductores van.</Porque></Paso>
+  <Paso n="3" titulo="Prueba la EMT de 3/4 pulg"><Revision id="m3-l06-r17" tipo="tabla" severidad="alta" ref="CEN, Capítulo 9, Tabla 4 (EMT)" confianza="media" estado="pendiente" motivo="Áreas de cen-cap9-tabla-4-emt. Si cambian, recalcula 42,1 %, 26,0 % y 222,4 mm², y las expresiones de verificar (343 y 556).">En 3/4 pulg caben <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="3/4" columna="area_40_mm2" /> mm², de un área interna de <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="3/4" columna="area_total_mm2" /> mm².</Revision> $\dfrac{144{,}45}{A_{tubo}} \cdot 100 = 42{,}1\ \%$: no cumple. <Porque>Es el tamaño que muchos usarían «a ojo»; se pasa del límite.</Porque></Paso>
+  <Paso n="4" titulo="Sube a 1 pulg">En 1 pulg caben <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1" columna="area_40_mm2" /> mm², de un área interna de <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1" columna="area_total_mm2" /> mm². $\dfrac{144{,}45}{A_{tubo}} \cdot 100 = 26{,}0\ \%$. <Porque>Es el primer tamaño cuya área permitida no queda por debajo de $A_c$.</Porque></Paso>
+  <Paso n="5" titulo="Revisa curvas y ampacidad">Dos curvas de 90° suman 180°: no hace falta caja de paso. <Revision id="m3-l06-r22" tipo="normativa" severidad="media" ref="CEN, Sección 310.15(B)(4)" confianza="media" estado="pendiente" motivo="Criterio de conteo del neutro tomado del NEC 2005/2008, 310.15(B)(4)(a) y (c); confirmar numeración y texto en el CEN 2009.">Si las cargas son sobre todo lineales, el neutro solo lleva el desbalance y no cuenta como portador: quedan tres portadores de corriente y no hay ajuste por agrupamiento. Con cargas no lineales importantes, el neutro sí cuenta.</Revision> <Porque>El llenado y la ampacidad (M3-L04) se revisan por separado.</Porque></Paso>
+  <Resultado>EMT de 1 pulg (designación métrica <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1" columna="designador_metrico" />), con 26,0 % de llenado.</Resultado>
+  <Comprobacion>El 40 % del área interna de 1 pulg es 222,4 mm², mayor que 144,45 mm² (la tabla lo redondea a 222 mm²) ✓. Y 26,0 % queda por debajo del límite, mientras que 3/4 pulg lo pasaba ✓</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="El mismo alimentador, enterrado en PVC cédula 40">
+  <Paso n="1" visible>El tramo cambia: cruza un patio enterrado y se decide usar PVC cédula 40. Los conductores son los mismos, así que $A_c = 144{,}45\ \text{mm}^2$. La Tabla 4 de PVC cédula 40 da <ValorTabla tabla="cen-cap9-tabla-4-pvc40" fila="3/4" columna="area_40_mm2" /> mm² permitidos en 3/4 pulg y <ValorTabla tabla="cen-cap9-tabla-4-pvc40" fila="1" columna="area_40_mm2" /> mm² en 1 pulg, con un área interna de <ValorTabla tabla="cen-cap9-tabla-4-pvc40" fila="1" columna="area_total_mm2" /> mm² en 1 pulg.</Paso>
+  <Paso n="2" oculto pregunta="¿Cabe en PVC de 3/4 pulg?">No: el área permitida en 3/4 pulg queda por debajo de 144,45 mm². Pasas a 1 pulg, cuya área permitida sí alcanza.</Paso>
+  <Paso n="3" oculto respuesta="27.0" unidad="%" tolerancia="0.2">Calcula el porcentaje de llenado en PVC de 1 pulg: $\%\,\text{llenado} = 144{,}45 / A_{tubo} \cdot 100$, con el área interna del paso 1.</Paso>
+  <Paso n="4" oculto pregunta="Un ayudante propone quitar el conductor de 10 AWG para que «quede más holgado». ¿Se puede?"><Revision id="m3-l06-r18" tipo="normativa" severidad="alta" ref="CEN, Sección 352.60" confianza="alta" estado="pendiente" motivo="Requisito de conductor de puesta a tierra de equipos separado en PVC, tomado del NEC 2005/2008; confirmar contra el texto del CEN 2009.">No. El PVC no conduce, así que el conductor de puesta a tierra de equipos es el único camino de retorno de una falla: tiene que ir dentro del tubo.</Revision></Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m3-l06-r19" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Prácticas constructivas y nombres comerciales usuales; regionalismos «tubo conduit», «condulet» y «cajetín».">
+En viviendas y edificios, lo habitual es la tubería de PVC embutida en paredes de bloque y en losas. En galpones y comercios se ve EMT a la vista, y en plantas de proceso y petroleras, RMC galvanizada. Se compra por pulgadas («tubo conduit de 3/4»), y a los cuerpos de conduit se les dice «condulet».
+</Revision>
+
+<Revision id="m3-l06-r20" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Riesgos locales frecuentes: corrosión salina costera y uso de tubería sanitaria; confirmar con la experiencia del revisor.">
+En la costa (Zulia, Falcón, Anzoátegui o La Guaira), el salitre corroe en pocos años la EMT y la tornillería común: allí conviene PVC o tubería metálica con protección contra la corrosión. Ojo también con usar tubo de PVC sanitario o de agua como canalización eléctrica: no está identificado para ese uso.
+
+Sobre techos de lámina al sol, la temperatura puede pasar de 50 °C: revisa si el PVC es apropiado o si conviene llevar la tubería por debajo del techo.
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Halado, cortes y circuitos vecinos">
+- <Revision id="m3-l06-r21" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de trabajo sin tensión; el procedimiento completo de bloqueo y etiquetado se trata en M6-L04.">Nunca hales conductores nuevos por una canalización donde hay circuitos energizados. Desenergiza y bloquea todos los circuitos de esa canalización, y verifica la ausencia de tensión antes de abrir cajas (M6-L03 y M6-L04).</Revision>
+- Al cortar y roscar tubos, usa lentes de seguridad y guantes de trabajo; escaría cada corte antes de halar.
+- Al halar con guía o con malacate, no te pares en la línea de la cuerda: si se rompe, latiguea.
+- Al abrir canales en concreto o bloque, usa protección respiratoria y para los ojos. En escaleras y andamios, aplica lo de trabajo en altura (M6-L07).
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Contar solo las fases en el llenado** → el neutro y el conductor de puesta a tierra de equipos también ocupan área y se suman.
+- **Comparar el área de los conductores con el área total del tubo** → compárala con el área permitida (la columna del 40 % con más de dos conductores) o divide entre el área total y compara el resultado con el porcentaje de la Tabla 1.
+- **Agregar «una curva más» porque el cable igual pasa** → más de 360° entre puntos de halado no cumple; pon una caja de paso o un cuerpo de conduit.
+- **Dar por hecho que la tubería «hace la tierra»** → el PVC nunca conduce, y una EMT con uniones flojas tampoco sirve; instala el conductor de puesta a tierra de equipos.
+- **Usar la misma Tabla 4 para cualquier tubo** → cada tipo tiene su área interna; un PVC cédula 40 de 1 pulg tiene menos área que una EMT de 1 pulg.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="llenado-de-tuberia">En EMT, calcula el tamaño mínimo para siete conductores THHN de 12 AWG (seis de circuito y uno de puesta a tierra). Luego repite con THW. Resultado esperado: THHN en EMT de 1/2 pulg con 30,6 % de llenado; THW en EMT de 3/4 pulg con 23,8 %.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- EMT, IMC y RMC son de acero y de pared creciente; el PVC no se oxida pero no conduce; la tubería flexible se usa en tramos cortos a equipos que vibran.
+- La tubería se elige por el lugar: golpes, agua, corrosión, sol y temperatura. A la intemperie, el interior del tubo es lugar mojado.
+- La canalización metálica continua puede ser camino de la falla; en PVC siempre va un conductor de puesta a tierra de equipos.
+- Llenado: suma las áreas de la Tabla 5, toma el límite de la Tabla 1 y busca en la Tabla 4 de tu tubería el primer tamaño que alcance.
+- Entre puntos de halado, máximo 360° de curvas; las cajas de paso con conductores de 4 AWG o más miden 8 veces el tubo mayor en halado recto.
+</Resumen>
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Secciones 300 (métodos de alambrado), 314 (cajas), 342 (IMC), 344 (RMC), 348 y 350 (tubería flexible metálica), 352 (PVC), 356 (tubería flexible no metálica hermética), 358 (EMT) y 392 (bandejas portacables).
+- CEN, Sección 250.118: tipos de conductor de puesta a tierra de equipos.
+- CEN, Capítulo 9: Tablas 1, 4 y 5, y Notas a las Tablas.
+- NFPA 70 (NEC), ediciones 2005 y 2008: base del CEN, usada para cotejar la numeración.
+- Calculadora «Llenado de tubería» del sitio (C12).

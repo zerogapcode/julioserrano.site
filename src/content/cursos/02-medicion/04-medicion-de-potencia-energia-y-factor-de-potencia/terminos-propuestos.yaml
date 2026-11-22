@@ -1,0 +1,52 @@
+# Términos que usa M2-L04 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: pinza-vatimetrica
+    termino: "pinza vatimétrica"
+    ingles: "power clamp meter"
+    categoria: medicion
+    definicion: "Pinza amperimétrica con puntas de tensión que calcula potencia activa, reactiva y aparente y factor de potencia, en circuitos monofásicos y trifásicos balanceados."
+    sinonimos: ["pinzas vatimétricas"]
+    relacionados: [pinza-amperimetrica, vatimetro, analizador-de-redes]
+    leccion: M2-L04
+  - slug: transformador-de-potencial
+    termino: "transformador de potencial"
+    sigla: TP
+    ingles: "voltage transformer (potential transformer)"
+    categoria: medicion
+    definicion: "Transformador de medida que entrega en su secundario una copia reducida de la tensión del primario, por ejemplo 120 V, para medidores y relés en media tensión."
+    sinonimos: ["transformadores de potencial", "transformador de tensión"]
+    relacionados: [transformador-de-corriente, medidor-de-energia, relacion-de-transformacion]
+    leccion: M2-L04
+  - slug: bornera-de-prueba
+    termino: "bornera de prueba"
+    ingles: "test switch / CT shorting terminal block"
+    categoria: medicion
+    definicion: "Bloque de bornes del circuito secundario de los TC con puentes que cortocircuitan el secundario, para conectar o retirar un instrumento sin abrir el circuito con carga."
+    sinonimos: ["borneras de prueba", "bornera de cortocircuito"]
+    relacionados: [transformador-de-corriente, medidor-de-energia]
+    leccion: M2-L04
+  - slug: factor-de-multiplicacion
+    termino: "factor de multiplicación"
+    ingles: "meter multiplier"
+    categoria: medicion
+    definicion: "Número por el que se multiplica la lectura de un medidor conectado por TC o TP para obtener la energía o la demanda reales; es el producto de las relaciones de los transformadores de medida."
+    sinonimos: ["factor de multiplicación del medidor", "constante de facturación"]
+    relacionados: [medidor-de-energia, transformador-de-corriente, demanda-electrica]
+    leccion: M2-L04
+  - slug: bobina-de-rogowski
+    termino: "bobina de Rogowski"
+    ingles: "Rogowski coil"
+    categoria: medicion
+    definicion: "Sensor de corriente flexible y sin núcleo de hierro que se enrolla alrededor de barras o cables gruesos; solo mide corriente alterna y lo usan pinzas flexibles y analizadores."
+    sinonimos: ["bobinas de Rogowski", "pinza flexible", "pinzas flexibles"]
+    relacionados: [pinza-amperimetrica, analizador-de-redes]
+    leccion: M2-L04
+  - slug: diagrama-fasorial
+    termino: "diagrama fasorial"
+    ingles: "phasor diagram"
+    categoria: fundamentos
+    definicion: "Dibujo de las tensiones y corrientes de un circuito como flechas cuya longitud es su valor eficaz y cuyo ángulo es su fase; el analizador de redes lo usa para comprobar el montaje."
+    sinonimos: ["diagramas fasoriales"]
+    relacionados: [angulo-de-fase, analizador-de-redes, secuencia-de-fases]
+    leccion: M2-L04

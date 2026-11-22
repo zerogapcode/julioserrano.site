@@ -1,0 +1,42 @@
+---
+/**
+ * SIM-08 «ladder-plc» (motor: personalizado, componente: ladder-plc). Solo en /simuladores/ladder-plc/.
+ * Props: { id, compacto? }. Lee del frontmatter del simulador el código, el título, las fallas y los
+ * escenarios; el HTML (esquemas SVG incluidos) lo arma src/lib/sims/ladder-plc/vista.ts en el build y
+ * el custom element <plc-sim> (plc-element.ts) solo alterna clases y textos.
+ */
+import { getEntry } from 'astro:content';
+import '../../../../styles/iec.css';
+import '../../sim.css';
+import './plc.css';
+import { construirSimulador } from '../../../../lib/sims/ladder-plc/vista.ts';
+
+interface Props {
+  /** Slug del simulador (src/content/simuladores/<id>.mdx). */
+  id: string;
+  /** Versión reducida: programa ladder, estado y pulsadores. */
+  compacto?: boolean;
+}
+
+const { id, compacto = false } = Astro.props;
+const entrada = await getEntry('simuladores', id);
+if (!entrada) throw new Error(`SIM-08: no existe src/content/simuladores/${id}.mdx`);
+const d = entrada.data;
+const { html } = construirSimulador({
+  id,
+  codigo: d.codigo,
+  titulo: d.titulo,
+  compacto,
+  fallas: d.fallas.map((f) => ({ id: f.id, nivel: f.nivel, tipo: f.tipo, objetivo: f.objetivo, sintoma: f.sintoma, explicacion: f.explicacion })),
+  escenarios: d.escenarios.map((e) => ({
+    id: e.id,
+    titulo: e.titulo,
+    pasos: e.pasos.map((p) => ({ accion: p.accion, espera: p.espera, ...(p.texto ? { texto: p.texto } : {}) })),
+  })),
+});
+---
+<Fragment set:html={html} />
+
+<script>
+  import './plc-element.ts';
+</script>

@@ -1,0 +1,18 @@
+---
+/**
+ * <Pendiente tipo="diagrama|grafico" id="m3-l03-f02" descripcion="…" />
+ * Hueco para una figura que dibujará el agente de figuras. Siempre renderiza un recuadro
+ * con clase .pendiente: el validador lo detecta (no puede quedar en contenido «generado»).
+ */
+interface Props {
+  tipo: 'diagrama' | 'grafico' | 'foto' | string;
+  id: string;
+  descripcion: string;
+}
+const { tipo, id, descripcion } = Astro.props;
+const NOMBRES: Record<string, string> = { diagrama: 'diagrama', grafico: 'gráfico', foto: 'foto' };
+---
+<div class="pendiente mx-pendiente" role="note" aria-label="Figura pendiente" data-pendiente-id={id} data-pendiente-tipo={tipo} data-pagefind-ignore>
+  <p class="mx-pendiente-cab"><span class="mx-etq">Figura pendiente</span> <span class="mx-pendiente-id">{NOMBRES[tipo] ?? tipo} · {id}</span></p>
+  <p class="mx-pendiente-desc">{descripcion}</p>
+</div>

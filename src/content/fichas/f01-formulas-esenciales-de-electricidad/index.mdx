@@ -1,0 +1,77 @@
+---
+codigo: F01
+titulo: "Fórmulas esenciales de electricidad"
+descripcion: "Ohm, potencias en CC, monofásica y trifásica, reactancias, factor de potencia, velocidad síncrona, deslizamiento y conversiones HP, CV y kW en una hoja."
+modulo: general
+lecciones: [M1-L02, M1-L06, M1-L07, M1-L08, M1-L09, M4-L03]
+paginas: 1
+orientacion: vertical
+estado: generado
+actualizado: 2026-11-21
+---
+
+## Ohm y potencia
+
+<Tabla titulo="Corriente continua, monofásica y trifásica equilibrada">
+
+| Magnitud | CC | CA monofásica | CA trifásica |
+|---|---|---|---|
+| Ley de Ohm | $V = I \cdot R$ | $V = I \cdot Z$ | $V_F = I_F \cdot Z_F$ |
+| Potencia activa $P$ (W) | $V \cdot I = I^2 R = V^2/R$ | $V \cdot I \cdot \text{FP}$ | $\sqrt{3} \cdot V_L \cdot I_L \cdot \text{FP}$ |
+| Aparente $S$ (VA) | — | $V \cdot I$ | $\sqrt{3} \cdot V_L \cdot I_L$ |
+| Reactiva $Q$ (VAR) | — | $V \cdot I \cdot \operatorname{sen}\varphi$ | $\sqrt{3} \cdot V_L \cdot I_L \cdot \operatorname{sen}\varphi$ |
+| Corriente $I$ (A) | $P / V$ | $P / (V \cdot \text{FP})$ | $P / (\sqrt{3} \cdot V_L \cdot \text{FP})$ |
+
+</Tabla>
+
+<Formula nombre="Estrella y triángulo (carga equilibrada)" variables={[{s:'V_L, I_L', d:'tensión y corriente de línea, las que mides', u:'V, A'}, {s:'V_F, I_F', d:'tensión y corriente de cada elemento', u:'V, A'}]}>
+
+$$
+\text{Y: } V_L = \sqrt{3}\, V_F,\ I_L = I_F \qquad \Delta\text{: } V_L = V_F,\ I_L = \sqrt{3}\, I_F
+$$
+
+</Formula>
+
+## Corriente alterna y factor de potencia
+
+<Tabla titulo="Valores senoidales, reactancias e impedancia">
+
+| Concepto | Fórmula | Concepto | Fórmula |
+|---|---|---|---|
+| Valor eficaz | $V_{ef} = V_p / \sqrt{2} \approx 0{,}707\, V_p$ | Periodo | $T = 1/f$ (60 Hz: 16,7 ms) |
+| Reactancia inductiva | $X_L = 2\pi f L$ | Reactancia capacitiva | $X_C = 1 / (2\pi f C)$ |
+| Impedancia serie | $Z = \sqrt{R^2 + (X_L - X_C)^2}$ | Ángulo | $\varphi = \arctan\big((X_L - X_C)/R\big)$ |
+| Factor de potencia | $\text{FP} = \cos\varphi = P/S$ | Triángulo | $S^2 = P^2 + Q^2$ |
+
+</Tabla>
+
+## Motores y conversiones
+
+<Tabla titulo="Velocidad, par, potencia y energía">
+
+| Concepto | Fórmula | Concepto | Fórmula |
+|---|---|---|---|
+| Velocidad síncrona | $n_s = 120 f / P$ ($P$ = polos) | Deslizamiento | $s = (n_s - n) / n_s \cdot 100\ \%$ |
+| A 60 Hz: 2, 4, 6 y 8 polos | 3600, 1800, 1200 y 900 rpm | Par en el eje | $T = 9550 \cdot P_{\text{kW}} / n$ (N·m, rpm) |
+| 1 HP | 745,7 W = 0,7457 kW | 1 CV | 735,5 W |
+| 1 kW | 1,341 HP | Energía | $E = P \cdot t$ (kWh) |
+
+</Tabla>
+
+<Revision id="f01-r01" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="En Venezuela las placas de motores suelen venir en HP (práctica estadounidense); el CV de 735,5 W es el caballo métrico. Confirmar el uso local.">
+Las placas venezolanas vienen en HP; el CV es un 1,4 % menor: usa la unidad de la placa.
+</Revision>
+
+<EjemploResuelto titulo="Motor de 10 HP, 4 polos, 60 Hz y 1750 rpm" verificar={[{expr:'120*60/4', esperado:1800}, {expr:'(1800-1750)/1800*100', esperado:2.78}, {expr:'10*0.7457', esperado:7.457}, {expr:'9550*7.457/1750', esperado:40.69}]}>
+  <Datos>Placa: 10 HP · 4 polos · 60 Hz · 1750 rpm.</Datos>
+  <Paso n="1" titulo="Velocidad síncrona">$n_s = 120 \cdot 60 / 4 = 1800\ \text{rpm}$</Paso>
+  <Paso n="2" titulo="Deslizamiento">$s = (1800 - 1750) / 1800 \cdot 100 \approx 2{,}78\ \%$</Paso>
+  <Paso n="3" titulo="Potencia en el eje">$P = 10 \cdot 0{,}7457 = 7{,}457\ \text{kW}$</Paso>
+  <Paso n="4" titulo="Par">$T = 9550 \cdot 7{,}457 / 1750 \approx 40{,}7\ \text{N·m}$</Paso>
+  <Resultado>$n_s$ = 1800 rpm · $s$ ≈ 2,78 % · $T$ ≈ 40,7 N·m</Resultado>
+  <Comprobacion>1750 rpm &lt; 1800 rpm: normal en un motor de inducción.</Comprobacion>
+</EjemploResuelto>
+
+<Revision id="f01-r02" tipo="normativa" severidad="baja" ref="CEN, Sección 430.250" confianza="media" estado="pendiente" motivo="Estas fórmulas son físicas, no normativas; se avisa de que para dimensionar conductores y protecciones de motores el CEN usa sus tablas de corriente, no el cálculo con la placa.">
+Conductores y protecciones de un motor: el CEN usa sus tablas (F09), no estas fórmulas <Norma ref="CEN, Sección 430.250" />.
+</Revision>

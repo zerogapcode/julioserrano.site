@@ -1,0 +1,51 @@
+# Revisión semanal de enlaces externos del contenido (los internos los revisa qa:enlaces en cada build).
+name: Enlaces externos
+
+on:
+  schedule:
+    - cron: '17 10 * * 1' # lunes 06:17 en Venezuela (UTC−4)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: enlaces
+  cancel-in-progress: true
+
+jobs:
+  lychee:
+    name: Revisar enlaces
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Restaurar caché de lychee
+        uses: actions/cache@v4
+        with:
+          path: .lycheecache
+          key: lychee-${{ github.sha }}
+          restore-keys: lychee-
+
+      - name: Lychee
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: false
+          output: lychee/informe.md
+          args: >-
+            --config lychee.toml
+            --no-progress
+            'src/content/**/*.md'
+            'src/content/**/*.mdx'
+            'src/content/**/*.yaml'
+
+      - name: Abrir incidencia si hay enlaces rotos
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: Enlaces externos rotos (revisión semanal)
+          content-filepath: lychee/informe.md
+          labels: enlaces, mantenimiento

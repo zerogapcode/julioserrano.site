@@ -1,0 +1,53 @@
+---
+/** Migas de pan visibles + BreadcrumbList en JSON-LD. El último elemento es la página actual. */
+import JsonLd from './JsonLd.astro';
+import { t } from '../../i18n/ui.ts';
+import { urlAbsoluta } from '../../data/site.ts';
+
+export interface Miga {
+  nombre: string;
+  url?: string | undefined;
+}
+interface Props {
+  migas: Miga[];
+}
+const { migas } = Astro.props;
+const ld = {
+  '@type': 'BreadcrumbList',
+  itemListElement: migas.map((m, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: m.nombre,
+    ...(m.url ? { item: urlAbsoluta(m.url) } : {}),
+  })),
+};
+---
+<nav class="migas" aria-label={t('sitio.migas')} data-pagefind-ignore>
+  <ol>
+    {migas.map((m, i) => {
+      const ultima = i === migas.length - 1;
+      return (
+        <li>
+          {m.url && !ultima ? <a href={m.url}>{m.nombre}</a> : <span aria-current={ultima ? 'page' : undefined}>{m.nombre}</span>}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+<JsonLd datos={ld} />
+
+<style>
+  .migas { padding: 20px 0 0; }
+  .migas ol {
+    list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0;
+    font-family: var(--mono); font-size: 13px; letter-spacing: .03em; color: var(--muted);
+  }
+  .migas li { display: inline-flex; align-items: center; min-width: 0; }
+  .migas li + li::before { content: '/'; margin: 0 10px; color: var(--muted-2); }
+  .migas a {
+    color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--line-3);
+    display: inline-flex; align-items: center; min-height: 32px;
+  }
+  .migas a:hover { color: #fff; text-decoration-color: currentColor; }
+  .migas [aria-current] { color: var(--muted); overflow-wrap: anywhere; }
+</style>

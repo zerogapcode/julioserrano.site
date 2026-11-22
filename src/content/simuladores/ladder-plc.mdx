@@ -1,0 +1,274 @@
+---
+codigo: SIM-08
+titulo: "Del esquema de relés al PLC en lenguaje ladder"
+descripcion: "Pasa un arranque con retención a lenguaje ladder, sigue el ciclo de barrido fase por fase y comprueba por qué el paro se cablea NC aunque se programe con un contacto NA."
+nivel: intermedio
+modulo: control
+lecciones: [M5-L09, M5-L04, M5-L07]
+motor: personalizado
+componente: ladder-plc
+modos: [libre, guiado]
+fallas:
+  - id: F01
+    nivel: basico
+    tipo: cable-abierto
+    objetivo: "%IX0.0"
+    sintoma: "El motor se detiene solo y no vuelve a arrancar con Marcha; el LED de la entrada %IX0.0 está apagado."
+    explicacion: "Se cortó el cable entre -S1 y la entrada %IX0.0. Con el paro cableado NC, el PLC lo lee igual que si alguien lo pulsara: %IX0.0 = 0, el renglón 1 se abre y -K1 cae. La máquina queda parada y la falla salta a la vista: es lógica a prueba de fallas. Con -S1 cableado NA, el mismo cable roto dejaría el paro inútil sin ningún aviso."
+    medicionClave: "Con -S1 en reposo: borne 12 de -S1 a M = 24 V; borne %IX0.0 a M = 0 V"
+  - id: F02
+    nivel: intermedio
+    tipo: cable-abierto
+    objetivo: "%IX0.1"
+    sintoma: "Al pulsar Marcha no pasa nada: el pulsador se mueve, pero el LED de %IX0.1 no enciende."
+    explicacion: "El cable de -S2 a la entrada %IX0.1 está cortado: la pulsación nunca llega al PLC y %IX0.1 se queda en 0. La máquina no arranca, que es lo seguro, y el LED apagado te dice que el problema está antes del PLC, no en el programa."
+    medicionClave: "Con -S2 pulsado: borne 14 de -S2 a M = 24 V; borne %IX0.1 a M = 0 V"
+  - id: F03
+    nivel: intermedio
+    tipo: cable-abierto
+    objetivo: "%IX0.2"
+    sintoma: "El motor se detiene y se enciende -H2 «Falla», pero el relé térmico -F2 no está disparado."
+    explicacion: "Se cortó el cable del borne 96 de -F2 a la entrada %IX0.2. El PLC no distingue un cable roto de un disparo: con %IX0.2 = 0 el renglón 1 suelta -K1 y el renglón 3 enciende -H2. Es una falla segura porque el motor se para. Antes de rearmar, mira si -F2 está disparado de verdad y mide en el borne."
+    medicionClave: "Borne 96 de -F2 a M = 24 V; borne %IX0.2 a M = 0 V"
+  - id: F04
+    nivel: intermedio
+    tipo: cable-abierto
+    objetivo: "%QX0.0"
+    sintoma: "Al pulsar Marcha se encienden el LED de %QX0.0 y la lámpara -H1, pero -K1 no entra y el motor no arranca."
+    explicacion: "El programa funciona y el PLC activa %QX0.0, pero el cable de esa salida a la bobina de -K1 está cortado. El LED de salida muestra la orden del PLC, no lo que llega a la carga. Y -H1 se enciende con el motor parado porque aquí la manda el programa, no un contacto auxiliar de -K1 como el 43-44 del esquema de relés."
+    medicionClave: "Con %QX0.0 activada: borne %QX0.0 a N = 120 V; borne A1 de -K1 a N = 0 V"
+  - id: F05
+    nivel: avanzado
+    tipo: contacto-soldado
+    objetivo: "%QX0.0"
+    sintoma: "Paro no detiene el motor: el LED de %QX0.0 se apaga, pero -K1 sigue energizado. Solo se para con un corte de red."
+    explicacion: "El contacto del relé de la salida %QX0.0 se soldó. El programa abre la salida, pero el contacto sigue cerrado y alimenta a -K1: ningún programa puede parar ese motor. Por eso la parada de emergencia no debe depender solo del PLC. Y cuando vuelve la red, -K1 entra solo."
+    medicionClave: "Con %QX0.0 en 0: borne %QX0.0 a N = 120 V"
+escenarios:
+  - id: ciclo-paso-a-paso
+    titulo: "El ciclo de barrido, fase por fase"
+    pasos:
+      - accion: "ejecución paso a paso"
+        espera: { ejecucion: paso, fase: lectura }
+        texto: "El PLC solo avanza cuando pulsas «Siguiente fase»."
+      - accion: "pulsar S2"
+        espera: { "LED %IX0.1": true, "%IX0.1": false, K1: false }
+        texto: "El LED de la entrada se enciende enseguida, pero la imagen de proceso sigue en 0: el PLC todavía no ha leído."
+      - accion: "paso"
+        espera: { "%IX0.1": true, fase: renglon-1 }
+        texto: "Lectura de entradas: %IX0.1 pasa a 1 en la imagen."
+      - accion: "paso"
+        espera: { "%QX0.0": true, K1: false, fase: renglon-2 }
+        texto: "El renglón 1 escribe %QX0.0 = 1 en la imagen, pero el relé de salida todavía no cambia."
+      - accion: "paso"
+        espera: { "%QX0.1": true }
+        texto: "El renglón 2 copia %QX0.0 en %QX0.1 (lámpara -H1)."
+      - accion: "paso"
+        espera: { "%QX0.2": false, fase: escritura }
+      - accion: "paso"
+        espera: { K1: true, H1: true, motor: marcha, fase: lectura }
+        texto: "Escritura de salidas: ahora sí cierra el relé de %QX0.0 y -K1 entra."
+      - accion: "soltar S2"
+        espera: { K1: true, "%IX0.1": true }
+        texto: "Sueltas Marcha, pero la imagen no cambia hasta la próxima lectura."
+      - accion: "ciclo"
+        espera: { "%IX0.1": false, "%QX0.0": true, K1: true }
+        texto: "En el ciclo siguiente %IX0.1 = 0, y %QX0.0 se mantiene por el contacto de retención."
+  - id: retencion-y-paro
+    titulo: "Retención y paro en el programa"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, H1: true, "%QX0.0": true, motor: marcha }
+        texto: "El contacto %QX0.0 en paralelo con %IX0.1 retiene la salida, como el 13-14 de -K1 en el esquema de relés."
+      - accion: "pulsar S1"
+        espera: { K1: false, "%IX0.0": false, "LED %IX0.0": false }
+        texto: "-S1 abre su NC 11-12: %IX0.0 = 0 y el renglón 1 se abre."
+      - accion: "soltar S1"
+        espera: { K1: false, "%IX0.0": true, motor: parado }
+        texto: "Al soltar el paro el motor sigue parado: la retención ya se perdió."
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, motor: marcha }
+  - id: paro-nc-seguro
+    titulo: "Paro cableado NC: un cable roto para la máquina"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, motor: marcha }
+      - accion: "falla F01"
+        espera: { K1: false, motor: parado, "LED %IX0.0": false, "%IX0.0": false }
+        texto: "Se corta el cable de -S1: para el PLC es como si alguien pulsara el paro."
+      - accion: "pulsar y soltar S2"
+        espera: { K1: false }
+        texto: "No arranca: la falla salta a la vista y la máquina queda segura."
+      - accion: "reparar F01"
+        espera: { "LED %IX0.0": true }
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true }
+  - id: paro-na-inseguro
+    titulo: "Paro cableado NA: un cable roto deja la máquina sin paro"
+    pasos:
+      - accion: "cablear S1 NA"
+        espera: { cableado: na, instruccion: nc, K1: false }
+        texto: "Con -S1 cableado NA, el programa necesita un contacto NC |/| para que la máquina funcione."
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true }
+      - accion: "pulsar y soltar S1"
+        espera: { K1: false }
+        texto: "El paro funciona… mientras el cable esté sano."
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true }
+      - accion: "falla F01"
+        espera: { K1: true, motor: marcha, H2: false }
+        texto: "Se corta el cable de -S1. Nada cambia: ni el motor ni las lámparas avisan."
+      - accion: "pulsar y soltar S1"
+        espera: { K1: true, motor: marcha, "%IX0.0": false }
+        texto: "Pulsas Paro y el motor sigue: %IX0.0 se queda en 0 porque el cable está roto."
+      - accion: "corte"
+        espera: { K1: false, motor: parado }
+        texto: "Solo el corte de energía lo detiene. Por eso el paro se cablea NC."
+  - id: error-de-traduccion
+    titulo: "El error de traducción: |/| con el paro cableado NC"
+    pasos:
+      - accion: "instrucción %IX0.0 NC"
+        espera: { instruccion: nc, cableado: nc }
+        texto: "Error clásico: «el paro es NC, entonces lo programo NC»."
+      - accion: "pulsar y soltar S2"
+        espera: { K1: false, "%IX0.0": true }
+        texto: "No arranca: con -S1 en reposo, %IX0.0 = 1 y el contacto |/| está abierto."
+      - accion: "pulsar S1"
+        espera: { "%IX0.0": false }
+        texto: "Con el ratón, activa antes «Mantener pulsado con un clic»."
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true }
+        texto: "Con el paro pulsado sí arranca: el programa quedó al revés."
+      - accion: "soltar S1"
+        espera: { K1: false }
+        texto: "Y al soltar el paro, se detiene. El contacto del programa pregunta si el borne tiene tensión, no cómo está dibujado el pulsador."
+  - id: pulso-corto
+    titulo: "Ciclo lento: hay que mantener el pulsador"
+    pasos:
+      - accion: "ejecución lenta"
+        espera: { ejecucion: lenta }
+        texto: "Cada fase dura 0,8 s: un ciclo completo tarda 4 s."
+      - accion: "pulsar y soltar S2"
+        texto: "Un toque corto suele caer entre dos lecturas: el PLC no lo ve y el registro lo avisa."
+      - accion: "pulsar S2"
+      - accion: "esperar 5s"
+        espera: { K1: true, "%IX0.1": true }
+        texto: "Si lo mantienes hasta la lectura, el PLC lo ve y el motor arranca al final del ciclo."
+      - accion: "soltar S2"
+        espera: { K1: true }
+  - id: termico
+    titulo: "Sobrecarga: una entrada en dos renglones"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, H2: false }
+      - accion: "sobrecarga"
+        espera: { F2: normal, K1: true }
+      - accion: "esperar 3s"
+        espera: { F2: normal, K1: true }
+        texto: "-F2 se calienta."
+      - accion: "esperar 1,5 s"
+        espera: { F2: disparado, "%IX0.2": false, K1: false, H1: false, H2: true }
+        texto: "%IX0.2 = 0: el renglón 1 suelta -K1 y el renglón 3, con su contacto |/|, enciende -H2."
+      - accion: "fin-sobrecarga"
+        espera: { F2: disparado }
+      - accion: "esperar 5,5 s"
+        espera: { F2: rearmable }
+        texto: "El térmico necesita enfriarse antes de rearmarlo."
+      - accion: "rearmar F2"
+        espera: { F2: normal, H2: false, K1: false }
+        texto: "Con -F2 rearmado el motor no arranca solo: hace falta pulsar Marcha."
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true }
+  - id: rele-pegado
+    titulo: "Relé de salida pegado: el programa no puede parar"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true }
+      - accion: "falla F05"
+        espera: { K1: true }
+      - accion: "pulsar y soltar S1"
+        espera: { "%QX0.0": false, "LED %QX0.0": false, K1: true, motor: marcha }
+        texto: "El programa abre la salida y su LED se apaga, pero el contacto soldado sigue alimentando a -K1."
+      - accion: "plc stop"
+        espera: { plc: stop, K1: true }
+        texto: "Ni el STOP del PLC lo detiene."
+      - accion: "corte"
+        espera: { K1: false, motor: parado }
+      - accion: "retorno"
+        espera: { K1: true, motor: marcha }
+        texto: "Al volver la red, -K1 entra solo. La parada de emergencia tiene que cortar fuera del PLC."
+  - id: corte-de-red
+    titulo: "Corte de red: el PLC arranca con las salidas en 0"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true }
+      - accion: "corte"
+        espera: { plc: sin-tension, K1: false }
+      - accion: "retorno"
+        espera: { plc: run, K1: false, "%QX0.0": false }
+        texto: "La retención estaba en la memoria del PLC y se borró: el motor no arranca solo, como en un mando de 3 hilos."
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true }
+retos:
+  - id: r1
+    titulo: "Sigue el ciclo de barrido"
+    enunciado: "Elige «Paso a paso», deja pulsado Marcha (-S2) y avanza fase por fase. ¿En qué fase cambia %IX0.1 en la imagen de proceso? ¿En cuál entra -K1? ¿Por qué el LED de la entrada se enciende antes?"
+  - id: r2
+    titulo: "Cable roto en el paro: NC frente a NA"
+    enunciado: "Arranca el motor y elige la falla F01 (cable roto en %IX0.0). Repite con «Cablear -S1 con su contacto NA». ¿En qué caso se detiene la máquina y en cuál te quedas sin paro sin que nada lo avise?"
+  - id: r3
+    titulo: "El pulso que el PLC no ve"
+    enunciado: "Con la ejecución lenta, toca Marcha muy rápido varias veces. ¿Arranca siempre? ¿Cuánto hay que mantenerlo? ¿Por qué con un ciclo de 10 ms nunca notas este problema?"
+  - id: r4
+    titulo: "El error de traducción"
+    enunciado: "Con -S1 cableado NC, cambia la instrucción de %IX0.0 a contacto NC |/|. ¿Por qué ya no arranca? ¿Qué hace ahora el pulsador de paro?"
+  - id: r5
+    titulo: "Relé de salida pegado"
+    enunciado: "Con el motor en marcha, elige la falla F05 y pulsa Paro. Prueba también el STOP del PLC y un corte de red. ¿Qué detiene el motor y qué pasa cuando vuelve la red?"
+  - id: r6
+    titulo: "Una entrada, dos renglones"
+    enunciado: "Provoca una sobrecarga hasta que dispare -F2. ¿Qué renglones cambian con %IX0.2 = 0? Luego elige la falla F03: ¿cómo distingues un cable roto de un disparo real?"
+estado: generado
+---
+
+## Cómo usar
+
+El mismo arranque directo aparece dibujado de dos maneras: el esquema de relés de siempre y el programa del PLC en lenguaje ladder (IEC 61131-3), con la dirección de cada contacto y el valor que leyó en el último ciclo. En una pantalla ancha quedan uno al lado del otro; en el teléfono, el esquema de relés va al final. El tercer dibujo es el cableado: -S1, -S2 y -F2 llevan 24 V CC a las entradas, y las salidas a relé alimentan -K1, -H1 y -H2 a 120 V CA.
+
+Los pulsadores son momentáneos, como en el tablero: mantén pulsado Marcha (-S2) con el dedo, el ratón o la barra espaciadora. Con **Ejecución del PLC** eliges cómo corre el programa:
+
+- **Continua:** unos 100 ciclos por segundo; el motor responde al instante.
+- **Lenta:** cada fase dura 0,8 s y ves al cursor recorrer los renglones.
+- **Paso a paso:** el PLC solo avanza cuando pulsas «Siguiente fase»; los pulsadores se quedan pulsados hasta que los vuelvas a tocar.
+
+Compara siempre dos columnas de la tabla **Imagen de proceso**: «Borne» es lo que hay ahora en el borne y lo que muestra el LED; «Imagen» es lo que el programa ve o escribe en este ciclo. En **Cableado y programa** puedes cablear mal el paro o cambiar la instrucción de %IX0.0, y en **Carga y fallas** provocar una sobrecarga o elegir una falla. El modo **Guiado** te lleva paso a paso por cada caso. Los tiempos son de un modelo didáctico y aproximado.
+
+## Qué aprenderás
+
+- Cómo cada contacto y cada bobina del esquema de relés pasa a un renglón del programa, con su dirección %IX o %QX.
+- Qué hace el PLC en cada ciclo de barrido (scan): leer entradas, ejecutar los renglones de arriba abajo y escribir salidas.
+- Por qué el paro se cablea con un contacto NC y se programa con un contacto NA `| |`: la instrucción pregunta si el borne tiene tensión.
+- Por qué un paro cableado NA es peligroso: un cable roto lo deja inútil sin ningún aviso.
+- Qué te dicen los LED de entrada y salida cuando buscas una falla.
+- Por qué la retención del programa evita el rearranque después de un corte, y por qué un relé de salida pegado deja al PLC sin control del motor.
+
+## Retos
+
+Los seis retos de esta página te llevan del funcionamiento normal a las fallas que más enseñan. Antes de pulsar, escribe qué esperas que pase en la imagen de proceso y en el motor; después compruébalo con el registro de eventos, que anota cada fase en la ejecución lenta y en paso a paso.
+
+<Seguridad nivel="advertencia" titulo="El PLC no reemplaza la parada de emergencia">
+<Revision id="sim-08-r01" tipo="normativa" severidad="media" ref="IEC 60204-1 (parada de emergencia)" confianza="media" estado="pendiente" motivo="Confirmar el numeral de IEC 60204-1 (9.2.3.4.2 en la edición 2016) y la redacción sobre componentes electromecánicos o equipos de seguridad.">
+La parada de emergencia no debe depender solo del programa de un PLC estándar: se cablea para que corte la energía aunque el PLC falle, o se usa un equipo de seguridad diseñado para eso. En este simulador -F2 llega solo a la entrada %IX0.2 para que veas cómo lo usa el programa; en muchos tableros su 95-96 también se cablea en serie con la bobina de -K1, fuera del PLC. La falla F05 muestra por qué.
+</Revision>
+Para tus primeras prácticas con un PLC real usa mando a 24 V y trabaja con un instructor.
+</Seguridad>
+
+## Lecciones relacionadas
+
+- **M5-L09, Introducción al PLC:** arquitectura, ciclo de barrido y el mismo arranque en ladder; este simulador es su herramienta.
+- **M5-L04, Arranque directo con retención:** el circuito de relés que aquí se traduce. Si quieres verlo funcionar con relés, usa también el simulador de arranque directo.
+- **M5-L07, Sensores industriales:** cómo se conectan sensores PNP y NPN a las entradas del PLC.
+- **Práctica P17:** el mismo arranque con retención, programado y cableado en un PLC de taller.
+
+<FichaDescarga id="f11-esquemas-basicos-de-mando" />

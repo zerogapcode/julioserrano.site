@@ -1,0 +1,17 @@
+# Términos que usa M5-L06 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: transicion-cerrada
+    termino: "transición cerrada"
+    ingles: "closed transition"
+    categoria: control
+    definicion: "Paso de estrella a triángulo en el que el motor no queda sin alimentación, gracias a resistencias y un cuarto contactor; evita el pico de reconexión de la transición abierta."
+    relacionados: [transicion-abierta, arranque-estrella-triangulo]
+    leccion: M5-L06
+  - slug: pausa-de-conmutacion
+    termino: "pausa de conmutación"
+    ingles: "changeover pause"
+    categoria: control
+    definicion: "Intervalo breve, de unos 50 ms, entre la apertura del contactor de estrella y el cierre del de triángulo, para que se apague el arco antes de cerrar el triángulo."
+    relacionados: [transicion-abierta, arranque-estrella-triangulo, temporizador-a-la-conexion]
+    leccion: M5-L06

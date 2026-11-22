@@ -1,0 +1,174 @@
+---
+/**
+ * Lecciones y prácticas (agente G).
+ * Migas · código y metadatos · insignia/aviso de revisión · objetivos · términos clave ·
+ * contenido (prose.css) · relacionados · MarcarCompletada · anterior/siguiente ·
+ * navegación del curso (lateral ≥ 1024 px, desplegable en móvil) · índice h2/h3 (≥ 1200 px a la derecha).
+ * El contenedor .doc lleva data-leccion-actual / data-leccion-id / data-titulo / data-url para el agente E.
+ */
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/site/Breadcrumbs.astro';
+import Icono from '../components/site/Icono.astro';
+import MetaBusqueda from '../components/site/MetaBusqueda.astro';
+import PlegablesEscritorio from '../components/site/PlegablesEscritorio.astro';
+import CourseNav from '../components/curso/CourseNav.astro';
+import Toc from '../components/curso/Toc.astro';
+import Paginacion from '../components/curso/Paginacion.astro';
+import TerminosClave from '../components/curso/TerminosClave.astro';
+import EstadoRevision from '../components/curso/EstadoRevision.astro';
+import Relacionados from '../components/curso/Relacionados.astro';
+import { MarcarCompletada } from '../components/site/externos/MarcarCompletada.ts';
+import type { ContextoDoc } from '../components/curso/datos.ts';
+import { minutos, t } from '../i18n/ui.ts';
+
+// Estilos del contenido MDX (agente F).
+import '../styles/prose.css';
+
+interface Props {
+  ctx: ContextoDoc;
+  headings: MarkdownHeading[];
+}
+const { ctx, headings } = Astro.props;
+const moduloCorto = ctx.modulos.find((m) => m.slug === ctx.moduloActual)?.tituloCorto;
+const tituloSeo =
+  ctx.tipo === 'practica' ? `${ctx.codigo}: ${ctx.titulo} · Prácticas de taller` : `${ctx.titulo}${moduloCorto ? ` · ${moduloCorto}` : ''}`;
+const eyebrow = ctx.tipo === 'practica' ? `${t('curso.practica')} ${ctx.codigo}` : `${ctx.codigo}${ctx.tituloModulo ? ` · ${ctx.tituloModulo}` : ''}`;
+const conIndice = headings.filter((h) => h.depth === 2).length > 1;
+---
+<BaseLayout
+  titulo={tituloSeo}
+  descripcion={ctx.descripcion}
+  ogType="article"
+  modificado={ctx.actualizado}
+  jsonld={ctx.jsonld}
+  ancho="amplio"
+>
+  <Breadcrumbs migas={ctx.migas} />
+
+  <div
+    class:list={['doc', { 'con-indice': conIndice }]}
+    data-leccion-actual={ctx.id}
+    data-leccion-id={ctx.id}
+    data-titulo={ctx.titulo}
+    data-url={ctx.url}
+    data-tipo={ctx.tipo}
+  >
+    <div class="doc-nav no-imprimir">
+      <CourseNav modulos={ctx.modulos} actualId={ctx.tipo === 'leccion' ? ctx.id : undefined} moduloActual={ctx.moduloActual} />
+    </div>
+
+    <header class="doc-cab" data-pagefind-body>
+      <MetaBusqueda tipo={ctx.pagefind.tipo} modulo={ctx.pagefind.modulo} />
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{ctx.titulo}</h1>
+      {ctx.descripcion && <p class="lead">{ctx.descripcion}</p>}
+      <ul class="doc-meta" data-pagefind-ignore>
+        <li><span class="visually-hidden">{t('curso.nivel')}: </span><Icono nombre="progreso" tam={16} />{ctx.nivel}</li>
+        <li>
+          <span class="visually-hidden">{t('curso.duracion')}: </span><Icono nombre="reloj" tam={16} />{minutos(ctx.duracionMin)}
+          {ctx.lecturaMin ? <span class="doc-meta-sec"> · {ctx.lecturaMin} min de {t('curso.lectura')}</span> : null}
+        </li>
+        {ctx.modo && <li><Icono nombre="herramienta" tam={16} />{ctx.modo}</li>}
+        {ctx.seguridadCritica && <li><span class="insignia insignia-seguridad">{t('curso.seguridadCritica')}</span></li>}
+        <li class="doc-meta-ins"><EstadoRevision estado={ctx.estado} retencion={ctx.retencion} modo="insignias" /></li>
+      </ul>
+      <EstadoRevision estado={ctx.estado} pendientes={ctx.revisionesPendientes} retencion={ctx.retencion} modo="avisos" />
+      {ctx.tipo === 'practica' && ctx.seguridadCritica && (
+        <div class="aviso aviso-peligro" role="note" data-pagefind-ignore>
+          <Icono nombre="alerta" tam={20} />
+          <p>
+            <strong>Práctica con riesgo eléctrico.</strong> Hazla solo con instructor, con el equipo de protección personal
+            y el procedimiento de trabajo. Para iniciarte, usa un circuito de mando a 24 V.
+          </p>
+        </div>
+      )}
+    </header>
+
+    {conIndice && (
+      <div class="doc-toc no-imprimir">
+        <Toc headings={headings} desde={1200} />
+      </div>
+    )}
+
+    <div class="doc-cuerpo">
+      {ctx.objetivos.length > 0 && (
+        <section class="objetivos" aria-labelledby="objetivos-tit" data-pagefind-ignore>
+          <h2 id="objetivos-tit" class="objetivos-tit">{t('curso.objetivos')}:</h2>
+          <ul>{ctx.objetivos.map((o) => <li>{o}</li>)}</ul>
+        </section>
+      )}
+      <TerminosClave terminos={ctx.terminos} />
+
+      <div class="prose" data-pagefind-body>
+        <slot />
+      </div>
+
+      <Relacionados grupos={ctx.relacionados} />
+
+      <div class="doc-completar no-imprimir" data-pagefind-ignore>
+        {MarcarCompletada && <MarcarCompletada leccionId={ctx.id} />}
+      </div>
+
+      <Paginacion
+        prev={ctx.prev}
+        next={ctx.next}
+        etiqueta={ctx.tipo === 'practica' ? 'Práctica anterior y siguiente' : t('curso.paginacion')}
+      />
+    </div>
+  </div>
+  <PlegablesEscritorio />
+</BaseLayout>
+
+<style>
+  .doc {
+    display: grid; gap: 24px; padding: 16px 0 64px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'cab' 'nav' 'toc' 'cuerpo';
+  }
+  .doc-nav { grid-area: nav; min-width: 0; }
+  .doc-cab { grid-area: cab; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .doc-toc { grid-area: toc; min-width: 0; }
+  .doc-cuerpo { grid-area: cuerpo; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+  .doc-cab, .doc-cuerpo { max-width: 780px; }
+  .doc-cab h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1; }
+
+  .doc-meta {
+    list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+    font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--fg-2);
+  }
+  .doc-meta li { display: inline-flex; align-items: center; gap: 6px; }
+  .doc-meta :global(svg) { color: var(--accent); }
+  .doc-meta-sec { color: var(--muted); }
+  .doc-meta-ins:empty { display: none; }
+  .doc-meta-ins { gap: 8px; }
+
+  .objetivos { border-left: 4px solid var(--accent); background: var(--panel); padding: 16px 20px; }
+  .objetivos-tit {
+    margin: 0 0 8px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .objetivos ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; color: var(--fg-2); font-size: 17px; line-height: 1.5; }
+  .objetivos li::marker { color: var(--accent); }
+
+  .doc-completar:empty { display: none; }
+  .doc-completar { padding-top: 8px; }
+
+  @media (min-width: 1024px) {
+    .doc {
+      column-gap: 40px;
+      grid-template-columns: 270px minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas: 'nav cab' 'nav toc' 'nav cuerpo';
+      padding-top: 24px;
+    }
+  }
+  @media (min-width: 1200px) {
+    .doc {
+      grid-template-columns: 260px minmax(0, 1fr) 230px;
+      grid-template-rows: auto 1fr;
+      grid-template-areas: 'nav cab toc' 'nav cuerpo toc';
+    }
+    .doc:not(.con-indice) { grid-template-areas: 'nav cab cab' 'nav cuerpo cuerpo'; }
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+codigo: C12
+titulo: "Llenado de tubería"
+descripcion: "Suma el área de los conductores con la Tabla 5 del CEN, calcula el porcentaje de llenado y halla el tamaño comercial mínimo de EMT, PVC cédula 40 o RMC."
+categoria: conductores
+lecciones: [M3-L06]
+normas: ["CEN, Capítulo 9, Tabla 1", "CEN, Capítulo 9, Tabla 4", "CEN, Capítulo 9, Tabla 5", "CEN, Capítulo 9, Notas a las Tablas"]
+tablas: [cen-cap9-tabla-1, cen-cap9-tabla-4-emt, cen-cap9-tabla-4-pvc40, cen-cap9-tabla-4-rmc, cen-cap9-tabla-5]
+advertencia: "Solo conductores THHN/THWN-2 y THW de 14 AWG a 500 kcmil, en EMT, PVC cédula 40 o RMC de 1/2 a 4 pulg. No calcula cables multiconductores, conductores desnudos ni niples cortos entre cajas."
+estado: generado
+---
+
+## Para qué sirve
+
+Un tubo demasiado lleno se paga caro: al halar los conductores se raspa el aislamiento, el calor se acumula y cambiar un cable después es casi imposible. Esta calculadora suma el área de los conductores, aislamiento incluido, y te da el tamaño comercial más pequeño que respeta el porcentaje de llenado del Código Eléctrico Nacional (CEN, FONDONORMA 200:2009).
+
+## Cómo usarla
+
+<Pasos>
+
+1. Elige la canalización: EMT, PVC cédula 40 o RMC.
+2. Anota cada grupo de conductores iguales: cantidad, aislamiento y calibre. Incluye el neutro y el conductor de puesta a tierra.
+3. Si el tubo ya está instalado, elige su tamaño en «Comprobar un tamaño».
+4. Abre «Cómo se calculó» para ver cada paso con los valores de las tablas.
+
+</Pasos>
+
+## Cómo se calcula
+
+<Formula nombre="Porcentaje de llenado" variables={[{s:'A_c', d:'suma de las áreas de los conductores, con aislamiento (Tabla 5)', u:'mm²'}, {s:'n_i,\\ a_i', d:'cantidad y área de cada grupo de conductores iguales', u:'mm²'}, {s:'A_{tubo}', d:'área interna total del tamaño comercial (Tabla 4)', u:'mm²'}]}>
+
+$$
+A_c = \sum n_i \cdot a_i \qquad \%\,\text{llenado} = \frac{A_c}{A_{tubo}} \cdot 100
+$$
+
+</Formula>
+
+<Revision id="c12-r01" tipo="normativa" severidad="alta" ref="CEN, Capítulo 9, Tabla 1" confianza="media" estado="pendiente" motivo="Porcentajes de cen-cap9-tabla-1 (transcrita del CEN 2004 y cotejada con el NEC 2005/2008) y Nota 3 a las Tablas; confirmar contra el CEN 2009 impreso.">
+La Tabla 1 del Capítulo 9 limita $A_c$ a una parte del área interna: <ValorTabla tabla="cen-cap9-tabla-1" fila="1" columna="porcentaje" /> % con un conductor, <ValorTabla tabla="cen-cap9-tabla-1" fila="2" columna="porcentaje" /> % con dos y <ValorTabla tabla="cen-cap9-tabla-1" fila="más de 2" columna="porcentaje" /> % con más de dos. Los conductores de puesta a tierra también cuentan.
+</Revision>
+
+El tamaño mínimo es el primero de la Tabla 4 cuya área permitida no queda por debajo de $A_c$.
+
+<Revision id="c12-r02" tipo="normativa" severidad="media" ref="CEN, Capítulo 9, Notas a las Tablas" confianza="media" estado="pendiente" motivo="Nota general (7) y NOTA No. 2 de la Tabla 1 tomadas del texto del CEN 2004 en cen-cap9-tabla-1; confirmar redacción y numeración en el CEN 2009.">
+Si todos los conductores son iguales, la Nota 7 manda usar el entero siguiente cuando el número máximo calculado da un decimal de 0,8 o más. Con tres conductores iguales, la calculadora avisa si el diámetro interno del tubo es entre 2,8 y 3,2 veces el del conductor: así pueden atascarse al halarlos.
+</Revision>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Alimentador de un tablero de bombas en EMT" verificar={[{expr:'4*119.7+32.71', esperado:511.51}, {expr:'511.51/968*100', esperado:52.84}, {expr:'511.51/1314*100', esperado:38.93}]}>
+  <Datos>Tres fases y neutro de 1/0 AWG THHN · conductor de puesta a tierra de 6 AWG THHN · tubería EMT.</Datos>
+  <Paso n="1" titulo="Suma las áreas"><Revision id="c12-r03" tipo="tabla" severidad="alta" ref="CEN, Capítulo 9, Tabla 5" confianza="media" estado="pendiente" motivo="Áreas de cen-cap9-tabla-5 (NEC 2008 cotejado con el CEN 2004). Si cambian, recalcula 511,51 mm², 52,8 % y 38,9 %, y las expresiones de verificar (119.7 y 32.71).">La Tabla 5 da <ValorTabla tabla="cen-cap9-tabla-5" fila="THHN/THWN-2 · 1/0" columna="area_mm2" /> mm² para el 1/0 AWG y <ValorTabla tabla="cen-cap9-tabla-5" fila="THHN/THWN-2 · 6" columna="area_mm2" /> mm² para el 6 AWG.</Revision> Entonces $A_c$ = 4 × <ValorTabla tabla="cen-cap9-tabla-5" fila="THHN/THWN-2 · 1/0" columna="area_mm2" /> + <ValorTabla tabla="cen-cap9-tabla-5" fila="THHN/THWN-2 · 6" columna="area_mm2" /> = 511,51 mm². <Porque>Son cinco conductores: fases, neutro y puesta a tierra.</Porque></Paso>
+  <Paso n="2" titulo="Aplica la Tabla 1">Con más de dos conductores, el límite es <ValorTabla tabla="cen-cap9-tabla-1" fila="más de 2" columna="porcentaje" /> %: la última columna de la Tabla 4.</Paso>
+  <Paso n="3" titulo="Busca el tamaño en la Tabla 4"><Revision id="c12-r04" tipo="tabla" severidad="alta" ref="CEN, Capítulo 9, Tabla 4 (EMT)" confianza="media" estado="pendiente" motivo="Áreas de cen-cap9-tabla-4-emt (CEN 2009, pág. 761). Si cambian, recalcula 52,8 % y 38,9 % y las expresiones de verificar (968 y 1314).">En EMT de 1 1/4 pulg caben <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1 1/4" columna="area_40_mm2" /> mm²: no alcanza. En 1 1/2 pulg caben <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1 1/2" columna="area_40_mm2" /> mm²: sí alcanza, con un área interna de <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1 1/2" columna="area_total_mm2" /> mm².</Revision> <Porque>En 1 1/4 pulg llenarías el 52,8 %.</Porque></Paso>
+  <Paso n="4" titulo="Calcula el llenado">$\%\,\text{llenado} = \dfrac{511{,}51\ \text{mm}^2}{A_{tubo}} \cdot 100 = 38{,}9\ \%$, con el área interna del paso 3.</Paso>
+  <Resultado>EMT de 1 1/2 pulg (designación métrica 41), con 38,9 % de llenado.</Resultado>
+  <Comprobacion>38,9 % no pasa del límite de la Tabla 1, y el tamaño anterior lo pasaba ✓</Comprobacion>
+</EjemploResuelto>
+
+## Limitaciones
+
+- Solo THHN/THWN-2 y THW de 14 AWG a 500 kcmil, y EMT, PVC cédula 40 y RMC de 1/2 a 4 pulg. Para IMC, tubo flexible u otros aislamientos, usa las Tablas 4 y 5 completas del CEN.
+- No calcula cables multiconductores, conductores desnudos o compactos, ni la regla especial de los niples cortos entre cajas.
+- No revisa curvas ni distancias de halado. Tampoco la ampacidad: con más de tres conductores portadores en el tubo, aplica el factor de agrupamiento.
+
+**Herramienta educativa; no reemplaza el diseño profesional ni la consulta del CEN.**
+
+## Referencias
+
+- CEN, Capítulo 9: Tablas 1, 4 y 5, y Notas a las Tablas.
+- CEN, Secciones 344 (RMC), 352 (PVC) y 358 (EMT).
+- Lección M3-L06.

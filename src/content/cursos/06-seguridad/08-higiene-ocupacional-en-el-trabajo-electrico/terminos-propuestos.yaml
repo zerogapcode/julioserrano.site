@@ -1,0 +1,17 @@
+# Términos que usa M6-L08 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: dosis-de-ruido
+    termino: "dosis de ruido"
+    ingles: "noise dose"
+    categoria: seguridad
+    definicion: "Porcentaje del límite diario de exposición al ruido que se consume en una jornada; por encima de 100 % se debe actuar."
+    relacionados: [exposicion-al-ruido, higiene-ocupacional]
+    leccion: M6-L08
+  - slug: ficha-de-datos-de-seguridad
+    termino: "ficha de datos de seguridad"
+    ingles: "safety data sheet"
+    categoria: seguridad
+    definicion: "Documento del fabricante de un producto químico con sus peligros, el EPP, el manejo, el almacenamiento y la respuesta a derrames."
+    relacionados: [higiene-ocupacional]
+    leccion: M6-L08

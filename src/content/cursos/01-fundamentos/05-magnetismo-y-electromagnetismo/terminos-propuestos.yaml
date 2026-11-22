@@ -1,0 +1,44 @@
+# Términos que usa M1-L05 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: entrehierro
+    termino: "entrehierro"
+    ingles: "air gap"
+    categoria: fundamentos
+    definicion: "Espacio de aire en el camino del flujo magnético, por ejemplo entre el núcleo fijo y la armadura de un contactor o entre el estator y el rotor de un motor; dificulta mucho el paso del flujo."
+    sinonimos: ["entrehierros"]
+    relacionados: [electroiman, flujo-magnetico, contactor]
+    leccion: M1-L05
+  - slug: armadura-del-electroiman
+    termino: "armadura"
+    ingles: "armature"
+    categoria: control
+    definicion: "Pieza móvil de hierro que el electroimán de un contactor o de un relé atrae al recibir tensión la bobina y que arrastra los contactos; un resorte la separa al quitar la tensión."
+    autoenlace: false
+    nota: "Sin autoenlace: «armadura» también nombra el inducido de una máquina de CC."
+    relacionados: [electroiman, contactor, espira-de-sombra]
+    leccion: M1-L05
+  - slug: motor-universal
+    termino: "motor universal"
+    ingles: "universal motor"
+    categoria: maquinas
+    definicion: "Motor con escobillas cuyo campo e inducido van en serie; como los dos cambian de sentido a la vez, funciona con CA y con CC. Es el motor típico de taladros y esmeriles portátiles."
+    sinonimos: ["motores universales"]
+    relacionados: [motor-monofasico]
+    leccion: M1-L05
+  - slug: supresor-de-bobina
+    termino: "supresor de bobina"
+    ingles: "coil suppressor"
+    categoria: control
+    definicion: "Componente que se conecta a la bobina de un contactor, relé o válvula para limitar el pico de tensión que aparece al abrir su circuito: diodo en CC; módulo RC o varistor en CA."
+    sinonimos: ["supresores de bobina", "módulo supresor"]
+    relacionados: [contactor, ley-de-lenz]
+    leccion: M1-L05
+  - slug: tension-inducida
+    termino: "tensión inducida"
+    ingles: "induced voltage (induced emf)"
+    categoria: fundamentos
+    definicion: "Tensión que aparece en un conductor o una bobina cuando cambia el flujo magnético que lo atraviesa; su valor medio es e = N·ΔΦ/Δt."
+    sinonimos: ["tensiones inducidas", "fuerza electromotriz inducida"]
+    relacionados: [induccion-electromagnetica, ley-de-faraday, ley-de-lenz]
+    leccion: M1-L05

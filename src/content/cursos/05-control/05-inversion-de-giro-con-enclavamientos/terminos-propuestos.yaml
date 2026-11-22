@@ -1,0 +1,25 @@
+# Términos que usa M5-L05 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: apertura-positiva
+    termino: "apertura positiva"
+    ingles: "positive opening"
+    categoria: control
+    definicion: "Propiedad de un contacto NC cuyos contactos se separan a la fuerza por el accionamiento, aunque estén soldados (IEC 60947-5-1)."
+    relacionados: [final-de-carrera, contacto-normalmente-cerrado]
+    leccion: M5-L05
+  - slug: santamaria
+    termino: "santamaría"
+    ingles: "roller shutter"
+    categoria: control
+    definicion: "Nombre usado en Venezuela para la puerta enrollable metálica de locales y depósitos; si es motorizada, lleva arrancador inversor y finales de carrera."
+    sinonimos: ["santamarías", "puerta enrollable"]
+    relacionados: [inversion-de-giro, final-de-carrera]
+    leccion: M5-L05
+  - slug: final-de-sobrerrecorrido
+    termino: "final de sobrerrecorrido"
+    ingles: "overtravel limit switch"
+    categoria: control
+    definicion: "Segundo final de carrera, más allá del de trabajo, que abre la parte común del mando si el primero falla."
+    relacionados: [final-de-carrera]
+    leccion: M5-L05

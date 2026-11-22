@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" role="img" font-family="JetBrains Mono, monospace">
+<title>Primera ley de Kirchhoff en un nodo: entran 15,5 A y salen 8 A, 5 A y 2,5 A</title>
+<g stroke="var(--fg-2)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<line x1="28" y1="150" x2="190" y2="150"/>
+<polyline points="190,150 240,70 420,70"/>
+<line x1="190" y1="150" x2="420" y2="150"/>
+<polyline points="190,150 240,230 420,230"/>
+</g>
+<circle cx="190" cy="150" r="7" fill="var(--accent)"/>
+<g fill="var(--accent)" stroke="none">
+<polygon points="122,150 106,142 106,158"/>
+<polygon points="352,70 336,62 336,78"/>
+<polygon points="352,150 336,142 336,158"/>
+<polygon points="352,230 336,222 336,238"/>
+</g>
+<g font-size="15" fill="var(--fg)">
+<text x="28" y="136">I₁ = 15,5 A</text>
+<text x="296" y="56">I₂ = 8 A</text>
+<text x="296" y="136">I₃ = 5 A</text>
+<text x="296" y="216">I₄ = 2,5 A</text>
+</g>
+<g font-size="13" fill="var(--muted)">
+<text x="28" y="174">entra</text>
+<text x="420" y="94" text-anchor="end">sale</text>
+<text x="420" y="174" text-anchor="end">sale</text>
+<text x="420" y="254" text-anchor="end">sale</text>
+<text x="176" y="186" text-anchor="middle">nodo</text>
+</g>
+<line x1="20" y1="276" x2="440" y2="276" stroke="var(--line-2)" stroke-width="1"/>
+<text x="230" y="304" font-size="15" text-anchor="middle" fill="var(--fg)">15,5 A = 8 A + 5 A + 2,5 A</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" role="img" font-family="JetBrains Mono, monospace">
+<title>Característica tensión-corriente de dos resistencias y de un filamento</title>
+<g stroke="var(--line-2)" stroke-width="1">
+<line x1="147" y1="262" x2="147" y2="42"/>
+<line x1="230" y1="262" x2="230" y2="42"/>
+<line x1="313" y1="262" x2="313" y2="42"/>
+<line x1="396" y1="262" x2="396" y2="42"/>
+<line x1="64" y1="218" x2="396" y2="218"/>
+<line x1="64" y1="174" x2="396" y2="174"/>
+<line x1="64" y1="130" x2="396" y2="130"/>
+<line x1="64" y1="86" x2="396" y2="86"/>
+<line x1="64" y1="42" x2="396" y2="42"/>
+</g>
+<g stroke="var(--fg-2)" stroke-width="2" fill="none">
+<line x1="64" y1="262" x2="406" y2="262"/>
+<line x1="64" y1="262" x2="64" y2="32"/>
+</g>
+<g fill="var(--fg-2)"><path d="M414 262 l-9 -4.5 v9 z"/><path d="M64 24 l-4.5 9 h9 z"/></g>
+<g fill="var(--muted)" font-size="12">
+<text x="64" y="280" text-anchor="middle">0</text>
+<text x="147" y="280" text-anchor="middle">30</text>
+<text x="230" y="280" text-anchor="middle">60</text>
+<text x="313" y="280" text-anchor="middle">90</text>
+<text x="396" y="280" text-anchor="middle">120</text>
+<text x="56" y="222" text-anchor="end">1</text>
+<text x="56" y="178" text-anchor="end">2</text>
+<text x="56" y="134" text-anchor="end">3</text>
+<text x="56" y="90" text-anchor="end">4</text>
+<text x="56" y="46" text-anchor="end">5</text>
+</g>
+<text x="72" y="26" font-size="13" fill="var(--fg)">I (A)</text>
+<text x="414" y="298" font-size="13" fill="var(--fg)" text-anchor="end">Tensión V (V)</text>
+<path d="M64 262 L75.1 228.1 L86.1 212.4 L97.2 200 L108.3 189.4 L119.3 179.9 L130.4 171.2 L141.5 163.2 L152.5 155.7 L163.6 148.5 L174.7 141.8 L185.7 135.3 L196.8 129.1 L207.9 123.1 L218.9 117.3 L230 111.7 L241.1 106.3 L252.1 101 L263.2 95.9 L274.3 90.9 L285.3 86 L296.4 81.2 L307.5 76.5 L318.5 71.9 L329.6 67.4 L340.7 63 L351.7 58.7 L362.8 54.4 L373.9 50.2 L384.9 46.1 L396 42" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="64" y1="262" x2="396" y2="42" stroke="var(--accent)" stroke-width="2.5"/>
+<line x1="64" y1="262" x2="396" y2="152" stroke="var(--fg)" stroke-width="2"/>
+<g fill="var(--accent)">
+<circle cx="147" cy="207" r="4"/>
+<circle cx="230" cy="152" r="4"/>
+<circle cx="313" cy="97" r="4"/>
+<circle cx="396" cy="42" r="4"/>
+</g>
+<g fill="var(--fg)">
+<circle cx="230" cy="207" r="4"/>
+<circle cx="396" cy="152" r="4"/>
+</g>
+<text x="329.6" y="110.2" font-size="13" fill="var(--accent)">R = 24 Ω</text>
+<text x="396" y="193.8" font-size="13" fill="var(--fg)" text-anchor="end">R = 48 Ω</text>
+<text x="102.7" y="90.4" font-size="12" fill="var(--muted)">filamento</text>
+<text x="102.7" y="105.4" font-size="12" fill="var(--muted)">(no óhmico)</text>
+</svg>

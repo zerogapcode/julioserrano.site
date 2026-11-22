@@ -1,0 +1,419 @@
+/*
+ * Simulador interactivo (<sim-panel>): estilo industrial oscuro de la marca (tokens.css).
+ * Los estados del esquema (.is-live, .is-current, .is-actuated, .is-on, .has-fault) los dibuja iec.css.
+ * Nada depende solo del color: la línea de estado y la tabla dicen lo mismo en texto.
+ */
+.sim {
+  display: block;
+  container-type: inline-size;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  font-family: var(--body);
+}
+
+/* ── Cabecera y barra de opciones ─────────────────────────── */
+.sim-cab {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font: 12px/1.4 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sim-cab-tit { color: var(--fg-2); }
+.sim-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 28px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.sim-opciones { border: 0; margin: 0; padding: 0; min-width: 0; }
+.sim-opciones > legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sim-radio, .sim-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  margin-right: 14px;
+  font-size: 15px;
+  color: var(--fg-2);
+  cursor: pointer;
+}
+.sim-check { margin-right: 0; }
+.sim input[type='radio'], .sim input[type='checkbox'] {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+.sim-campo { display: flex; flex-direction: column; gap: 4px; min-width: 0; font: 500 12px/1.4 var(--mono); letter-spacing: .04em; color: var(--muted); }
+.sim-campo > span:first-child { text-transform: uppercase; letter-spacing: .08em; }
+.sim-campo select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 10px;
+  background: var(--input);
+  border: 1px solid var(--field-border);
+  color: var(--fg);
+  font: 15px var(--body);
+  letter-spacing: 0;
+  border-radius: 0;
+}
+.sim-campo select:disabled { opacity: .6; }
+.sim-nota { margin: 0; font: 12.5px/1.45 var(--mono); color: var(--muted-2); letter-spacing: 0; text-transform: none; }
+.sim-nota a { color: var(--fg-2); }
+
+/* ── Cuerpo: esquema de mando, columna lateral y potencia ─── */
+.sim-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'mando' 'lateral' 'potencia';
+  gap: 16px;
+  padding: 16px;
+}
+.sim-mando { grid-area: mando; min-width: 0; }
+.sim-lateral { grid-area: lateral; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.sim-potencia { grid-area: potencia; min-width: 0; }
+/* En pantallas angostas, el estado y los pulsadores quedan justo debajo del esquema. */
+.sim-lateral > .sim-estado { order: -3; }
+.sim-lateral > .sim-controles { order: -2; }
+.sim-lateral > .sim-motor { order: -1; }
+@container (min-width: 880px) {
+  .sim:not(.sim-compacto) .sim-cuerpo {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+    grid-template-areas: 'mando lateral' 'potencia lateral';
+    align-items: start;
+  }
+  .sim-lateral > .sim-motor { order: -4; }
+}
+.sim-lienzo {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 8px;
+  overflow-x: auto;
+  color: var(--fg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-3) transparent;
+}
+.sim-lienzo:focus-visible { outline: var(--focus); outline-offset: 2px; }
+.sim-lienzo > svg.iec {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  height: auto;
+  max-width: calc(var(--esq-ancho, 600px) * 1.15);
+  min-width: calc(var(--esq-ancho, 600px) * .56);
+}
+.sim-potencia .sim-lienzo > svg.iec { max-width: var(--esq-ancho, 320px); min-width: calc(var(--esq-ancho, 320px) * .7); }
+.sim-desc { margin-top: 6px; font-size: 15px; color: var(--muted); }
+.sim-desc > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  cursor: pointer;
+  color: var(--fg-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sim-desc ul { margin: 8px 0 0; padding-left: 1.2em; }
+.sim-desc li { margin: 4px 0; }
+.sim .iec .iec-tp { fill: transparent; stroke: none; }
+
+/* ── Estado (aria-live) ───────────────────────────────────── */
+.sim-estado {
+  margin: 0;
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font: 14px/1.5 var(--mono);
+  color: var(--fg-2);
+  min-height: 4.6em;
+}
+.sim-estado-punto { width: 12px; height: 12px; margin-top: 4px; flex-shrink: 0; background: var(--off); }
+.sim[data-estado='marcha'] .sim-estado { color: var(--fg); border-color: var(--line-3); }
+.sim[data-estado='marcha'] .sim-estado-punto { background: var(--accent); border-radius: 50%; }
+.sim[data-estado='aviso'] .sim-estado { color: var(--fg); border-color: var(--accent); }
+.sim[data-estado='aviso'] .sim-estado-punto { background: var(--accent); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.sim[data-estado='falla'] .sim-estado { color: var(--fg); border-color: var(--fault); }
+.sim[data-estado='falla'] .sim-estado-punto { background: var(--fault); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+/* ── Motor ───────────────────────────────────────────────── */
+.sim-motor {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.sim-vent { width: 80px; height: 80px; flex-shrink: 0; overflow: visible; }
+.sim-vent-caja { fill: none; stroke: var(--line-3); stroke-width: 2; }
+.sim-vent-aspas path { fill: var(--off); transition: fill .25s ease; }
+.sim-vent-eje { fill: var(--fg-2); }
+.sim-vent-flecha { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; display: none; }
+.sim-motor[data-giro='horario'] .sim-vent-h,
+.sim-motor[data-giro='antihorario'] .sim-vent-ah { display: inline; }
+.sim-motor:not([data-giro='parado']) .sim-vent-aspas path { fill: var(--accent); }
+.sim-motor[data-etapa='dos-fases'] .sim-vent-aspas path { fill: var(--fault); }
+.sim-motor-datos { flex: 1 1 auto; min-width: 0; }
+.sim-motor-estado { margin: 0; font: 700 20px/1.1 var(--display); letter-spacing: .03em; text-transform: uppercase; }
+.sim-motor-sub { margin: 4px 0 8px; font: 13px/1.4 var(--mono); color: var(--fg-2); }
+.sim-motor .sim-nota { margin-top: 6px; }
+
+.sim-medida { display: block; position: relative; height: 6px; background: var(--line-2); overflow: hidden; }
+.sim-indicador .sim-medida { flex: 1 0 100%; }
+.sim-medida-barra {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(var(--v, 0));
+}
+[data-nivel='disparado'] .sim-medida-barra { background: var(--fault); }
+
+/* ── Controles ───────────────────────────────────────────── */
+/* Separación entre «Mando» y «Protecciones» (sin ella el rótulo queda pegado a los botones de arriba). */
+.sim-controles:not([hidden]) { display: flex; flex-direction: column; gap: 16px; }
+.sim-compacto .sim-controles:not([hidden]) { gap: 8px; }
+.sim-grupo { min-width: 0; }
+.sim-grupo-tit {
+  display: block;
+  margin-bottom: 8px;
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.sim-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+.sim-btn {
+  flex: 1 1 auto;
+  min-height: 48px;
+  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  color: var(--fg);
+  font: 600 17px/1.1 var(--display);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, transform .08s ease;
+}
+.sim-btn:hover:not([aria-disabled='true']) { background: #1B2027; border-color: var(--line-3); }
+.sim-btn[aria-disabled='true'] { opacity: .5; cursor: not-allowed; }
+.sim-btn-pri { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.sim-btn-pri:hover:not([aria-disabled='true']) { background: var(--accent); border-color: var(--accent); filter: brightness(1.08); }
+.sim-btn-sec { flex: 0 0 auto; min-height: 44px; font-size: 15px; }
+.sim-tag { font: 500 12px/1 var(--mono); letter-spacing: .02em; text-transform: none; color: var(--muted); }
+.sim-led { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; background: var(--off); }
+.sim-btn[data-rol='marcha'] .sim-led { background: var(--accent); }
+.sim-btn[data-rol='paro'] .sim-led { background: var(--stop); }
+.sim-btn[data-rol='emergencia'] .sim-led { background: var(--stop); box-shadow: 0 0 0 3px var(--accent); }
+.sim-pb { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.sim-pb.is-pulsado,
+.sim-pb[aria-pressed='true'] {
+  transform: translateY(2px);
+  background: #1B2027;
+  border-color: var(--fg-2);
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, .45);
+}
+.sim-pos {
+  min-width: 2.8em;
+  padding: 3px 6px;
+  border: 1px solid var(--line-3);
+  font: 500 12px/1 var(--mono);
+  text-align: center;
+  color: var(--fg-2);
+}
+.sim-btn[aria-pressed='true'] { border-color: var(--accent); }
+.sim-btn[aria-pressed='true'] .sim-pos { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.sim-btn-falla svg { color: var(--fault); flex-shrink: 0; }
+.sim-btn-falla[aria-pressed='true'],
+.sim-btn[data-ctl='red'][aria-pressed='true'],
+.sim-fase[aria-pressed='true'] { border-color: var(--fault); background: rgba(255, 138, 101, .1); }
+.sim-btn[data-ctl='red'][aria-pressed='true']::after,
+.sim-btn-falla[aria-pressed='true']::after,
+.sim-fase[aria-pressed='true']::after { content: '•'; color: var(--fault); }
+.sim-fases { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1 1 100%; }
+.sim-fases-tit { font: 12px/1.3 var(--mono); color: var(--muted); }
+.sim-fase { flex: 0 0 auto; min-width: 56px; }
+.sim-indicador {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 10px;
+  font: 13px/1.4 var(--mono);
+  color: var(--fg-2);
+}
+.sim-indicador-tit { color: var(--muted); }
+.sim-indicador[data-nivel='calentando'] [data-valor] { color: var(--accent); }
+.sim-indicador[data-nivel='disparado'] [data-valor] { color: var(--fault); }
+.sim-ajustes { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; }
+.sim-ajustes .sim-check { font-size: 14px; }
+
+/* ── Modo guiado y diagnóstico ───────────────────────────── */
+.sim-modo-panel { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-top: 1px solid var(--line); }
+.sim-panel-cab { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 18px; }
+.sim-panel-cab .sim-grupo-tit { margin: 0 auto 12px 0; }
+.sim-guia-msg { margin: 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--card); font-size: 16px; line-height: 1.5; }
+.sim-pasos { margin: 0; padding: 0; list-style: none; counter-reset: paso; display: grid; gap: 6px; }
+.sim-pasos li {
+  counter-increment: paso;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.sim-paso-marca::before { content: counter(paso); font: 500 13px var(--mono); }
+.sim-pasos li[data-estado='actual'] { border-color: var(--accent); color: var(--fg); }
+.sim-pasos li[data-estado='actual'] .sim-paso-marca::before { content: '▶'; color: var(--accent); }
+.sim-pasos li[data-estado='hecho'] { color: var(--fg-2); }
+.sim-pasos li[data-estado='hecho'] .sim-paso-marca::before { content: '✓'; color: var(--ok); }
+
+.sim-sintoma { margin: 0; padding: 12px 14px; border: 1px solid var(--fault); background: rgba(255, 138, 101, .06); font-size: 16px; line-height: 1.5; }
+.sim-diag-rejilla { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@container (min-width: 760px) {
+  .sim-diag-rejilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.sim-multimetro, .sim-loto, .sim-dx {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  min-width: 0;
+}
+.sim-dx .sim-grupo-tit, .sim-multimetro .sim-grupo-tit, .sim-loto .sim-grupo-tit { margin-bottom: 0; }
+.sim-lcd-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sim-lcd-fila .sim-btn { flex: 0 0 auto; }
+.sim-lcd {
+  flex: 1 1 10ch;
+  padding: 6px 12px;
+  background: #0B0E11;
+  border: 1px solid var(--line-3);
+  font: 500 26px/1.2 var(--mono);
+  color: var(--accent);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sim-lcd-u { font-size: 14px; color: var(--fg-2); }
+.sim-aviso-medida { margin: 0; min-height: 1.4em; font: 13px/1.45 var(--mono); color: var(--fault); }
+.sim-aviso-medida:empty { min-height: 0; }
+.sim-loto-pasos { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; font-size: 15px; line-height: 1.45; }
+.sim-loto-pasos li::marker { font-family: var(--mono); color: var(--accent); }
+.sim-loto-estado { font: 12px var(--mono); color: var(--muted); margin-left: 6px; }
+.sim-loto-pasos li[data-ok='true'] .sim-loto-estado { color: var(--ok); }
+.sim-loto-pasos li[data-ok='true'] .sim-loto-estado::before { content: '✓ '; }
+.sim-resultado { font-size: 16px; line-height: 1.55; }
+.sim-resultado:empty { display: none; }
+.sim-resultado p { margin: 0 0 8px; }
+.sim-resultado { padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--card); }
+
+/* Puntos de prueba: visibles y con clic solo en modo diagnóstico. */
+.sim[data-modo='diagnostico'] .iec .iec-tp { fill: rgba(108, 182, 255, .14); stroke: var(--info); stroke-width: 1.25; cursor: crosshair; }
+.sim[data-modo='diagnostico'] .iec .iec-tp:hover { fill: rgba(108, 182, 255, .45); }
+.sim[data-modo='diagnostico'] .iec .iec-tp.sim-tp-roja { fill: var(--stop); stroke: var(--fg); stroke-width: 2; }
+.sim[data-modo='diagnostico'] .iec .iec-tp.sim-tp-negra { fill: var(--fg); stroke: var(--bg); stroke-width: 2; }
+
+/* ── Tabla de estados y registro ─────────────────────────── */
+.sim-detalles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 0 16px 16px; }
+@container (min-width: 880px) {
+  .sim-detalles { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+.sim-det { border: 1px solid var(--line); background: var(--card); min-width: 0; }
+.sim-det > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  cursor: pointer;
+  font: 500 13px/1.3 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+  list-style: none;
+}
+.sim-det > summary::-webkit-details-marker { display: none; }
+/* Con display:flex el resumen pierde el triángulo nativo: chevron propio que indica abierto/cerrado. */
+.sim-det > summary::after {
+  content: '';
+  flex: none;
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.sim-det[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.sim-det > summary:hover { color: var(--fg); }
+.sim-det > .sim-btn { margin: 0 12px 12px; }
+.sim-tabla-caja { overflow-x: auto; }
+.sim-tabla { width: 100%; border-collapse: collapse; font: 13px/1.4 var(--mono); }
+.sim-tabla th, .sim-tabla td { padding: 6px 12px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.sim-tabla thead th { font-weight: 500; color: var(--muted); }
+.sim-tabla tbody th { font-weight: 500; color: var(--fg); white-space: nowrap; }
+.sim-tabla td { color: var(--fg-2); }
+.sim-log-caja { max-height: 280px; overflow-y: auto; margin: 0 12px 12px; border: 1px solid var(--line); background: var(--bg); }
+.sim-log-caja:focus-visible { outline: var(--focus); outline-offset: 2px; }
+.sim-log { margin: 0; padding: 8px 12px; list-style: none; font: 12.5px/1.55 var(--mono); color: var(--fg-2); overflow-wrap: anywhere; }
+.sim-log:empty::before { content: 'Sin eventos todavía.'; color: var(--muted-2); }
+.sim-log-t { color: var(--muted); }
+.sim-log li[data-tipo='dispara'], .sim-log li[data-tipo='cortocircuito'], .sim-log li[data-tipo='funde'], .sim-log li[data-tipo='oscilacion'] { color: var(--fault); }
+.sim-nojs { margin: 0; padding: 12px 16px; border-top: 1px solid var(--line); color: var(--muted); }
+
+/* ── Compacto (portada, lecciones) ───────────────────────── */
+.sim-compacto .sim-cuerpo { padding: 12px; gap: 12px; }
+.sim-compacto .sim-lateral { gap: 12px; }
+.sim-compacto .sim-estado { min-height: 0; }
+.sim-compacto .sim-grupo-tit { display: none; }
+.sim-compacto .sim-controles + .sim-grupo { margin-top: -4px; }
+
+@media (max-width: 600px) {
+  .sim-cuerpo, .sim-modo-panel { padding: 12px; }
+  .sim-cab, .sim-barra { padding: 10px 12px; }
+  .sim-detalles { padding: 0 12px 12px; }
+  .sim-lienzo { padding: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim *, .sim *::before, .sim *::after { transition: none !important; animation: none !important; }
+}
+@media (forced-colors: active) {
+  .sim-btn[aria-pressed='true'], .sim-pb.is-pulsado { outline: 3px solid Highlight; }
+  .sim-medida-barra { background: Highlight; }
+}
+@media print {
+  .sim-lateral, .sim-barra, .sim-modo-panel, .sim-detalles { display: none; }
+  .sim { border-color: currentColor; background: none; }
+}

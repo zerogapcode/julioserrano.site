@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 372" role="img" font-family="JetBrains Mono, monospace">
+<title>Potencia de un arrancador inversor: -K2 intercambia L1 y L3; si cierran los dos hay cortocircuito</title>
+<text x="50" y="44" font-size="12" text-anchor="end" fill="var(--fg)">L1</text>
+<line x1="58" y1="40" x2="420" y2="40" stroke="var(--fg)" stroke-width="2"/>
+<text x="50" y="64" font-size="12" text-anchor="end" fill="var(--fg)">L2</text>
+<line x1="58" y1="60" x2="420" y2="60" stroke="var(--fg)" stroke-width="2"/>
+<text x="50" y="84" font-size="12" text-anchor="end" fill="var(--fg)">L3</text>
+<line x1="58" y1="80" x2="420" y2="80" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="120" cy="40" r="3" fill="var(--fg)"/>
+<line x1="120" y1="40" x2="120" y2="120" stroke="var(--fg)" stroke-width="2"/>
+<path d="M115 120 A5 5 0 0 0 125 120" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="120" y1="150" x2="108" y2="125" stroke="var(--fg)" stroke-width="2"/>
+<line x1="120" y1="150" x2="120" y2="210" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="120" cy="210" r="3" fill="var(--fg)"/>
+<circle cx="160" cy="60" r="3" fill="var(--fg)"/>
+<line x1="160" y1="60" x2="160" y2="120" stroke="var(--fg)" stroke-width="2"/>
+<path d="M155 120 A5 5 0 0 0 165 120" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="160" y1="150" x2="148" y2="125" stroke="var(--fg)" stroke-width="2"/>
+<line x1="160" y1="150" x2="160" y2="230" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="160" cy="230" r="3" fill="var(--fg)"/>
+<circle cx="200" cy="80" r="3" fill="var(--fg)"/>
+<line x1="200" y1="80" x2="200" y2="120" stroke="var(--fg)" stroke-width="2"/>
+<path d="M195 120 A5 5 0 0 0 205 120" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="200" y1="150" x2="188" y2="125" stroke="var(--fg)" stroke-width="2"/>
+<line x1="200" y1="150" x2="200" y2="250" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="200" cy="250" r="3" fill="var(--fg)"/>
+<circle cx="280" cy="40" r="3" fill="var(--fg)"/>
+<line x1="280" y1="40" x2="280" y2="120" stroke="var(--fg)" stroke-width="2"/>
+<path d="M275 120 A5 5 0 0 0 285 120" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="280" y1="150" x2="268" y2="125" stroke="var(--fg)" stroke-width="2"/>
+<line x1="280" y1="150" x2="280" y2="250" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="280" cy="250" r="3" fill="var(--fg)"/>
+<circle cx="320" cy="60" r="3" fill="var(--fg)"/>
+<line x1="320" y1="60" x2="320" y2="120" stroke="var(--fg)" stroke-width="2"/>
+<path d="M315 120 A5 5 0 0 0 325 120" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="320" y1="150" x2="308" y2="125" stroke="var(--fg)" stroke-width="2"/>
+<line x1="320" y1="150" x2="320" y2="230" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="320" cy="230" r="3" fill="var(--fg)"/>
+<circle cx="360" cy="80" r="3" fill="var(--fg)"/>
+<line x1="360" y1="80" x2="360" y2="120" stroke="var(--fg)" stroke-width="2"/>
+<path d="M355 120 A5 5 0 0 0 365 120" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="360" y1="150" x2="348" y2="125" stroke="var(--fg)" stroke-width="2"/>
+<line x1="360" y1="150" x2="360" y2="210" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="360" cy="210" r="3" fill="var(--fg)"/>
+<line x1="102" y1="137" x2="196" y2="137" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="262" y1="137" x2="356" y2="137" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="96" y="134" font-size="13" text-anchor="end" fill="var(--fg)" font-weight="600">-K1</text>
+<text x="96" y="150" font-size="12" text-anchor="end" fill="var(--fg-2)">Adelante</text>
+<text x="372" y="134" font-size="13" text-anchor="start" fill="var(--fg)" font-weight="600">-K2</text>
+<text x="372" y="150" font-size="12" text-anchor="start" fill="var(--fg-2)">Atrás</text>
+<line x1="120" y1="210" x2="360" y2="210" stroke="var(--fg)" stroke-width="2"/>
+<text x="112" y="214" font-size="12" text-anchor="end" fill="var(--fg-2)">U1</text>
+<line x1="120" y1="230" x2="360" y2="230" stroke="var(--fg)" stroke-width="2"/>
+<text x="112" y="234" font-size="12" text-anchor="end" fill="var(--fg-2)">V1</text>
+<line x1="120" y1="250" x2="360" y2="250" stroke="var(--fg)" stroke-width="2"/>
+<text x="112" y="254" font-size="12" text-anchor="end" fill="var(--fg-2)">W1</text>
+<circle cx="220" cy="210" r="3" fill="var(--fg)"/>
+<circle cx="240" cy="230" r="3" fill="var(--fg)"/>
+<circle cx="260" cy="250" r="3" fill="var(--fg)"/>
+<path d="M220 210 L220 270 L228 290" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="240" y1="230" x2="240" y2="288" stroke="var(--fg)" stroke-width="2"/>
+<path d="M260 250 L260 270 L252 290" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="240" cy="314" r="26" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="240" y="312" font-size="15" text-anchor="middle" fill="var(--fg)" font-weight="600">M</text>
+<text x="240" y="328" font-size="12" text-anchor="middle" fill="var(--fg)">3~</text>
+<text x="276" y="318" font-size="13" text-anchor="start" fill="var(--fg)" font-weight="600">-M1</text>
+<path d="M126 40 L126 204 L354 204 L354 80" fill="none" stroke="var(--fault)" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="372" y="206" font-size="12" text-anchor="start" fill="var(--fault)" font-weight="600">cortocircuito</text>
+<text x="372" y="222" font-size="12" text-anchor="start" fill="var(--fault)" font-weight="600">L1–L3</text>
+<text x="240" y="364" font-size="12" text-anchor="middle" fill="var(--muted)">discontinuo: -K1 y -K2 cerrados a la vez</text>
+</svg>

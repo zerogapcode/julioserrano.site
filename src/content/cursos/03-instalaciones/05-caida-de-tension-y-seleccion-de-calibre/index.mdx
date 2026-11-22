@@ -1,0 +1,233 @@
+---
+codigo: M3-L05
+titulo: "Caída de tensión y selección del calibre"
+descripcion: "Calcula la caída de tensión de circuitos monofásicos y trifásicos con las Tablas 8 y 9 del CEN y sube el calibre cuando pasa de lo recomendado."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 11
+objetivos:
+  - "Calcular la caída de tensión de un circuito monofásico y de uno trifásico con la longitud en un solo sentido."
+  - "Obtener la impedancia eficaz de un conductor con la Tabla 9 del CEN y el factor de potencia de la carga."
+  - "Comparar la caída en porcentaje con las recomendaciones de 3 % y 5 % del CEN."
+  - "Seleccionar el calibre más pequeño que cumple a la vez la ampacidad y la caída de tensión."
+  - "Estimar el par que pierde un motor cuando le llega menos tensión."
+terminosClave:
+  - { slug: caida-de-tension, definicion: "Tensión que se pierde en los conductores entre el tablero y la carga; se expresa en voltios o en porcentaje de la tensión nominal." }
+  - { slug: longitud-en-un-solo-sentido, definicion: "Distancia del tablero a la carga siguiendo la canalización; el regreso de la corriente ya lo incluye el factor 2 o √3." }
+  - { slug: impedancia, definicion: "Oposición total de un conductor o una carga a la corriente alterna; combina resistencia y reactancia y se mide en ohmios." }
+  - { slug: calibre, definicion: "Tamaño normalizado de un conductor (AWG o kcmil); a mayor sección, menor resistencia y menor caída." }
+  - { slug: par-motor, definicion: "Esfuerzo de giro que desarrolla un motor; en el motor de inducción varía con el cuadrado de la tensión." }
+prerrequisitos: [M1-L02, M1-L08, M3-L04]
+repasoDe: [M1-L02, M3-L04]
+herramientas:
+  - { tipo: calculadora, id: caida-de-tension-y-calibre }
+practicas: []
+fichas: [F08]
+normas: ["CEN, Capítulo 9, Tablas 8 y 9", "CEN, Sección 210.19(A)", "CEN, Sección 215.2", "CEN, Tabla 310.16", "CEN, Sección 250.122(B)"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En un fundo de Apure, la bomba del pozo está a 250 m del tablero. El electricista eligió el conductor por ampacidad y no se equivocó: aguanta la corriente sin calentarse. Pero la bomba arranca con esfuerzo, las lámparas del galpón parpadean en cada arranque y el relé térmico dispara en las tardes de calor. El problema no es la corriente: es la tensión que se pierde por el camino.
+
+## Antes de empezar
+
+<Comprueba pregunta="Si un conductor de cobre mide el doble de largo, ¿qué le pasa a su resistencia? ¿Y si tiene el doble de sección?">Con el doble de longitud, la resistencia se duplica; con el doble de sección, baja a la mitad: $R = \rho \cdot L / S$ (M1-L02).</Comprueba>
+
+<Comprueba pregunta="La Tabla 310.16 dice cuántos amperios admite un calibre. ¿Te dice también cuánta tensión pierde en 100 m?">No. La ampacidad es la corriente que el conductor lleva sin pasar de la temperatura de su aislamiento (M3-L04). No depende de la longitud; la caída de tensión, sí.</Comprueba>
+
+## El conductor también es una resistencia
+
+Un conductor no es perfecto: tiene una resistencia pequeña, proporcional a su longitud e inversa a su sección. Cuando circula corriente, en esa resistencia aparece una tensión $I \cdot R$ que ya no llega a la carga. La diferencia entre la tensión del tablero y la tensión en la carga es la caída de tensión.
+
+En un circuito monofásico, la corriente va por la fase y vuelve por el neutro, o por la otra fase en 240 V. Los dos conductores tienen la misma longitud y llevan la misma corriente, así que los dos restan tensión. En la figura, cada conductor pierde 3 V y a la carga llegan 114 V de los 120 V del tablero.
+
+La caída no aparece de golpe en la carga: se reparte a lo largo del recorrido. Si mides entre fase y neutro a mitad de camino, encuentras la mitad de la caída. Con la carga al final, la tensión baja en línea recta con la distancia.
+
+<Figura src="./img/m3-l05-f01.svg" alt="Circuito de 120 V con la carga a 30 m: entre fase y neutro se leen 120 V en el tablero, 118 V a 10 m, 116 V a 20 m y 114 V en la carga. El gráfico muestra que la tensión baja en línea recta con la distancia y cruza el 3 % de caída a 18 m. Cada conductor pierde 3 V." pie="La caída se reparte a lo largo del circuito: cada metro de fase y de neutro resta un poco de tensión." />
+
+Para comparar circuitos de distinta tensión, la caída se expresa en porcentaje de la tensión nominal:
+
+<Formula nombre="Caída de tensión en porcentaje" variables={[{s:'\\Delta V\\%', d:'caída en porcentaje', u:'%'}, {s:'\\Delta V', d:'caída de tensión', u:'V'}, {s:'V', d:'tensión nominal del circuito; en trifásico, la tensión entre fases', u:'V'}]}>
+
+$$
+\Delta V\% = \frac{\Delta V}{V} \cdot 100
+$$
+
+</Formula>
+
+Los mismos 6 V son el 5 % de 120 V, pero apenas el 1,25 % de 480 V. Además, esa caída no es gratis: la potencia $I \cdot \Delta V$ se convierte en calor en los conductores y la pagas en la factura.
+
+<Comprueba pregunta="En el circuito de la figura, ¿qué tensión medirías entre fase y neutro a 15 m del tablero?">117 V. A mitad del recorrido se ha perdido la mitad de la caída total: 3 V de los 6 V.</Comprueba>
+
+## La fórmula: monofásico, trifásico y longitud en un solo sentido
+
+Para calcular la caída no necesitas medir: basta con la corriente, la longitud y los datos del conductor. La longitud es la longitud en un solo sentido: la distancia del tablero a la carga siguiendo la canalización, con sus subidas y bajadas. El regreso de la corriente ya está en el factor $k$.
+
+<Formula nombre="Caída de tensión" variables={[{s:'\\Delta V', d:'caída de tensión', u:'V'}, {s:'k', d:'2 en monofásico; √3 en trifásico con carga equilibrada'}, {s:'I', d:'corriente de la carga', u:'A'}, {s:'L', d:'longitud en un solo sentido', u:'km'}, {s:'Z', d:'resistencia R (Tabla 8) o impedancia eficaz (Tabla 9) de un conductor', u:'Ω/km'}]}>
+
+$$
+\Delta V = k \cdot I \cdot L \cdot Z
+$$
+
+</Formula>
+
+En monofásico, $k = 2$, porque la corriente recorre la ida y la vuelta. En trifásico con carga equilibrada no hay vuelta por el neutro: la caída entre fases es $\sqrt{3}$ veces la caída de un conductor (M1-L09). Un sistema 120/240 V trifilar con la carga equilibrada entre L1 y L2 se calcula como monofásico de 240 V.
+
+<Figura src="./img/m3-l05-f02.svg" alt="Arriba, circuito monofásico: la corriente va por la fase y vuelve por el neutro a lo largo de la misma longitud L, por eso ΔV = 2 · I · L · Z. Abajo, circuito trifásico equilibrado: L1, L2 y L3 llevan la misma corriente I a lo largo de L, y la caída entre fases es ΔV = √3 · I · L · Z." pie="L se mide en un solo sentido; el factor 2 o √3 se encarga del resto." />
+
+<Revision id="m3-l05-r01" tipo="normativa" severidad="media" ref="CEN, Capítulo 9, Tablas 8 y 9" confianza="media" estado="pendiente" motivo="Condiciones de las Tablas 8 y 9 y fórmula de la Nota 2 de la Tabla 9 tomadas del NEC 2008 y del CEN 2004; confirmar contra el texto del CEN 2009.">
+El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) da los datos del conductor en el Capítulo 9. La Tabla 8 trae la resistencia en corriente continua a 75 °C. La Tabla 9 trae la resistencia en corriente alterna y la reactancia inductiva $X_L$ de tres conductores sencillos en tubo, a 60 Hz y 75 °C, en ohmios por kilómetro. Con ellas se calcula la impedancia eficaz:
+</Revision>
+
+<Formula nombre="Impedancia eficaz (Tabla 9, Nota 2)" variables={[{s:'Z_{ef}', d:'impedancia eficaz de un conductor', u:'Ω/km'}, {s:'R', d:'resistencia en c.a. (Tabla 9)', u:'Ω/km'}, {s:'X_L', d:'reactancia inductiva (Tabla 9)', u:'Ω/km'}, {s:'\\varphi', d:'ángulo del factor de potencia de la carga', u:'°'}]}>
+
+$$
+Z_{ef} = R \cdot \cos\varphi + X_L \cdot \operatorname{sen}\varphi
+$$
+
+</Formula>
+
+En calibres pequeños manda $R$ y la reactancia casi no cuenta: el método simplificado, con la $R$ de la Tabla 8, da casi lo mismo. En calibres grandes, no. <Revision id="m3-l05-r02" tipo="tabla" severidad="alta" ref="CEN, Capítulo 9, Tabla 9" confianza="media" estado="pendiente" motivo="Valores de cen-cap9-tabla-9 (NEC 2008 cotejado con el CEN 2004), sin verificar contra el CEN 2009.">En el 4/0 AWG en tubo de PVC, $R$ = <ValorTabla tabla="cen-cap9-tabla-9" fila="4/0" columna="r_cu_pvc" /> Ω/km y $X_L$ = <ValorTabla tabla="cen-cap9-tabla-9" fila="4/0" columna="xl_pvc_al" /> Ω/km: la reactancia ya es dos tercios de la resistencia.</Revision> Ignorarla subestima la caída. En tubo de acero, $X_L$ es mayor.
+
+<Comprueba pregunta="Un tomacorriente está a 18 m del tablero en línea recta, pero la tubería sube 3 m, recorre 22 m por el techo y baja 2 m. ¿Qué longitud usas en la fórmula?">27 m: la del recorrido real, en un solo sentido. El factor 2 ya cuenta el regreso por el neutro.</Comprueba>
+
+## Cuánta caída se acepta: el 3 % y el 5 %
+
+<Revision id="m3-l05-r03" tipo="normativa" severidad="media" ref="CEN, Sección 210.19(A), Nota 4; Sección 215.2, Nota 2" confianza="media" estado="pendiente" motivo="Contenido de las Notas informativas tomado del NEC 2005/2008; confirmar texto y numeración en FONDONORMA 200:2009.">
+El CEN trata la caída en dos Notas informativas. La Nota 4 de la Sección 210.19(A) dice que una caída de hasta 3 % en el circuito ramal, sin pasar de 5 % sumando el alimentador, da una eficiencia razonable. La Nota 2 de la Sección 215.2 recomienda lo mismo para el alimentador: 3 % en él y 5 % en total.
+</Revision>
+
+Son recomendaciones, no exigencias: un circuito con 4 % de caída no incumple el CEN por eso (M3-L01). Un proyecto o un contrato sí pueden volverlas obligatorias. <Revision id="m3-l05-r04" tipo="normativa" severidad="media" ref="CEN, Sección 695.7" confianza="media" estado="pendiente" motivo="Requisito obligatorio de caída para bombas contra incendio tomado del NEC 2005/2008; confirmar si el CEN 2009 lo recoge con la misma numeración y porcentajes.">Y hay casos en que el propio CEN fija un límite obligatorio, como el de la tensión en el controlador de una bomba contra incendio <Norma ref="CEN, Sección 695.7" />.</Revision>
+
+¿Por qué importa tanto? Las lámparas dan menos luz, los equipos electrónicos se reinician y, sobre todo, los motores sufren. El par motor de un motor de inducción varía con el cuadrado de la tensión. Con el 90 % de la tensión, el par baja al 81 %: $0{,}9^2 = 0{,}81$.
+
+Un motor con poco par arranca más lento y, con la misma carga mecánica, toma más corriente para dar la misma potencia. Se calienta más y el relé térmico dispara. En el arranque la caída es mucho mayor, porque la corriente de arranque es varias veces la nominal (M4-L03). <Revision id="m3-l05-r05" tipo="normativa" severidad="media" ref="NEMA MG 1, 12.44" confianza="media" estado="pendiente" motivo="Tolerancia de ±10 % de la tensión de placa según NEMA MG 1 (referencia internacional); confirmar apartado y edición.">La norma NEMA MG 1, referencia internacional usada en la industria venezolana, establece que el motor debe funcionar con su tensión de placa ±10 %, aunque no necesariamente con su par, su corriente y su rendimiento nominales.</Revision>
+
+<Figura src="./img/m3-l05-f03.svg" alt="Un tablero de 480 V alimenta una bomba trifásica a 250 m. En bornes del motor llegan 466 V en marcha, el 97 %, y 432 V al arrancar, el 90 %. El gráfico del par frente a la tensión muestra que el par baja con el cuadrado de la tensión: 94 % del par con 97 % de tensión y 81 % con 90 %." pie="Motor al final de una línea larga: la caída del arranque le quita casi una quinta parte del par." />
+
+<Comprueba pregunta="La tensión en bornes de un motor baja al 95 % de la nominal. ¿Qué par puede dar, comparado con el que da a tensión nominal?">Más o menos el 90 %: $0{,}95^2 = 0{,}9025$. Un 5 % de tensión le quita casi un 10 % de par.</Comprueba>
+
+## Elegir el calibre: ampacidad primero, caída después
+
+El conductor tiene que cumplir dos condiciones distintas: llevar la corriente sin calentarse (ampacidad) y entregar la tensión sin perder demasiada (caída). En recorridos cortos manda la ampacidad; en recorridos largos casi siempre manda la caída. El orden de trabajo es este:
+
+<Pasos>
+
+1. Calcula la corriente de la carga y la de diseño: con carga continua o motor, la ampacidad se compara con el 125 % (M3-L04).
+2. Elige el calibre mínimo por ampacidad: Tabla 310.16, columna de los terminales y factores de corrección.
+3. Calcula la caída con ese calibre y la corriente real de la carga, no con el 125 %.
+4. Si pasa de la meta, sube de calibre. Más rápido: calcula la $Z$ máxima y busca el primer calibre que no la supere.
+5. Si subiste el calibre, revisa el conductor de puesta a tierra de equipos y que los terminales acepten el conductor más grueso.
+
+</Pasos>
+
+<Formula nombre="Impedancia máxima admisible" variables={[{s:'Z_{máx}', d:'impedancia máxima del conductor', u:'Ω/km'}, {s:'\\Delta V_{máx}', d:'caída máxima que te propones, en voltios', u:'V'}, {s:'k', d:'2 o √3'}, {s:'I', d:'corriente de la carga', u:'A'}, {s:'L', d:'longitud en un solo sentido', u:'km'}]}>
+
+$$
+Z_{máx} = \frac{\Delta V_{máx}}{k \cdot I \cdot L}
+$$
+
+</Formula>
+
+El interruptor no cambia: lo sigue fijando la carga y el conductor que pide la ampacidad. <Revision id="m3-l05-r06" tipo="normativa" severidad="media" ref="CEN, Sección 250.122(B)" confianza="media" estado="pendiente" motivo="Regla de aumento proporcional tomada del NEC 2005/2008; confirmar texto y numeración en el CEN 2009.">Pero si aumentas los conductores de fase, el conductor de puesta a tierra de equipos se aumenta en la misma proporción de área <Norma ref="CEN, Sección 250.122(B)" />.</Revision> Lo verás en M3-L09.
+
+<Figura src="./img/m3-l05-f04.svg" alt="Caída de tensión en porcentaje frente a la longitud en un solo sentido para un circuito de 240 V y 20 A con cobre de 12, 10, 8 y 6 AWG. Cada recta sube en proporción a la longitud; a mayor calibre, menor pendiente. Llegan al 3 % a 27 m el 12 AWG, a 46 m el 10 AWG, a 70 m el 8 AWG y a 112 m el 6 AWG." pie="Caída frente a longitud: a 240 V y 20 A, cada calibre tiene su distancia máxima para el 3 %." />
+
+<Revision id="m3-l05-r07" tipo="tabla" severidad="alta" ref="CEN, Capítulo 9, Tabla 9" confianza="media" estado="pendiente" motivo="Las rectas usan la R en c.a. de cen-cap9-tabla-9 en tubo de PVC con FP 1; si cambian los valores, recalcula las distancias de la figura.">
+Las rectas usan la resistencia de la Tabla 9 en tubo de PVC con factor de potencia 1.
+</Revision>
+
+Otra forma de bajar la caída es subir la tensión: a 480 V, la misma potencia lleva la mitad de corriente que a 240 V, y la caída en porcentaje queda en la cuarta parte.
+
+<Comprueba pregunta="Un circuito de 240 V y 20 A va a 60 m. Según la figura, ¿cuál es el calibre de cobre más pequeño que queda por debajo de 3 %?">El 8 AWG, que llega al 3 % a unos 70 m. El 10 AWG ya lo pasa a 46 m.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Alimentador de 240 V al subtablero de un galpón a 60 m" verificar={[{expr:'3.9*0.9+0.164*sqrt(1-0.9^2)', esperado:3.582}, {expr:'2*28*0.06*(3.9*0.9+0.164*sqrt(1-0.9^2))', esperado:12.03}, {expr:'2*28*0.06*(3.9*0.9+0.164*sqrt(1-0.9^2))/240*100', esperado:5.0}, {expr:'0.03*240', esperado:7.2}, {expr:'7.2/(2*28*0.06)', esperado:2.143}, {expr:'2.56*0.9+0.171*sqrt(1-0.9^2)', esperado:2.379}, {expr:'1.61*0.9+0.167*sqrt(1-0.9^2)', esperado:1.522}, {expr:'2*28*0.06*1.522', esperado:5.11}, {expr:'5.114/240*100', esperado:2.13}, {expr:'240-5.11', esperado:234.9}, {expr:'7.2/(2*28*1.522/1000)', esperado:84.5}]}>
+  <Datos>Fundo en Barinas · alimentador de 120/240 V con la carga equilibrada entre L1 y L2 · 60 m en un solo sentido · carga de 28 A, no continua, FP 0,9 · cobre THHN en tubo de PVC · terminales de 75 °C · meta: no más de 3 % en el alimentador.</Datos>
+  <Paso n="1" titulo="Elige por ampacidad"><Revision id="m3-l05-r08" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.16; Sección 240.4(D)" confianza="media" estado="pendiente" motivo="Valores de cen-310-16 y cen-240-4-d (transcritos del NEC 2008), sin verificar contra el CEN 2009. Si cambian, revisa el calibre por ampacidad.">En la columna de 75 °C, el 10 AWG admite <ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu75" /> A, y la Sección 240.4(D) limita su protección a <ValorTabla tabla="cen-240-4-d" fila="10 AWG · cobre" columna="maximo_a" /> A. Con un interruptor de 30 A, cubre los 28 A.</Revision> <Porque>Es el calibre más pequeño que lleva la corriente; el 12 AWG queda corto.</Porque></Paso>
+  <Paso n="2" titulo="Calcula la caída con el 10 AWG">
+
+    <Revision id="m3-l05-r09" tipo="tabla" severidad="alta" ref="CEN, Capítulo 9, Tabla 9" confianza="media" estado="pendiente" motivo="R y XL de cen-cap9-tabla-9 (NEC 2008 cotejado con el CEN 2004). Si cambian, recalcula Z_ef, ΔV y los porcentajes de este ejemplo y sus expresiones de verificar.">En tubo de PVC, el 10 AWG tiene $R$ = <ValorTabla tabla="cen-cap9-tabla-9" fila="10" columna="r_cu_pvc" /> Ω/km y $X_L$ = <ValorTabla tabla="cen-cap9-tabla-9" fila="10" columna="xl_pvc_al" /> Ω/km.</Revision> Con $\operatorname{sen}\varphi = \sqrt{1 - 0{,}9^2} = 0{,}4359$:
+
+    $Z_{ef} = 3{,}9 \cdot 0{,}9 + 0{,}164 \cdot 0{,}4359 = 3{,}582\ \Omega/\text{km}$
+
+    $\Delta V = 2 \cdot 28\ \text{A} \cdot 0{,}06\ \text{km} \cdot 3{,}582\ \Omega/\text{km} = 12{,}03\ \text{V}$, el 5,0 % de 240 V.
+
+    <Porque>Es monofásico ($k = 2$) y la longitud va en kilómetros porque la tabla da ohmios por kilómetro.</Porque>
+
+  </Paso>
+  <Paso n="3" titulo="Calcula la impedancia máxima">$\Delta V_{máx} = 0{,}03 \cdot 240\ \text{V} = 7{,}2\ \text{V}$ y $Z_{máx} = \dfrac{7{,}2\ \text{V}}{2 \cdot 28\ \text{A} \cdot 0{,}06\ \text{km}} = 2{,}143\ \Omega/\text{km}$ <Porque>Así no pruebas calibre por calibre a ciegas: buscas el primero que no pase de 2,143 Ω/km.</Porque></Paso>
+  <Paso n="4" titulo="Busca el calibre"><Revision id="m3-l05-r10" tipo="tabla" severidad="alta" ref="CEN, Capítulo 9, Tabla 9" confianza="media" estado="pendiente" motivo="Mismo origen que m3-l05-r09, filas del 8 y del 6 AWG.">El 8 AWG ($R$ = <ValorTabla tabla="cen-cap9-tabla-9" fila="8" columna="r_cu_pvc" />, $X_L$ = <ValorTabla tabla="cen-cap9-tabla-9" fila="8" columna="xl_pvc_al" />) da $Z_{ef} = 2{,}379\ \Omega/\text{km}$: no basta. El 6 AWG ($R$ = <ValorTabla tabla="cen-cap9-tabla-9" fila="6" columna="r_cu_pvc" />, $X_L$ = <ValorTabla tabla="cen-cap9-tabla-9" fila="6" columna="xl_pvc_al" />) da $Z_{ef} = 1{,}522\ \Omega/\text{km}$: cumple.</Revision> Su caída: $\Delta V = 2 \cdot 28 \cdot 0{,}06 \cdot 1{,}522 = 5{,}11\ \text{V}$, el 2,1 %. <Porque>Se sube dos calibres: aquí manda la caída, no la ampacidad.</Porque></Paso>
+  <Resultado>Alimentador de cobre 6 AWG: 5,11 V de caída (2,1 %). El interruptor sigue en 30 A.</Resultado>
+  <Comprobacion>Al subtablero llegan $240 - 5{,}11 = 234{,}9\ \text{V}$. Con el 6 AWG, el 3 % se alcanzaría a $7{,}2 / (2 \cdot 28 \cdot 0{,}001522) = 84{,}5\ \text{m}$, más que los 60 m del recorrido ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Bomba de riego trifásica a 150 m">
+  <Paso n="1" visible><Revision id="m3-l05-r11" tipo="tabla" severidad="alta" ref="CEN, Tabla 430.250; Capítulo 9, Tabla 9" confianza="media" estado="pendiente" motivo="Corriente de cen-430-250 y R y XL de cen-cap9-tabla-9, sin verificar contra el CEN 2009. Las respuestas de los pasos ocultos (20,2 V; 4,2 %; 6 AWG, 2,7 %) dependen de estos valores.">Motor de 25 HP (18,5 kW) a 460 V en una red de 480 V. Corriente de la Tabla 430.250: <ValorTabla tabla="cen-430-250" fila="25" columna="v460" /> A. Por ampacidad elegiste cobre 8 AWG, en tubo de acero, a 150 m. Con FP 0,85, la Tabla 9 ($R$ = <ValorTabla tabla="cen-cap9-tabla-9" fila="8" columna="r_cu_acero" />, $X_L$ = <ValorTabla tabla="cen-cap9-tabla-9" fila="8" columna="xl_acero" />) da $Z_{ef} = 2{,}288\ \Omega/\text{km}$.</Revision></Paso>
+  <Paso n="2" oculto respuesta="20.2" unidad="V" tolerancia="0.3">Calcula la caída en marcha: $\Delta V = \sqrt{3} \cdot I \cdot L \cdot Z_{ef}$, con $L$ en km.</Paso>
+  <Paso n="3" oculto respuesta="4.2" unidad="%" tolerancia="0.1">Exprésala en porcentaje de 480 V.</Paso>
+  <Paso n="4" oculto pregunta="¿Cumple el 3 % recomendado? Si no, ¿qué calibre propones y cuánta caída queda?">No cumple. $Z_{máx} = 14{,}4 / (\sqrt{3} \cdot 34 \cdot 0{,}15) = 1{,}630\ \Omega/\text{km}$. El 6 AWG en tubo de acero da $Z_{ef} = 1{,}479\ \Omega/\text{km}$: caída de 13,1 V, el 2,7 %. Con el 8 AWG, el motor tendría en marcha un par de $(1 - 0{,}042)^2 \approx 0{,}92$: un 8 % menos.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m3-l05-r12" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Descripción general de instalaciones rurales y del servicio en zonas alejadas; confirmar con la experiencia del dueño.">
+En los llanos y en zonas rurales es común que la bomba del pozo, el galpón o la vivienda del encargado queden a cientos de metros del medidor. Además, al final de las líneas largas de distribución la tensión del servicio ya suele llegar por debajo de la nominal, sobre todo en las horas de mayor consumo.
+</Revision>
+
+Eso deja menos margen para la caída de tus conductores: si el servicio ya llega con un 4 % menos, el 3 % de tu circuito deja al equipo con un 7 % menos que la tensión nominal, y en el arranque con bastante menos. Mide la tensión sin carga y con carga antes de diseñar.
+
+En recorridos de cientos de metros, compara opciones antes de comprar cobre: un subtablero cerca de las cargas, un circuito a 240 V en lugar de 120 V o, en instalaciones trifásicas, distribuir a 480 V. Muchas veces sale más barato que subir varios calibres.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Caída excesiva, calor y mediciones con carga">
+- <Revision id="m3-l05-r13" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Prácticas generales de diagnóstico y medición; el procedimiento completo de trabajo seguro se trata en el módulo 6.">Una caída grande en un tramo corto casi siempre es una conexión floja o un empalme mal hecho. Ahí la caída se concentra en un punto y se convierte en calor: es una causa común de incendios. Se corrige con el circuito desenergizado y bloqueado, nunca apretando bornes con tensión.</Revision>
+- <Revision id="m3-l05-r14" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Prácticas generales de medición en tensión y de protección de motores; el procedimiento completo se trata en el módulo 6.">Medir la caída con la carga funcionando es una medición en tensión: la hace solo personal calificado, con EPP y procedimiento (M2-L01). Para practicar, usa la calculadora.</Revision>
+- <Revision id="m3-l05-r15" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Buena práctica de protección de motores; confirmar con la experiencia del dueño.">Si un motor dispara por sobrecarga y le llega poca tensión, no subas el ajuste del relé térmico: corrige la caída.</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Usar la longitud de ida y vuelta y además el factor 2** → la longitud va en un solo sentido; el 2 ya cuenta el regreso. Si duplicas las dos cosas, la caída te sale el doble.
+- **Usar el factor 2 en un circuito trifásico** → con carga equilibrada el factor es √3 y la tensión de referencia es la de línea. Con 2 sobreestimas la caída en un 15 %.
+- **Elegir el calibre solo por ampacidad en recorridos largos** → la ampacidad no depende de la longitud. Después de elegir el calibre, calcula siempre la caída.
+- **Decir que el CEN «exige» 3 % de caída** → es una Nota informativa que recomienda; solo obliga si lo pide el proyecto o una sección concreta del CEN.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="caida-de-tension-y-calibre">Calcula la bomba de «Ahora tú»: trifásico, 480 V, corriente 34 A, FP 0,85, 150 m, cobre en tubo de acero, columna de 75 °C, caída máxima 3 %, método de la Tabla 9 y marcada la casilla de carga continua o motor. Resultado esperado: por ampacidad basta el 8 AWG (4,2 %), pero el calibre recomendado es el 6 AWG, con 2,7 % de caída.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- La caída de tensión es la tensión que se pierde en los conductores: crece con la corriente y con la longitud, y baja con un calibre mayor.
+- $\Delta V = k \cdot I \cdot L \cdot Z$, con $k = 2$ en monofásico y $\sqrt{3}$ en trifásico, y $L$ en un solo sentido.
+- La Tabla 8 da la resistencia en c.c.; la Tabla 9 da $R$ y $X_L$ para calcular $Z_{ef} = R \cos\varphi + X_L \operatorname{sen}\varphi$.
+- El CEN recomienda, en Notas informativas, 3 % en el ramal o el alimentador y 5 % en total; el par del motor cae con el cuadrado de la tensión.
+- Elige el calibre por ampacidad, calcula la caída y súbelo si hace falta; ajusta el conductor de puesta a tierra en la misma proporción.
+</Resumen>
+
+<FichaDescarga id="f08-caida-de-tension" />
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Capítulo 9, Tablas 8 y 9 (propiedades de los conductores; resistencia y reactancia en c.a.).
+- CEN, Sección 210.19(A), Nota 4, y Sección 215.2, Nota 2: recomendaciones de caída de tensión (informativas).
+- CEN, Tabla 310.16 y Sección 240.4(D): ampacidad y protección de conductores pequeños (M3-L04).
+- CEN, Sección 250.122(B): aumento del conductor de puesta a tierra de equipos; Sección 695.7: bombas contra incendio.
+- NEMA MG 1: motores y generadores, tolerancia de tensión. Referencia internacional usada en la industria venezolana.
+- Calculadora «Caída de tensión y calibre» del sitio (C06).

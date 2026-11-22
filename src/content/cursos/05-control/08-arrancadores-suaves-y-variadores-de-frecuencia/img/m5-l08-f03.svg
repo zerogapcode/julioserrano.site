@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 480 330" font-family="JetBrains Mono, monospace" font-size="13">
+  <title>Diagrama de bloques del variador de frecuencia: rectificador, bus de CC e inversor</title>
+  <!-- Red -->
+  <text x="4" y="40" fill="var(--fg)" font-size="12">Red 3~</text>
+  <text x="4" y="56" fill="var(--fg-2)" font-size="12">480 V</text>
+  <text x="4" y="72" fill="var(--fg-2)" font-size="12">60 Hz</text>
+  <text x="4" y="88" fill="var(--fg-2)" font-size="12">L1-L3</text>
+  <g fill="none" stroke="var(--fg)" stroke-width="2" stroke-linejoin="round">
+    <!-- bloques -->
+    <rect x="60" y="80" width="100" height="70" rx="4"/>
+    <rect x="190" y="80" width="100" height="70" rx="4"/>
+    <rect x="320" y="80" width="90" height="70" rx="4"/>
+    <circle cx="448" cy="115" r="24"/>
+    <!-- uniones -->
+    <line x1="4" y1="104" x2="60" y2="104"/>
+    <line x1="160" y1="98" x2="190" y2="98"/><line x1="160" y1="132" x2="190" y2="132"/>
+    <line x1="290" y1="98" x2="320" y2="98"/><line x1="290" y1="132" x2="320" y2="132"/>
+    <line x1="410" y1="115" x2="424" y2="115"/>
+    <!-- diodo en el rectificador -->
+    <line x1="140" y1="104" x2="140" y2="140"/>
+    <!-- condensador del bus -->
+    <line x1="240" y1="98" x2="240" y2="110"/><line x1="226" y1="110" x2="254" y2="110"/>
+    <line x1="226" y1="118" x2="254" y2="118"/><line x1="240" y1="118" x2="240" y2="132"/>
+    <line x1="200" y1="98" x2="280" y2="98" stroke-width="1.5"/>
+    <line x1="200" y1="132" x2="280" y2="132" stroke-width="1.5"/>
+  </g>
+  <polygon points="132,114 148,114 140,128" fill="var(--fg)"/>
+  <line x1="132" y1="129" x2="148" y2="129" stroke="var(--fg)" stroke-width="2"/>
+  <g fill="var(--fg)" font-size="12" text-anchor="middle">
+    <text x="110" y="74">Rectificador</text>
+    <text x="96" y="110" font-size="12">6</text>
+    <text x="96" y="126" font-size="12">diodos</text>
+    <text x="240" y="74">Bus de CC</text>
+    <text x="270" y="94" font-size="12">+</text>
+    <text x="270" y="146" font-size="12">−</text>
+    <text x="365" y="74">Inversor</text>
+    <text x="365" y="112">6 IGBT</text>
+    <text x="365" y="130">PWM</text>
+    <text x="448" y="114" font-size="14">M</text>
+    <text x="448" y="128" font-size="12">3~</text>
+    <text x="448" y="160">U-V-W</text>
+  </g>
+  <text x="196" y="166" fill="var(--fg-2)" font-size="12">≈ 650 a 680 V</text>
+  <!-- formas de onda -->
+  <g fill="none" stroke="var(--accent)" stroke-width="2">
+    <path d="M62 210 q12 -26 24 0 t24 0 t24 0 t24 0"/>
+    <line x1="196" y1="200" x2="286" y2="200"/>
+    <path d="M318 222 h6 v-24 h4 v24 h4 v-24 h10 v24 h4 v-24 h16 v24 h4 v-24 h10 v24 h4 v-24 h4 v24 h8"/>
+    <path d="M424 210 q12 -26 24 0 t24 0" stroke="var(--ok)"/>
+  </g>
+  <g fill="var(--fg-2)" font-size="12" text-anchor="middle">
+    <text x="110" y="242">alterna</text>
+    <text x="240" y="242">continua</text>
+    <text x="365" y="242">pulsos</text>
+    <text x="476" y="242" text-anchor="end">corriente</text>
+  </g>
+  <!-- control -->
+  <rect x="150" y="270" width="270" height="44" rx="4" fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="285" y="290" fill="var(--fg)" font-size="12" text-anchor="middle">Tarjeta de control y teclado</text>
+  <text x="285" y="306" fill="var(--fg-2)" font-size="12" text-anchor="middle">DI, AI, parámetros P01 a P11</text>
+  <line x1="400" y1="270" x2="400" y2="152" stroke="var(--fg-2)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <polygon points="400,152 394,164 406,164" fill="var(--fg-2)"/>
+</svg>

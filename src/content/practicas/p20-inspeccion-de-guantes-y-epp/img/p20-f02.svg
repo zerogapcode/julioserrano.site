@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="JetBrains Mono, monospace" font-size="12">
+  <title>Decisión de inspección: etiqueta, ensayo, vista y aire; cualquier fallo deja el guante fuera de servicio</title>
+  <rect x="20" y="14" width="200" height="34" rx="3"/>
+  <rect x="20" y="82" width="200" height="34" rx="3"/>
+  <rect x="20" y="150" width="200" height="34" rx="3"/>
+  <rect x="20" y="218" width="200" height="34" rx="3"/>
+  <rect x="20" y="284" width="200" height="34" rx="3" stroke="var(--ok)"/>
+  <rect x="270" y="150" width="180" height="48" rx="3" stroke="var(--fault)"/>
+  <path d="M120 48V82M120 116V150M120 184V218M120 252V284"/>
+  <path d="M220 31H245V174H270M220 99H245M220 167H245M220 235H245V174"/>
+  <g fill="currentColor" stroke="none">
+    <text x="30" y="35">Etiqueta y clase</text>
+    <text x="30" y="103">Fecha de ensayo</text>
+    <text x="30" y="171">Inspección visual</text>
+    <text x="30" y="239">Prueba de aire</text>
+    <text x="30" y="305">Apto</text>
+    <text x="278" y="170">Fuera de servicio</text>
+    <text x="278" y="188">y aviso</text>
+    <text x="128" y="72">sí</text>
+    <text x="128" y="140">sí</text>
+    <text x="128" y="208">sí</text>
+    <text x="128" y="276">sí</text>
+    <text x="226" y="22">no</text>
+  </g>
+</svg>

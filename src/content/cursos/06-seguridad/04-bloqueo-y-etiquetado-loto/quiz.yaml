@@ -1,0 +1,95 @@
+# Autoevaluación de M6-L04 · Bloqueo y etiquetado (LOTO): individual y grupal
+# 8 preguntas; p07 y p08 (y p03) son de repaso espaciado (repasoDe).
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: ordenar
+    enunciado: "Ordena estos pasos del bloqueo y etiquetado individual de un arrancador, del primero al último."
+    elementos:
+      - "Inventarías las energías y reúnes el procedimiento escrito."
+      - "Avisas a operación y a los afectados."
+      - "Paras el equipo con su mando normal."
+      - "Abres -Q1 y las demás fuentes (mando, planta)."
+      - "Colocas tu candado y tu tarjeta en cada punto."
+      - "Descargas o liberas la energía almacenada."
+      - "Haces el intento de arranque y mides la ausencia de tensión."
+      - "Empiezas a trabajar bajo bloqueo."
+    explicacion: "Primero se prepara y se avisa; luego se detiene el equipo con su control normal y se aísla. Después se bloquea, se controla la energía almacenada y se verifica. Solo entonces se trabaja. Bloquear antes de aislar no tiene sentido, y verificar antes de bloquear deja un hueco en el que alguien puede energizar."
+    dificultad: 1
+
+  - id: p02
+    tipo: relacionar
+    enunciado: "Relaciona cada dispositivo con su función."
+    pares:
+      - { izquierda: "Candado personal", derecha: "Impide operar el dispositivo; una persona, una llave" }
+      - { izquierda: "Pinza de bloqueo múltiple", derecha: "Permite varios candados en un solo punto de aislamiento" }
+      - { izquierda: "Caja de bloqueo grupal", derecha: "Guarda las llaves del grupo y se cierra con un candado por trabajador" }
+      - { izquierda: "Tarjeta de peligro", derecha: "Informa quién trabaja, desde cuándo y por qué" }
+    explicacion: "El candado es lo que retiene físicamente. La pinza múltiple y la caja grupal permiten que varias personas estén protegidas a la vez. La tarjeta solo informa: por sí sola no impide que nadie opere el dispositivo."
+    dificultad: 1
+
+  - id: p03
+    tipo: opcion-unica
+    repasoDe: M6-L03
+    enunciado: "Vas a medir la ausencia de tensión con un probador bajo bloqueo. ¿Cómo debes usarlo?"
+    opciones:
+      - { texto: "Comprobarlo en una fuente conocida antes y después de medir.", correcta: true, retro: "Correcto: así sabes que el probador funcionaba cuando midió cero; de otra manera, un cero puede ser un instrumento dañado." }
+      - { texto: "Medir una vez; si marca cero, el equipo está seguro.", retro: "Un cero puede venir de un probador averiado o de una punta mal puesta. Debes comprobarlo antes y después de medir." }
+      - { texto: "Confiar en que, si el motor no arranca, no hay tensión.", retro: "Que el motor no arranque prueba el bloqueo, no la ausencia de tensión: un fusible de mando abierto da el mismo resultado." }
+      - { texto: "Probarlo solo al empezar el turno.", retro: "La comprobación se hace cada vez que verificas, antes y después de la medición, no una vez por turno." }
+    explicacion: "Probar el probador antes y después es parte de la verificación. Medir es trabajo de personal calificado, con EPP y procedimiento."
+    dificultad: 1
+
+  - id: p04
+    tipo: verdadero-falso
+    enunciado: "Un compañero de otro turno se fue sin retirar su candado de la caja de bloqueo y el equipo debe volver a servicio. Como urge, el responsable puede cortar el candado sin más trámite."
+    respuesta: false
+    retroVerdadero: "Es falso: el candado de un trabajador ausente solo se retira con el procedimiento de la empresa, con constancia escrita y avisando después a su dueño."
+    retroFalso: "Correcto: hay que verificar que la persona ya no está en la instalación, intentar localizarla, comprobar que el equipo está seguro, dejar constancia escrita y avisarle antes de que vuelva a trabajar."
+    explicacion: "La urgencia no autoriza a saltarse el procedimiento. En el cambio de turno, quien entra coloca su candado antes de que quien sale retire el suyo, para que el equipo nunca quede sin bloqueo."
+    dificultad: 2
+
+  - id: p05
+    tipo: numerica
+    enunciado: "Una compuerta de 400 kg está suspendida a 2,5 m de altura y puede caer al quitar el freno. ¿Qué energía potencial tiene? Usa g = 9,81 m/s²."
+    respuesta: { valor: 9810, unidad: "J", tolerancia: { rel: 0.01 }, decimales: 0 }
+    verificar: { expr: "400*9.81*2.5" }
+    erroresComunes:
+      - { valor: 1000, tolerancia: { rel: 0.02 }, retro: "Multiplicaste masa por altura y olvidaste g. La energía potencial es m · g · h." }
+      - { valor: 981, tolerancia: { rel: 0.02 }, retro: "Te falta un factor de 10: revisa la multiplicación 400 · 9,81 · 2,5." }
+    explicacion: "E = m · g · h = 400 kg · 9,81 m/s² · 2,5 m = 9810 J. Aunque -Q1 esté bloqueado, esa energía está lista para liberarse: hay que apoyar o calzar la compuerta."
+    dificultad: 2
+
+  - id: p06
+    tipo: opcion-multiple
+    enunciado: "Con -Q1 abierto y bloqueado, ¿cuáles de estas son energías almacenadas que aún debes controlar? Marca todas las correctas."
+    opciones:
+      - { texto: "Los condensadores del bus de CC de un variador.", correcta: true, retro: "Sí: pueden conservar tensión peligrosa un buen rato; se espera lo que indique el fabricante y se mide." }
+      - { texto: "El aire a presión atrapado en un cilindro neumático.", correcta: true, retro: "Sí: se purga por el punto previsto antes de intervenir." }
+      - { texto: "Una carga suspendida que puede caer.", correcta: true, retro: "Sí: se apoya o se calza; el candado de -Q1 no la sostiene." }
+      - { texto: "El contacto 95-96 del relé térmico.", retro: "Un contacto no almacena energía; solo abre o cierra una vía del mando." }
+      - { texto: "El pulsador de paro -S1.", retro: "No almacena energía y no es un medio de aislamiento: con el motor parado, el mando sigue con tensión." }
+    explicacion: "Energía almacenada es la que permanece en el equipo tras aislarlo: eléctrica en condensadores, neumática, hidráulica, mecánica en resortes y volantes, gravedad y térmica. Los contactos y los pulsadores no almacenan energía."
+    dificultad: 2
+
+  - id: p07
+    tipo: verdadero-falso
+    repasoDe: M5-L04
+    enunciado: "Con el motor parado, pulsar -S1 (paro) deja sin tensión el mando de 120 V y los bornes de -K1, así que basta para trabajar con seguridad."
+    respuesta: false
+    retroVerdadero: "Es falso: el paro solo abre la vía de la bobina; el mando y los bornes de entrada siguen con tensión."
+    retroFalso: "Correcto: el pulsador de paro no es un medio de seccionamiento. Para trabajar se abre -Q1, se aísla el mando y se bloquea."
+    explicacion: "El paro -S1 abre un contacto en la vía de la bobina, pero -F3 y los bornes de entrada de -K1 siguen energizados. El aislamiento se hace con -Q1 y -F3, bloqueados."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M6-L01
+    enunciado: "El mando de un arrancador trabaja a 120 V. ¿Qué conclusión es correcta sobre su riesgo?"
+    opciones:
+      - { texto: "Tiene poca corriente, pero su tensión puede ser peligrosa y se aísla igual.", correcta: true, retro: "Correcto: lo que hace daño depende de la corriente que pasa por el cuerpo, y 120 V puede producirla, sobre todo con la piel húmeda." }
+      - { texto: "Al ser de mando, no hace falta bloquearlo.", retro: "El mando también produce choque. Por eso -F3 es un punto de aislamiento que se bloquea." }
+      - { texto: "Solo es peligroso con 480 V o más.", retro: "No existe una tensión «inocua» universal: la sudoración y la trayectoria de la corriente cambian el riesgo." }
+      - { texto: "Es peligroso solo si el motor está girando.", retro: "El mando puede tener tensión con el motor parado; mientras -F3 esté cerrado hay tensión." }
+    explicacion: "En el módulo anterior viste que el daño depende de la corriente, el tiempo y la trayectoria. El circuito de mando también debe aislarse y bloquearse: por eso -F3 aparece en el inventario."
+    dificultad: 1

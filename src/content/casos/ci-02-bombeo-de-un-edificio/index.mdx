@@ -1,0 +1,243 @@
+---
+codigo: CI-02
+titulo: "Bombeo de un edificio: hidroneumático con planta"
+descripcion: "Dimensiona la bomba de un hidroneumático en 208Y/120 V, lee su mando con nivel y relé de fases, elige la planta con transferencia y planifica el bloqueo del mantenimiento."
+modulos: [instalaciones, maquinas, control, seguridad]
+lecciones: [M2-L03, M3-L05, M4-L05, M4-L08, M4-L09, M5-L03, M5-L07, M6-L03, M6-L04]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-21
+---
+
+## El caso
+
+Un edificio de doce apartamentos en Valencia recibe el agua de la calle en una cisterna subterránea. Desde ahí, una bomba de 7,5 HP la impulsa a un tanque hidroneumático que mantiene la presión entre 20 y 40 psi. La red es 208Y/120 V, trifásica de cuatro hilos. Los cortes son frecuentes: el condominio ha comprado una planta eléctrica con interruptor de transferencia, que debe sostener la bomba y el alumbrado de emergencia. El administrador te pide revisar el sistema completo y planificar el mantenimiento de la bomba sin que nadie se lastime. El caso sigue el camino que recorrerías en una visita real: primero lo que dicen las placas y las tablas, después cómo piensa el mando, luego qué pasa cuando falla la red y, al final, cómo se deja todo aislado antes de abrir la bomba.
+
+**Datos de la bomba -M1:** motor trifásico de jaula de ardilla, 7,5 HP, 208 V, placa 21,5 A, factor de servicio 1,15, letra de código G. Interruptor automático de tiempo inverso, cobre, terminales sin marca de temperatura (columna de 60 °C).
+
+<Seguridad nivel="advertencia" titulo="Es un ejercicio">
+<Revision id="ci-02-r01" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Recordatorio general; los procedimientos de trabajo están en el módulo 6.">
+Trabajar en un tablero, en la bomba o en la planta lo hace solo personal calificado, con EPP y procedimiento escrito. Aquí practicas el cálculo y el criterio.
+</Revision>
+</Seguridad>
+
+## Etapa 1. Circuito de la bomba
+
+<Ejercicio id="EJ-CI02-001" dificultad={2} tipo="calculo" respuesta={{valor:30.3, unidad:'A', tolerancia:{rel:0.01}}} verificar={{expr:'1.25*24.2'}}>
+<Enunciado>
+
+1. Busca la corriente de plena carga de -M1 en la Tabla 430.250.
+2. Calcula la ampacidad mínima del conductor y elige el calibre. El valor de ampacidad es el que comprueba el campo.
+3. Calcula el tope del relé de sobrecarga y el interruptor máximo contra cortocircuito.
+
+</Enunciado>
+<Solucion>
+
+<Revision id="ci-02-r02" tipo="tabla" severidad="alta" ref="CEN, Tablas 430.250, 310.16, 430.52 y 240.6(A)" confianza="media" estado="pendiente" motivo="Valores de las tablas transcritas del NEC 2008, sin cotejar con el CEN 2009. Si cambian, recalcula la etapa 1.">
+Corriente de tabla de 7 1/2 HP a 208 V: <ValorTabla tabla="cen-430-250" fila="7 1/2" columna="v208" /> A. Interruptor de tiempo inverso: <ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="interruptor_tiempo_inverso" /> % de esa corriente.
+</Revision>
+
+**Paso 1.** $I_t$ = 24,2 A.
+
+**Paso 2.** <Revision id="ci-02-r03" tipo="normativa" severidad="alta" ref="CEN, Sección 430.22" confianza="media" estado="pendiente" motivo="Porcentaje tomado del NEC 2005/2008; confirmar en el CEN 2009.">Conductores al 125 % de la corriente de tabla:</Revision> $1{,}25 \cdot 24{,}2 = 30{,}3\ \text{A}$. <Revision id="ci-02-r04" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.16" confianza="media" estado="pendiente" motivo="Valores de cen-310-16 sin verificar; el 10 AWG queda justo por debajo del requisito.">El 10 AWG admite <ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu60" /> A y el 8 AWG, <ValorTabla tabla="cen-310-16" fila="8 AWG" columna="cu60" /> A.</Revision> El 10 AWG se queda corto por poco: **8 AWG**.
+
+**Paso 3.** Sobrecarga, con factor de servicio 1,15: tope $1{,}25 \cdot 21{,}5 = 26{,}9\ \text{A}$, dial en 21,5 A. Cortocircuito: $2{,}5 \cdot 24{,}2 = 60{,}5\ \text{A}$, sube al normalizado de **70 A**. Puesta a tierra: <ValorTabla tabla="cen-250-122" fila="100" columna="cobre" /> AWG para ese renglón, que no excede al conductor: 8 AWG.
+
+**Resultado:** conductor de 30,3 A mínimo, 8 AWG, dial en 21,5 A, interruptor de 70 A.
+
+</Solucion>
+</Ejercicio>
+
+## Etapa 2. Mando: nivel, presostato y relé de fases
+
+Este es el mando de la bomba: el presostato -B2 arranca y para; el relé de nivel -K5 corta si la cisterna se vacía, y el relé de supervisión -F4 vigila la red.
+
+```esquema titulo="Bomba del hidroneumático: presostato, protección de cisterna y supervisión de red" id="ci-02-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F4 = rele-supervision "Supervisión de red"
+F2 = rele-termico
+S5 = selector "Automático"
+K5 = rele-nivel "Cisterna con agua"
+B2 = presostato "Presión baja"
+K1 = contactor "Bomba"
+H1 = lampara verde "Bomba en marcha"
+H2 = lampara ambar "Falla"
+H3 = lampara ambar "Falla de red"
+H4 = lampara ambar "Cisterna sin agua"
+retardo: F4 5s
+via: F4[11-14] {1} K5
+via: {1} F2[95-96] {2} S5[13-14] {3} K5[13-14] {4} B2[11-12] K1
+via: {1} K5[21-22] H4
+via: K1[43-44] H1
+via: F2[97-98] H2
+via: F4[11-12] H3
+potencia: directo Q1 K1 F2 M1
+```
+
+<Ejercicio id="EJ-CI02-002" dificultad={2} tipo="lectura-de-esquema">
+<Enunciado>
+
+1. En la vía 2, ¿qué condiciones deben cumplirse a la vez para que -K1 atraiga?
+2. ¿Por qué -F4 usa su 11-14 en serie y no su 11-12?
+3. Tras un corte, la red vuelve y la bomba arranca sola a los 5 s. ¿Por qué ocurre y qué riesgo trae para el mantenimiento?
+4. El interruptor de -B2 queda soldado cerrado. ¿Qué hace la bomba y cuál protección actúa?
+
+</Enunciado>
+<Solucion>
+
+**1.** Red sana (-F4 cerrado), térmico sin disparar (-F2), selector en automático (-S5), cisterna con agua (-K5) y presión por debajo del arranque (-B2 cerrado).
+
+**2.** Porque -F4 es de seguridad positiva: su 11-14 está cerrado con la red sana y abre con una falla o si el propio relé pierde alimentación. El 11-12 haría lo contrario y dejaría arrancar con la red mala (M5-L03).
+
+**3.** Es un mando de dos hilos sin retención: mientras las condiciones se cumplan, el contactor atrae solo. El retardo de 5 s evita arrancar en medio de una red inestable. Para el mantenimiento, el riesgo es que la bomba arranque sola cuando alguien está trabajando: por eso se aísla y se bloquea (etapa 4).
+
+**4.** La bomba sigue funcionando y la presión sube por encima de 40 psi. La protección que actúa es la válvula de seguridad del tanque, no el mando; el presostato necesita un respaldo mecánico. Lo ideal es un segundo presostato de seguridad, o revisar la válvula de alivio.
+
+<Revision id="ci-02-r05" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="La presión de la válvula de alivio y el respaldo mecánico dependen del proyecto del tanque; confirmar con el fabricante.">
+La válvula de alivio del tanque se ajusta por encima de la presión de parada y debe conservarse operativa.
+</Revision>
+
+<Herramienta tipo="simulador" id="control-de-bomba-por-nivel" reto="r2">Cambia a «Hidroneumático», corta el agua de la calle y observa dónde para la bomba. Resultado esperado: para al bajar el nivel de la cisterna y no arranca de inmediato al volver el agua.</Herramienta>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-CI02-003" dificultad={3} tipo="calculo" respuesta={{valor:6.6, unidad:'HP', tolerancia:{rel:0.02}}} verificar={{expr:'7.5*0.88'}}>
+<Enunciado>
+
+Con la bomba en marcha, mides entre fases: 202 V, 208 V y 214 V. Calcula el desbalance de tensión y la potencia que puede dar el motor sin recalentarse. El valor de potencia es el que comprueba el campo.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1.** Promedio: $(202 + 208 + 214)/3 = 208\ \text{V}$. Mayor desviación: 6 V.
+
+**Paso 2.** Desbalance: $6/208 \cdot 100 = 2{,}9\ \%$, es decir, unos 3 %.
+
+**Paso 3.** <Revision id="ci-02-r06" tipo="tabla" severidad="media" ref="NEMA MG 1, 14.36 (Figura 14-1)" confianza="media" estado="pendiente" motivo="Factor de la tabla nema-mg1-desbalance, sin verificar. Si cambia, recalcula 6,6 HP.">Con 3 %, el factor de reducción de NEMA MG 1 es <ValorTabla tabla="nema-mg1-desbalance" fila="3" columna="factor" />.</Revision> Potencia admisible: $0{,}88 \cdot 7{,}5 = 6{,}6\ \text{HP}$.
+
+**Resultado:** 2,9 % de desbalance y **6,6 HP**. Con ese desbalance, la bomba de 7,5 HP va sobrecargada: busca la causa (carga desigual, conexión floja) antes de subir el dial.
+
+</Solucion>
+</Ejercicio>
+
+## Etapa 3. Planta y transferencia
+
+El administrador quiere que la planta mantenga la bomba y 3 kVA de alumbrado de emergencia. Usa las reglas de M4-L08.
+
+<Ejercicio id="EJ-CI02-004" dificultad={3} tipo="calculo" respuesta={{valor:22.0, unidad:'kVA', tolerancia:{rel:0.02}}} verificar={{expr:'6.29*7.5*0.2*0.7/0.3'}}>
+<Enunciado>
+
+1. Calcula la potencia aparente en marcha de la bomba, sumada al alumbrado.
+2. Estima la potencia de arranque de la bomba con la letra de código G (usa el máximo del rango).
+3. Calcula los kVA mínimos de la planta por la caída transitoria, con $X'_d$ = 0,20 y una caída admitida de 30 %. Este es el valor que comprueba el campo.
+4. Elige la regla que manda y justifica el tipo de transferencia: 3 polos o 4 polos.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1.** Bomba: $S = \sqrt{3} \cdot 208 \cdot 24{,}2/1000 = 8{,}7\ \text{kVA}$. Con 3 kVA de alumbrado: 11,7 kVA; por 1,25, 14,6 kVA.
+
+**Paso 2.** <Revision id="ci-02-r07" tipo="tabla" severidad="media" ref="CEN, Tabla 430.7(B)" confianza="media" estado="pendiente" motivo="Valor de cen-430-7-b sin verificar. Tomar el máximo del rango es un criterio de dimensionamiento, no del CEN.">Letra G: máximo <ValorTabla tabla="cen-430-7-b" fila="G" columna="kva_hp_max" /> kVA por HP.</Revision> $S_{LR} = 6{,}29 \cdot 7{,}5 = 47{,}2\ \text{kVA}$.
+
+**Paso 3.** $S_{\text{planta}} = S_{LR} \cdot X'_d \cdot \frac{1-d}{d} = 47{,}2 \cdot 0{,}20 \cdot 0{,}70/0{,}30 = 22{,}0\ \text{kVA}$.
+
+**Paso 4.** Manda la caída transitoria (22,0 kVA frente a 14,6 kVA): se elige una planta de 25 kVA o más, según el fabricante. Un arrancador suave o un variador reduciría esa cifra.
+
+<Revision id="ci-02-r08" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="X'd, la caída admitida y las potencias comerciales dependen del fabricante; usar los datos de la planta real.">
+La reactancia $X'_d$ de 0,20 y la caída de 30 % son valores típicos. Pide los de la placa de la planta.
+</Revision>
+
+<Revision id="ci-02-r09" tipo="normativa" severidad="media" ref="CEN, Secciones 250.30 y 702.5" confianza="media" estado="pendiente" motivo="Criterio de neutro con 3 o 4 polos tomado del NEC 2005/2008; confirmar en el CEN 2009.">
+Con transferencia de 3 polos, el neutro queda unido a tierra solo en el tablero de acometida y la planta no lleva puente propio. Con 4 polos, la planta sí lleva su puente y su tierra. El equipo debe impedir que la red y la planta queden conectadas a la vez.
+</Revision>
+
+<Herramienta tipo="calculadora" id="respaldo-baterias-y-planta">Escribe la bomba (7,5 HP, letra G) y 3000 W de alumbrado. Resultado esperado: una planta del orden de 22 kVA, con el arranque como regla que manda.</Herramienta>
+
+</Solucion>
+</Ejercicio>
+
+## Etapa 4. Bloqueo para el mantenimiento
+
+Hay que cambiar el sello mecánico de la bomba. Revisa M6-L04. La bomba puede arrancar sola desde el mando de dos hilos; la planta puede arrancar y transferir sin que nadie la toque; y el tanque conserva presión y agua.
+
+<Ejercicio id="EJ-CI02-005" dificultad={3} tipo="escenario">
+<Enunciado>
+
+1. Haz el inventario de energías de la bomba, indicando cómo se corta y cómo se comprueba cada una.
+2. Ordena los pasos del bloqueo antes de abrir la bomba.
+3. Explica por qué el interruptor de transferencia debe quedar bloqueado, y en qué posición.
+4. Di qué haces si, al terminar el turno, el trabajo sigue y el candado de un compañero ausente está puesto.
+
+</Enunciado>
+<Solucion>
+
+<Revision id="ci-02-r10" tipo="seguridad" severidad="alta" ref="OSHA 29 CFR 1910.147; NFPA 70E (2024), Artículo 120" confianza="media" estado="pendiente" motivo="Procedimiento de bloqueo y etiquetado basado en OSHA y NFPA 70E, adaptado a una bomba con planta y tanque a presión; validar con un instructor certificado y el procedimiento de la edificación.">
+
+**1. Inventario de energías**
+
+| Energía | Cómo se corta | Cómo se verifica |
+|---|---|---|
+| Eléctrica, red | Abrir -Q1 y -F3 | Intento de arranque y medición de ausencia de tensión |
+| Eléctrica, planta | Interruptor de transferencia en «0» y la planta en manual o desactivada | Medir en los bornes de la bomba |
+| Hidráulica, agua en el tanque | Cerrar las válvulas, drenar | Manómetro en cero |
+| Presión del tanque | Despresurizar con la válvula de purga | Manómetro en cero |
+| Mecánica, eje y acople | Dejar el eje sin giro | Comprobar que no gira a mano |
+
+**2. Orden de los pasos**
+
+1. Prepara el procedimiento, el esquema y el inventario.
+2. Avisa a administración y vecinos: no habrá agua.
+3. Para la bomba con el selector -S5 en manual y el paro.
+4. Aísla: abre -Q1 y -F3, y pasa el interruptor de transferencia a «0».
+5. Bloquea y etiqueta cada punto con tu candado y tu tarjeta.
+6. Controla la energía almacenada: cierra las válvulas y purga la presión.
+7. Verifica con el intento de arranque y con la medición de ausencia de tensión, con el probador comprobado antes y después.
+8. Trabaja bajo bloqueo.
+
+**3. Transferencia.** Si la planta arranca por falta de red y transfiere con la bomba abierta, la bomba recibe tensión con alguien dentro. La transferencia queda en la posición «0», bloqueada, y la planta en manual.
+
+**4. Candado ajeno.** No lo retiras. Cada persona coloca su propio candado en la caja de bloqueo grupal; el de un ausente lo retira solo el procedimiento autorizado de la empresa, con verificación.
+
+</Revision>
+
+<Nota tipo="en-campo">
+
+El agua en el tubo y la presión del tanque son energías tan reales como la eléctrica: una presión de 40 psi puede lanzar el sello fuera de su sitio.
+
+</Nota>
+
+</Solucion>
+</Ejercicio>
+
+## Cierre del caso
+
+Cada etapa se apoya en la anterior: el conductor y el interruptor de la etapa 1 son los que aísla el bloqueo de la etapa 4; el relé de fases de la etapa 2 es el que avisa del desbalance que mides en la misma etapa; y la planta de la etapa 3 es la fuente que más fácil se olvida al bloquear. Si algún resultado no te cuadra, repasa la lección enlazada en el encabezado antes de mirar la solución.
+
+<Tabla titulo="Resultados del bombeo">
+
+| Elemento | Resultado |
+|---|---|
+| Conductor de -M1 | 8 AWG |
+| Sobrecarga | Dial en 21,5 A |
+| Interruptor | 70 A |
+| Desbalance medido | 2,9 %, potencia admisible 6,6 HP |
+| Planta | 22,0 kVA o más |
+
+</Tabla>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="ci-02-r11" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Descripción general de edificios, cortes y práctica habitual.">
+En muchos edificios venezolanos el bombeo depende de la planta durante los cortes largos. Un mantenimiento sin bloqueo, con la planta en automático, es una fuente real de accidentes.
+</Revision>
+</EnVenezuela>
+
+<FichaDescarga id="f13-loto-y-cinco-reglas-de-oro" />
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Secciones 430.22, 430.32, 430.52, 240.6(A), 250.122, 250.30, 702; Tablas 430.250, 430.7(B) y 310.16.
+- NEMA MG 1; OSHA 29 CFR 1910.147; NFPA 70E (2024), Artículo 120. Referencias internacionales.

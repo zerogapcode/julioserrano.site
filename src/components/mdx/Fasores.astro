@@ -1,0 +1,36 @@
+---
+/**
+ * <Fasores vectores={[{mod:1, ang:0, rot:'V'}, {mod:0.8, ang:-30, rot:'I', color?:'info'}]} referencia? mostrarAngulo? simboloAngulo? />
+ * Diagrama fasorial generado en el build (SVG en línea, sin JS). Ángulos en grados, antihorarios;
+ * negativo = atraso. `referencia`: true (defecto, eje 0°), texto (rótulo del eje) o false.
+ * `mostrarAngulo`: true (arcos entre el 1.er fasor y los demás), pares de índices [[0,1],[1,2]] o false;
+ * por defecto true con exactamente 2 fasores. `simboloAngulo`: por defecto «φ = …» solo si el único arco
+ * une una tensión (V…/U…) y una corriente (I…); un texto lo fuerza, false lo quita.
+ * `color` de cada fasor: accent | info | ok | fault | fg | fg-2 | muted. Extras: titulo, descripcion, pie.
+ */
+import { svgFasores, type FasoresOpciones } from '../../lib/graficos/fasores.ts';
+import { siguienteId } from '../../lib/graficos/svg.ts';
+
+interface Props extends FasoresOpciones {
+  /** Pie de figura (texto plano). */
+  pie?: string;
+}
+const { pie, ...opciones } = Astro.props;
+const id = siguienteId('fasores', Astro.locals);
+const svg = svgFasores(opciones, id);
+---
+<figure class="mx-figura grafico" data-grafico="fasores">
+  <section class="mx-figura-lienzo grafico-lienzo" tabindex="0" aria-labelledby={`${id}-t`} data-pagefind-ignore set:html={svg} />
+  {pie && <figcaption class="mx-figura-pie">{pie}</figcaption>}
+</figure>
+
+<style is:global>
+  /* Gráficos paramétricos: bloque idéntico en los cinco componentes (≈ 230 B; pendiente de pasar a
+     prose.css). La base viene de .mx-figura / .mx-figura-lienzo (prose.css). En pantallas angostas el
+     SVG conserva un ancho mínimo para que los textos de 12–13 unidades se vean a ≥ 11 px, y el lienzo
+     se desplaza en horizontal (región enfocable con teclado, como <Tabla>). */
+  @media (max-width: 479.98px) {
+    .grafico > .grafico-lienzo { overflow-x: auto; padding: 4px; scrollbar-width: thin; scrollbar-color: var(--line-3) transparent; }
+    .grafico > .grafico-lienzo > svg { min-width: 440px; }
+  }
+</style>

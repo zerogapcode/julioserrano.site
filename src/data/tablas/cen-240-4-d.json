@@ -1,0 +1,67 @@
+{
+  "id": "cen-240-4-d",
+  "titulo": "Protección contra sobrecorriente de conductores pequeños",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "240.4(D)",
+  "edicionTranscrita": "CEN FONDONORMA 200:2009 (NTF 200:2009, 8.ª revisión), 240.4(D) «Conductores de Pequeña Sección», apartados (1) a (7), pág. 71 (encabezado «NTF 200:2009 CÓDIGO ELÉCTRICO NACIONAL»). Se leyó en la imagen de la página de la copia pública de SlideShare (diapositiva 89), no solo en su OCR. Se cotejó con el NEC 2008 (NFPA 70) 240.4(D)(1)–(7), que tiene la misma estructura, con el NEC 2005 y con el CEN FONDONORMA 200:2004, 240.4(D). Para 12 AWG de cobre se adoptan 20 A y no los 30 A impresos en el CEN 2009, que son una errata (véanse las notas).",
+  "fuentes": [
+    "https://www.slideshare.net/slideshow/cdigo-elctrico-nacional-8va-revisin-fondonorma-2002009pdf/254587945",
+    "https://es.slideshare.net/JosRodrguez706755/cdigo-elctrico-nacional-8va-revisin-fondonorma-2002009pdf",
+    "https://image.slidesharecdn.com/cdigoelctriconacional8varevisinfondonorma200-2009-221129192754-eb5c38ed/75/Codigo-Electrico-Nacional-8va-Revision-FONDONORMA-200-2009-pdf-89-2048.jpg",
+    "https://mitigarconsultores.wordpress.com/wp-content/uploads/2011/08/200-2004.pdf",
+    "https://codelectra.org/wp-content/uploads/2020/11/NTF-200-2009.pdf",
+    "https://archive.org/details/gov.law.nfpa.nec.2008",
+    "https://archive.org/download/gov.law.nfpa.nec.2008/nfpa.nec.2008_djvu.txt",
+    "https://archive.org/details/gov.law.nfpa.nec.2005",
+    "https://www.ecmag.com/section/codes-standards/sizing-conductors-part-xxi",
+    "https://www.ecmweb.com/qa/stumped-code-sizing-overcurrent-protection-conductors",
+    "https://www.ecmweb.com/national-electrical-code/code-basics/article/20904556/conductor-sizing-part-1-of-2",
+    "https://www.ecmag.com/magazine/articles/article-detail/new-sizes-for-branch-circuit-tracing-the-history-of-these-changes-and-what-s-in-the-2023-code",
+    "https://iaeimagazine.org/electrical-fundamentals/the-evolution-of-the-10-ampere-branch-circuit/"
+  ],
+  "descripcion": "Corriente máxima del dispositivo de protección contra sobrecorriente permitida para los conductores de cobre de 18 a 10 AWG y de aluminio de 12 y 10 AWG, según 240.4(D) del CEN. El límite rige aunque la ampacidad de la Tabla 310.16 sea mayor, salvo lo que permitan 240.4(E) a (G).",
+  "columnas": [
+    { "id": "calibre", "titulo": "Calibre" },
+    { "id": "material", "titulo": "Material" },
+    { "id": "maximo_a", "titulo": "Protección máxima contra sobrecorriente", "unidad": "A" }
+  ],
+  "filas": [
+    { "calibre": "18 AWG", "material": "cobre", "maximo_a": 7 },
+    { "calibre": "16 AWG", "material": "cobre", "maximo_a": 10 },
+    { "calibre": "14 AWG", "material": "cobre", "maximo_a": 15 },
+    { "calibre": "12 AWG", "material": "aluminio", "maximo_a": 15 },
+    { "calibre": "12 AWG", "material": "cobre", "maximo_a": 20 },
+    { "calibre": "10 AWG", "material": "aluminio", "maximo_a": 25 },
+    { "calibre": "10 AWG", "material": "cobre", "maximo_a": 30 }
+  ],
+  "notas": [
+    "En el CEN 2009, la sección 240.4 se titula «Protección de Conductores» y su apartado (D), «Conductores de Pequeña Sección». No es una tabla numerada, sino una lista de apartados (1) a (7) dentro del texto (pág. 71). El título de esta tabla es descriptivo, no literal.",
+    "Primera frase de 240.4(D) en el CEN 2009: «A menos que específicamente sea permitido en 240.4(E) hasta (G), la protección de sobrecorriente no excederá lo requerido por (D)(1) hasta (D)(7) después de aplicados los factores de corrección por temperatura ambiente y número de conductores.»",
+    "Errata del CEN 2009 en 12 AWG de cobre: la página impresa dice «(5) 12 AWG Cobre, 30 A». Se comprobó en la imagen de la página, así que no es un error del OCR. Aquí se pone 20 A por cinco razones: es el valor del NEC 2008, en el que se basa ese texto; también del NEC 2005 y del CEN 2004 («20 A para 12 AWG»); la Tabla 210.24 del propio CEN 2009 (pág. 35) asigna 12 AWG al circuito de 20 A con protección de 20 A; y con 30 A, el 12 AWG tendría el mismo límite que el 10 AWG, lo que rompe la serie. No uses 30 A para proteger un conductor de cobre 12 AWG.",
+    "Las filas siguen el orden de los apartados del CEN 2009 y del NEC 2008: (1) 18 AWG cobre; (2) 16 AWG cobre; (3) 14 AWG cobre; (4) 12 AWG aluminio; (5) 12 AWG cobre; (6) 10 AWG aluminio; (7) 10 AWG cobre.",
+    "En las filas de material «aluminio», el CEN 2009 dice «Aluminio y Aluminio Revestido de Cobre». El CEN 2004 dice «aluminio o aluminio recubierto de cobre».",
+    "Condiciones del apartado (1), 18 AWG de cobre, 7 A: las cargas continuas no exceden 5,6 A, y la protección es uno de estos dispositivos: a) interruptor de circuito ramal aprobado con capacidad marcada para usar con cable de 18 AWG de cobre; b) fusible de circuito ramal aprobado con capacidad marcada para usar con cable de 18 AWG de cobre; c) fusibles clase CC, clase J o clase T.",
+    "Condiciones del apartado (2), 16 AWG de cobre, 10 A: las cargas continuas no exceden 8 A, con los mismos tres tipos de dispositivo, marcados para cable de 16 AWG de cobre.",
+    "Los límites no rigen donde 240.4(E) a (G) permiten otra cosa. Son los conductores en derivación (tap) de 240.4(E), los conductores del secundario de transformadores de 240.4(F) y las aplicaciones de conductores específicos de la Tabla 240.4(G): motores (430), equipos de aire acondicionado y refrigeración (440), entre otras.",
+    "Relación con la Tabla 310.16: los calibres 14, 12 y 10 AWG llevan allí un asterisco que remite a 240.4(D). Por ejemplo, el cobre 12 AWG tiene 25 A a 60 °C y 75 °C y 30 A a 90 °C, pero su protección contra sobrecorriente queda limitada a 20 A.",
+    "Las filas de 18 y 16 AWG de cobre aparecen en el CEN 2009 porque se tomaron del NEC 2008, la primera edición del NEC que las incluyó. En el NEC 2005 y en el CEN 2004, basado en el NEC 2002, 240.4(D) era un solo párrafo que solo cubría el cobre 14, 12 y 10 AWG (15, 20 y 30 A) y el aluminio 12 y 10 AWG (15 y 25 A)."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Valores: el detector automático no encontró diferencias. Las dos transcripciones dan las mismas 7 filas con los mismos valores (7, 10, 15, 15, 20, 25 y 30 A) y las mismas columnas. El resolvedor los confirmó en la pág. 71 del CEN 2009, en el NEC 2008 240.4(D) y, para los calibres de 14 a 10 AWG, en el NEC 2005 y el CEN 2004. La única excepción es 12 AWG de cobre (punto siguiente).",
+      "12 AWG de cobre: la transcripción 2 señaló que el OCR del CEN 2009 dice «(5) 12 AWG Cobre, 30 A». El resolvedor revisó la imagen de la página 71 (SlideShare, diapositiva 89) y confirmó que el texto impreso dice 30 A: no es un error de OCR, sino una errata del texto del CEN 2009. Se mantuvieron los 20 A que daban las dos transcripciones, porque así lo dicen el NEC 2008 (fuente de ese texto), el NEC 2005, el CEN 2004 y la Tabla 210.24 del propio CEN 2009 (12 AWG para el circuito de 20 A con protección de 20 A). La errata quedó explicada en las notas.",
+      "Filas de 18 AWG (7 A) y 16 AWG (10 A) de cobre: la transcripción 1 no pudo leer el CEN 2009 y dudaba de que las incluyera, porque no están en el NEC 2005 ni en el CEN 2004. La transcripción 2 las leyó en el OCR del CEN 2009. El resolvedor las vio en la imagen de la página 71, con sus condiciones de 5.6 A y 8 A de carga continua, y se mantienen.",
+      "Apartado (6): el OCR de la transcripción 2 decía «1# AWG Aluminio y Aluminio Revestido de Cobre, 25A». En la imagen de la página se lee con claridad «10 AWG», como había interpretado la transcripción.",
+      "Edición transcrita: la transcripción 1 usó el NEC 2008 y la 2, el OCR del CEN 2009. Se registra el CEN 2009 como edición transcrita, que es la de mayor prioridad, porque el resolvedor revisó la página impresa. Se indica además la errata de 12 AWG de cobre.",
+      "Orden de las filas: la transcripción 1 siguió el orden del NEC 2008 y la 2, el del CEN 2009. Son iguales, (1) a (7), y se confirmaron en la página impresa.",
+      "Remisión a las excepciones: la transcripción 1 escribió «240.4(E) o 240.4(G)», que es la redacción del NEC 2008. Se adoptó la del CEN 2009: «240.4(E) hasta (G)».",
+      "Redacción de los dispositivos para 18 y 16 AWG: la transcripción 1 tradujo del NEC («listados y marcados»). Se adoptó la del CEN 2009, que coincide con la transcripción 2: «aprobado con capacidad marcada para usar con cable de 18 AWG cobre».",
+      "Formato del calibre: las dos transcripciones usaron «18 AWG», «14 AWG», etc. Es la forma que usa el CEN 2009 y se mantuvo."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

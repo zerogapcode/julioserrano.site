@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 480 400" font-family="JetBrains Mono, monospace" font-size="12">
+  <title>Diagramas de tiempos del temporizador a la conexión y a la desconexión</title>
+  <text x="10" y="20" font-size="13" fill="var(--accent)">A la conexión (al trabajo)</text>
+  <text x="10" y="66" fill="var(--fg)">Bobina A1-A2</text>
+  <line x1="140" y1="70" x2="470" y2="70" stroke="var(--line-2)" stroke-width="1"/>
+  <polyline points="140,70 170,70 170,50 330,50 330,70 380,70 380,50 430,50 430,70 470,70" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <text x="10" y="112" fill="var(--fg)">15-18 (NA)</text>
+  <line x1="140" y1="116" x2="470" y2="116" stroke="var(--line-2)" stroke-width="1"/>
+  <polyline points="140,116 260,116 260,96 330,96 330,116 470,116" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <text x="10" y="158" fill="var(--fg)">15-16 (NC)</text>
+  <line x1="140" y1="162" x2="470" y2="162" stroke="var(--line-2)" stroke-width="1"/>
+  <polyline points="140,142 260,142 260,162 330,162 330,142 470,142" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <line x1="170" y1="88" x2="260" y2="88" stroke="var(--accent)" stroke-width="1.5"/>
+  <polyline points="176,84 170,88 176,92" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+  <polyline points="254,84 260,88 254,92" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="215.0" y="83" text-anchor="middle" fill="var(--accent)">t</text>
+  <line x1="380" y1="40" x2="430" y2="40" stroke="var(--accent)" stroke-width="1.5"/>
+  <polyline points="386,36 380,40 386,44" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+  <polyline points="424,36 430,40 424,44" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="405.0" y="35" text-anchor="middle" fill="var(--accent)">< t</text>
+  <text x="405" y="134" text-anchor="middle" fill="var(--fg-2)">no conmuta</text>
+  <text x="10" y="212" font-size="13" fill="var(--accent)">A la desconexión (al reposo)</text>
+  <text x="10" y="258" fill="var(--fg)">Bobina A1-A2</text>
+  <line x1="140" y1="262" x2="470" y2="262" stroke="var(--line-2)" stroke-width="1"/>
+  <polyline points="140,262 170,262 170,242 260,242 260,262 470,262" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <text x="10" y="304" fill="var(--fg)">15-18 (NA)</text>
+  <line x1="140" y1="308" x2="470" y2="308" stroke="var(--line-2)" stroke-width="1"/>
+  <polyline points="140,308 170,308 170,288 350,288 350,308 470,308" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <text x="10" y="350" fill="var(--fg)">15-16 (NC)</text>
+  <line x1="140" y1="354" x2="470" y2="354" stroke="var(--line-2)" stroke-width="1"/>
+  <polyline points="140,334 170,334 170,354 350,354 350,334 470,334" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <line x1="260" y1="280" x2="350" y2="280" stroke="var(--accent)" stroke-width="1.5"/>
+  <polyline points="266,276 260,280 266,284" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+  <polyline points="344,276 350,280 344,284" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="305.0" y="275" text-anchor="middle" fill="var(--accent)">t</text>
+  <text x="10" y="390" fill="var(--muted)">Nivel alto: bobina con tensión o contacto cerrado.</text>
+</svg>

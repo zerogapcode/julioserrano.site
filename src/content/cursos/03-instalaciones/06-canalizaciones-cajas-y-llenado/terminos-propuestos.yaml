@@ -1,0 +1,44 @@
+# Términos que usa M3-L06 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: punto-de-halado
+    termino: "punto de halado"
+    ingles: "pull point"
+    categoria: instalaciones
+    definicion: "Lugar de un tramo de tubería, como una caja o un cuerpo de conduit, donde se pueden halar los conductores; entre dos de ellos las curvas no pasan de 360°."
+    sinonimos: ["puntos de halado"]
+    relacionados: [caja-de-paso, cuerpo-de-conduit, canalizacion]
+    leccion: M3-L06
+  - slug: cuerpo-de-conduit
+    termino: "cuerpo de conduit"
+    ingles: "conduit body"
+    categoria: instalaciones
+    definicion: "Accesorio de tubería con tapa removible (tipos LB, LL, LR, T, C) que permite halar conductores y cambiar de dirección; no es una caja."
+    sinonimos: ["cuerpos de conduit"]
+    regionalismos:
+      - { termino: "condulet", nota: "nombre usual, tomado de una marca comercial" }
+    relacionados: [caja-de-paso, punto-de-halado]
+    leccion: M3-L06
+  - slug: lugar-mojado
+    termino: "lugar mojado"
+    ingles: "wet location"
+    categoria: instalaciones
+    definicion: "Lugar expuesto a la intemperie, enterrado, en contacto con concreto bajo tierra o sometido a lavado; el interior de una tubería a la intemperie se considera lugar mojado."
+    sinonimos: ["lugares mojados"]
+    relacionados: [thwn-2, canalizacion]
+    leccion: M3-L06
+  - slug: junta-de-expansion
+    termino: "junta de expansión"
+    ingles: "expansion fitting"
+    categoria: instalaciones
+    definicion: "Accesorio deslizante que absorbe la dilatación y contracción térmica de un tramo recto de tubería de PVC."
+    sinonimos: ["juntas de expansión"]
+    relacionados: [tuberia-de-pvc]
+    leccion: M3-L06
+  - slug: llenado-de-cajas
+    termino: "llenado de cajas"
+    ingles: "box fill"
+    categoria: instalaciones
+    definicion: "Volumen que ocupan en una caja los conductores, dispositivos y accesorios, contado según la Sección 314.16 del CEN; no puede pasar del volumen de la caja."
+    relacionados: [caja-de-paso, porcentaje-de-llenado]
+    leccion: M3-L06

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 380" role="img" aria-labelledby="t2">
+<title id="t2">Etiqueta de relámpago de arco de ejemplo con campos A a E</title>
+<g font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor" stroke-width="2">
+<rect x="10" y="10" width="440" height="30" fill="none" stroke="var(--fault)"/>
+<text x="230" y="30" text-anchor="middle" fill="var(--fault)">ADVERTENCIA · RELÁMPAGO DE ARCO</text>
+<rect x="10" y="40" width="440" height="190" fill="none" stroke="var(--fg-2)"/>
+<text x="24" y="70" fill="var(--accent)">A</text><text x="50" y="70">Tensión nominal: 480 V</text>
+<text x="24" y="100" fill="var(--accent)">B</text><text x="50" y="100">Frontera de arco: 1,4 m</text>
+<text x="24" y="130" fill="var(--accent)">C</text><text x="50" y="130">Energía incidente: 6,2 cal/cm²</text>
+<text x="24" y="160" fill="var(--accent)">D</text><text x="50" y="160">Distancia de trabajo: 455 mm</text>
+<text x="24" y="190" fill="var(--accent)">E</text><text x="50" y="190">Fecha del estudio: 03-2026</text>
+<text x="50" y="216" fill="var(--muted)">Etiqueta de ejemplo (datos inventados)</text>
+<text x="10" y="262" fill="var(--accent)">A</text><text x="34" y="262">¿Coincide con el sistema?</text>
+<text x="10" y="286" fill="var(--accent)">B</text><text x="34" y="286">Desde aquí necesitas EPP de arco</text>
+<text x="10" y="310" fill="var(--accent)">C</text><text x="34" y="310">Mínimo de ropa: igual o mayor</text>
+<text x="10" y="334" fill="var(--accent)">D</text><text x="34" y="334">C vale solo a esta distancia</text>
+<text x="10" y="358" fill="var(--accent)">E</text><text x="34" y="358">¿Cambió el equipo? ¿Pasó el plazo?</text>
+</g>
+</svg>

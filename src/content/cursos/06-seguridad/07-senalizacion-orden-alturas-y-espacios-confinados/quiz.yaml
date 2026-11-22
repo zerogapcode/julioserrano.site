@@ -1,0 +1,97 @@
+# Autoevaluación de M6-L07 · Señalización, orden, alturas y espacios confinados
+# 8 preguntas; p05, p06 y p07 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "En la puerta de un cuarto eléctrico ves un triángulo amarillo con un rayo. ¿Qué significa?"
+    opciones:
+      - { texto: "Advertencia: hay riesgo eléctrico.", correcta: true, retro: "Correcto: el triángulo amarillo es la forma y el color de las señales de advertencia, y el rayo indica el riesgo eléctrico." }
+      - { texto: "Prohibición: no se puede entrar bajo ninguna circunstancia.", retro: "Las prohibiciones son círculos rojos con una barra. El triángulo avisa de un riesgo; quien está autorizado y sigue el procedimiento puede entrar." }
+      - { texto: "Obligación: debes usar casco y guantes.", retro: "Las obligaciones son círculos azules con el equipo o la acción que debes realizar." }
+      - { texto: "Condición segura: la instalación está sin tensión.", retro: "Las condiciones seguras son cuadrados o rectángulos verdes. Ninguna señal indica que no haya tensión: eso solo se comprueba con un instrumento." }
+    explicacion: "El color y la forma dicen el tipo de mensaje: el triángulo amarillo advierte de un peligro. La señal informa, pero no protege ni indica el estado de la instalación."
+    dificultad: 1
+
+  - id: p02
+    tipo: relacionar
+    enunciado: "Relaciona cada familia de señales con su color y forma."
+    pares:
+      - { izquierda: "Prohibición", derecha: "Rojo, círculo con barra" }
+      - { izquierda: "Advertencia", derecha: "Amarillo, triángulo" }
+      - { izquierda: "Obligación", derecha: "Azul, círculo" }
+      - { izquierda: "Condición segura", derecha: "Verde, cuadrado o rectángulo" }
+    explicacion: "El color da el tipo de mensaje y la forma lo confirma aunque el color se desvanezca. Así una señal se entiende de lejos y por personas que no distinguen bien los colores."
+    dificultad: 1
+
+  - id: p03
+    tipo: numerica
+    enunciado: "Debes apoyar una escalera en el borde de una plataforma que está a 3,6 m del piso. Según la regla 4:1, ¿a qué distancia de la pared va la base?"
+    respuesta: { valor: 0.9, unidad: "m", tolerancia: { abs: 0.02 }, decimales: 2 }
+    verificar: { expr: "3.6/4" }
+    erroresComunes:
+      - { valor: 14.4, tolerancia: { abs: 0.1 }, retro: "Multiplicaste la altura por 4. La base va a la cuarta parte de la altura: divide entre 4." }
+      - { valor: 3.6, tolerancia: { abs: 0.1 }, retro: "3,6 m es la altura hasta el apoyo, no la separación de la base." }
+      - { valor: 1.8, tolerancia: { abs: 0.05 }, retro: "Dividiste entre 2. La regla 4:1 pide 1 de separación por cada 4 de altura." }
+    explicacion: "d = h / 4 = 3,6 m / 4 = 0,9 m. Con esa separación la escalera queda a unos 76° con el piso. Además debe sobresalir 1 m por encima del apoyo."
+    dificultad: 1
+
+  - id: p04
+    tipo: ordenar
+    enunciado: "Ordena los pasos para entrar a una bóveda de transformadores, desde el primero hasta la entrada."
+    elementos:
+      - "Evaluar los peligros y preparar el permiso de entrada."
+      - "Aislar las energías con bloqueo y delimitar la zona."
+      - "Medir la atmósfera desde afuera: oxígeno, inflamables y tóxicos."
+      - "Ventilar y repetir las mediciones hasta que estén en rango."
+      - "Dejar al vigía afuera, con comunicación y el plan de rescate listo, y firmar el permiso."
+      - "Entrar, midiendo la atmósfera de forma continua."
+    explicacion: "Primero se evalúa y se prepara el permiso. Luego se aísla la energía y se mide desde afuera, antes de que nadie respire ese aire; si hace falta, se ventila y se mide otra vez. Con el vigía y el rescate en su sitio y el permiso firmado se entra, y la medición continúa mientras dura el trabajo."
+    dificultad: 2
+
+  - id: p05
+    tipo: verdadero-falso
+    repasoDe: M6-L02
+    enunciado: "Si tienes motivos razonables para creer que entrar a una bóveda sin permiso ni vigía pone en riesgo tu vida, puedes rehusarte a entrar y avisar por el canal previsto."
+    respuesta: true
+    retroVerdadero: "Correcto: es el peligro inminente que viste en M6-L02. Te rehúsas, avisas y exiges que se cumplan las condiciones de seguridad."
+    retroFalso: "Es verdadero: ante un riesgo inminente para tu vida o tu salud, la ley te permite rehusarte a continuar y avisar, sin perder tus derechos."
+    explicacion: "El derecho a rehusarse ante un peligro inminente (M6-L02) aplica con claridad cuando faltan el permiso, la medición de la atmósfera o el vigía. Hay que avisar por el canal previsto en el programa de SST."
+    dificultad: 1
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M6-L04
+    enunciado: "Debes entrar a la bóveda a revisar un seccionador. ¿Qué haces con la energía eléctrica antes de entrar?"
+    opciones:
+      - { texto: "Abres, bloqueas y etiquetas la fuente y compruebas la ausencia de tensión.", correcta: true, retro: "Correcto: es el bloqueo de M6-L04 más la verificación de ausencia de tensión de las cinco reglas de oro." }
+      - { texto: "Colocas un cartel de «No operar» y entras.", retro: "El cartel solo informa. Sin candado, alguien puede reenergizar mientras estás adentro." }
+      - { texto: "Confías en que el interruptor esté abierto porque lo viste desde afuera.", retro: "Ver un interruptor abierto no prueba que no haya tensión: puede haber otra fuente o realimentación." }
+      - { texto: "Entras rápido, con la bóveda con tensión, para pasar menos tiempo adentro.", retro: "El tiempo corto no reduce el peligro de un contacto o de un arco; el trabajo sin tensión es la regla." }
+    explicacion: "En una bóveda con equipos eléctricos se suma el riesgo eléctrico al del espacio confinado. Por eso se aísla la energía con bloqueo y etiquetado y se verifica la ausencia de tensión antes de que alguien entre."
+    dificultad: 2
+
+  - id: p07
+    tipo: opcion-multiple
+    repasoDe: M6-L03
+    enunciado: "¿Cuáles de estas acciones forman parte del trabajo sin tensión (cinco reglas de oro)? Marca todas las correctas."
+    opciones:
+      - { texto: "Desconectar de todas las fuentes de tensión.", correcta: true, retro: "Sí: es la primera regla; incluye todas las fuentes posibles, también la planta o un equipo de respaldo." }
+      - { texto: "Prevenir cualquier realimentación, con bloqueo.", correcta: true, retro: "Sí: evita que alguien o algo reenergice mientras trabajas." }
+      - { texto: "Verificar la ausencia de tensión con un instrumento adecuado.", correcta: true, retro: "Sí: se prueba el instrumento antes y después de medir." }
+      - { texto: "Delimitar la zona y señalizarla.", correcta: true, retro: "Sí: señalizar y proteger las partes vecinas con tensión es parte de las reglas." }
+      - { texto: "Confiar en que la etiqueta diga «desenergizado».", retro: "No: una etiqueta puede estar equivocada; solo cuenta lo que mide el instrumento." }
+    explicacion: "Las cinco reglas de oro llevan a una condición de trabajo sin tensión. La señalización de la zona forma parte de ellas, pero nunca sustituye al bloqueo ni a la verificación de ausencia de tensión."
+    dificultad: 2
+
+  - id: p08
+    tipo: opcion-unica
+    enunciado: "Antes de entrar a una bóveda, el medidor marca 18,0 % de oxígeno. ¿Qué haces?"
+    opciones:
+      - { texto: "No entras: ventilas con aire forzado y vuelves a medir.", correcta: true, retro: "Correcto: 18,0 % está por debajo del mínimo de referencia de 19,5 %; el aire no es seguro hasta que la medición vuelva a rango." }
+      - { texto: "Entras con la linterna encendida y sales si te mareas.", retro: "La falta de oxígeno puede hacerte perder el conocimiento sin aviso; la linterna no mide nada." }
+      - { texto: "Entras con una mascarilla de tela o quirúrgica.", retro: "Una mascarilla de tela no aporta oxígeno: solo un equipo de respiración autónomo o de aire suministrado, con formación, lo haría." }
+      - { texto: "Metes oxígeno puro para subir el porcentaje.", retro: "El oxígeno puro aumenta el riesgo de incendio y no es ventilación; se ventila con aire." }
+    explicacion: "Como referencia, el oxígeno debe estar entre 19,5 % y 23,5 %. Con 18,0 % la atmósfera es deficiente: se ventila con aire forzado y se mide de nuevo; mientras tanto, nadie entra."
+    dificultad: 2

@@ -1,0 +1,77 @@
+---
+/**
+ * <Revision id="m5-l03-r02" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(A)(1)"
+ *   motivo="…" confianza="media" estado="pendiente">texto</Revision>   (contratos §5)
+ *
+ * - estado pendiente / corregido → insignia «En revisión técnica» (borde discontinuo ámbar) con
+ *   tipo y referencia en un <details> (bloque) o en un botón que abre un popover (en línea;
+ *   funciona con toque y teclado, se cierra con Esc; sin soporte de popover el texto queda visible).
+ * - estado aprobado → sin marca visual (queda como rastro en el código fuente).
+ * - MOSTRAR_RETENIDO=1 (npm run revisar) → además muestra id y motivo.
+ * Funciona dentro de un párrafo (en línea, <span>) o envolviendo bloques (<div>).
+ */
+import { TIPOS_REVISION } from '../../lib/content/revisiones.ts';
+import { mostrarTodo } from '../../lib/content/publish.ts';
+import { contieneBloques } from '../../lib/markdown/html.ts';
+
+interface Props {
+  id: string;
+  tipo: 'normativa' | 'tabla' | 'seguridad' | 'medico' | 'legal' | 'dato-local' | 'fabricante';
+  severidad: 'baja' | 'media' | 'alta';
+  ref?: string;
+  motivo?: string;
+  confianza?: 'alta' | 'media' | 'baja';
+  estado?: 'pendiente' | 'corregido' | 'aprobado';
+}
+const { id, tipo, severidad, ref, motivo, confianza, estado = 'pendiente' } = Astro.props;
+const donde = `<Revision id="${id}">`;
+if (!id || !/^[a-z0-9]+(?:-[a-z0-9]+)*-r\d\d$/.test(id)) throw new Error(`${donde}: id inválido; formato «<codigo>-rNN» (p. ej. m5-l03-r02).`);
+if (!(TIPOS_REVISION as readonly string[]).includes(tipo)) throw new Error(`${donde}: tipo «${tipo}» inválido (${TIPOS_REVISION.join(', ')}).`);
+if (!['baja', 'media', 'alta'].includes(severidad)) throw new Error(`${donde}: severidad «${severidad}» inválida (baja, media, alta).`);
+if (!['pendiente', 'corregido', 'aprobado'].includes(estado)) throw new Error(`${donde}: estado «${estado}» inválido (pendiente, corregido, aprobado).`);
+if (confianza !== undefined && !['alta', 'media', 'baja'].includes(confianza)) throw new Error(`${donde}: confianza «${confianza}» inválida.`);
+
+const NOMBRE_TIPO: Record<string, string> = {
+  normativa: 'Norma', tabla: 'Tabla normativa', seguridad: 'Seguridad', medico: 'Salud',
+  legal: 'Legal', 'dato-local': 'Dato local', fabricante: 'Dato de fabricante',
+};
+const revisar = import.meta.env.MOSTRAR_RETENIDO === '1' || mostrarTodo();
+const marcada = estado !== 'aprobado';
+const html = (await Astro.slots.render('default')) ?? '';
+const bloque = contieneBloques(html);
+const datos = {
+  'data-revision-id': id,
+  'data-revision-tipo': tipo,
+  'data-revision-severidad': severidad,
+  'data-revision-estado': estado,
+  'data-revision-confianza': confianza,
+  'data-revision-ref': ref,
+};
+const tipoTxt = NOMBRE_TIPO[tipo] ?? tipo;
+const resumen = `Tipo: ${tipoTxt}${ref ? `. Referencia: ${ref}` : ''}.`;
+const idInfo = `rev-${id}`;
+const retenido = `${id} · ${estado}${severidad === 'alta' ? ' · severidad alta' : ''}${motivo ? ` · ${motivo}` : ''}`;
+---
+{bloque ? (
+  <div class={`mx-rev mx-rev--bloque mx-rev--${estado}`} {...datos}>
+    {marcada && (
+      <details class="mx-rev-insignia" data-pagefind-ignore>
+        <summary>
+          <svg class="mx-icono" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.2"/><path d="M10 5.5v5l3 2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          En revisión técnica
+        </summary>
+        <div class="mx-rev-detalle">
+          <dl>
+            <dt>Tipo</dt><dd>{tipoTxt}</dd>
+            {ref && (<><dt>Referencia</dt><dd>{ref}</dd></>)}
+          </dl>
+          <p>Este pasaje está pendiente de revisión técnica por el autor del curso.</p>
+        </div>
+      </details>
+    )}
+    {revisar && <p class="mx-rev-retenido" data-pagefind-ignore>{retenido}</p>}
+    <div class="mx-rev-cuerpo"><Fragment set:html={html} /></div>
+  </div>
+) : (
+  <span class={`mx-rev mx-rev--linea mx-rev--${estado}`} {...datos}><Fragment set:html={html.trim()} />{marcada && <><button type="button" class="mx-chip mx-rev-chip" popovertarget={idInfo} data-pagefind-ignore>En revisión técnica</button><span class="mx-tt-pop" id={idInfo} popover data-pagefind-ignore><span class="mx-tt-txt"><strong class="mx-tt-tit">En revisión técnica.</strong> {resumen} Este pasaje está pendiente de revisión técnica por el autor del curso.</span> <button type="button" class="mx-tt-cerrar" popovertarget={idInfo} popovertargetaction="hide">Cerrar</button></span></>}{revisar && <> <span class="mx-rev-retenido" data-pagefind-ignore>{retenido}</span></>}</span>
+)}

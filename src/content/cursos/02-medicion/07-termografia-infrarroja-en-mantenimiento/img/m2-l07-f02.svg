@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 452" role="img" font-family="JetBrains Mono, monospace">
+<title>Termograma esquemático de un interruptor trifásico: el terminal de salida de L2 marca 67 °C y las otras dos fases, 41 y 40 °C, con corrientes parecidas</title>
+<rect x="70" y="24" width="236" height="134" fill="var(--off)" fill-opacity="0.3" stroke="var(--fg-2)" stroke-width="2"/>
+<rect x="170" y="62" width="36" height="46" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="188" y="48" font-size="13" fill="var(--fg)" text-anchor="middle">-Q3</text>
+<text x="82" y="142" font-size="12" fill="var(--muted)">Interruptor</text>
+<ellipse cx="188" cy="170" rx="46" ry="38" fill="var(--accent)" fill-opacity="0.3"/>
+<ellipse cx="188" cy="170" rx="31" ry="27" fill="var(--fault)" fill-opacity="0.5"/>
+<rect x="103" y="150" width="30" height="32" fill="var(--off)" fill-opacity="0.6" stroke="var(--fg-2)" stroke-width="2"/>
+<rect x="243" y="150" width="30" height="32" fill="var(--off)" fill-opacity="0.6" stroke="var(--fg-2)" stroke-width="2"/>
+<rect x="108" y="182" width="20" height="170" fill="var(--off)" fill-opacity="0.45" stroke="var(--muted)" stroke-width="1.5"/>
+<rect x="248" y="182" width="20" height="170" fill="var(--off)" fill-opacity="0.45" stroke="var(--muted)" stroke-width="1.5"/>
+<rect x="178" y="182" width="20" height="30" fill="var(--fault)" fill-opacity="1"/>
+<rect x="178" y="212" width="20" height="30" fill="var(--fault)" fill-opacity="0.5"/>
+<rect x="178" y="242" width="20" height="34" fill="var(--accent)" fill-opacity="0.6"/>
+<rect x="178" y="276" width="20" height="38" fill="var(--accent)" fill-opacity="0.25"/>
+<rect x="178" y="314" width="20" height="38" fill="var(--off)" fill-opacity="0.45"/>
+<rect x="178" y="182" width="20" height="170" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+<rect x="173" y="150" width="30" height="32" fill="var(--fault)" stroke="var(--fg-2)" stroke-width="2"/>
+<g stroke="var(--fg)" stroke-width="1.5" fill="none"><circle cx="118" cy="198" r="5"/><line x1="108" y1="198" x2="112" y2="198"/><line x1="124" y1="198" x2="128" y2="198"/><line x1="118" y1="188" x2="118" y2="192"/><line x1="118" y1="204" x2="118" y2="208"/></g>
+<g stroke="var(--fg)" stroke-width="1.5" fill="none"><circle cx="188" cy="198" r="5"/><line x1="178" y1="198" x2="182" y2="198"/><line x1="194" y1="198" x2="198" y2="198"/><line x1="188" y1="188" x2="188" y2="192"/><line x1="188" y1="204" x2="188" y2="208"/></g>
+<g stroke="var(--fg)" stroke-width="1.5" fill="none"><circle cx="258" cy="198" r="5"/><line x1="248" y1="198" x2="252" y2="198"/><line x1="264" y1="198" x2="268" y2="198"/><line x1="258" y1="188" x2="258" y2="192"/><line x1="258" y1="204" x2="258" y2="208"/></g>
+<circle cx="236" cy="128" r="10" fill="none" stroke="var(--fg)" stroke-width="1.5"/>
+<text x="236" y="132" font-size="12" fill="var(--fg)" text-anchor="middle">1</text>
+<line x1="229" y1="135" x2="205" y2="155" stroke="var(--fg)" stroke-width="1.5"/>
+<g font-size="13" fill="var(--fg)" text-anchor="middle">
+<text x="118" y="374">L1</text><text x="188" y="374">L2</text><text x="258" y="374">L3</text>
+<text x="118" y="392">41 °C</text><text x="188" y="392" font-weight="500" fill="var(--fault)">67 °C</text><text x="258" y="392">40 °C</text>
+</g>
+<g font-size="12" fill="var(--muted)" text-anchor="middle">
+<text x="118" y="409">21 A</text><text x="188" y="409">22 A</text><text x="258" y="409">20 A</text>
+</g>
+<text x="20" y="430" font-size="12" fill="var(--muted)">⊕ punto de medida sobre el aislamiento (ε = 0,95)</text>
+<text x="20" y="446" font-size="12" fill="var(--muted)">Aire junto al tablero: 33 °C</text>
+<text x="352" y="20" font-size="12" fill="var(--fg-2)">°C</text>
+<rect x="352" y="30" width="22" height="44" fill="var(--fault)" fill-opacity="1" stroke="var(--muted)" stroke-width="1"/>
+<rect x="352" y="74" width="22" height="44" fill="var(--fault)" fill-opacity="0.5" stroke="var(--muted)" stroke-width="1"/>
+<rect x="352" y="118" width="22" height="44" fill="var(--accent)" fill-opacity="0.6" stroke="var(--muted)" stroke-width="1"/>
+<rect x="352" y="162" width="22" height="44" fill="var(--accent)" fill-opacity="0.25" stroke="var(--muted)" stroke-width="1"/>
+<rect x="352" y="206" width="22" height="44" fill="var(--off)" fill-opacity="0.45" stroke="var(--muted)" stroke-width="1"/>
+<text x="382" y="34" font-size="12" fill="var(--fg-2)">70</text>
+<text x="382" y="78" font-size="12" fill="var(--fg-2)">63</text>
+<text x="382" y="122" font-size="12" fill="var(--fg-2)">56</text>
+<text x="382" y="166" font-size="12" fill="var(--fg-2)">49</text>
+<text x="382" y="210" font-size="12" fill="var(--fg-2)">42</text>
+<text x="382" y="254" font-size="12" fill="var(--fg-2)">35</text>
+<circle cx="324" cy="296" r="10" fill="none" stroke="var(--fg)" stroke-width="1.5"/>
+<text x="324" y="300" font-size="12" fill="var(--fg)" text-anchor="middle">1</text>
+<g font-size="12" fill="var(--fg)">
+<text x="340" y="300">Calor máximo</text>
+<text x="340" y="316">en el terminal</text>
+<text x="340" y="332">de L2; baja</text>
+<text x="340" y="348">por el cable</text>
+</g>
+</svg>

@@ -1,0 +1,106 @@
+# Autoevaluación de M5-L09 · Introducción al PLC: de los relés al lenguaje ladder
+# 8 preguntas; p06, p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "El paro -S1 está cableado con su contacto NC 11-12 a la entrada %IX0.0. ¿Con qué instrucción lo programas en el renglón de -K1?"
+    opciones:
+      - { texto: "Con un contacto NA `| |` de %IX0.0.", correcta: true, retro: "Correcto: con -S1 en reposo la entrada tiene tensión y vale 1, así que el contacto `| |` conduce; al pulsar o con un cable roto vale 0 y abre el renglón." }
+      - { texto: "Con un contacto NC `|/|` de %IX0.0, porque el pulsador es NC.", retro: "Ese es el error de traducción: con -S1 en reposo %IX0.0 = 1 y el `|/|` queda abierto. La máquina solo arrancaría con el paro pulsado." }
+      - { texto: "Con una bobina `( )` de %IX0.0.", retro: "Las entradas las escribe el PLC en la fase de lectura; el programa solo las consulta con contactos. Una bobina sobre una entrada no tiene sentido." }
+      - { texto: "Da igual: el PLC corrige el tipo de contacto solo.", retro: "El PLC no sabe cómo está cableado el pulsador: solo ve si el borne tiene tensión. La instrucción tiene que corresponder al cableado." }
+    explicacion: "El contacto del programa pregunta si el borne tiene tensión, no cómo está dibujado el pulsador. -S1 cableado NC da 1 en reposo; por eso se programa `| |`. Así, pulsar el paro o romper el cable llevan la entrada a 0 y paran el motor."
+    dificultad: 2
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Un PLC tiene un ciclo de 15 ms, un filtro de entrada de 4 ms y un relé de salida que tarda 12 ms en abrir. ¿Cuál es el tiempo de respuesta en el peor caso, desde que pulsas Paro hasta que abre el relé de salida?"
+    respuesta: { valor: 46, unidad: "ms", tolerancia: { abs: 0.5 }, decimales: 0 }
+    verificar: { expr: "4+2*15+12" }
+    erroresComunes:
+      - { valor: 31, tolerancia: { abs: 0.5 }, retro: "Contaste un solo ciclo. En el peor caso el pulso llega justo después de la lectura: se pierde casi un ciclo esperando y se necesita otro para ejecutar y escribir." }
+      - { valor: 30, tolerancia: { abs: 0.5 }, retro: "Sumaste solo los dos ciclos. Falta el filtro de entrada (4 ms) y el relé de salida (12 ms)." }
+      - { valor: 19, tolerancia: { abs: 0.5 }, retro: "Ese es el pulso mínimo que el PLC ve siempre (ciclo + filtro), no el tiempo de respuesta." }
+    explicacion: "t = filtro + 2 · ciclo + relé = 4 ms + 2 · 15 ms + 12 ms = 46 ms."
+    dificultad: 2
+
+  - id: p03
+    tipo: ordenar
+    enunciado: "Ordena las fases de un ciclo de barrido del PLC, empezando por la que toma la información de los bornes."
+    elementos:
+      - "Lee todas las entradas y las copia en la imagen de proceso."
+      - "Ejecuta el programa renglón por renglón, de arriba abajo, con esa imagen."
+      - "Escribe las salidas calculadas en los bornes."
+      - "Hace diagnóstico y comunicaciones, y vuelve a empezar."
+    explicacion: "El PLC lee, ejecuta y escribe, y luego atiende sus tareas internas antes de leer otra vez. Por eso un cambio en una entrada a mitad del ciclo se ve en el ciclo siguiente, y una salida cambia en el borne solo en la fase de escritura."
+    dificultad: 1
+
+  - id: p04
+    tipo: verdadero-falso
+    enunciado: "Basta con llevar la seta de emergencia a una entrada de un PLC estándar y programar que abra la salida de -K1."
+    respuesta: false
+    retroVerdadero: "Es falso: si el relé de la salida se suelda o el programa falla, ningún renglón puede parar el motor. La emergencia tiene que cortar fuera del PLC estándar."
+    retroFalso: "Correcto: la seta corta la energía fuera del PLC, por ejemplo en serie con la bobina de -K1, o se usa un equipo de seguridad. El PLC puede recibir además un contacto, solo para saber lo que pasó."
+    explicacion: "Un relé de salida soldado mantiene -K1 energizado aunque el programa abra la salida, y hasta con la CPU en STOP. Por eso la parada de emergencia no debe depender solo de un PLC estándar (ver IEC 60204-1)."
+    dificultad: 1
+
+  - id: p05
+    tipo: relacionar
+    enunciado: "Relaciona cada lenguaje de IEC 61131-3 con su descripción."
+    pares:
+      - { izquierda: "LD (ladder)", derecha: "Renglones de contactos y bobinas entre dos barras" }
+      - { izquierda: "FBD", derecha: "Bloques de función unidos por líneas de señal" }
+      - { izquierda: "ST", derecha: "Texto con instrucciones parecido a un lenguaje de computación" }
+      - { izquierda: "SFC", derecha: "Etapas y transiciones para máquinas que trabajan por pasos" }
+    explicacion: "Los cuatro lenguajes pueden convivir en un mismo proyecto. El ladder es el más cercano al esquema de relés; SFC organiza secuencias y ST conviene para cálculos."
+    dificultad: 1
+
+  - id: p06
+    tipo: encontrar-falla
+    repasoDe: M5-L04
+    enunciado: "Este es el mando de relés que luego se pasa al PLC. Revisa el síntoma: ¿cuál es el elemento defectuoso más probable?"
+    esquema: |
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F2 = rele-termico
+      S1 = pulsador "Paro"
+      S2 = pulsador "Marcha"
+      K1 = contactor
+      H1 = lampara verde "Marcha"
+      H2 = lampara ambar "Falla"
+      via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+      via: K1[43-44] H1
+      via: F2[97-98] H2
+    sintoma: "Al pulsar -S2 no pasa nada: -K1 no entra, -H1 y -H2 están apagadas. El fusible -F3 está sano."
+    candidatos:
+      - { id: "K1:13-14", etiqueta: "-K1 (13-14)", retro: "La retención solo actúa después de que -K1 entra. Con ella abierta, el motor marcharía mientras mantienes -S2." }
+      - { id: "S1:11-12", etiqueta: "-S1 (11-12)", correcta: true, retro: "Correcto: si el NC del paro está abierto o su cable cortado, la vía se corta antes de la marcha y nada arranca. Es justo la falla segura que se busca al cablear el paro NC." }
+      - { id: "F2:95-96", etiqueta: "-F2 (95-96)", retro: "Si -F2 estuviera disparado, su 97-98 encendería -H2, y está apagada." }
+      - { id: "H1", etiqueta: "Lámpara -H1", retro: "Una lámpara fundida no impide que -K1 entre: el motor arrancaría igual." }
+    explicacion: "Con -F3 sano y -H2 apagada, -F2 no ha disparado. Lo que queda en serie antes de la marcha es -S1 (11-12) y sus cables (conductores 2 y 3). Una pulsación de -S2 que no hace nada apunta al paro. Se verifica con el tablero sin tensión y bloqueado, con el óhmetro sobre 11-12."
+    dificultad: 2
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M5-L06
+    enunciado: "En el estrella–triángulo con relés, -K4 es un temporizador a la conexión de 6 s. En el PLC lo reemplazas por un bloque TON. ¿Qué valor pones en PT?"
+    opciones:
+      - { texto: "`T#6s`, el tiempo preseleccionado.", correcta: true, retro: "Correcto: PT es el tiempo preseleccionado; Q sube cuando IN lleva PT en 1, igual que el 15-18 de -K4 cierra a los 6 s." }
+      - { texto: "El tiempo transcurrido, que se lee en ET.", retro: "ET es una salida del bloque: muestra cuánto lleva contando. El tiempo que fijas es PT." }
+      - { texto: "0, porque el TON cuenta hasta que se le quite la entrada.", retro: "Con PT en 0, Q subiría de inmediato y el motor pasaría a triángulo sin esperar." }
+    explicacion: "El TON tiene IN (entrada), PT (tiempo preseleccionado), Q (salida) y ET (tiempo transcurrido). Con PT = T#6s hace lo que el temporizador -K4: espera 6 s con la entrada activa y luego conmuta."
+    dificultad: 2
+
+  - id: p08
+    tipo: opcion-multiple
+    repasoDe: M5-L02
+    enunciado: "En el esquema de relés, ¿cuáles de estos contactos de -K1 son NA y podrían ser la retención que en el ladder se programa como %QX0.0 `| |`? Marca todos los correctos."
+    opciones:
+      - { texto: "13-14", correcta: true, retro: "Sí: cifras de función 3-4, NA auxiliar; es la retención habitual." }
+      - { texto: "23-24", correcta: true, retro: "Sí: también es NA auxiliar (cifras 3-4)." }
+      - { texto: "21-22", retro: "No: las cifras 1-2 indican NC; se abre cuando -K1 entra." }
+      - { texto: "A1-A2", retro: "No: A1-A2 son los bornes de la bobina, no un contacto." }
+    explicacion: "La segunda cifra del borne indica la función: 3-4 es NA y 1-2 es NC. En el PLC la retención ya no necesita un contacto físico: es un contacto del programa sobre la propia salida %QX0.0."
+    dificultad: 1

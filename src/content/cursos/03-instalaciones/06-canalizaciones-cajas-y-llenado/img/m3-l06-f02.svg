@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 350" role="img" font-family="JetBrains Mono, monospace">
+<title>Camino de la corriente de falla en tubería metálica y en PVC</title>
+<desc>Arriba: tablero, interruptor y tubería EMT o RMC hasta un equipo. La fase toca la carcasa del equipo y la corriente de falla vuelve al tablero por la pared metálica de la tubería, a través de uniones firmes; el interruptor dispara. Abajo: el mismo tramo en PVC, que no conduce; la corriente de falla vuelve por el conductor de puesta a tierra de equipos que va dentro del tubo.</desc>
+<text x="10" y="16" font-size="13" font-weight="700" fill="var(--fg)">EMT o RMC: vuelve por la tubería</text>
+<rect x="10" y="30" width="66" height="96" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="43" y="48" font-size="12" fill="var(--fg)" text-anchor="middle">Tablero</text>
+<rect x="34" y="71" width="18" height="18" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="43" y="106" font-size="12" fill="var(--muted)" text-anchor="middle">-Q1</text>
+<line x1="52" y1="80" x2="392" y2="80" stroke="var(--accent)" stroke-width="2"/>
+<text x="100" y="75" font-size="12" fill="var(--accent)">L</text>
+<line x1="76" y1="58" x2="350" y2="58" stroke="var(--fg-2)" stroke-width="5"/>
+<line x1="76" y1="102" x2="350" y2="102" stroke="var(--fg-2)" stroke-width="5"/>
+<rect x="160" y="52" width="10" height="56" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<rect x="255" y="52" width="10" height="56" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="212" y="48" font-size="12" fill="var(--muted)" text-anchor="middle">uniones firmes</text>
+<rect x="350" y="40" width="100" height="80" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="400" y="58" font-size="12" fill="var(--fg)" text-anchor="middle">Equipo</text>
+<polyline points="392,80 400,90 392,98 404,110 398,120" fill="none" stroke="var(--fault)" stroke-width="2"/>
+<text x="420" y="86" font-size="12" fill="var(--fault)" text-anchor="middle">falla</text>
+<line x1="345" y1="112" x2="84" y2="112" stroke="var(--fault)" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="300,112 309,107 309,117" fill="var(--fault)"/>
+<polygon points="200,112 209,107 209,117" fill="var(--fault)"/>
+<polygon points="110,112 119,107 119,117" fill="var(--fault)"/>
+<text x="212" y="132" font-size="12" fill="var(--fault)" text-anchor="middle">retorno por la pared metálica</text>
+<text x="43" y="142" font-size="12" fill="var(--ok)" text-anchor="middle">dispara</text>
+<line x1="10" y1="168" x2="450" y2="168" stroke="var(--line-2)" stroke-width="1"/>
+<text x="10" y="194" font-size="13" font-weight="700" fill="var(--fg)">PVC: vuelve por el conductor de tierra</text>
+<rect x="10" y="208" width="66" height="96" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="43" y="226" font-size="12" fill="var(--fg)" text-anchor="middle">Tablero</text>
+<rect x="34" y="249" width="18" height="18" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="43" y="284" font-size="12" fill="var(--muted)" text-anchor="middle">-Q1</text>
+<line x1="52" y1="258" x2="392" y2="258" stroke="var(--accent)" stroke-width="2"/>
+<text x="100" y="253" font-size="12" fill="var(--accent)">L</text>
+<line x1="76" y1="236" x2="350" y2="236" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 4"/>
+<line x1="76" y1="280" x2="350" y2="280" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="212" y="226" font-size="12" fill="var(--muted)" text-anchor="middle">PVC: no conduce</text>
+<line x1="60" y1="270" x2="380" y2="270" stroke="var(--ok)" stroke-width="2"/>
+<line x1="60" y1="270" x2="60" y2="296" stroke="var(--ok)" stroke-width="2"/>
+<rect x="350" y="218" width="100" height="80" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="400" y="236" font-size="12" fill="var(--fg)" text-anchor="middle">Equipo</text>
+<polyline points="392,258 400,268 392,276 404,288 398,298" fill="none" stroke="var(--fault)" stroke-width="2"/>
+<text x="420" y="264" font-size="12" fill="var(--fault)" text-anchor="middle">falla</text>
+<polygon points="300,270 309,265 309,275" fill="var(--fault)"/>
+<polygon points="200,270 209,265 209,275" fill="var(--fault)"/>
+<polygon points="110,270 119,265 119,275" fill="var(--fault)"/>
+<text x="212" y="310" font-size="12" fill="var(--fault)" text-anchor="middle">retorno por el conductor de tierra</text>
+<text x="43" y="320" font-size="12" fill="var(--ok)" text-anchor="middle">dispara</text>
+</svg>

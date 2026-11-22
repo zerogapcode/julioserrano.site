@@ -1,0 +1,75 @@
+{
+  "id": "iec-60034-30-1-ie-60hz-4p",
+  "titulo": "Eficiencias nominales mínimas por clase IE, motores de 4 polos a 60 Hz",
+  "norma": "IEC 60034-30-1:2014",
+  "seccion": "Tablas de 60 Hz (IE1–IE4)",
+  "edicionTranscrita": "IEC 60034-30-1:2014 (Ed. 1.0, 2014-03), «Nominal efficiency limits (%) for 60 Hz», columna de 4 polos / 1800 min⁻¹: Tabla 4 (IE1), Tabla 6 (IE2), Tabla 8 (IE3) y Tabla 10 (IE4). La numeración se confirmó con el índice de la muestra oficial de la norma publicada en iTeh. No se consultó el texto oficial completo, que es de pago. Los valores salen de la reproducción literal de esas tablas en el proyecto de norma saudí SASO IEC 60034-30-1 («IEC 60034-30-1 Ed 1.0, MOD»), notificado a la OMC en 2017, donde son las Tablas 2 a 5. Las 80 celdas transcritas coinciden con ese documento. Esta tabla no está en el CEN (FONDONORMA 200) ni en el NEC, así que no aplica la prioridad CEN/NEC.",
+  "fuentes": [
+    "https://members.wto.org/crnattachments/2017/TBT/SAU/17_5108_00_e.pdf",
+    "https://cdn.standards.iteh.ai/samples/19304/87264c341ee9453fabf58933851aa67a/IEC-60034-30-1-2014.pdf",
+    "https://cdn.standards.iteh.ai/samples/iec/iec-60034-30-1-2025/10c5fa52ef7d431a9284e966e3b4ff6a/iec-60034-30-1-2025.pdf",
+    "https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-431/subpart-B/section-431.25",
+    "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-10?part=431&section=431.25",
+    "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-10?part=431&section=431.446",
+    "https://www.law.cornell.edu/cfr/text/10/431.25",
+    "https://library.e.abb.com/public/db64d153e3c346938e18916e66fb1d0d/9AKK107319%20EN%2005-2018_20848_ABB_Technical_note_IEC_60034_30_1.pdf",
+    "https://shop.tecogrp.com/?p=130185",
+    "https://en.wikipedia.org/wiki/Premium_efficiency"
+  ],
+  "descripcion": "Eficiencia nominal mínima a plena carga (%) que debe tener un motor de inducción de 4 polos (1800 min⁻¹) alimentado a 60 Hz para clasificarse como IE1, IE2, IE3 o IE4 según IEC 60034-30-1:2014, de 0,75 a 185 kW. Es la tabla que aplica a la red venezolana de 60 Hz; las tablas de 50 Hz tienen otros valores y otra serie de potencias.",
+  "columnas": [
+    { "id": "kw", "titulo": "Potencia nominal", "unidad": "kW" },
+    { "id": "ie1", "titulo": "IE1 (eficiencia estándar)", "unidad": "%" },
+    { "id": "ie2", "titulo": "IE2 (alta eficiencia)", "unidad": "%" },
+    { "id": "ie3", "titulo": "IE3 (eficiencia premium)", "unidad": "%" },
+    { "id": "ie4", "titulo": "IE4 (eficiencia superpremium)", "unidad": "%" }
+  ],
+  "filas": [
+    { "kw": 0.75, "ie1": 77, "ie2": 78, "ie3": 83.5, "ie4": 85.5 },
+    { "kw": 1.1, "ie1": 79, "ie2": 84, "ie3": 86.5, "ie4": 87.5 },
+    { "kw": 1.5, "ie1": 81.5, "ie2": 84, "ie3": 86.5, "ie4": 88.5 },
+    { "kw": 2.2, "ie1": 83, "ie2": 87.5, "ie3": 89.5, "ie4": 91 },
+    { "kw": 3.7, "ie1": 85, "ie2": 87.5, "ie3": 89.5, "ie4": 91 },
+    { "kw": 5.5, "ie1": 87, "ie2": 89.5, "ie3": 91.7, "ie4": 92.4 },
+    { "kw": 7.5, "ie1": 87.5, "ie2": 89.5, "ie3": 91.7, "ie4": 92.4 },
+    { "kw": 11, "ie1": 88.5, "ie2": 91, "ie3": 92.4, "ie4": 93.6 },
+    { "kw": 15, "ie1": 89.5, "ie2": 91, "ie3": 93, "ie4": 94.1 },
+    { "kw": 18.5, "ie1": 90.5, "ie2": 92.4, "ie3": 93.6, "ie4": 94.5 },
+    { "kw": 22, "ie1": 91, "ie2": 92.4, "ie3": 93.6, "ie4": 94.5 },
+    { "kw": 30, "ie1": 91.7, "ie2": 93, "ie3": 94.1, "ie4": 95 },
+    { "kw": 37, "ie1": 92.4, "ie2": 93, "ie3": 94.5, "ie4": 95.4 },
+    { "kw": 45, "ie1": 93, "ie2": 93.6, "ie3": 95, "ie4": 95.4 },
+    { "kw": 55, "ie1": 93, "ie2": 94.1, "ie3": 95.4, "ie4": 95.8 },
+    { "kw": 75, "ie1": 93.2, "ie2": 94.5, "ie3": 95.4, "ie4": 96.2 },
+    { "kw": 90, "ie1": 93.2, "ie2": 94.5, "ie3": 95.4, "ie4": 96.2 },
+    { "kw": 110, "ie1": 93.5, "ie2": 95, "ie3": 95.8, "ie4": 96.2 },
+    { "kw": 150, "ie1": 94.5, "ie2": 95, "ie3": 96.2, "ie4": 96.5 },
+    { "kw": 185, "ie1": 94.5, "ie2": 95, "ie3": 96.2, "ie4": 96.5 }
+  ],
+  "notas": [
+    "Los valores son eficiencias nominales mínimas a plena carga, determinadas con los métodos de ensayo de IEC 60034-2-1. Un motor pertenece a la clase IE más alta cuyo límite es igual o inferior a su eficiencia asignada.",
+    "Las tablas de 60 Hz usan potencias derivadas de los hp norteamericanos: 0,75 / 1,1 / 1,5 / 2,2 / 3,7 / 5,5 / 7,5 / 11 / 15 / 18,5 / 22 / 30 / 37 / 45 / 55 / 75 / 90 / 110 / 150 / 185 / 220 kW. No tienen filas de 3, 4, 132, 160 ni 200 kW, que solo están en las tablas de 50 Hz. Dentro del alcance de 0,75 a 200 kW, la última fila tabulada es la de 185 kW; la siguiente es 220 kW.",
+    "Algunas celdas vienen de filas agrupadas de la norma. En IE1 la última fila es «150 hasta 375 kW» (94,5 % a 4 polos), y ese valor se repite aquí en 150 y 185 kW. En IE3 la fila de 185 kW sale de «185 hasta 375 kW» (96,2 %). En IE2 e IE4, las filas de 150 y 185 kW están separadas en la norma.",
+    "Potencias intermedias (apartado 5.4.5 de la norma): si la potencia está en el punto medio entre dos potencias tabuladas consecutivas o por encima, se toma la eficiencia mayor; si está por debajo, la menor. Por ejemplo, 200 kW queda por debajo del punto medio entre 185 y 220 kW (202,5 kW), así que le corresponden los valores de 185 kW. Es un valor calculado, no una fila de la tabla.",
+    "Según la nota 3 de la introducción de la norma, los niveles de 60 Hz se fijaron para que fueran compatibles con los requisitos legales de EE. UU. Desde 1,1 kW, IE2 coincide con los niveles EPAct (NEMA Energy Efficient) e IE3 con NEMA Premium (10 CFR 431.25). La fila de 0,75 kW es la excepción: IE3 = 83,5 % coincide con la norma estadounidense para motores eléctricos pequeños polifásicos de 1 hp (10 CFR 431.446: 77,0 / 83,5 / 82,5 % para 2 / 4 / 6 polos), no con NEMA Premium (85,5 %). IE2 = 78,0 % tampoco es el nivel EPAct (82,5 %).",
+    "Los valores IE4 de 75 a 185 kW (96,2 / 96,2 / 96,2 / 96,5 / 96,5 %) coinciden con la Tabla 8 de 10 CFR 431.25, apartado (n): motores cerrados de 4 polos de 100 a 250 hp, de cumplimiento obligatorio desde el 1 de junio de 2027 en EE. UU.",
+    "En la fila de 0,75 kW, IE1 (77,0 %) e IE2 (78,0 %) están separados por solo 1 punto porcentual. Es lo que dice la norma en esa fila. La propia norma advierte que las zonas sombreadas de sus tablas son cambios respecto a la edición anterior (IEC 60034-30:2008); no se pudo comprobar en el texto extraído si esta fila está sombreada.",
+    "IEC 60034-30-1:2014 fue reemplazada por la edición 2.0 de 2025. Según su lista de cambios, la edición 2025 revisa la Tabla 1, añade las tablas IE5, revisa los coeficientes de interpolación de potencias pequeñas y el Anexo A, pero no menciona cambios en las tablas IE1–IE4 de 60 Hz. Esto no se cotejó celda por celda."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "0,75 kW, IE1: la transcripción 1 daba 78,0 y la 2 daba 77,0. Se adopta 77,0 % según la Tabla 2 del proyecto SASO IEC 60034-30-1, que reproduce la Tabla 4 de la IEC (60 Hz, IE1, 4 polos; la fila completa es 74,0 / 77,0 / 72,0 / 64,0 para 2 / 4 / 6 / 8 polos). La transcripción 1 dio 78,0 de memoria, sin fuente; según ella, es el valor de la edición 2008 (IEC 60034-30), que no aplica a la edición 2014.",
+      "0,75 kW, IE2: la transcripción 1 daba 82,5 (nivel EPAct de 1 hp) y la 2 daba 78,0. Se adopta 78,0 % según la Tabla 3 del proyecto SASO, que reproduce la Tabla 6 de la IEC (la fila completa es 75,5 / 78,0 / 73,0 / 66,0). En esta fila la edición 2014 no sigue el nivel EPAct.",
+      "0,75 kW, IE3: la transcripción 1 daba 85,5 (NEMA Premium de 1 hp) y la 2 daba 83,5. Se adopta 83,5 % según la Tabla 4 del proyecto SASO, que reproduce la Tabla 8 de la IEC (la fila completa es 77,0 / 83,5 / 82,5 / 75,5). Hay confirmación independiente: los valores de 2, 4 y 6 polos coinciden exactamente con la norma estadounidense para motores pequeños polifásicos de 1 hp / 0,75 kW (10 CFR 431.446: 77,0 / 83,5 / 82,5), y la ficha de un motor Teco de 0,75 kW y 4 polos declara «IE3 (60 Hz)» con 83,5 %. En cambio, NEMA Premium (10 CFR 431.25, Tabla 8) da 85,5 % para 1 hp, 4 polos, cerrado, así que la IEC no sigue a NEMA Premium en esta fila.",
+      "0,75 kW, IE4: la transcripción 1 daba 86,5 (de memoria, sin fuente) y la 2 daba 85,5. Se adopta 85,5 % según la Tabla 5 del proyecto SASO, que reproduce la Tabla 10 de la IEC (la fila completa es 82,5 / 85,5 / 84,0 / 78,5). Es coherente con el nuevo IE3 de 83,5 %.",
+      "1,1 kW, IE4: la transcripción 1 daba 88,5 (de memoria, la propia transcripción lo marcó como dudoso) y la 2 daba 87,5. Se adopta 87,5 % según la Tabla 5 del proyecto SASO / Tabla 10 de la IEC (la fila completa es 85,5 / 87,5 / 88,5 / 81,5).",
+      "Además se comprobaron las 80 celdas de la tabla extrayendo el texto del PDF SASO. Todas coinciden con la transcripción 2. Los valores IE4 de 75 a 185 kW se cotejaron también con la Tabla 8 de 10 CFR 431.25 (eCFR), y coinciden.",
+      "Numeración de las tablas: la transcripción 2 citaba las Tablas 4, 6, 8 y 10 de la IEC. El índice de la muestra oficial de IEC 60034-30-1:2014 (iTeh) lo confirma."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

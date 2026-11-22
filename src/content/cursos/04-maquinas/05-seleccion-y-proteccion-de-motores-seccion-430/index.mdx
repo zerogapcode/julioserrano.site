@@ -1,0 +1,253 @@
+---
+codigo: M4-L05
+titulo: "Selección y protección de motores: Sección 430 del CEN"
+descripcion: "Dimensiona los conductores, la sobrecarga, la protección contra cortocircuito, el desconectador y la puesta a tierra de un motor con la Sección 430 del CEN."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Distinguir cuándo se usa la corriente de tabla y cuándo la corriente de placa de un motor."
+  - "Calcular la ampacidad mínima de los conductores de un motor y elegir su calibre."
+  - "Calcular el ajuste máximo de la sobrecarga y el valor máximo del dispositivo contra cortocircuito y falla a tierra."
+  - "Dimensionar el desconectador y el conductor de puesta a tierra de equipos de un circuito ramal de motor."
+  - "Verificar un cálculo completo con la calculadora de corriente de motor y protecciones."
+terminosClave:
+  - { slug: corriente-de-plena-carga, definicion: "Corriente del motor según las Tablas 430.248 y 430.250 del CEN; se usa para conductores, cortocircuito y desconectador." }
+  - { slug: corriente-de-placa, definicion: "Corriente que marca la placa del motor a potencia y tensión nominales; se usa para la protección contra sobrecarga." }
+  - { slug: circuito-ramal-de-motor, definicion: "Conductores y aparatos entre el último dispositivo contra sobrecorriente y el motor: desconectador, protecciones, controlador y conductores." }
+  - { slug: proteccion-contra-sobrecarga-del-motor, definicion: "Protección, casi siempre un relé térmico, que desconecta el motor cuando trabaja demasiado tiempo por encima de su corriente." }
+  - { slug: proteccion-contra-cortocircuito-y-falla-a-tierra, definicion: "Fusibles o interruptor automático del circuito ramal que abren ante cortocircuitos y fallas a tierra y dejan pasar el arranque." }
+  - { slug: guardamotor, definicion: "Interruptor automático para motores que reúne un disparo térmico ajustable contra sobrecarga y uno magnético contra cortocircuito." }
+prerrequisitos: [M3-L04, M3-L07, M4-L04]
+repasoDe: [M3-L07, M4-L03, M4-L04]
+herramientas:
+  - { tipo: calculadora, id: corriente-de-motor-y-protecciones }
+practicas: []
+fichas: [F09]
+normas: ["CEN, Sección 430", "CEN, Sección 240.4(G)", "CEN, Sección 250.122", "CEN, Tabla 310.16", "IEC 60947-2", "IEC 60947-4-1"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En una estación de rebombeo de Lara hay que cambiar una bomba de 10 HP. El electricista copia lo que tenía la vieja: el mismo cable, el mismo interruptor, el mismo relé. A la semana, el relé dispara cada tarde y nadie sabe si el cable aguanta. Con la Sección 430 del CEN cada pieza del circuito del motor se calcula en pocos minutos, con números que puedes justificar ante cualquier revisión.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿En qué se diferencian una sobrecarga y un cortocircuito?">En la sobrecarga el circuito está sano pero la carga pide de más: la corriente sube entre 1,1 y unas 6 veces la nominal y el daño es lento, por calor. En el cortocircuito falla el aislamiento o una conexión: la corriente es enorme y hay que abrir en milisegundos (M3-L07).</Comprueba>
+
+<Comprueba pregunta="¿Qué indica un factor de servicio de 1,15 en la placa de un motor?">Que el motor puede trabajar de forma continua hasta 1,15 veces su potencia nominal, a tensión y frecuencia nominales, a costa de calentarse más y acortar su vida (M4-L04).</Comprueba>
+
+## El circuito ramal del motor, parte por parte
+
+El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) trata el circuito de un motor como una cadena de piezas. Cada una tiene un trabajo y su propia regla de cálculo. Si las mezclas, terminas con un cable recalentado o con un motor que no arranca.
+
+<Revision id="m4-l05-r01" tipo="normativa" severidad="media" ref="CEN, Sección 430.1" confianza="media" estado="pendiente" motivo="Orden de las piezas y numeración de las Partes tomados de la Figura 430.1 del NEC 2005/2008; confirmar en el CEN 2009.">
+Desde el tablero hasta el motor encuentras, en este orden: el desconectador (Parte IX de la Sección 430), la protección contra cortocircuito y falla a tierra (Parte IV), los conductores del circuito ramal (Parte II), el controlador, que es el contactor o arrancador (Parte VII), la protección contra sobrecarga (Parte III) y el motor. Junto a las fases va el conductor de puesta a tierra de equipos (Sección 250.122).
+</Revision>
+
+A veces un mismo aparato cumple dos funciones. Un interruptor automático puede ser desconectador y protección contra cortocircuito; un guardamotor protege contra sobrecarga y contra cortocircuito. Aun así, cada función se comprueba por separado, con su propia regla.
+
+La clave es la división del trabajo. Al arrancar, el motor toma de 6 a 8 veces su corriente nominal durante unos segundos (M4-L03). El dispositivo de cortocircuito se elige grande, para dejar pasar ese arranque, y por eso no ve las sobrecargas moderadas. Ese trabajo lo hace el relé de sobrecarga, ajustado cerca de la corriente real del motor: uno protege contra el golpe; el otro, contra el calor lento.
+
+<Figura src="./img/m4-l05-f01.svg" alt="Circuito ramal de un motor de arriba abajo: tablero, desconectador, protección contra cortocircuito y falla a tierra, conductores del circuito ramal, contactor, relé de sobrecarga y motor, con el conductor de puesta a tierra de equipos al lado. Cada pieza lleva la corriente con la que se calcula: tabla para desconectador, cortocircuito y conductores; placa para la sobrecarga." pie="Cada pieza del circuito ramal tiene su regla: la corriente de tabla dimensiona casi todo; la de placa, solo la sobrecarga." />
+
+<Comprueba pregunta="Un electricista quita el relé térmico porque «el interruptor ya protege». ¿Qué falla queda sin protección?">La sobrecarga. El interruptor del circuito de un motor se elige muy por encima de su corriente para dejar pasar el arranque: si el motor trabaja horas al 130 %, el interruptor no abre y el devanado y los conductores se recalientan.</Comprueba>
+
+## Corriente de tabla, corriente de placa y conductores
+
+Un motor tiene dos corrientes que importan, y cada una tiene su uso. La corriente de plena carga de tabla, $I_t$, sale de la Tabla 430.248 (motores monofásicos) o de la Tabla 430.250 (trifásicos), según la potencia en HP y la tensión. La corriente de placa, $I_p$, es la que el fabricante midió en ese motor concreto.
+
+<Revision id="m4-l05-r02" tipo="normativa" severidad="alta" ref="CEN, Sección 430.6(A)(1) y (2)" confianza="media" estado="pendiente" motivo="Redacción tomada del NEC 2005/2008 y de las notas de las tablas cen-430-248 y cen-430-250; confirmar en el CEN 2009, incluida la excepción de baja velocidad, alto par y varias velocidades.">
+Para los conductores, la protección contra cortocircuito y falla a tierra y el desconectador, el CEN pide la corriente de tabla, no la de placa. La protección contra sobrecarga sí se calcula con la corriente de placa. En motores de baja velocidad (1200 rpm o menos), de alto par o de varias velocidades se usa la placa también para lo demás.
+</Revision>
+
+¿Por qué la tabla? Porque el circuito debe servir para cualquier motor de esa potencia y tensión. Si mañana ponen otro de distinta marca, o el mismo rebobinado, con algo más de corriente, los conductores y las protecciones siguen siendo correctos. En motores modernos, la tabla suele dar un poco más que la placa: queda del lado seguro.
+
+<Revision id="m4-l05-r03" tipo="tabla" severidad="media" ref="CEN, Tabla 430.250 (encabezado)" confianza="alta" estado="pendiente" motivo="Rangos de tensión de sistema por columna tomados del encabezado de la tabla cen-430-250; confirmar en el CEN 2009.">
+La columna se escoge por la tensión nominal del motor, no por la de la red. Un motor de 460 V en una red de 480 V usa la columna de 460 V; uno de 230 V en una red de 240 V, la de 230 V. Para las redes de 208Y/120 V hay una columna propia de 208 V.
+</Revision>
+
+Con $I_t$ calculas los conductores. <Revision id="m4-l05-r04" tipo="normativa" severidad="alta" ref="CEN, Sección 430.22" confianza="media" estado="pendiente" motivo="Porcentaje tomado del NEC 2005/2008; confirmar en el CEN 2009.">Los conductores que alimentan un solo motor deben tener una ampacidad no menor que el 125 % de la corriente de tabla.</Revision> El margen cubre que el motor trabaje horas a plena carga, o algo por encima si su factor de servicio lo permite.
+
+<Formula nombre="Ampacidad mínima de los conductores de un motor" variables={[{s:'A_{\\text{mín}}', d:'ampacidad mínima de los conductores', u:'A'}, {s:'I_t', d:'corriente a plena carga de la tabla', u:'A'}]}>
+
+$$
+A_{\text{mín}} = 1{,}25 \cdot I_t
+$$
+
+</Formula>
+
+<Revision id="m4-l05-r05" tipo="normativa" severidad="alta" ref="CEN, Sección 110.14(C)" confianza="media" estado="pendiente" motivo="Regla de terminales resumida del NEC 2005/2008 y de la nota de la tabla cen-310-16; confirmar en el CEN 2009.">
+Con $A_{\text{mín}}$ entras en la Tabla 310.16, en la columna que permiten los terminales (M3-L04): en circuitos de 100 A o menos, con terminales sin marca, la de 60 °C.
+</Revision>
+
+<Figura src="./img/m4-l05-f02.svg" alt="Dos fuentes de corriente con usos distintos: la placa del motor da la corriente de placa, que solo sirve para ajustar la protección contra sobrecarga; la Tabla 430.250 da la corriente de tabla, que sirve para conductores al 125 %, protección contra cortocircuito con el porcentaje de la Tabla 430.52 y desconectador al 115 %." pie="Dos corrientes, dos usos: la placa ajusta la sobrecarga; la tabla dimensiona todo lo demás." />
+
+<Comprueba pregunta="Un motor tiene corriente de placa de 20 A y corriente de tabla de 22 A. ¿Con cuál calculas los conductores y qué ampacidad mínima necesitan?">Con la de tabla: $1{,}25 \cdot 22\ \text{A} = 27{,}5\ \text{A}$. La de placa, 20 A, la guardas para ajustar el relé de sobrecarga.</Comprueba>
+
+## Sobrecarga y cortocircuito: dos protecciones, dos trabajos
+
+La protección contra sobrecarga vigila el calor del motor. Se calcula con la corriente de placa.
+
+<Revision id="m4-l05-r06" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Porcentajes tomados del NEC 2005/2008; en src/data/tablas no hay transcripción de 430.32 para cotejarlos.">
+Un relé de sobrecarga independiente se elige o ajusta para disparar a no más del 125 % de la corriente de placa si el motor tiene factor de servicio de 1,15 o más, o si la placa marca un aumento de temperatura de 40 °C o menos. En todos los demás motores, el tope es 115 %.
+</Revision>
+
+<Revision id="m4-l05-r07" tipo="fabricante" severidad="media" ref="Instrucciones del fabricante del relé; IEC 60947-4-1" confianza="media" estado="pendiente" motivo="Criterio habitual de ajuste del dial; depende del fabricante y de la clase de disparo.">
+Ese porcentaje es un tope, no el valor del dial. La mayoría de los fabricantes indican poner el dial en la corriente de placa: el relé ya dispara solo con un exceso moderado sostenido.
+</Revision>
+
+<Revision id="m4-l05-r08" tipo="normativa" severidad="media" ref="CEN, Sección 430.32(C)" confianza="media" estado="pendiente" motivo="Porcentajes tomados del NEC 2005/2008; confirmar en el CEN 2009.">Si con ese ajuste el motor no logra arrancar o llevar su carga, el CEN permite subir hasta 140 % (o 130 % en los demás motores), pero solo después de descartar una falla real.</Revision>
+
+La protección contra cortocircuito y falla a tierra se calcula con la corriente de tabla multiplicada por el porcentaje de la Tabla 430.52, que depende del tipo de motor y del dispositivo.
+
+<Revision id="m4-l05-r09" tipo="tabla" severidad="alta" ref="CEN, Tabla 430.52" confianza="media" estado="pendiente" motivo="Porcentajes de la tabla cen-430-52, transcrita del NEC 2008 y cotejada con el CEN 2004; aún sin cotejar con el CEN 2009 impreso.">
+
+<Tabla titulo="Tabla 430.52: motores trifásicos de jaula de ardilla (salvo Diseño B de alta eficiencia)" fuente="CEN, Tabla 430.52">
+
+| Dispositivo | Máximo, en % de $I_t$ |
+|---|---|
+| Fusible sin retardo | <ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="fusible_sin_retardo" /> % |
+| Fusible de elemento dual (con retardo) | <ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="fusible_elemento_dual" /> % |
+| Interruptor de disparo instantáneo | <ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="interruptor_disparo_instantaneo" /> % |
+| Interruptor de tiempo inverso | <ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="interruptor_tiempo_inverso" /> % |
+
+</Tabla>
+
+</Revision>
+
+<Revision id="m4-l05-r10" tipo="normativa" severidad="alta" ref="CEN, Sección 430.52(C)(1) y (C)(3)" confianza="media" estado="pendiente" motivo="Excepciones 1 y 2 de 430.52(C)(1) y condición de 430.52(C)(3) según el NEC 2005/2008 y las notas de la tabla cen-430-52; confirmar en el CEN 2009.">
+Si el resultado no es un valor normalizado de la Sección 240.6(A), se permite el inmediato superior (Excepción 1). Solo si ni así arranca el motor, la Excepción 2 admite valores mayores. El interruptor de disparo instantáneo solo vale como parte de un controlador combinado listado.
+</Revision>
+
+<Revision id="m4-l05-r11" tipo="normativa" severidad="alta" ref="CEN, Sección 240.4(G)" confianza="media" estado="pendiente" motivo="Remisión de 240.4(G) a las Partes de la Sección 430 según el NEC 2005/2008; confirmar en el CEN 2009.">
+Por eso es normal ver un 14 AWG con un interruptor de 35 A en el circuito de un motor. La Sección 240.4(G) remite a la Sección 430 y no aplica el tope de 240.4(D): el relé de sobrecarga protege al conductor contra el calor, y el dispositivo grande solo atiende el cortocircuito.
+</Revision>
+
+El guardamotor reúne las dos protecciones en un aparato: un disparo térmico ajustable, que se pone en la corriente de placa, y uno magnético fijo contra cortocircuito. Junto con un contactor forma un arrancador combinado compacto, muy común en tableros de equipos IEC.
+
+<Revision id="m4-l05-r12" tipo="fabricante" severidad="media" ref="IEC 60947-2; IEC 60947-4-1; catálogo del fabricante" confianza="media" estado="pendiente" motivo="Múltiplo del disparo magnético, capacidad de interrupción y aceptación como controlador combinado autoprotegido (430.52(C)(6) del NEC 2005/2008) dependen del fabricante y de su listado; confirmar en el CEN 2009.">
+Según el fabricante, el disparo magnético suele estar entre 12 y 14 veces el tope de su rango. Su capacidad de interrupción es limitada: revisa en la placa que soporte la corriente de cortocircuito del tablero o que tenga aguas arriba los fusibles que indica el fabricante. Para usarlo en lugar de los dispositivos de la Tabla 430.52, debe estar listado como controlador combinado autoprotegido.
+</Revision>
+
+```esquema titulo="Arrancador combinado con guardamotor -Q1 y contactor -K1" id="m4-l05-f03"
+alimentacion: 120 V CA, F3
+F3 = fusible
+Q1 = guardamotor
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Disparo"
+via: Q1[13-14] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] H1
+via: Q1[97-98] H2
+potencia: directo Q1 K1 M1
+```
+
+En el esquema, el auxiliar 13-14 de -Q1 va en serie con el mando: si el guardamotor dispara o se abre a mano, -K1 suelta. Su contacto de señal 97-98 enciende -H2.
+
+<Comprueba pregunta="Si el guardamotor ya protege contra sobrecarga y cortocircuito, ¿para qué sirve el contactor?">Para arrancar y parar el motor desde el mando, muchas veces al día y a distancia, y para que suelte al faltar la tensión. El guardamotor no está hecho para maniobras frecuentes ni se manda con pulsadores.</Comprueba>
+
+## Desconectador, puesta a tierra y el orden del cálculo
+
+El desconectador permite dejar el motor sin tensión para trabajar en él.
+
+<Revision id="m4-l05-r13" tipo="normativa" severidad="alta" ref="CEN, Secciones 430.102, 430.109 y 430.110(A)" confianza="media" estado="pendiente" motivo="Porcentaje, capacidad en HP y condición «a la vista» tomados del NEC 2005/2008; confirmar en el CEN 2009.">
+Su corriente nominal debe ser al menos el 115 % de la corriente de tabla y, si es un interruptor de motor, su capacidad en HP no puede ser menor que la del motor. Además debe quedar a la vista del controlador: visible y a no más de 15 m.
+</Revision>
+
+<Revision id="m4-l05-r14" tipo="normativa" severidad="alta" ref="CEN, Sección 250.122(A) y (D)" confianza="media" estado="pendiente" motivo="Resumen de 250.122(A) y (D) tomado de las notas de la tabla cen-250-122 (texto del CEN 2009); confirmar redacción.">
+El conductor de puesta a tierra de equipos se elige en la Tabla 250.122 con el valor del dispositivo de cortocircuito del circuito ramal, no con el relé de sobrecarga. Pero no tiene que ser mayor que los conductores del circuito. Si la protección es un interruptor de disparo instantáneo, se usa el fusible de elemento dual máximo permitido.
+</Revision>
+
+Con eso tienes el orden completo. Lee la placa, busca $I_t$ y calcula en cadena: conductores, sobrecarga, cortocircuito, desconectador y puesta a tierra. La puesta a tierra va al final porque depende del dispositivo de cortocircuito y del calibre de las fases.
+
+<Figura src="./img/m4-l05-f04.svg" alt="Diagrama de flujo del cálculo: 1 leer la placa; 2 buscar la corriente de tabla; 3 conductores con 1,25 por la corriente de tabla; 4 sobrecarga con 1,15 o 1,25 por la corriente de placa; 5 cortocircuito con el porcentaje de la Tabla 430.52 por la corriente de tabla, subiendo al valor normalizado; 6 desconectador con 1,15 por la corriente de tabla; 7 puesta a tierra con la Tabla 250.122, sin pasar del calibre de las fases." pie="Siete pasos en orden: la placa alimenta la sobrecarga; la tabla, todo lo demás." />
+
+<Comprueba pregunta="La Tabla 250.122 te da un conductor de puesta a tierra más grueso que las fases del circuito de un motor. ¿Cuál instalas?">Uno del mismo calibre que las fases. El dispositivo de cortocircuito del motor es grande por el arranque, y el CEN no exige que la puesta a tierra supere a los conductores del circuito (Sección 250.122(A)).</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Bomba de 10 HP a 460 V con interruptor de tiempo inverso" verificar={[{expr:'10*0.7457', esperado:7.46}, {expr:'1.25*14', esperado:17.5}, {expr:'1.25*12.4', esperado:15.5}, {expr:'2.5*14', esperado:35}, {expr:'1.15*14', esperado:16.1}]}>
+  <Datos>Motor trifásico de jaula de ardilla, 10 HP (7,46 kW), 460 V, 1760 rpm · placa: 12,4 A, FS 1,15 · red de 480 V · interruptor automático de tiempo inverso · conductores de cobre THHN, terminales sin marca.</Datos>
+  <Paso n="1" titulo="Lee la corriente de tabla">Tabla 430.250, fila 10 HP, columna 460 V: $I_t$ = <ValorTabla tabla="cen-430-250" fila="10" columna="v460" /> A. <Porque>Es un motor de velocidad normal (más de 1200 rpm) y par normal: conductores, cortocircuito y desconectador se calculan con la tabla.</Porque></Paso>
+  <Paso n="2" titulo="Escoge los conductores">$A_{\text{mín}} = 1{,}25 \cdot 14\ \text{A} = 17{,}5\ \text{A}$. El cobre 14 AWG admite <ValorTabla tabla="cen-310-16" fila="14 AWG" columna="cu60" /> A en la columna de 60 °C. <Porque>Terminales sin marca en un circuito de menos de 100 A: manda la columna de 60 °C.</Porque></Paso>
+  <Paso n="3" titulo="Calcula la sobrecarga">$I_{\text{sobrecarga}} \le 1{,}25 \cdot 12{,}4\ \text{A} = 15{,}5\ \text{A}$. El dial va en 12,4 A. <Porque>Con FS de 1,15 el tope es 125 % de la corriente de placa; el valor del dial lo indica el fabricante.</Porque></Paso>
+  <Paso n="4" titulo="Calcula el cortocircuito">Interruptor de tiempo inverso: <ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="interruptor_tiempo_inverso" /> % de $I_t$, así que $2{,}5 \cdot 14\ \text{A} = 35\ \text{A}$. <Porque>35 A ya es un valor normalizado (<ValorTabla tabla="cen-240-6-a" fila="35" columna="amperios" /> A en la Sección 240.6(A)): no hace falta subir.</Porque></Paso>
+  <Paso n="5" titulo="Desconectador">$1{,}15 \cdot 14\ \text{A} = 16{,}1\ \text{A}$ como mínimo, con capacidad de 10 HP o más a 460 V. <Porque>El desconectador también se calcula con la corriente de tabla.</Porque></Paso>
+  <Paso n="6" titulo="Puesta a tierra">Para 35 A la Tabla 250.122 cae en el renglón de 40 A y pide <ValorTabla tabla="cen-250-122" fila="40" columna="cobre" /> AWG de cobre, pero basta el calibre de las fases: 14 AWG. <Porque>El conductor de puesta a tierra no tiene que ser mayor que los conductores del circuito.</Porque></Paso>
+  <Resultado>Cobre 14 AWG; relé con dial en 12,4 A y tope de 15,5 A; interruptor de tiempo inverso de 35 A como máximo; desconectador de 16,1 A o más y 10 HP; puesta a tierra 14 AWG.</Resultado>
+  <Comprobacion>17,5 A ≤ <ValorTabla tabla="cen-310-16" fila="14 AWG" columna="cu60" /> A del 14 AWG ✓; 35 A no pasa de 2,5 × 14 A ✓. El interruptor supera la ampacidad del conductor y se permite: el relé de sobrecarga protege al conductor contra el calor (Sección 240.4(G)).</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Motor de 5 HP a 208 V con fusibles de elemento dual">
+  <Paso n="1" visible>Motor trifásico de jaula de ardilla, 5 HP (3,73 kW), 208 V, 1745 rpm; placa: 14,8 A, FS 1,0, sin aumento de temperatura marcado. Fusibles de elemento dual, cobre, terminales sin marca. Tabla 430.250, columna 208 V: $I_t$ = <ValorTabla tabla="cen-430-250" fila="5" columna="v208" /> A.</Paso>
+  <Paso n="2" oculto respuesta="20.9" unidad="A" tolerancia="0.1">Calcula la ampacidad mínima de los conductores: $A_{\text{mín}} = 1{,}25 \cdot I_t$.</Paso>
+  <Paso n="3" oculto pregunta="¿Qué calibre de cobre eliges?">12 AWG. El 14 AWG admite <ValorTabla tabla="cen-310-16" fila="14 AWG" columna="cu60" /> A a 60 °C, menos que 20,9 A; el 12 AWG admite <ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu60" /> A.</Paso>
+  <Paso n="4" oculto respuesta="17.0" unidad="A" tolerancia="0.1">Calcula el tope de la sobrecarga con la corriente de placa: con FS 1,0 y sin aumento de temperatura marcado, $1{,}15 \cdot I_p$.</Paso>
+  <Paso n="5" oculto pregunta="¿Qué fusible máximo pones y qué conductor de puesta a tierra?">$1{,}75 \cdot 16{,}7\ \text{A} = 29{,}2\ \text{A}$, que no es normalizado: subes a <ValorTabla tabla="cen-240-6-a" fila="30" columna="amperios" /> A. Para 30 A la Tabla 250.122 pide <ValorTabla tabla="cen-250-122" fila="30" columna="cobre" /> AWG, pero basta el calibre de las fases: 12 AWG.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m4-l05-r15" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Descripción general de redes y equipos habituales en plantas y edificios venezolanos.">
+En la industria predominan las redes de 480 V y, en comercios y edificios, las de 208Y/120 V. Muchos motores importados traen placa IEC en kW: conviértelos a HP (1 HP = 0,746 kW; 7,5 kW equivalen a unos 10 HP) para entrar en la tabla. Y como rebobinar es frecuente, calcular con la tabla y no con la placa vieja te protege de sorpresas.
+</Revision>
+
+<Revision id="m4-l05-r16" tipo="fabricante" severidad="media" ref="IEC 60947-4-1; tablas de coordinación del fabricante" confianza="media" estado="pendiente" motivo="Equivalencia entre aparatos IEC (gG, aM, guardamotores) y las columnas de la Tabla 430.52, pensadas para dispositivos UL; depende del fabricante.">
+En muchos tableros conviven aparatos UL y aparatos IEC: guardamotores y fusibles gG o aM. La Tabla 430.52 fija el valor máximo; la combinación concreta de fusible, contactor y relé, y su coordinación, la da la tabla del fabricante.
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Proteger bien no es trabajar seguro">
+- No subas el interruptor, el fusible ni el dial del relé para que «no dispare»: el disparo es un síntoma. Busca sobrecarga mecánica, tensión baja o una fase perdida.
+- Antes de rearmar un relé de sobrecarga o un guardamotor que disparó, averigua la causa. Con mando de dos hilos, el motor puede arrancar solo al rearmar.
+- <Revision id="m4-l05-r17" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de seccionamiento; el procedimiento de bloqueo y etiquetado se trata en el módulo 6.">Para trabajar en el motor o en su circuito, abre el desconectador y aplica bloqueo y etiquetado, como verás en el módulo 6. El pulsador de paro y el contactor no son medios de seccionamiento.</Revision>
+- Medir en un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Calcular conductores y fusibles con la corriente de placa** → usa la corriente de tabla; la de placa solo ajusta la sobrecarga.
+- **Poner el dial del relé al 125 % «por si acaso»** → el 125 % es el tope del CEN; el dial va en la corriente de placa, según el fabricante.
+- **Limitar el interruptor de un motor a la ampacidad del cable, como en un tomacorriente** → en motores manda la Tabla 430.52 y la Sección 240.4(G); el relé protege al conductor.
+- **Buscar una columna de 480 V o de 240 V en la tabla** → las columnas son tensiones del motor: 460 V para redes de 480 V y 230 V para redes de 240 V.
+- **Instalar la puesta a tierra más gruesa que las fases** → no hace falta: basta el calibre de los conductores del circuito.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="corriente-de-motor-y-protecciones">Introduce: trifásico, 10 HP, 460 V, corriente de placa 12,4 A, FS 1,15, interruptor de tiempo inverso, cobre, terminales sin marca. Resultado esperado: corriente de tabla <ValorTabla tabla="cen-430-250" fila="10" columna="v460" /> A, conductor 14 AWG, sobrecarga hasta 15,5 A, interruptor de 35 A, desconectador de 16,1 A o más y puesta a tierra 14 AWG.</Herramienta>
+
+<Herramienta tipo="calculadora" id="corriente-de-motor-y-protecciones">Comprueba tu ejercicio de «Ahora tú»: 5 HP, 208 V, placa 14,8 A, FS 1,0, fusibles de elemento dual. Resultado esperado: conductor 12 AWG, sobrecarga hasta 17,0 A, fusibles de 30 A y puesta a tierra 12 AWG.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El circuito ramal del motor tiene desconectador, protección contra cortocircuito, conductores, controlador, sobrecarga y puesta a tierra; cada pieza tiene su regla.
+- Conductores, cortocircuito y desconectador se calculan con la corriente de tabla (430.248 y 430.250); la sobrecarga, con la de placa.
+- Conductores al 125 % de la corriente de tabla; sobrecarga hasta 125 % o 115 % de la de placa, con el dial en la corriente de placa.
+- El dispositivo de cortocircuito sale de la Tabla 430.52 y puede superar la ampacidad del conductor: el relé lo protege del calor.
+- Desconectador al 115 % de la corriente de tabla; puesta a tierra por la Tabla 250.122, nunca mayor que las fases.
+</Resumen>
+
+<FichaDescarga id="f09-motores-corriente-y-proteccion-seccion-430" />
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Sección 430 (430.6, 430.22, 430.32, 430.52, 430.102, 430.109 y 430.110) y Tablas 430.248, 430.250 y 430.52.
+- CEN, Secciones 110.14(C), 240.4(G), 240.6(A) y 250.122, y Tabla 310.16.
+- IEC 60947-2:2016, interruptores automáticos; IEC 60947-4-1:2018, contactores, arrancadores y relés de sobrecarga. Referencias internacionales usadas en la industria venezolana.
+- Calculadora «Corriente de motor y protecciones» del sitio: herramienta educativa con tablas en revisión técnica.

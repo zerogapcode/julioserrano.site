@@ -1,0 +1,465 @@
+---
+/**
+ * C01 «Ley de Ohm y potencia» (sin props). Se muestra en /calculadoras/ley-de-ohm-y-potencia/.
+ * Lógica pura y pruebas: src/lib/calc/ley-de-ohm-y-potencia.ts. Elemento personalizado <calc-ohm>.
+ *
+ * Accesibilidad: cada campo con <label>; resumen, errores y avisos en un <output> con aria-live;
+ * los datos y lo calculado se distinguen con texto («dato» / «calculado»), no solo con color.
+ */
+interface Etiqueta {
+  /** Modos en que se ve (separados por espacio). */
+  en: string;
+  texto: string;
+  sim: string;
+  sub?: string;
+}
+interface CampoUi {
+  id: 'V' | 'I' | 'R' | 'P';
+  unidadAria: string;
+  unidades: [valor: string, texto: string][];
+  etiquetas: Etiqueta[];
+}
+const CAMPOS: CampoUi[] = [
+  {
+    id: 'V',
+    unidadAria: 'Unidad de la tensión',
+    unidades: [['1', 'V'], ['1000', 'kV']],
+    etiquetas: [
+      { en: 'cc ca1', texto: 'Tensión', sim: 'V' },
+      { en: 'ca3', texto: 'Tensión de línea', sim: 'V', sub: 'L' },
+    ],
+  },
+  {
+    id: 'I',
+    unidadAria: 'Unidad de la corriente',
+    unidades: [['1', 'A'], ['0.001', 'mA']],
+    etiquetas: [
+      { en: 'cc ca1', texto: 'Corriente', sim: 'I' },
+      { en: 'ca3', texto: 'Corriente de línea', sim: 'I', sub: 'L' },
+    ],
+  },
+  {
+    id: 'R',
+    unidadAria: 'Unidad de la resistencia o impedancia',
+    unidades: [['1', 'Ω'], ['1000', 'kΩ'], ['0.001', 'mΩ']],
+    etiquetas: [
+      { en: 'cc', texto: 'Resistencia', sim: 'R' },
+      { en: 'ca1', texto: 'Impedancia', sim: 'Z' },
+      { en: 'ca3', texto: 'Impedancia por fase', sim: 'Z', sub: 'f' },
+    ],
+  },
+  {
+    id: 'P',
+    unidadAria: 'Unidad de la potencia',
+    unidades: [['1', 'W'], ['1000', 'kW']],
+    etiquetas: [
+      { en: 'cc', texto: 'Potencia', sim: 'P' },
+      { en: 'ca1', texto: 'Potencia activa', sim: 'P' },
+      { en: 'ca3', texto: 'Potencia activa total', sim: 'P' },
+    ],
+  },
+];
+const visibleEn = (en: string) => en.split(' ').includes('cc');
+---
+<calc-ohm class="co">
+  <div class="co-rejilla">
+    <form class="co-form" novalidate aria-label="Datos de la calculadora de ley de Ohm y potencia">
+      <fieldset class="co-grupo">
+        <legend class="co-leyenda">Tipo de circuito</legend>
+        <div class="co-opciones">
+          <label class="co-op"><input type="radio" name="modo" value="cc" checked /> <span>Corriente continua</span></label>
+          <label class="co-op"><input type="radio" name="modo" value="ca1" /> <span>CA monofásica</span></label>
+          <label class="co-op"><input type="radio" name="modo" value="ca3" /> <span>CA trifásica</span></label>
+        </div>
+      </fieldset>
+
+      <p class="co-instr" id="co-instr">
+        Escribe <strong>dos</strong> de los cuatro valores y deja vacíos los otros dos. Acepta coma o punto decimal y
+        unidades escritas, como «1,5 kW» o «250 mA».
+        <span data-en="cc">También vale para cargas resistivas puras en CA (calentadores, resistencias de horno), con valores eficaces.</span>
+        <span data-en="ca1" hidden>En CA la resistencia se sustituye por la impedancia: Z = V / I.</span>
+        <span data-en="ca3" hidden>Carga trifásica equilibrada: tensión y corriente de línea; la impedancia es la de cada fase.</span>
+      </p>
+
+      <div class="co-campos">
+        {CAMPOS.map((c) => (
+          <div class="co-campo">
+            <label class="co-etq" for={`co-${c.id}`}>
+              {c.etiquetas.map((e) => (
+                <span data-en={e.en} hidden={!visibleEn(e.en)}>
+                  {e.texto} <i>{e.sim}</i>{e.sub && <sub>{e.sub}</sub>}
+                </span>
+              ))}
+            </label>
+            <div class="co-fila">
+              <input
+                class="co-entrada"
+                id={`co-${c.id}`}
+                name={c.id}
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="co-instr"
+              />
+              <select class="co-unidad" name={`u${c.id}`} aria-label={c.unidadAria}>
+                {c.unidades.map(([v, t]) => <option value={v}>{t}</option>)}
+              </select>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="co-ca" data-en="ca1 ca3" hidden>
+        <div class="co-campo">
+          <label class="co-etq" for="co-fp">Factor de potencia <abbr title="factor de potencia">FP</abbr></label>
+          <input
+            class="co-entrada co-entrada-sola"
+            id="co-fp"
+            name="fp"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="co-fp-ayuda"
+          />
+          <p class="co-ayuda" id="co-fp-ayuda">Entre 0 y 1, o en porcentaje («85 %»). Búscalo en la placa del equipo; para una carga resistiva pura, 1.</p>
+        </div>
+        <fieldset class="co-grupo" data-en="ca3" hidden aria-describedby="co-con-ayuda">
+          <legend class="co-leyenda">Conexión de la carga</legend>
+          <div class="co-opciones">
+            <label class="co-op"><input type="radio" name="conexion" value="estrella" checked /> <span>Estrella (Y)</span></label>
+            <label class="co-op"><input type="radio" name="conexion" value="triangulo" /> <span>Triángulo (Δ)</span></label>
+          </div>
+          <p class="co-ayuda" id="co-con-ayuda">Solo cambia la impedancia por fase y los valores de fase; la potencia es la misma.</p>
+        </fieldset>
+      </div>
+
+      <div class="co-acciones">
+        <button type="submit" class="btn btn-primary">Calcular</button>
+        <button type="reset" class="btn">Limpiar</button>
+      </div>
+
+      <div class="co-ejemplos" role="group" aria-labelledby="co-ej-tit">
+        <p class="co-leyenda" id="co-ej-tit">Ejemplos para probar</p>
+        <button type="button" class="co-ej" data-modo="cc" data-v="120" data-p="1500">Calentador: 120 V y 1500 W</button>
+        <button type="button" class="co-ej" data-modo="ca1" data-v="240" data-i="8" data-fp="0,8">Motor monofásico: 240 V, 8 A, FP 0,8</button>
+        <button type="button" class="co-ej" data-modo="ca3" data-v="480" data-i="40" data-fp="0,85">Motor trifásico: 480 V, 40 A, FP 0,85</button>
+      </div>
+    </form>
+
+    <section class="co-res" aria-labelledby="co-res-tit">
+      <h2 class="co-res-tit" id="co-res-tit">Resultado</h2>
+      <output class="co-salida" for="co-V co-I co-R co-P co-fp" aria-live="polite">
+        <span class="co-msg">Escribe dos valores y pulsa «Calcular».</span>
+      </output>
+      <noscript><p class="co-msg">Activa JavaScript para usar la calculadora. Las fórmulas están explicadas más abajo.</p></noscript>
+      <dl class="co-tabla" hidden></dl>
+      <details class="co-pasos" open hidden>
+        <summary>Cómo se calculó</summary>
+        <ol class="co-lista"></ol>
+        <p class="co-comprob"></p>
+      </details>
+    </section>
+  </div>
+</calc-ohm>
+
+<script>
+  import { resolver, type Calculo, type Conexion, type Magnitud, type Modo, type Paso } from '../../../lib/calc/ley-de-ohm-y-potencia.ts';
+
+  const MAGS: readonly Magnitud[] = ['V', 'I', 'R', 'P'];
+  const MODOS: readonly Modo[] = ['cc', 'ca1', 'ca3'];
+
+  const el = <K extends keyof HTMLElementTagNameMap>(tag: K, clase?: string, texto?: string): HTMLElementTagNameMap[K] => {
+    const e = document.createElement(tag);
+    if (clase) e.className = clase;
+    if (texto !== undefined) e.textContent = texto;
+    return e;
+  };
+
+  /** Escribe un texto convirtiendo «V_L» en V<sub>L</sub>. */
+  function conSub(destino: Element, texto: string): void {
+    let i = 0;
+    for (const m of texto.matchAll(/([A-Za-zφ])_([A-Za-z]+)/g)) {
+      const pos = m.index ?? 0;
+      destino.append(texto.slice(i, pos) + (m[1] ?? ''), el('sub', undefined, m[2] ?? ''));
+      i = pos + m[0].length;
+    }
+    destino.append(texto.slice(i));
+  }
+
+  /** Símbolo de magnitud: letra en cursiva y subíndice («V_L»); «FP» en redonda. */
+  function simbolo(texto: string): HTMLElement {
+    const s = el('span', 'co-sim');
+    const [base = '', sub] = texto.split('_');
+    s.append(base.length === 1 ? el('i', undefined, base) : base);
+    if (sub) s.append(el('sub', undefined, sub));
+    return s;
+  }
+
+  class CalcOhm extends HTMLElement {
+    private form!: HTMLFormElement;
+    private salida!: HTMLOutputElement;
+    private tabla!: HTMLElement;
+    private pasos!: HTMLDetailsElement;
+    private lista!: HTMLOListElement;
+    private comprob!: HTMLElement;
+
+    connectedCallback(): void {
+      if (this.dataset['listo']) return;
+      const form = this.querySelector('form');
+      const salida = this.querySelector('output');
+      const tabla = this.querySelector<HTMLElement>('.co-tabla');
+      const pasos = this.querySelector('details');
+      const lista = this.querySelector('ol');
+      const comprob = this.querySelector<HTMLElement>('.co-comprob');
+      if (!form || !salida || !tabla || !pasos || !lista || !comprob) return;
+      this.dataset['listo'] = '1';
+      this.form = form;
+      this.salida = salida;
+      this.tabla = tabla;
+      this.pasos = pasos;
+      this.lista = lista;
+      this.comprob = comprob;
+
+      form.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        this.calcular();
+      });
+      form.addEventListener('change', (ev) => {
+        const t = ev.target;
+        if (t instanceof HTMLInputElement && t.name === 'modo') {
+          this.aplicarModo();
+          this.limpiar('Cambiaste el tipo de circuito: pulsa «Calcular».');
+        }
+      });
+      form.addEventListener('reset', () => {
+        // Los valores vuelven a los de inicio después del evento.
+        setTimeout(() => {
+          this.aplicarModo();
+          this.limpiar('Escribe dos valores y pulsa «Calcular».');
+        });
+      });
+      for (const b of this.querySelectorAll<HTMLButtonElement>('.co-ej')) b.addEventListener('click', () => this.ejemplo(b));
+      this.aplicarModo();
+    }
+
+    private modo(): Modo {
+      const v = new FormData(this.form).get('modo');
+      return MODOS.find((m) => m === v) ?? 'cc';
+    }
+
+    private aplicarModo(): void {
+      const modo = this.modo();
+      for (const e of this.querySelectorAll<HTMLElement>('[data-en]')) e.hidden = !(e.dataset['en'] ?? '').split(' ').includes(modo);
+    }
+
+    private limpiar(mensaje: string): void {
+      for (const i of this.form.querySelectorAll('[aria-invalid]')) i.removeAttribute('aria-invalid');
+      this.salida.classList.remove('es-error');
+      this.salida.replaceChildren(el('span', 'co-msg', mensaje));
+      this.tabla.hidden = true;
+      this.pasos.hidden = true;
+    }
+
+    private ejemplo(b: HTMLButtonElement): void {
+      const d = b.dataset;
+      const campos = this.form.elements;
+      const radio = (nombre: string, valor: string) => {
+        const r = campos.namedItem(nombre);
+        if (r instanceof RadioNodeList) r.value = valor;
+      };
+      radio('modo', d['modo'] ?? 'cc');
+      radio('conexion', 'estrella');
+      for (const m of MAGS) {
+        const i = campos.namedItem(m);
+        if (i instanceof HTMLInputElement) i.value = d[m.toLowerCase()] ?? '';
+        const u = campos.namedItem(`u${m}`);
+        if (u instanceof HTMLSelectElement) u.value = '1';
+      }
+      const fp = campos.namedItem('fp');
+      if (fp instanceof HTMLInputElement) fp.value = d['fp'] ?? '';
+      this.aplicarModo();
+      this.calcular();
+    }
+
+    private calcular(): void {
+      const f = new FormData(this.form);
+      const txt = (k: string) => {
+        const v = f.get(k);
+        return typeof v === 'string' ? v : '';
+      };
+      const unidades: Partial<Record<Magnitud, number>> = {};
+      for (const m of MAGS) {
+        const u = Number(txt(`u${m}`));
+        if (Number.isFinite(u) && u > 0) unidades[m] = u;
+      }
+      const conexion: Conexion = txt('conexion') === 'triangulo' ? 'triangulo' : 'estrella';
+      this.mostrar(
+        resolver({ modo: this.modo(), conexion, V: txt('V'), I: txt('I'), R: txt('R'), P: txt('P'), fp: txt('fp'), unidades }),
+      );
+    }
+
+    private mostrar(c: Calculo): void {
+      for (const i of this.form.querySelectorAll('[aria-invalid]')) i.removeAttribute('aria-invalid');
+      this.salida.replaceChildren();
+      if (!c.ok) {
+        this.salida.classList.add('es-error');
+        // <output> solo admite contenido de frase: líneas como <span> en bloque.
+        this.salida.append(el('span', 'co-msg', 'Revisa los datos:'));
+        for (const e of c.errores) {
+          this.salida.append(el('span', 'co-linea', e.mensaje));
+          if (e.campo) this.form.querySelector(`[name="${e.campo}"]`)?.setAttribute('aria-invalid', 'true');
+        }
+        this.tabla.hidden = true;
+        this.pasos.hidden = true;
+        return;
+      }
+      const r = c.resultado;
+      this.salida.classList.remove('es-error');
+      this.salida.append(el('span', 'co-msg co-resumen', r.resumen));
+      for (const a of r.avisos) this.salida.append(el('span', 'co-linea co-aviso', a));
+
+      this.tabla.replaceChildren(
+        ...r.filas.map((fi) => {
+          const item = el('div', `co-item ${fi.dato ? 'es-dato' : 'es-calc'}`);
+          const dt = el('dt');
+          dt.append(el('span', 'co-nombre', fi.nombre), ' ', simbolo(fi.simbolo));
+          const dd = el('dd');
+          dd.append(el('span', 'co-valor', fi.valor), el('span', 'co-tag', fi.dato ? 'dato' : 'calculado'));
+          item.append(dt, dd);
+          return item;
+        }),
+      );
+      this.tabla.hidden = false;
+
+      this.lista.replaceChildren(...r.pasos.map((p) => this.paso(p)));
+      this.comprob.replaceChildren(el('strong', undefined, 'Comprobación: '));
+      conSub(this.comprob, r.comprobacion);
+      this.pasos.hidden = false;
+    }
+
+    private paso(p: Paso): HTMLLIElement {
+      const li = el('li');
+      const expr = el('span', 'co-p-expr');
+      conSub(expr, `${p.formula} = ${p.sustitucion ? `${p.sustitucion} = ` : ''}`);
+      expr.append(el('strong', undefined, p.resultado));
+      li.append(el('span', 'co-p-que', p.que), expr);
+      return li;
+    }
+  }
+
+  if (!customElements.get('calc-ohm')) customElements.define('calc-ohm', CalcOhm);
+</script>
+
+<style>
+  .co {
+    display: block;
+    container-type: inline-size;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--fg);
+  }
+  .co-rejilla { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .co-form, .co-res { min-width: 0; padding: 20px 16px; }
+  .co-form { display: flex; flex-direction: column; gap: 20px; }
+  .co-res { border-top: 1px solid var(--line); }
+  @container (min-width: 820px) {
+    .co-rejilla { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); }
+    .co-form, .co-res { padding: 24px; }
+    .co-res { border-top: 0; border-left: 1px solid var(--line); }
+  }
+
+  /* ── Grupos de opciones ─────────────────────────── */
+  .co-grupo { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .co-leyenda {
+    margin: 0 0 8px; padding: 0;
+    font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  }
+  .co-opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .co-op {
+    flex: 1 1 auto; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px;
+    border: 1px solid var(--line-2); background: var(--card); color: var(--fg-2); font-size: 16px; cursor: pointer;
+  }
+  .co-op:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--fg); }
+  .co-op input { width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: var(--accent); }
+
+  .co-instr, .co-ayuda { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .co-instr strong { color: var(--fg); }
+
+  /* ── Campos ─────────────────────────── */
+  .co-campos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  @container (min-width: 440px) {
+    .co-campos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .co-ca { display: flex; flex-direction: column; gap: 16px; }
+  .co-campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .co-etq { font-size: 16px; font-weight: 500; color: var(--fg-2); }
+  .co-etq abbr { text-decoration: none; }
+  .co-etq i, .co-etq sub { font-family: var(--body); }
+  .co-fila { display: flex; min-width: 0; }
+  .co-entrada, .co-unidad {
+    min-height: 48px; margin: 0; border: 1px solid var(--field-border); border-radius: 0;
+    background: var(--input); color: var(--fg);
+  }
+  .co-entrada { flex: 1 1 auto; min-width: 0; width: 100%; padding: 0 12px; font-family: var(--mono); font-size: 18px; }
+  .co-entrada-sola { max-width: 220px; }
+  .co-unidad { flex: 0 0 auto; border-left: 0; padding: 0 8px; font-size: 16px; cursor: pointer; }
+  .co-entrada[aria-invalid='true'] { border-color: var(--fault); box-shadow: inset 0 0 0 1px var(--fault); }
+
+  /* ── Acciones y ejemplos ─────────────────────────── */
+  .co-acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .co-acciones .btn { flex: 1 1 140px; }
+  .co-ejemplos { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+  .co-ejemplos .co-leyenda { margin: 0; }
+  .co-ej {
+    min-height: 44px; padding: 8px 12px; border: 1px dashed var(--line-3); background: transparent; color: var(--fg-2);
+    font-size: 15px; text-align: left; cursor: pointer;
+  }
+  .co-ej:hover { border-color: var(--accent); color: var(--fg); }
+
+  /* ── Resultado ─────────────────────────── */
+  .co-res-tit { margin: 0 0 12px; font-size: 22px; color: var(--fg); }
+  .co-salida { display: block; }
+  .co-salida.es-error { border-left: 4px solid var(--fault); padding-left: 12px; }
+  .co :global(.co-msg) { display: block; font-size: 16px; line-height: 1.5; color: var(--fg-2); }
+  .co :global(.co-resumen) { font-size: 17px; color: var(--fg); }
+  .co :global(.co-linea) {
+    display: block; position: relative; margin-top: 8px; padding-left: 18px;
+    font-size: 15px; line-height: 1.5; color: var(--fg-2);
+  }
+  .co :global(.co-linea)::before { content: '–'; position: absolute; left: 2px; color: var(--muted); }
+  .co :global(.co-aviso) { padding-left: 14px; border-left: 3px solid var(--accent); }
+  .co :global(.co-aviso)::before { content: none; }
+
+  .co-tabla {
+    margin: 16px 0 0; display: grid; gap: 8px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  }
+  .co :global(.co-item) {
+    min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px;
+    background: var(--card); border: 1px solid var(--line-2);
+  }
+  .co :global(.co-item.es-calc) { border-left: 3px solid var(--accent); }
+  .co :global(.co-item dt) { font-size: 13px; line-height: 1.35; color: var(--muted); }
+  .co :global(.co-item dd) { margin: 0; display: flex; flex-direction: column; gap: 2px; }
+  .co :global(.co-valor) { font-family: var(--mono); font-size: 19px; line-height: 1.3; color: var(--fg); overflow-wrap: anywhere; }
+  .co :global(.co-item.es-dato .co-valor) { color: var(--fg-2); }
+  .co :global(.co-tag) { font: 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted-2); }
+  .co :global(.co-sim) { color: var(--fg-2); white-space: nowrap; }
+
+  /* ── Cómo se calculó ─────────────────────────── */
+  .co-pasos { margin-top: 20px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .co-pasos summary {
+    min-height: 44px; display: flex; align-items: center; cursor: pointer;
+    font-family: var(--display); font-weight: 600; font-size: 19px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent);
+  }
+  .co-lista { margin: 4px 0 0; padding-left: 1.6em; display: grid; gap: 10px; }
+  .co :global(.co-lista li) { line-height: 1.45; }
+  .co :global(.co-lista li::marker) { font-family: var(--mono); color: var(--accent); }
+  .co :global(.co-p-que) { display: block; font-size: 14px; color: var(--muted); }
+  .co :global(.co-p-expr) { display: block; font-family: var(--mono); font-size: 15px; color: var(--fg); overflow-wrap: anywhere; }
+  .co :global(.co-p-expr strong) { font-weight: 500; color: var(--accent); }
+  .co-comprob { margin: 14px 0 0; font-family: var(--mono); font-size: 15px; line-height: 1.45; color: var(--fg-2); overflow-wrap: anywhere; }
+  .co-comprob :global(strong) { font-family: var(--body); font-weight: 600; color: var(--ok); }
+</style>

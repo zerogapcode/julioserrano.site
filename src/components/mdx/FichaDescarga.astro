@@ -1,0 +1,39 @@
+---
+/**
+ * <FichaDescarga id="f11-esquemas-basicos-de-mando" />
+ * Tarjeta con enlaces a /recursos/fichas/<id>/ y al PDF /recursos/fichas/<id>.pdf.
+ * Si la ficha aún no se publica (borrador o retenida) muestra «Disponible próximamente».
+ * Un id que no existe rompe el build.
+ */
+import { getEntry } from 'astro:content';
+import { esPublica } from '../../lib/content/publish.ts';
+import { urlFicha } from '../../lib/content/ids.ts';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+if (!id) throw new Error('<FichaDescarga>: falta «id» (slug de la ficha, p. ej. «f11-esquemas-basicos-de-mando»).');
+const e = await getEntry('fichas', id);
+if (!e) throw new Error(`<FichaDescarga id="${id}">: no existe src/content/fichas/${id}/index.mdx.`);
+const publicada = esPublica(e);
+const pagina = urlFicha(id);
+const pdf = `/recursos/fichas/${id}.pdf`;
+const paginas = e.data.paginas === 2 ? '2 páginas' : '1 página';
+---
+<div class="mx-ficha" data-ficha={id}>
+  <p class="mx-ficha-cab">
+    <svg class="mx-icono" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 2.5h9.5L19 7v14.5H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v7m-3-3 3 3 3-3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    <span class="mx-etq">Ficha {e.data.codigo} · {paginas} · PDF</span>
+  </p>
+  <p class="mx-ficha-titulo">{e.data.titulo}</p>
+  {e.data.descripcion && <p class="mx-ficha-desc">{e.data.descripcion}</p>}
+  {publicada ? (
+    <p class="mx-acciones">
+      <a class="btn btn-primary" href={pdf} type="application/pdf" download>Descargar PDF<span class="visually-hidden">: {e.data.titulo}</span></a>
+      <a class="btn" href={pagina}>Ver en línea<span class="visually-hidden">: {e.data.titulo}</span></a>
+    </p>
+  ) : (
+    <p class="mx-pronto">Ficha disponible próximamente</p>
+  )}
+</div>

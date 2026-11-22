@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 310" role="img" font-family="JetBrains Mono, monospace">
+<title>Corte de un alternador síncrono de 4 polos: estator con el inducido trifásico y rotor con el campo de corriente continua</title>
+<desc>El estator fijo lleva en sus ranuras los devanados trifásicos U, V y W, donde se induce la tensión de salida. El rotor gira dentro con cuatro polos N, S, N, S magnetizados por corriente continua de la excitatriz. A 1800 rpm, 4 polos dan 60 Hz.</desc>
+<path d="M17 155 a118 118 0 1 0 236 0 a118 118 0 1 0 -236 0 Z M51 155 a84 84 0 1 1 168 0 a84 84 0 1 1 -168 0 Z" fill="var(--fg-2)" fill-opacity="0.14" fill-rule="evenodd" stroke="var(--fg-2)" stroke-width="2"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(7.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(22.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(37.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(52.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(67.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(82.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(97.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(112.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(127.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(142.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(157.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(172.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(187.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(202.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(217.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(232.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(247.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(262.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(277.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(292.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(307.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(322.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(337.5 135 155)"/>
+<rect x="130" y="57" width="10" height="14" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="rotate(352.5 135 155)"/>
+<path d="M122 129 V93 H107 Q135 73 163 93 H148 V129 Z" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="2" transform="rotate(0 135 155)"/>
+<text x="135.0" y="110.0" font-size="14" text-anchor="middle" fill="var(--accent)">N</text>
+<path d="M122 129 V93 H107 Q135 73 163 93 H148 V129 Z" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="2" transform="rotate(90 135 155)"/>
+<text x="185.0" y="160.0" font-size="14" text-anchor="middle" fill="var(--accent)">S</text>
+<path d="M122 129 V93 H107 Q135 73 163 93 H148 V129 Z" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="2" transform="rotate(180 135 155)"/>
+<text x="135.0" y="210.0" font-size="14" text-anchor="middle" fill="var(--accent)">N</text>
+<path d="M122 129 V93 H107 Q135 73 163 93 H148 V129 Z" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="2" transform="rotate(270 135 155)"/>
+<text x="85.0" y="160.0" font-size="14" text-anchor="middle" fill="var(--accent)">S</text>
+<circle cx="135" cy="155" r="24" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<circle cx="135" cy="155" r="7" fill="var(--fg)"/>
+<text x="135.0" y="28.0" font-size="13" text-anchor="middle" fill="var(--fg)">U</text>
+<text x="249.3" y="226.0" font-size="13" text-anchor="middle" fill="var(--fg)">V</text>
+<text x="20.7" y="226.0" font-size="13" text-anchor="middle" fill="var(--fg)">W</text>
+<path d="M205 65 L272 36" fill="none" stroke="var(--muted)" stroke-width="1"/>
+<text x="280" y="40" font-size="12" fill="var(--fg)">Estator (fijo)</text>
+<text x="280" y="55" font-size="12" fill="var(--muted)">inducido trifásico</text>
+<text x="280" y="70" font-size="12" fill="var(--muted)">U, V, W en ranuras</text>
+<path d="M217 143 L272 108" fill="none" stroke="var(--muted)" stroke-width="1"/>
+<text x="280" y="112" font-size="12" fill="var(--fg)">Entrehierro</text>
+<path d="M197 169 L272 156" fill="none" stroke="var(--muted)" stroke-width="1"/>
+<text x="280" y="160" font-size="12" fill="var(--accent)">Rotor (gira)</text>
+<text x="280" y="175" font-size="12" fill="var(--muted)">campo de CC, 4 polos</text>
+<path d="M141 161 L272 210" fill="none" stroke="var(--muted)" stroke-width="1"/>
+<text x="280" y="214" font-size="12" fill="var(--fg)">Eje</text>
+<text x="280" y="229" font-size="12" fill="var(--muted)">lo mueve el motor</text>
+<text x="280" y="268" font-size="13" fill="var(--fg)">f = P·n / 120</text>
+<text x="280" y="286" font-size="12" fill="var(--muted)">4 · 1800 / 120 = 60 Hz</text>
+</svg>

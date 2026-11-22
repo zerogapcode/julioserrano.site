@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 168" role="img" font-family="Barlow, sans-serif">
+<title>Placa NEMA anotada con su equivalente IEC</title>
+<desc>A la izquierda, una placa NEMA de ejemplo de 15 HP, 230/460 V, 38/19 A, 1765 rpm, factor de servicio 1,15, letra de código G, diseño B, aislamiento F, ambiente 40 °C, servicio continuo, carcasa 254T, TEFC y 9 puntas en estrella. A la derecha, el campo equivalente de una placa IEC y qué debes comprobar en cada línea.</desc>
+<rect x="5" y="3" width="232" height="162" rx="8" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="16" y="21" font-size="13" font-weight="700" fill="var(--fg)">PLACA NEMA (ejemplo)</text>
+<text x="250" y="21" font-size="13" font-weight="700" fill="var(--fg)">En IEC y qué compruebas</text>
+<line x1="12" y1="27" x2="230" y2="27" stroke="var(--line-2)" stroke-width="1"/>
+<text x="16" y="45" font-size="12" font-family="JetBrains Mono, monospace" fill="var(--fg)">15 HP   3~   60 Hz</text>
+<line x1="237" y1="41" x2="246" y2="41" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="250" y="45" font-size="12" fill="var(--fg-2)">IEC: kW (1 HP = 0,7457 kW)</text>
+<text x="16" y="63" font-size="12" font-family="JetBrains Mono, monospace" fill="var(--fg)">230/460 V   38/19 A</text>
+<line x1="237" y1="59" x2="246" y2="59" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="250" y="63" font-size="12" fill="var(--fg-2)">Red = placa ±10 %; A por cada V</text>
+<text x="16" y="81" font-size="12" font-family="JetBrains Mono, monospace" fill="var(--fg)">1765 rpm   SF 1,15</text>
+<line x1="237" y1="77" x2="246" y2="77" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="250" y="81" font-size="12" fill="var(--fg-2)">IEC: min⁻¹ (= rpm); casi sin SF</text>
+<text x="16" y="99" font-size="12" font-family="JetBrains Mono, monospace" fill="var(--fg)">CODE G   DES B</text>
+<line x1="237" y1="95" x2="246" y2="95" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="250" y="99" font-size="12" fill="var(--fg-2)">Arranque: kVA/HP (430.7(B))</text>
+<text x="16" y="117" font-size="12" font-family="JetBrains Mono, monospace" fill="var(--fg)">INS F   AMB 40 °C</text>
+<line x1="237" y1="113" x2="246" y2="113" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="250" y="117" font-size="12" fill="var(--fg-2)">IEC: aislamiento F, Ta 40 °C</text>
+<text x="16" y="135" font-size="12" font-family="JetBrains Mono, monospace" fill="var(--fg)">DUTY CONT   FRAME 254T</text>
+<line x1="237" y1="131" x2="246" y2="131" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="250" y="135" font-size="12" fill="var(--fg-2)">IEC: S1, IP55, IC 411, 160M</text>
+<text x="16" y="153" font-size="12" font-family="JetBrains Mono, monospace" fill="var(--fg)">TEFC   9 LEADS   Y</text>
+<line x1="237" y1="149" x2="246" y2="149" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="250" y="153" font-size="12" fill="var(--fg-2)">Puntas T1…T9; IEC: U1…W2</text>
+</svg>

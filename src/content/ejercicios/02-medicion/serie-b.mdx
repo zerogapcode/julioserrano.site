@@ -1,0 +1,662 @@
+---
+modulo: medicion
+serie: B
+titulo: "Serie B — Medición: nivel intermedio"
+descripcion: "Ocho ejercicios intermedios: categoría CAT, errores de conexión, tensión fantasma, desbalance, corriente de neutro, TC, megóhmetro y prueba de tierra."
+estado: generado
+actualizado: 2026-11-19
+---
+
+Ocho ejercicios de dificultad 2. Aquí ya no basta con aplicar una fórmula: tienes que escoger el instrumento, decidir cómo conectarlo e interpretar lo que marca. Resuelve con calculadora, escribe tu resultado en el campo (acepta coma o punto decimal) y después abre la solución y compara paso a paso, con las unidades.
+
+<Seguridad nivel="advertencia">
+
+<Revision id="ej-m2-b-r01" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Condiciones generales para las mediciones con tensión descritas en la serie; los procedimientos completos están en la lección M2-L01 y en el módulo 6.">
+
+Varios ejercicios describen mediciones con tensión. En la planta, esas mediciones las hace solo personal calificado, con EPP, con un instrumento de la categoría adecuada y siguiendo el procedimiento de la empresa. Si te estás iniciando, practica con el tablero de 24 V y con tu instructor.
+
+</Revision>
+
+</Seguridad>
+
+### Seguridad: categoría de medición
+
+<Ejercicio id="EJ-M2-009" dificultad={2} tipo="escenario">
+<Enunciado>
+
+En una planta de alimentos de Valencia te toca organizar las mediciones de la semana. La planta recibe 480Y/277 V desde un transformador de la distribuidora instalado afuera, junto al galpón. Adentro hay un tablero general, un centro de control de motores (CCM) a 480 V y un transformador seco de 480 V a 208Y/120 V que alimenta el tablero de alumbrado y tomacorrientes.
+
+**Datos**
+
+Puntos de medición:
+
+| Punto | Dónde | Tensión |
+|---|---|---|
+| P1 | Bornes de entrada (lado de la acometida) del interruptor principal del tablero general | 480 V |
+| P2 | Bornes de línea del contactor de una bomba, dentro del CCM | 480 V |
+| P3 | Barras del tablero de alumbrado y tomacorrientes | 208Y/120 V |
+| P4 | Bornera interna de una aspiradora industrial portátil, que se conecta con enchufe | 120 V |
+
+Instrumentos del taller:
+
+- Multímetro A: «CAT II 600 V».
+- Multímetro B: «CAT III 600 V».
+- Multímetro C: «CAT III 1000 V / CAT IV 600 V».
+- Puntas 1: «CAT II 1000 V», de punta larga, sin capuchón.
+- Puntas 2: «CAT III 1000 V / CAT IV 600 V con capuchón; CAT II 1000 V sin capuchón».
+
+**Se pide**
+
+1. La categoría de medición mínima de cada punto.
+2. Qué multímetro y qué puntas puedes usar en cada punto.
+3. El supervisor opina que el multímetro A «sirve para todo, porque aguanta 600 V y la planta es de 480 V». ¿Qué le respondes?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Categoría de cada punto.** La categoría no depende de la tensión, sino de lo cerca que estés del origen de la instalación. Cerca de la acometida, un transitorio (una descarga atmosférica en la línea, una maniobra de la distribuidora) llega con más energía, y una falla dispone de más corriente.
+
+<Revision id="ej-m2-009-r01" tipo="normativa" severidad="media" ref="IEC 61010-1; IEC 61010-2-030" confianza="media" estado="pendiente" motivo="Asignación de categorías según las descripciones de IEC 61010-2-030 (CAT IV: origen de la instalación; CAT III: distribución fija; CAT II: equipos conectados a tomacorrientes). Cotejar con la edición vigente.">
+
+- **P1: CAT IV.** Es el origen de la instalación: el lado de la acometida del interruptor principal.
+- **P2: CAT III.** Es la distribución fija del edificio: tableros, CCM, barras, alimentadores y motores conectados de forma permanente.
+- **P3: CAT III.** La tensión es menor, pero sigue siendo distribución fija. El transformador seco no «baja» la categoría del tablero.
+- **P4: CAT II.** Es un equipo que se conecta con enchufe: mides del lado del aparato, no en la instalación fija.
+
+</Revision>
+
+**Paso 2. Instrumento y puntas.** Deben cumplirse dos condiciones a la vez: la categoría del conjunto debe ser igual o mayor que la del punto, y su tensión, igual o mayor que la del sistema. <Revision id="ej-m2-009-r02" tipo="normativa" severidad="media" ref="IEC 61010-031" confianza="media" estado="pendiente" motivo="Regla del conjunto (instrumento y puntas) y uso del capuchón en CAT III y CAT IV según IEC 61010-031 y el marcado habitual de los fabricantes; cotejar con la edición vigente.">El conjunto vale lo que vale su parte más débil: un multímetro CAT IV con puntas CAT II es un conjunto CAT II. Y las puntas 2 solo son CAT III o CAT IV con el capuchón puesto, porque la norma limita la parte metálica expuesta de la punta.</Revision>
+
+| Punto | Requisito | Multímetro | Puntas |
+|---|---|---|---|
+| P1 | CAT IV, 480 V | Solo C | 2, con capuchón |
+| P2 | CAT III, 480 V | B o C | 2, con capuchón |
+| P3 | CAT III, 208 V | B o C | 2, con capuchón |
+| P4 | CAT II, 120 V | A, B o C | 1 o 2 |
+
+El multímetro A solo sirve en P4. Las puntas 1 también: con ellas, cualquier multímetro queda en CAT II. Un instrumento de categoría mayor sirve en un punto de categoría menor; nunca al revés.
+
+**Paso 3. Respuesta al supervisor.** Los 600 V del marcado son la tensión de trabajo: lo que el instrumento soporta de forma continua. La categoría dice qué transitorio soporta sin que se forme un arco adentro: separaciones internas, protección de entrada y fusibles. Un «CAT II 600 V» está hecho para los transitorios de un equipo enchufado, no para los de un CCM o una acometida. En P1, P2 o P3, un transitorio puede convertir el multímetro A en un arco eléctrico en tu mano.
+
+<Nota tipo="en-campo">
+
+Si dudas entre dos categorías, toma la mayor. Y antes de usar cualquier juego, revisa el aislamiento de las puntas: un cable pelado anula cualquier marcado.
+
+</Nota>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Mirar solo los voltios** → 600 V en CAT II no equivale a 600 V en CAT III; primero la categoría, después la tensión.
+- **Olvidar las puntas** → el conjunto vale lo de su parte más débil; revisa el marcado y usa el capuchón en CAT III y CAT IV.
+- **Bajar la categoría porque la tensión es menor** → P3 tiene 208 V y sigue siendo CAT III.
+- **Creer que el instrumento correcto reemplaza al procedimiento** → la categoría reduce el riesgo, pero la medición con tensión sigue exigiendo personal calificado, EPP y la prueba vivo–muerto–vivo cuando confirmas ausencia de tensión.
+
+</ErroresComunes>
+
+**Norma:** IEC 61010-1 e IEC 61010-2-030 (categorías de medición) e IEC 61010-031 (puntas de prueba). Son referencias internacionales usadas en la industria venezolana; no forman parte del Código Eléctrico Nacional (CEN, FONDONORMA 200:2009).
+
+</Solucion>
+</Ejercicio>
+
+### Conexiones del multímetro y errores
+
+<Ejercicio id="EJ-M2-010" dificultad={2} tipo="lectura-de-esquema" respuesta={{valor:1000, unidad:'A', tolerancia:{rel:0.02}}} verificar={{expr:'120/0.12'}}>
+<Enunciado>
+
+En una estación de bombeo de agua potable de Maracaibo, la bomba 2 arranca directo, con mando a 120 V CA entre L1 y N. Un aprendiz quiere medir la corriente de la bobina de -K1 y te consulta tres ideas. Este es el esquema: los números 2, 3 y 4 junto a los cables son los conductores; los de abajo, 1 a 3, numeran las vías.
+
+```esquema titulo="Mando de la bomba 2 con conductores numerados" id="ej-m2-010-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Bomba 2"
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+potencia: directo Q1 K1 F2 M1
+```
+
+**Datos**
+
+- Multímetro en V CA (punta roja en el borne V): impedancia de entrada de 10 MΩ.
+- Multímetro en A CA (punta roja en el borne A): resistencia del camino interno (derivador, fusible y puntas) $R_m = 0{,}12\ \Omega$.
+- Desprecia la impedancia de la red y la del fusible -F3.
+
+Las tres ideas del aprendiz:
+
+| Caso | Selector y borne | Puntas entre | Estado |
+|---|---|---|---|
+| a | V CA, borne V | Conductor 3 y conductor 4 | Bomba parada |
+| b | A CA, borne A | Conductor 3 y conductor 4 | Bomba parada |
+| c | A CA, borne A | Conductor 4 (borne A1) y barra N | Bomba en marcha |
+
+**Se pide**
+
+1. En cada caso, ¿qué marca el multímetro y qué le pasa al circuito?
+2. En el caso c, calcula la corriente que intentaría pasar por el multímetro. Este es el valor que comprueba el campo.
+3. ¿Cómo se mide bien la corriente de la bobina?
+
+</Enunciado>
+<Solucion>
+
+<Revision id="ej-m2-010-r01" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Medición con el mando energizado: condiciones resumidas; el procedimiento completo está en M2-L01 y en el módulo 6.">
+
+Los tres casos se plantean con el mando energizado. Solo el caso a es una medición correcta, y la hace únicamente personal calificado, con EPP, puntas con capuchón y el procedimiento de la planta. Los casos b y c son errores de conexión que nunca se deben hacer: aquí se analizan para que entiendas por qué.
+
+</Revision>
+
+**1a. Voltímetro sobre -S2, bomba parada: marca 120 V y no pasa nada.** Con la bomba parada, -F2 (95-96) y -S1 (11-12) están cerrados: el conductor 3 está al potencial de L1. El conductor 4 llega a N a través de la bobina. Como casi no circula corriente (solo la del voltímetro, que calculas abajo), la caída en la bobina es despreciable y el conductor 4 queda prácticamente al potencial de N. Entre 3 y 4 hay 120 V. El voltímetro toma
+
+$$
+I = \frac{V}{R_{\text{entrada}}} = \frac{120\ \text{V}}{10\ \text{M}\Omega} = 12\ \mu\text{A}
+$$
+
+Doce microamperios no mueven el contactor. El voltímetro va en paralelo y casi no altera el circuito: es su conexión correcta.
+
+**1b. Mismo lugar, en amperios: la bomba arranca.** En el borne A, el multímetro es casi un cable ($0{,}12\ \Omega$). Conectado entre 3 y 4 hace lo mismo que pulsar -S2: la bobina recibe 120 V, -K1 cierra y la bomba arranca sin aviso. El multímetro marca por un momento la corriente de la bobina. Cuando cierra -K1 (13-14), la retención queda en paralelo con el instrumento: al retirar las puntas, la bomba sigue en marcha.
+
+<Seguridad nivel="advertencia">
+
+Un arranque inesperado es peligroso: alguien puede estar trabajando en la bomba, en el acople o en una válvula. Un amperímetro en paralelo con un contacto abierto es un puente, no un instrumento «que solo mide».
+
+</Seguridad>
+
+**1c. En amperios, en paralelo con la bobina: cortocircuito.** Ahora el multímetro une el conductor 4 con N, en paralelo con la bobina. Casi toda la corriente se va por el camino de 0,12 Ω (paso 2). Se funde el fusible del multímetro o -F3, -K1 se queda sin tensión y la bomba se para. Si el fusible del instrumento no es el original, de alta capacidad de ruptura, el multímetro puede reventar en tu mano.
+
+**2. Corriente del caso c.**
+
+$$
+I = \frac{V}{R_m} = \frac{120\ \text{V}}{0{,}12\ \Omega} = 1000\ \text{A}
+$$
+
+Es un valor teórico: la impedancia real de la red y de -F3 la reduce algo, pero sigue siendo una corriente de cortocircuito, unas cien veces la escala de 10 A del instrumento. Por eso los buenos multímetros llevan en la entrada de amperios fusibles de alta capacidad de ruptura (HRC), y se reemplazan siempre por otros iguales, según el fabricante.
+
+**3. Medición correcta.** Lo práctico es una pinza amperimétrica de escala baja (de miliamperios o de fuga) alrededor del conductor 4 solo: no abres el circuito ni tocas partes vivas. <Revision id="ej-m2-010-r02" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Remisión al trabajo sin tensión para intercalar el amperímetro; el procedimiento de bloqueo está en el módulo 6.">La otra forma: con el mando desenergizado y bloqueado según el procedimiento de la planta, abre el circuito en A1, intercala el multímetro en serie (borne A, selector en A CA), energiza, mide y vuelve a desenergizar para retirarlo.</Revision> Regla corta: el amperímetro va en serie; el voltímetro, en paralelo.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Dejar la punta roja en el borne A después de medir corriente** → la próxima medición de tensión será un cortocircuito como el del caso c; regresa la punta al borne V al terminar.
+- **Creer que el amperímetro «solo mide»** → en paralelo con un contacto abierto lo puentea, como en el caso b.
+- **Conectar el amperímetro en paralelo con la carga** → se conecta en serie, abriendo el circuito, o se usa una pinza.
+- **Reponer el fusible del multímetro con uno cualquiera** → usa el que indica el fabricante, con su tensión y su capacidad de ruptura.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M2-011" dificultad={2} tipo="diagnostico" respuesta={{valor:76.6, unidad:'V', tolerancia:{rel:0.02}}} verificar={{expr:'120*10/sqrt(10^2+(1000/(2*pi*60*0.22))^2)'}}>
+<Enunciado>
+
+En un galpón de Barcelona (Anzoátegui) vas a cambiar una luminaria de un circuito de 120 V. Abres su interruptor automático (breaker) en el tablero. Con el multímetro en V CA mides entre el conductor de fase de ese circuito y el conductor de puesta a tierra de equipos, y la pantalla marca varias decenas de voltios. Ese conductor comparte una tubería larga con la fase de otro circuito de 120 V que sigue energizado.
+
+**Datos**
+
+- Fase vecina, energizada: 120 V respecto a tierra, 60 Hz.
+- Modelo del acoplamiento: una capacitancia $C = 0{,}22\ \text{nF}$ entre la fase energizada y el conductor abierto (dato estimado para el ejercicio). El multímetro queda en serie con esa capacitancia, entre el conductor y la tierra.
+- Impedancia de entrada del multímetro: 10 MΩ en V CA normal; 3 kΩ en modo LoZ (baja impedancia), según el fabricante de este modelo.
+
+**Se pide**
+
+1. La lectura que predice el modelo con el multímetro en modo normal. Este es el valor que comprueba el campo.
+2. La lectura en modo LoZ.
+3. ¿Es una tensión real o una tensión fantasma? ¿Qué harías si en LoZ siguiera marcando cerca de 120 V?
+4. ¿Esta medición basta para declarar el circuito sin tensión?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Reactancia del acoplamiento.**
+
+$$
+X_C = \frac{1}{2 \pi f C} = \frac{1}{2 \pi \cdot 60 \cdot 0{,}22 \times 10^{-9}} = 12{,}06\ \text{M}\Omega
+$$
+
+**Paso 2. Lectura en modo normal.** La capacitancia y el multímetro están en serie. La reactancia y la resistencia no se suman directamente: están a 90°, como los catetos del triángulo de impedancias.
+
+$$
+Z = \sqrt{R^2 + X_C^2} = \sqrt{10^2 + 12{,}06^2} = \sqrt{100 + 145{,}4} = 15{,}66\ \text{M}\Omega
+$$
+
+La lectura es la tensión sobre la resistencia de entrada del multímetro:
+
+$$
+V_m = V \cdot \frac{R}{Z} = 120\ \text{V} \cdot \frac{10}{15{,}66} = 76{,}6\ \text{V}
+$$
+
+**Paso 3. Lectura en modo LoZ.** Ahora $R = 3\ \text{k}\Omega$ es despreciable frente a 12,06 MΩ, así que $Z \approx X_C$:
+
+$$
+V_m \approx 120\ \text{V} \cdot \frac{0{,}003}{12{,}06} = 0{,}03\ \text{V}
+$$
+
+**Paso 4. Diagnóstico.** La lectura cae de 76,6 V a unos 30 mV en cuanto el instrumento pide un poco de corriente: no hay una fuente capaz de entregarla. Es una tensión inducida por acoplamiento capacitivo, la llamada tensión fantasma. Si en LoZ siguiera marcando cerca de 120 V, la tensión sería real: interruptor equivocado, un conductor de otro circuito empalmado en alguna caja o una alimentación de respaldo (UPS o grupo electrógeno). En ese caso te detienes y buscas la fuente antes de tocar nada.
+
+**Paso 5. ¿Circuito sin tensión?** <Revision id="ej-m2-011-r01" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Remisión a la verificación de ausencia de tensión (M2-L01) y al bloqueo y etiquetado (módulo 6); aquí no se detalla el procedimiento.">No. El modo LoZ ayuda a interpretar la lectura, pero la ausencia de tensión se confirma con la prueba vivo–muerto–vivo de la lección M2-L01, entre todos los conductores, y con el interruptor bloqueado y etiquetado según el módulo 6.</Revision>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Sumar la resistencia y la reactancia como si fueran resistencias** → $120 \cdot 10/(10 + 12{,}06) = 54{,}4$ V no es la lectura; en un circuito RC se combinan como catetos.
+- **Tomar los 76,6 V como tensión real y abrir otros interruptores al azar** → primero comprueba con LoZ si la tensión puede entregar corriente.
+- **Declarar el circuito muerto porque LoZ marca 0 V** → un instrumento dañado o una punta floja también dan 0 V; por eso se prueba el instrumento antes y después.
+- **Usar LoZ en circuitos electrónicos o de señal** → su baja impedancia carga el circuito; úsalo en circuitos de potencia.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+### Pinza amperimétrica y desbalance
+
+<Ejercicio id="EJ-M2-012" dificultad={2} tipo="calculo" respuesta={{valor:46, unidad:'HP', tolerancia:{rel:0.02}}} verificar={{expr:'50*0.92'}}>
+<Enunciado>
+
+En un sistema de riego de Quíbor (Lara), el relé térmico de la bomba 1 disparó dos veces esta semana. Según la curva de la bomba, en su punto de trabajo pide 47 HP en el eje. Con el motor en marcha, un técnico calificado, con EPP y un multímetro CAT III, mide las tensiones en los bornes de salida del arrancador, y con una pinza toma las corrientes de línea.
+
+**Datos**
+
+- Motor: 50 HP (37,3 kW), 460 V, 60 Hz, factor de servicio 1,0, corriente de placa 59 A
+- Tensiones entre líneas: $V_{12} = 468\ \text{V}$, $V_{23} = 487\ \text{V}$, $V_{31} = 485\ \text{V}$
+- Corrientes de línea: $I_1 = 47\ \text{A}$, $I_2 = 63\ \text{A}$, $I_3 = 58\ \text{A}$
+
+**Se pide**
+
+1. El desbalance de tensión, con la definición de NEMA MG 1.
+2. El desbalance de corriente.
+3. Con el factor de reducción de NEMA MG 1, la potencia que el motor puede entregar sin sobrecalentarse, en HP. Este es el valor que comprueba el campo.
+4. ¿Explica esto los disparos? ¿Qué harías?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Desbalance de tensión.** NEMA lo define como la desviación máxima respecto al promedio, dividida entre el promedio:
+
+$$
+V_{\text{prom}} = \frac{468 + 487 + 485}{3} = 480\ \text{V}
+$$
+
+Desviaciones: $468 - 480 = -12$ V; $487 - 480 = +7$ V; $485 - 480 = +5$ V. La máxima, en valor absoluto, es 12 V.
+
+$$
+\%\,\text{desbalance}_V = 100 \cdot \frac{12}{480} = 2{,}5\ \%
+$$
+
+**Paso 2. Desbalance de corriente.** Con la misma definición:
+
+$$
+I_{\text{prom}} = \frac{47 + 63 + 58}{3} = 56\ \text{A} \qquad \%\,\text{desbalance}_I = 100 \cdot \frac{56 - 47}{56} = 16{,}1\ \%
+$$
+
+Un desbalance de tensión pequeño produce uno de corriente varias veces mayor: aquí, unas 6 veces. Por eso un desbalance de tensión de pocos por ciento calienta tanto el motor.
+
+**Paso 3. Potencia admisible.**
+
+<Revision id="ej-m2-012-r02" tipo="tabla" severidad="alta" ref="NEMA MG 1, Parte 14 (14.36), Figura 14-1" confianza="media" estado="pendiente" motivo="Factor leído de una reproducción de la curva de NEMA MG 1 (tabla nema-mg1-desbalance, sin verificar). La fórmula repite a mano ese factor (0,92): si cambia, recalcula 46 HP y 34,3 kW y la expresión de verificar (0.92).">
+
+Para 2,5 % de desbalance, la curva de NEMA MG 1 da un factor de <ValorTabla tabla="nema-mg1-desbalance" fila="2.5" columna="factor" />. El motor solo puede entregar
+
+$$
+P_{\text{adm}} = 50\ \text{HP} \cdot 0{,}92 = 46\ \text{HP} \quad (34{,}3\ \text{kW})
+$$
+
+</Revision>
+
+**Paso 4. Diagnóstico y acción.** La bomba pide 47 HP y el motor, con este desbalance, solo puede dar 46 HP: trabaja sobrecargado. Además, L2 lleva más que la corriente de placa (63 A contra 59 A) y el desbalance calienta de más ese devanado. Los disparos son coherentes con esa sobrecarga, sobre todo si el relé térmico es sensible al desbalance. No es una falla del relé: es un aviso.
+
+- **No subas el ajuste del térmico.** Está protegiendo el devanado de la fase más cargada.
+- **Busca el origen.** Mide las tensiones en el tablero que alimenta el arrancador. Si el desbalance ya viene del tablero, revisa cargas monofásicas mal repartidas, un banco de capacitores con un fusible fundido o la red de la distribuidora.
+- **Si en el tablero están balanceadas,** la causa está entre el tablero y los bornes de salida del arrancador: un borne flojo, un polo del contactor picado, un elemento del relé térmico o un empalme dañado en el cable que alimenta el arrancador. Mide también en los bornes del motor: un empalme dañado entre el arrancador y el motor solo se ve allí.
+
+<Revision id="ej-m2-012-r03" tipo="normativa" severidad="media" ref="NEMA MG 1, 12.45 y 14.36" confianza="media" estado="pendiente" motivo="Umbrales de 1 % y 5 % tomados de las notas de la tabla nema-mg1-desbalance (fuentes secundarias); cotejar con NEMA MG 1.">
+
+Según NEMA MG 1, hasta 1 % de desbalance el motor puede dar su potencia de placa, y no se recomienda operarlo con más de 5 %. Si bajas el desbalance a 1 % o menos, la bomba vuelve a tener motor suficiente.
+
+</Revision>
+
+<Revision id="ej-m2-012-r01" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Medición en los bornes de un arrancador energizado: condiciones resumidas; el procedimiento completo está en M2-L01 y M2-L03.">
+
+<Nota tipo="en-campo">
+
+Las tres tensiones y las tres corrientes se toman casi al mismo tiempo y con la carga estable. Si la bomba cambia de punto de trabajo entre una lectura y otra, el desbalance que calculas no es real. Estas mediciones con tensión las hace solo personal calificado, con EPP, puntas con capuchón y el procedimiento de la planta, con la puerta del arrancador abierta solo el tiempo necesario.
+
+</Nota>
+
+</Revision>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Restar la mayor menos la menor** (487 − 468 = 19 V) → la definición usa la desviación máxima respecto al promedio; con 19 V obtendrías 4,0 % y un factor equivocado.
+- **Dividir entre la tensión nominal (460 V)** → NEMA divide entre el promedio de las tres tensiones medidas.
+- **Aplicar el factor a la corriente** → el factor reduce la potencia que el motor puede entregar, no su corriente.
+- **Subir el ajuste del térmico para que «deje de disparar»** → el motor se quema por la fase más cargada.
+
+</ErroresComunes>
+
+**Norma:** NEMA MG 1, Parte 14 (14.36), referencia internacional usada en la industria venezolana; no forma parte del CEN.
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M2-013" dificultad={2} tipo="diagnostico" respuesta={{valor:10.4, unidad:'A', tolerancia:{rel:0.02}}} verificar={{expr:'sqrt(42^2+36^2+30^2-42*36-36*30-30*42)'}}>
+<Enunciado>
+
+En el edificio administrativo de una planta de Puerto La Cruz, el tablero de 208Y/120 V alimenta computadoras, impresoras e iluminación LED, todo conectado entre fase y neutro. El encargado nota que el aislamiento del neutro, a la entrada del tablero, está más caliente que el de las fases. Un técnico calificado, con EPP, mide con una pinza de verdadero valor eficaz (TRMS), abrazando un conductor a la vez.
+
+**Datos**
+
+- Corrientes de fase: $I_1 = 42\ \text{A}$, $I_2 = 36\ \text{A}$, $I_3 = 30\ \text{A}$
+- Corriente medida en el neutro: $I_N = 55\ \text{A}$
+- Para el cálculo, supón cargas lineales con el mismo factor de potencia en las tres fases: las corrientes quedan desfasadas 120° entre sí.
+
+**Se pide**
+
+1. La corriente de neutro que esperarías con cargas lineales. Este es el valor que comprueba el campo.
+2. Compárala con la medición. ¿Qué indica?
+3. Otro técnico abrazó juntos la fase y el neutro de un circuito de computadoras que toma 12 A, y su pinza marcó 0,0 A. Una pinza de fuga, en la misma posición, marcó 4 mA. ¿Está dañada la primera pinza? ¿Qué mide la de fuga?
+4. ¿Qué harías con el neutro?
+
+</Enunciado>
+<Solucion>
+
+<Revision id="ej-m2-013-r01" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Medición con pinza en un tablero energizado: condiciones resumidas; el procedimiento completo está en M2-L01 y M2-L03.">
+
+La pinza permite medir sin abrir el circuito, pero el tablero sigue energizado: tapa interior abierta solo lo necesario, EPP, pinza de categoría adecuada y mordazas solo sobre conductores aislados.
+
+</Revision>
+
+**Paso 1. Neutro con cargas lineales.** En estrella, el neutro lleva la suma fasorial de las tres corrientes de fase. Con las corrientes a 120° entre sí:
+
+$$
+I_N = \sqrt{I_1^2 + I_2^2 + I_3^2 - I_1 I_2 - I_2 I_3 - I_3 I_1}
+$$
+
+donde $I_1$, $I_2$ e $I_3$ son las corrientes de fase en amperios.
+
+$$
+I_N = \sqrt{1764 + 1296 + 900 - 1512 - 1080 - 1260} = \sqrt{3960 - 3852} = \sqrt{108} = 10{,}4\ \text{A}
+$$
+
+Comprobación rápida: con las tres corrientes iguales, la fórmula da 0 A, como debe ser en un sistema balanceado.
+
+**Paso 2. Diagnóstico.** La pinza marca 55 A: unas 5,3 veces lo esperado, y más que cualquier fase. Las fuentes de las computadoras y los controladores de las luminarias LED son cargas no lineales: toman corriente en pulsos, con mucho tercer armónico. Esos armónicos están en fase entre sí en las tres fases, así que en el neutro se suman en vez de cancelarse. Para confirmarlo, conecta un analizador de redes y mira el espectro y la distorsión (lección M2-L08).
+
+Fíjate en que el valor de 55 A solo es confiable porque la pinza es TRMS: con una corriente tan deformada, una pinza de respuesta promedio marca otra cosa.
+
+**Paso 3. La pinza no está dañada.** La fase y el neutro llevan casi la misma corriente en sentidos opuestos: sus campos se cancelan y la pinza mide la suma. Lo que queda es la corriente que no regresa por el neutro, normalmente la fuga del circuito hacia el conductor de puesta a tierra de equipos. Para medir la corriente de carga, abraza un solo conductor.
+
+Una pinza de uso general no resuelve unos pocos miliamperios y marca 0,0 A; la pinza de fuga, sí. Una fuga de 4 mA es habitual en un circuito de computadoras: los filtros de sus fuentes derivan algo de corriente a tierra. Si marcara cientos de miliamperios, no sería normal: busca un neutro compartido, una unión neutro–tierra aguas abajo del tablero o una falla de aislamiento.
+
+**Paso 4. El neutro.** Lleva más corriente que las fases: revisa su calibre, sus terminales y su apriete con los criterios del módulo 3. <Revision id="ej-m2-013-r02" tipo="normativa" severidad="media" ref="CEN, Sección 310.15(B)(4)(c)" confianza="media" estado="pendiente" motivo="Numeración y contenido tomados de NEC 2005/2008, 310.15(B)(4)(c); cotejar con el texto del CEN 2009.">El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009), Sección 310.15(B)(4)(c), considera el neutro como conductor portador de corriente cuando la mayor parte de la carga de un sistema en estrella de cuatro hilos es no lineal.</Revision> Las soluciones habituales son un neutro de mayor calibre, neutros separados por circuito o filtros de armónicos.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Sumar las tres corrientes de fase** (108 A) → en estrella se suman como fasores; con cargas balanceadas y lineales el neutro llevaría 0 A.
+- **Restar la mayor menos la menor** (12 A) → da un número parecido, pero no es la fórmula; necesitas las tres corrientes.
+- **Medir cargas electrónicas con una pinza de respuesta promedio** → con ondas deformadas marca mal; usa una TRMS.
+- **Abrazar varios conductores a la vez** → la pinza mide la suma; para la corriente de carga, un solo conductor.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+### Potencia, energía y transformadores de corriente
+
+<Ejercicio id="EJ-M2-014" dificultad={2} tipo="diseno" respuesta={{valor:51960, unidad:'kWh', tolerancia:{rel:0.01}}} verificar={{expr:'(5462.1-4812.6)*400/5'}}>
+<Enunciado>
+
+Una fábrica de envases plásticos de Guacara (Carabobo) quiere registrar la demanda y la energía del alimentador del área de inyectoras, en un tablero de 480Y/277 V. Vas a instalar un medidor multifunción de conexión indirecta: las tensiones entran directo, a 480 V, y las corrientes, a través de transformadores de corriente (TC) con secundario de 5 A.
+
+**Datos**
+
+- Corriente máxima registrada con pinza durante una semana: 320 A
+- Corriente normal de trabajo: 248 A, con FP 0,88
+- TC de ventana disponibles: 200/5, 300/5, 400/5 y 600/5
+- Criterio de la planta: la corriente máxima no debe pasar de la nominal del primario, y la corriente normal debe quedar por encima de la mitad de esa nominal, donde el TC es más preciso.
+
+**Se pide**
+
+1. Escoge la relación de los TC.
+2. Calcula el factor de multiplicación y la corriente en el secundario con la carga normal.
+3. Al ponerlo en servicio, el medidor indica por fase: $P_1 = 60{,}5$ kW, $P_2 = -60{,}2$ kW y $P_3 = 60{,}8$ kW (total 61,1 kW). ¿Qué está mal y cómo se corrige?
+4. En otro alimentador de la planta, un medidor igual, también con TC de 400/5, quedó sin programar la relación: su registro de energía muestra valores del secundario. En 30 días pasó de 4812,6 kWh a 5462,1 kWh. Calcula la energía real de ese alimentador. Este es el valor que comprueba el campo.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Relación de los TC.** Revisa cada opción contra los dos criterios:
+
+| TC | Máxima (320 A) | Normal (248 A) | ¿Sirve? |
+|---|---|---|---|
+| 200/5 | 160 % | 124 % | No: sobrecargado |
+| 300/5 | 107 % | 83 % | No: pasa de su nominal |
+| 400/5 | 80 % | 62 % | Sí |
+| 600/5 | 53 % | 41 % | No: trabaja en la zona de menor precisión |
+
+Escoges **400/5**. Los TC pierden precisión cuando trabajan muy por debajo de su corriente nominal; por eso no conviene sobredimensionarlos.
+
+**Paso 2. Factor y corriente secundaria.**
+
+$$
+K = \frac{400}{5} = 80 \qquad I_s = \frac{248\ \text{A}}{80} = 3{,}1\ \text{A}
+$$
+
+**Paso 3. La potencia negativa.** Primero calcula lo esperado. La tensión de fase es $480/\sqrt{3} = 277{,}1$ V:
+
+$$
+P_{\text{fase}} = 277{,}1 \cdot 248 \cdot 0{,}88 = 60{,}5\ \text{kW} \qquad P_{3\phi} = \sqrt{3} \cdot 480 \cdot 248 \cdot 0{,}88 = 181{,}4\ \text{kW}
+$$
+
+Las tres fases deberían marcar unos +60 kW. La fase 2 tiene el valor correcto con el signo cambiado: su TC está instalado al revés (la cara P1 hacia la carga) o sus cables S1 y S2 están cruzados en el medidor. Por eso el total sale en 61,1 kW en lugar de unos 181,5 kW (60,5 + 60,2 + 60,8).
+
+<Seguridad nivel="peligro">
+
+<Revision id="ej-m2-014-r01" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Advertencia sobre el secundario abierto de un TC y remisión: la corrección se presenta sin tensión; la corrección con carga no se detalla aquí, solo se remite a la lección M2-L04, donde el procedimiento se marca con severidad alta.">
+
+Nunca abras el secundario de un TC con corriente en el primario: en sus bornes aparece una tensión muy alta, peligrosa para ti y capaz de dañar el TC.
+
+Lo normal es corregirlo sin tensión: desenergiza el alimentador, bloquéalo y etiquétalo según el procedimiento de la planta (módulo 6), y después gira el TC o intercambia S1 y S2.
+
+Si la planta no puede parar, la corrección con carga la hace solo personal calificado, con EPP y el procedimiento de la lección M2-L04: en la bornera de prueba se cortocircuita el secundario del TC y se abren las entradas de tensión del medidor (480 V, 277 V a tierra) antes de tocar sus bornes.
+
+</Revision>
+
+</Seguridad>
+
+Corregido, comprueba que las tres fases marquen potencia positiva y que el total ronde los 181 kW. La regla de montaje: la cara P1 del TC mira hacia la fuente, y la flecha del TC o de la pinza del analizador apunta hacia la carga, en el sentido de la corriente.
+
+**Paso 4. Energía real.** El registro de ese otro medidor está en valores del secundario: multiplícalo por el factor de sus TC, que también es 80. Ese error se delata solo: el medidor marca potencias unas 80 veces menores que las reales.
+
+$$
+E = (5462{,}1 - 4812{,}6)\ \text{kWh} \cdot 80 = 649{,}5 \cdot 80 = 51\,960\ \text{kWh}
+$$
+
+**Resultado:** TC de 400/5, factor 80 y 3,1 A en el secundario; en el otro alimentador, **51 960 kWh** en el mes.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Escoger 300/5 «porque 320 A es casi 300 A»** → en las puntas de demanda el TC trabaja por encima de su nominal.
+- **Olvidar el factor de multiplicación** → registrarías 649,5 kWh en vez de 51 960 kWh.
+- **Desconectar el medidor con carga para corregir la polaridad** → abre el secundario del TC: tensión peligrosa.
+- **Leer una potencia negativa como «la fase devuelve energía»** → en un alimentador de cargas, casi siempre es un TC invertido.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+### Resistencia de aislamiento
+
+<Ejercicio id="EJ-M2-015" dificultad={2} tipo="calculo" respuesta={{valor:15.9, unidad:'MΩ', tolerancia:{rel:0.02}}} verificar={{expr:'42*0.5^((40-26)/10)'}}>
+<Enunciado>
+
+En una estación de bombeo de riego cerca de Calabozo (Guárico), el motor de una bomba estuvo parado cinco semanas en plena temporada de lluvias. Antes de arrancarlo, haces una prueba de aislamiento con megóhmetro entre el devanado (las tres fases unidas) y la carcasa, con el motor desconectado del arrancador y de los cables de alimentación.
+
+**Datos**
+
+- Motor: 75 HP (56 kW), 460 V, trifásico, 60 Hz, aislamiento de clase térmica 155 (F), devanado aleatorio (alambre redondo)
+- Temperatura del devanado durante la prueba: 26 °C
+- Lectura a 1 minuto: $R_1 = 42\ \text{M}\Omega$; a 10 minutos: $R_{10} = 61\ \text{M}\Omega$
+- Corrección a 40 °C (regla aproximada): $R_{40} = K_T \cdot R_T$, con $K_T = 0{,}5^{(40 - T)/10}$
+
+**Se pide**
+
+1. La tensión de prueba que recomienda IEEE 43 para este motor.
+2. La resistencia de aislamiento a 1 minuto, corregida a 40 °C. Este es el valor que comprueba el campo.
+3. El índice de polarización (IP).
+4. Compara con los mínimos de IEEE 43 y decide si el motor puede entrar en servicio.
+
+</Enunciado>
+<Solucion>
+
+<Revision id="ej-m2-015-r04" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Condiciones de la prueba con megóhmetro resumidas; el procedimiento completo (bloqueo, desconexión, descarga) está en la lección M2-L05.">
+
+La prueba se hace con el motor desenergizado y bloqueado, y desconectado de variadores, arrancadores electrónicos y capacitores. Al terminar, descarga el devanado a tierra antes de tocar los bornes: guarda carga como un capacitor.
+
+</Revision>
+
+**Paso 1. Tensión de prueba.** <Revision id="ej-m2-015-r01" tipo="tabla" severidad="alta" ref="IEEE 43-2013, Tabla 1" confianza="media" estado="pendiente" motivo="Valor de la tabla ieee-43-aislamiento (sin verificar), reconstruida con fuentes secundarias.">El motor es de 460 V, menos de 1000 V: IEEE 43 recomienda <ValorTabla tabla="ieee-43-aislamiento" fila="tp-menor-1000" columna="valor" /> V de corriente continua.</Revision>
+
+**Paso 2. Corrección a 40 °C.** <Revision id="ej-m2-015-r02" tipo="normativa" severidad="media" ref="IEEE 43-2000 y 2013, corrección por temperatura" confianza="media" estado="pendiente" motivo="La regla de reducir a la mitad cada 10 °C es la de IEEE 43-2000; la edición 2013 la mantiene solo para aislamientos termoplásticos y da otros factores para los termoestables. Se usa como aproximación, como en la calculadora C10.">La resistencia de aislamiento baja a la mitad por cada 10 °C de aumento, aproximadamente. A 40 °C el devanado estaría 14 °C más caliente que en la prueba, así que su resistencia sería menor.</Revision>
+
+$$
+K_T = 0{,}5^{(40 - 26)/10} = 0{,}5^{1{,}4} = 0{,}379
+$$
+
+$$
+R_{40} = K_T \cdot R_1 = 0{,}379 \cdot 42\ \text{M}\Omega = 15{,}9\ \text{M}\Omega
+$$
+
+**Paso 3. Índice de polarización.**
+
+$$
+IP = \frac{R_{10}}{R_1} = \frac{61\ \text{M}\Omega}{42\ \text{M}\Omega} = 1{,}45
+$$
+
+El IP no se corrige por temperatura: las dos lecturas son a la misma temperatura y el factor $K_T$ se cancela en el cociente.
+
+**Paso 4. Comparación y decisión.**
+
+<Revision id="ej-m2-015-r03" tipo="tabla" severidad="alta" ref="IEEE 43-2013, Tablas 3 y 4" confianza="media" estado="pendiente" motivo="Mínimos de la tabla ieee-43-aislamiento (sin verificar), reconstruida con fuentes secundarias; la exigencia de cumplir ambos mínimos antes de operar viene de esas mismas fuentes. Si cambian, revisa la decisión.">
+
+- Resistencia mínima a 1 minuto para devanado aleatorio de menos de 1 kV: <ValorTabla tabla="ieee-43-aislamiento" fila="ir-aleatorio-bt" columna="valor" /> MΩ. Tienes 15,9 MΩ: **cumple**.
+- IP mínimo para clase 155 (F): <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-f" columna="valor" />. Tienes 1,45: **no cumple**.
+
+IEEE 43 recomienda cumplir los dos mínimos antes de poner la máquina en servicio o de hacerle una prueba de sobretensión.
+
+</Revision>
+
+**Interpretación.** El valor a 1 minuto parece aceptable, pero la resistencia casi no sube con el tiempo. En un aislamiento seco y limpio, la corriente de absorción se apaga poco a poco y la resistencia crece bastante entre el minuto 1 y el 10. Aquí domina la corriente de fuga por humedad o suciedad, lo esperable tras cinco semanas parado con lluvias.
+
+**Decisión:** no lo arranques todavía. Limpia y seca el devanado (con sus resistencias de caldeo o con el método que indique el fabricante), repite la prueba y anota los valores con la temperatura y la fecha para seguir la tendencia.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Corregir al revés** ($42/0{,}379 = 110{,}8$ MΩ) → a 40 °C el aislamiento está más caliente y su resistencia es menor; el valor corregido baja.
+- **Corregir el IP por temperatura** → es un cociente de dos lecturas a la misma temperatura; el factor se cancela.
+- **Aprobar el motor porque «15,9 MΩ es bastante»** → el IP indica humedad o suciedad; cuentan los dos criterios.
+- **Probar con el variador o el arrancador electrónico conectado** → la tensión de prueba puede dañarlos y la lectura incluye sus fugas.
+
+</ErroresComunes>
+
+**Norma:** IEEE 43 (práctica recomendada para la prueba de resistencia de aislamiento de máquinas rotativas), referencia internacional usada en la industria venezolana; no forma parte del CEN.
+
+</Solucion>
+</Ejercicio>
+
+### Resistencia de puesta a tierra
+
+<Ejercicio id="EJ-M2-016" dificultad={2} tipo="consulta-normativa" respuesta={{valor:2.5, unidad:'%', tolerancia:{abs:0.05}, decimales:1}} verificar={{expr:'100*((32.8-31.2)/2)/32'}}>
+<Enunciado>
+
+En Acarigua (Portuguesa) se construye el galpón de una planta de alimento balanceado. La acometida todavía no está conectada. El electrodo de puesta a tierra es una sola varilla de acero recubierto de cobre de 2,4 m, ya hincada, con su conductor aún sin unir al tablero. Al final de la época seca mides su resistencia con un telurómetro por el método de caída de potencial (tres puntos).
+
+**Datos**
+
+- Electrodo bajo prueba (E): la varilla de 2,4 m
+- Electrodo auxiliar de corriente (C): a 30 m de E, en línea recta
+- Lecturas con el electrodo de potencial (P) al 52 %, al 62 % y al 72 % de la distancia E–C: 31,2 Ω, 32,0 Ω y 32,8 Ω
+- Antes, un compañero intentó medir con un telurómetro de pinza alrededor del conductor del electrodo, y el equipo indicó «lazo abierto».
+
+**Se pide**
+
+1. ¿A cuántos metros de E clavas P para cada una de las tres lecturas?
+2. ¿Cuánto se apartan, en porcentaje, las lecturas al 52 % y al 72 % de la lectura central? Toma la mitad de su diferencia y divídela entre la lectura central. Este es el valor que comprueba el campo. ¿Las tres lecturas forman una meseta? ¿Qué valor aceptas?
+3. ¿Cumple el electrodo con el CEN, Sección 250.56? Si no, ¿qué exige?
+4. ¿Por qué falló el telurómetro de pinza?
+5. ¿Qué cambiaría si midieras en plena época de lluvias?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Posiciones de P.**
+
+$$
+d_{62} = 0{,}62 \cdot 30\ \text{m} = 18{,}6\ \text{m} \qquad d_{52} = 15{,}6\ \text{m} \qquad d_{72} = 21{,}6\ \text{m}
+$$
+
+<Revision id="ej-m2-016-r01" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Práctica de medición por caída de potencial (regla del 62 %, distancia a C, comprobación de meseta al 52 % y 72 %) según guías de fabricantes de telurómetros; cotejar con la lección M2-L06.">
+
+En un suelo uniforme, con C lo bastante lejos para que las zonas de influencia de E y de C no se toquen, la lectura con P al 62 % de la distancia E–C es igual a la resistencia real de E. Para una varilla sola de 2,4 m, 30 m es una distancia usual. Durante la medición no toques los electrodos auxiliares ni sus cables: el telurómetro aplica tensión entre ellos.
+
+</Revision>
+
+**Paso 2. Meseta.** Las lecturas al 52 % y al 72 % se apartan $\pm 0{,}8\ \Omega$ de la central:
+
+$$
+\frac{(32{,}8 - 31{,}2)/2}{32{,}0} \cdot 100 = 2{,}5\ \%
+$$
+
+La curva está casi plana alrededor del 62 %: P está en la meseta y aceptas **32,0 Ω**. Si las lecturas se separaran mucho, las zonas de influencia se estarían solapando: alejas C y repites.
+
+**Paso 3. Consulta al CEN.** <Revision id="ej-m2-016-r02" tipo="normativa" severidad="alta" ref="CEN, Sección 250.56" confianza="media" estado="pendiente" motivo="Contenido tomado de NEC 2005/2008, 250.56 (25 Ω, electrodo adicional, separación mínima de 1,8 m); cotejar con el texto del CEN 2009.">El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009), Sección 250.56, dice que un electrodo único de varilla, tubería o placa que no tenga una resistencia a tierra de 25 Ω o menos debe complementarse con un electrodo adicional de los tipos que permite la Sección 250.52. Si se usan varias varillas, deben quedar separadas no menos de 1,8 m.</Revision>
+
+Con 32,0 Ω, la varilla sola **no cumple**: hay que añadir un segundo electrodo, por ejemplo otra varilla a 1,8 m o más (una separación mayor mejora el efecto de las dos en paralelo). Lee bien la exigencia: el CEN pide el electrodo adicional, no llegar a 25 Ω con los dos. Aun así, mide de nuevo y anota el resultado.
+
+**Paso 4. El telurómetro de pinza.** Induce una tensión en el conductor y mide la corriente que circula por un lazo cerrado: el electrodo, la tierra y otros electrodos en paralelo que regresan al mismo conductor. Una varilla aislada no forma lazo, así que no hay corriente que medir. La pinza sirve en sistemas con muchas puestas a tierra en paralelo, como el neutro multiaterrado de la red de distribución, y entonces mide el electrodo más el retorno.
+
+**Paso 5. Época de lluvias.** El suelo húmedo conduce mejor: la lectura sería menor. Por eso una medición en lluvias puede esconder un electrodo que en la época seca no cumple. Medir al final de la seca da el peor caso; anota siempre la fecha y el estado del suelo.
+
+<Revision id="ej-m2-016-r03" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Remisión: medir un electrodo de una instalación en servicio exige desconectarlo con un procedimiento; se trata en la lección M2-L06.">
+
+<Nota tipo="en-campo">
+
+Aquí fue fácil porque la acometida no estaba conectada. En una instalación en servicio, desconectar el electrodo para medirlo deja el sistema sin su referencia a tierra: se hace con el procedimiento de la lección M2-L06, nunca de improviso.
+
+</Nota>
+
+</Revision>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Clavar P cerca de E o de C** → mides dentro de su zona de influencia y la lectura sale falsa.
+- **Aceptar una sola lectura** → comprueba la meseta moviendo P al 52 % y al 72 %.
+- **Creer que la Sección 250.56 exige llegar a 25 Ω** → exige un electrodo adicional cuando la varilla sola pasa de 25 Ω.
+- **Usar el telurómetro de pinza en un electrodo aislado** → sin lazo no hay medición; usa el método de tres puntos.
+
+</ErroresComunes>
+
+**Norma:** CEN, Sección 250.56 (resistencia de electrodos de varilla, tubería y placa); CEN, Sección 250.52 (electrodos permitidos).
+
+</Solucion>
+</Ejercicio>

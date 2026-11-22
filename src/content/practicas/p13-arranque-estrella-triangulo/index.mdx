@@ -1,0 +1,302 @@
+---
+codigo: P13
+titulo: "Arranque estrella–triángulo con mando a 24 V"
+descripcion: "Arma y prueba un arrancador estrella–triángulo con tres contactores y un temporizador, comprueba el enclavamiento y ajusta el relé térmico, con instructor."
+modulo: control
+nivel: intermedio
+duracionMin: 180
+estado: generado
+actualizado: 2026-11-21
+modo: taller-supervisado
+prerrequisitos: [M2-L01, M4-L04, M5-L04, M5-L05, M5-L06, M6-L03, M6-L04, M6-L05, P10]
+lecciones: [M5-L06, M5-L05, M4-L04]
+simuladores: [estrella-triangulo]
+fichas: [F11, F10, F13]
+seguridadCritica: true
+---
+
+## Datos de la práctica
+
+<Tabla titulo="Datos">
+
+| Dato | Valor |
+|---|---|
+| Nivel y duración | P13, intermedio, unas 3 h |
+| Modo | Taller supervisado: pasos con tensión de red solo con instructor |
+| Mando | 24 V CA desde -T1 |
+| Grupo | 2 o 3 personas: una cablea, otra verifica |
+
+</Tabla>
+
+## Objetivo y competencias
+
+Al terminar, habrás armado el arrancador de la lección M5-L06, probado sus enclavamientos y visto la secuencia estrella, pausa y triángulo.
+
+- Cablear los seis extremos del motor, sin puentes.
+- Cablear el mando con los 21-22 cruzados entre -K2 y -K3.
+- Ajustar -F2 en $I_n/\sqrt{3}$.
+- Probar en frío y registrar la secuencia y el tiempo de -K4.
+
+## Requisitos previos
+
+Debes haber cursado M5-L04 a M5-L06, M4-L04 (puntas del motor), M2-L01 y M6-L03 a M6-L05 (trabajo sin tensión, bloqueo y EPP), y haber hecho la práctica P10. Sin eso, no cablees con tensión de red.
+
+## Simúlalo primero
+
+<Herramienta tipo="simulador" id="estrella-triangulo" reto="r1">Arranca con carga nominal y lee la corriente en estrella. Resultado esperado: cerca de 2 × In, un tercio de la de arranque directo (unas 6 × In).</Herramienta>
+
+<Herramienta tipo="simulador" id="estrella-triangulo" reto="r2">Prueba -K4 en 1 s, 3 s y 6 s y anota cada pico. Resultado esperado: con tiempos cortos el pico se parece al del arranque directo.</Herramienta>
+
+<Herramienta tipo="calculadora" id="estrella-triangulo">Escribe 3,4 A, 6 puntas y -F2 en los devanados. Resultado esperado: ajuste de 1,96 A.</Herramienta>
+
+## Materiales, equipos y herramientas
+
+<Tabla titulo="Lista de materiales">
+
+| Elemento | Valor nominal |
+|---|---|
+| Motor -M1 de 6 puntas | Ejemplo: 1 HP (0,75 kW), 220/380 V Δ/Y, 3,4 A a 220 V; usa tu placa |
+| Red trifásica del taller | 208 V; la alimentación general del banco alimenta -Q1 y el primario de -T1 |
+| Transformador -T1 y fusible -F3 | Secundario de 24 V CA; el instructor define el primario |
+| Contactores -K1, -K2, -K3 | Bobina 24 V CA, con los auxiliares de la lista de cables |
+| Temporizador a la conexión -K4 | Ajustado en 6 s, con 15-16 y 15-18 |
+| Relé térmico -F2 | Rango que incluya 1,96 A |
+| Pulsadores -S1 (NC) y -S2 (NA); lámparas -H1, -H2, -H3 | 24 V |
+| Cables, terminales y etiquetas | Numerados según la lista |
+| Multímetro, pinza amperimétrica, destornilladores aislados | Categoría de medición del taller (M2-L01) |
+| Candado y tarjeta | Bloqueo (M6-L04) |
+
+</Tabla>
+
+<Revision id="p13-r01" tipo="fabricante" severidad="media" confianza="alta" estado="pendiente" motivo="La capacidad de los contactores, los auxiliares y el rango de -F2 dependen del catálogo de cada fabricante; esta práctica no da tamaños.">
+Elige contactores y relé térmico según el catálogo del fabricante, el instructor y la placa de tu motor. Esta práctica no da tamaños de -K1 ni de -K3.
+</Revision>
+
+## EPP requerido
+
+<Revision id="p13-r02" tipo="seguridad" severidad="alta" ref="M6-L05; COVENIN 2237-89" confianza="media" estado="pendiente" motivo="EPP mínimo para el montaje y las pruebas energizadas de un tablero de baja tensión; el nivel lo define la evaluación de riesgos del taller.">
+Gafas de seguridad, guantes aislantes de la clase que defina el instructor (inspeccionados antes), ropa de algodón de manga larga, sin cadenas ni relojes, y calzado dieléctrico.
+</Revision>
+
+## Análisis de riesgo (ART)
+
+<Seguridad nivel="peligro" titulo="Tensión de red y cortocircuito entre fases">
+Los pasos con tensión de red solo se hacen con el instructor presente. Si estrella y triángulo cierran a la vez, las tres fases quedan en cortocircuito.
+</Seguridad>
+
+<Tabla titulo="Análisis de riesgo de la práctica">
+
+| Peligro | Consecuencia | Control |
+|---|---|---|
+| Partes vivas, primario de -T1 | Choque eléctrico, quemadura | Instructor, EPP, tapas puestas, zona delimitada |
+| -K2 y -K3 mal cableados | Cortocircuito, disparo de -Q1 | Prueba en frío, 21-22 cruzados, nunca puentear para «probar» |
+| Arranque inesperado al tocar bornes | Atrapamiento, golpe | Bloqueo y etiquetado antes de tocar conexiones |
+| Conexión equivocada del motor | Devanados quemados | Placa contra la red antes de cablear |
+| Eje sin guarda; carga pesada | Atrapamiento; disparo de -F2 | Guardas puestas, motor descargado |
+
+</Tabla>
+
+## Esquemas y lista de cables
+
+El mando es el de M5-L06, pero a 24 V CA desde -T1. Si el instructor usa 120 V CA, solo cambia la alimentación. -T1 se alimenta por su propio interruptor -Q2 (2 polos, con candado), tomado antes de -Q1, como en P10 y P19; ambos se abren y se bloquean.
+
+```esquema titulo="Estrella-triángulo: mando a 24 V" id="p13-f02"
+alimentacion: 24 V CA, T1, F3
+T1 = transformador
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Línea"
+K2 = contactor "Estrella"
+K3 = contactor "Triángulo"
+K4 = temporizador-on
+H1 = lampara verde "Marcha"
+H3 = lampara blanco "Estrella"
+H2 = lampara ambar "Falla"
+retardo: K4 6s
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K4
+via: {4} K4[15-16] K3[21-22] K2
+via: {4} ( K2[13-14] | K1[43-44] ) K1
+via: {4} K4[15-18] K2[21-22] K3
+via: K2[43-44] H3
+via: K3[43-44] H1
+via: F2[97-98] H2
+```
+
+La potencia deriva -K3 a la salida de -K1, antes de -F2, como en el simulador y la lección. Así -F2 lleva la corriente de un devanado.
+
+<Figura src="./img/p13-f01.svg" alt="Potencia del arrancador: -Q1 y -K1 llevan L1, L2 y L3 por los conductores 21 a 23 y 31 a 33; -F2 y los conductores 41 a 43 llegan a U1, V1 y W1. -K3 conecta cada fase a W2, U2 y V2 (conductores 51, 52 y 53), y -K2 une esos tres extremos en estrella." pie="Potencia con números de conductor; -F2 se ajusta a In/√3." />
+
+<Tabla titulo="Lista de cables de potencia">
+
+| De | A | Conductor |
+|---|---|---|
+| -Q1 (2, 4, 6) | -K1 (1, 3, 5) | 21, 22, 23 |
+| -K1 (2, 4, 6) | -F2 (1, 3, 5) y -K3 (1, 3, 5) | 31, 32, 33 |
+| -F2 (2, 4, 6) | -M1 (U1, V1, W1) | 41, 42, 43 |
+| -K3 (2), -K2 (1) | -M1 (W2) | 51 |
+| -K3 (4), -K2 (3) | -M1 (U2) | 52 |
+| -K3 (6), -K2 (5) | -M1 (V2) | 53 |
+| -K2 (2, 4, 6) | Puente entre los tres bornes | 54 |
+| Carcasa de -M1 | Barra de tierra | 50 (verde) |
+
+</Tabla>
+
+<Tabla titulo="Lista de cables de mando">
+
+| De | A | Conductor |
+|---|---|---|
+| -F3 (salida) | -F2 (95, 97), -K2 (43), -K3 (43) | 1 |
+| -F2 (96) | -S1 (11) | 2 |
+| -S1 (12) | -S2 (13), -K1 (13) | 3 |
+| -S2 (14), -K1 (14) | -K4 (A1, 15), -K2 (13), -K1 (43) | 4 |
+| -K4 (16) | -K3 (21) | 5 |
+| -K3 (22) | -K2 (A1) | 6 |
+| -K4 (18) | -K2 (21) | 7 |
+| -K2 (22) | -K3 (A1) | 8 |
+| -K2 (14), -K1 (44) | -K1 (A1) | 9 |
+| -K2 (44) | -H3 (X1) | 10 |
+| -K3 (44) | -H1 (X1) | 11 |
+| -F2 (98) | -H2 (X1) | 12 |
+| A2 de -K1, -K2, -K3 y -K4; X2 de -H1, -H2 y -H3 | Común de -T1 | 0 |
+
+</Tabla>
+
+## Montaje paso a paso
+
+<Revision id="p13-r03" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, Art. 120; M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Procedimiento de trabajo sin tensión y verificación de ausencia de tensión del banco; debe coincidir con M2-L01, M6-L03, M6-L04 y la ficha F12. NFPA 70E es referencia internacional; cotejar con la edición vigente.">
+Las cinco reglas de oro, en este orden: 1) desconectar (seccionar); 2) impedir la reconexión (bloqueo y etiquetado); 3) verificar la ausencia de tensión (vivo–muerto–vivo); 4) poner a tierra y en cortocircuito; 5) proteger frente a elementos próximos en tensión y delimitar la zona. Todo el montaje es sin tensión. Un contactor abierto no es un medio de seccionamiento: se abre la alimentación general del banco. Referencia internacional: NFPA 70E-2024, Art. 120.
+</Revision>
+
+<Pasos>
+
+1. **Reglas 1 y 2.** Con el instructor, abre la alimentación general y aplica candado y tarjeta. **Verifica:** el candado impide cerrar el seccionador.
+2. **Regla 3.** Prueba tu instrumento en una fuente conocida, mide fases y tierra y la entrada de -T1, y vuelve a la fuente. **Verifica:** 0 V en las medidas y tensión en la fuente conocida.
+3. **Reglas 4 y 5.** El instructor indica si hace falta poner a tierra y en cortocircuito, y delimita la zona cubriendo las partes vivas próximas. **Verifica:** zona delimitada, sin partes vivas al alcance.
+4. Compara la placa de -M1 con la red de 208 V. **Verifica:** el motor trabaja en triángulo con esa tensión.
+5. Quita todos los puentes de la caja de bornes. **Verifica:** los seis extremos quedan libres.
+6. Monta -K1 a -K4 y -F2 y etiqueta los conductores. **Verifica:** cada conductor lleva su número.
+7. Cablea la potencia (21 a 23, 31 a 33, 41 a 43, 51 a 53, puente 54) y la tierra (50). **Verifica:** -K3 lleva la fase 1 a W2, la 2 a U2 y la 3 a V2; la carcasa tiene continuidad con la barra de tierra.
+8. Cablea el mando (conductores 0 a 12). **Verifica:** los 21-22 de -K2 y -K3 quedan cruzados, cada uno en la vía de la bobina del otro.
+9. Ajusta -F2. **Verifica:** el dial queda en $I_n/\sqrt{3}$ (ver ejemplo).
+
+</Pasos>
+
+## Prueba en frío
+
+Con el bloqueo puesto y la ausencia de tensión verificada, mide continuidad. Cierra un contactor hundiendo su portacontactos a mano.
+
+<Tabla titulo="Valores esperados en frío">
+
+| Medición | Esperado |
+|---|---|
+| -K1 cerrado a mano, de 21, 22 y 23 a 41, 42 y 43 (con -F2) | Continuidad en las tres fases |
+| -K2 en reposo, entre 51, 52 y 53 | Abierto |
+| -K2 cerrado a mano, entre 51, 52 y 53 | Continuidad (punto de estrella) |
+| -K3 cerrado a mano, 31 con 51, 32 con 52, 33 con 53 | Continuidad |
+| 21-22 de -K2 o de -K3, cerrado a mano | Abierto |
+| Devanados U1-U2, V1-V2, W1-W2 | Tres valores casi iguales |
+| Entre -F3 (salida) y el común 0 | Sin cortocircuito |
+
+</Tabla>
+
+Nunca cierres -K2 y -K3 a la vez, ni siquiera a mano. Si un valor no coincide, no sigas: avisa al instructor.
+
+## Puesta en servicio
+
+Primero el mando, luego la potencia, siempre con el instructor. Para el mando, desconecta los conductores 41 a 43 de -F2 y aíslalos.
+
+<Revision id="p13-r04" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Procedimiento de ensayo con tensión de red; solo personal calificado con EPP y el instructor presente.">
+Las pruebas con tensión son trabajo de personal calificado, con EPP y procedimiento. El trabajo en tensión no es la norma: si puedes comprobar sin tensión, hazlo así. Nunca pruebes solo. Antes de tocar un conductor, repite las reglas 1 a 3.
+</Revision>
+
+<Pasos>
+
+1. Con -Q1 abierto, el instructor retira el bloqueo y energiza el banco. **Verifica:** unos 24 V entre los conductores 1 y 0, sin lámparas encendidas y la potencia sin tensión.
+2. Pulsa -S2. **Verifica:** entra -K2 y -H3 enciende; entra -K1; -K4 empieza a contar.
+3. Espera el tiempo de -K4. **Verifica:** cae -K2, entra -K3, se apaga -H3 y enciende -H1.
+4. Pulsa -S1. **Verifica:** cae todo.
+5. Con -Q1 abierto, hunde -K3 a mano con una herramienta aislada y pulsa -S2. **Verifica:** no entra -K2 (enclavamiento).
+6. El instructor desenergiza y bloquea, repiten las reglas 1 a 3 y reconectan 41 a 43. Con él presente, cierra -Q1 y pulsa -S2. **Verifica:** el motor gira sin ruido anormal y pasa a triángulo.
+7. Mide con la pinza el conductor 41 en estrella y en triángulo. **Verifica:** en estrella la corriente es menor que en triángulo.
+8. Pulsa -S1 y abre -Q1.
+
+</Pasos>
+
+## Hoja de registro
+
+<Tabla titulo="Hoja de registro">
+
+| Dato | Valor |
+|---|---|
+| Placa de -M1 (V, A, puntas) | |
+| Ajuste de -F2 (A) y tiempo de -K4 (s) | |
+| Corriente en estrella (A) | |
+| Corriente en triángulo (A) | |
+| ¿Hubo pico al conmutar? (pinza en retención de máximo) | Sí / No |
+| Observaciones | |
+
+</Tabla>
+
+Anota también fecha, integrantes y firma del instructor.
+
+<EjemploResuelto titulo="Ajuste de -F2 del motor de ejemplo (usa tu placa)" verificar={[{expr:'3.4/sqrt(3)', esperado:1.96}, {expr:'1.25*3.4/sqrt(3)', esperado:2.45}, {expr:'6*3.4', esperado:20.4}, {expr:'6*3.4/3', esperado:6.8}]}>
+  <Datos>Motor de ejemplo de 3,4 A de placa, en triángulo con la red, -F2 en los devanados, arranque directo de 6 × In, factor de servicio 1,15.</Datos>
+  <Paso n="1" titulo="Ajuste">$I_{F2} = 3{,}4/\sqrt{3} = 1{,}96\ \text{A}$.</Paso>
+  <Paso n="2" titulo="Tope">
+    <Revision id="p13-r06" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Porcentaje del NEC 2005/2008 aplicado a la corriente de devanado; confirmar contra el texto del CEN 2009.">Con factor de servicio de 1,15, el tope es el 125 % de la corriente que pasa por el relé: $1{,}25 \cdot 1{,}96 = 2{,}45\ \text{A}$ <Norma ref="CEN, Sección 430.32(A)(1)" />.</Revision>
+  </Paso>
+  <Paso n="3" titulo="Arranque">Directo: $6 \cdot 3{,}4 = 20{,}4\ \text{A}$; en estrella, $20{,}4/3 = 6{,}8\ \text{A}$.</Paso>
+  <Resultado>-F2 en 1,96 A (tope 2,45 A); el arranque en estrella pide unos 6,8 A.</Resultado>
+  <Comprobacion>$1{,}96 \cdot \sqrt{3} = 3{,}4$ A ✓</Comprobacion>
+</EjemploResuelto>
+
+## Fallas comunes y cómo encontrarlas
+
+<ErroresComunes>
+- **Se queda en estrella y -H3 sigue encendida** → bobina de -K4 abierta o conductores 4 y 0 sueltos; revísalos sin tensión.
+- **Solo funciona mientras mantienes -S2** → falla el 13-14 de -K1 o los conductores 3 y 4.
+- **Entra -K2, no gira y -K1 no entra** → 13-14 de -K2 o conductor 9 abiertos.
+- **Al conmutar, dispara -Q1** → -K3 mal cableado o -K2 pegado; abre, bloquea y compara con la lista.
+- **Al pasar a triángulo, el motor frena o zumba** → revisa 51, 52 y 53 contra el esquema.
+- **Se enciende -H2 o -F2 dispara en estrella** → carga pesada o dial equivocado; no subas el dial, busca la causa antes de rearmar.
+</ErroresComunes>
+
+<Revision id="p13-r07" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="La pausa de conmutación y la ubicación de -F2 pueden diferir según el fabricante.">
+Algunos arrancadores comerciales traen la pausa de conmutación fija o ponen -F2 en la línea; en ese caso el ajuste es la corriente de placa. Sigue los cables antes de girar el dial.
+</Revision>
+
+## Preguntas de cierre
+
+<Comprueba pregunta="¿Por qué -K2 cierra antes que -K1?">Para que -K2 conecte sin corriente: la corriente la establece -K1, que es quien cierra el circuito.</Comprueba>
+
+<Comprueba pregunta="¿Qué evitan los 21-22 cruzados de -K2 y -K3?">Que estrella y triángulo cierren a la vez, lo que sería un cortocircuito entre fases.</Comprueba>
+
+<Comprueba pregunta="¿En cuánto ajustas -F2 para un motor de 5,2 A en los devanados?">5,2 A / √3 ≈ 3,0 A.</Comprueba>
+
+## Rúbrica
+
+<Tabla titulo="Rúbrica de evaluación">
+
+| Criterio | Cumple |
+|---|---|
+| Usa el EPP indicado | Sí / No |
+| Aplica bloqueo y verifica ausencia de tensión (reglas 1 a 5) | Sí / No |
+| Quita los puentes y cablea los seis extremos | Sí / No |
+| Cablea la potencia según la lista | Sí / No |
+| Cablea el mando con los 21-22 cruzados | Sí / No |
+| Ajusta -F2 en In/√3 | Sí / No |
+| Hace la prueba en frío completa | Sí / No |
+| La secuencia funciona con el instructor | Sí / No |
+| Entrega la hoja de registro completa | Sí / No |
+
+</Tabla>
+
+## Variante sin taller
+
+Usa el simulador en modo guiado (retos r1, r2 y r4) y la calculadora para el ajuste de -F2 de tu motor.
+
+<Revision id="p13-r08" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Práctica local en edificios.">
+En Venezuela, el estrella-triángulo es común en las bombas de edificios y los compresores de planta.
+</Revision>

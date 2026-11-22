@@ -1,0 +1,95 @@
+---
+codigo: C11
+titulo: "Respaldo con baterías y planta eléctrica"
+descripcion: "Estima la energía de un corte, los Ah del banco de baterías, el inversor y los kVA de la planta, con el arranque del motor mayor según su letra de código."
+categoria: respaldo
+lecciones: [M4-L08, M4-L09]
+normas: ["CEN, Tabla 430.7(B)", "CEN, Sección 445", "CEN, Sección 480", "CEN, Sección 702"]
+tablas: []
+advertencia: "La sobrecarga del inversor, la reactancia del alternador, la DoD y el rendimiento son valores típicos: usa los de cada fabricante. La letra de código sale de la Tabla 430.7(B), en revisión técnica."
+estado: generado
+---
+
+## Para qué sirve
+
+<Revision id="c11-r01" tipo="dato-local" severidad="baja" confianza="alta" estado="pendiente" motivo="«Planta» o «planta eléctrica» como nombre habitual del grupo electrógeno en Venezuela.">
+Cuando se va la luz, el respaldo sale de un banco de baterías con inversor o de un grupo electrógeno (planta eléctrica).
+</Revision>
+
+Aquí estimas la energía del corte, los amperios-hora (Ah) del banco, el inversor y los kVA de la planta, contando el arranque del motor mayor.
+
+## Cómo usarla
+
+<Pasos>
+
+1. Anota cada carga: cantidad, potencia de placa en W, FP y horas de uso durante el corte.
+2. Marca los motores y escribe sus HP y la letra de código de su placa.
+3. Escribe la autonomía, la tensión del banco, la profundidad de descarga (DoD) y el rendimiento del inversor.
+4. Ajusta los datos del inversor y de la planta con sus hojas técnicas.
+
+</Pasos>
+
+## Cómo se calcula
+
+Del banco solo se aprovecha la fracción DoD de su carga, y el inversor pierde una parte.
+
+<Formula nombre="Energía del corte y capacidad del banco" variables={[{s:'E', d:'energía del corte', u:'Wh'}, {s:'n', d:'cantidad de unidades', u:'—'}, {s:'P', d:'potencia de cada unidad', u:'W'}, {s:'h', d:'horas de uso en el corte', u:'h'}, {s:'C', d:'capacidad del banco', u:'Ah'}, {s:'V_b', d:'tensión del banco', u:'V'}, {s:'\\text{DoD}', d:'profundidad de descarga', u:'—'}, {s:'\\eta', d:'rendimiento del inversor', u:'—'}]}>
+
+$$
+E = \sum n \cdot P \cdot h \qquad C = \frac{E}{V_b \cdot \text{DoD} \cdot \eta}
+$$
+
+</Formula>
+
+Inversor y planta se eligen por potencia aparente, $S = \sum n \cdot P / \text{FP}$, por 1,25 para no cargarlos a más de 80 %.
+
+<Revision id="c11-r02" tipo="tabla" severidad="media" ref="CEN, Tabla 430.7(B)" confianza="media" estado="pendiente" motivo="Tabla transcrita del NEC 2005/2008 y del CEN 2004; falta cotejarla con FONDONORMA 200:2009. Tomar el máximo del rango es un criterio de dimensionamiento, no del CEN.">
+La letra de código de la placa da los kVA por HP con rotor bloqueado, según el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) <Norma ref="CEN, Tabla 430.7(B)" />. La calculadora usa el máximo de su rango.
+</Revision>
+
+Sin letra, el arranque se estima como 6 veces la potencia en marcha.
+
+<Formula nombre="Arranque, inversor y planta" variables={[{s:'S_{LR}', d:'potencia de arranque del motor mayor', u:'kVA'}, {s:'S_a', d:'demanda mientras arranca, con lo demás encendido', u:'kVA'}, {s:'k_s', d:'sobrecarga del inversor', u:'—'}, {s:"X'_d", d:'reactancia transitoria del alternador', u:'p. u.'}, {s:'d', d:'caída de tensión admisible', u:'—'}]}>
+
+$$
+\begin{gathered}
+S_a = S - S_{motor} + S_{LR} \\
+S_{inv} \ge \max\left(1{,}25\,S;\ \frac{S_a}{k_s}\right) \\
+S_{planta} \ge \max\left(1{,}25\,S;\ S_{LR} \cdot X'_d \cdot \frac{1-d}{d}\right)
+\end{gathered}
+$$
+
+</Formula>
+
+<Revision id="c11-r03" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Valores típicos de catálogo; cada fabricante publica la sobrecarga de su inversor, la X'd de su alternador, la caída que admite y la DoD de sus baterías.">
+Valores típicos por defecto: sobrecarga del inversor de 2 veces por unos segundos, $X'_d$ de 0,20 y caída de 30 %. La DoD suele ser 50 % en plomo-ácido y 80 % en litio. Usa los del fabricante.
+</Revision>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Casa con bomba de agua y cortes de 4 horas" verificar={[{expr:'8*10*4+150*2+120*4+1000*1', esperado:2100}, {expr:'2100/(24*0.5*0.9)', esperado:194.4}, {expr:'80/0.9+150/0.8+120/0.9+1000/0.8', esperado:1660}, {expr:'80/0.9+150/0.8+120/0.9+8.99*1000', esperado:9400}, {expr:'1.25*1659.72', esperado:2075}, {expr:'9399.72/2', esperado:4700}, {expr:'8.99*0.2*0.7/0.3', esperado:4.20}, {expr:'0.2*8.99/(4.1953+0.2*8.99)', esperado:0.3}]}>
+  <Datos>8 bombillos LED de 10 W (FP 0,9; 4 h) · nevera, 150 W (FP 0,8; 2 h) · TV y módem, 120 W (FP 0,9; 4 h) · bomba de 1 HP, 1000 W (FP 0,8; letra K; 1 h) · banco de 24 V, DoD 50 %, η 90 %, baterías de 12 V y 100 Ah.</Datos>
+  <Paso n="1" titulo="Suma la energía">320 + 300 + 480 + 1000 = 2100 Wh. <Porque>La nevera cuenta 2 h: su compresor arranca y para.</Porque></Paso>
+  <Paso n="2" titulo="Calcula el banco">$C = 2100 / (24 \cdot 0{,}5 \cdot 0{,}9) = 194{,}4\ \text{Ah}$: 4 baterías, 2 en serie por 2 en paralelo.</Paso>
+  <Paso n="3" titulo="Suma la potencia en marcha">$S = 88{,}9 + 187{,}5 + 133{,}3 + 1250 = 1660\ \text{VA}$.</Paso>
+  <Paso n="4" titulo="Calcula el arranque">Letra K: <ValorTabla tabla="cen-430-7-b" fila="K" columna="kva_hp_max" /> kVA por HP; con 1 HP, ese es $S_{LR}$ en kVA. Con lo demás encendido, $S_a$ = 1660 VA − 1250 VA + $S_{LR}$ = 9400 VA.</Paso>
+  <Paso n="5" titulo="Elige el inversor">$1{,}25 \cdot 1660 = 2075\ \text{VA}$ en marcha; $9400 / 2 = 4700\ \text{VA}$ al arrancar. Manda el arranque.</Paso>
+  <Paso n="6" titulo="Elige la planta">$1{,}25 \cdot 1{,}66 = 2{,}07\ \text{kVA}$ en marcha; por la caída, $S_{LR} \cdot 0{,}20 \cdot 0{,}70 / 0{,}30 = 4{,}20\ \text{kVA}$.</Paso>
+  <Resultado>Banco de 194,4 Ah a 24 V (4 baterías), inversor de 4700 VA y planta de 4,20 kVA o más.</Resultado>
+  <Comprobacion>Con 4,20 kVA, la caída al arrancar la bomba es 30 %, la admitida ✓</Comprobacion>
+</EjemploResuelto>
+
+## Limitaciones
+
+- Supone todas las cargas encendidas a la vez y los motores arrancando uno por uno.
+- No cuenta el autoconsumo del inversor, la temperatura ni el envejecimiento de las baterías, ni su corriente máxima de carga y descarga.
+- La caída de tensión es aproximada: la recuperación depende del regulador de la planta.
+- No dimensiona conductores ni protecciones.
+- <Revision id="c11-r04" tipo="normativa" severidad="media" ref="CEN, Sección 702" confianza="media" estado="pendiente" motivo="Requisito de equipo de transferencia tomado del NEC 2005/2008 (702.6 / 702.5); confirmar numeración y texto en FONDONORMA 200:2009.">Una planta fija se conecta a la instalación con un interruptor de transferencia, que impide la energización inversa hacia la red <Norma ref="CEN, Sección 702" />.</Revision>
+
+**Herramienta educativa; no reemplaza el diseño profesional ni la consulta del CEN.**
+
+## Referencias
+
+- CEN, Tabla 430.7(B) y Secciones 445 (generadores), 480 (baterías) y 702 (sistemas de reserva opcionales).
+- Lecciones M4-L08 y M4-L09.

@@ -1,0 +1,28 @@
+---
+/**
+ * <Nota tipo="dato|recuerda|en-campo">…</Nota> — nota breve.
+ * «en-campo» = consejo práctico de taller.
+ */
+interface Props {
+  tipo: 'dato' | 'recuerda' | 'en-campo';
+}
+const ETIQUETAS = { dato: 'Dato', recuerda: 'Recuerda', 'en-campo': 'En campo' } as const;
+const { tipo } = Astro.props;
+if (!(tipo in ETIQUETAS)) throw new Error(`<Nota tipo="${tipo}">: tipo inválido; usa dato, recuerda o en-campo.`);
+const etiqueta = ETIQUETAS[tipo];
+---
+<div class={`mx-callout mx-nota mx-nota--${tipo}`} role="note" aria-label={etiqueta}>
+  <p class="mx-callout-cab">
+    {tipo === 'dato' && (
+      <svg class="mx-icono" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10.5v6.5" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="7.2" r="1.4" fill="currentColor"/></svg>
+    )}
+    {tipo === 'recuerda' && (
+      <svg class="mx-icono" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    )}
+    {tipo === 'en-campo' && (
+      <svg class="mx-icono" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14.5 3.5a5 5 0 0 0-5.6 6.6L3 16l5 5 5.9-5.9a5 5 0 0 0 6.6-5.6l-3.1 3.1-3.4-.6-.6-3.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    )}
+    <span class="mx-etq">{etiqueta}</span>
+  </p>
+  <div class="mx-callout-cuerpo"><slot /></div>
+</div>

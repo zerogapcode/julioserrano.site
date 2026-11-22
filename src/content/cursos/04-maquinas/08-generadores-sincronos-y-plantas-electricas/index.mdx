@@ -1,0 +1,214 @@
+---
+codigo: M4-L08
+titulo: "Generadores: alternador síncrono y plantas eléctricas"
+descripcion: "Cómo genera el alternador, qué hacen el AVR y el gobernador, qué significan la potencia principal y la de reserva y cómo elegir la planta para arrancar un motor."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Explicar cómo el alternador síncrono genera tensión trifásica y calcular su frecuencia con f = P·n/120."
+  - "Identificar qué controlan el regulador automático de tensión (AVR), el gobernador y el controlador de una planta eléctrica."
+  - "Distinguir la potencia principal de la potencia de reserva y pasar de kVA a kW con el FP de placa."
+  - "Estimar los kVA de una planta y la caída transitoria de tensión al arrancar un motor con su letra de código."
+  - "Ubicar y operar una planta portátil sin riesgo de monóxido de carbono ni de energización inversa."
+terminosClave:
+  - { slug: generador-sincrono, definicion: "Máquina que convierte energía mecánica en eléctrica con una frecuencia fijada por su velocidad y su número de polos; también se llama alternador." }
+  - { slug: excitacion, definicion: "Corriente continua que alimenta el devanado del rotor para crear el campo magnético del alternador." }
+  - { slug: regulador-automatico-de-tension, definicion: "Circuito que mide la tensión de salida del alternador y ajusta la excitación para mantenerla constante." }
+  - { slug: grupo-electrogeno, definicion: "Conjunto de motor de combustión, alternador, controles y tanque que genera electricidad; en Venezuela se le dice planta eléctrica." }
+  - { slug: potencia-principal, definicion: "Potencia que la planta entrega sin límite de horas al año con carga variable; es el régimen para uso diario." }
+  - { slug: caida-transitoria-de-tension, definicion: "Bajada brusca y breve de la tensión de una fuente cuando recibe una carga grande, como el arranque de un motor." }
+prerrequisitos: [M1-L08, M4-L03, M4-L04]
+repasoDe: [M1-L08, M4-L03, M4-L04]
+herramientas:
+  - { tipo: calculadora, id: respaldo-baterias-y-planta }
+practicas: [P09]
+fichas: []
+normas: ["CEN, Sección 445", "CEN, Tabla 430.7(B)", "CEN, Sección 702", "ISO 8528-1"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En una estación de bombeo de Maracay compraron una planta de 40 kVA para una bomba de 15 HP «porque sobraba». El día del primer corte, la bomba no arrancó: la tensión se fue al piso, los contactores soltaron y la planta se apagó por baja frecuencia. La planta tenía potencia de sobra para la bomba en marcha, no para su arranque. En esta lección aprendes a ver esa diferencia antes de comprar.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿A qué velocidad sincrónica gira el campo de un motor de 4 polos a 60 Hz?">$n_s = 120 \cdot f / P = 120 \cdot 60 / 4 = 1800$ rpm. El rotor de inducción gira un poco por debajo, por el deslizamiento (M4-L03).</Comprueba>
+
+<Comprueba pregunta="¿Qué indica la letra de código de la placa de un motor?">Los kVA por HP que pide el motor con el rotor bloqueado, es decir, en el instante del arranque (M4-L04).</Comprueba>
+
+## El alternador síncrono: campo que gira, tensión inducida
+
+El generador síncrono, o alternador, es la máquina que produce casi toda la energía eléctrica del país, desde Guri hasta la planta de un edificio. Funciona por la ley de Faraday, igual que el transformador: un flujo que cambia induce tensión en una bobina. Aquí el flujo cambia porque se mueve.
+
+El rotor lleva un devanado alimentado con corriente continua: la excitación. Esa corriente forma polos norte y sur que giran con el eje. El estator, fijo, lleva en sus ranuras tres devanados, U, V y W, separados 120° eléctricos: es el inducido. Cada vez que un polo pasa frente a una bobina, la tensión inducida completa medio ciclo.
+
+En las plantas modernas la excitación no entra por escobillas. Una pequeña excitatriz montada en el mismo eje genera CA, un puente de diodos giratorio la rectifica y alimenta el campo principal. Por eso se llaman alternadores sin escobillas.
+
+La frecuencia depende solo de la velocidad y del número de polos. Para 60 Hz, un alternador de 2 polos gira a 3600 rpm y uno de 4 polos, a 1800 rpm. A diferencia del motor de inducción, no hay deslizamiento: el rotor gira exactamente a la velocidad sincrónica.
+
+<Formula nombre="Frecuencia del alternador" variables={[{s:'f', d:'frecuencia generada', u:'Hz'}, {s:'P', d:'número de polos del rotor (no pares de polos)', u:'—'}, {s:'n', d:'velocidad del eje', u:'rpm'}]}>
+
+$$
+f = \frac{P \cdot n}{120}
+$$
+
+</Formula>
+
+Es la misma fórmula del motor de M4-L03, despejada. En textos IEC aparece como $f = p \cdot n / 60$, donde $p$ son los pares de polos: con 2 pares de polos y 1800 rpm también da 60 Hz.
+
+<Figura src="./img/m4-l08-f01.svg" alt="Corte de un alternador de 4 polos: el rotor con polos N, S, N, S alimentados con corriente continua gira dentro del estator, cuyos devanados U, V y W reciben la tensión inducida; a 1800 rpm la frecuencia es 4 · 1800 / 120 = 60 Hz." pie="El rotor lleva el campo y gira; el estator lleva el inducido trifásico y entrega la tensión." />
+
+<Comprueba pregunta="Una planta de 4 polos baja a 1740 rpm cuando le metes carga. ¿Qué frecuencia entrega?">$f = 4 \cdot 1740 / 120 = 58$ Hz. La frecuencia sigue a la velocidad del motor: si el motor diésel se frena, la frecuencia cae.</Comprueba>
+
+## La planta eléctrica: motor, gobernador, AVR y controlador
+
+El grupo electrógeno (planta eléctrica) junta un motor de combustión, el alternador acoplado a su eje y los controles. Cada magnitud de salida tiene su propio regulador, y conviene no confundirlos cuando algo falla.
+
+**La frecuencia la manda el gobernador.** Mide la velocidad del motor y abre o cierra el paso de combustible para sostenerla. Al entrar una carga grande, el motor se frena un instante y el gobernador acelera. Si no puede, la frecuencia se queda baja.
+
+<Revision id="m4-l08-r01" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Comportamiento típico de gobernadores mecánicos (con estatismo) y electrónicos (isócronos); el porcentaje exacto depende del fabricante.">
+Los gobernadores mecánicos dejan caer la velocidad unos pocos por ciento entre vacío y plena carga; los electrónicos la mantienen casi constante. Una planta pequeña con gobernador mecánico puede entregar 61 Hz en vacío y 59 Hz a plena carga.
+</Revision>
+
+**La tensión la manda el AVR.** El regulador automático de tensión mide la salida y ajusta la corriente de excitación: si la tensión baja, refuerza el campo. Si el AVR falla, la planta da tensión baja, alta o inestable aunque el motor gire perfecto.
+
+**El controlador supervisa todo.** Con la batería de arranque, da marcha y paro al motor, vigila la presión de aceite, la temperatura y la sobrevelocidad, y mide tensión, corriente y frecuencia. Si algo sale de rango, apaga el motor y muestra la alarma.
+
+<Figura src="./img/m4-l08-f02.svg" alt="Diagrama de bloques de una planta eléctrica: el gobernador ajusta el combustible del motor para sostener la frecuencia; el AVR ajusta la excitación del alternador para sostener la tensión; el controlador, con la batería, arranca el motor y vigila aceite, temperatura, tensión, corriente y frecuencia; la salida pasa por -Q1 hacia la transferencia y la carga." pie="Frecuencia por el gobernador, tensión por el AVR, supervisión por el controlador." />
+
+<Comprueba pregunta="La planta marca 60 Hz pero solo 180 V entre fases donde debería dar 208 V. ¿Qué revisas primero, el gobernador o el AVR?">El AVR y la excitación. La frecuencia correcta indica que la velocidad, y por tanto el gobernador, está bien; la tensión depende del campo del rotor.</Comprueba>
+
+## Potencia de placa: principal, de reserva y kVA
+
+La placa de una planta da su potencia en kVA y en kW. La relación entre ambos es el factor de potencia nominal, casi siempre 0,8: una planta de 50 kVA entrega como máximo 40 kW. Los kVA limitan la corriente del alternador; los kW, lo que puede empujar el motor diésel.
+
+<TrianguloPotencias P={40} Q={30} unidad="kW" pie="Una planta de 50 kVA con FP nominal 0,8: hasta 40 kW de potencia activa y 30 kVAR de reactiva." />
+
+<Revision id="m4-l08-r02" tipo="normativa" severidad="media" ref="ISO 8528-1" confianza="media" estado="pendiente" motivo="Definiciones resumidas de ISO 8528-1 (potencia de emergencia en espera y potencia principal); los límites de horas, carga media y sobrecarga los fija cada fabricante en su hoja técnica.">
+Las hojas técnicas dan dos regímenes, definidos en la ISO 8528-1. La potencia de reserva (en inglés, *standby*) es para emergencias: se usa solo mientras falta la red, con un número limitado de horas al año y sin sobrecarga. La potencia principal (*prime*) es para uso sin límite de horas con carga variable. La principal suele ser alrededor de 10 % menor que la de reserva.
+</Revision>
+
+Si la planta va a trabajar horas todos los días, como pasa en muchas zonas con cortes largos, elígela por su potencia principal. Comprarla por la de reserva y usarla a diario la desgasta antes de tiempo.
+
+<Revision id="m4-l08-r03" tipo="normativa" severidad="media" ref="CEN, Secciones 445.11 a 445.18" confianza="media" estado="pendiente" motivo="Numeración y requisitos tomados del NEC 2005/2008 (NEC 445); confirmar contra el texto del CEN 2009.">
+El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) trata los generadores en la Sección 445. Pide que la placa indique, entre otros datos, potencia, tensión, corriente, frecuencia y factor de potencia; que el generador tenga protección contra sobrecorriente y un medio de desconexión; y que los conductores desde sus bornes hasta la primera protección tengan una ampacidad de al menos 115 % de la corriente de placa <Norma ref="CEN, Sección 445.13" />.
+</Revision>
+
+<Comprueba pregunta="Un taller necesita 36 kW con FP 0,8. ¿Basta una planta de 40 kVA?">No. 36 kW / 0,8 = 45 kVA, más que 40 kVA. Además, una planta no debería trabajar continuamente cerca de su máximo.</Comprueba>
+
+## Arranque de motores y caída transitoria de tensión
+
+Un motor de inducción pide al arrancar de 6 a 8 veces su corriente nominal (M4-L03), con un factor de potencia muy bajo. La red de CORPOELEC casi no lo siente, porque es enorme. Una planta sí: su impedancia interna es grande, la tensión cae de golpe y el AVR tarda en recuperarla.
+
+Esa caída transitoria de tensión es el dato que decide el tamaño de la planta cuando hay motores. Si es muy grande, los contactores sueltan, las lámparas parpadean, el motor no despega y la planta puede pararse por baja frecuencia.
+
+La potencia de arranque sale de la placa del motor. La letra de código da los kVA por HP con el rotor bloqueado <Norma ref="CEN, Tabla 430.7(B)" />; multiplicados por los HP, dan $S_{LR}$. Para dimensionar se toma el máximo del rango de la letra.
+
+<Formula nombre="Caída transitoria estimada" variables={[{s:'d', d:'caída transitoria, en fracción de la tensión nominal', u:'—'}, {s:"X'_d", d:'reactancia transitoria del alternador', u:'p. u.'}, {s:'S_{LR}', d:'potencia del motor con rotor bloqueado', u:'kVA'}, {s:'S_g', d:'potencia nominal de la planta', u:'kVA'}]}>
+
+$$
+d = \frac{X'_d \cdot S_{LR}}{S_g + X'_d \cdot S_{LR}}
+\qquad
+S_g \ge S_{LR} \cdot X'_d \cdot \frac{1 - d}{d}
+$$
+
+</Formula>
+
+<Revision id="m4-l08-r04" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Valores típicos de catálogo y de guías de dimensionamiento de fabricantes; la X'd y la caída admisible reales están en la hoja técnica del alternador y de las cargas.">
+Es una estimación sencilla, la misma de la calculadora del sitio. Una $X'_d$ típica es 0,20 por unidad, y para cargas con motores se suele admitir hasta 30 % de caída; con equipos electrónicos sensibles, bastante menos. Los valores reales salen de la hoja técnica del fabricante, que además publica la caída medida de cada modelo.
+</Revision>
+
+<Figura src="./img/m4-l08-f03.svg" alt="Gráfico de tensión contra tiempo: la tensión está en 100 %, cae a cerca de 73 % al arrancar el motor en el segundo 1, sin cruzar la línea de 70 % del límite típico, y el AVR y el gobernador la recuperan a 100 % en uno o dos segundos." pie="La caída transitoria al arrancar un motor dura poco, pero si es muy profunda los contactores sueltan." />
+
+<Comprueba pregunta="Tienes dos motores para arrancar con la misma planta. ¿Por qué conviene arrancar primero el mayor y nunca los dos a la vez?">Porque la caída depende de los kVA de arranque que entran de golpe. Arrancar ambos a la vez suma sus $S_{LR}$; el mayor primero, con la planta descargada, encuentra la tensión completa y el gobernador con margen.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Planta para la estación de bombeo de 15 HP" verificar={[{expr:'15*6.29', esperado:94.35}, {expr:'1.25*30', esperado:37.5}, {expr:'94.35*0.2*0.7/0.3', esperado:44.03}, {expr:'0.2*94.35/(50+0.2*94.35)', esperado:0.274}, {expr:'50*0.8', esperado:40}, {expr:'50000/(sqrt(3)*208)', esperado:138.8}, {expr:'1.15*138.8', esperado:159.6}]}>
+  <Datos>Bomba de 15 HP (11 kW), 208 V trifásica, letra de código G · demanda total en marcha, con bomba, alumbrado y tomas: 30 kVA · $X'_d$ = 0,20 · caída admisible 30 % · uso diario en cortes largos.</Datos>
+  <Paso n="1" titulo="Potencia de arranque de la bomba">Letra G: <ValorTabla tabla="cen-430-7-b" fila="G" columna="kva_hp_max" /> kVA por HP como máximo del rango. $S_{LR} = 15 \cdot 6{,}29 = 94{,}35\ \text{kVA}$. <Porque>Para dimensionar se toma el peor caso de la letra, que da la planta más grande.</Porque></Paso>
+  <Paso n="2" titulo="Tamaño por la carga en marcha">$1{,}25 \cdot 30\ \text{kVA} = 37{,}5\ \text{kVA}$ <Porque>Con el 1,25 la planta trabaja a no más de 80 % de su potencia: margen para calor, altitud y cargas nuevas.</Porque></Paso>
+  <Paso n="3" titulo="Tamaño por el arranque">$S_g \ge 94{,}35 \cdot 0{,}20 \cdot \dfrac{0{,}70}{0{,}30} = 44{,}03\ \text{kVA}$ <Porque>Manda el mayor de los dos valores: 44,03 kVA. La planta de 40 kVA del cuento no llegaba.</Porque></Paso>
+  <Paso n="4" titulo="Elige el tamaño comercial">Siguiente tamaño de catálogo: 50 kVA en potencia principal, que a FP 0,8 son $50 \cdot 0{,}8 = 40\ \text{kW}$. <Porque>El uso es diario: el régimen de reserva no sirve.</Porque></Paso>
+  <Paso n="5" titulo="Corriente y conductores de salida">$I = \dfrac{50\,000}{\sqrt{3} \cdot 208} = 138{,}8\ \text{A}$; con 115 %, los conductores hasta la primera protección deben llevar al menos $1{,}15 \cdot 138{,}8 = 159{,}6\ \text{A}$. <Porque>Es el requisito de la Sección 445.13 visto arriba, en revisión técnica.</Porque></Paso>
+  <Resultado>Planta de 50 kVA (40 kW) en potencia principal; conductores de salida para al menos 159,6 A.</Resultado>
+  <Comprobacion>Con 50 kVA: $d = 0{,}20 \cdot 94{,}35 / (50 + 18{,}87) = 0{,}274$, es decir 27,4 %, por debajo del 30 % admitido ✓</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Un compresor nuevo en la misma planta de 50 kVA">
+  <Paso n="1" visible>Se agrega un compresor de 10 HP con letra de código J: <ValorTabla tabla="cen-430-7-b" fila="J" columna="kva_hp_max" /> kVA por HP como máximo. Usa $X'_d$ = 0,20 y la planta de 50 kVA.</Paso>
+  <Paso n="2" oculto respuesta="79.9" unidad="kVA" tolerancia="0.5">Calcula la potencia de arranque del compresor: $S_{LR} = 10 \cdot 7{,}99$.</Paso>
+  <Paso n="3" oculto respuesta="24.2" unidad="%" tolerancia="0.3">Estima la caída transitoria si el compresor arranca solo: $d = 0{,}20 \cdot 79{,}9 / (50 + 0{,}20 \cdot 79{,}9)$.</Paso>
+  <Paso n="4" oculto respuesta="41.1" unidad="%" tolerancia="0.5">Ahora calcula la caída si la bomba (94,35 kVA) y el compresor arrancan a la vez, sumando sus $S_{LR}$.</Paso>
+  <Paso n="5" oculto pregunta="¿Qué decides con esos resultados?">Que arranquen por separado: cada uno solo queda bajo 30 %, juntos pasan de 40 %. Se resuelve con un retardo en el mando de uno de ellos, sin comprar una planta más grande.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m4-l08-r05" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Descripción general de prácticas locales con plantas eléctricas; regionalismo «planta» y uso de gasoil y gasolina; confirmar con el dueño.">
+Desde los racionamientos de los últimos años, la planta eléctrica es equipo común en comercios, edificios, clínicas y fincas. En viviendas abundan las portátiles a gasolina de 120/240 V; en edificios e industrias, las fijas a gasoil con transferencia automática. Muchas se compraron por precio, sin revisar los arranques de bombas, ascensores ni aires acondicionados.
+</Revision>
+
+Antes de recomendar una, levanta las placas de los motores, anota HP y letra de código y define cuáles deben arrancar con la planta. Con eso decides entre una planta más grande o secuenciar los arranques. En la lección M4-L09 ves cómo se conecta a la instalación.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="Monóxido de carbono: la planta mata en silencio">
+<Revision id="m4-l08-r06" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Distancia y criterios de ubicación tomados de recomendaciones de fabricantes y de organismos de seguridad de productos; no hay valor del CEN. Confirmar distancia y redacción.">
+- Una planta nunca se opera dentro de la casa, del garaje, de un sótano, de un depósito ni bajo un techo cerrado, ni siquiera con puertas o ventanas abiertas.
+- Ubícala al aire libre, a no menos de 6 m de puertas, ventanas y tomas de aire, con el escape hacia donde no haya gente.
+- Instala detectores de monóxido de carbono en las habitaciones cercanas.
+</Revision>
+
+<Revision id="m4-l08-r07" tipo="medico" severidad="alta" confianza="media" estado="pendiente" motivo="Síntomas y primera respuesta ante intoxicación por monóxido de carbono; confirmar con fuente médica y remitir a formación certificada.">
+El monóxido de carbono no tiene olor ni color. Dolor de cabeza, mareo, náuseas o somnolencia cerca de una planta son señales de intoxicación. Sal al aire libre, saca a los demás solo si puedes hacerlo sin exponerte y llama al 911. Los primeros auxilios se aprenden en un curso certificado, como los de la Cruz Roja Venezolana.
+</Revision>
+</Seguridad>
+
+<Seguridad nivel="advertencia" titulo="Combustible y energización inversa">
+- <Revision id="m4-l08-r08" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Práctica general de manejo de combustible; confirmar con el manual del fabricante de cada planta.">Reposta con el motor apagado y frío, lejos de llamas y chispas, y guarda el combustible en envases aprobados, fuera de la vivienda.</Revision>
+- <Revision id="m4-l08-r09" tipo="seguridad" severidad="alta" ref="CEN, Sección 702" confianza="media" estado="pendiente" motivo="Requisito de equipo de transferencia (NEC 2005/2008, 702.6) y riesgo de energización inversa; confirmar numeración en el CEN 2009.">Nunca conectes la planta a un tomacorriente con un cable de dos machos. La tensión regresa por la acometida, sube por el transformador y puede matar a un liniero que trabaja en la red. La conexión fija se hace con un interruptor de transferencia <Norma ref="CEN, Sección 702" />, como verás en M4-L09.</Revision>
+- Los bornes de la planta tienen tensión plena en cuanto gira el motor. Cualquier conexión se hace con la planta apagada, bloqueada y por personal calificado.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Elegir la planta solo por los kW o kVA en marcha** → con motores, el arranque suele mandar. Calcula $S_{LR}$ con la letra de código y revisa la caída.
+- **Comprar por la potencia de reserva para un uso diario** → para muchas horas al día usa la potencia principal, que es menor.
+- **Confundir kVA con kW** → a FP 0,8, una planta de 50 kVA da 40 kW como máximo.
+- **Culpar al motor diésel cuando la tensión está mal** → si la frecuencia es correcta, la velocidad está bien: revisa el AVR y la excitación.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="respaldo-baterias-y-planta">Con el ejemplo cargado, cambia la letra de código de la bomba de K a H y lee la planta recomendada. Resultado esperado: alrededor de 3,31 kVA, porque el arranque de 1 HP con letra H (7,09 kVA) sigue mandando sobre los 2,07 kVA en marcha.</Herramienta>
+
+En el taller, con instructor, ves la conexión de una planta con transferencia manual en la práctica P09.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El alternador síncrono induce tensión trifásica en el estator con un rotor excitado con CC; su frecuencia es $f = P \cdot n / 120$.
+- El gobernador sostiene la velocidad, y con ella la frecuencia; el AVR sostiene la tensión ajustando la excitación.
+- A FP 0,8, los kW de una planta son el 80 % de sus kVA; para uso diario se elige por potencia principal, no de reserva.
+- Con motores, la planta se dimensiona por el arranque: $S_{LR}$ sale de la letra de código y la caída transitoria no debe pasar del límite admitido.
+- La planta va al aire libre, lejos de aberturas, y se conecta solo a través de un interruptor de transferencia.
+</Resumen>
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Sección 445 (generadores), Tabla 430.7(B) (letras de código) y Sección 702 (sistemas de reserva opcionales).
+- ISO 8528-1: grupos electrógenos accionados por motores alternativos de combustión interna; regímenes de potencia. Referencia internacional usada en la industria venezolana.
+- Hojas técnicas de fabricantes de plantas y alternadores: reactancia transitoria, caída de tensión al arrancar motores y regímenes de potencia.
+- Calculadora «Respaldo con baterías y planta» del sitio y lecciones M4-L03, M4-L04 y M4-L09.

@@ -1,0 +1,208 @@
+---
+codigo: M3-L09
+titulo: "Puesta a tierra y unión equipotencial"
+descripcion: "Distingue el neutro, el conductor de puesta a tierra de equipos y el del electrodo, sigue el camino de la corriente de falla y verifica dónde se une el neutro con tierra."
+nivel: intermedio
+duracionMin: 40
+lecturaMin: 14
+objetivos:
+  - "Identificar en un tablero el conductor puesto a tierra (neutro), el conductor de puesta a tierra de equipos y el conductor del electrodo de puesta a tierra."
+  - "Calcular la corriente de una falla a tierra con y sin conductor de puesta a tierra de equipos, y explicar por qué la varilla sola no hace disparar la protección."
+  - "Seleccionar el calibre mínimo del conductor del electrodo con la Tabla 250.66 y el del conductor de puesta a tierra de equipos con la Tabla 250.122."
+  - "Verificar que el neutro se une con tierra solo en la acometida o en un sistema derivado separadamente."
+  - "Explicar cómo la unión equipotencial reduce la tensión de contacto."
+terminosClave:
+  - { slug: puesta-a-tierra, definicion: "Conexión intencional de un sistema o de un equipo con la tierra a través de un electrodo." }
+  - { slug: conductor-de-puesta-a-tierra-de-equipos, definicion: "Conductor que une las partes metálicas de los equipos con la barra de tierra y lleva la corriente de falla hasta que actúa la protección." }
+  - { slug: conductor-del-electrodo-de-puesta-a-tierra, definicion: "Conductor que conecta el neutro o el equipo de la acometida con el electrodo de puesta a tierra." }
+  - { slug: puente-de-union-principal, definicion: "Conexión entre el conductor puesto a tierra y el conductor de puesta a tierra de equipos en el equipo de acometida." }
+  - { slug: tension-de-contacto, definicion: "Tensión que queda aplicada entre la mano y los pies, o entre las dos manos, al tocar una parte energizada por una falla." }
+  - { slug: union-equipotencial, definicion: "Interconexión de las partes metálicas que se pueden tocar a la vez para que queden al mismo potencial." }
+prerrequisitos: [M2-L06, M3-L03, M3-L07]
+repasoDe: [M1-L02, M2-L06, M3-L07, M3-L08]
+herramientas:
+  - { tipo: calculadora, id: corriente-de-motor-y-protecciones }
+practicas: [P05, P06]
+fichas: [F18, F06]
+normas: ["CEN, Sección 200.6", "CEN, Sección 250.4(A)(5)", "CEN, Sección 250.24", "CEN, Sección 250.30", "CEN, Sección 250.50", "CEN, Sección 250.52", "CEN, Sección 250.66", "CEN, Sección 250.104", "CEN, Sección 250.119", "CEN, Sección 250.122"]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En un galpón de Valencia, un mecánico siente un corrientazo al apoyar la mano en la carcasa de un esmeril de banco. El interruptor de 20 A sigue cerrado. Junto a la máquina hay una varilla clavada y alguien asegura que «el esmeril está aterrado». Lo está, pero solo a una varilla: le falta el conductor que hace disparar el interruptor. Aquí aprendes a distinguirlo y dimensionarlo.
+
+## Antes de empezar
+
+<Comprueba pregunta="Un lazo de 120 V tiene una resistencia total de 0,4 Ω. ¿Qué corriente circula? ¿Y si la resistencia del lazo es de 30 Ω?">Por la ley de Ohm, I = V/R: 120 V / 0,4 Ω = 300 A, y 120 V / 30 Ω = 4 A (M1-L02). El camino decide la corriente.</Comprueba>
+
+<Comprueba pregunta="¿Qué parte de un interruptor automático (breaker) termomagnético abre en milisegundos cuando la corriente es muchas veces su valor nominal?">El disparo magnético (instantáneo). El térmico responde a sobrecargas moderadas y tarda segundos o minutos (M3-L07).</Comprueba>
+
+## Tres conductores con nombres parecidos
+
+En un sistema de 120/240 V o de 208Y/120 V, uno de los conductores del transformador se conecta a tierra a propósito: es el conductor puesto a tierra. Casi siempre es el neutro, y en servicio normal lleva corriente: la de retorno de las cargas conectadas entre fase y neutro.
+
+El conductor de puesta a tierra de equipos (en la obra, «la tierra») une las partes metálicas que no deberían tener tensión: carcasas de motores, gabinetes, cajas y tuberías eléctricas metálicas. En servicio normal no lleva corriente. Trabaja cuando hay una falla: le da a la corriente un camino de baja impedancia de regreso a la fuente.
+
+El conductor del electrodo de puesta a tierra va del equipo de acometida al electrodo enterrado: varillas, la cabilla de las fundaciones o la estructura metálica del edificio. Fija la tensión del sistema respecto al suelo y descarga a tierra las sobretensiones de rayos y maniobras.
+
+El puente de unión principal es el tornillo o la platina que, dentro del equipo de acometida, une la barra de neutro con el gabinete y con la barra de puesta a tierra. Allí, y solo allí, el neutro y la tierra de equipos se encuentran.
+
+<Revision id="m3-l09-r01" tipo="normativa" severidad="media" ref="CEN, Secciones 200.6, 200.7 y 250.119" confianza="media" estado="pendiente" motivo="Colores tomados del NEC 2005/2008; confirmar redacción y excepciones en el CEN 2009.">
+El conductor puesto a tierra se identifica con aislamiento blanco o gris <Norma ref="CEN, Sección 200.6" />. El de puesta a tierra de equipos va desnudo o con aislamiento verde, o verde con una o más franjas amarillas <Norma ref="CEN, Sección 250.119" />. El CEN no fija colores para las fases.
+</Revision>
+
+<Figura src="./img/m3-l09-f01.svg" alt="Puesta a tierra de una acometida: el neutro del transformador llega a la barra de neutro del tablero principal; el puente de unión principal la une con el gabinete y con la barra de tierra; de la barra de tierra sale el conductor del electrodo hacia la varilla y la cabilla de la fundación; el circuito ramal lleva fase, neutro y conductor de puesta a tierra de equipos hasta la carcasa del motor." pie="Los tres conductores en una acometida: neutro, conductor de puesta a tierra de equipos y conductor del electrodo. El neutro y la tierra se unen solo en el puente de unión principal." />
+
+<Comprueba pregunta="Enchufas una plancha que funciona bien en un tomacorriente de 120 V. ¿Cuáles de sus tres conductores llevan corriente?">La fase y el neutro. El conductor de puesta a tierra de equipos solo trabaja si una fase toca la carcasa.</Comprueba>
+
+## El camino de la corriente de falla
+
+Cuando el aislamiento de una fase se daña y el conductor toca la carcasa, la corriente busca regresar a la fuente. Con conductor de puesta a tierra de equipos, el camino es metálico: fase, carcasa, conductor de tierra, barra de tierra, puente de unión principal, neutro y transformador. Su resistencia es de décimas de ohmio, la corriente llega a cientos de amperios y el interruptor dispara en milisegundos.
+
+<Revision id="m3-l09-r02" tipo="normativa" severidad="alta" ref="CEN, Sección 250.4(A)(5)" confianza="media" estado="pendiente" motivo="Requisito del trayecto efectivo de la corriente de falla tomado del NEC 2005/2008; confirmar redacción en el CEN 2009.">
+El CEN exige que ese camino sea eléctricamente continuo, que soporte la corriente de falla y que su impedancia sea lo bastante baja para que actúe la protección. Además, no admite la tierra como camino eficaz de la corriente de falla <Norma ref="CEN, Sección 250.4(A)(5)" />.
+</Revision>
+
+Sin conductor de puesta a tierra de equipos, la corriente tiene que bajar por la varilla de la máquina, atravesar el suelo y subir por el electrodo de la acometida. Cada electrodo suma decenas de ohmios: la corriente queda en unos pocos amperios, el interruptor de 20 A no la nota y la carcasa se queda energizada sin que nada avise.
+
+La tensión de contacto es la que recibe quien toca esa carcasa con los pies en el suelo. Con conductor de tierra dura solo hasta el disparo; sin él, es permanente.
+
+La unión equipotencial ataca el mismo riesgo desde otro lado: si todas las partes metálicas que alguien puede tocar a la vez están unidas entre sí, suben juntas de potencial y la diferencia entre ellas queda pequeña. <Revision id="m3-l09-r03" tipo="normativa" severidad="media" ref="CEN, Sección 250.104" confianza="media" estado="pendiente" motivo="Resumen de 250.104 y 680.26 del NEC 2005/2008; confirmar alcance y redacción en el CEN 2009.">Por eso el CEN pide unir a la puesta a tierra las tuberías metálicas de agua, las demás tuberías metálicas que puedan quedar energizadas y el acero estructural expuesto <Norma ref="CEN, Sección 250.104" />.</Revision>
+
+<Figura src="./img/m3-l09-f02.svg" alt="Comparación de la falla de una fase a la carcasa de un esmeril. Arriba, con conductor de puesta a tierra de equipos: la corriente vuelve por ese conductor y el puente de unión principal, unos 308 A, y el interruptor de 20 A dispara. Abajo, solo con una varilla de 25 Ω: la corriente baja al suelo y vuelve por el electrodo de 10 Ω de la acometida, unos 3,4 A; el interruptor no dispara y la carcasa queda a unos 85 V." pie="La misma falla con y sin conductor de puesta a tierra de equipos. Valores del ejemplo resuelto, sin contar la impedancia del transformador." />
+
+<Comprueba pregunta="En un baño, la carcasa de un calentador queda energizada por una falla. ¿Por qué ayuda que la tubería metálica de agua esté unida a la misma puesta a tierra?">Porque carcasa y tubería suben juntas de potencial: quien toque las dos a la vez recibe una diferencia pequeña.</Comprueba>
+
+## Electrodos y calibres: Tablas 250.66 y 250.122
+
+<Revision id="m3-l09-r04" tipo="normativa" severidad="alta" ref="CEN, Secciones 250.50, 250.52 y 250.53" confianza="media" estado="pendiente" motivo="Tipos de electrodo, longitudes (3 m, 6 m, 2,44 m), diámetro de 13 mm y calibre 4 AWG tomados del NEC 2008; confirmar valores y numeración en el CEN 2009.">
+Todos los electrodos que existan en un edificio se unen entre sí y forman un solo sistema de electrodos <Norma ref="CEN, Sección 250.50" />. Pueden serlo la tubería metálica de agua con al menos 3 m enterrados, la estructura metálica del edificio, el electrodo empotrado en concreto (al menos 6 m de cabilla de 13 mm o más, o de cobre 4 AWG, en la fundación), el anillo de tierra y las varillas, tubos o placas <Norma ref="CEN, Sección 250.52" />. La varilla debe quedar con al menos 2,44 m en contacto con el suelo. Las tuberías de gas y el aluminio no sirven como electrodos, y la tubería de agua nunca va sola: necesita un electrodo suplementario.
+</Revision>
+
+Si una varilla sola mide más de 25 Ω, se le añade otro electrodo (M2-L06). Ese número trata del electrodo, no de la corriente de falla.
+
+El conductor del electrodo se elige con la Tabla 250.66, por el mayor conductor de fase de la acometida. <Revision id="m3-l09-r05" tipo="tabla" severidad="alta" ref="CEN, Tabla 250.66 y Sección 250.66(A)" confianza="alta" estado="pendiente" motivo="Tabla leída en la copia pública del CEN 2009 (pág. 99) y cotejada con el CEN 2004 y el NEC 2008; falta cotejarla con un ejemplar impreso.">Con una acometida de cobre 3/0 AWG (<ValorTabla tabla="cen-cap9-tabla-8" fila="3/0" columna="area_mm2" /> mm²) se entra en la fila «<ValorTabla tabla="cen-250-66" fila="2/0 ó 3/0" columna="cobre_mayor" />» y el mínimo es <ValorTabla tabla="cen-250-66" fila="2/0 ó 3/0" columna="gec_cobre" /> AWG de cobre. El tramo que va solo a una varilla no necesita ser mayor de 6 AWG de cobre.</Revision>
+
+El conductor de puesta a tierra de equipos se elige con la Tabla 250.122, por la protección que está antes del circuito. <Revision id="m3-l09-r06" tipo="tabla" severidad="alta" ref="CEN, Tabla 250.122 y Sección 250.122(B)" confianza="alta" estado="pendiente" motivo="Tabla leída en la copia pública del CEN 2009 (pág. 108) y cotejada con el CEN 2004 y el NEC 2008; regla de 250.122(B) resumida de las notas de la tabla.">Para un interruptor de <ValorTabla tabla="cen-250-122" fila="20" columna="amperios" /> A corresponde cobre <ValorTabla tabla="cen-250-122" fila="20" columna="cobre" /> AWG; para un alimentador de <ValorTabla tabla="cen-250-122" fila="100" columna="amperios" /> A, cobre <ValorTabla tabla="cen-250-122" fila="100" columna="cobre" /> AWG. Si subes el calibre de las fases por caída de tensión (M3-L05), el de tierra sube en la misma proporción de área.</Revision>
+
+<Figura src="./img/m3-l09-f03.svg" alt="Sistema de electrodos de un edificio: la cabilla de la fundación, la columna de acero de la estructura, la tubería metálica de agua enterrada y una varilla se unen entre sí y con el tablero de la acometida mediante el conductor del electrodo, cuyo calibre sale de la Tabla 250.66." pie="Todos los electrodos presentes se unen en un solo sistema. El calibre del conductor del electrodo depende del mayor conductor de la acometida." />
+
+<Comprueba pregunta="¿Por qué el conductor de puesta a tierra de equipos se elige por el interruptor y el del electrodo por el conductor de la acometida?">El de equipos lleva la corriente de falla hasta que dispare esa protección. El del electrodo sirve al sistema completo y depende del tamaño de la acometida.</Comprueba>
+
+## Neutro y tierra se unen en un solo lugar
+
+<Revision id="m3-l09-r07" tipo="normativa" severidad="alta" ref="CEN, Secciones 250.24(A)(5) y 250.142(B)" confianza="media" estado="pendiente" motivo="Prohibición tomada del NEC 2005/2008; confirmar redacción y excepciones (equipos existentes, edificios separados) en el CEN 2009.">
+El neutro se une con la tierra en el equipo de acometida, mediante el puente de unión principal. Aguas abajo del medio de desconexión de la acometida, el CEN no permite conectar el conductor puesto a tierra a las partes metálicas ni a los conductores de puesta a tierra de equipos <Norma ref="CEN, Sección 250.24(A)(5)" />.
+</Revision>
+
+Por eso un subtablero recibe cuatro conductores en 120/240 V (dos fases, neutro y tierra) o cinco en 208Y/120 V. Su barra de neutro va sobre aisladores, sin tornillo ni platina al gabinete. Su barra de tierra va atornillada al gabinete y recibe solo conductores de puesta a tierra de equipos.
+
+Si se unen en el subtablero, la corriente de retorno se reparte entre el neutro, el conductor de tierra y las tuberías metálicas: circula corriente por carcasas y gabinetes. Si el neutro del alimentador se corta, nadie lo nota hasta que alguien recibe una descarga.
+
+<Revision id="m3-l09-r08" tipo="normativa" severidad="alta" ref="CEN, Sección 250.30(A)" confianza="media" estado="pendiente" motivo="Reglas de los sistemas derivados separadamente tomadas del NEC 2008; confirmar redacción y ubicación permitida del puente de unión en el CEN 2009.">
+La excepción es el sistema derivado separadamente, como el secundario de un transformador de 480 V a 208Y/120 V. Su neutro no tiene conexión directa con la red, así que se une con la tierra en un solo punto: en el transformador o en el primer medio de desconexión. Desde ahí sale su propio conductor del electrodo <Norma ref="CEN, Sección 250.30(A)" />.
+</Revision>
+
+Para revisar un subtablero:
+
+<Revision id="m3-l09-r09" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Procedimiento de inspección con el tablero sin tensión; el bloqueo y la verificación de ausencia de tensión se detallan en el módulo 6.">
+<Pasos>
+
+1. Abre el interruptor del alimentador en el tablero principal, bloquéalo, etiquétalo y verifica la ausencia de tensión con un detector probado antes y después (módulo 6).
+2. Mira las barras: la de neutro sobre aisladores y sin tornillo ni platina al gabinete; los neutros solo en la barra de neutro y los conductores de tierra solo en la barra de tierra.
+3. Marca y suelta el neutro del alimentador en la barra de neutro y, con los circuitos ramales desconectados de esa barra, mide con el óhmetro entre ella y el gabinete. Debe marcar circuito abierto. Si marca continuidad, hay una unión: el tornillo, un puente o un neutro que toca tierra aguas abajo.
+4. Reconecta el neutro con el par de apriete del fabricante antes de retirar el bloqueo.
+
+</Pasos>
+</Revision>
+
+<Figura src="./img/m3-l09-f04.svg" alt="Tablero principal y subtablero. En el principal, el puente de unión principal une la barra de neutro con la barra de tierra y el gabinete. Un alimentador de cuatro conductores, dos fases, neutro y tierra, llega al subtablero, donde la barra de neutro está aislada del gabinete y la barra de tierra está unida a él; ahí no hay puente." pie="Subtablero con barras separadas: el neutro aislado del gabinete y la tierra unida a él. El único puente está en la acometida." />
+
+<Comprueba pregunta="En un subtablero encuentras el tornillo verde instalado entre la barra de neutro y el gabinete. ¿Qué haces?">Con el subtablero sin tensión y bloqueado, retiras el tornillo, separas neutros y tierras y compruebas que el alimentador traiga su conductor de tierra.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Falla a la carcasa de un esmeril, con y sin conductor de tierra" verificar={[{expr:'0.030*6.5', esperado:0.195}, {expr:'120/(2*0.195)', esperado:307.7}, {expr:'307.7/20', esperado:15.4}, {expr:'307.7*0.195', esperado:60.0}, {expr:'120/(0.195+25+10)', esperado:3.41}, {expr:'25*120/(0.195+25+10)', esperado:85.2}]}>
+  <Datos>Esmeril de 120 V · interruptor de 20 A · conductores de cobre 12 AWG (<ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="area_mm2" /> mm²) a 30 m del tablero · <Revision id="m3-l09-r10" tipo="tabla" severidad="alta" ref="CEN, Capítulo 9, Tabla 8" confianza="alta" estado="pendiente" motivo="Resistencia en corriente continua a 75 °C tomada de la tabla cen-cap9-tabla-8, aún sin cotejar con el CEN 2009 impreso.">resistencia del 12 AWG: <ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="cu_ohm_km" /> Ω/km</Revision> · caso B: varilla de la máquina de 25 Ω y electrodo de la acometida de 10 Ω · se desprecian el transformador y la acometida.</Datos>
+  <Paso n="1" titulo="Resistencia de cada conductor">$R = 0{,}030\ \text{km} \cdot 6{,}5\ \Omega/\text{km} = 0{,}195\ \Omega$ <Porque>La fase y el conductor de tierra tienen el mismo calibre y la misma longitud de 30 m.</Porque></Paso>
+  <Paso n="2" titulo="Caso A: con conductor de puesta a tierra de equipos">$I_A = \dfrac{120\ \text{V}}{0{,}195\ \Omega + 0{,}195\ \Omega} = \dfrac{120\ \text{V}}{0{,}39\ \Omega} = 307{,}7\ \text{A}$ <Porque>El lazo es fase de ida y conductor de tierra de vuelta; el puente de unión principal cierra el camino hacia el neutro.</Porque></Paso>
+  <Paso n="3" titulo="¿Dispara?">$307{,}7\ \text{A} / 20\ \text{A} = 15{,}4$ veces la corriente nominal. <Revision id="m3-l09-r11" tipo="fabricante" severidad="media" ref="Curva tiempo-corriente del fabricante" confianza="media" estado="pendiente" motivo="El umbral del disparo magnético depende del fabricante y del tipo de interruptor.">En la mayoría de los interruptores de 20 A, esa corriente cae en la zona de disparo magnético: abre en una fracción de segundo. Confírmalo en la curva del fabricante.</Revision> <Porque>Mientras dura la falla, la carcasa sube a $307{,}7\ \text{A} \cdot 0{,}195\ \Omega = 60{,}0\ \text{V}$ respecto a la barra de tierra, pero solo durante ese instante.</Porque></Paso>
+  <Paso n="4" titulo="Caso B: solo la varilla">$I_B = \dfrac{120\ \text{V}}{0{,}195\ \Omega + 25\ \Omega + 10\ \Omega} = 3{,}41\ \text{A}$ <Porque>La corriente baja por la varilla, cruza el suelo y vuelve por el electrodo de la acometida: las resistencias quedan en serie.</Porque></Paso>
+  <Paso n="5" titulo="Tensión de contacto en el caso B">$V_c = 3{,}41\ \text{A} \cdot 25\ \Omega = 85{,}2\ \text{V}$ <Porque>Es la caída en la varilla de la máquina: la carcasa queda a ese potencial respecto a la tierra lejana, donde está parada la persona.</Porque></Paso>
+  <Resultado>Con conductor de tierra: 307,7 A y disparo inmediato. Solo con varilla: 3,41 A, sin disparo, y la carcasa queda a unos 85 V de forma permanente.</Resultado>
+  <Comprobacion>3,41 A × (0,195 + 25 + 10) Ω ≈ 120 V ✓. 3,41 A es menos que 20 A: ni el disparo térmico actúa. Con el transformador incluido, el caso A daría algo menos, pero muy por encima del disparo magnético.</Comprobacion>
+</EjemploResuelto>
+
+<Revision id="m3-l09-r12" tipo="medico" severidad="media" ref="IEC 60479-1" confianza="media" estado="pendiente" motivo="Afirmación general sobre el efecto de una tensión de contacto sostenida; los umbrales de corriente están en la tabla iec-60479-1-zonas-ca.">
+Una tensión de contacto de 85 V sostenida en el tiempo puede hacer circular por el cuerpo una corriente peligrosa, sobre todo con la piel mojada o los pies en un piso húmedo.
+</Revision>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Más varillas, el mismo problema">
+  <Paso n="1" visible>Para «mejorar la tierra», alguien clava dos varillas unidas junto al esmeril y logra 5 Ω. El electrodo de la acometida también mide 5 Ω. Sigue sin haber conductor de puesta a tierra de equipos, y la fase de 0,195 Ω toca la carcasa.</Paso>
+  <Paso n="2" oculto respuesta="11.8" unidad="A" tolerancia="0.2">Calcula la corriente de falla: $I = \dfrac{120\ \text{V}}{0{,}195\ \Omega + 5\ \Omega + 5\ \Omega}$.</Paso>
+  <Paso n="3" oculto respuesta="58.9" unidad="V" tolerancia="0.5">Calcula la tensión de contacto en la carcasa: la caída en las varillas de la máquina, $V_c = I \cdot 5\ \Omega$.</Paso>
+  <Paso n="4" oculto pregunta="¿Dispara el interruptor de 20 A? ¿Cuál es la corrección?">No: 11,8 A es menos que 20 A y el interruptor nunca abre. La carcasa queda a unos 59 V. <Revision id="m3-l09-r13" tipo="tabla" severidad="alta" ref="CEN, Tabla 250.122; CEN, Sección 250.54" confianza="alta" estado="pendiente" motivo="Valor de la tabla cen-250-122 sin cotejar con el CEN 2009 impreso; regla de electrodos auxiliares tomada del NEC 2008.">La corrección es tender, con los conductores del circuito, un conductor de puesta a tierra de equipos de cobre <ValorTabla tabla="cen-250-122" fila="20" columna="cobre" /> AWG desde la barra de tierra del tablero. Las varillas pueden quedarse como electrodo auxiliar, unidas a ese conductor <Norma ref="CEN, Sección 250.54" />.</Revision></Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m3-l09-r14" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Descripción general de prácticas locales y del regionalismo «cabilla»; confirmar con la experiencia del dueño.">
+En muchas viviendas y galpones antiguos hay tomacorrientes de tres polos sin conductor de tierra, o con un «puente» entre el borne de neutro y el de tierra para engañar al probador. También es frecuente el robo del conductor del electrodo. En obras nuevas, la cabilla de las fundaciones es un buen electrodo si se deja una conexión accesible antes de vaciar el concreto; la tubería de agua de PVC no sirve.
+</Revision>
+
+<Revision id="m3-l09-r15" tipo="normativa" severidad="alta" ref="CEN, Secciones 250.20(D) y 250.30" confianza="media" estado="pendiente" motivo="Criterio de sistema derivado separadamente para generadores tomado del NEC 2008; confirmar en el CEN 2009 y con las instrucciones del fabricante del grupo.">
+Con el grupo electrógeno (planta eléctrica), mira la transferencia. Si no conmuta el neutro, la planta comparte el neutro de la red y no se une con tierra en la planta: el único puente sigue en la acometida. Si la transferencia conmuta el neutro, la planta es un sistema derivado separadamente y se une con tierra en la planta o en su primer medio de desconexión.
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="Conductores de tierra y neutros en servicio">
+<Revision id="m3-l09-r16" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Riesgo de abrir conductores puestos a tierra con la instalación en servicio; el procedimiento de bloqueo se trata en el módulo 6.">
+- No sueltes el neutro, el puente de unión principal ni el conductor del electrodo de un tablero en servicio. Con una falla o un neutro abierto pueden llevar corriente, y al abrirlos aparece tensión entre los extremos que separas.
+- Trabaja con el tablero sin tensión, bloqueado, etiquetado y con la ausencia de tensión verificada.
+</Revision>
+
+- <Revision id="m3-l09-r17" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Medición con pinza amperimétrica en un tablero energizado; solo personal calificado.">Medir con pinza la corriente del conductor de tierra de un alimentador en servicio (debe ser casi cero) ayuda a descubrir uniones indebidas, pero es trabajo en un tablero energizado: solo personal calificado, con EPP y procedimiento.</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Unir el neutro con la tierra en un subtablero** → el puente va solo en la acometida o en un sistema derivado separadamente; en el subtablero el neutro va aislado.
+- **Confiar en una varilla como único retorno de la falla** → la tierra no es un camino eficaz: hace falta el conductor de puesta a tierra de equipos hasta el tablero.
+- **Puentear el neutro con la tierra en el tomacorriente** → el probador marca bien, pero si el neutro se abre, la carcasa del equipo queda a 120 V.
+- **Dimensionar el conductor del electrodo con la Tabla 250.122** → el del electrodo sale de la Tabla 250.66, por el conductor de la acometida; la Tabla 250.122 es para el de equipos, por la protección.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="corriente-de-motor-y-protecciones">Motor trifásico de 25 HP (18,6 kW) a 460 V, placa de 31 A, factor de servicio 1,15 e interruptor de tiempo inverso. Resultado esperado: interruptor de hasta 90 A y conductor de cobre <ValorTabla tabla="cen-250-122" fila="100" columna="cobre" /> AWG, del renglón de 100 A de la Tabla 250.122.</Herramienta>
+
+En el taller, con instructor, verificas las barras de un subtablero en la práctica P06 y cableas tomacorrientes con tierra en la P05.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El neutro lleva corriente en servicio normal; el conductor de puesta a tierra de equipos solo en una falla; el del electrodo conecta el sistema con el suelo.
+- La corriente de falla vuelve por el conductor de puesta a tierra de equipos y el puente de unión principal; la varilla sola deja pasar pocos amperios y no hace disparar.
+- Todos los electrodos del edificio se unen. El conductor del electrodo sale de la Tabla 250.66 y el de equipos, de la Tabla 250.122.
+- El neutro y la tierra se unen solo en la acometida o en un sistema derivado separadamente; en el subtablero van en barras separadas.
+- La unión equipotencial pone al mismo potencial las partes metálicas que se pueden tocar a la vez y reduce la tensión de contacto.
+</Resumen>
+
+<FichaDescarga id="f18-puesta-a-tierra" />
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Secciones 200.6, 200.7 y 250.119 (identificación de conductores); 250.4(A)(5), 250.24, 250.30 y 250.142 (trayecto de falla, puente de unión y sistemas derivados separadamente); 250.50 a 250.56 (electrodos); 250.104 (unión de tuberías y estructuras); Tablas 250.66 y 250.122; Capítulo 9, Tabla 8.
+- IEC 60479-1: efectos de la corriente en el cuerpo humano. Referencia internacional usada en la industria venezolana.
+- IEEE 142-2007 (Libro Verde): puesta a tierra de sistemas industriales y comerciales. Referencia internacional usada en la industria venezolana.

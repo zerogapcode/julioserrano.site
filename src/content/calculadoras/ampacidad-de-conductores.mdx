@@ -1,0 +1,76 @@
+---
+codigo: C09
+titulo: "Ampacidad de conductores"
+descripcion: "Corrige la ampacidad de la Tabla 310.16 por temperatura ambiente y agrupamiento, aplica los límites de terminales y de 240.4(D), o elige el calibre para una corriente."
+categoria: conductores
+lecciones: [M3-L04]
+normas: ["CEN, Tabla 310.16", "CEN, Sección 310.15(B)(2)(a)", "CEN, Sección 110.14(C)", "CEN, Sección 240.4(D)"]
+tablas: [cen-310-16, cen-310-16-correccion-temperatura, cen-310-15-b-2-a, cen-240-4-d, cen-cap9-tabla-8]
+advertencia: "Usa tablas del CEN transcritas y aún sin verificar. Solo conductores de la Tabla 310.16 en canalización, cable o enterrados; no calcula la protección por encima de 10 AWG."
+estado: generado
+---
+
+## Para qué sirve
+
+La Tabla 310.16 del Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) vale para 30 °C de ambiente y hasta tres conductores portadores de corriente. En un galpón de Maracaibo o en un tubo con varios circuitos, la ampacidad baja. Esta calculadora la corrige o elige el calibre para una corriente.
+
+## Cómo usarla
+
+<Pasos>
+
+1. Elige el modo: ampacidad de un calibre o calibre para una corriente.
+2. Indica el material, el calibre o la corriente y la temperatura del aislamiento (la calculadora lista sus tipos).
+3. Marca los terminales del equipo; si no dicen su temperatura, deja «Sin marca».
+4. Escribe la temperatura del aire alrededor del tubo y cuántos portadores van juntos.
+
+</Pasos>
+
+<Revision id="c09-r01" tipo="normativa" severidad="media" ref="CEN, Tabla 310.13" confianza="media" estado="pendiente" motivo="Doble temperatura de THHW y XHHW tomada de la Tabla 310.13(A) del NEC 2005/2008; confirmar en el CEN 2009.">
+THHW y XHHW aparecen en dos columnas: son de 90 °C en lugar seco y de 75 °C en lugar mojado.
+</Revision>
+
+«Cómo se calculó» cita la fila y la columna de cada valor.
+
+## Cómo se calcula
+
+<Formula nombre="Ampacidad corregida y límite de los terminales" variables={[{s:'A_t', d:'ampacidad de la Tabla 310.16 en la columna del aislamiento', u:'A'}, {s:'F_t', d:'factor de corrección por temperatura ambiente', u:'—'}, {s:'F_a', d:'factor de ajuste por más de tres portadores', u:'—'}, {s:'A_{\\text{term}}', d:'valor sin corregir de la columna de los terminales', u:'A'}]}>
+
+$$
+A_c = A_t \cdot F_t \cdot F_a \qquad A = \min\left(A_c,\ A_{\text{term}}\right)
+$$
+
+</Formula>
+
+- <Revision id="c09-r02" tipo="normativa" severidad="alta" ref="CEN, Sección 310.15(B)(2)(a)" confianza="media" estado="pendiente" motivo="Forma de aplicar los factores tomada de las notas de las tablas cen-310-16 y cen-310-15-b-2-a (NEC 2005/2008 y CEN 2004); confirmar en el CEN 2009.">**Factores**: $F_t$ sale del pie de la Tabla 310.16, en la columna del aislamiento; $F_a$, de la Tabla 310.15(B)(2)(a). El conductor de puesta a tierra no cuenta como portador.</Revision>
+- <Revision id="c09-r03" tipo="normativa" severidad="alta" ref="CEN, Sección 110.14(C)" confianza="media" estado="pendiente" motivo="Regla de terminales resumida del NEC 2005/2008 y de la nota de la tabla cen-310-16; confirmar en el CEN 2009.">**Terminales**: con terminales sin marca se usa la columna de 60 °C en calibres de 14 a 1 AWG o en circuitos de 100 A o menos, y la de 75 °C en los demás.</Revision>
+- <Revision id="c09-r04" tipo="normativa" severidad="alta" ref="CEN, Sección 240.4(D)" confianza="media" estado="pendiente" motivo="Texto de 240.4(D) según la tabla cen-240-4-d (CEN 2009, con la errata de 12 AWG corregida); falta verificar la tabla.">**Conductores pequeños**: en 14, 12 y 10 AWG la protección no pasa del máximo de 240.4(D), aunque la ampacidad corregida sea mayor.</Revision>
+- <Revision id="c09-r05" tipo="normativa" severidad="media" ref="CEN, Sección 210.19(A)(1)" confianza="media" estado="pendiente" motivo="El CEN aplica el 125 % antes de los factores; la herramienta lo aplica sobre la ampacidad final, del lado seguro. Confirmar el criterio.">**Carga continua** (3 horas o más): la herramienta compara el 125 % de la corriente con la ampacidad final, del lado seguro.</Revision>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Dos circuitos de tomacorrientes en un galpón de Maracaibo" verificar={[{expr:'30*0.91*0.8', esperado:21.84}, {expr:'25*0.88*0.8', esperado:17.6}]}>
+  <Datos>Cuatro conductores THHN de cobre 12 AWG (<ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="area_mm2" /> mm²) en un tubo: dos circuitos de 120 V con su neutro · aire: hasta 38 °C · terminales sin marca.</Datos>
+  <Paso n="1" titulo="Lee la ampacidad de tabla">THHN es de 90 °C. Tabla 310.16, cobre 90 °C: $A_t$ = <ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu90" /> A.</Paso>
+  <Paso n="2" titulo="Busca los factores">38 °C cae en la fila de 36 a 40 °C: $F_t$ = <ValorTabla tabla="cen-310-16-correccion-temperatura" fila="36–40" columna="f90" />. Con cuatro portadores, <ValorTabla tabla="cen-310-15-b-2-a" fila="4–6" columna="porcentaje" /> %. <Porque>Cada neutro lleva la corriente de su circuito: cuenta.</Porque></Paso>
+  <Paso n="3" titulo="Corrige">$A_c = A_t \cdot F_t \cdot F_a = 21{,}84\ \text{A}$.</Paso>
+  <Paso n="4" titulo="Aplica los terminales">Sin marca y 12 AWG: columna de 60 °C, <ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu60" /> A. No recorta: 21,84 A es menor.</Paso>
+  <Paso n="5" titulo="Revisa 240.4(D)">Para 12 AWG de cobre, la protección máxima es de <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A.</Paso>
+  <Resultado>Ampacidad corregida: 21,8 A. Cada circuito admite un interruptor de <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A como máximo.</Resultado>
+  <Comprobacion>Con THW (75 °C): $A_t$ = <ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu75" /> A y $F_t$ = <ValorTabla tabla="cen-310-16-correccion-temperatura" fila="36–40" columna="f75" />, así que $A_c = 17{,}6\ \text{A}$: no alcanza para ese interruptor. El aislamiento de 90 °C es el que permite usar 12 AWG.</Comprobacion>
+</EjemploResuelto>
+
+## Limitaciones
+
+- Solo la Tabla 310.16 (14 AWG a 1000 kcmil) en canalización, cable o enterrados; no cubre conductores al aire libre ni bandejas.
+- No aplica las excepciones del ajuste por agrupamiento.
+- No suma el calor de tubos al sol sobre techos: escribe la temperatura real.
+- En circuitos de motores manda la Sección 430: usa la calculadora de corriente de motor.
+- Por encima de 10 AWG no elige la protección (240.4(B) y 240.6(A)).
+
+**Herramienta educativa; no reemplaza el diseño profesional ni la consulta del CEN.**
+
+## Referencias
+
+- CEN, Tabla 310.16 y sus factores de corrección <Norma ref="CEN, Tabla 310.16" />.
+- CEN, Secciones 310.15(B)(2)(a), 110.14(C) y 240.4(D).
+- Lección M3-L04.

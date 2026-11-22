@@ -1,0 +1,92 @@
+# Autoevaluación de M2-L06 · Medición de la resistencia de puesta a tierra
+# 8 preguntas: p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: ordenar
+    enunciado: "Ordena los pasos para medir una varilla por caída de potencial."
+    elementos:
+      - "Mide con la pinza la corriente en el conductor del electrodo y, si no hay, suéltalo con la instalación desenergizada y bloqueada."
+      - "Clava la sonda C en línea recta, a unas 10 veces la longitud de la varilla."
+      - "Clava la sonda P en la misma línea, al 62 % de la distancia de E a C."
+      - "Mide con P al 62 %, al 52 % y al 72 % y compara las tres lecturas."
+      - "Reconecta el electrodo, aprieta la conexión y anota fecha, clima, distancias y equipo."
+    explicacion: "Primero lo seguro: comprobar que no circula corriente y soltar el electrodo con la instalación bloqueada. Después C lejos y en línea, P al 62 % y la comprobación al 52 % y 72 % para confirmar la meseta. Al final se reconecta antes de reenergizar y se anotan las condiciones, para comparar con mediciones futuras."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Clavaste la sonda C a 30 m del electrodo. Según la regla del 62 %, ¿a qué distancia del electrodo clavas la sonda P?"
+    respuesta: { valor: 18.6, unidad: "m", tolerancia: { abs: 0.1 }, decimales: 1 }
+    verificar: { expr: "0.62*30" }
+    erroresComunes:
+      - { valor: 11.4, tolerancia: { abs: 0.1 }, retro: "Mediste el 62 % desde C. La distancia se cuenta desde el electrodo E: 0,62 × 30 m = 18,6 m." }
+      - { valor: 15, tolerancia: { abs: 0.1 }, retro: "Pusiste P en la mitad. La regla dice 62 % de la distancia de E a C, no 50 %." }
+    explicacion: "P va en la recta entre E y C, a 0,62 × 30 m = 18,6 m del electrodo. Para comprobar la meseta mides también al 52 % (15,6 m) y al 72 % (21,6 m)."
+    dificultad: 1
+
+  - id: p03
+    tipo: numerica
+    enunciado: "El telurómetro de pinza marca 27,0 Ω en el conductor de un electrodo. El neutro conecta otras 5 puestas a tierra de unos 20 Ω cada una. ¿Cuánto vale la resistencia del electrodo, $R_x$?"
+    respuesta: { valor: 23.0, unidad: "Ω", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "27 - 20/5" }
+    erroresComunes:
+      - { valor: 27, tolerancia: { abs: 0.1 }, retro: "Esa es la lectura de la pinza: incluye el paralelo de las otras puestas a tierra, que hay que restar." }
+      - { valor: 7, tolerancia: { abs: 0.1 }, retro: "Restaste un solo electrodo de 20 Ω. Los cinco están en paralelo y equivalen a 20 Ω / 5 = 4 Ω." }
+    explicacion: "La pinza mide $R_x$ en serie con el paralelo de las otras puestas a tierra. Cinco de 20 Ω en paralelo equivalen a 20 Ω / 5 = 4 Ω, así que $R_x$ = 27,0 Ω − 4 Ω = 23,0 Ω."
+    dificultad: 2
+
+  - id: p04
+    tipo: opcion-unica
+    enunciado: "Con C a cierta distancia mides 41 Ω con P al 52 %, 58 Ω al 62 % y 79 Ω al 72 %. ¿Qué haces?"
+    opciones:
+      - { texto: "Alejo C y repito las tres mediciones.", correcta: true, retro: "Correcto: las lecturas cambian mucho al mover P, así que no hay meseta. Las zonas de influencia de E y C se solapan." }
+      - { texto: "Tomo 58 Ω, la lectura al 62 %.", retro: "La regla del 62 % solo vale si P está en la meseta. Aquí la lectura depende de dónde pongas P: ninguna es confiable." }
+      - { texto: "Promedio las tres: 59,3 Ω.", retro: "Promediar lecturas sin meseta no corrige nada: el problema es que C está demasiado cerca." }
+      - { texto: "Tomo 41 Ω, la menor, porque P está más cerca del electrodo.", retro: "Más cerca de E, P entra en la zona de influencia del electrodo y la lectura sale baja: es un error, no una ventaja." }
+    explicacion: "Si P está en la meseta, moverla un 10 % de la distancia casi no cambia la lectura. Con 41, 58 y 79 Ω no hay meseta: C está demasiado cerca para ese electrodo y ese suelo. Se aleja C, por ejemplo al doble, y se repite la comprobación."
+    dificultad: 2
+
+  - id: p05
+    tipo: verdadero-falso
+    enunciado: "Según el CEN, Sección 250.56, si una varilla sola mide 32 Ω, basta con añadir un electrodo suplementario de un tipo admitido y separado como pide la norma, aunque el conjunto quede por encima de 25 Ω."
+    respuesta: true
+    retroVerdadero: "Correcto: la sección pide el electrodo suplementario cuando una varilla sola pasa de 25 Ω; instalado, no exige llegar a 25 Ω."
+    retroFalso: "Es verdadero: el CEN no exige 25 Ω en toda puesta a tierra. Pide un electrodo suplementario si una varilla sola pasa de 25 Ω, y con él instalado no exige bajar de ese valor."
+    explicacion: "Los 25 Ω de la Sección 250.56 deciden si hace falta un segundo electrodo, separado al menos 1,8 m; no son una meta de diseño. Un proyecto o un equipo sensible puede pedir valores menores."
+    dificultad: 2
+
+  - id: p06
+    tipo: opcion-multiple
+    enunciado: "¿En cuáles de estos casos el telurómetro de pinza no mide o da una lectura engañosa? Marca todos los correctos."
+    opciones:
+      - { texto: "Una varilla recién clavada en una obra que aún no tiene acometida.", correcta: true, retro: "Sí: sin acometida no hay lazo con otros electrodos y la pinza no puede hacer circular su corriente." }
+      - { texto: "Un conductor de electrodo que forma un lazo metálico con la estructura del edificio, unido en los dos extremos.", correcta: true, retro: "Sí: la pinza lee la resistencia del lazo metálico, décimas de ohmio, y parece una tierra excelente." }
+      - { texto: "Un sistema con un solo electrodo y ninguna otra puesta a tierra conectada.", correcta: true, retro: "Sí: no hay camino de retorno, así que no hay lazo que medir." }
+      - { texto: "El electrodo de una acometida cuyo neutro está unido a muchas puestas a tierra de la red.", retro: "Es justo el caso para el que sirve: el paralelo de muchos electrodos es pequeño y la lectura se acerca a la del electrodo." }
+    explicacion: "La pinza mide la resistencia de todo el lazo. Necesita un sistema con varias puestas a tierra en paralelo y un lazo que pase por el suelo. Sin lazo no mide; con un lazo metálico da un valor falsamente bajo."
+    dificultad: 2
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M1-L03
+    enunciado: "Cuatro resistencias de 24 Ω están conectadas en paralelo. ¿Cuánto vale la resistencia equivalente?"
+    respuesta: { valor: 6, unidad: "Ω", tolerancia: { abs: 0.1 }, decimales: 1 }
+    verificar: { expr: "1/(1/24+1/24+1/24+1/24)" }
+    erroresComunes:
+      - { valor: 96, tolerancia: { abs: 0.5 }, retro: "Sumaste las resistencias: eso es en serie. En paralelo se suman los inversos y la equivalente es menor que cada rama." }
+      - { valor: 12, tolerancia: { abs: 0.1 }, retro: "Ese es el paralelo de dos resistencias de 24 Ω. Con cuatro ramas iguales, divide entre 4." }
+    explicacion: "Con ramas iguales, la equivalente es el valor de una rama entre el número de ramas: 24 Ω / 4 = 6 Ω. Por eso el telurómetro de pinza se acerca al valor del electrodo cuando el neutro tiene muchas puestas a tierra. Ojo: varillas cercanas entre sí rinden menos que eso, porque sus zonas de influencia se solapan."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M2-L05
+    enunciado: "Terminaste una prueba de aislamiento a 1000 V en un cable largo y el megóhmetro ya marca casi 0 V. ¿Qué haces antes de tocar los conductores?"
+    opciones:
+      - { texto: "Pongo el conductor a tierra con el puente de descarga el tiempo recomendado y verifico con el probador de tensión.", correcta: true, retro: "Correcto: el aislamiento absorbió carga y la puede devolver. La descarga a tierra y la verificación van siempre antes de tocar." }
+      - { texto: "Nada: con 0 V en la pantalla ya no queda carga.", retro: "Si dejas el conductor aislado, la carga absorbida por el aislamiento vuelve a subir la tensión." }
+      - { texto: "Mido con el óhmetro del multímetro para confirmar que está descargado.", retro: "El óhmetro no descarga el cable ni comprueba ausencia de tensión: para eso están el puente de descarga y el probador." }
+    explicacion: "Un cable largo se comporta como un capacitor. Después de la prueba se une a tierra con el puente de descarga el tiempo recomendado (M2-L05) y se verifica con el probador antes de tocar."
+    dificultad: 1

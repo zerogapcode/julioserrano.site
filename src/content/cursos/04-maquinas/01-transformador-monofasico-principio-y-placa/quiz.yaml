@@ -1,0 +1,85 @@
+# Autoevaluación de M4-L01 · El transformador: principio, relación y placa
+# 7 preguntas: p01–p05 sobre la lección; p06 y p07 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: numerica
+    enunciado: "Un transformador monofásico de poste es de 37,5 kVA, 13 800 V en alta y 120/240 V en baja. ¿Cuál es la corriente nominal del secundario?"
+    respuesta: { valor: 156.3, unidad: "A", tolerancia: { abs: 0.5 }, decimales: 1 }
+    verificar: { expr: "37500/240" }
+    erroresComunes:
+      - { valor: 312.5, tolerancia: { abs: 0.5 }, retro: "Dividiste entre 120 V. En un secundario de 120/240 V se usa la tensión de extremo a extremo, 240 V." }
+      - { valor: 2.72, tolerancia: { abs: 0.05 }, retro: "Esa es la corriente del primario (37 500 VA / 13 800 V). La pregunta pide la del lado de baja tensión." }
+      - { valor: 0.156, tolerancia: { abs: 0.005 }, retro: "Usaste 37,5 en lugar de 37 500 VA: pasa los kVA a VA antes de dividir." }
+    explicacion: "I2 = S / V2 = 37 500 VA / 240 V = 156,3 A. Cada línea, L1 y L2, puede llevar esa corriente de forma continua."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Un transformador de mando de 480/120 V tiene 1200 espiras en el devanado de 480 V. ¿Cuántas espiras tiene el devanado de 120 V?"
+    respuesta: { valor: 300, unidad: "espiras", tolerancia: { abs: 1 }, decimales: 0 }
+    verificar: { expr: "1200*120/480" }
+    erroresComunes:
+      - { valor: 4800, tolerancia: { abs: 1 }, retro: "Multiplicaste por la relación. El lado de menor tensión tiene menos espiras: divide 1200 entre a = 4." }
+      - { valor: 4, tolerancia: { abs: 0.1 }, retro: "4 es la relación a = 480/120, no el número de espiras. Ahora divide 1200 entre 4." }
+    explicacion: "a = V1/V2 = 480/120 = 4 = N1/N2, así que N2 = 1200 / 4 = 300 espiras. Cada espira lleva la misma tensión: 480 V / 1200 = 0,4 V y 120 V / 300 = 0,4 V."
+    dificultad: 1
+
+  - id: p03
+    tipo: opcion-unica
+    enunciado: "Un transformador que trabajaba a plena carga pasa a trabajar a media carga, con la misma tensión. ¿Qué pasa con sus pérdidas?"
+    opciones:
+      - { texto: "Las dos bajan a la mitad.", retro: "Ninguna es proporcional a la carga: las del cobre van con el cuadrado de la corriente y las del hierro casi no cambian con la carga." }
+      - { texto: "Las del hierro bajan a la cuarta parte y las del cobre siguen iguales.", retro: "Es al revés: el hierro pierde lo mismo mientras la tensión sea la misma; el cobre depende de la corriente al cuadrado." }
+      - { texto: "Las del cobre bajan a la cuarta parte y las del hierro siguen casi iguales.", correcta: true, retro: "Correcto: las del cobre son I²·R (la mitad de corriente da un cuarto de pérdidas) y las del hierro dependen de la tensión y la frecuencia, no de la carga." }
+      - { texto: "Las dos desaparecen, porque sin plena carga no hay pérdidas.", retro: "Las del hierro existen desde que energizas el transformador, aun sin carga; y con media carga el cobre sigue perdiendo, aunque menos." }
+    explicacion: "Pérdidas en el cobre: P_Cu = I²·R; con la mitad de corriente, (1/2)² = 1/4. Pérdidas en el hierro: histéresis y corrientes parásitas del núcleo, que dependen de la tensión y la frecuencia. Por eso un transformador energizado sin carga sigue consumiendo algo de energía."
+    dificultad: 2
+
+  - id: p04
+    tipo: opcion-unica
+    enunciado: "Haces la prueba de polaridad a un transformador de 240/120 V: puente entre H1 y el borne de baja de al lado, 120 V entre H1 y H2 y voltímetro entre H2 y el otro borne de baja. El voltímetro marca 180 V. ¿Qué polaridad tiene?"
+    opciones:
+      - { texto: "Sustractiva.", retro: "Con polaridad sustractiva las tensiones se restan: leerías 120 − 60 = 60 V, menos que la tensión aplicada." }
+      - { texto: "El transformador tiene una espira en cortocircuito.", retro: "Una espira en cortocircuito no hace que la lectura sea la suma de las dos tensiones; 180 V corresponde justo a 120 + 60 V, la suma de los dos devanados sanos." }
+      - { texto: "Aditiva.", correcta: true, retro: "Correcto: en baja aparecen 120/2 = 60 V y la lectura es la suma, 120 + 60 = 180 V, mayor que la tensión aplicada." }
+      - { texto: "No se puede saber sin conocer los kVA.", retro: "La prueba no depende de la potencia: solo compara la lectura con la tensión aplicada." }
+    explicacion: "Con el puente, el voltímetro mide la tensión de alta más o menos la de baja. Si marca más que la tensión aplicada (180 V > 120 V), la polaridad es aditiva; si marca menos (60 V), es sustractiva. La prueba se hace desconectado de la red, con tensión reducida en alta y con instructor."
+    dificultad: 2
+
+  - id: p05
+    tipo: relacionar
+    enunciado: "Relaciona cada dato de la placa de un transformador de poste con lo que te dice."
+    pares:
+      - { izquierda: "25 kVA", derecha: "Potencia aparente nominal: con la tensión, da la corriente de cada devanado" }
+      - { izquierda: "13 800 V / 120/240 V", derecha: "Tensiones nominales de alta y de baja: su cociente es la relación" }
+      - { izquierda: "Impedancia 2,5 %", derecha: "Permite estimar la corriente de cortocircuito en bornes" }
+      - { izquierda: "Derivaciones ±2 × 2,5 %", derecha: "Ajustan la tensión cuando la red llega alta o baja" }
+      - { izquierda: "Polaridad sustractiva", derecha: "X1 queda del mismo lado que H1" }
+    explicacion: "Los kVA y las tensiones dan las corrientes (I = S/V) y la relación (a = V1/V2). La %Z da el cortocircuito máximo, I2 / (%Z/100). Las derivaciones corrigen la tensión de la red y su conmutador se mueve sin tensión. La polaridad dice cómo están orientados los devanados."
+    dificultad: 1
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M1-L05
+    enunciado: "¿Por qué el núcleo de un transformador se hace con chapas delgadas de acero al silicio, aisladas entre sí, y no con un bloque macizo?"
+    opciones:
+      - { texto: "Para aislar el primario del secundario.", retro: "Los devanados se aíslan con su propio aislamiento; las chapas aisladas entre sí cortan las corrientes parásitas del núcleo." }
+      - { texto: "Para reducir las corrientes parásitas que el flujo alterno induce en el núcleo.", correcta: true, retro: "Correcto: cada chapa aislada encierra un lazo pequeño de corriente parásita; las pérdidas y el calentamiento del núcleo bajan mucho." }
+      - { texto: "Para que funcione también con corriente continua.", retro: "Con CC no hay flujo variable ni tensión inducida: ningún núcleo hace funcionar un transformador con CC." }
+      - { texto: "Para que el transformador pese menos.", retro: "Un núcleo de chapas pesa prácticamente lo mismo que uno macizo del mismo tamaño; el motivo es eléctrico, no de peso." }
+    explicacion: "El flujo alterno induce tensión en el propio núcleo, que es conductor, y aparecen corrientes parásitas que lo calientan. Con chapas delgadas aisladas, esos lazos quedan cortados. Esas pérdidas, junto con las de histéresis, forman las pérdidas en el hierro."
+    dificultad: 1
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M1-L08
+    enunciado: "Un taller tiene una carga de 18 kW con FP 0,8. ¿Cuántos kVA debe entregar el transformador?"
+    respuesta: { valor: 22.5, unidad: "kVA", tolerancia: { abs: 0.1 }, decimales: 1 }
+    verificar: { expr: "18/0.8" }
+    erroresComunes:
+      - { valor: 14.4, tolerancia: { abs: 0.1 }, retro: "Multiplicaste por el FP. La potencia aparente es mayor que la activa: S = P / FP." }
+      - { valor: 18, tolerancia: { abs: 0.1 }, retro: "18 kW es la potencia activa. El transformador se dimensiona por potencia aparente: divide entre el FP." }
+    explicacion: "S = P / FP = 18 kW / 0,8 = 22,5 kVA. Un transformador de 25 kVA la cubre, con poco margen. Compara siempre kVA con kVA."
+    dificultad: 1

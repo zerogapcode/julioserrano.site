@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 480 300" font-family="JetBrains Mono, monospace" font-size="12">
+  <title>Dispositivos de bloqueo: candado personal, pinza de bloqueo múltiple y tarjeta de peligro</title>
+  <path d="M 42 70 v-14 a16 16 0 0 1 32 0 v14" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <rect x="30" y="70" width="56" height="44" rx="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <circle cx="58" cy="88" r="5" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <line x1="58" y1="93" x2="58" y2="104" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="58" y="150" text-anchor="middle" font-size="13" fill="var(--fg)">Candado</text>
+  <text x="58" y="168" text-anchor="middle" fill="var(--fg-2)">personal</text>
+  <text x="58" y="190" text-anchor="middle" fill="var(--muted)">1 persona,</text>
+  <text x="58" y="206" text-anchor="middle" fill="var(--muted)">1 llave</text>
+  <rect x="152" y="66" width="52" height="60" rx="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <path d="M 204 80 h30 v32 h-30" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <circle cx="178" cy="80" r="5" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <circle cx="178" cy="96" r="5" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <circle cx="178" cy="112" r="5" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="178" y="150" text-anchor="middle" font-size="13" fill="var(--fg)">Pinza</text>
+  <text x="178" y="168" text-anchor="middle" fill="var(--fg-2)">múltiple</text>
+  <text x="178" y="190" text-anchor="middle" fill="var(--muted)">un candado</text>
+  <text x="178" y="206" text-anchor="middle" fill="var(--muted)">por persona</text>
+  <rect x="318" y="42" width="110" height="136" rx="4" fill="none" stroke="var(--fault)" stroke-width="2"/>
+  <rect x="318" y="42" width="110" height="30" rx="4" fill="none" stroke="var(--fault)" stroke-width="2"/>
+  <text x="373" y="62" text-anchor="middle" font-size="13" fill="var(--fault)">PELIGRO</text>
+  <text x="373" y="92" text-anchor="middle" fill="var(--fg)">NO OPERAR</text>
+  <text x="326" y="118" fill="var(--fg-2)">Nombre:</text>
+  <line x1="396" y1="118" x2="422" y2="118" stroke="var(--line-2)" stroke-width="2"/>
+  <text x="326" y="138" fill="var(--fg-2)">Fecha:</text>
+  <line x1="396" y1="138" x2="422" y2="138" stroke="var(--line-2)" stroke-width="2"/>
+  <text x="326" y="158" fill="var(--fg-2)">Motivo:</text>
+  <line x1="396" y1="158" x2="422" y2="158" stroke="var(--line-2)" stroke-width="2"/>
+  <text x="373" y="204" text-anchor="middle" font-size="13" fill="var(--fg)">Tarjeta de</text>
+  <text x="373" y="222" text-anchor="middle" fill="var(--fg-2)">peligro</text>
+  <text x="373" y="244" text-anchor="middle" fill="var(--muted)">avisa, no</text>
+  <text x="373" y="260" text-anchor="middle" fill="var(--muted)">retiene</text>
+  <text x="240" y="288" text-anchor="middle" fill="var(--fg)">El candado retiene; la tarjeta informa.</text>
+</svg>

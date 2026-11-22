@@ -1,0 +1,16 @@
+# Mando desde dos puntos: los paros van en serie y las marchas en paralelo con la retención
+titulo: Mando desde dos puntos
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro 1"
+S3 = pulsador "Paro 2"
+S2 = pulsador "Marcha 1"
+S4 = pulsador "Marcha 2"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] S1[11-12] S3[11-12] ( S2[13-14] | S4[13-14] | K1[13-14] ) K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+potencia: directo Q1 K1 F2 M1

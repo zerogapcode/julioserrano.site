@@ -1,0 +1,194 @@
+---
+codigo: M4-L07
+titulo: "Motores monofásicos: fase partida, capacitor y usos"
+descripcion: "Cómo arrancan los motores de fase partida, de capacitor de arranque y PSC, cómo invertir su giro y cómo probar un capacitor después de descargarlo."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Identificar un motor de fase partida, uno de capacitor de arranque y uno PSC por sus componentes y su comportamiento."
+  - "Conectar el devanado principal, el auxiliar y el capacitor según la placa de bornes T1, T4, T5 y T8."
+  - "Invertir el giro de un motor monofásico intercambiando las puntas del devanado auxiliar."
+  - "Verificar un capacitor de motor: descargarlo, medir su capacitancia y compararla con su tolerancia."
+  - "Identificar los bornes común, marcha y arranque de un compresor hermético midiendo resistencias."
+terminosClave:
+  - { slug: motor-monofasico, definicion: "Motor de inducción que funciona con una sola fase de CA; necesita un recurso de arranque porque su campo, por sí solo, no gira." }
+  - { slug: devanado-auxiliar, definicion: "Devanado de arranque, desplazado 90° eléctricos del principal, cuya corriente desfasada crea el campo giratorio que arranca el motor." }
+  - { slug: interruptor-centrifugo, definicion: "Contacto en el eje que desconecta el devanado auxiliar cuando el motor se acerca a su velocidad de trabajo." }
+  - { slug: capacitor-de-arranque, definicion: "Capacitor electrolítico de servicio intermitente, en serie con el auxiliar solo durante el arranque, que da un par de arranque alto." }
+  - { slug: motor-de-capacitor-permanente, definicion: "Motor PSC: el auxiliar y su capacitor de marcha quedan conectados siempre; arranca con poco par y trabaja silencioso y eficiente." }
+  - { slug: protector-termico, definicion: "Disco bimetálico dentro del motor o junto a él que abre el circuito cuando el devanado o la corriente se calientan demasiado." }
+prerrequisitos: [M1-L07, M4-L03]
+repasoDe: [M1-L07, M4-L03, M2-L02]
+herramientas:
+  - { tipo: calculadora, id: corriente-de-motor-y-protecciones }
+practicas: []
+fichas: []
+normas: ["CEN, Sección 430.32", "CEN, Tabla 430.248", "NEMA MG 1", "IEC 60034-8", "IEC 60252-1", "IEC 60252-2"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+Un sábado en un edificio de Maracay, la bomba del hidroneumático zumba, no arranca y a los pocos segundos se apaga sola. Vuelve a intentarlo cada tanto. Alguien ya la empujó con un destornillador «para ayudarla». La falla más probable está en una pieza de pocos dólares: el capacitor o el interruptor centrífugo. En esta lección aprendes a reconocer el tipo de motor, a diagnosticarlo sin tensión y a probar el capacitor sin llevarte un corrientazo.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿Cómo se desfasa la corriente de un capacitor respecto a su tensión? ¿Y la de una bobina?">En un capacitor ideal la corriente adelanta 90° a la tensión; en una bobina ideal atrasa 90°. Esa diferencia es la que aprovecha el motor monofásico para arrancar.</Comprueba>
+
+<Comprueba pregunta="Un motor de inducción trifásico de 4 polos trabaja a 60 Hz. ¿Cuál es su velocidad sincrónica?">$n_s = 120 \cdot f / P = 120 \cdot 60 / 4 = 1800$ rpm. El rotor gira un poco más lento: esa diferencia es el deslizamiento (M4-L03).</Comprueba>
+
+## Por qué un solo devanado no arranca
+
+En el motor trifásico, tres devanados desfasados crean un campo que gira solo (M4-L03). Con una sola fase y un solo devanado, el campo no gira: crece, se anula y se invierte en el mismo eje, 60 veces por segundo. Es un campo pulsante. Con el rotor quieto empuja igual hacia los dos lados y el par neto es cero: el motor zumba, se calienta y no arranca.
+
+Si el eje se empuja a mano, el motor sigue girando hacia donde se empujó (esto explica el principio; nunca es un procedimiento: con tensión no se toca el eje). Una vez en marcha, el propio rotor completa el campo giratorio. El problema es solo el arranque, y todos los tipos de motor monofásico se distinguen por cómo lo resuelven.
+
+La solución es un segundo devanado, el devanado auxiliar (de arranque), colocado a 90° eléctricos del devanado principal (de marcha). Si sus corrientes están desfasadas en el tiempo, los dos campos se combinan en uno que gira. Cuanto más se acerca el desfase a 90°, más redondo es el campo y mayor el par de arranque.
+
+<Fasores vectores={[{mod:1, ang:0, rot:'V'}, {mod:0.95, ang:-50, rot:'I principal', color:'accent'}, {mod:0.65, ang:-20, rot:'I auxiliar', color:'ok'}]} mostrarAngulo={[[1,2]]} simboloAngulo="α ≈ 30°" titulo="Corrientes de un motor de fase partida al arrancar" descripcion="La corriente del devanado principal atrasa unos 50° respecto a la tensión; la del auxiliar, más resistivo, atrasa solo unos 20°. Las dos quedan separadas unos 30°." pie="Fase partida: el auxiliar, más resistivo, atrasa menos que el principal; el desfase entre las dos corrientes ronda los 30° (valores ilustrativos)." />
+
+<Comprueba pregunta="Un motor monofásico zumba y no arranca, pero si giras el eje con la mano arranca hacia ese lado. ¿Qué parte del motor sospechas?">El circuito de arranque: el devanado auxiliar, su interruptor centrífugo o su capacitor. El principal funciona, porque una vez en giro el motor sigue andando. Y no se empuja un eje con el motor energizado: se diagnostica sin tensión.</Comprueba>
+
+## Fase partida e interruptor centrífugo
+
+El motor de fase partida consigue el desfase con la propia construcción del auxiliar: alambre más delgado y menos espiras. Así tiene más resistencia y menos reactancia que el principal, y su corriente atrasa menos. El desfase ronda los 25° a 30°: basta para arrancar cargas livianas, con un par moderado y una corriente de arranque alta.
+
+El auxiliar no aguanta trabajar de forma continua: con su alambre fino se quemaría en segundos. Por eso va en serie con un interruptor centrífugo. Unas pesas en el eje vencen un resorte cuando el motor se acerca a su velocidad de trabajo y abren el contacto. Desde ahí el motor sigue solo con el devanado principal.
+
+<Revision id="m4-l07-r01" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Velocidad de apertura del interruptor centrífugo y rango de potencias típicos; varían con el diseño de cada fabricante.">
+El interruptor suele abrir hacia el 70 a 80 % de la velocidad sincrónica: en un motor de 4 polos a 60 Hz, entre unas 1260 y 1440 rpm. Los motores de fase partida se usan hasta alrededor de 1/2 HP (0,37 kW): ventiladores, esmeriles de banco, lavadoras y quemadores.
+</Revision>
+
+<Figura src="./img/m4-l07-f01.svg" alt="Esquema del motor de fase partida: entre L1 y N, el devanado principal T1-T4 queda conectado siempre; en paralelo, el devanado auxiliar T5-T8 va en serie con el interruptor centrífugo, que abre cuando el motor se acerca a su velocidad." pie="Motor de fase partida: el interruptor centrífugo saca el devanado auxiliar del circuito cuando el motor ya giró." />
+
+Dos fallas típicas salen de este esquema. Si el contacto centrífugo queda abierto, el motor zumba y no arranca, y su protector térmico lo apaga. Si queda pegado cerrado, el motor arranca, pero el auxiliar sigue conectado, se recalienta y termina quemado: huele a barniz y el bobinado de arranque se ve oscuro.
+
+<Comprueba pregunta="Un esmeril de fase partida arranca bien, pero a los pocos minutos se calienta mucho y huele a quemado aunque trabaja sin carga. ¿Qué falla es la más probable?">El interruptor centrífugo pegado cerrado: el devanado auxiliar sigue conectado en marcha y se recalienta. Se confirma sin tensión, revisando el mecanismo y la continuidad del contacto con el eje quieto y luego accionado a mano.</Comprueba>
+
+## Capacitor de arranque y capacitor de marcha
+
+Un capacitor en serie con el auxiliar hace que su corriente adelante, y el desfase con el principal se acerca a 90°. Hay tres arreglos, y cada uno sirve para un tipo de carga.
+
+**Motor de arranque por capacitor.** Un capacitor de arranque, electrolítico, va en serie con el auxiliar y con el interruptor centrífugo. Da un par de arranque alto, el que piden los compresores de pistón, las bombas que arrancan con la tubería llena y las máquinas de taller. Es de servicio intermitente: solo trabaja unos segundos en cada arranque.
+
+**Motor de capacitor permanente (PSC).** Un capacitor de marcha, de película en aceite, queda en serie con el auxiliar todo el tiempo y no hay interruptor centrífugo. El par de arranque es bajo, pero el motor es silencioso, eficiente y sin piezas que se desgasten. Mueve ventiladores, sopladores y el ventilador de la unidad exterior de los aires acondicionados.
+
+**Motor de capacitor de dos valores.** Combina los dos: arranca con los dos capacitores en paralelo y, al abrir el interruptor, sigue con el de marcha. Es común en bombas de pozo y de hidroneumático de 1 a 3 HP y en compresores. En los compresores herméticos, el interruptor centrífugo se reemplaza por un relé de arranque externo.
+
+<Figura src="./img/m4-l07-f02.svg" alt="Dos esquemas comparados. Arriba, motor de arranque por capacitor: el devanado auxiliar T5-T8 va en serie con el capacitor de arranque y el interruptor centrífugo, en paralelo con el principal T1-T4. Abajo, motor PSC: el auxiliar va en serie solo con el capacitor de marcha, sin interruptor, conectado siempre." pie="Arriba, arranque por capacitor (el capacitor sale con el centrífugo); abajo, PSC (el capacitor de marcha queda conectado siempre)." />
+
+<Revision id="m4-l07-r02" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Valores típicos de capacitancia, tensión, tolerancia y servicio de capacitores de motor; dependen del fabricante y del motor (IEC 60252-1 y 60252-2).">
+Los capacitores no son intercambiables. El de arranque suele marcar un rango de decenas a cientos de microfaradios (por ejemplo, 108-130 µF) y una tensión de 125, 165 o 250 V. El de marcha marca unos pocos a unas decenas de microfaradios, con tolerancia de ±5 o ±6 %, y 370 o 440 V. Uno de arranque puesto en marcha permanente se recalienta y revienta.
+</Revision>
+
+<Comprueba pregunta="El ventilador de la unidad exterior de un aire acondicionado arranca lento, pero no tiene interruptor centrífugo. ¿Qué tipo de motor es y qué pieza revisas primero?">Es un motor PSC: no tiene centrífugo porque el auxiliar trabaja siempre con su capacitor de marcha. Si arranca lento o no arranca, lo primero es el capacitor de marcha: descargarlo y medir su capacitancia.</Comprueba>
+
+## Invertir el giro y leer la placa de bornes
+
+El sentido de giro lo decide qué devanado adelanta al otro. Para invertirlo se intercambian las dos puntas de **uno solo** de los devanados, casi siempre el auxiliar. Intercambiar los dos cables de la alimentación no sirve: se invierten a la vez el principal y el auxiliar, y el motor sigue girando igual.
+
+<Revision id="m4-l07-r03" tipo="normativa" severidad="media" ref="NEMA MG 1, Parte 2; IEC 60034-8" confianza="media" estado="pendiente" motivo="Marcación de terminales de motores monofásicos y conexión de cada sentido de giro según NEMA MG 1; confirmar con la edición vigente y con el diagrama de placa de cada motor.">
+En la marcación NEMA, el principal llega a los bornes T1 y T4, y el auxiliar, con su interruptor y su capacitor, a T5 y T8. Para un sentido se unen T1 con T8 a L1 y T4 con T5 a la otra línea; para el contrario, T1 con T5 y T4 con T8. La IEC 60034-8 marca el principal U1-U2 y el auxiliar Z1-Z2. El sentido real de cada conexión lo da el diagrama de la placa.
+</Revision>
+
+<Figura src="./img/m4-l07-f03.svg" alt="Placa de bornes de un motor monofásico en dos conexiones. En la primera, L1 se une a T1 y T8, y L2 o N a T4 y T5. En la segunda, L1 se une a T1 y T5, y L2 o N a T4 y T8. El devanado principal T1-T4 no cambia; solo se invierten las puntas del auxiliar T5-T8, y con ello el sentido de giro." pie="Para invertir el giro se intercambian T5 y T8 (devanado auxiliar); el principal T1-T4 queda igual." />
+
+En los motores de 115/230 V, el principal viene en dos mitades (T1-T2 y T3-T4) que se unen en paralelo para 115 V y en serie para 230 V. En muchos de ellos el auxiliar es de 115 V y, a 230 V, se conecta sobre una sola mitad. Sigue al pie de la letra el diagrama de la placa o de la tapa de bornes.
+
+Un detalle práctico: un motor con interruptor centrífugo solo se invierte parado. En marcha, el auxiliar ya está desconectado; si cambias T5 y T8, el motor sigue girando hacia el mismo lado hasta que se detenga y vuelva a arrancar.
+
+<Comprueba pregunta="Instalas una bomba monofásica de 120 V y gira al revés. ¿Basta con intercambiar la fase y el neutro en el tomacorriente?">No. Así se invierten a la vez el principal y el auxiliar, y el giro no cambia; además el neutro quedaría donde no corresponde. Con el motor desconectado, intercambias T5 y T8 según el diagrama de la placa.</Comprueba>
+
+## Protector térmico y prueba del capacitor
+
+Muchos motores monofásicos traen un protector térmico: un disco bimetálico que abre el circuito cuando el devanado o la corriente lo calientan demasiado. Los compresores herméticos lo llevan por fuera, sobre la carcasa, en serie con el borne común.
+
+<Revision id="m4-l07-r04" tipo="normativa" severidad="media" ref="CEN, Sección 430.32(A)(2) y (B)(2)" confianza="media" estado="pendiente" motivo="Reconocimiento del protector térmico integral como protección contra sobrecarga, tomado de NEC 2005/2008; confirmar texto y condiciones en el CEN 2009.">
+El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) acepta un protector térmico integral, aprobado para el motor, como su protección contra sobrecarga, con las condiciones de la Sección 430.32 <Norma ref="CEN, Sección 430.32" />. Si la placa dice «Thermally protected», el motor lo tiene.
+</Revision>
+
+El de rearme automático vuelve a cerrar cuando se enfría, y el motor arranca solo, sin aviso. El de rearme manual tiene un botón, casi siempre rojo, que hay que pulsar. Un motor que «se apaga y prende solo» cada tantos minutos tiene un protector que dispara por algo: un arranque que no se completa, una bomba trancada o tensión baja.
+
+El capacitor es la pieza que más falla y la más peligrosa de revisar, porque **guarda carga después de desconectar el motor**. Antes de tocar sus bornes se descarga con una resistencia y se verifica que la tensión entre ellos sea cero.
+
+<Figura src="./img/m4-l07-f04.svg" alt="Prueba del capacitor en dos pasos. Paso 1: con el motor desconectado, una resistencia de descarga de 20 kΩ y 5 W con pinzas aisladas se conecta entre los dos bornes del capacitor, y un voltímetro confirma 0 V. Paso 2: con los cables del capacitor retirados, el multímetro en la función de capacitancia mide los microfaradios y se comparan con la etiqueta." pie="Primero descarga y verifica 0 V; luego mide la capacitancia con los cables retirados." />
+
+Después de descargarlo, retira sus cables, anótalos y mide con la función de capacitancia del multímetro (M2-L02). Compara con la etiqueta: fuera de tolerancia, abombado, con fuga de aceite o con la tapa reventada, se cambia por uno de igual capacitancia y tensión igual o mayor.
+
+<Comprueba pregunta="¿Por qué un capacitor de marcha de 370 V se usa en un motor que trabaja a 240 V?">Porque el capacitor ve la cresta de la tensión (unos 339 V con 240 V eficaces) y, en marcha, la tensión entre sus bornes suele ser mayor que la de la red, por la resonancia con el devanado auxiliar. Por eso nunca se reemplaza por uno de menor tensión.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Prueba del capacitor de marcha de una bomba PSC de 240 V" verificar={[{expr:'240*sqrt(2)', esperado:339.4}, {expr:'0.5*35e-6*(240*sqrt(2))^2', esperado:2.016}, {expr:'20000*35e-6', esperado:0.7}, {expr:'5*20000*35e-6', esperado:3.5}, {expr:'35*0.94', esperado:32.9}, {expr:'35*1.06', esperado:37.1}, {expr:'(31.2-35)/35*100', esperado:-10.86}]}>
+  <Datos>Bomba de recirculación con motor PSC a 240 V · capacitor de marcha: 35 µF ±6 %, 370 V · síntoma: arranca con dificultad y se calienta · medición: 31,2 µF.</Datos>
+  <Paso n="1" titulo="Estima la carga que puede guardar">$V_{\text{cresta}} = \sqrt{2} \cdot 240\ \text{V} = 339{,}4\ \text{V}$; $E = \tfrac{1}{2} C V^2 = \tfrac{1}{2} \cdot 35 \cdot 10^{-6}\ \text{F} \cdot (339{,}4\ \text{V})^2 = 2{,}02\ \text{J}$ <Porque>El motor puede desconectarse justo en la cresta de la onda, y el capacitor se queda con esa tensión. Esa energía en una descarga entre los dedos causa un choque y quemaduras.</Porque></Paso>
+  <Paso n="2" titulo="Descárgalo con resistencia y comprueba">$\tau = R \cdot C = 20\,000\ \Omega \cdot 35 \cdot 10^{-6}\ \text{F} = 0{,}7\ \text{s}$; espera al menos $5\tau = 3{,}5\ \text{s}$ y mide 0 V entre bornes. <Porque>Tras cinco constantes de tiempo queda menos del 1 % de la tensión. Un destornillador en cortocircuito descarga de golpe, chispea, pica los bornes y puede dañar el capacitor.</Porque></Paso>
+  <Paso n="3" titulo="Calcula el rango aceptable">$35 \cdot 0{,}94 = 32{,}9\ \mu\text{F}$ y $35 \cdot 1{,}06 = 37{,}1\ \mu\text{F}$ <Porque>La etiqueta dice ±6 %: cualquier lectura entre 32,9 y 37,1 µF es buena.</Porque></Paso>
+  <Paso n="4" titulo="Compara la medición">$\dfrac{31{,}2 - 35}{35} \cdot 100 = -10{,}9\ \%$ <Porque>La lectura queda por debajo del mínimo. Con menos capacitancia, el auxiliar recibe menos corriente y el desfase se aleja de lo diseñado: el motor arranca con poco par, toma más corriente y se calienta.</Porque></Paso>
+  <Resultado>El capacitor perdió 10,9 % de su capacitancia: se cambia por uno de 35 µF, de 370 V o 440 V.</Resultado>
+  <Comprobacion>31,2 µF es menor que el mínimo de 32,9 µF ✓. Un capacitor de 440 V sirve en lugar de uno de 370 V; uno de 250 V, no.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Bornes común, marcha y arranque de un compresor hermético">
+  <Paso n="1" visible>Un compresor de un aire de ventana tiene tres bornes sin marca, numerados 1, 2 y 3. Con el equipo desconectado, bloqueado y el capacitor descargado, retiras los cables y mides: 1-2 = 2,9 Ω; 2-3 = 4,6 Ω; 1-3 = 1,7 Ω.</Paso>
+  <Paso n="2" oculto pregunta="¿Cuál es el borne común y por qué?">El borne 1. La mayor resistencia (4,6 Ω, entre 2 y 3) es la de los dos devanados en serie, de marcha a arranque: el borne que no aparece en esa medición es el común.</Paso>
+  <Paso n="3" oculto pregunta="¿Cuál es el borne de marcha y cuál el de arranque?">Desde el común, la menor resistencia corresponde al devanado de marcha, de alambre más grueso: 1-3 = 1,7 Ω, así que 3 es marcha. El 2 es arranque (1-2 = 2,9 Ω).</Paso>
+  <Paso n="4" oculto respuesta="4.6" unidad="Ω" tolerancia="0.05">Comprueba: suma la resistencia común-marcha y la común-arranque. Debe dar la marcha-arranque.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m4-l07-r05" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Prácticas y usos locales generales; regionalismos «condensador», «corrientazo» y «bajón».">
+En viviendas y edificios, los motores monofásicos están en todas partes: bombas de hidroneumático y de pozo de 1/2 a 2 HP, compresores de neveras y aires de ventana o tipo split, ventiladores y lavadoras. Trabajan a 120 V o a 240 V del servicio monofásico trifilar. En el taller al capacitor se le llama a menudo «condensador», y a la descarga, «corrientazo».
+</Revision>
+
+Los bajones de tensión castigan a estos motores: con poca tensión, el par baja, el arranque se alarga y el auxiliar y el capacitor de arranque se recalientan. Un protector de tensión (protector de voltaje) con retardo de reconexión (M3-L08) evita que el compresor intente arrancar con tensión baja o justo después de un corte.
+
+Al reemplazar un capacitor, el repuesto debe tener la capacitancia de la etiqueta y una tensión igual o mayor. Un capacitor «parecido» acorta la vida del motor.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="El capacitor guarda carga y el protector rearma solo">
+- <Revision id="m4-l07-r06" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Procedimiento de descarga de capacitores de motor (resistencia, tiempo de espera y verificación de 0 V); confirmar valores y redacción con el procedimiento del módulo 6 y las instrucciones del fabricante.">Antes de tocar un capacitor: desconecta y bloquea el circuito, verifica ausencia de tensión, descarga el capacitor con una resistencia de unos 20 kΩ y 5 W con pinzas aisladas, espera al menos cinco veces R × C (más tiempo con capacitores grandes de arranque) y mide 0 V entre sus bornes con un voltímetro probado. Nunca lo descargues con un destornillador ni con los dedos.</Revision>
+- <Revision id="m4-l07-r07" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Riesgo de rearranque por protector térmico de rearme automático; principio general de bloqueo y etiquetado.">Un motor parado por su protector térmico de rearme automático puede arrancar solo en cuanto se enfría. Abre y bloquea el interruptor antes de meter las manos en la bomba, el ventilador o la correa.</Revision>
+- Nunca empujes el eje ni el aspa de un motor energizado para «ayudarlo» a arrancar. Medir en un tablero o equipo con tensión es trabajo de personal calificado, con EPP y procedimiento; para practicar, trabaja sin tensión y con instructor.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Intercambiar fase y neutro para invertir el giro** → no cambia nada: se invierte un solo devanado, casi siempre el auxiliar (T5 con T8), con el motor desconectado.
+- **Reemplazar el capacitor por uno «parecido»** → la capacitancia debe ser la de la etiqueta y la tensión, igual o mayor. Un capacitor de arranque nunca sustituye a uno de marcha.
+- **Medir el capacitor sin descargarlo** → además del choque, la carga puede dañar el multímetro. Primero descarga con resistencia y verifica 0 V.
+- **Rearmar el protector térmico una y otra vez** → el disparo es un síntoma: revisa capacitor, interruptor centrífugo, tensión y si la carga está trancada.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="corriente-de-motor-y-protecciones">Elige «monofásico», 1 HP y 230 V para la bomba de un hidroneumático. Resultado esperado: corriente de tabla de <ValorTabla tabla="cen-430-248" fila="1" columna="v230" /> A (Tabla 430.248) y conductores dimensionados para el 125 % de esa corriente.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- Un solo devanado monofásico crea un campo pulsante sin par de arranque; el devanado auxiliar, desfasado, forma el campo giratorio.
+- Fase partida: auxiliar resistivo e interruptor centrífugo; par moderado, para cargas livianas.
+- Arranque por capacitor: par alto con un electrolítico intermitente; PSC: capacitor de marcha siempre conectado, par bajo y marcha eficiente.
+- El giro se invierte intercambiando las puntas de un solo devanado (T5 y T8), con el motor parado y desconectado.
+- El capacitor se descarga con resistencia y se verifica 0 V antes de medirlo; se cambia por uno de igual µF y tensión igual o mayor.
+</Resumen>
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Sección 430.32, protección contra sobrecarga y protector térmico integral; Tabla 430.248, corriente a plena carga de motores monofásicos.
+- NEMA MG 1: motores y generadores, marcación de terminales. Referencia internacional usada en la industria venezolana.
+- IEC 60034-8: marcación de terminales y sentido de giro de máquinas rotativas.
+- IEC 60252-1 e IEC 60252-2: capacitores de marcha y de arranque para motores de CA.

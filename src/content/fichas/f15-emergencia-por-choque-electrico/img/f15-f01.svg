@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 104" role="img" font-family="Barlow, sans-serif">
+<title>Secuencia de rescate en cinco pasos: asegurar la escena, cortar la energía, llamar al 911, evaluar a la víctima y dar RCP con DEA si hace falta</title>
+<g fill="none" stroke="var(--line-2)" stroke-width="1.5">
+<rect x="2" y="2" width="84" height="100" rx="4"/>
+<rect x="96" y="2" width="84" height="100" rx="4"/>
+<rect x="190" y="2" width="84" height="100" rx="4"/>
+<rect x="284" y="2" width="84" height="100" rx="4"/>
+<rect x="378" y="2" width="80" height="100" rx="4"/>
+</g>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<!-- 1 advertencia -->
+<path d="M44 24 L64 58 H24 Z"/>
+<path d="M44 34 V46 M44 51 V52"/>
+<!-- 2 seccionador abierto -->
+<path d="M108 50 H126 M126 50 L148 28 M152 50 H168"/>
+<!-- 3 teléfono 911 -->
+<rect x="208" y="26" width="48" height="30" rx="5"/>
+<!-- 4 persona -->
+<circle cx="326" cy="28" r="7"/>
+<path d="M326 35 V54 M312 42 H340 M326 54 L316 68 M326 54 L336 68"/>
+<!-- 5 corazón -->
+<path d="M418 62 C398 48 402 30 418 40 C434 30 438 48 418 62 Z"/>
+</g>
+<g fill="var(--fg)"><circle cx="126" cy="50" r="2.6"/><circle cx="152" cy="50" r="2.6"/></g>
+<g font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="var(--fg)" text-anchor="middle">
+<text x="232" y="48">911</text>
+</g>
+<g font-size="12" font-weight="700" fill="var(--fg)" text-anchor="middle">
+<circle cx="14" cy="14" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+<circle cx="108" cy="14" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+<circle cx="202" cy="14" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+<circle cx="296" cy="14" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+<circle cx="390" cy="14" r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="14" y="18">1</text><text x="108" y="18">2</text><text x="202" y="18">3</text><text x="296" y="18">4</text><text x="390" y="18">5</text>
+</g>
+<g font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">
+<text x="44" y="82">Asegura</text><text x="44" y="95">la escena</text>
+<text x="138" y="82">Corta la</text><text x="138" y="95">energía</text>
+<text x="232" y="82">Llama</text><text x="232" y="95">al 911</text>
+<text x="326" y="82">Evalúa a</text><text x="326" y="95">la víctima</text>
+<text x="418" y="82">RCP y DEA</text><text x="418" y="95">si no respira</text>
+</g>
+</svg>

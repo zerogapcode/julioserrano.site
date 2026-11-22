@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 145" role="img" font-family="Barlow, sans-serif">
+<title>Identificación de conductores: neutro, tierra y fases</title>
+<desc>Arriba, lo que fija el CEN: neutro blanco o gris; puesta a tierra de equipos desnuda, verde o verde con franjas amarillas. Abajo, la práctica común para las fases, que no es norma: en 208Y/120 V negro, rojo y azul; en 480Y/277 V marrón, naranja y amarillo. Cada color lleva un patrón y su nombre para que se distinga en una fotocopia.</desc>
+<text x="6" y="13" font-size="13" font-weight="700" fill="var(--fg)">CEN (exigido): neutro 200.6 · puesta a tierra 250.119</text>
+
+<rect x="6" y="19" width="82" height="24" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<path d="M98 21L180 21M98 25L180 25M98 29L180 29M98 33L180 33M98 37L180 37M98 41L180 41" fill="none" stroke="var(--line-2)" stroke-width="1"/>
+<rect x="98" y="19" width="82" height="24" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<path d="M190 43L190 43M190 37L196 43M190 31L202 43M190 25L208 43M190 19L214 43M196 19L220 43M202 19L226 43M208 19L232 43M214 19L238 43M220 19L244 43M226 19L250 43M232 19L256 43M238 19L262 43M244 19L268 43M250 19L272 41M256 19L272 35M262 19L272 29M268 19L272 23" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<rect x="190" y="19" width="82" height="24" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<path d="M282 43L282 43M282 27L298 43M290 19L314 43M306 19L330 43M322 19L346 43M338 19L362 43M354 19L364 29" fill="none" stroke="var(--fg-2)" stroke-width="7"/>
+<rect x="282" y="19" width="82" height="24" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<path d="M374 32 L382 24 L390 40 L398 24 L406 40 L414 24 L422 40 L430 24 L438 32" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<g font-size="12" text-anchor="middle" fill="var(--fg)">
+<text x="47" y="57">neutro blanco</text><text x="139" y="57">neutro gris</text>
+<text x="231" y="57">verde</text><text x="323" y="57">verde-amarillo</text><text x="406" y="57" >desnudo</text>
+</g>
+<text x="6" y="82" font-size="13" font-weight="700" fill="var(--fg)">Fases: práctica común, NO es norma</text>
+<text x="6" y="97" font-size="12" fill="var(--muted)">208Y/120 V</text>
+<text x="256" y="97" font-size="12" fill="var(--muted)">480Y/277 V</text>
+<path d="M6 103L6 103M6 107L10 103M6 111L14 103M6 115L18 103M6 119L22 103M6 123L26 103M6 127L30 103M10 127L34 103M14 127L38 103M18 127L42 103M22 127L46 103M26 127L50 103M30 127L54 103M34 127L58 103M38 127L62 103M42 127L66 103M46 127L66 107M50 127L66 111M54 127L66 115M58 127L66 119M62 127L66 123M66 127L66 127" fill="none" stroke="var(--fg-2)" stroke-width="1"/><path d="M6 127L6 127M6 123L10 127M6 119L14 127M6 115L18 127M6 111L22 127M6 107L26 127M6 103L30 127M10 103L34 127M14 103L38 127M18 103L42 127M22 103L46 127M26 103L50 127M30 103L54 127M34 103L58 127M38 103L62 127M42 103L66 127M46 103L66 123M50 103L66 119M54 103L66 115M58 103L66 111M62 103L66 107M66 103L66 103" fill="none" stroke="var(--fg-2)" stroke-width="1"/>
+<rect x="6" y="103" width="60" height="24" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<path d="M76 103L76 103M76 109L82 103M76 115L88 103M76 121L94 103M76 127L100 103M82 127L106 103M88 127L112 103M94 127L118 103M100 127L124 103M106 127L130 103M112 127L136 103M118 127L136 109M124 127L136 115M130 127L136 121M136 127L136 127" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<rect x="76" y="103" width="60" height="24" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<circle cx="149" cy="106" r="1.4" fill="var(--fg-2)"/><circle cx="155" cy="106" r="1.4" fill="var(--fg-2)"/><circle cx="161" cy="106" r="1.4" fill="var(--fg-2)"/><circle cx="167" cy="106" r="1.4" fill="var(--fg-2)"/><circle cx="173" cy="106" r="1.4" fill="var(--fg-2)"/><circle cx="179" cy="106" r="1.4" fill="var(--fg-2)"/><circle cx="185" cy="106" r="1.4" fill="var(--fg-2)"/><circle cx="191" cy="106" r="1.4" fill="var(--fg-2)"/><circle cx="197" cy="106" r="1.4" fill="var(--fg-2)"/><circle cx="203" cy="106" r="1.4" fill="var(--fg-2)"/><circle cx="152" cy="112" r="1.4" fill="var(--fg-2)"/><circle cx="158" cy="112" r="1.4" fill="var(--fg-2)"/><circle cx="164" cy="112" r="1.4" fill="var(--fg-2)"/><circle cx="170" cy="112" r="1.4" fill="var(--fg-2)"/><circle cx="176" cy="112" r="1.4" fill="var(--fg-2)"/><circle cx="182" cy="112" r="1.4" fill="var(--fg-2)"/><circle cx="188" cy="112" r="1.4" fill="var(--fg-2)"/><circle cx="194" cy="112" r="1.4" fill="var(--fg-2)"/><circle cx="200" cy="112" r="1.4" fill="var(--fg-2)"/><circle cx="149" cy="118" r="1.4" fill="var(--fg-2)"/><circle cx="155" cy="118" r="1.4" fill="var(--fg-2)"/><circle cx="161" cy="118" r="1.4" fill="var(--fg-2)"/><circle cx="167" cy="118" r="1.4" fill="var(--fg-2)"/><circle cx="173" cy="118" r="1.4" fill="var(--fg-2)"/><circle cx="179" cy="118" r="1.4" fill="var(--fg-2)"/><circle cx="185" cy="118" r="1.4" fill="var(--fg-2)"/><circle cx="191" cy="118" r="1.4" fill="var(--fg-2)"/><circle cx="197" cy="118" r="1.4" fill="var(--fg-2)"/><circle cx="203" cy="118" r="1.4" fill="var(--fg-2)"/><circle cx="152" cy="124" r="1.4" fill="var(--fg-2)"/><circle cx="158" cy="124" r="1.4" fill="var(--fg-2)"/><circle cx="164" cy="124" r="1.4" fill="var(--fg-2)"/><circle cx="170" cy="124" r="1.4" fill="var(--fg-2)"/><circle cx="176" cy="124" r="1.4" fill="var(--fg-2)"/><circle cx="182" cy="124" r="1.4" fill="var(--fg-2)"/><circle cx="188" cy="124" r="1.4" fill="var(--fg-2)"/><circle cx="194" cy="124" r="1.4" fill="var(--fg-2)"/><circle cx="200" cy="124" r="1.4" fill="var(--fg-2)"/>
+<rect x="146" y="103" width="60" height="24" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<path d="M256 105.5L316 105.5M256 110.5L316 110.5M256 115.5L316 115.5M256 120.5L316 120.5M256 125.5L316 125.5" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<rect x="256" y="103" width="60" height="24" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<path d="M329 103L329 127M335 103L335 127M341 103L341 127M347 103L347 127M353 103L353 127M359 103L359 127M365 103L365 127M371 103L371 127M377 103L377 127M383 103L383 127" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<rect x="326" y="103" width="60" height="24" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<circle cx="401" cy="108" r="1" fill="var(--fg-2)"/><circle cx="411" cy="108" r="1" fill="var(--fg-2)"/><circle cx="421" cy="108" r="1" fill="var(--fg-2)"/><circle cx="431" cy="108" r="1" fill="var(--fg-2)"/><circle cx="441" cy="108" r="1" fill="var(--fg-2)"/><circle cx="451" cy="108" r="1" fill="var(--fg-2)"/><circle cx="406" cy="118" r="1" fill="var(--fg-2)"/><circle cx="416" cy="118" r="1" fill="var(--fg-2)"/><circle cx="426" cy="118" r="1" fill="var(--fg-2)"/><circle cx="436" cy="118" r="1" fill="var(--fg-2)"/><circle cx="446" cy="118" r="1" fill="var(--fg-2)"/>
+<rect x="396" y="103" width="60" height="24" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<g font-size="12" text-anchor="middle" fill="var(--fg)">
+<text x="36" y="142">L1 negro</text><text x="106" y="142">L2 rojo</text><text x="176" y="142">L3 azul</text>
+<text x="286" y="142">L1 marrón</text><text x="356" y="142">L2 naranja</text><text x="426" y="142">L3 amarillo</text>
+</g>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 312" role="img" font-family="JetBrains Mono, monospace">
+<title>Conexión estrella y conexión triángulo con sus tensiones y corrientes de línea y de fase</title>
+<desc>Izquierda: estrella. Cada elemento va entre una línea y el neutro N; la tensión de fase VF es la fase-neutro, la tensión de línea VL está entre dos líneas y la corriente de línea es igual a la de fase. Derecha: triángulo. Cada elemento va entre dos líneas, sin neutro; VF es igual a VL y la corriente de línea es raíz de 3 veces la de fase.</desc>
+<rect x="2" y="2" width="220" height="308" fill="none" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="112" y="24" font-size="14" font-weight="500" text-anchor="middle" fill="var(--fg)">Estrella (Y)</text>
+<line x1="112" y1="152" x2="112" y2="126" stroke="var(--fg)" stroke-width="2"/>
+<line x1="112" y1="86" x2="112" y2="60" stroke="var(--fg)" stroke-width="2"/>
+<rect x="-20" y="-8" width="40" height="16" transform="translate(112 106) rotate(-90)" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<circle cx="112" cy="60" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="112" y1="152" x2="89.5" y2="165" stroke="var(--fg)" stroke-width="2"/>
+<line x1="54.8" y1="185" x2="32.3" y2="198" stroke="var(--fg)" stroke-width="2"/>
+<rect x="-20" y="-8" width="40" height="16" transform="translate(72.2 175) rotate(150)" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<circle cx="32.3" cy="198" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="112" y1="152" x2="134.5" y2="165" stroke="var(--fg)" stroke-width="2"/>
+<line x1="169.2" y1="185" x2="191.7" y2="198" stroke="var(--fg)" stroke-width="2"/>
+<rect x="-20" y="-8" width="40" height="16" transform="translate(151.8 175) rotate(30)" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<circle cx="191.7" cy="198" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="112" cy="152" r="3.5" fill="var(--fg)"/>
+<line x1="112" y1="152" x2="196" y2="152" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="201" cy="152" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="201" y="140" font-size="14" text-anchor="middle" fill="var(--fg)">N</text>
+<text x="124" y="65" font-size="14" fill="var(--fg)">L1</text>
+<text x="32.3" y="222" font-size="14" text-anchor="middle" fill="var(--fg)">L2</text>
+<text x="191.7" y="222" font-size="14" text-anchor="middle" fill="var(--fg)">L3</text>
+<path d="M0 0 l-11 -5 v10 z" transform="translate(112 80) rotate(90)" fill="var(--fg)"/>
+<text x="124" y="88" font-size="14" text-anchor="start" fill="var(--fg)">I<tspan font-size="12" dy="4">L</tspan></text>
+<text x="148" y="88" font-size="14" fill="var(--fg)">=</text>
+<text x="162" y="88" font-size="14" text-anchor="start" fill="var(--fg)">I<tspan font-size="12" dy="4">F</tspan></text>
+<line x1="76" y1="60" x2="76" y2="152" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M0 0 l-11 -5 v10 z" transform="translate(76 60) rotate(-90)" fill="var(--muted)"/>
+<path d="M0 0 l-11 -5 v10 z" transform="translate(76 152) rotate(90)" fill="var(--muted)"/>
+<text x="68" y="111" font-size="14" text-anchor="end" fill="var(--fg)">V<tspan font-size="12" dy="4">F</tspan></text>
+<line x1="32.3" y1="236" x2="191.7" y2="236" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M0 0 l-11 -5 v10 z" transform="translate(32.3 236) rotate(180)" fill="var(--muted)"/>
+<path d="M0 0 l-11 -5 v10 z" transform="translate(191.7 236) rotate(0)" fill="var(--muted)"/>
+<text x="112" y="228" font-size="14" text-anchor="middle" fill="var(--fg)">V<tspan font-size="12" dy="4">L</tspan></text>
+<text x="112" y="278" font-size="14" text-anchor="middle" fill="var(--accent)">V<tspan font-size="12" dy="4">L</tspan><tspan dy="-4"> = √3 · V</tspan><tspan font-size="12" dy="4">F</tspan></text>
+<text x="112" y="300" font-size="14" text-anchor="middle" fill="var(--accent)">I<tspan font-size="12" dy="4">L</tspan><tspan dy="-4"> = I</tspan><tspan font-size="12" dy="4">F</tspan></text>
+<rect x="238" y="2" width="220" height="308" fill="none" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="348" y="24" font-size="14" font-weight="500" text-anchor="middle" fill="var(--fg)">Triángulo (Δ)</text>
+<line x1="348" y1="77.4" x2="325.5" y2="116.4" stroke="var(--fg)" stroke-width="2"/>
+<line x1="305.5" y1="151" x2="283" y2="190" stroke="var(--fg)" stroke-width="2"/>
+<rect x="-20" y="-8" width="40" height="16" transform="translate(315.5 133.7) rotate(120)" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<line x1="283" y1="190" x2="328" y2="190" stroke="var(--fg)" stroke-width="2"/>
+<line x1="368" y1="190" x2="413" y2="190" stroke="var(--fg)" stroke-width="2"/>
+<rect x="-20" y="-8" width="40" height="16" transform="translate(348 190) rotate(0)" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<line x1="413" y1="190" x2="390.5" y2="151" stroke="var(--fg)" stroke-width="2"/>
+<line x1="370.5" y1="116.4" x2="348" y2="77.4" stroke="var(--fg)" stroke-width="2"/>
+<rect x="-20" y="-8" width="40" height="16" transform="translate(380.5 133.7) rotate(-120)" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<circle cx="348" cy="77.4" r="3.5" fill="var(--fg)"/>
+<circle cx="283" cy="190" r="3.5" fill="var(--fg)"/>
+<circle cx="413" cy="190" r="3.5" fill="var(--fg)"/>
+<line x1="348" y1="77.4" x2="348" y2="49" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="348" cy="44" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="360" y="49" font-size="14" fill="var(--fg)">L1</text>
+<line x1="283" y1="190" x2="283" y2="209" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="283" cy="214" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="283" y="238" font-size="14" text-anchor="middle" fill="var(--fg)">L2</text>
+<line x1="413" y1="190" x2="413" y2="209" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="413" cy="214" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="413" y="238" font-size="14" text-anchor="middle" fill="var(--fg)">L3</text>
+<path d="M0 0 l-11 -5 v10 z" transform="translate(348 66) rotate(90)" fill="var(--fg)"/>
+<text x="360" y="70" font-size="14" text-anchor="start" fill="var(--fg)">I<tspan font-size="12" dy="4">L</tspan></text>
+<path d="M0 0 l-11 -5 v10 z" transform="translate(333 103.4) rotate(120)" fill="var(--fg)"/>
+<text x="319" y="105.4" font-size="14" text-anchor="end" fill="var(--fg)">I<tspan font-size="12" dy="4">F</tspan></text>
+<line x1="283" y1="252" x2="413" y2="252" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M0 0 l-11 -5 v10 z" transform="translate(283 252) rotate(180)" fill="var(--muted)"/>
+<path d="M0 0 l-11 -5 v10 z" transform="translate(413 252) rotate(0)" fill="var(--muted)"/>
+<text x="348" y="244" font-size="14" text-anchor="middle" fill="var(--fg)">V<tspan font-size="12" dy="4">L</tspan></text>
+<text x="348" y="278" font-size="14" text-anchor="middle" fill="var(--accent)">V<tspan font-size="12" dy="4">L</tspan><tspan dy="-4"> = V</tspan><tspan font-size="12" dy="4">F</tspan></text>
+<text x="348" y="300" font-size="14" text-anchor="middle" fill="var(--accent)">I<tspan font-size="12" dy="4">L</tspan><tspan dy="-4"> = √3 · I</tspan><tspan font-size="12" dy="4">F</tspan></text>
+</svg>

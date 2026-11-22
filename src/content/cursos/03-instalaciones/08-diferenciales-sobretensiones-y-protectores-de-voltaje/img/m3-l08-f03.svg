@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 350" role="img" font-family="JetBrains Mono, monospace">
+<title>DPS en cascada: Tipo 1 en el tablero principal, Tipo 2 en el subtablero y Tipo 3 junto al equipo; todos descargan a una puesta a tierra común y la sobretensión baja de una etapa a la siguiente</title>
+<text x="235" y="18" font-size="12" fill="var(--muted)" text-anchor="middle">Sobretensión que sigue (relativa, no a escala)</text>
+<!-- barras -->
+<g fill="var(--fault)">
+<rect x="34" y="48" width="30" height="92"/>
+</g>
+<g fill="var(--accent)">
+<rect x="140" y="86" width="30" height="54"/>
+<rect x="270" y="110" width="30" height="30"/>
+<rect x="395" y="126" width="30" height="14"/>
+</g>
+<line x1="20" y1="140" x2="455" y2="140" stroke="var(--line-2)" stroke-width="1.5"/>
+<g font-size="12" fill="var(--fg)" text-anchor="middle">
+<text x="49" y="42">Entrada</text>
+<text x="155" y="80">Tras T1</text>
+<text x="285" y="104">Tras T2</text>
+<text x="410" y="120">Tras T3</text>
+</g>
+<!-- rayo -->
+<path d="M24 158 L40 158 L30 176 L44 176 L22 206 L30 182 L18 182 Z" fill="var(--fault)" stroke="none"/>
+<!-- línea principal -->
+<line x1="14" y1="210" x2="455" y2="210" stroke="var(--fg)" stroke-width="2"/>
+<text x="56" y="202" font-size="12" fill="var(--fg)">Red</text>
+<!-- etapas -->
+<g stroke="var(--fg)" stroke-width="2" fill="none">
+<rect x="108" y="170" width="94" height="56" rx="4"/>
+<rect x="238" y="170" width="94" height="56" rx="4"/>
+<rect x="364" y="170" width="92" height="56" rx="4"/>
+</g>
+<g font-size="12" fill="var(--fg)" text-anchor="middle">
+<text x="155" y="188">Principal</text>
+<text x="285" y="188">Subtablero</text>
+<text x="410" y="188">Equipo</text>
+</g>
+<!-- DPS -->
+<g stroke="var(--fg-2)" stroke-width="2" fill="none">
+<line x1="155" y1="210" x2="155" y2="244"/>
+<line x1="285" y1="210" x2="285" y2="244"/>
+<line x1="410" y1="210" x2="410" y2="244"/>
+<rect x="125" y="244" width="60" height="26" rx="3"/>
+<rect x="255" y="244" width="60" height="26" rx="3"/>
+<rect x="380" y="244" width="60" height="26" rx="3"/>
+<line x1="155" y1="270" x2="155" y2="300"/>
+<line x1="285" y1="270" x2="285" y2="300"/>
+<line x1="410" y1="270" x2="410" y2="300"/>
+</g>
+<g fill="var(--fg-2)"><circle cx="155" cy="210" r="3.5"/><circle cx="285" cy="210" r="3.5"/><circle cx="410" cy="210" r="3.5"/></g>
+<g font-size="12" fill="var(--fg)" text-anchor="middle">
+<text x="155" y="262">DPS T1</text>
+<text x="285" y="262">DPS T2</text>
+<text x="410" y="262">DPS T3</text>
+</g>
+<!-- tierra común -->
+<line x1="120" y1="300" x2="446" y2="300" stroke="var(--ok)" stroke-width="3"/>
+<g stroke="var(--ok)" stroke-width="2">
+<line x1="270" y1="300" x2="270" y2="312"/>
+<line x1="258" y1="312" x2="282" y2="312"/>
+<line x1="263" y1="318" x2="277" y2="318"/>
+<line x1="267" y1="324" x2="273" y2="324"/>
+</g>
+<text x="270" y="342" font-size="12" fill="var(--fg)" text-anchor="middle">Puesta a tierra común, unida</text>
+</svg>

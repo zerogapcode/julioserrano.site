@@ -1,0 +1,287 @@
+---
+codigo: P07
+titulo: "Identificación de puntas y conexión de motor 230/460 V"
+descripcion: "Identifica con el óhmetro y una prueba de 24 V CA las puntas de un motor de 9 puntas, conéctalo en serie o en paralelo según la red y arráncalo con instructor."
+modulo: maquinas
+nivel: intermedio
+duracionMin: 150
+estado: generado
+actualizado: 2026-11-21
+modo: taller-supervisado
+prerrequisitos: [M2-L01, M2-L02, M4-L03, M4-L04, M5-L02, M5-L03, M6-L03, M6-L04, M6-L05, P03]
+lecciones: [M4-L04, M4-L03, M2-L02, M5-L02]
+simuladores: [arranque-directo]
+fichas: [F10, F04]
+seguridadCritica: true
+---
+
+## Datos de la práctica
+
+<Tabla titulo="Datos">
+
+| Dato | Valor |
+|---|---|
+| Código y módulo | P07, Máquinas |
+| Nivel y duración | Intermedio, unas 2 h 30 min |
+| Modo | Taller supervisado: todo paso con tensión de red solo con instructor |
+
+</Tabla>
+
+## Objetivo y competencias
+
+Al terminar habrás agrupado las puntas de un motor de 9 puntas con el óhmetro, comprobado la polaridad de sus bobinas con 24 V CA y conectado el motor en serie (460 V) o en paralelo (230 V), según la red, y lo habrás arrancado con instructor.
+
+
+## Requisitos previos
+
+Haber cursado M2-L01, M2-L02, M4-L03 y M4-L04, el mando con contactores (M5-L02 y M5-L03) y M6-L03, M6-L04 y M6-L05 (trabajo sin tensión, bloqueo y EPP), y haber hecho la práctica P03 de aislamiento. Sin eso, no entras a conectar un motor.
+
+## Simúlalo primero
+
+<Herramienta tipo="calculadora" id="estrella-triangulo">Escribe un motor de 9 puntas con 2,1 A en una red de 480 V. Resultado esperado: la calculadora indica que no admite arranque estrella-triángulo; por eso aquí se conecta para arranque directo.</Herramienta>
+
+<Herramienta tipo="simulador" id="arranque-directo" reto="r1">Arranca y para el motor y comprueba que el paro tiene prioridad. Es el mismo mando que armarás.</Herramienta>
+
+## Materiales, equipos y herramientas
+
+<Tabla titulo="Lista de materiales">
+
+| Elemento | Valor nominal |
+|---|---|
+| Motor -M1 de 9 puntas (T1 a T9) | Ejemplo: 1 HP (0,75 kW), 230/460 V, 60 Hz; usa tu placa |
+| Interruptor -Q1 y contactor -K1 | Contactor con bobina de 24 V CA y contactos principales para la corriente de placa |
+| Relé térmico -F2 | Rango que incluya la corriente de placa de la conexión elegida |
+| Transformador -T1 y fusible -F3 | 120/24 V CA (ejemplo: 100 VA); fusible según el fabricante |
+| Pulsadores -S1 (NC) y -S2 (NA), lámparas -H1 y -H2 | 24 V CA |
+| Megóhmetro | 500 V c.c., con su estuche de puntas |
+| Terminales, cinta aislante, etiquetas, candado y tarjeta | Para puentes y bloqueo (M6-L04) |
+
+</Tabla>
+
+<Revision id="p07-r01" tipo="tabla" severidad="media" ref="CEN, Tabla 430.250" confianza="media" estado="pendiente" motivo="Valores de referencia leídos de la tabla cen-430-250 (transcripción NEC 2008), sin verificar contra el CEN 2009.">
+La Tabla 430.250 da, para 1 HP, <ValorTabla tabla="cen-430-250" fila="1" columna="v230" /> A a 230 V y <ValorTabla tabla="cen-430-250" fila="1" columna="v460" /> A a 460 V. Son valores de tabla, no de placa: ajusta -F2 con la corriente de tu placa.
+</Revision>
+
+## EPP requerido
+
+<Revision id="p07-r02" tipo="seguridad" severidad="alta" ref="M6-L05; COVENIN 2237-89" confianza="media" estado="pendiente" motivo="EPP mínimo para un taller de baja tensión; la clase de guante y la ropa los define la evaluación de riesgos del taller.">
+Gafas de seguridad, calzado dieléctrico, ropa de algodón de manga larga, sin joyas ni relojes, y guantes aislantes para la puesta en servicio, inspeccionados antes de usarlos. Un guante clase 0 admite hasta <ValorTabla tabla="astm-d120-guantes" fila="0" columna="tension_max_uso_ca_v" /> V CA (ASTM D120, referencia internacional); el instructor decide la clase.
+</Revision>
+
+## Análisis de riesgo (ART)
+
+<Seguridad nivel="peligro" titulo="Tensión de red y motor que gira">
+La puesta en servicio usa la tensión del taller: solo con el instructor presente, con las tapas puestas y nadie junto al eje.
+</Seguridad>
+
+<Tabla titulo="Análisis de riesgo de la práctica">
+
+| Peligro | Consecuencia | Control |
+|---|---|---|
+| Tocar bornes con tensión | Choque eléctrico | Trabajo sin tensión: abrir, bloquear, etiquetar y verificar ausencia |
+| Tensión de prueba del megóhmetro en los devanados | Choque, susto | Puntas aisladas, descargar el devanado al terminar |
+| Conectar a 460 V un motor en paralelo, o al revés | Motor quemado o arco | Leer la placa y verificar con el instructor antes de energizar |
+| Bobina invertida | Zumbido, calentamiento, corrientes desiguales | Prueba de 24 V y comparar las tres corrientes |
+
+</Tabla>
+
+## Esquemas y lista de cables
+
+Mando a 24 V CA con -T1, recomendado para iniciarte, y potencia del arrancador directo (T1, T2, T3 del motor equivalen a U1, V1, W1).
+
+```esquema titulo="Arrancador directo: mando a 24 V y potencia" id="p07-f01"
+alimentacion: 24 V CA, T1, F3
+T1 = transformador
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+potencia: directo Q1 K1 F2 M1
+```
+
+El motor se identifica por sus grupos de puntas: tres pares con el mismo valor y un trío con el doble.
+
+<Figura src="./img/p07-f02.svg" alt="Grupos con continuidad de un motor de 9 puntas: tres pares T1-T4, T2-T5 y T3-T6 de unos 5,0 ohmios cada uno y un trío T7-T8-T9 unido por dentro a un neutro, con unos 10,0 ohmios entre dos puntas." pie="Lo que encuentra el óhmetro en el motor de ejemplo." />
+
+<Figura src="./img/p07-f03.svg" alt="Conexión de la fase 1 del motor de 9 puntas: en serie (460 V) la línea va a T1 y T4 se une con T7; en paralelo (230 V) la línea va a T1 y T7 y T4 va al puente T4-T5-T6." pie="Fase 1 en serie y en paralelo; las fases 2 y 3 son iguales." />
+
+<Tabla titulo="Lista de cables">
+
+| De | A | Conductor |
+|---|---|---|
+| -Q1 (2, 4, 6) | -K1 (1, 3, 5) | 21, 22, 23 |
+| -K1 (2, 4, 6) | -F2 (1, 3, 5) | 31, 32, 33 |
+| -F2 (2, 4, 6) | -M1 (T1, T2, T3) | 41, 42, 43 |
+| Carcasa de -M1 | Barra de tierra | 50 (verde) |
+| -F3 (salida) | -F2 (95), -K1 (43), -F2 (97) | 1 |
+| -F2 (96) | -S1 (11) | 2 |
+| -S1 (12) | -S2 (13), -K1 (13) | 3 |
+| -S2 (14), -K1 (14) | -K1 (A1) | 4 |
+| -K1 (A2), -H1 (X2), -H2 (X2) | Común de -T1 | 0 |
+
+</Tabla>
+
+<Tabla titulo="Puentes del motor según la red del taller">
+
+| Red | Conexión | Líneas | Puentes en la caja |
+|---|---|---|---|
+| 480 V | Serie, 460 V | T1, T2, T3 | T4-T7, T5-T8, T6-T9, cada uno aislado |
+| 208 V | Paralelo, 230 V | T1 y T7, T2 y T8, T3 y T9 | T4-T5-T6 |
+
+</Tabla>
+
+<Revision id="p07-r03" tipo="fabricante" severidad="media" ref="NEMA MG 1, parte 2" confianza="media" estado="pendiente" motivo="Conexiones del motor de 9 puntas en estrella tomadas de M4-L04; los motores de 9 puntas en triángulo se conectan distinto. Manda el diagrama de la placa.">
+Estos puentes valen para un motor de 9 puntas en estrella. Si la placa muestra otro diagrama, sigue el de la placa. Con 208 V cada bobina recibe unos 120 V, 9,6 % menos que los 133 V de diseño: queda en el límite y toma más corriente.
+</Revision>
+
+El conductor de tierra va verde <Norma ref="CEN, Sección 250.119" />. Con tres extremos unidos por dentro, este motor no admite arranque estrella-triángulo.
+
+## Montaje paso a paso
+
+<Revision id="p07-r04" tipo="seguridad" severidad="alta" ref="M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Resumen del procedimiento de trabajo sin tensión; el procedimiento completo y vigente es el de M6-L03 y M6-L04.">
+
+<Pasos>
+
+1. Aplica con el instructor las cinco reglas de oro (<Norma ref="NFPA 70E-2024, Art. 120" />, referencia internacional): **(1)** desconecta y secciona abriendo -Q1; **(2)** impide la reconexión con tu candado y tu tarjeta; **(3)** verifica la ausencia de tensión en los bornes del motor con el método vivo–muerto–vivo (pruebas el instrumento en una fuente conocida, mides y lo pruebas de nuevo); **(4)** pon a tierra y en cortocircuito si el instructor lo exige para este equipo; **(5)** protege frente a elementos próximos en tensión y delimita la zona de trabajo. **Verifica:** el instrumento marca 0 V entre las tres líneas y entre cada línea y la carcasa.
+2. Anota la placa: tensión, corriente, conexión y diagrama de puntas. **Verifica:** coincide con la ficha F10 y con la red que te da el instructor.
+3. Suelta las puntas del motor, sepáralas y deja la tapa abierta. **Verifica:** ninguna punta toca otra ni la carcasa.
+
+</Pasos>
+
+</Revision>
+
+<Pasos>
+
+4. Con el multímetro en ohmios, mide entre todas las parejas de puntas y agrúpalas. **Verifica:** aparecen tres pares y un trío.
+5. Con el megóhmetro a <ValorTabla tabla="ieee-43-aislamiento" fila="tp-menor-1000" columna="valor" /> V c.c., mide cada grupo contra la carcasa (como en P03) y descarga el devanado. **Verifica:** cada lectura supera <ValorTabla tabla="ieee-43-aislamiento" fila="ir-aleatorio-bt" columna="valor" /> MΩ.
+6. Con el instructor, haz la prueba de polaridad de 24 V CA (sección siguiente), primero en un motor conocido. **Verifica:** las tres lecturas son parecidas entre sí; una que se aparte señala una bobina invertida.
+7. Haz los puentes de la tabla según la red; aísla cada unión con terminal y cinta. **Verifica:** un puente por unión y ninguna punta suelta.
+8. Conecta los conductores 41, 42 y 43 y la tierra 50, y cierra la tapa. **Verifica:** cada número coincide con la lista de cables.
+
+</Pasos>
+
+<Revision id="p07-r05" tipo="fabricante" severidad="media" confianza="baja" estado="pendiente" motivo="Prueba de polaridad por acoplamiento entre fases: el principio es razonable, pero las cifras dependen del motor y del equipo; el redactor retiró los valores deducidos (12 V y 36 V). Falta validarla con un motor real.">
+Prueba de polaridad. Pruébala primero en un motor conocido, con la polaridad ya comprobada: los valores dependen del motor y del equipo, y ahí anotas cuál lectura corresponde a la conexión correcta y cuál a la invertida. Une T4 con T2, aplica 24 V CA entre T1 y T4 con -T1 y lee la tensión entre T1 y T5. Repite con T2-T5 unido a T3 y la lectura entre T2 y T6, y luego con T3-T6 unido a T1. Las tres lecturas deben ser parecidas; una bobina invertida da una lectura distinta de las otras dos (en general mayor). Si hay duda, no energices: consulta al instructor y a la placa. Esta prueba no reemplaza el diagrama de la placa, y el instructor te indica a qué par pertenece cada punta del trío T7-T8-T9.
+</Revision>
+
+<Figura src="./img/p07-f04.svg" alt="Prueba de polaridad: -T1 aplica 24 V CA entre T1 y T4, se une T4 con T2 y el voltímetro entre T1 y T5 da una lectura distinta si la bobina está invertida; las cifras dependen del motor." pie="Prueba de polaridad con 24 V CA; compara con un motor conocido." />
+
+## Prueba en frío
+
+Con -Q1 abierto, bloqueado y sin tensión verificada, mide con el multímetro de resistencia baja.
+
+<Tabla titulo="Valores esperados en frío (ejemplo de 1 HP)">
+
+| Medición | Esperado |
+|---|---|
+| Pares T1-T4, T2-T5, T3-T6 | Unos 5,0 Ω cada uno, iguales entre sí |
+| Trío T7-T8, T8-T9, T7-T9 | Unos 10,0 Ω (dos bobinas en serie) |
+| Entre grupos distintos | Abierto |
+| Cada punta contra la carcasa | Más de 5 MΩ |
+| Serie 460 V: T1-T2, T2-T3, T1-T3 | Unos 20 Ω |
+| Paralelo 230 V: T1-T2, T2-T3, T1-T3 | Unos 5,0 Ω |
+| Conductores 41, 42, 43 hasta -F2 | Continuidad |
+
+</Tabla>
+
+<Revision id="p07-r06" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Resistencias de ejemplo para un motor de 1 HP; cada motor tiene las suyas y solo importa que los grupos iguales marquen casi lo mismo.">
+Las resistencias son un ejemplo: en tu motor serán otras. Lo que debes ver es que los tres pares coincidan entre sí (menos de 5 % de diferencia) y que el trío marque el doble.
+</Revision>
+
+Si algo no coincide, no sigas: avisa al instructor.
+
+## Puesta en servicio
+
+Primero el mando, luego la potencia, siempre con el instructor.
+
+<Revision id="p07-r07" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Procedimiento de puesta en servicio con tensión de red; solo personal calificado con EPP.">
+
+<Pasos>
+
+1. Con -Q1 aún abierto, el instructor energiza solo el mando de 24 V. **Verifica:** al pulsar -S2 cierra -K1 y enciende -H1; al pulsar -S1 se suelta.
+2. Con el instructor, quita el bloqueo y cierra -Q1. **Verifica:** motor parado, sin ruido.
+3. Pulsa -S2. **Verifica:** el motor gira sin ruido anormal y sin zumbido.
+4. Mide con la pinza la corriente de los conductores 41, 42 y 43, uno por vez. **Verifica:** las tres son parecidas y menores que la de placa.
+5. Pulsa -S1 y abre -Q1. **Verifica:** motor parado. Pide al instructor el bloqueo antes de tocar la caja.
+
+</Pasos>
+
+</Revision>
+
+## Hoja de registro
+
+<Tabla titulo="Hoja de registro">
+
+| Dato | Valor |
+|---|---|
+| Placa (V, A, conexión) | |
+| Red del taller (V) y conexión elegida | |
+| Resistencia de pares (Ω) | T1-T4: ___ T2-T5: ___ T3-T6: ___ |
+| Resistencia del trío (Ω) | |
+| Aislamiento contra carcasa (MΩ) | |
+| Lecturas de la prueba de 24 V (motor conocido y motor de práctica) | ___ V, ___ V y ___ V |
+| Corriente por conductor 41, 42, 43 (A) | |
+
+</Tabla>
+
+Escribe fecha, nombres y firma del instructor.
+
+<EjemploResuelto titulo="Resistencias esperadas del motor de ejemplo" verificar={[{expr:'5+5', esperado:10}, {expr:'2*(5+5)', esperado:20}, {expr:'2*(5*5/(5+5))', esperado:5}, {expr:'208/sqrt(3)', esperado:120.1}, {expr:'100*(1-(208/sqrt(3))/(460/sqrt(3)/2))', esperado:9.57}, {expr:'5*5/(5+5)', esperado:2.5}]}>
+  <Datos>Cada bobina mide 5,0 Ω. Red de 208 V con conexión paralelo.</Datos>
+  <Paso n="1" titulo="Trío">T7-T8 son dos bobinas en serie: 10,0 Ω.</Paso>
+  <Paso n="2" titulo="Serie">Entre dos líneas hay dos fases de dos bobinas: 20 Ω.</Paso>
+  <Paso n="3" titulo="Paralelo">Cada fase son dos bobinas de 5,0 Ω en paralelo, 2,5 Ω; entre dos líneas, 5,0 Ω.</Paso>
+  <Paso n="4" titulo="Tensión de bobina">$208/\sqrt{3} = 120{,}1\ \text{V}$, 9,6 % menos que los 133 V de diseño.</Paso>
+  <Resultado>Paralelo, 5,0 Ω entre líneas, y bobinas a unos 120 V frente a 133 V de diseño.</Resultado>
+  <Comprobacion>el paralelo da la cuarta parte del serie: $20/4 = 5\ \Omega$ ✓</Comprobacion>
+</EjemploResuelto>
+
+## Fallas comunes y cómo encontrarlas
+
+<ErroresComunes>
+- **Dos pares miden distinto** → una conexión floja o espiras en corto: con el motor sin tensión, revisa el apriete y avisa al instructor.
+- **Zumbido y corrientes desiguales al arrancar** → puede haber una bobina invertida; abre -Q1, aplica las cinco reglas de oro y repite la prueba de 24 V.
+- **-H2 enciende y el motor no arranca** → disparó -F2: revisa el ajuste y busca la causa antes de rearmar.
+- **Motor que calienta en vacío** → verifica que la conexión coincide con la red: serie con 208 V da la mitad de la tensión que necesita.
+</ErroresComunes>
+
+## Preguntas de cierre
+
+<Comprueba pregunta="¿Qué conexión usas con una red de 480 V y por qué?">Serie, 460 V: cada fase recibe 480/√3 = 277 V repartidos entre dos mitades, unos 139 V cada una, 4,3 % sobre el valor de diseño.</Comprueba>
+
+<Comprueba pregunta="¿Cómo reconoces con el óhmetro el trío T7-T8-T9?">Son tres puntas que se leen entre sí con un mismo valor, el doble que un par.</Comprueba>
+
+<Comprueba pregunta="En la prueba de 24 V, una de las tres lecturas se aparta de las otras dos. ¿Qué concluyes?">Sospechas una bobina invertida (compara con el motor conocido); no energizas y lo consultas con el instructor y la placa.</Comprueba>
+
+## Rúbrica
+
+<Tabla titulo="Rúbrica de evaluación">
+
+| Criterio | Cumple |
+|---|---|
+| Usa el EPP indicado | Sí / No |
+| Aplica bloqueo y verifica ausencia de tensión | Sí / No |
+| Agrupa las puntas por continuidad | Sí / No |
+| Mide el aislamiento y descarga | Sí / No |
+| Hace la prueba de polaridad de 24 V y la interpreta | Sí / No |
+| Escoge la conexión según la placa y la red | Sí / No |
+| Cablea con los puentes aislados y numerados | Sí / No |
+| Completa la prueba en frío | Sí / No |
+| Arranca con instructor y mide las corrientes | Sí / No |
+| Entrega la hoja de registro completa | Sí / No |
+
+</Tabla>
+
+## Variante sin taller
+
+Usa la calculadora «Arranque estrella-triángulo» con un motor de 9 puntas y el simulador «Arranque directo» para el mando.
+
+<Revision id="p07-r08" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Términos de taller.">
+En el taller se les dice «puntas» a los cables del motor y «bornera» a su caja de bornes.
+</Revision>

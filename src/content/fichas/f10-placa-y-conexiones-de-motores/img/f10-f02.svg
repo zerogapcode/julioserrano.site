@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 118" role="img" font-family="Barlow, sans-serif">
+<title>Caja de bornes de un motor de 6 puntas: estrella y triángulo</title>
+<desc>Dos cajas de bornes con la fila superior U1/T1, V1/T2, W1/T3 conectada a las líneas L1, L2 y L3 y la fila inferior W2/T6, U2/T4, V2/T5. En estrella, un puente horizontal une los tres bornes de abajo. En triángulo, tres puentes verticales unen cada borne de arriba con el de abajo de su misma columna.</desc>
+<rect x="10" y="26" width="200" height="66" rx="6" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="38" y="12" font-size="12" font-weight="700" text-anchor="middle" fill="var(--fg)">L1</text>
+<line x1="38" y1="16" x2="38" y2="43" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="94" y="12" font-size="12" font-weight="700" text-anchor="middle" fill="var(--fg)">L2</text>
+<line x1="94" y1="16" x2="94" y2="43" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="150" y="12" font-size="12" font-weight="700" text-anchor="middle" fill="var(--fg)">L3</text>
+<line x1="150" y1="16" x2="150" y2="43" stroke="var(--fg-2)" stroke-width="2"/>
+<circle cx="38" cy="46" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="47" y="50" font-size="12" fill="var(--fg)">U1/T1</text>
+<circle cx="38" cy="74" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="47" y="78" font-size="12" fill="var(--fg)">W2/T6</text>
+<circle cx="94" cy="46" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="103" y="50" font-size="12" fill="var(--fg)">V1/T2</text>
+<circle cx="94" cy="74" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="103" y="78" font-size="12" fill="var(--fg)">U2/T4</text>
+<circle cx="150" cy="46" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="159" y="50" font-size="12" fill="var(--fg)">W1/T3</text>
+<circle cx="150" cy="74" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="159" y="78" font-size="12" fill="var(--fg)">V2/T5</text>
+<path d="M38 79 V86 H150 V79" fill="none" stroke="var(--accent)" stroke-width="3"/>
+<text x="110" y="110" font-size="13" font-weight="700" text-anchor="middle" fill="var(--fg)">Estrella (Y): tensión ALTA</text>
+<rect x="250" y="26" width="200" height="66" rx="6" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="278" y="12" font-size="12" font-weight="700" text-anchor="middle" fill="var(--fg)">L1</text>
+<line x1="278" y1="16" x2="278" y2="43" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="334" y="12" font-size="12" font-weight="700" text-anchor="middle" fill="var(--fg)">L2</text>
+<line x1="334" y1="16" x2="334" y2="43" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="390" y="12" font-size="12" font-weight="700" text-anchor="middle" fill="var(--fg)">L3</text>
+<line x1="390" y1="16" x2="390" y2="43" stroke="var(--fg-2)" stroke-width="2"/>
+<circle cx="278" cy="46" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="287" y="50" font-size="12" fill="var(--fg)">U1/T1</text>
+<circle cx="278" cy="74" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="287" y="78" font-size="12" fill="var(--fg)">W2/T6</text>
+<circle cx="334" cy="46" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="343" y="50" font-size="12" fill="var(--fg)">V1/T2</text>
+<circle cx="334" cy="74" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="343" y="78" font-size="12" fill="var(--fg)">U2/T4</text>
+<circle cx="390" cy="46" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="399" y="50" font-size="12" fill="var(--fg)">W1/T3</text>
+<circle cx="390" cy="74" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="399" y="78" font-size="12" fill="var(--fg)">V2/T5</text>
+<line x1="278" y1="51" x2="278" y2="69" stroke="var(--accent)" stroke-width="3"/>
+<line x1="334" y1="51" x2="334" y2="69" stroke="var(--accent)" stroke-width="3"/>
+<line x1="390" y1="51" x2="390" y2="69" stroke="var(--accent)" stroke-width="3"/>
+<text x="350" y="110" font-size="13" font-weight="700" text-anchor="middle" fill="var(--fg)">Triángulo (Δ): tensión BAJA</text>
+</svg>

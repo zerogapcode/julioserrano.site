@@ -1,0 +1,44 @@
+---
+codigo: F06
+titulo: "Colores normalizados"
+descripcion: "Colores del neutro y la tierra según el CEN, fases en la práctica común, pulsadores y pilotos según la IEC 60204-1, hilos de mando y sensores BN/BU/BK."
+modulo: general
+lecciones: [M1-L09, M3-L09, M5-L01, M5-L07]
+paginas: 1
+orientacion: vertical
+estado: generado
+actualizado: 2026-11-21
+---
+
+<Figura src="./img/f06-f01.svg" alt="Muestras con patrón: neutro blanco o gris; tierra verde, verde con franjas amarillas o desnuda; fases 208Y/120 V en negro, rojo y azul; fases 480Y/277 V en marrón, naranja y amarillo." />
+
+- **Neutro y tierra.** <Revision id="f06-r01" tipo="normativa" severidad="media" ref="CEN, Secciones 200.6 y 250.119" confianza="media" estado="pendiente" motivo="Colores tomados del NEC 2005/2008; confirmar redacción y excepciones en el CEN 2009.">El neutro es blanco o gris continuo (200.6). El de puesta a tierra de equipos es desnudo, verde o verde con franjas amarillas (250.119). El CEN no fija colores para las fases.</Revision>
+- **Fases.** <Revision id="f06-r02" tipo="dato-local" severidad="media" ref="Práctica común" confianza="baja" estado="pendiente" motivo="Colores de fase de la práctica estadounidense, usados en muchas instalaciones venezolanas; no son norma y varían. Confirmar con la experiencia del dueño.">Los colores de la figura son práctica común, no norma: mide, no te fíes del color.</Revision> <Revision id="f06-r03" tipo="normativa" severidad="baja" ref="CEN, Sección 200.7" confianza="media" estado="pendiente" motivo="Reidentificación de un conductor blanco o gris usado como fase, del NEC 2005/2008; confirmar en el CEN 2009.">Un blanco o gris usado como fase se remarca.</Revision>
+
+## Mando, señalización y sensores (IEC)
+
+<Revision id="f06-r04" tipo="tabla" severidad="media" ref="IEC 60204-1, apartados 10.2, 10.3 y 13.2 (Tablas 2 y 4); IEC 60947-5-2" confianza="media" estado="pendiente" motivo="Resumen propio de la tabla iec-60204-1-colores (verificado: false) y de colores de hilo de 13.2 y de sensores (60947-5-2), sin tabla transcrita; cotejar con las ediciones vigentes.">
+<Tabla titulo="Pulsadores y pilotos (código IEC 60757 para rotular en blanco y negro)">
+
+| Color | Código | Pulsador | Piloto |
+|---|---|---|---|
+| Rojo | RD | Emergencia | Peligro: actuar ya |
+| Amarillo (ámbar) | YE | Anomalía: intervenir | Anomalía o condición crítica |
+| Azul | BU | Acción obligatoria (rearme) | Acción del operador |
+| Verde | GN | Normal: marcha | Condición normal |
+| Blanco | WH | Marcha (preferente) o paro | Otras condiciones |
+| Gris · Negro | GY · BK | Marcha o paro; paro preferente en negro | — |
+
+</Tabla>
+
+<Tabla titulo="Color del hilo según el circuito">
+
+| Potencia CA y CC | Mando CA | Mando CC | Enclavamiento, fuente externa | Neutro |
+|---|---|---|---|---|
+| Negro (BK) | Rojo (RD) | Azul (BU) | Naranja (OG) | Azul claro |
+
+</Tabla>
+</Revision>
+
+- <Revision id="f06-r05" tipo="normativa" severidad="media" ref="IEC 60204-1, apartado 10.2.1" confianza="media" estado="pendiente" motivo="Resumen del texto de 10.2.1 tomado de las notas de iec-60204-1-colores; cotejar con la edición vigente.">Marcha: blanco, gris, negro o verde, nunca rojo. Paro: negro, gris o blanco, nunca verde. Emergencia: seta roja sobre fondo amarillo.</Revision> En el curso, -H1 verde es marcha y -H2 ámbar es falla.
+- Sensor de 3 hilos: **BN** marrón +24 V, **BU** azul 0 V, **BK** negro salida; **WH** blanco, segunda salida. <Revision id="f06-r06" tipo="normativa" severidad="baja" ref="Práctica NEMA en EE. UU." confianza="media" estado="pendiente" motivo="Convención estadounidense descrita en general; confirmar.">En tableros de origen estadounidense el piloto rojo suele ser «en marcha»: lee la leyenda.</Revision>

@@ -1,0 +1,39 @@
+# Términos que usa M3-L02 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+# Sugerencia de sinónimo para una entrada existente: añadir «esquema funcional» a `esquema-desarrollado`
+# (M5-L01); la lección lo usa como «esquema funcional (o desarrollado)».
+terminos:
+  - slug: plano-de-planta
+    termino: "plano de planta"
+    ingles: "floor plan"
+    categoria: instalaciones
+    definicion: "Dibujo a escala de un local visto desde arriba, con la ubicación de cada salida, tablero y tubería, el número de circuito de cada salida y la leyenda de símbolos."
+    sinonimos: ["planos de planta", "plano eléctrico de planta"]
+    relacionados: [esquema-unifilar, cuadro-de-cargas, ntf-398]
+    leccion: M3-L02
+  - slug: salida
+    termino: "salida"
+    ingles: "outlet"
+    categoria: instalaciones
+    definicion: "Punto de una instalación donde se toma la corriente para alimentar una carga: un tomacorriente, una salida de alumbrado o la salida especial de un equipo."
+    sinonimos: ["salidas"]
+    autoenlace: false
+    nota: "Sin autoenlace: «salida» es palabra de uso general («la salida del tablero», «salida PNP»). Enlazar con <Termino slug=\"salida\">."
+    relacionados: [circuito-ramal, tomacorriente]
+    leccion: M3-L02
+  - slug: carga-instalada
+    termino: "carga instalada"
+    ingles: "connected load"
+    categoria: instalaciones
+    definicion: "Suma de las potencias nominales de todas las cargas conectadas a un circuito, tablero o instalación, sin aplicar factores de demanda. Se expresa en VA o kVA."
+    sinonimos: ["carga conectada"]
+    relacionados: [cuadro-de-cargas, factor-de-demanda, demanda-electrica]
+    leccion: M3-L02
+  - slug: factor-de-demanda
+    termino: "factor de demanda"
+    ingles: "demand factor"
+    categoria: instalaciones
+    definicion: "Cociente entre la demanda máxima de una instalación y su carga instalada. El CEN, Sección 220, lo usa para calcular alimentadores y acometidas sin suponer que todo funciona a la vez."
+    sinonimos: ["factores de demanda"]
+    relacionados: [carga-instalada, demanda-electrica, alimentador]
+    leccion: M3-L02

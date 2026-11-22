@@ -1,0 +1,23 @@
+# Inversión de giro con tres enclavamientos:
+#  - eléctrico: NC 21-22 del otro contactor en serie con cada bobina;
+#  - de pulsadores: NC 21-22 del pulsador contrario;
+#  - mecánico: «enclavamiento: K1 K2».
+titulo: Inversión de giro con enclavamientos
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Adelante"
+S3 = pulsador "Atrás"
+K1 = contactor "Adelante"
+K2 = contactor "Atrás"
+H1 = lampara verde "Adelante"
+H3 = lampara blanco "Atrás"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) S3[21-22] K2[21-22] K1
+via: {3} ( S3[13-14] | K2[13-14] ) S2[21-22] K1[21-22] K2
+via: K1[43-44] H1
+via: K2[43-44] H3
+via: F2[97-98] H2
+enclavamiento: K1 K2
+potencia: inversion Q1 K1 K2 F2 M1

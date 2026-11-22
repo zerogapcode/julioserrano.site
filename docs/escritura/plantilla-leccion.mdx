@@ -1,0 +1,114 @@
+---
+codigo: M1-L02
+titulo: "Ley de Ohm, potencia y energía"
+descripcion: "Calcula tensión, corriente, resistencia, potencia y energía en circuitos resistivos y estima el consumo de un equipo a partir de su placa."
+nivel: basico
+duracionMin: 30
+lecturaMin: 10
+objetivos:
+  - "Calcular V, I y R con la ley de Ohm."
+  - "Calcular potencia y energía (kWh) de una carga resistiva."
+  - "Leer los datos de placa de un equipo para estimar su consumo."
+terminosClave:
+  - { slug: ley-de-ohm, definicion: "Relación V = I·R entre tensión, corriente y resistencia en un conductor." }
+  - { slug: potencia-activa, definicion: "Energía convertida por unidad de tiempo; se mide en vatios (W)." }
+  - { slug: kilovatio-hora, definicion: "Energía que consume una carga de 1 kW durante 1 h." }
+prerrequisitos: [M1-L01]
+repasoDe: [M1-L01]
+herramientas:
+  - { tipo: calculadora, id: ley-de-ohm-y-potencia }
+practicas: []
+fichas: [F01]
+normas: []
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-18
+---
+
+{/* PLANTILLA — orden de secciones obligatorio. Borra los comentarios. 1400–1900 palabras de prosa. */}
+
+## ¿Por qué importa?
+
+{/* 40–80 palabras: escena real en un taller o planta venezolana. */}
+
+## Antes de empezar
+
+<Comprueba pregunta="¿Qué magnitud empuja a las cargas por un circuito?">La tensión (diferencia de potencial), en voltios.</Comprueba>
+
+<Comprueba pregunta="¿Un conductor más largo tiene más o menos resistencia?">Más: R es proporcional a la longitud.</Comprueba>
+
+## La ley de Ohm
+
+{/* Bloque de concepto 1: 200–350 palabras + figura + Comprueba. */}
+
+<Formula nombre="Ley de Ohm" variables={[{s:'V', d:'tensión', u:'V'}, {s:'I', d:'corriente', u:'A'}, {s:'R', d:'resistencia', u:'Ω'}]}>
+
+$$
+V = I \cdot R
+$$
+
+</Formula>
+
+<Pendiente tipo="grafico" id="m1-l02-f01" descripcion="Rueda de fórmulas V, I, R, P con las 12 combinaciones." />
+
+<Comprueba pregunta="Si duplicas la tensión sobre la misma resistencia, ¿qué pasa con la corriente?">Se duplica: I = V/R.</Comprueba>
+
+## Potencia y energía
+
+{/* Bloques 2–4 igual. */}
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Corriente de un calentador de 1500 W a 120 V" verificar={[{expr:'1500/120', esperado:12.5}, {expr:'120^2/1500', esperado:9.6}]}>
+  <Datos>P = 1500 W · V = 120 V</Datos>
+  <Paso n="1" titulo="Elige la fórmula">$I = \dfrac{P}{V}$ <Porque>Conoces potencia y tensión; la carga es resistiva (FP = 1).</Porque></Paso>
+  <Paso n="2" titulo="Sustituye con unidades">$I = \dfrac{1500\ \text{W}}{120\ \text{V}} = 12{,}5\ \text{A}$</Paso>
+  <Paso n="3" titulo="Resistencia del elemento">$R = \dfrac{V^2}{P} = \dfrac{(120\ \text{V})^2}{1500\ \text{W}} = 9{,}6\ \Omega$</Paso>
+  <Resultado>I = 12,5 A; R = 9,6 Ω</Resultado>
+  <Comprobacion>12,5 A × 120 V = 1500 W ✓</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="El mismo elemento conectado a 240 V">
+  <Paso n="1" visible>La resistencia del elemento no cambia: R = 9,6 Ω.</Paso>
+  <Paso n="2" oculto respuesta="25" unidad="A" tolerancia="0.1">Calcula la corriente: $I = V/R$.</Paso>
+  <Paso n="3" oculto pregunta="¿Qué pasa con la potencia y por qué es peligroso?">Se cuadruplica (P = V²/R = 6000 W): el elemento se quema y el circuito se sobrecarga.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+En viviendas el suministro es 120/240 V monofásico trifilar a 60 Hz…
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Calor y sobrecorriente">
+…
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Usar la potencia nominal a otra tensión** → la potencia cambia con el cuadrado de la tensión.
+- …
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="ley-de-ohm-y-potencia">Calcula la corriente de un horno de 3500 W a 240 V. Resultado esperado: 14,6 A.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- …(5 viñetas)
+</Resumen>
+
+<FichaDescarga id="f01-formulas-esenciales-de-electricidad" />
+
+## Normas y fuentes
+
+- …

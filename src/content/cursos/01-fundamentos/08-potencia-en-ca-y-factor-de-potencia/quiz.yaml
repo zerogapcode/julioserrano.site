@@ -1,0 +1,93 @@
+# Autoevaluación de M1-L08 · Triángulo de potencias y factor de potencia
+# 8 preguntas: 6 de la lección y 2 de repaso espaciado (p07 de M1-L07 y p08 de M1-L02).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: numerica
+    enunciado: "Una carga inductiva toma 30 kW con FP 0,60. ¿Cuántos kVAR de potencia reactiva toma?"
+    respuesta: { valor: 40, unidad: "kVAR", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "sqrt((30/0.6)^2-30^2)" }
+    erroresComunes:
+      - { valor: 50, tolerancia: { abs: 0.2 }, retro: "50 kVA es la potencia aparente S = P/FP. La reactiva es el otro cateto: Q = √(S² − P²)." }
+      - { valor: 20, tolerancia: { abs: 0.2 }, retro: "Restaste S − P = 50 − 30. P y Q son perpendiculares: se combinan con Pitágoras, Q = √(50² − 30²)." }
+      - { valor: 18, tolerancia: { abs: 0.2 }, retro: "Multiplicaste 30 × 0,60. Primero saca S = P/FP = 50 kVA y luego Q = √(S² − P²)." }
+    explicacion: "S = P/FP = 30 kW / 0,60 = 50 kVA. Q = √(S² − P²) = √(50² − 30²) = 40 kVAR. Es un triángulo 3-4-5."
+    dificultad: 2
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Una carga monofásica de 3,6 kW trabaja a 240 V con FP 0,75. ¿Qué corriente toma?"
+    respuesta: { valor: 20.0, unidad: "A", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "3600/(240*0.75)" }
+    erroresComunes:
+      - { valor: 15, tolerancia: { abs: 0.2 }, retro: "15 A sería con FP 1. Con FP 0,75 la carga toma más corriente: I = P/(V·FP)." }
+      - { valor: 11.25, tolerancia: { abs: 0.1 }, retro: "Multiplicaste por el FP en vez de dividir. Un FP bajo aumenta la corriente: I = P/(V·FP)." }
+    explicacion: "I = P/(V·FP) = 3600 W / (240 V × 0,75) = 20,0 A. Con FP 1 serían 15,0 A: el FP bajo cuesta 5 A más."
+    dificultad: 1
+
+  - id: p03
+    tipo: opcion-unica
+    enunciado: "Dos talleres toman la misma potencia activa a 240 V: uno con FP 0,95 y otro con FP 0,70. ¿Qué pasa en el de FP 0,70?"
+    opciones:
+      - { texto: "Toma más corriente para el mismo trabajo, y sus cables y su transformador se calientan más.", correcta: true, retro: "Correcto: la corriente sube en la proporción 0,95/0,70 ≈ 1,36 y las pérdidas en los cables, con su cuadrado (≈ 1,84 veces)." }
+      - { texto: "Sus máquinas gastan más kWh, porque el FP bajo aumenta la potencia activa.", retro: "La potencia activa es la misma por enunciado. Lo que crece es la corriente; los kWh extra son solo las pérdidas en los cables." }
+      - { texto: "Toma menos corriente, porque parte de la potencia es reactiva y no circula.", retro: "Al revés: la reactiva sí circula por los cables. Con la misma P, menos FP significa más corriente." }
+      - { texto: "No hay diferencia: el FP solo importa en sistemas trifásicos.", retro: "El FP importa igual en monofásico: I = P/(V·FP)." }
+    explicacion: "Con la misma P, la corriente es inversamente proporcional al FP. Más corriente significa más pérdidas I²·R, más caída de tensión y menos capacidad libre en cables, interruptores y transformador."
+    dificultad: 1
+
+  - id: p04
+    tipo: verdadero-falso
+    enunciado: "Al instalar un capacitor en los bornes de un motor, baja la potencia activa (kW) que toma el motor."
+    respuesta: false
+    retroVerdadero: "Es falso: el motor sigue haciendo el mismo trabajo y toma la misma potencia activa. El capacitor solo le entrega la reactiva en el sitio."
+    retroFalso: "Correcto: P no cambia. Bajan la reactiva que viene de la red, la potencia aparente y la corriente entre la red y el capacitor."
+    explicacion: "La corrección del FP no cambia la potencia activa de la carga. Reduce la reactiva que la red tiene que mandar y, con ella, S y la corriente aguas arriba del capacitor. Los kWh solo bajan un poco, por las menores pérdidas en los cables."
+    dificultad: 1
+
+  - id: p05
+    tipo: relacionar
+    enunciado: "Relaciona cada magnitud con su unidad y su significado."
+    pares:
+      - { izquierda: "Potencia activa P", derecha: "W o kW: se convierte en trabajo, calor o luz" }
+      - { izquierda: "Potencia reactiva Q", derecha: "VAR o kVAR: va y viene entre la red y los campos" }
+      - { izquierda: "Potencia aparente S", derecha: "VA o kVA: producto V·I, la que cargan cables y transformadores" }
+      - { izquierda: "Factor de potencia FP", derecha: "Sin unidad: P/S, de 0 a 1" }
+    explicacion: "P hace el trabajo y se cuenta en kWh; Q alimenta los campos magnéticos y eléctricos; S = V·I fija la corriente que deben soportar los equipos; FP = P/S dice qué fracción de S se aprovecha."
+    dificultad: 1
+
+  - id: p06
+    tipo: opcion-unica
+    enunciado: "En la entrada de un variador de frecuencia, un analizador de redes muestra cos φ = 0,98 y FP = 0,72. ¿Qué indica esa diferencia?"
+    opciones:
+      - { texto: "La corriente está deformada por armónicos: el FP real es menor que cos φ, y un capacitor no lo corrige.", correcta: true, retro: "Correcto: cos φ solo mide el desfase de la onda fundamental. La deformación baja el FP real, y un capacitor ahí podría entrar en resonancia." }
+      - { texto: "El analizador está mal: con ondas senoidales FP y cos φ siempre coinciden.", retro: "Coinciden solo con ondas senoidales. El variador toma una corriente deformada, por eso difieren." }
+      - { texto: "Falta un banco de capacitores para subir el cos φ a 1.", retro: "El cos φ ya es 0,98. El problema es la distorsión de la corriente, que se trata con reactores o filtros, no con capacitores." }
+      - { texto: "La carga es capacitiva y hay que retirar capacitores.", retro: "Un cos φ de 0,98 no dice que la carga sea capacitiva; la diferencia con el FP viene de los armónicos." }
+    explicacion: "FP = P/S vale lo mismo que cos φ solo con ondas senoidales. Con cargas no lineales, la corriente tiene armónicos que aumentan S sin aumentar P, y el FP real cae por debajo de cos φ (factor de potencia de desplazamiento). Se estudia en la lección M2-L08."
+    dificultad: 3
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M1-L07
+    enunciado: "Un circuito RL serie tiene R = 40 Ω y X_L = 30 Ω. ¿Cuál es su impedancia Z?"
+    respuesta: { valor: 50, unidad: "Ω", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "sqrt(40^2+30^2)" }
+    erroresComunes:
+      - { valor: 70, tolerancia: { abs: 0.2 }, retro: "Sumaste R + X_L. Son perpendiculares: Z = √(R² + X_L²)." }
+      - { valor: 10, tolerancia: { abs: 0.2 }, retro: "Restaste. La impedancia es la hipotenusa del triángulo de impedancias: Z = √(R² + X_L²)." }
+    explicacion: "Z = √(R² + X_L²) = √(40² + 30²) = 50 Ω. Es el mismo triángulo que el de potencias: multiplicado por I², da P = I²·R, Q = I²·X_L y S = I²·Z. Aquí el FP sería R/Z = 0,80."
+    dificultad: 1
+
+  - id: p08
+    tipo: numerica
+    repasoDe: M1-L02
+    enunciado: "El compresor del ejemplo toma 4,20 kW y 6,00 kVA durante 8 h. ¿Cuánta energía en kWh cuenta el medidor?"
+    respuesta: { valor: 33.6, unidad: "kWh", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "4.2*8" }
+    erroresComunes:
+      - { valor: 48, tolerancia: { abs: 0.2 }, retro: "Usaste los 6,00 kVA. El medidor de energía cuenta la potencia activa: E = P·t." }
+      - { valor: 4.2, tolerancia: { abs: 0.1 }, retro: "Esa es la potencia, no la energía. Multiplica por las horas: E = P·t." }
+    explicacion: "E = P·t = 4,20 kW × 8 h = 33,6 kWh. El medidor de energía cuenta la potencia activa en el tiempo; la energía reactiva, si se mide, se registra aparte en kVARh."
+    dificultad: 1

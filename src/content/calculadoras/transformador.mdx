@@ -1,0 +1,78 @@
+---
+codigo: C08
+titulo: "Transformador: relación, corrientes y cortocircuito"
+descripcion: "Calcula la relación de transformación, las corrientes nominales del primario y del secundario y la corriente de cortocircuito de un transformador monofásico o trifásico."
+categoria: transformadores
+lecciones: [M4-L01, M4-L02]
+normas: ["CEN, Sección 450.3", "CEN, Tabla 450.3(B)", "CEN, Sección 240.6(A)", "IEC 60076-1"]
+tablas: []
+advertencia: "El cortocircuito supone una red de potencia infinita en el primario: es un máximo. La protección de la Tabla 450.3(B) vale solo para transformadores de 600 V o menos."
+estado: generado
+---
+
+## Para qué sirve
+
+Con los datos de placa de un transformador (potencia, tensiones e impedancia) obtienes la relación de transformación, la corriente nominal de cada devanado y la corriente máxima de un cortocircuito en los bornes del secundario. Con esos números escoges conductores y protecciones, y compruebas la capacidad de interrupción de los interruptores del secundario.
+
+## Cómo usarla
+
+<Pasos>
+
+1. Elige monofásico o trifásico; en trifásico, también la conexión (Δ–Y, Y–Y, Δ–Δ o Y–Δ).
+2. Escribe la potencia en kVA y las tensiones del primario y del secundario. En trifásico van las de línea: para 208Y/120 V, escribe 208.
+3. Escribe la impedancia %Z de la placa para estimar el cortocircuito.
+
+</Pasos>
+
+«Cómo se calculó» muestra cada paso con tus datos.
+
+## Cómo se calcula
+
+<Formula nombre="Relación y corrientes nominales" variables={[{s:'a', d:'relación de transformación', u:'—'}, {s:'V_1,\\ V_2', d:'tensiones nominales del primario y del secundario (de línea en trifásico)', u:'V'}, {s:'S', d:'potencia nominal', u:'VA'}, {s:'I_1,\\ I_2', d:'corrientes nominales del primario y del secundario', u:'A'}]}>
+
+$$
+a = \frac{V_1}{V_2} = \frac{I_2}{I_1} \qquad I_{1\varphi} = \frac{S}{V} \qquad I_{3\varphi} = \frac{S}{\sqrt{3} \cdot V_L}
+$$
+
+</Formula>
+
+<Formula nombre="Cortocircuito en bornes del secundario" variables={[{s:'I_{cc}', d:'corriente de cortocircuito', u:'A'}, {s:'\\%Z', d:'impedancia de placa', u:'%'}]}>
+
+$$
+I_{cc} \approx \frac{I_2}{\%Z / 100}
+$$
+
+</Formula>
+
+La %Z es el porcentaje de la tensión nominal que hace circular la corriente nominal con el secundario en cortocircuito. Por eso, a tensión plena, la falla toma $100/\%Z$ veces la corriente nominal.
+
+<Revision id="c08-r01" tipo="tabla" severidad="alta" ref="CEN, Tabla 450.3(B)" confianza="media" estado="pendiente" motivo="Porcentajes y Nota 1 transcritos del NEC 2005/2008 y del CEN 2004; falta cotejarlos con el CEN 2009. La calculadora no muestra la protección hasta que la tabla esté verificada.">
+Para transformadores de 600 V o menos, la Tabla 450.3(B) fija el máximo de la protección en porcentaje de la corriente nominal. Solo en el primario: <ValorTabla tabla="cen-450-3-b" fila="Solo primario, primario de 9 A o más" columna="pct_primario" /> % con 9 A o más, <ValorTabla tabla="cen-450-3-b" fila="Solo primario, primario menor de 9 A" columna="pct_primario" /> % con menos de 9 A y <ValorTabla tabla="cen-450-3-b" fila="Solo primario, primario menor de 2 A" columna="pct_primario" /> % con menos de 2 A. En primario y secundario: <ValorTabla tabla="cen-450-3-b" fila="Primario y secundario, secundario de 9 A o más" columna="pct_primario" /> % en el primario y <ValorTabla tabla="cen-450-3-b" fila="Primario y secundario, secundario de 9 A o más" columna="pct_secundario" /> % en un secundario de 9 A o más. Solo en las columnas de 9 A o más se permite el valor normalizado inmediato superior (Nota 1).
+</Revision>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Transformador de poste para un taller" verificar={[{expr:'13800/240', esperado:57.5}, {expr:'25000/13800', esperado:1.81}, {expr:'25000/240', esperado:104.2}, {expr:'(25000/240)/(2.5/100)', esperado:4167}, {expr:'(25000/240)/(25000/13800)', esperado:57.5}]}>
+  <Datos>Transformador monofásico de 25 kVA, 13 800/240 V (secundario 120/240 V) · impedancia de placa: 2,5 %.</Datos>
+  <Paso n="1" titulo="Calcula la relación">$a = \dfrac{13\,800\ \text{V}}{240\ \text{V}} = 57{,}5$</Paso>
+  <Paso n="2" titulo="Corriente del primario">$I_1 = \dfrac{25\,000\ \text{VA}}{13\,800\ \text{V}} = 1{,}81\ \text{A}$</Paso>
+  <Paso n="3" titulo="Corriente del secundario">$I_2 = \dfrac{25\,000\ \text{VA}}{240\ \text{V}} = 104{,}2\ \text{A}$ <Porque>Para 120/240 V se usa la tensión entre los extremos, 240 V.</Porque></Paso>
+  <Paso n="4" titulo="Cortocircuito en el secundario">$I_{cc} \approx \dfrac{104{,}2\ \text{A}}{0{,}025} = 4167\ \text{A}$ <Porque>Es el máximo, sin contar la impedancia de la red ni la de los conductores.</Porque></Paso>
+  <Resultado>$a$ = 57,5; $I_1$ = 1,81 A; $I_2$ = 104,2 A; cortocircuito de hasta 4167 A (4,17 kA) en los bornes del secundario.</Resultado>
+  <Comprobacion>$I_2 / I_1 = 104{,}17 / 1{,}812 = 57{,}5 = a$ ✓</Comprobacion>
+</EjemploResuelto>
+
+## Limitaciones
+
+- No incluye la impedancia de la red ni la de los conductores: la corriente de falla real es menor.
+- En trifásico supone carga equilibrada y tensiones de línea.
+- Si la placa no trae la %Z, pídela al fabricante; no la supongas.
+- <Revision id="c08-r02" tipo="normativa" severidad="media" ref="CEN, Sección 450.3" confianza="media" estado="pendiente" motivo="Alcance de las Tablas 450.3(A) y 450.3(B) y remisión a 240.21 según el NEC 2005/2008 y las notas de la tabla cen-450-3-b; confirmar en el CEN 2009.">Con más de 600 V, como en el ejemplo, la protección sigue la Tabla 450.3(A), que esta calculadora no incluye. Tampoco calcula la protección de los conductores del secundario (CEN, Sección 240.21).</Revision>
+
+**Herramienta educativa; no reemplaza el diseño profesional ni la consulta del CEN.**
+
+## Referencias
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009), Sección 450.3 y Tabla 450.3(B) <Norma ref="CEN, Tabla 450.3(B)" />; Sección 240.6(A).
+- IEC 60076-1: referencia internacional sobre corriente nominal e impedancia de cortocircuito de transformadores de potencia.
+- Lecciones M4-L01 y M4-L02.

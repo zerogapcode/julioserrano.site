@@ -1,0 +1,34 @@
+---
+/**
+ * <CajaBornes conexion="estrella|triangulo" tipo="iec|nema" />
+ * Caja de 6 bornes de un motor trifásico generada en el build (SVG en línea, sin JS):
+ * fila superior U1 V1 W1, fila inferior W2 U2 V2. Estrella: puente W2–U2–V2.
+ * Triángulo: puentes U1–W2, V1–U2, W1–V2. NEMA: T1…T6 (T1=U1, T2=V1, T3=W1, T4=U2, T5=V2, T6=W2).
+ * Extras: alimentacion (L1–L3, defecto true), esquema (equivalente Y/Δ, defecto true), titulo, descripcion, pie.
+ */
+import { svgCajaBornes, type CajaBornesOpciones } from '../../lib/graficos/caja-bornes.ts';
+import { siguienteId } from '../../lib/graficos/svg.ts';
+
+interface Props extends CajaBornesOpciones {
+  /** Pie de figura (texto plano). */
+  pie?: string;
+}
+const { pie, ...opciones } = Astro.props;
+const id = siguienteId('caja-bornes', Astro.locals);
+const svg = svgCajaBornes(opciones, id);
+---
+<figure class="mx-figura grafico" data-grafico="caja-bornes">
+  <section class="mx-figura-lienzo grafico-lienzo" tabindex="0" aria-labelledby={`${id}-t`} data-pagefind-ignore set:html={svg} />
+  {pie && <figcaption class="mx-figura-pie">{pie}</figcaption>}
+</figure>
+
+<style is:global>
+  /* Gráficos paramétricos: bloque idéntico en los cinco componentes (≈ 230 B; pendiente de pasar a
+     prose.css). La base viene de .mx-figura / .mx-figura-lienzo (prose.css). En pantallas angostas el
+     SVG conserva un ancho mínimo para que los textos de 12–13 unidades se vean a ≥ 11 px, y el lienzo
+     se desplaza en horizontal (región enfocable con teclado, como <Tabla>). */
+  @media (max-width: 479.98px) {
+    .grafico > .grafico-lienzo { overflow-x: auto; padding: 4px; scrollbar-width: thin; scrollbar-color: var(--line-3) transparent; }
+    .grafico > .grafico-lienzo > svg { min-width: 440px; }
+  }
+</style>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" role="img" font-family="JetBrains Mono, monospace">
+<title>Principio del relé térmico: los bimetales empujan la barra de disparo</title>
+<desc>La corriente de cada fase pasa por un elemento calefactor junto a un bimetal: entre los bornes 1-2, 3-4 y 5-6. Con sobrecarga, los tres bimetales se curvan hacia la derecha y empujan la barra de disparo. Cuando la barra llega al punto fijado con el dial de ajuste Ir, el mecanismo de disparo conmuta los contactos auxiliares: abre el NC 95-96, que va en serie con la bobina del contactor, y cierra el NA 97-98, que enciende la lámpara de falla. El botón de rearme, en manual o automático, devuelve el mecanismo a su posición.</desc>
+<defs><marker id="m5l03f01a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--fg-2)"/></marker></defs>
+<g font-size="12" fill="var(--muted)" text-anchor="middle">
+<text x="60" y="34">1</text><text x="115" y="34">3</text><text x="170" y="34">5</text>
+<text x="60" y="262">2</text><text x="115" y="262">4</text><text x="170" y="262">6</text>
+<text x="60" y="18" fill="var(--fg)">L1</text><text x="115" y="18" fill="var(--fg)">L2</text><text x="170" y="18" fill="var(--fg)">L3</text>
+</g>
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<path d="M60 40 V60 M115 40 V60 M170 40 V60"/>
+<path d="M60 220 V248 M115 220 V248 M170 220 V248"/>
+</g>
+<g fill="none" stroke="var(--fault)" stroke-width="2">
+<path d="M60 60 l-8 8 l16 8 l-16 8 l16 8 l-16 8 l16 8 l-8 8 V220"/>
+<path d="M115 60 l-8 8 l16 8 l-16 8 l16 8 l-16 8 l16 8 l-8 8 V220"/>
+<path d="M170 60 l-8 8 l16 8 l-16 8 l16 8 l-16 8 l16 8 l-8 8 V220"/>
+</g>
+<g fill="none" stroke="var(--accent)" stroke-width="3">
+<path d="M78 70 Q80 140 92 176"/>
+<path d="M133 70 Q135 140 147 176"/>
+<path d="M188 70 Q190 140 202 176"/>
+</g>
+<g fill="none" stroke="var(--line-2)" stroke-width="2" stroke-dasharray="3 3">
+<path d="M78 70 V176 M133 70 V176 M188 70 V176"/>
+</g>
+<rect x="70" y="176" width="172" height="14" rx="3" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<path d="M244 183 H266" fill="none" stroke="var(--fg-2)" stroke-width="2" marker-end="url(#m5l03f01a)"/>
+<text x="156" y="210" font-size="12" text-anchor="middle" fill="var(--fg-2)">Barra de disparo</text>
+<rect x="268" y="160" width="74" height="48" rx="4" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="305" y="180" font-size="12" text-anchor="middle" fill="var(--fg)">Meca-</text>
+<text x="305" y="196" font-size="12" text-anchor="middle" fill="var(--fg)">nismo</text>
+<circle cx="305" cy="92" r="20" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<path d="M305 92 L318 78" stroke="var(--fg)" stroke-width="2"/>
+<path d="M305 112 V158" fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="305" y="58" font-size="12" text-anchor="middle" fill="var(--fg)">Dial Ir</text>
+<path d="M342 184 H370" fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M370 60 V270" fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-dasharray="5 4"/>
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<path d="M410 56 V78 H404 M410 96 L398 72 M410 96 V118"/>
+<path d="M410 176 V198 M398 202 L410 226 M410 226 V242"/>
+<path d="M370 87 H402 M370 214 H402" stroke-dasharray="3 3" stroke="var(--fg-2)"/>
+</g>
+<g font-size="12" fill="var(--fg)">
+<text x="418" y="66">95</text><text x="418" y="114">96</text>
+<text x="418" y="186">97</text><text x="418" y="240">98</text>
+<text x="420" y="91" fill="var(--muted)">NC</text>
+<text x="420" y="214" fill="var(--muted)">NA</text>
+</g>
+<rect x="276" y="268" width="60" height="22" rx="11" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<path d="M336 279 H370" fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="306" y="310" font-size="12" text-anchor="middle" fill="var(--fg)">Rearme M / A</text>
+<text x="16" y="296" font-size="12" fill="var(--accent)">Bimetal: se curva al calentarse</text>
+<text x="16" y="314" font-size="12" fill="var(--fault)">Calefactor: lleva la corriente</text>
+</svg>

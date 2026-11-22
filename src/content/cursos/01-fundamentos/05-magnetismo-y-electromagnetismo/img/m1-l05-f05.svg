@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 242" role="img" font-family="JetBrains Mono, monospace">
+<title>Corrientes parásitas en un núcleo macizo y en un núcleo de chapas aisladas</title>
+<text x="240" y="20" font-size="12" text-anchor="middle" fill="var(--accent)">Flujo Φ alterno, perpendicular al papel (⊗)</text>
+<text x="115" y="50" font-size="13" text-anchor="middle" fill="var(--fg)" font-weight="500">Núcleo macizo</text>
+<rect x="30" y="62" width="170" height="130" fill="var(--fg-2)" stroke="var(--fg)" stroke-width="2" fill-opacity="0.16"/>
+<rect x="46" y="76" width="138" height="102" fill="none" stroke="var(--fault)" stroke-width="2.2" rx="30"/><polygon points="119,76 112,79.5 112,72.5" fill="var(--fault)" stroke="none"/><polygon points="111,178 118,174.5 118,181.5" fill="var(--fault)" stroke="none"/>
+<rect x="72" y="98" width="86" height="58" fill="none" stroke="var(--fault)" stroke-width="1.8" rx="22"/><polygon points="119,98 112,101.5 112,94.5" fill="var(--fault)" stroke="none"/><polygon points="111,156 118,152.5 118,159.5" fill="var(--fault)" stroke="none"/>
+<circle cx="115" cy="127" r="8" fill="none" stroke="var(--accent)" stroke-width="2"/><line x1="110" y1="122" x2="120" y2="132" stroke="var(--accent)" stroke-width="1.6"/><line x1="110" y1="132" x2="120" y2="122" stroke="var(--accent)" stroke-width="1.6"/>
+<text x="115" y="214" font-size="12" text-anchor="middle" fill="var(--fg-2)">lazos grandes:</text>
+<text x="115" y="231" font-size="12" text-anchor="middle" fill="var(--fg-2)">mucha corriente y calor</text>
+<text x="365" y="50" font-size="13" text-anchor="middle" fill="var(--fg)" font-weight="500">Núcleo de chapas</text>
+<rect x="280" y="62" width="22" height="130" fill="var(--fg-2)" stroke="var(--fg)" stroke-width="1.4" fill-opacity="0.16"/>
+<rect x="285" y="76" width="12" height="102" fill="none" stroke="var(--fault)" stroke-width="1.4" rx="6"/>
+<polygon points="285,124 288,130 282,130" fill="var(--fault)" stroke="none"/>
+<polygon points="297,132 294,126 300,126" fill="var(--fault)" stroke="none"/>
+<rect x="304.7" y="62" width="22" height="130" fill="var(--fg-2)" stroke="var(--fg)" stroke-width="1.4" fill-opacity="0.16"/>
+<rect x="309.7" y="76" width="12" height="102" fill="none" stroke="var(--fault)" stroke-width="1.4" rx="6"/>
+<polygon points="309.7,124 312.7,130 306.7,130" fill="var(--fault)" stroke="none"/>
+<polygon points="321.7,132 318.7,126 324.7,126" fill="var(--fault)" stroke="none"/>
+<rect x="329.4" y="62" width="22" height="130" fill="var(--fg-2)" stroke="var(--fg)" stroke-width="1.4" fill-opacity="0.16"/>
+<rect x="334.4" y="76" width="12" height="102" fill="none" stroke="var(--fault)" stroke-width="1.4" rx="6"/>
+<polygon points="334.4,124 337.4,130 331.4,130" fill="var(--fault)" stroke="none"/>
+<polygon points="346.4,132 343.4,126 349.4,126" fill="var(--fault)" stroke="none"/>
+<rect x="354.1" y="62" width="22" height="130" fill="var(--fg-2)" stroke="var(--fg)" stroke-width="1.4" fill-opacity="0.16"/>
+<rect x="359.1" y="76" width="12" height="102" fill="none" stroke="var(--fault)" stroke-width="1.4" rx="6"/>
+<polygon points="359.1,124 362.1,130 356.1,130" fill="var(--fault)" stroke="none"/>
+<polygon points="371.1,132 368.1,126 374.1,126" fill="var(--fault)" stroke="none"/>
+<rect x="378.8" y="62" width="22" height="130" fill="var(--fg-2)" stroke="var(--fg)" stroke-width="1.4" fill-opacity="0.16"/>
+<rect x="383.8" y="76" width="12" height="102" fill="none" stroke="var(--fault)" stroke-width="1.4" rx="6"/>
+<polygon points="383.8,124 386.8,130 380.8,130" fill="var(--fault)" stroke="none"/>
+<polygon points="395.8,132 392.8,126 398.8,126" fill="var(--fault)" stroke="none"/>
+<rect x="403.5" y="62" width="22" height="130" fill="var(--fg-2)" stroke="var(--fg)" stroke-width="1.4" fill-opacity="0.16"/>
+<rect x="408.5" y="76" width="12" height="102" fill="none" stroke="var(--fault)" stroke-width="1.4" rx="6"/>
+<polygon points="408.5,124 411.5,130 405.5,130" fill="var(--fault)" stroke="none"/>
+<polygon points="420.5,132 417.5,126 423.5,126" fill="var(--fault)" stroke="none"/>
+<rect x="428.2" y="62" width="22" height="130" fill="var(--fg-2)" stroke="var(--fg)" stroke-width="1.4" fill-opacity="0.16"/>
+<rect x="433.2" y="76" width="12" height="102" fill="none" stroke="var(--fault)" stroke-width="1.4" rx="6"/>
+<polygon points="433.2,124 436.2,130 430.2,130" fill="var(--fault)" stroke="none"/>
+<polygon points="445.2,132 442.2,126 448.2,126" fill="var(--fault)" stroke="none"/>
+<text x="365" y="214" font-size="12" text-anchor="middle" fill="var(--fg-2)">chapas aisladas:</text>
+<text x="365" y="231" font-size="12" text-anchor="middle" fill="var(--fg-2)">lazos chicos, poco calor</text>
+</svg>

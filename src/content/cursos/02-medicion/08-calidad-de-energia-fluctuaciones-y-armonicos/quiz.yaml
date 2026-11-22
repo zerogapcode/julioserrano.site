@@ -1,0 +1,113 @@
+# Autoevaluación de M2-L08 · Calidad de energía: huecos, desbalance y armónicos
+# 8 preguntas; p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "Un analizador conectado en un tablero de 480 V registra que la tensión bajó a 216 V durante 0,4 s y volvió sola. ¿Qué evento fue?"
+    opciones:
+      - { texto: "Un hueco de tensión.", correcta: true, retro: "Correcto: 216 V es el 45 % de 480 V, entre 10 % y 90 %, y 0,4 s está entre medio ciclo y un minuto." }
+      - { texto: "Una interrupción.", retro: "Para ser una interrupción, la tensión tendría que bajar de 10 % de la nominal, unos 48 V. Aquí quedó en 45 %." }
+      - { texto: "Una subtensión sostenida.", retro: "Una subtensión sostenida dura más de un minuto. Este evento duró 0,4 s." }
+      - { texto: "Un transitorio.", retro: "Un transitorio dura microsegundos o milisegundos, como el pico de un rayo. Aquí la tensión se mantuvo baja durante 0,4 s." }
+    explicacion: "216 V / 480 V = 0,45: la tensión quedó en 45 % de la nominal durante 0,4 s. Con los umbrales de IEEE 1159 (en revisión técnica), una caída a entre 10 % y 90 % durante medio ciclo a un minuto es un hueco de tensión. Es el evento más frecuente y basta para que suelten los contactores."
+    dificultad: 1
+
+  - id: p02
+    tipo: relacionar
+    enunciado: "Relaciona cada problema registrado con la protección que corresponde."
+    pares:
+      - { izquierda: "Sobretensiones sostenidas por un neutro flojo en la acometida", derecha: "Protector de tensión con retardo de reconexión" }
+      - { izquierda: "Pérdida de una fase en la alimentación de una bomba", derecha: "Relé de supervisión de red en serie con la bobina del contactor" }
+      - { izquierda: "Transitorios por rayos que llegan por la acometida", derecha: "Dispositivo de protección contra sobretensiones (DPS)" }
+      - { izquierda: "Huecos que reinician el PLC de la línea", derecha: "UPS para el PLC y el mando" }
+      - { izquierda: "Corriente armónica en la entrada de un variador", derecha: "Reactor de línea en la entrada del variador" }
+    explicacion: "Cada perturbación tiene su protección. El protector de tensión desconecta cuando la tensión sale de su banda, pero es lento para un transitorio: eso lo limita el DPS. El relé de supervisión vigila las tres fases de un motor y abre su 11-14 en serie con la bobina. La UPS sostiene el mando durante un hueco, y el reactor de línea reduce la corriente armónica del variador."
+    dificultad: 1
+
+  - id: p03
+    tipo: numerica
+    enunciado: "En la entrada de un variador de seis pulsos, el analizador mide: fundamental 40 A; 5.º armónico 12 A; 7.º, 8 A; 11.º, 4 A. ¿Cuál es la distorsión armónica total de la corriente (THDi)?"
+    respuesta: { valor: 37.4, unidad: "%", tolerancia: { abs: 0.3 }, decimales: 1 }
+    verificar: { expr: "100*sqrt(12^2+8^2+4^2)/40" }
+    erroresComunes:
+      - { valor: 60, tolerancia: { abs: 0.5 }, retro: "Sumaste los armónicos directamente (12 + 8 + 4 = 24 A). Se suman como cuadrados: raíz de 12² + 8² + 4²." }
+      - { valor: 35.0, tolerancia: { abs: 0.3 }, retro: "Dividiste entre la corriente eficaz total (42,7 A). La THD se calcula sobre la fundamental: 40 A." }
+    explicacion: "THDi = 100 · √(12² + 8² + 4²) / 40 = 100 · √224 / 40 = 100 · 14,97 / 40 = 37,4 %. Un variador de seis pulsos genera sobre todo el 5.º y el 7.º armónico; un reactor de línea en su entrada los reduce."
+    dificultad: 2
+
+  - id: p04
+    tipo: numerica
+    enunciado: "Un subtablero de 208Y/120 V alimenta computadoras, con la carga balanceada. En cada fase, la fundamental es de 15 A y el 3.er armónico, de 9 A; los demás armónicos son despreciables. ¿Qué corriente lleva el neutro?"
+    respuesta: { valor: 27, unidad: "A", tolerancia: { abs: 0.5 }, decimales: 0 }
+    verificar: { expr: "3*9" }
+    erroresComunes:
+      - { valor: 0, tolerancia: { abs: 0.5 }, retro: "Así sería con cargas lineales. Las fundamentales se cancelan, pero los terceros armónicos de las tres fases están en fase y se suman." }
+      - { valor: 9, tolerancia: { abs: 0.5 }, retro: "Ese es el tercer armónico de una sola fase. En el neutro se suman los de las tres." }
+      - { valor: 45, tolerancia: { abs: 0.5 }, retro: "Sumaste las fundamentales. Esas, desfasadas 120°, se cancelan en el neutro." }
+      - { valor: 52.5, tolerancia: { abs: 0.5 }, retro: "Sumaste las corrientes eficaces completas de las fases. Solo se suman los terceros armónicos." }
+    explicacion: "El 3.er armónico se desfasa 3 × 120° = 360° entre fases: queda en fase en las tres y se suma en el neutro, I_N = 3 · 9 A = 27 A. Cada fase lleva √(15² + 9²) = 17,5 A, así que el neutro lleva más corriente que las fases."
+    dificultad: 2
+
+  - id: p05
+    tipo: encontrar-falla
+    enunciado: "Revisa el esquema y el síntoma. ¿Cuál es el elemento defectuoso más probable?"
+    esquema: |
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F4 = rele-supervision
+      F2 = rele-termico
+      S1 = pulsador "Paro"
+      S2 = pulsador "Marcha"
+      K1 = contactor
+      H1 = lampara verde "Marcha"
+      H2 = lampara ambar "Falla"
+      H3 = lampara ambar "Falla de red"
+      retardo: F4 5s
+      via: F4[11-14] {2} F2[95-96] {3} S1[11-12] {4} ( S2[13-14] | K1[13-14] ) {5} K1
+      via: K1[43-44] H1
+      via: F2[97-98] H2
+      via: F4[11-12] H3
+    sintoma: "Con el motor en marcha se pierde la fase L3. -H3 «Falla de red» enciende, pero el motor sigue girando y zumbando hasta que, un rato después, dispara -F2 y enciende -H2."
+    candidatos:
+      - { id: "F4:11-14", etiqueta: "-F4 (11-14) y su cableado", correcta: true, retro: "Correcto: -H3 encendió, así que -F4 detectó la falla y cerró su 11-12. Su 11-14 debió abrir y soltar a -K1 al instante. Si el motor siguió, algo mantiene cerrado ese camino: un puente entre los bornes 11 y 14." }
+      - { id: "F4:11-12", etiqueta: "-F4 (11-12) y la lámpara -H3", retro: "Esa parte funcionó: -H3 encendió y avisó la falla de red. El problema está en el camino que debía abrir." }
+      - { id: "F2:95-96", etiqueta: "-F2 (95-96)", retro: "-F2 hizo su trabajo: disparó por la sobrecorriente, aunque tarde. No le toca detectar la falta de fase al instante." }
+      - { id: "K1:13-14", etiqueta: "-K1 (13-14), la retención", retro: "La retención solo sostiene la bobina mientras el camino de arriba esté cerrado. Si -F4 hubiera abierto su 11-14, -K1 habría soltado igual." }
+      - { id: "F3", etiqueta: "Fusible de mando -F3", retro: "Si -F3 estuviera fundido no habría mando: ni -K1 ni -H3 tendrían tensión." }
+    explicacion: "-H3 encendida demuestra que -F4 vio la falta de fase y cerró su 11-12; entonces su 11-14 tuvo que abrir y -K1 debía soltar al instante. Como el motor siguió en dos fases, alguien puenteó los bornes 11 y 14, quizá porque «disparaba mucho». Con el tablero sin tensión y bloqueado, quita el puente y busca la causa de los disparos: tensión baja, desbalance o un ajuste equivocado."
+    dificultad: 3
+
+  - id: p06
+    tipo: verdadero-falso
+    enunciado: "En un tablero con muchas fuentes electrónicas, el factor de potencia real (P/S) es igual al cos φ que muestra el analizador."
+    respuesta: false
+    retroVerdadero: "Es falso: los armónicos suben la corriente eficaz, y con ella S, sin aportar potencia activa. El FP real queda por debajo del cos φ."
+    retroFalso: "Correcto: el cos φ es el factor de potencia de desplazamiento, solo de la fundamental. Con armónicos, el FP real es menor."
+    explicacion: "Con la tensión casi senoidal, FP = cos φ₁ / √(1 + THDi²). Con cos φ₁ = 0,98 y THDi = 68,7 %, el FP real es 0,81. Los capacitores corrigen el desplazamiento, no la distorsión."
+    dificultad: 2
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M2-L02
+    enunciado: "Mides la corriente de un circuito de computadoras con una pinza de respuesta promedio y con una pinza TRMS. ¿Qué esperas?"
+    opciones:
+      - { texto: "La TRMS marca más, y su lectura es la correcta.", correcta: true, retro: "Correcto: la corriente llega en pulsos altos y angostos; la pinza de respuesta promedio, calibrada para senoidales, marca de menos." }
+      - { texto: "Las dos marcan lo mismo, porque la frecuencia es de 60 Hz.", retro: "Solo coinciden con ondas senoidales. La corriente de una fuente electrónica está deformada." }
+      - { texto: "La de respuesta promedio marca más, y su lectura es la correcta.", retro: "Es al revés: con pulsos angostos y altos, la de respuesta promedio se queda corta." }
+      - { texto: "La TRMS marca menos, porque no ve los armónicos.", retro: "La TRMS es justo la que incluye los armónicos en su lectura: mide el verdadero valor eficaz." }
+    explicacion: "Un instrumento de respuesta promedio mide el promedio de la onda rectificada y lo multiplica por 1,11, el factor de una senoidal. Con una corriente en pulsos ese factor no vale y la lectura queda baja. Con cargas no lineales, mide con un instrumento TRMS."
+    dificultad: 1
+
+  - id: p08
+    tipo: numerica
+    repasoDe: M2-L03
+    enunciado: "Mides entre fases en los bornes de un motor: 474 V, 486 V y 471 V. ¿Cuál es el desbalance de tensión según NEMA MG 1?"
+    respuesta: { valor: 1.9, unidad: "%", tolerancia: { abs: 0.1 }, decimales: 1 }
+    verificar: { expr: "100*max(abs(474-477), abs(486-477), abs(471-477))/((474+486+471)/3)" }
+    erroresComunes:
+      - { valor: 3.1, tolerancia: { abs: 0.1 }, retro: "Usaste la diferencia entre la mayor y la menor (15 V). NEMA usa la mayor desviación respecto del promedio: 9 V." }
+      - { valor: 1.3, tolerancia: { abs: 0.05 }, retro: "Tomaste la desviación de 471 V (6 V). La mayor es la de 486 V: 9 V." }
+    explicacion: "Promedio: (474 + 486 + 471) / 3 = 477 V. Desviaciones: 3 V, 9 V y 6 V; la mayor es 9 V. Desbalance = 100 · 9 / 477 = 1,9 %. Por encima de 1 %, NEMA MG 1 indica reducir la potencia del motor."
+    dificultad: 2

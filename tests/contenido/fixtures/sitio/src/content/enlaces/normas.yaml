@@ -1,0 +1,20 @@
+categoria: normas
+titulo: "Normas"
+orden: 1
+descripcion: "Normas de referencia."
+enlaces:
+  - titulo: "Ejemplo"
+    url: "https://example.org/a"
+    descripcion: "Uno."
+    idioma: es
+    tipo: norma
+    costo: gratis
+    verificado: 2026-11-18
+  - titulo: "Repetido"
+    url: "https://example.org/a"
+    descripcion: "Dos."
+    idioma: es
+    tipo: norma
+    costo: gratis
+    verificado: 2026-11-18
+    lecciones: [M9-L01]

@@ -1,0 +1,302 @@
+---
+/**
+ * C14 · Desbalance de tensión y reducción de potencia. Sin props.
+ * Lógica pura: src/lib/calc/desbalance-de-tension.ts. Elemento: ./calc-desbalance.ts.
+ * La tabla nema-mg1-desbalance se importa AQUÍ (en el servidor) desde src/data/tablas; al navegador
+ * solo viajan los puntos de la curva (data-curva). La gráfica de la curva se dibuja en el servidor con
+ * esos puntos y el elemento solo mueve el punto de trabajo.
+ * Viene cargada con el ejemplo de la página (194, 204 y 202 V; 10 HP).
+ * Todo el contenido dinámico se escribe dentro de .c14 (estilos :global con ámbito en ese nodo).
+ */
+import tabla from '../../../data/tablas/nema-mg1-desbalance.json';
+import { formatearNumero } from '../../../lib/markdown/numeros.ts';
+import {
+  CAMPOS_I,
+  CAMPOS_V,
+  ETIQUETAS_I,
+  ETIQUETAS_V,
+  GRAFICA as G,
+  curvaDesdeTabla,
+  escalaGrafica,
+  fmtFactor,
+  limiteCurva,
+  limiteSinReduccion,
+  xGrafica,
+  yGrafica,
+} from '../../../lib/calc/desbalance-de-tension.ts';
+
+const id = 'c14';
+const curva = curvaDesdeTabla(tabla);
+const revision = !curva.verificado;
+const e = escalaGrafica(curva);
+const ej: Record<string, string> = { V1: '194', V2: '204', V3: '202', I1: '', I2: '', I3: '', P: '10', unidadP: 'HP' };
+
+// Gráfica: todo sale de la curva (nada escrito a mano).
+const r1 = (x: number): string => x.toFixed(1);
+const linea = curva.puntos.map((p) => `${r1(xGrafica(p.pct, e))},${r1(yGrafica(p.factor, e))}`).join(' ');
+const ticksX = Array.from({ length: e.pctMax + 1 }, (_, i) => i);
+const ticksY: number[] = [];
+for (let k = Math.round(e.fMin / 0.05); k <= Math.round(e.fMax / 0.05); k++) ticksY.push(Number((k * 0.05).toFixed(2)));
+const lim1 = limiteSinReduccion(curva);
+const lim2 = limiteCurva(curva);
+const xFin = xGrafica(lim2, e);
+const primero = curva.puntos[0]!;
+const ultimo = curva.puntos[curva.puntos.length - 1]!;
+const pct = (x: number): string => `${formatearNumero(x)} %`;
+const descripcion =
+  `Factor de reducción frente al desbalance de tensión: vale ${fmtFactor(primero.factor)} hasta ${pct(lim1)}, ` +
+  `baja casi en línea recta hasta ${fmtFactor(ultimo.factor)} en ${pct(lim2)}, donde termina la curva. ` +
+  `Más allá no se recomienda operar el motor. El punto marca el desbalance calculado.`;
+---
+<calc-desbalance-tension class="c14" data-curva={JSON.stringify(curva)} data-ejemplo={JSON.stringify(ej)}>
+  <form class="c14-form" novalidate aria-describedby={`${id}-intro`}>
+    <p class="c14-intro" id={`${id}-intro`}>
+      Escribe las tres tensiones entre fases medidas en los bornes del motor, con coma o punto decimal. Las corrientes
+      y la potencia son opcionales. El resultado se actualiza mientras escribes.
+    </p>
+
+    <fieldset class="c14-grupo">
+      <legend>Tensiones entre fases</legend>
+      <div class="c14-campos">
+        {CAMPOS_V.map((c, i) => (
+          <div class="c14-campo">
+            <label for={`${id}-${c}`}>Tensión {ETIQUETAS_V[i]}</label>
+            <span class="c14-entrada">
+              <input id={`${id}-${c}`} name={c} type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej[c]} aria-describedby={`${id}-${c}-e`} />
+              <span class="c14-u" aria-hidden="true">V</span>
+            </span>
+            <p class="c14-error" id={`${id}-${c}-e`} data-error={c}></p>
+          </div>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="c14-grupo">
+      <legend>Corrientes de línea (opcional)</legend>
+      <p class="c14-ayuda" id={`${id}-I-a`}>Una fase a la vez con la pinza, con el motor en carga.</p>
+      <div class="c14-campos">
+        {CAMPOS_I.map((c, i) => (
+          <div class="c14-campo">
+            <label for={`${id}-${c}`}>Corriente {ETIQUETAS_I[i]}</label>
+            <span class="c14-entrada">
+              <input id={`${id}-${c}`} name={c} type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej[c]} aria-describedby={`${id}-I-a ${id}-${c}-e`} />
+              <span class="c14-u" aria-hidden="true">A</span>
+            </span>
+            <p class="c14-error" id={`${id}-${c}-e`} data-error={c}></p>
+          </div>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="c14-campo c14-potencia">
+      <label for={`${id}-P`}>Potencia de placa (opcional)</label>
+      <span class="c14-entrada">
+        <input id={`${id}-P`} name="P" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej['P']} aria-describedby={`${id}-P-a ${id}-P-e`} />
+        <select name="unidadP" class="c14-sel" aria-label="Unidad de la potencia">
+          <option value="HP" selected>HP</option>
+          <option value="kW">kW</option>
+        </select>
+      </span>
+      <p class="c14-ayuda" id={`${id}-P-a`}>Para calcular la potencia que el motor puede dar con ese desbalance.</p>
+      <p class="c14-error" id={`${id}-P-e`} data-error="P"></p>
+    </div>
+
+    <div class="c14-acciones">
+      <button type="submit" class="btn btn-primary">Calcular</button>
+      <button type="button" class="btn" data-accion="ejemplo">Ejemplo</button>
+      <button type="button" class="btn" data-accion="limpiar">Limpiar</button>
+    </div>
+  </form>
+
+  <output class="c14-resumen" id={`${id}-resumen`} aria-live="polite" aria-atomic="true">
+    Necesitas JavaScript activo para usar esta calculadora.
+  </output>
+
+  <div class="c14-res" data-res hidden>
+    <div class="c14-dictamen" data-dictamen></div>
+    <div class="c14-cifras" data-cifras></div>
+    <ul class="c14-avisos" data-avisos hidden></ul>
+
+    <figure class="c14-fig">
+      <div class="c14-barras" data-barras></div>
+      <figcaption>
+        Desviación de cada lectura respecto del promedio: a la izquierda, por debajo; a la derecha, por encima. La más
+        larga define el desbalance.
+      </figcaption>
+    </figure>
+
+    <figure class="c14-fig" data-fig-curva>
+      <svg class="c14-svg" viewBox={`0 0 ${G.ancho} ${G.alto}`} role="img" aria-labelledby={`${id}-curva-t ${id}-curva-d`}>
+        <title id={`${id}-curva-t`}>Curva de reducción de potencia por desbalance de tensión</title>
+        <desc id={`${id}-curva-d`}>{descripcion}</desc>
+        <rect class="zona" x={r1(xFin)} y={G.yArriba} width={r1(G.x1 - xFin)} height={G.yAbajo - G.yArriba} />
+        <text class="zona-txt" transform={`translate(${r1((xFin + G.x1) / 2 + 5)} ${r1((G.yArriba + G.yAbajo) / 2)}) rotate(-90)`} text-anchor="middle">No operar</text>
+        {ticksX.map((t) => (
+          <g>
+            <line class="rejilla" x1={r1(xGrafica(t, e))} x2={r1(xGrafica(t, e))} y1={G.yArriba} y2={G.yAbajo} />
+            <text x={r1(xGrafica(t, e))} y={G.yAbajo + 20} text-anchor="middle">{t}</text>
+          </g>
+        ))}
+        {ticksY.map((f) => (
+          <g>
+            <line class="rejilla" x1={G.x0} x2={G.x1} y1={r1(yGrafica(f, e))} y2={r1(yGrafica(f, e))} />
+            <text x={G.x0 - 7} y={r1(yGrafica(f, e) + 5)} text-anchor="end">{fmtFactor(f)}</text>
+          </g>
+        ))}
+        <line class="eje" x1={G.x0} x2={G.x1} y1={G.yAbajo} y2={G.yAbajo} />
+        <line class="eje" x1={G.x0} x2={G.x0} y1={G.yArriba} y2={G.yAbajo} />
+        <text class="tit" x={G.x0} y={G.yArriba - 12}>Factor de reducción</text>
+        <text class="tit" x={r1((G.x0 + G.x1) / 2)} y={G.alto - 8} text-anchor="middle">Desbalance de tensión (%)</text>
+        <polyline class="curva" points={linea} />
+        <g class="marca" data-marca display="none">
+          <line class="guia" data-guia-v x1="0" x2="0" y1="0" y2={G.yAbajo} />
+          <line class="guia" data-guia-h x1={G.x0} x2="0" y1="0" y2="0" />
+          <circle data-punto cx="0" cy="0" r="6" />
+          <text class="marca-txt" data-marca-txt x="0" y="0"></text>
+        </g>
+      </svg>
+      <figcaption>
+        Curva de <span class="nw">{curva.fuente}</span>, leída cada 0,5 %; entre filas se interpola en línea recta.
+        {revision && <span class="c14-rev">En revisión técnica</span>}
+      </figcaption>
+    </figure>
+
+    <details class="c14-pasos">
+      <summary>Cómo se calculó</summary>
+      <ol data-pasos></ol>
+    </details>
+  </div>
+</calc-desbalance-tension>
+
+<script>
+  import { definirCalculadoraDesbalance } from './calc-desbalance.ts';
+  definirCalculadoraDesbalance();
+</script>
+
+<style>
+  .c14 { display: block; background: var(--panel); border: 1px solid var(--line-2); padding: 20px; }
+  .c14-form { display: grid; gap: 18px; }
+  .c14-form > *, .c14-res > * { min-width: 0; }
+  .c14-intro { margin: 0; font-size: 16px; color: var(--muted); }
+  .c14-grupo { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .c14-grupo legend, .c14-campo label {
+    padding: 0; margin-bottom: 6px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--fg-2);
+  }
+  .c14-grupo legend { margin-bottom: 8px; color: var(--fg); }
+  .c14-grupo > .c14-ayuda { margin: -4px 0 10px; }
+  .c14-campos { display: grid; gap: 12px 18px; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); }
+  .c14-campo { display: flex; flex-direction: column; min-width: 0; }
+  .c14-campo label { display: block; }
+  .c14-potencia { max-width: 22rem; }
+  .c14-entrada { display: flex; align-items: center; gap: 8px; }
+  .c14-entrada input, .c14-sel {
+    height: 46px; border-radius: 0; background: var(--input); border: 1px solid var(--field-border); color: var(--fg);
+    font-family: var(--mono); font-size: 17px;
+  }
+  .c14-entrada input { flex: 1 1 auto; min-width: 0; width: 100%; padding: 0 12px; }
+  .c14-sel { flex: 0 0 auto; padding: 0 8px; }
+  .c14-entrada input:focus-visible, .c14-sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .c14-entrada input[aria-invalid="true"] { border-color: var(--fault); }
+  .c14-u { flex: 0 0 1.4em; font-family: var(--mono); font-size: 15px; color: var(--fg-2); }
+  .c14-ayuda { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted-2); }
+  .c14-error { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--fault); }
+  .c14-error:empty { display: none; }
+  .c14-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+  .c14-acciones .btn { min-height: 44px; font-size: 16px; padding: 0 18px; }
+
+  .c14-resumen {
+    display: block; margin: 20px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent);
+    background: var(--card); font-size: 17px; line-height: 1.5;
+  }
+  .c14-resumen[data-estado="incompleto"] { border-left-color: var(--line-3); color: var(--fg-2); }
+  .c14-resumen[data-estado="error"] { border-left-color: var(--fault); }
+  .c14-res { display: grid; gap: 18px; margin-top: 18px; min-width: 0; }
+
+  .c14-rev, .c14 :global(.c14-rev) {
+    display: inline-block; margin: 0 0 0 .5em; padding: 0 .45em; border: 1px dashed var(--accent);
+    color: var(--accent); font-family: var(--mono); font-size: 11px; font-weight: 500; line-height: 20px;
+    letter-spacing: .04em; text-transform: uppercase; vertical-align: .15em; white-space: nowrap;
+  }
+  .c14 :global(.nw) { white-space: nowrap; }
+
+  .c14-dictamen { padding: 10px 14px; border: 1px solid var(--line-2); border-left: 3px solid var(--line-3); background: var(--card); }
+  .c14-dictamen[data-estado="normal"] { border-left-color: var(--ok); }
+  .c14-dictamen[data-estado="reducir"] { border-left-color: var(--accent); }
+  .c14-dictamen[data-estado="no-operar"] { border-left-color: var(--fault); }
+  .c14-dictamen :global(p) { margin: 0; font-size: 15px; line-height: 1.5; }
+  .c14-dictamen :global(p + p) { margin-top: 4px; color: var(--fg-2); }
+  .c14-dictamen :global(.chip) {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+    font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2);
+  }
+  .c14-dictamen :global(.chip .c14-rev), .c14-cifras :global(.c14-rev) { margin-left: 0; }
+  .c14-dictamen[data-estado="normal"] :global(.chip strong) { color: var(--ok); }
+  .c14-dictamen[data-estado="reducir"] :global(.chip strong) { color: var(--accent); }
+  .c14-dictamen[data-estado="no-operar"] :global(.chip strong) { color: var(--fault); }
+
+  .c14-cifras { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); }
+  .c14-cifras :global(dl) { margin: 0; padding: 12px 14px; background: var(--card); border: 1px solid var(--line-2); min-width: 0; }
+  .c14-cifras :global(dl.principal) { border-color: var(--accent); }
+  .c14-cifras :global(dt) { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); }
+  .c14-cifras :global(dd) { margin: 0; }
+  .c14-cifras :global(.valor) { font-family: var(--mono); font-size: 22px; line-height: 1.3; color: var(--fg); margin-right: .5em; }
+  .c14-cifras :global(.principal .valor) { color: var(--accent); }
+  .c14-cifras :global(.detalle) { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+  .c14-avisos { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .c14-avisos :global(li) { padding: 8px 12px; border-left: 3px solid var(--fault); background: var(--card); font-size: 15px; line-height: 1.5; }
+  .c14-avisos :global(li)::before { content: 'Atención: '; font-weight: 600; color: var(--fault); }
+
+  .c14-fig { margin: 0; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); }
+  .c14-fig figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .c14-barras { display: grid; gap: 14px; }
+  .c14-barras :global(p) { margin: 0 0 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); }
+  .c14-barras :global(ul) { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .c14-barras :global(li) {
+    display: grid; gap: 4px 10px; align-items: center; font-family: var(--mono); font-size: 15px;
+    grid-template-columns: 3.6rem 5.2rem 1fr 4.6rem; grid-template-areas: 'nom val pista dev';
+  }
+  .c14-barras :global(.nom) { grid-area: nom; color: var(--fg-2); }
+  .c14-barras :global(.val) { grid-area: val; color: var(--fg); white-space: nowrap; }
+  .c14-barras :global(.dev) { grid-area: dev; justify-self: end; color: var(--fg-2); white-space: nowrap; }
+  .c14-barras :global(.max .dev) { color: var(--accent); font-weight: 600; }
+  .c14-barras :global(.pista) {
+    grid-area: pista; position: relative; display: block; height: 14px; background: var(--card); border: 1px solid var(--line-2);
+  }
+  .c14-barras :global(.pista)::after { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--fg-2); }
+  .c14-barras :global(.barra) { position: absolute; top: 0; bottom: 0; background: var(--fg-2); }
+  .c14-barras :global(.max .barra) { background: var(--accent); }
+
+  .c14-svg { display: block; width: 100%; height: auto; max-width: 440px; }
+  .c14-svg text { font-family: var(--mono); font-size: 16px; fill: var(--fg-2); }
+  .c14-svg .tit { fill: var(--fg); }
+  .c14-svg .rejilla { stroke: var(--line-2); stroke-width: 1; }
+  .c14-svg .eje { stroke: var(--fg-2); stroke-width: 1.5; }
+  .c14-svg .zona { fill: var(--fault); fill-opacity: .12; }
+  .c14-svg .zona-txt { fill: var(--fault); font-size: 15px; letter-spacing: .04em; }
+  .c14-svg .curva { fill: none; stroke: var(--fg); stroke-width: 2.5; stroke-linejoin: round; }
+  .c14-svg .guia { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .c14-svg circle { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+  .c14-svg .marca-txt { fill: var(--accent); font-weight: 600; }
+
+  .c14-pasos { border: 1px solid var(--line-2); background: var(--card); padding: 0 14px; }
+  .c14-pasos[open] { padding-bottom: 12px; }
+  .c14-pasos > summary {
+    min-height: 44px; display: flex; align-items: center; cursor: pointer;
+    font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .c14-pasos ol { margin: 4px 0 0; padding-left: 1.5em; display: grid; gap: 12px; }
+  .c14-pasos :global(li) { font-size: 16px; line-height: 1.55; }
+  .c14-pasos :global(li)::marker { font-family: var(--mono); color: var(--accent); }
+  .c14-pasos :global(.tit) { display: block; font-weight: 600; color: var(--fg); }
+  .c14-pasos :global(.f) { display: block; font-family: var(--mono); font-size: 14.5px; color: var(--fg-2); overflow-wrap: anywhere; }
+  .c14-pasos :global(.f strong) { color: var(--accent); font-weight: 500; }
+  .c14-pasos :global(.n) { display: block; font-size: 14.5px; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .c14 { padding: 14px; }
+    .c14-fig { padding: 10px 8px; }
+    .c14-barras :global(li) { grid-template-columns: 3.6rem 1fr auto; grid-template-areas: 'nom val dev' 'pista pista pista'; }
+  }
+</style>

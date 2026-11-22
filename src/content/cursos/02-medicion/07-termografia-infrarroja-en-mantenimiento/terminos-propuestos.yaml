@@ -1,0 +1,35 @@
+# Términos que usa M2-L07 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: termograma
+    termino: "termograma"
+    ingles: "thermogram"
+    categoria: medicion
+    definicion: "Imagen que produce una cámara termográfica, en la que cada píxel representa la temperatura calculada de la superficie a partir de su radiación infrarroja."
+    sinonimos: ["termogramas", "imagen térmica", "imágenes térmicas"]
+    relacionados: [termografia-infrarroja, camara-termografica, delta-t]
+    leccion: M2-L07
+  - slug: punto-caliente
+    termino: "punto caliente"
+    ingles: "hot spot"
+    categoria: medicion
+    definicion: "Zona de un equipo eléctrico más caliente que sus similares o que su entorno, casi siempre por una conexión floja u oxidada, una sobrecarga o un contacto dañado."
+    sinonimos: ["puntos calientes"]
+    relacionados: [termografia-infrarroja, delta-t, efecto-joule]
+    leccion: M2-L07
+  - slug: resistencia-de-contacto
+    termino: "resistencia de contacto"
+    ingles: "contact resistance"
+    categoria: fundamentos
+    definicion: "Resistencia que aparece en la unión entre dos piezas conductoras, como un terminal y su cable; crece si la unión está floja, sucia u oxidada y produce calor por efecto Joule."
+    sinonimos: []
+    relacionados: [efecto-joule, borne, par-de-apriete]
+    leccion: M2-L07
+  - slug: factor-de-transmision
+    termino: "factor de transmisión"
+    ingles: "transmission factor"
+    categoria: medicion
+    definicion: "Fracción de la radiación infrarroja que deja pasar una ventana infrarroja o una lente; se configura en la cámara para no leer temperaturas más bajas que las reales."
+    sinonimos: ["transmisión de la ventana", "transmisividad"]
+    relacionados: [ventana-infrarroja, camara-termografica, emisividad]
+    leccion: M2-L07

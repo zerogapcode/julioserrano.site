@@ -1,0 +1,96 @@
+---
+/**
+ * <Esquema codigo={`…DSL…`} titulo="…" id?="m5-l04-f03" estado?={{ pulsados: ['S2'], energizados: ['K1'] }} />
+ * Esquema de mando (y de potencia, si el DSL tiene «potencia:») generado en el build a partir del
+ * DSL de docs/escritura/esquemas-dsl.md, con un estado concreto resaltado. Sin JS.
+ * Un error del DSL rompe el build con la línea y la columna.
+ * Estos estilos globales (.esquema…) también sirven a los bloques ```esquema``` de remark-esquema
+ * y los usa scripts/esquema-png.ts: son la única fuente de estilo de las figuras de esquemas.
+ */
+import '../../styles/iec.css';
+import { figuraEsquema, textoErrores, type EstadoEsquema } from '../../lib/ladder/index.ts';
+
+interface Props {
+  /** Texto del esquema en el DSL (plantilla literal sin ${…}). */
+  codigo: string;
+  /** Título visible de la figura y nombre accesible del SVG. */
+  titulo: string;
+  /** Id de la figura (único en la página), p. ej. «m5-l04-f03». */
+  id?: string;
+  /** Estado resaltado: pulsados, energizados, disparados, vivos. */
+  estado?: EstadoEsquema;
+}
+
+const { codigo, titulo, id, estado } = Astro.props;
+if (typeof codigo !== 'string' || !codigo.trim()) throw new Error(`<Esquema titulo="${titulo}">: falta «codigo» (el texto del esquema).`);
+if (!titulo) throw new Error('<Esquema>: falta «titulo».');
+
+// Ids únicos en la página aunque el mismo esquema aparezca dos veces sin «id».
+const locals = Astro.locals as Record<string, unknown>;
+const usados = (locals['__esquemasIds'] as Set<string> | undefined) ?? new Set<string>();
+try {
+  locals['__esquemasIds'] = usados;
+} catch {
+  /* locals congelado: sin registro */
+}
+let r = figuraEsquema(codigo, { titulo, ...(id ? { id } : {}), ...(estado ? { estado } : {}) });
+if (r.errores.length) throw new Error(`<Esquema titulo="${titulo}">: el esquema no es válido — ${textoErrores(r.errores)}`);
+if (usados.has(r.id)) {
+  if (id) throw new Error(`<Esquema titulo="${titulo}">: el id «${id}» ya se usó en esta página.`);
+  let k = 2;
+  while (usados.has(`${r.id}-${k}`)) k++;
+  r = figuraEsquema(codigo, { titulo, id: `${r.id}-${k}`, ...(estado ? { estado } : {}) });
+}
+usados.add(r.id);
+---
+<Fragment set:html={r.html} />
+
+<style is:global>
+  .esquema { margin: 1.6em 0; }
+  .esquema-lienzo {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 12px;
+    overflow-x: auto;
+    color: var(--fg);
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-3) transparent;
+  }
+  .esquema-lienzo:focus-visible { outline: var(--focus); outline-offset: 2px; }
+  .esquema-lienzo + .esquema-lienzo { margin-top: 8px; }
+  .esquema-lienzo > svg.iec {
+    margin: 0 auto;
+    min-width: calc(var(--esq-ancho, 0px) * 0.8);
+  }
+  .esquema-pie { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .esquema-titulo {
+    display: block;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--fg-2);
+  }
+  .esquema-descripcion { margin-top: 6px; }
+  .esquema-descripcion > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    cursor: pointer;
+    color: var(--fg-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .esquema-descripcion > summary:focus-visible { outline: var(--focus); outline-offset: 2px; }
+  .esquema-descripcion ul { margin: 8px 0 0; padding-left: 1.2em; }
+  .esquema-descripcion li { margin: 4px 0; }
+  .iec .iec-tp { fill: transparent; stroke: none; }
+  @media (max-width: 600px) {
+    .esquema-lienzo { padding: 6px; }
+  }
+  @media print {
+    .esquema { break-inside: avoid; }
+    .esquema-lienzo { overflow: visible; background: none; border-color: currentColor; padding: 4px; }
+    .esquema-lienzo > svg.iec { min-width: 0; }
+  }
+</style>

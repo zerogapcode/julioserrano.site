@@ -1,0 +1,97 @@
+# Autoevaluación de M2-L01 · Medición segura: categorías CAT y vivo–muerto–vivo
+# 8 preguntas: 5 de la lección y 3 de repaso espaciado (p06 M1-L09, p07 M1-L06, p08 M1-L04).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: ordenar
+    enunciado: "Ordena los pasos para dar por verificada la ausencia de tensión en el punto donde vas a trabajar."
+    elementos:
+      - "Revisa el probador: caja, puntas, protectores de dedos y capuchones."
+      - "Comprueba el probador en una fuente con tensión conocida."
+      - "Mide en el punto de trabajo: fase–fase, fase–neutro y cada conductor contra tierra."
+      - "Vuelve a comprobar el probador en la misma fuente conocida."
+      - "Solo si los tres pasos salieron bien, das el circuito por verificado sin tensión."
+    explicacion: "Primero te aseguras de que el instrumento está sano. Después viene la prueba vivo–muerto–vivo: el primer «vivo» demuestra que el probador funciona, el «muerto» es la medición que importa y el segundo «vivo» demuestra que el probador no falló durante la medición. Sin ese último paso, unos 0 V pueden ser un probador dañado."
+    dificultad: 1
+
+  - id: p02
+    tipo: opcion-unica
+    enunciado: "Vas a medir la tensión de llegada de un centro de control de motores (CCM) de 480 V. ¿Cuál es la marca mínima aceptable para el conjunto de instrumento y puntas?"
+    opciones:
+      - { texto: "CAT III 600 V", correcta: true, retro: "Correcto: el CCM es distribución (CAT III) y 600 V cubre los 480 V entre fases." }
+      - { texto: "CAT II 1000 V", retro: "Los 1000 V alcanzan, pero la categoría no: CAT II es para puntos de uso. Entre categorías distintas manda la categoría." }
+      - { texto: "CAT IV 300 V", retro: "La categoría alcanza, pero 300 V no cubre los 480 V que hay entre fases." }
+      - { texto: "CAT III 300 V", retro: "La categoría es la correcta, pero 300 V no cubre los 480 V que hay entre fases." }
+    explicacion: "Se cumplen dos condiciones a la vez: categoría igual o mayor que la del punto (CAT III en un CCM) y tensión nominal igual o mayor que la mayor tensión entre las puntas (480 V entre fases). El mínimo que cumple ambas es CAT III 600 V; un CAT III 1000 V o un CAT IV 600 V también servirían."
+    dificultad: 2
+
+  - id: p03
+    tipo: verdadero-falso
+    enunciado: "Si el detector de tensión sin contacto no suena al acercarlo a un conductor, puedes dar ese conductor por desenergizado."
+    respuesta: false
+    retroVerdadero: "Es falso: que no suene no demuestra nada. No detecta tensión continua ni la de cables apantallados o en tubería metálica, y su sensibilidad depende de la batería, la distancia y tu contacto con tierra."
+    retroFalso: "Correcto: el detector sin contacto solo sirve como aviso. La ausencia de tensión se verifica con un probador de dos polos y la prueba vivo–muerto–vivo."
+    explicacion: "El detector sin contacto capta el campo eléctrico de la tensión alterna. Si suena, hay tensión cerca; si no suena, puede ser que no la haya o que no la detecte (tensión continua, cable apantallado, tubería metálica, batería baja, guantes y botas dieléctricas). Por eso nunca se usa para dar un circuito por desenergizado."
+    dificultad: 1
+
+  - id: p04
+    tipo: relacionar
+    enunciado: "Relaciona cada parte del instrumento con lo que hace por tu seguridad."
+    pares:
+      - { izquierda: "Fusible HRC de la entrada A", derecha: "Corta sin reventar la falla de una punta en la entrada A sobre una tensión" }
+      - { izquierda: "Protector de dedos", derecha: "Marca hasta dónde pueden llegar tus dedos en la punta" }
+      - { izquierda: "Capuchón de la punta", derecha: "Deja poco metal expuesto y evita puentear dos barras" }
+      - { izquierda: "Capa interior de otro color", derecha: "Avisa que el aislamiento del cable está gastado" }
+      - { izquierda: "Probador de dos polos", derecha: "Verifica la ausencia de tensión sin selector ni rangos" }
+    explicacion: "Cada parte cubre un riesgo distinto: el fusible HRC corta el cortocircuito que provoca una punta en la entrada de corriente; el protector de dedos y el capuchón reducen el contacto y los puentes accidentales; la capa interior a la vista indica que la punta se cambia; y el probador de dos polos evita los errores de selector del multímetro."
+    dificultad: 1
+
+  - id: p05
+    tipo: numerica
+    enunciado: "Un subtablero 208Y/120 V tiene L1, L2, L3, neutro y conductor de puesta a tierra de equipos. En el paso «muerto», mides entre cada par de fases, entre cada fase y el neutro, y entre cada conductor y tierra. ¿Cuántas mediciones haces?"
+    respuesta: { valor: 10, unidad: "mediciones", tolerancia: { abs: 0.5 }, decimales: 0 }
+    verificar: { expr: "5*4/2" }
+    erroresComunes:
+      - { valor: 6, tolerancia: { abs: 0.5 }, retro: "Contaste fase–fase y fase–tierra, como en un sistema sin neutro. Aquí hay neutro: faltan las tres fase–neutro y la neutro–tierra." }
+      - { valor: 9, tolerancia: { abs: 0.5 }, retro: "Te faltó una: el neutro contra tierra. Un neutro puede tener tensión por una falla o una energización inversa." }
+      - { valor: 3, tolerancia: { abs: 0.5 }, retro: "Solo contaste fase–fase. Una fase puede tener tensión respecto a tierra o al neutro aunque entre fases marque 0 V." }
+    explicacion: "Con 5 conductores hay 5 × 4 / 2 = 10 pares: 3 fase–fase (L1-L2, L2-L3, L3-L1), 3 fase–neutro y 4 contra tierra (L1, L2, L3 y N). Todas deben marcar 0 V, con la prueba del probador antes y después."
+    dificultad: 2
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M1-L09
+    enunciado: "En un tablero 480Y/277 V, ¿qué marca un voltímetro entre una fase y el neutro?"
+    opciones:
+      - { texto: "277 V", correcta: true, retro: "Correcto: en estrella, la tensión de fase es la de línea entre √3: 480 V / 1,732 ≈ 277 V." }
+      - { texto: "480 V", retro: "480 V es la tensión entre dos fases (de línea). Entre fase y neutro hay √3 veces menos." }
+      - { texto: "240 V", retro: "Dividiste entre 2. La relación entre línea y fase en estrella es √3, no 2." }
+      - { texto: "831 V", retro: "Multiplicaste por √3. La tensión de fase es menor que la de línea: se divide." }
+    explicacion: "En un sistema en estrella, la tensión de línea es √3 veces la de fase: 480 V / √3 ≈ 277 V. Para elegir el instrumento, cuenta la mayor tensión que puede aparecer entre las puntas: los 480 V entre fases."
+    dificultad: 1
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M1-L06
+    enunciado: "La tensión entre fases de un CCM es de 480 V eficaces. ¿Cuál es su valor pico?"
+    respuesta: { valor: 678.8, unidad: "V", tolerancia: { abs: 1.5 }, decimales: 1 }
+    verificar: { expr: "480*sqrt(2)" }
+    erroresComunes:
+      - { valor: 339.4, tolerancia: { abs: 1.5 }, retro: "Dividiste entre √2. El valor eficaz es menor que el pico: el pico es el eficaz por √2." }
+      - { valor: 1357.6, tolerancia: { abs: 2 }, retro: "Ese es el valor pico a pico (dos veces el pico). La pregunta pide el pico." }
+      - { valor: 831.4, tolerancia: { abs: 1.5 }, retro: "Multiplicaste por √3. Del eficaz al pico se multiplica por √2." }
+    explicacion: "En una onda senoidal, V_p = V_ef × √2 = 480 V × 1,414 = 678,8 V. Un transitorio de miles de voltios puede ser muchas veces mayor que ese pico normal."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M1-L04
+    enunciado: "Un calentador de 120 V (L1–N) no calienta: su fusible está fundido y el interruptor sigue cerrado. ¿Qué marca un probador entre los dos bornes del fusible?"
+    opciones:
+      - { texto: "Unos 120 V.", correcta: true, retro: "Correcto: un borne está al potencial de L1 y el otro llega a N a través del calentador. El elemento abierto tiene toda la tensión entre sus bornes." }
+      - { texto: "0 V, porque el fusible está abierto y no circula corriente.", retro: "Sin corriente, el calentador no tiene caída, así que toda la tensión aparece en el fusible abierto. Que no circule corriente no quiere decir que no haya tensión." }
+      - { texto: "Unos 60 V, porque la tensión se reparte entre el fusible y el calentador.", retro: "La tensión solo se reparte cuando circula corriente. Con el fusible abierto, los 120 V quedan en el fusible." }
+      - { texto: "No se puede saber sin medir la corriente.", retro: "La segunda ley de Kirchhoff lo dice sin medir corriente: las tensiones de la malla suman 120 V y el calentador no tiene caída." }
+    explicacion: "Por la segunda ley de Kirchhoff, las tensiones de la malla suman 120 V. Sin corriente, el calentador no tiene caída y los 120 V aparecen entre los bornes del fusible. Un circuito que no funciona puede tener tensión: por eso, antes de tocar, se verifica con la prueba vivo–muerto–vivo."
+    dificultad: 2

@@ -1,0 +1,325 @@
+---
+/**
+ * C13 · Ahorro por eficiencia de motor. Sin props.
+ * Lógica pura: src/lib/calc/ahorro-por-eficiencia-de-motor.ts. Elemento: ./calc-ahorro.ts.
+ * La tabla de clases IE (iec-60034-30-1-ie-60hz-4p) se importa AQUÍ, en el servidor; al navegador solo
+ * viaja reducida (data-datos). La tabla de referencia se pinta en el servidor.
+ * Viene cargada con el ejemplo de la página (15 kW al 80 %, 88,0 % → 93,6 %, 6000 h, 0,10 USD/kWh, 1200 USD).
+ * Todo el contenido dinámico se escribe dentro de .c13 (estilos :global con ámbito en ese nodo).
+ */
+import tablaIE from '../../../data/tablas/iec-60034-30-1-ie-60hz-4p.json';
+import { formatearNumero } from '../../../lib/markdown/numeros.ts';
+import {
+  CLASES_IE,
+  EJEMPLO,
+  NOMBRE_CLASE,
+  tablaIEDesdeJson,
+  type DatosIE,
+  type FuenteEficiencia,
+} from '../../../lib/calc/ahorro-por-eficiencia-de-motor.ts';
+
+const id = 'c13';
+const datos: DatosIE = tablaIEDesdeJson(tablaIE);
+const ej = EJEMPLO;
+const pct = (x: number): string => formatearNumero(x, { decimales: 1 });
+const fuentes: Array<{ v: FuenteEficiencia; t: string }> = [
+  { v: 'placa', t: 'Dato de placa o de ensayo' },
+  ...CLASES_IE.map((c) => ({ v: c, t: `Mínimo de la clase ${NOMBRE_CLASE[c]} (tabla)` })),
+];
+const motores = [
+  {
+    n: 1,
+    titulo: 'Motor actual',
+    fuente: ej.fuente1,
+    eta: ej.eta1,
+    ayuda: 'La de su placa o la de un ensayo. Si lo han rebobinado, puede ser menor que la de placa.',
+  },
+  {
+    n: 2,
+    titulo: 'Motor nuevo',
+    fuente: ej.fuente2,
+    eta: ej.eta2,
+    ayuda: 'La de placa del motor que piensas comprar, según el catálogo del fabricante.',
+  },
+] as const;
+---
+<calc-ahorro-motor class="c13" data-datos={JSON.stringify(datos)}>
+  <form class="c13-form" novalidate aria-describedby={`${id}-intro`}>
+    <p class="c13-intro" id={`${id}-intro`}>
+      Compara el motor que tienes con uno más eficiente que haga el mismo trabajo. Escribe los datos con coma o punto
+      decimal: el resultado se actualiza mientras escribes.
+    </p>
+
+    <fieldset class="c13-bloque">
+      <legend>Trabajo del motor</legend>
+      <div class="c13-campos">
+        <div class="c13-campo">
+          <label for={`${id}-P`}>Potencia de placa</label>
+          <span class="c13-entrada">
+            <input id={`${id}-P`} name="P" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.P} aria-describedby={`${id}-P-a ${id}-P-e`} />
+            <label class="visually-hidden" for={`${id}-unidad`}>Unidad de la potencia</label>
+            <select id={`${id}-unidad`} name="unidad">
+              <option value="kW" selected>kW</option>
+              <option value="HP">HP</option>
+            </select>
+          </span>
+          <p class="c13-ayuda" id={`${id}-P-a`}>La misma para los dos motores. También puedes escribir «20 HP».</p>
+          <p class="c13-error" id={`${id}-P-e`} data-error="P"></p>
+        </div>
+
+        <div class="c13-campo">
+          <label for={`${id}-carga`}>Carga</label>
+          <span class="c13-entrada">
+            <input id={`${id}-carga`} name="carga" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.carga} aria-describedby={`${id}-carga-a ${id}-carga-e`} />
+            <span class="c13-u" aria-hidden="true">%</span>
+          </span>
+          <p class="c13-ayuda" id={`${id}-carga-a`}>Lo que entrega de verdad respecto a su placa. Vacío: 100 %, que da el ahorro máximo.</p>
+          <p class="c13-error" id={`${id}-carga-e`} data-error="carga"></p>
+        </div>
+
+        <div class="c13-campo">
+          <label for={`${id}-horas`}>Horas de trabajo al año</label>
+          <span class="c13-entrada">
+            <input id={`${id}-horas`} name="horas" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.horas} aria-describedby={`${id}-horas-a ${id}-horas-e`} />
+            <span class="c13-u" aria-hidden="true">h</span>
+          </span>
+          <p class="c13-ayuda" id={`${id}-horas-a`}>Un turno de 8 h, 5 días a la semana: unas 2080 h. Trabajo continuo: 8760 h.</p>
+          <p class="c13-error" id={`${id}-horas-e`} data-error="horas"></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="c13-motores">
+      {motores.map((m) => (
+        <fieldset class="c13-bloque">
+          <legend>{m.titulo}</legend>
+          <div class="c13-campo">
+            <label for={`${id}-fuente${m.n}`}>Eficiencia según</label>
+            <span class="c13-entrada">
+              <select class="c13-ancho" id={`${id}-fuente${m.n}`} name={`fuente${m.n}`} aria-describedby={`${id}-fuente${m.n}-a ${id}-fuente${m.n}-e`}>
+                {fuentes.map((f) => <option value={f.v} selected={f.v === m.fuente}>{f.t}</option>)}
+              </select>
+            </span>
+            <p class="c13-ayuda" id={`${id}-fuente${m.n}-a`} data-ayuda-tabla={m.n} hidden>
+              Se toma la eficiencia mínima de esa clase para la potencia de placa, en motores de 4 polos a 60 Hz.
+            </p>
+            <p class="c13-error" id={`${id}-fuente${m.n}-e`} data-error={`fuente${m.n}`}></p>
+          </div>
+          <div class="c13-campo" data-eta={m.n}>
+            <label for={`${id}-eta${m.n}`}>Eficiencia <i>η</i><sub>{m.n}</sub></label>
+            <span class="c13-entrada">
+              <input id={`${id}-eta${m.n}`} name={`eta${m.n}`} type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={m.eta} aria-describedby={`${id}-eta${m.n}-a ${id}-eta${m.n}-e`} />
+              <span class="c13-u" aria-hidden="true">%</span>
+            </span>
+            <p class="c13-ayuda" id={`${id}-eta${m.n}-a`}>{m.ayuda}</p>
+            <p class="c13-error" id={`${id}-eta${m.n}-e`} data-error={`eta${m.n}`}></p>
+          </div>
+        </fieldset>
+      ))}
+    </div>
+
+    <fieldset class="c13-bloque">
+      <legend>Dinero (opcional)</legend>
+      <div class="c13-campos">
+        <div class="c13-campo">
+          <label for={`${id}-tarifa`}>Costo de la energía</label>
+          <span class="c13-entrada">
+            <input id={`${id}-tarifa`} name="tarifa" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.tarifa} aria-describedby={`${id}-tarifa-a ${id}-tarifa-e`} />
+            <label class="visually-hidden" for={`${id}-moneda`}>Moneda</label>
+            <select id={`${id}-moneda`} name="moneda">
+              <option value="USD" selected>USD/kWh</option>
+              <option value="Bs">Bs./kWh</option>
+            </select>
+          </span>
+          <p class="c13-ayuda" id={`${id}-tarifa-a`}>De tu factura: el monto que cobran por energía entre los kWh facturados.</p>
+          <p class="c13-error" id={`${id}-tarifa-e`} data-error="tarifa"></p>
+        </div>
+
+        <div class="c13-campo">
+          <label for={`${id}-inversion`}>Inversión</label>
+          <span class="c13-entrada">
+            <input id={`${id}-inversion`} name="inversion" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.inversion} aria-describedby={`${id}-inversion-a ${id}-inversion-e`} />
+            <span class="c13-u" aria-hidden="true" data-moneda>USD</span>
+          </span>
+          <p class="c13-ayuda" id={`${id}-inversion-a`}>
+            El motor nuevo instalado. Si la otra opción es rebobinar el viejo, escribe la diferencia: nuevo menos rebobinado.
+          </p>
+          <p class="c13-error" id={`${id}-inversion-e`} data-error="inversion"></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="c13-acciones">
+      <button type="submit" class="btn btn-primary">Calcular</button>
+      <button type="button" class="btn" data-accion="ejemplo">Ejemplo</button>
+      <button type="button" class="btn" data-accion="limpiar">Limpiar</button>
+    </div>
+  </form>
+
+  <output class="c13-resumen" id={`${id}-resumen`} aria-live="polite" aria-atomic="true">
+    Necesitas JavaScript activo para usar esta calculadora.
+  </output>
+
+  <div class="c13-res" data-res hidden>
+    <div class="c13-cifras" data-cifras></div>
+    <ul class="c13-avisos" data-avisos hidden></ul>
+    <section class="c13-tabla" data-comparacion tabindex="0" aria-label="Comparación del motor actual y el nuevo"></section>
+    <p class="c13-nota" data-nota-rev hidden>
+      <span class="c13-rev">En revisión técnica</span> Estos valores usan la tabla de clases IE de la IEC 60034-30-1,
+      transcrita y aún sin cotejar con la norma impresa.
+    </p>
+    <details class="c13-pasos">
+      <summary>Cómo se calculó</summary>
+      <ol data-pasos></ol>
+    </details>
+  </div>
+
+  <details class="c13-ref">
+    <summary>Ver la tabla de clases IE</summary>
+    <section class="c13-tabla" tabindex="0" aria-labelledby={`${id}-cap-ie`}>
+      <table>
+        <caption id={`${id}-cap-ie`}>
+          Eficiencia mínima a plena carga (%), 4 polos, 60 Hz. {datos.norma}{!datos.verificado && <span class="c13-rev">En revisión técnica</span>}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">kW</th>
+            {CLASES_IE.map((c) => <th scope="col">{NOMBRE_CLASE[c]}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {datos.filas.map((f) => (
+            <tr data-kw={String(f.kw)}>
+              <th scope="row">{formatearNumero(f.kw)}</th>
+              {CLASES_IE.map((c) => <td>{pct(f[c])}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+    <p class="c13-ayuda">
+      Un motor pertenece a la clase más alta cuyo mínimo alcanza su eficiencia de placa. Si su potencia queda entre dos
+      filas, desde el punto medio hacia arriba vale la fila mayor y por debajo, la menor. La fila resaltada es la que se
+      usó en el cálculo.
+    </p>
+  </details>
+</calc-ahorro-motor>
+
+<script>
+  import { definirCalculadoraAhorro } from './calc-ahorro.ts';
+  definirCalculadoraAhorro();
+</script>
+
+<style>
+  .c13 { display: block; background: var(--panel); border: 1px solid var(--line-2); padding: 20px; }
+  .c13 [hidden] { display: none !important; }
+  .c13-form { display: grid; gap: 18px; }
+  .c13-form > *, .c13-res > * { min-width: 0; }
+  .c13-intro { margin: 0; font-size: 16px; color: var(--muted); }
+  .c13-bloque { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 14px; align-content: start; }
+  .c13-bloque > legend {
+    padding: 0; margin-bottom: 10px; font-family: var(--display); font-weight: 600; font-size: 17px;
+    letter-spacing: .04em; text-transform: uppercase; color: var(--fg);
+  }
+  .c13-motores { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .c13-motores > .c13-bloque { padding: 14px; border: 1px solid var(--line-2); background: var(--card); }
+  .c13-motores > .c13-bloque > legend { float: left; width: 100%; margin-bottom: 0; }
+  .c13-campos { display: grid; gap: 14px 18px; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  .c13-campo { display: flex; flex-direction: column; min-width: 0; }
+  .c13-campo > label {
+    display: block; padding: 0; margin-bottom: 6px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--fg-2);
+  }
+  .c13-campo > label i, .c13-campo > label sub { text-transform: none; }
+  .c13-entrada { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .c13-entrada input, .c13-entrada select {
+    height: 46px; border-radius: 0; background: var(--input); border: 1px solid var(--field-border); color: var(--fg);
+    font-family: var(--mono); font-size: 17px;
+  }
+  .c13-entrada input { flex: 1 1 6rem; min-width: 0; width: 100%; padding: 0 12px; }
+  .c13-entrada select { flex: 0 0 auto; min-width: 5.5em; padding: 0 8px; font-size: 16px; }
+  .c13-entrada select.c13-ancho { flex: 1 1 auto; width: 100%; min-width: 0; font-family: var(--body); }
+  .c13-entrada input:focus-visible, .c13-entrada select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .c13-entrada [aria-invalid="true"] { border-color: var(--fault); }
+  .c13-u { flex: 0 0 2.6em; font-family: var(--mono); font-size: 15px; color: var(--fg-2); }
+  .c13-ayuda { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted-2); }
+  .c13-error { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--fault); }
+  .c13-error:empty { display: none; }
+  .c13-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+  .c13-acciones .btn { min-height: 44px; font-size: 16px; padding: 0 18px; }
+
+  .c13-rev, .c13 :global(.c13-rev) {
+    display: inline-block; margin: 0 0 0 .5em; padding: 0 .45em; border: 1px dashed var(--accent);
+    color: var(--accent); font-family: var(--mono); font-size: 11px; font-weight: 500; line-height: 20px;
+    letter-spacing: .04em; text-transform: uppercase; vertical-align: .15em; white-space: nowrap;
+  }
+
+  .c13-resumen {
+    display: block; margin: 20px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent);
+    background: var(--card); font-size: 17px; line-height: 1.5;
+  }
+  .c13-resumen[data-estado="incompleto"] { border-left-color: var(--line-3); color: var(--fg-2); }
+  .c13-resumen[data-estado="error"] { border-left-color: var(--fault); }
+  .c13-res { display: grid; gap: 16px; margin-top: 18px; min-width: 0; }
+
+  .c13-cifras { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); }
+  .c13-cifras :global(.c13-cifra) { margin: 0; padding: 12px 14px; background: var(--card); border: 1px solid var(--line-2); min-width: 0; }
+  .c13-cifras :global(.c13-cifra.principal) { border-color: var(--accent); }
+  .c13-cifras :global(dt) { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); }
+  .c13-cifras :global(dt i) { text-transform: none; }
+  .c13-cifras :global(dd) { margin: 0; }
+  .c13-cifras :global(.valor) { font-family: var(--mono); font-size: 22px; line-height: 1.3; color: var(--fg); }
+  .c13-cifras :global(.principal .valor) { color: var(--accent); }
+  .c13-cifras :global(.c13-rev) { margin: 4px 0 0; display: table; }
+  .c13-cifras :global(.detalle) { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+  .c13-avisos { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .c13-avisos :global(li) { padding: 8px 12px; border-left: 3px solid var(--fault); background: var(--card); font-size: 15px; line-height: 1.5; }
+  .c13-avisos :global(li)::before { content: 'Atención: '; font-weight: 600; color: var(--fault); }
+
+  .c13-nota { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .c13-nota .c13-rev { margin: 0 .4em 0 0; }
+
+  .c13-tabla { overflow-x: auto; min-width: 0; }
+  .c13-tabla:focus-visible { outline: var(--focus); outline-offset: 2px; }
+  .c13-tabla table, .c13-tabla :global(table) { width: 100%; max-width: 44rem; border-collapse: collapse; font-size: 15px; }
+  .c13-tabla caption, .c13-tabla :global(caption) {
+    text-align: left; padding-bottom: 8px; font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--accent);
+  }
+  .c13-tabla th, .c13-tabla td, .c13-tabla :global(th), .c13-tabla :global(td) {
+    padding: 7px 10px; border-bottom: 1px solid var(--line-2); text-align: right; white-space: nowrap;
+  }
+  .c13-tabla thead th, .c13-tabla :global(thead th) {
+    font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--fg-2);
+  }
+  .c13-tabla th:first-child, .c13-tabla :global(th:first-child) { text-align: left; }
+  .c13-tabla tbody th, .c13-tabla :global(tbody th) { font-weight: 500; color: var(--fg-2); }
+  .c13-tabla td, .c13-tabla :global(td) { font-family: var(--mono); }
+  .c13-tabla :global(tbody th) { white-space: normal; }
+  .c13-tabla :global(td .c13-rev) { display: table; margin: 2px 0 0 auto; max-width: 7.5em; white-space: normal; text-align: right; }
+  .c13-tabla :global(tr.c13-usada th), .c13-tabla :global(tr.c13-usada td) { background: var(--accent-soft); color: var(--fg); }
+  .c13-tabla :global(tr.c13-usada th:first-child) { box-shadow: inset 3px 0 0 var(--accent); }
+
+  .c13-pasos, .c13-ref { border: 1px solid var(--line-2); background: var(--card); padding: 0 14px; min-width: 0; }
+  .c13-ref { margin-top: 16px; }
+  .c13-pasos[open], .c13-ref[open] { padding-bottom: 12px; }
+  .c13-pasos > summary, .c13-ref > summary {
+    min-height: 44px; display: flex; align-items: center; cursor: pointer;
+    font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .c13-pasos > summary:focus-visible, .c13-ref > summary:focus-visible { outline: var(--focus); outline-offset: 2px; }
+  .c13-pasos ol { margin: 4px 0 0; padding-left: 1.5em; display: grid; gap: 12px; }
+  .c13-pasos :global(li) { font-size: 16px; line-height: 1.55; }
+  .c13-pasos :global(li)::marker { font-family: var(--mono); color: var(--accent); }
+  .c13-pasos :global(.tit) { display: block; font-weight: 600; color: var(--fg); }
+  .c13-pasos :global(.f) { display: block; font-family: var(--mono); font-size: 14.5px; color: var(--fg-2); overflow-wrap: anywhere; }
+  .c13-pasos :global(.f strong) { color: var(--accent); font-weight: 500; }
+  .c13-pasos :global(.n) { display: block; font-size: 14.5px; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .c13 { padding: 14px; }
+    .c13-motores > .c13-bloque { padding: 12px; }
+    .c13-tabla th, .c13-tabla td, .c13-tabla :global(th), .c13-tabla :global(td) { padding: 7px 5px; font-size: 14px; }
+    .c13-tabla thead th, .c13-tabla :global(thead th) { font-size: 11px; letter-spacing: .02em; }
+  }
+</style>

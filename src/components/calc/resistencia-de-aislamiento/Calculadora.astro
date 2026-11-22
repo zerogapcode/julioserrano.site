@@ -1,0 +1,227 @@
+---
+/**
+ * C10 · Resistencia de aislamiento e índice de polarización. Sin props.
+ * Lógica pura: src/lib/calc/resistencia-de-aislamiento.ts. Elemento: ./calc-aislamiento.ts.
+ * La tabla IEEE 43 se importa aquí (en el build) desde src/data/tablas y viaja al navegador ya compactada
+ * (data-datos), sin notas ni metadatos. Viene cargada con el ejemplo de la página (motor de 460 V a 30 °C).
+ * Todo el contenido dinámico se escribe dentro de .c10 (estilos :global con ámbito en ese nodo).
+ */
+import t43 from '../../../data/tablas/ieee-43-aislamiento.json';
+import { NOMBRE_TIPO, TIPOS_DEVANADO, prepararDatos, type TablasFuente, type TipoDevanado } from '../../../lib/calc/resistencia-de-aislamiento.ts';
+
+const fuentes: TablasFuente = { 'ieee-43-aislamiento': t43 };
+const datos = prepararDatos(fuentes);
+
+const id = 'c10';
+const tipoEj: TipoDevanado = 'aleatorio-bt';
+const ej = {
+  tension: '460',
+  tipo: tipoEj,
+  clase: 'F',
+  prueba: '500',
+  temperatura: '30',
+  ir1: '120',
+  ir1u: 'MΩ',
+  ir10: '290',
+  ir10u: 'MΩ',
+};
+const unidades = ['MΩ', 'GΩ'] as const;
+const nombreClase = (condicion: string): string => condicion.replace(/^Clase térmica\s*/i, '');
+---
+<calc-resistencia-aislamiento class="c10" data-datos={JSON.stringify(datos)} data-ejemplo={JSON.stringify(ej)}>
+  <form class="c10-form" novalidate aria-describedby={`${id}-intro`}>
+    <p class="c10-intro" id={`${id}-intro`}>
+      Escribe los datos con coma o punto decimal. El resultado se actualiza mientras escribes.
+    </p>
+
+    <fieldset class="c10-bloque">
+      <legend>Máquina</legend>
+      <div class="c10-campos">
+        <div class="c10-campo">
+          <label for={`${id}-tension`}>Tensión nominal del devanado</label>
+          <span class="c10-entrada">
+            <input id={`${id}-tension`} name="tension" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.tension} aria-describedby={`${id}-tension-a ${id}-tension-e`} />
+            <span class="c10-u" aria-hidden="true">V</span>
+          </span>
+          <p class="c10-ayuda" id={`${id}-tension-a`}>De línea a línea en máquinas trifásicas; la continua nominal en máquinas de c.c.</p>
+          <p class="c10-error" id={`${id}-tension-e`} data-error="tension"></p>
+        </div>
+        <div class="c10-campo">
+          <label for={`${id}-clase`}>Clase térmica del aislamiento</label>
+          <select id={`${id}-clase`} name="clase" aria-describedby={`${id}-clase-a ${id}-clase-e`}>
+            {datos.ip.map((f) => <option value={f.clase} selected={f.clase === ej.clase}>{nombreClase(f.condicion)}</option>)}
+          </select>
+          <p class="c10-ayuda" id={`${id}-clase-a`}>En la placa: «Ins. Class», «Isol.» o «Cl.».</p>
+          <p class="c10-error" id={`${id}-clase-e`} data-error="clase"></p>
+        </div>
+        <div class="c10-campo ancho">
+          <label for={`${id}-tipo`}>Tipo de devanado</label>
+          <select id={`${id}-tipo`} name="tipo" aria-describedby={`${id}-tipo-a ${id}-tipo-e`}>
+            {TIPOS_DEVANADO.map((t) => <option value={t} selected={t === ej.tipo}>{NOMBRE_TIPO[t]}</option>)}
+          </select>
+          <p class="c10-ayuda" id={`${id}-tipo-a`} data-condicion>Fila de la tabla: «{datos.minimos[tipoEj].condicion}»</p>
+          <p class="c10-error" id={`${id}-tipo-e`} data-error="tipo"></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="c10-bloque">
+      <legend>Prueba</legend>
+      <div class="c10-campos">
+        <div class="c10-campo">
+          <label for={`${id}-prueba`}>Tensión de prueba aplicada</label>
+          <span class="c10-entrada">
+            <input id={`${id}-prueba`} name="prueba" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.prueba} aria-describedby={`${id}-prueba-a ${id}-prueba-e`} />
+            <span class="c10-u" aria-hidden="true">V c.c.</span>
+          </span>
+          <p class="c10-ayuda" id={`${id}-prueba-a`}>La que elegiste en el megóhmetro. Opcional.</p>
+          <p class="c10-error" id={`${id}-prueba-e`} data-error="prueba"></p>
+        </div>
+        <div class="c10-campo">
+          <label for={`${id}-temperatura`}>Temperatura del devanado</label>
+          <span class="c10-entrada">
+            <input id={`${id}-temperatura`} name="temperatura" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.temperatura} aria-describedby={`${id}-temperatura-a ${id}-temperatura-e`} />
+            <span class="c10-u" aria-hidden="true">°C</span>
+          </span>
+          <p class="c10-ayuda" id={`${id}-temperatura-a`}>Durante la prueba. Un motor parado desde hace horas está a la temperatura ambiente.</p>
+          <p class="c10-error" id={`${id}-temperatura-e`} data-error="temperatura"></p>
+        </div>
+        <div class="c10-campo">
+          <label for={`${id}-ir1`}>Lectura a 1 minuto (IR<sub>1</sub>)</label>
+          <span class="c10-entrada">
+            <input id={`${id}-ir1`} name="ir1" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.ir1} aria-describedby={`${id}-ir1-a ${id}-ir1-e`} />
+            <label class="visually-hidden" for={`${id}-ir1u`}>Unidad de la lectura a 1 minuto</label>
+            <select id={`${id}-ir1u`} name="ir1u" class="c10-unidad">
+              {unidades.map((u) => <option value={u} selected={u === ej.ir1u}>{u}</option>)}
+            </select>
+          </span>
+          <p class="c10-ayuda" id={`${id}-ir1-a`}>Devanado completo contra la carcasa, al cumplir 1 minuto.</p>
+          <p class="c10-error" id={`${id}-ir1-e`} data-error="ir1"></p>
+        </div>
+        <div class="c10-campo">
+          <label for={`${id}-ir10`}>Lectura a 10 minutos (IR<sub>10</sub>)</label>
+          <span class="c10-entrada">
+            <input id={`${id}-ir10`} name="ir10" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.ir10} aria-describedby={`${id}-ir10-a ${id}-ir10-e`} />
+            <label class="visually-hidden" for={`${id}-ir10u`}>Unidad de la lectura a 10 minutos</label>
+            <select id={`${id}-ir10u`} name="ir10u" class="c10-unidad">
+              {unidades.map((u) => <option value={u} selected={u === ej.ir10u}>{u}</option>)}
+            </select>
+          </span>
+          <p class="c10-ayuda" id={`${id}-ir10-a`}>Opcional: para el índice de polarización.</p>
+          <p class="c10-error" id={`${id}-ir10-e`} data-error="ir10"></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="c10-acciones">
+      <button type="submit" class="btn btn-primary">Calcular</button>
+      <button type="button" class="btn" data-accion="ejemplo">Ejemplo</button>
+      <button type="button" class="btn" data-accion="limpiar">Limpiar</button>
+    </div>
+  </form>
+
+  <output class="c10-resumen" id={`${id}-resumen`} aria-live="polite" aria-atomic="true">
+    Necesitas JavaScript activo para usar esta calculadora.
+  </output>
+
+  <div class="c10-res" data-res hidden>
+    <div class="c10-cifras" data-cifras></div>
+    <ul class="c10-avisos" data-avisos hidden></ul>
+    <details class="c10-pasos">
+      <summary>Cómo se calculó</summary>
+      <ol data-pasos></ol>
+    </details>
+  </div>
+</calc-resistencia-aislamiento>
+
+<script>
+  import { definirCalculadoraAislamiento } from './calc-aislamiento.ts';
+  definirCalculadoraAislamiento();
+</script>
+
+<style>
+  .c10 { display: block; background: var(--panel); border: 1px solid var(--line-2); padding: 20px; }
+  .c10-form { display: grid; gap: 18px; }
+  .c10-intro { margin: 0; font-size: 16px; color: var(--muted); }
+  .c10-bloque { margin: 0; padding: 14px; border: 1px solid var(--line-2); background: var(--card); min-width: 0; display: grid; gap: 14px; }
+  .c10-bloque > legend {
+    padding: 0 6px; font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--fg);
+  }
+  .c10-campo > label {
+    display: block; padding: 0; margin-bottom: 6px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--fg-2);
+  }
+  .c10-campo > label sub { font-size: 10px; text-transform: none; }
+  .c10-campos { display: grid; gap: 14px 18px; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  .c10-campo { display: flex; flex-direction: column; min-width: 0; }
+  .c10-campo.ancho { grid-column: 1 / -1; }
+  .c10-entrada { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .c10-entrada input, .c10-campo select {
+    flex: 1 1 auto; min-width: 0; width: 100%; height: 46px; padding: 0 12px; border-radius: 0;
+    background: var(--input); border: 1px solid var(--field-border); color: var(--fg);
+    font-family: var(--mono); font-size: 17px;
+  }
+  .c10-campo select { font-size: 16px; }
+  .c10-campo > select { flex: none; }
+  .c10-campo.ancho > select { max-width: 32rem; }
+  .c10-entrada select.c10-unidad { flex: 0 0 5.2em; width: 5.2em; padding: 0 6px; }
+  .c10-entrada input:focus-visible, .c10-campo select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .c10-entrada input[aria-invalid="true"], .c10-campo select[aria-invalid="true"] { border-color: var(--fault); }
+  .c10-u { flex: 0 0 auto; min-width: 2.4em; font-family: var(--mono); font-size: 15px; color: var(--fg-2); white-space: nowrap; }
+  .c10-ayuda { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted-2); }
+  .c10-error { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--fault); }
+  .c10-error:empty { display: none; }
+  .c10-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+  .c10-acciones .btn { min-height: 44px; font-size: 16px; padding: 0 18px; }
+
+  .c10-resumen {
+    display: block; margin: 20px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent);
+    background: var(--card); font-size: 17px; line-height: 1.5;
+  }
+  .c10-resumen[data-estado="ok"] { border-left-color: var(--ok); }
+  .c10-resumen[data-estado="falla"] { border-left-color: var(--fault); }
+  .c10-resumen[data-estado="incompleto"] { border-left-color: var(--line-3); color: var(--fg-2); }
+  .c10-resumen[data-estado="error"] { border-left-color: var(--fault); }
+  .c10-res { display: grid; gap: 18px; margin-top: 18px; min-width: 0; }
+  .c10-form > *, .c10-res > * { min-width: 0; }
+
+  .c10-cifras { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  .c10-cifras :global(.c10-cifra) { margin: 0; padding: 12px 14px; background: var(--card); border: 1px solid var(--line-2); min-width: 0; }
+  .c10-cifras :global(.c10-cifra.principal) { border-color: var(--accent); }
+  .c10-cifras :global(dt) { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); }
+  .c10-cifras :global(dd) { margin: 0; }
+  .c10-cifras :global(.valor) { display: block; font-family: var(--mono); font-size: 22px; line-height: 1.3; color: var(--fg); overflow-wrap: anywhere; }
+  .c10-cifras :global(.principal .valor) { color: var(--accent); }
+  .c10-cifras :global(.sello) {
+    display: inline-block; margin-top: 6px; padding: 2px 8px; border: 1px solid currentColor;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .c10-cifras :global(.sello[data-sello="ok"]) { color: var(--ok); }
+  .c10-cifras :global(.sello[data-sello="falla"]) { color: var(--fault); }
+  .c10-cifras :global(.sello[data-sello="na"]) { color: var(--muted); }
+  .c10-cifras :global(.detalle) { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+  .c10-avisos { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .c10-avisos :global(li) { padding: 8px 12px; border-left: 3px solid var(--fault); background: var(--card); font-size: 15px; line-height: 1.5; }
+  .c10-avisos :global(li)::before { content: 'Atención: '; font-weight: 600; color: var(--fault); }
+
+  .c10-pasos { border: 1px solid var(--line-2); background: var(--card); padding: 0 14px; }
+  .c10-pasos[open] { padding-bottom: 12px; }
+  .c10-pasos > summary {
+    min-height: 44px; display: flex; align-items: center; cursor: pointer;
+    font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .c10-pasos ol { margin: 4px 0 0; padding-left: 1.5em; display: grid; gap: 12px; }
+  .c10-pasos :global(li) { font-size: 16px; line-height: 1.55; }
+  .c10-pasos :global(li)::marker { font-family: var(--mono); color: var(--accent); }
+  .c10-pasos :global(.tit) { display: block; font-weight: 600; color: var(--fg); }
+  .c10-pasos :global(.f) { display: block; font-family: var(--mono); font-size: 14.5px; color: var(--fg-2); overflow-wrap: anywhere; }
+  .c10-pasos :global(.f strong) { color: var(--accent); font-weight: 500; }
+  .c10-pasos :global(.n) { display: block; font-size: 14.5px; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .c10 { padding: 14px; }
+    .c10-bloque { padding: 12px; }
+  }
+</style>

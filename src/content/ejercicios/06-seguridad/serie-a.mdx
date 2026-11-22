@@ -1,0 +1,624 @@
+---
+modulo: seguridad
+serie: A
+titulo: "Serie A — Higiene y seguridad: nivel básico"
+descripcion: "Ocho ejercicios básicos: corriente por el cuerpo, inspección de un tablero, orden del bloqueo, guantes y EPP, etiqueta de arco, derechos legales y emergencias."
+estado: generado
+actualizado: 2026-11-19
+---
+
+Ocho ejercicios de dificultad 1 sobre seguridad en el trabajo eléctrico: reconocer peligros, ordenar un bloqueo, elegir y revisar el equipo de protección personal (EPP), leer una etiqueta de arco, conocer tus derechos y actuar en una emergencia. Cuando haya un campo, escribe tu resultado (acepta coma o punto decimal). Después abre la solución y compara paso a paso.
+
+<Seguridad nivel="peligro" titulo="Estos ejercicios no te habilitan">
+
+<Revision id="ej-m6-a-r01" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Recordatorio general de la serie. Los procedimientos completos (trabajo sin tensión, bloqueo y etiquetado, EPP, fronteras y rescate) están en las lecciones del Módulo 6, con sus propias marcas.">
+
+Aquí practicas el criterio, no el procedimiento real. El trabajo eléctrico se hace sin tensión; el trabajo en tensión es una excepción, solo para personal calificado, con permiso, EPP y procedimiento escrito. Los bloqueos, la selección del EPP y el rescate se aprenden con instructor y se hacen según el programa de seguridad de tu empresa.
+
+</Revision>
+
+</Seguridad>
+
+### Identificación de peligros
+
+<Ejercicio id="EJ-M6-001" dificultad={1} tipo="calculo" respuesta={{valor:80, unidad:'mA', tolerancia:{rel:0.02}}} verificar={{expr:'120/(1000+500)*1000'}}>
+<Enunciado>
+
+En el área de lavado de una planta procesadora de alimentos de Maracay (Aragua), un operario usa un taladro de 120 V con carcasa metálica para fijar un soporte. El piso está mojado y él tiene las manos húmedas.
+
+Al enchufe del taladro le cortaron la pata de tierra «para que entrara» en un tomacorriente viejo de dos patas, y ese tomacorriente no tiene protección diferencial. Dentro del taladro, un conductor de fase pelado toca la carcasa.
+
+**Datos**
+
+- Tensión del tomacorriente: 120 V, 60 Hz, entre fase y neutro; el neutro está puesto a tierra en el tablero.
+- Con la falla, la carcasa queda a 120 V respecto de tierra.
+- Resistencia del cuerpo, de la mano a los pies, con la piel mojada: 1000 Ω (valor supuesto para el ejercicio).
+- Resistencia de las botas gastadas y del piso mojado hasta tierra: 500 Ω (valor supuesto).
+- La resistencia de los cables del circuito es despreciable frente a las anteriores.
+- El circuito está protegido por un interruptor automático de 20 A.
+
+**Se pide**
+
+1. La corriente que atraviesa el cuerpo del operario, en mA. Este es el valor que comprueba el campo.
+2. En qué zona de efectos de la IEC 60479-1 cae esa corriente.
+3. Los peligros y las fallas que se juntaron para que ocurriera el choque.
+4. Un control para cada falla, empezando por los más eficaces.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Tipo de contacto.** El operario no tocó un conductor: tocó la carcasa, una parte que normalmente no tiene tensión y que quedó energizada por una falla de aislamiento. Es un **contacto indirecto**.
+
+Con el conductor de puesta a tierra de equipos conectado, la falla habría hecho circular una corriente grande por ese conductor y el interruptor automático (breaker) habría disparado. Sin él, el único camino a tierra es el cuerpo.
+
+**Paso 2. Corriente por el cuerpo.** El cuerpo y el conjunto botas–piso están en serie entre la carcasa y tierra:
+
+$$
+I = \frac{V}{R_{\text{cuerpo}} + R_{\text{botas y piso}}} = \frac{120\,\text{V}}{1000\,\Omega + 500\,\Omega} = 0{,}080\,\text{A} = 80\,\text{mA}
+$$
+
+El interruptor de 20 A no se entera: 0,080 A es una corriente mínima para él. Ese interruptor protege el cable, no a la persona.
+
+**Paso 3. Zona de efectos.** <Revision id="ej-m6-001-r01" tipo="medico" severidad="media" ref="IEC/TS 60479-1:2005, Figura 20 y Tabla 11" confianza="media" estado="pendiente" motivo="La tabla iec-60479-1-zonas-ca solo da en mA el límite de la curva a; la ubicación de 80 mA en las zonas AC-3 o AC-4 se lee de forma cualitativa en la Figura 20 según la duración del paso. Cotejar con la figura de la norma.">Para la zona AC-1, de simple percepción, la Tabla 11 da este límite: «<ValorTabla tabla="iec-60479-1-zonas-ca" fila="AC-1" columna="limites" />». Los 80 mA la superan unas 160 veces. Según cuánto dure el paso por el trayecto mano–pies, cae en la zona AC-3 (contracciones fuertes, dificultad para respirar) o en la AC-4 (posible fibrilación ventricular y paro cardíaco). Las contracciones pueden impedir soltar el taladro, y así el paso se alarga.</Revision>
+
+**Paso 4. Peligros y fallas que se juntaron.**
+
+- La falla de aislamiento dentro del taladro: es el origen.
+- La pata de tierra cortada y el tomacorriente sin conductor de puesta a tierra: la falla no hace disparar el interruptor.
+- La falta de protección diferencial: nada corta una fuga de miliamperios.
+- El piso mojado, las botas gastadas y las manos húmedas: bajan la resistencia del camino y suben la corriente.
+
+**Paso 5. Controles, de más a menos eficaces.**
+
+1. **Eliminar o sustituir:** en el área de lavado, taladro inalámbrico (de batería) o con doble aislamiento.
+2. **Controles de ingeniería:** tomacorrientes con conductor de puesta a tierra y protección diferencial para personas (GFCI) en las zonas húmedas; reparar el drenaje del piso.
+3. **Controles administrativos:** revisar cordón y enchufe antes de cada uso; retirar de servicio, con tarjeta, toda herramienta con la pata de tierra cortada.
+4. **EPP:** botas en buen estado y guantes secos, como última barrera y nunca como la única.
+
+<Revision id="ej-m6-001-r02" tipo="normativa" severidad="media" ref="CEN, Secciones 250.114 y 210.8" confianza="baja" estado="pendiente" motivo="Requisitos tomados de NEC 2005/2008 (250.114: puesta a tierra de herramientas portátiles con cordón y enchufe, salvo doble aislamiento; 210.8: lugares que exigen protección GFCI), base del CEN 2009. Confirmar si el CEN 2009 incluye en 210.8(B) los lugares mojados interiores y los fregaderos (NEC 2008, 210.8(B)); si los incluye, el área de lavado está exigida y el texto debe decirlo así. Confirmar numeración y alcance en el CEN impreso.">
+
+El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009), Sección 250.114, pide conectar a tierra las partes metálicas de las herramientas portátiles con cordón y enchufe, salvo las de doble aislamiento. La Sección 210.8 exige protección diferencial para personas en varios lugares, entre ellos zonas mojadas o cercanas al agua. Revisa en el CEN si tu área de lavado está en esa lista; aunque no lo estuviera, ahí la protección diferencial es, como mínimo, una buena práctica.
+
+</Revision>
+
+**Resultado:** por el cuerpo del operario circulan **80 mA** (0,080 A). Es un contacto indirecto y, según la duración, la corriente cae en la zona AC-3 o en la AC-4.
+
+**Errores frecuentes**
+
+- **Escribir 0,08 en el campo.** El campo pide mA: 0,080 A = 80 mA.
+- **Pensar que 120 V «no matan».** Lo que daña es la corriente que atraviesa el cuerpo; con la piel y el piso mojados, 120 V bastan para una corriente peligrosa.
+- **Usar la resistencia de piel seca.** Con la piel seca el cuerpo puede tener varios miles de ohmios, pero el sudor y el agua la bajan mucho. Para evaluar el riesgo se toma el caso desfavorable.
+- **Confiar en el interruptor automático.** Dispara con cientos de amperios de falla, no con los miliamperios que matan a una persona.
+
+**Norma:** IEC/TS 60479-1 (efectos de la corriente, referencia internacional usada en la industria venezolana); CEN, Secciones 250.114 y 210.8.
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M6-002" dificultad={1} tipo="escenario" respuesta={{valor:0.314, unidad:'m', tolerancia:{abs:0.01}}} verificar={{expr:'0.914-0.60'}}>
+<Enunciado>
+
+Haces una inspección de seguridad en un taller metalmecánico de Barquisimeto (Lara), con servicio de 208Y/120 V. El tablero de distribución del taller está en un pasillo, contra una pared de bloques. Anotas lo que ves.
+
+**Datos**
+
+- a) Falta la tapa muerta (contratapa) del tablero: se ven las barras y los bornes de los interruptores. La puerta exterior está abierta y no tiene cerradura.
+- b) Hay dos espacios vacíos en la tapa del tablero, sin tapas ciegas.
+- c) Un interruptor automático está puenteado con un alambre entre su borne de entrada y el de salida, «porque disparaba mucho».
+- d) Un esmeril de banco con carcasa metálica está conectado a una extensión con dos empalmes forrados con <Revision id="ej-m6-002-r03" tipo="dato-local" severidad="baja" confianza="alta" estado="pendiente" motivo="Regionalismo «teipe» por cinta aislante.">cinta aislante (teipe)</Revision>; el enchufe no tiene pata de tierra.
+- e) Hay un charco de agua al pie del tablero, por una filtración del techo.
+- f) Frente al tablero hay un estante con cajas de cartón y latas de pintura. Su borde está a 0,60 m del frente del tablero.
+
+**Se pide**
+
+1. Clasifica cada hallazgo: contacto directo, contacto indirecto, arco o incendio, o agravante.
+2. Propón un control para cada hallazgo.
+3. Busca en el CEN la profundidad mínima del espacio de trabajo frente a este tablero y calcula cuánto más hay que retirar el estante, en metros. Este es el valor que comprueba el campo.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Clasificación y control de cada hallazgo.**
+
+<Tabla titulo="Hallazgos de la inspección del tablero">
+
+| Hallazgo | Peligro | Control |
+|---|---|---|
+| a) Sin tapa muerta, puerta abierta | Contacto directo con las barras; arco si cae una herramienta o un alambre | Reponer la tapa muerta; puerta con cerradura; acceso solo para personal autorizado |
+| b) Espacios vacíos sin tapa | Contacto directo: por el hueco entran dedos, alambres y herramientas | Tapas ciegas del mismo fabricante del tablero |
+| c) Interruptor puenteado | Incendio: el circuito queda sin protección contra sobrecorriente; arco en un cortocircuito | Desenergizar, quitar el puente y buscar la causa de los disparos (sobrecarga o falla) |
+| d) Extensión con empalmes, sin pata de tierra | Contacto indirecto por la carcasa del esmeril; contacto directo en los empalmes | Retirar la extensión; tomacorriente fijo, con conductor de puesta a tierra, junto al esmeril |
+| e) Charco al pie del tablero | Agravante: baja la resistencia del camino a tierra si hay un choque | Reparar la filtración y secar; nadie trabaja en el tablero sobre piso mojado |
+| f) Estante con cartón y pintura | Agravante y arco o incendio: estorba el espacio de trabajo y pone material combustible junto a una fuente de arco | Sacar el estante del espacio de trabajo; la pintura va al depósito de inflamables |
+
+</Tabla>
+
+Los hallazgos a), c) y d) son de atención inmediata: acordona el tablero, saca el esmeril de servicio con una tarjeta y avisa al supervisor y al Servicio de Seguridad y Salud en el Trabajo. Las correcciones las hace personal calificado, con el tablero desenergizado y bloqueado.
+
+**Paso 2. Profundidad del espacio de trabajo.** <Revision id="ej-m6-002-r01" tipo="tabla" severidad="media" ref="CEN, Sección 110.26(A)(1) y Tabla 110.26(A)(1)" confianza="media" estado="pendiente" motivo="Profundidad tomada de la tabla cen-110-26-a-1, transcrita del CEN 2009 y sin cotejar con el impreso. Si cambia, recalcula 0,314 m y la expresión de verificar (0.914-0.60).">En un sistema 208Y/120 V la tensión nominal a tierra es de 120 V, así que se usa la fila de 0 a 150 V de la Tabla 110.26(A)(1) del CEN. En esa fila, la profundidad mínima es de <ValorTabla tabla="cen-110-26-a-1" fila="0–150" columna="condicion1_m" /> m en las tres condiciones. Con la tapa muerta repuesta, se mide desde el frente del tablero, en la dirección de acceso.</Revision>
+
+**Paso 3. Cuánto falta.** El estante está a 0,60 m. Lo que falta es <ValorTabla tabla="cen-110-26-a-1" fila="0–150" columna="condicion1_m" /> m − 0,60 m = **0,314 m**. Hay que retirarlo por lo menos 0,314 m más (unos 31 cm), hasta dejar libre toda la profundidad exigida.
+
+<Revision id="ej-m6-002-r02" tipo="normativa" severidad="media" ref="CEN, Sección 110.26(B)" confianza="media" estado="pendiente" motivo="Prohibición de usar el espacio de trabajo como almacén tomada de NEC 2005/2008, 110.26(B); confirmar con el texto del CEN 2009.">Además, el CEN, Sección 110.26(B), no permite usar el espacio de trabajo como almacén. Lo correcto es sacar el estante del pasillo, no solo correrlo hasta el límite.</Revision>
+
+**Resultado:** a) y b) son contacto directo; c), incendio y arco; d), contacto indirecto y directo; e) y f), agravantes (f también de incendio). El estante debe retirarse por lo menos **0,314 m** más.
+
+**Errores frecuentes**
+
+- **Usar la fila de 151 a 600 V porque el sistema es de 208 V.** La tabla va por tensión a tierra: en 208Y/120 V son 120 V.
+- **Medir desde la pared o desde el fondo del tablero.** Se mide desde el frente del tablero, o desde las partes vivas si están expuestas.
+- **Ver solo lo eléctrico.** El charco y el cartón no son eléctricos, pero agravan el choque y el arco.
+- **Arreglar los disparos con un puente.** Un interruptor que dispara avisa de una sobrecarga o de una falla: se busca la causa.
+
+**Norma:** CEN, Sección 110.26 (espacio de trabajo alrededor de equipos eléctricos).
+
+</Solucion>
+</Ejercicio>
+
+### Orden del bloqueo y etiquetado
+
+<Ejercicio id="EJ-M6-003" dificultad={1} tipo="lectura-de-esquema">
+<Enunciado>
+
+En una estación de bombeo de agua potable de Ciudad Guayana (Bolívar) hay que cambiar el sello mecánico de una bomba centrífuga, movida por un motor de 15 HP (11 kW) a 480 V. El arrancador está en un cubículo del centro de control de motores (CCM) y su esquema es el de la figura. Tú vas a hacer el bloqueo y etiquetado (LOTO).
+
+```esquema titulo="Arrancador de la bomba: mando con seta de emergencia y circuito de potencia" id="ej-m6-003-f01"
+alimentacion: 120 V CA, T1, F3
+T1 = transformador
+F3 = fusible
+F2 = rele-termico
+S0 = pulsador-emergencia "Emergencia"
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] S0[11-12] S1[11-12] ( S2[13-14] | K1[13-14] ) K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+potencia: directo Q1 K1 F2 M1
+```
+
+**Datos**
+
+- -Q1: interruptor automático del cubículo, con una manija que admite candado en la posición abierta (O).
+- -T1: transformador de mando de 480 V a 120 V, conectado del lado de carga de -Q1.
+- -S0 (seta de emergencia), -S1 «Paro» y -S2 «Marcha» están en la estación de mando, junto a la bomba.
+- La bomba tiene válvula de succión, válvula de descarga y válvula de retención; la tubería de descarga está a presión.
+- Pasos del procedimiento, desordenados:
+  - A. Colocar tu candado personal y tu tarjeta «PELIGRO – NO OPERAR» en la manija de -Q1, y bloqueos con candado en las dos válvulas.
+  - B. Avisar al operador de la estación y a las personas afectadas que la bomba quedará fuera de servicio.
+  - C. Verificar: pulsar -S2 (la bomba no debe arrancar) y, con el EPP que indique la etiqueta del CCM, comprobar la ausencia de tensión en los bornes de salida de -Q1 con un detector probado antes y después.
+  - D. Leer el procedimiento escrito de la bomba e identificar todas las energías y sus puntos de aislamiento.
+  - E. Abrir -Q1 y cerrar las válvulas de succión y de descarga.
+  - F. Abrir la purga del tramo de tubería entre las válvulas hasta que el manómetro marque cero.
+  - G. Detener la bomba con -S1 «Paro».
+  - H. Cambiar el sello mecánico.
+
+**Se pide**
+
+1. En el esquema, ¿qué aparato separa el motor de la red y admite tu candado? Explica por qué no sirven -S0, -S1, -K1 ni quitar el fusible -F3.
+2. Ordena los pasos A a H.
+3. Nombra las energías, además de la eléctrica, que este procedimiento debe controlar.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. El punto de aislamiento es -Q1.** Sigue el circuito de potencia desde L1, L2 y L3: la energía llega al motor -M1 por -Q1, por los contactos principales de -K1 y por el relé térmico -F2. Solo -Q1 abre las tres fases con una manija que se puede bloquear. Como -T1 se alimenta del lado de carga de -Q1, al abrirlo también queda sin tensión el mando.
+
+Por qué no sirven los demás:
+
+- **-S0 y -S1** abren la vía 1 del mando: la bobina de -K1 se desenergiza, pero los bornes 1, 3 y 5 de -K1 siguen a 480 V. Además, cualquiera puede rearmar la seta y pulsar -S2.
+- **-K1** se maneja a distancia: sus contactos se pueden soldar, y un puente o un cortocircuito en el mando lo cierra sin que nadie lo vea.
+- **Quitar -F3** solo apaga el mando; la potencia sigue llegando hasta -K1.
+
+**Paso 2. Orden de los pasos: D → B → G → E → A → F → C → H.**
+
+<Revision id="ej-m6-003-r01" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), Artículo 120; OSHA 29 CFR 1910.147" confianza="media" estado="pendiente" motivo="Secuencia de bloqueo y etiquetado resumida de OSHA 1910.147(d) y NFPA 70E 2024, Art. 120 (cotejar con la edición 2027). Debe coincidir con la secuencia de 8 pasos de M6-L04 y de la ficha F13.">
+
+<Pasos>
+
+1. **D. Preparar.** Sin conocer todas las energías no sabes qué bloquear.
+2. **B. Avisar.** Nadie debe encontrar la bomba parada e intentar arrancarla.
+3. **G. Detener con el mando normal.** -S1 para el motor; luego -Q1 se abre sin carga.
+4. **E. Aislar.** -Q1 abierto separa la energía eléctrica; las válvulas cerradas separan el agua.
+5. **A. Bloquear y etiquetar.** Cada persona que trabaja pone su propio candado y su tarjeta; solo ella tiene la llave.
+6. **F. Liberar la energía almacenada.** La presión atrapada entre válvulas puede expulsar agua y piezas al abrir la bomba.
+7. **C. Verificar.** La prueba de arranque y la medición confirman que bloqueaste el punto correcto. El detector se prueba en una fuente conocida antes y después de medir (vivo–muerto–vivo).
+8. **H. Trabajar.**
+
+</Pasos>
+
+</Revision>
+
+**Paso 3. Otras energías.** La **hidráulica**: el agua a presión en la tubería de descarga. La **mecánica**: si la válvula de retención falla, el agua que regresa puede hacer girar la bomba y el motor al revés. Por eso se bloquean las válvulas y se purga el tramo.
+
+**Resultado:** el punto de aislamiento es **-Q1**. Orden: **D, B, G, E, A, F, C, H**. Además de la eléctrica, se controlan la energía hidráulica y la mecánica del agua.
+
+<Nota tipo="en-campo">
+
+Si el mando viniera de otro tablero, o si -T1 estuviera conectado antes de -Q1, abrir -Q1 no quitaría los 120 V del mando. Por eso el procedimiento escrito lista cada fuente, y por eso se mide antes de trabajar.
+
+</Nota>
+
+**Errores frecuentes**
+
+- **Bloquear la seta de emergencia.** La seta es un aparato del mando; no separa la potencia.
+- **Saltarse la prueba de arranque.** Si bloqueaste el cubículo equivocado, la prueba lo revela antes de que metas las manos.
+- **Olvidar el agua.** Con -Q1 bloqueado la bomba no arranca, pero la presión atrapada sí te puede herir.
+- **Compartir un candado.** Cada trabajador pone su propio candado; nunca se usa el de otro.
+
+<Revision id="ej-m6-003-r02" tipo="normativa" severidad="media" ref="NFPA 70E (2024), Artículo 120; OSHA 29 CFR 1910.147" confianza="media" estado="pendiente" motivo="Cita de NFPA 70E edición 2024 (cotejar con 2027) y de OSHA como referencias internacionales, no como ley venezolana.">
+
+**Norma:** NFPA 70E (edición 2024), Artículo 120, y OSHA 29 CFR 1910.147: referencias internacionales usadas en la industria venezolana para el bloqueo y etiquetado.
+
+</Revision>
+
+</Solucion>
+</Ejercicio>
+
+### Selección del EPP
+
+<Ejercicio id="EJ-M6-004" dificultad={1} tipo="consulta-normativa">
+<Enunciado>
+
+En el pañol de EPP del taller eléctrico de una planta de envases plásticos de Barcelona (Anzoátegui) hay tres pares de guantes aislantes de caucho. El supervisor te pide elegir los guantes para dos trabajos de esta semana y revisar si los pares están vigentes. Hoy es 19-11-2026.
+
+**Datos**
+
+- Trabajo 1: verificar la ausencia de tensión en un cubículo del CCM de 480 V (sistema 480Y/277 V), después de abrir y bloquear su interruptor. Es el paso de verificación del bloqueo.
+- Trabajo 2: con el interruptor que alimenta un tablero de alumbrado de 208Y/120 V ya abierto y bloqueado, abrir la tapa del tablero y verificar la ausencia de tensión antes de cambiar un interruptor.
+- Par 1: etiqueta beige; último ensayo dieléctrico el 02-09-2026.
+- Par 2: etiqueta roja; último ensayo dieléctrico el 15-04-2026.
+- Par 3: etiqueta amarilla; último ensayo dieléctrico el 10-10-2026.
+- Los tres pares tienen sus protectores.
+
+**Se pide**
+
+1. Con la tabla de clases de guantes, la clase de cada par y su tensión máxima de uso en CA.
+2. La clase mínima para cada trabajo.
+3. Qué pares están vigentes según el intervalo de ensayo.
+4. Qué compruebas antes de cada uso.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Clase de cada par.** El color de la etiqueta identifica la clase.
+
+<Revision id="ej-m6-004-r01" tipo="tabla" severidad="alta" ref="ASTM D120 y OSHA 29 CFR 1910.137" confianza="media" estado="pendiente" motivo="Colores y tensiones máximas de uso tomados de la tabla astm-d120-guantes, sin cotejar con la norma (la ASTM D120 completa no estuvo accesible).">
+
+<Tabla titulo="Clase de cada par de guantes">
+
+| Par | Clase | Color de etiqueta | Tensión máxima de uso CA (V) |
+|---|---|---|---|
+| 1 | 00 | <ValorTabla tabla="astm-d120-guantes" fila="00" columna="color_etiqueta" /> | <ValorTabla tabla="astm-d120-guantes" fila="00" columna="tension_max_uso_ca_v" /> |
+| 2 | 0 | <ValorTabla tabla="astm-d120-guantes" fila="0" columna="color_etiqueta" /> | <ValorTabla tabla="astm-d120-guantes" fila="0" columna="tension_max_uso_ca_v" /> |
+| 3 | 2 | <ValorTabla tabla="astm-d120-guantes" fila="2" columna="color_etiqueta" /> | <ValorTabla tabla="astm-d120-guantes" fila="2" columna="tension_max_uso_ca_v" /> |
+
+</Tabla>
+
+</Revision>
+
+**Paso 2. Clase mínima para cada trabajo.** <Revision id="ej-m6-004-r02" tipo="seguridad" severidad="alta" ref="OSHA 29 CFR 1910.137, Tabla I-4, Nota 1" confianza="media" estado="pendiente" motivo="Criterio de selección por tensión entre fases tomado de la nota 1 de la Tabla I-4 de OSHA (en las notas de la tabla astm-d120-guantes). Confirmar la recomendación de clase 0 en 480 V con la práctica de las empresas venezolanas. Criterio de tratar el equipo como energizado hasta verificar, según NFPA 70E 2024, Art. 120 (cotejar con 2027).">Aunque el interruptor ya esté bloqueado, mientras no compruebes la ausencia de tensión el equipo se trata como energizado; por eso la verificación se hace con guantes aislantes. La tensión máxima de uso del guante debe ser igual o mayor que la tensión nominal del sistema; en circuitos trifásicos se toma la tensión entre fases. Trabajo 1: 480 V entre fases; trabajo 2: 208 V. La clase 00 alcanza en los dos. Algunas empresas exigen clase 0 desde 480 V; si tu programa de seguridad lo pide, se cumple el programa.</Revision>
+
+El par 3 (clase 2) también aísla lo suficiente, pero es grueso y te quita destreza: está pensado para media tensión, por ejemplo para las redes de 13,8 kV.
+
+**Paso 3. Vigencia.**
+
+<Revision id="ej-m6-004-r03" tipo="tabla" severidad="alta" ref="OSHA 29 CFR 1910.137, Tabla I-5" confianza="media" estado="pendiente" motivo="Intervalo de ensayo tomado de la tabla astm-d120-guantes (fila de guantes de la Tabla I-5 de OSHA), sin cotejar. Las tres fechas de vencimiento se calcularon con ese intervalo; si cambia, recalcúlalas.">
+
+Para los guantes, el intervalo de ensayo es: «<ValorTabla tabla="astm-d120-guantes" fila="00" columna="intervalo_ensayo" />». Cuenta ese intervalo desde el último ensayo:
+
+- Par 1 (02-09-2026): vigente hasta el 02-03-2027. **Sirve.**
+- Par 2 (15-04-2026): venció el 15-10-2026. **Fuera de servicio**: tarjeta y a ensayo.
+- Par 3 (10-10-2026): vigente hasta el 10-04-2027.
+
+</Revision>
+
+**Paso 4. Antes de cada uso.** <Revision id="ej-m6-004-r04" tipo="seguridad" severidad="alta" ref="OSHA 29 CFR 1910.137(b)(2); ASTM F496" confianza="media" estado="pendiente" motivo="Inspección diaria de guantes aislantes resumida de OSHA 1910.137(b)(2) y de la práctica habitual (ASTM F496). Debe coincidir con la inspección en 5 pasos de M6-L05 y de la práctica P20.">Revisa la fecha de ensayo; mira el guante por dentro y por fuera buscando cortes, pinchazos, grietas, hinchazón o zonas pegajosas o endurecidas; haz la prueba de inflado con aire (enrolla el puño y escucha o siente si hay fugas). Pon los protectores encima y quítate anillos y relojes. Un guante que falla cualquier prueba no se usa.</Revision>
+
+**Resultado:** par 1 = clase 00, par 2 = clase 0, par 3 = clase 2. Para los dos trabajos alcanza la clase 00: usa el **par 1**, que está vigente. El par 2 está vencido y sale de servicio.
+
+**Errores frecuentes**
+
+- **Elegir con la tensión fase–neutro.** En 480Y/277 V la exposición es de 480 V entre fases.
+- **Mirar la fecha de fabricación.** Cuenta la fecha del último ensayo dieléctrico, no la de compra.
+- **Usar los guantes sin protectores.** Se cortan y se pinchan; además, después de usarlos así hay que ensayarlos de nuevo.
+- **Creer que el protector de cuero aísla.** No aísla: protege al guante de caucho, que es el que aísla.
+
+<Revision id="ej-m6-004-r05" tipo="normativa" severidad="baja" ref="COVENIN 2237-89" confianza="media" estado="pendiente" motivo="Alcance de la COVENIN 2237-89 (selección del EPP según el riesgo) citado de memoria; confirmar el título y el alcance de la norma.">
+
+**Norma:** ASTM D120 (clases de guantes) y OSHA 29 CFR 1910.137 (uso y ensayo periódico), referencias internacionales usadas en la industria venezolana; COVENIN 2237-89 para la selección del EPP según el riesgo.
+
+</Revision>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M6-005" dificultad={1} tipo="diagnostico">
+<Enunciado>
+
+En una planta de bebidas de Valencia (Carabobo), un técnico ya abrió y bloqueó el interruptor que alimenta el tablero de 480 V de una llenadora, y se prepara para verificar la ausencia de tensión. La etiqueta del tablero indica «EPP categoría 2». Tú revisas su EPP antes de que empiece.
+
+**Datos.** Esto es lo que trae el técnico:
+
+1. Overol con clasificación de arco de 12 cal/cm², según su etiqueta, limpio y sin roturas.
+2. Debajo del overol, una <Revision id="ej-m6-005-r05" tipo="dato-local" severidad="baja" confianza="alta" estado="pendiente" motivo="Regionalismo «franela» por camiseta.">camiseta (franela)</Revision> de poliéster del uniforme de la empresa.
+3. Casco dieléctrico clase E con careta con clasificación de arco de 12 cal/cm²; no trae pasamontañas.
+4. Gafas de seguridad y tapones auditivos.
+5. Guantes aislantes clase 00 con su ensayo vigente y sus protectores. En la prueba de inflado, el guante izquierdo pierde aire por un pinchazo pequeño entre el pulgar y el índice.
+6. Anillo de matrimonio y reloj con correa metálica.
+7. Botas de seguridad de cuero, dieléctricas.
+
+**Se pide**
+
+1. Qué exige la categoría 2 según la tabla de EPP de NFPA 70E.
+2. Qué elementos fallan y por qué.
+3. Qué hace el técnico con cada falla, y si puede empezar.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Lo que exige la categoría 2.** <Revision id="ej-m6-005-r01" tipo="tabla" severidad="alta" ref="NFPA 70E (2024), Tabla 130.7(C)(15)(c)" confianza="media" estado="pendiente" motivo="Clasificación mínima y prendas de la categoría 2 tomadas de la tabla nfpa-70e-2024-categorias-epp (traducción propia, sin cotejar). Edición 2024: cotejar con la 2027.">La ropa debe tener una clasificación de arco mínima de <ValorTabla tabla="nfpa-70e-2024-categorias-epp" fila="2" columna="arco_minimo_cal_cm2" /> cal/cm². Para la cabeza: capucha con clasificación de arco, o careta con clasificación de arco **más** pasamontañas (balaclava) con clasificación de arco. Además: casco, gafas de seguridad, protección auditiva, guantes y calzado de cuero.</Revision>
+
+<Revision id="ej-m6-005-r03" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), Artículo 120 y 130.7(C)" confianza="media" estado="pendiente" motivo="Criterio de tratar el tablero como energizado hasta verificar la ausencia de tensión, y guantes aislantes durante la verificación, según NFPA 70E 2024 (cotejar con 2027).">Aunque el interruptor esté bloqueado, mientras no compruebes la ausencia de tensión el tablero se trata como energizado. La verificación tiene riesgo de choque, así que los guantes son aislantes de caucho con protectores.</Revision>
+
+**Paso 2. Revisión punto por punto.**
+
+<Revision id="ej-m6-005-r02" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), 130.7; OSHA 29 CFR 1910.137" confianza="media" estado="pendiente" motivo="Criterios de aceptación del EPP (prendas que se funden, pasamontañas con careta, guante pinchado, joyas) resumidos de NFPA 70E 2024 (cotejar con 2027) y OSHA 1910.137. Deben coincidir con M6-L05.">
+
+<Tabla titulo="Revisión del EPP para categoría 2">
+
+| Elemento | ¿Cumple? | Por qué |
+|---|---|---|
+| 1. Overol de 12 cal/cm² | Sí | 12 cal/cm² es más que el mínimo de la categoría 2 |
+| 2. Camiseta de poliéster | No | El poliéster se funde con el calor del arco y se pega a la piel, aun debajo del overol |
+| 3. Careta sin pasamontañas | No | Con careta, la categoría 2 exige pasamontañas: la careta sola deja expuestos el cuello y los lados de la cabeza |
+| 4. Gafas y tapones | Sí | Son parte del EPP de la categoría |
+| 5. Guante pinchado | No | Un pinchazo, por pequeño que sea, deja pasar la corriente: el guante ya no aísla |
+| 6. Anillo y reloj metálico | No | Conducen la corriente y se calientan con el arco |
+| 7. Botas de cuero dieléctricas | Sí | Cumplen el calzado de cuero de la categoría |
+
+</Tabla>
+
+</Revision>
+
+**Paso 3. Qué hace con cada falla.**
+
+<Revision id="ej-m6-005-r04" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), 130.7(C)" confianza="media" estado="pendiente" motivo="Prendas interiores de fibra natural que no se funde y alternativas de protección de la cabeza; cotejar con 2027.">
+
+- Cambia la camiseta de poliéster por una de algodón sin mezclas sintéticas, o por ropa con clasificación de arco.
+- Consigue un pasamontañas con clasificación de arco, o cambia la careta por una capucha con clasificación de arco.
+- Retira el par pinchado con una tarjeta de «fuera de servicio» y toma otro par clase 00 vigente. Repite la inspección completa con el par nuevo.
+- Guarda el anillo y el reloj fuera del área.
+
+</Revision>
+
+**Resultado:** fallan la camiseta de poliéster, la careta sin pasamontañas, el guante pinchado y las joyas. **No puede empezar** hasta corregir las cuatro fallas y repetir la revisión.
+
+**Errores frecuentes**
+
+- **Revisar solo la ropa de afuera.** Lo que va debajo también se quema y se funde.
+- **«El pinchazo es tan pequeño que no importa».** El guante aislante pasa o no pasa la inspección; no hay término medio.
+- **Creer que la careta protege toda la cabeza.** Por eso la categoría 2 exige pasamontañas o capucha.
+- **No leer la etiqueta de la prenda.** La clasificación de arco de la prenda, en cal/cm², tiene que ser igual o mayor que la exigida.
+
+**Norma:** NFPA 70E (edición 2024), Tabla 130.7(C)(15)(c), referencia internacional usada en la industria venezolana; COVENIN 2237-89 (EPP).
+
+</Solucion>
+</Ejercicio>
+
+### Fronteras y etiquetas
+
+<Ejercicio id="EJ-M6-006" dificultad={1} tipo="calculo" respuesta={{valor:1.19, unidad:'m', tolerancia:{abs:0.02}}} verificar={{expr:'max(47*0.0254, 1.0)'}}>
+<Enunciado>
+
+En una fábrica de hielo de Maracaibo (Zulia), el CCM-2 de 480 V tiene una etiqueta de arco eléctrico que salió de un estudio hecho con un programa estadounidense; por eso las distancias están en pulgadas. Un electricista calificado va a abrir la puerta del cubículo del compresor 3 para verificar la ausencia de tensión. Lo acompaña un ayudante, que no es persona calificada, con la linterna y el radio.
+
+**Datos** (texto de la etiqueta):
+
+- «ADVERTENCIA: riesgo de arco eléctrico y de choque»
+- Tensión nominal: 480 V CA
+- Energía incidente: 6,2 cal/cm² a una distancia de trabajo de 18 pulg.
+- Frontera de relámpago de arco: 47 pulg.
+- Guantes: clase 00
+
+Además:
+
+- 1 pulgada = 0,0254 m.
+- Ropa disponible: camisa con clasificación de arco de 4 cal/cm² y overol con clasificación de arco de 8 cal/cm².
+- El ayudante no tiene ropa con clasificación de arco.
+
+**Se pide**
+
+1. La frontera de relámpago de arco, en metros.
+2. Las fronteras de aproximación limitada y restringida (choque) para 480 V con partes fijas expuestas, según la tabla de NFPA 70E.
+3. La distancia mínima a la que debe quedarse el ayudante, en metros. Este es el valor que comprueba el campo.
+4. Qué ropa con clasificación de arco debe usar el electricista.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Frontera de relámpago de arco en metros.**
+
+$$
+d_{\text{arco}} = 47\,\text{pulg.} \cdot 0{,}0254\,\frac{\text{m}}{\text{pulg.}} = 1{,}194\,\text{m} \approx 1{,}19\,\text{m}
+$$
+
+<Revision id="ej-m6-006-r01" tipo="normativa" severidad="alta" ref="NFPA 70E (2024), 130.5(E)" confianza="alta" estado="pendiente" motivo="Definición de la frontera de relámpago de arco (1,2 cal/cm²) tomada de NFPA 70E 2024; cotejar con la edición 2027.">En esa frontera la energía incidente baja a 1,2 cal/cm² (5 J/cm²), el valor con el que puede empezar una quemadura de segundo grado en piel sin protección.</Revision>
+
+**Paso 2. Fronteras de choque.** <Revision id="ej-m6-006-r02" tipo="tabla" severidad="alta" ref="NFPA 70E (2024), Tabla 130.4(E)(a)" confianza="media" estado="pendiente" motivo="Fronteras tomadas de la tabla nfpa-70e-2024-fronteras-ca, sin cotejar con la norma. Edición 2024: cotejar con la 2027. Si cambia la frontera limitada, revisa el paso 4 y la expresión de verificar (max(47*0.0254, 1.0)).">En la Tabla 130.4(E)(a) de NFPA 70E, 480 V cae en la fila de 151 V a 750 V. Para partes fijas expuestas, la frontera de aproximación limitada es de <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="151 V–750 V" columna="limitada_fija_m" /> m (<ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="151 V–750 V" columna="limitada_fija_pies" />) y la restringida, de <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="151 V–750 V" columna="restringida_m" /> m (<ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="151 V–750 V" columna="restringida_pies" />).</Revision>
+
+**Paso 3. Quién cruza cada frontera.**
+
+<Revision id="ej-m6-006-r03" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), 130.4 y 130.5" confianza="media" estado="pendiente" motivo="Reglas de acceso por frontera resumidas de NFPA 70E 2024, 130.4(F) y 130.5 (cotejar con 2027). Deben coincidir con M6-L06.">
+
+- **Frontera de relámpago de arco:** nadie la cruza sin EPP con clasificación de arco.
+- **Frontera de aproximación limitada:** una persona no calificada solo la cruza acompañada y vigilada por una persona calificada que le advierta de los peligros.
+- **Frontera de aproximación restringida:** solo personal calificado, con guantes aislantes, herramientas aisladas y un plan de trabajo.
+
+</Revision>
+
+**Paso 4. Distancia del ayudante.** <Revision id="ej-m6-006-r05" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), 130.4 y 130.5" confianza="media" estado="pendiente" motivo="Distancia de una persona no calificada sin EPP contra el arco: manda la mayor entre la frontera de arco y la limitada; escolta continua para cruzar la limitada. Resumido de NFPA 70E 2024 (cotejar con 2027). Debe coincidir con M6-L06.">El ayudante no tiene ropa con clasificación de arco, así que no puede cruzar la frontera de arco (1,19 m). Tampoco cruza la limitada: el electricista está ocupado en la tarea y no puede escoltarlo de forma continua. Manda la mayor de las dos: 1,19 m frente a <ValorTabla tabla="nfpa-70e-2024-fronteras-ca" fila="151 V–750 V" columna="limitada_fija_m" /> m. El ayudante se queda a **1,19 m** o más de las partes energizadas; en la práctica, se marca el piso con cinta a 1,2 m.</Revision>
+
+**Paso 5. Ropa del electricista.** <Revision id="ej-m6-006-r04" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), 130.5(G), Tabla 130.5(G), y 130.7(C)" confianza="media" estado="pendiente" motivo="Regla de selección por energía incidente (clasificación de arco igual o mayor que la energía incidente) y protección de la cabeza de la fila de más de 1,2 hasta 12 cal/cm² de la Tabla 130.5(G) (careta y pasamontañas con clasificación de arco, o capucha), tomadas de NFPA 70E 2024; cotejar con 2027.">Con el método de la energía incidente, la clasificación de arco de la ropa debe ser igual o mayor que la energía incidente de la etiqueta: 6,2 cal/cm². La camisa de 4 cal/cm² no sirve; el **overol de 8 cal/cm²** sí. La protección de la cabeza también debe tener 6,2 cal/cm² o más: careta con clasificación de arco más pasamontañas (balaclava) con clasificación de arco, o una capucha con clasificación de arco. Los guantes son clase 00 con protectores, como dice la etiqueta, y además van casco, gafas de seguridad y protección auditiva.</Revision>
+
+**Resultado:** frontera de arco de **1,19 m**. El ayudante se queda a 1,19 m o más; el electricista usa el overol de 8 cal/cm² y careta con pasamontañas (o capucha) de 6,2 cal/cm² o más.
+
+**Errores frecuentes**
+
+- **Confundir pulgadas con centímetros.** 47 pulg. son 119,4 cm = 1,19 m; 47 cm serían apenas 0,47 m.
+- **Tomar la columna de conductor móvil.** Esa columna es para líneas aéreas; en un CCM las partes vivas son fijas.
+- **Pensar que la frontera de arco es solo para el que trabaja.** Vale para cualquiera que esté dentro, incluido el ayudante.
+- **Elegir la ropa por categoría cuando la etiqueta da la energía incidente.** Se compara directo: clasificación de la prenda igual o mayor que 6,2 cal/cm².
+- **Usar la careta sin pasamontañas.** Con esta energía incidente, la careta va con pasamontañas con clasificación de arco, o se usa capucha.
+
+**Norma:** NFPA 70E (edición 2024), 130.4 y 130.5, referencia internacional usada en la industria venezolana; no es ley venezolana.
+
+</Solucion>
+</Ejercicio>
+
+### Marco legal
+
+<Ejercicio id="EJ-M6-007" dificultad={1} tipo="consulta-normativa">
+<Enunciado>
+
+En una planta de alimentos balanceados para animales de Acarigua (Portuguesa), el supervisor de producción le pide a Luis, electricista, cambiar un interruptor automático de 3 polos en el tablero de 480 V sin desenergizarlo, «porque no se puede parar la línea».
+
+No hay permiso de trabajo ni análisis de riesgo, y en el taller no hay ropa con clasificación de arco. Luis se niega, y el supervisor le dice que lo va a reportar por abandono de trabajo.
+
+**Se pide**
+
+1. ¿Qué derecho tiene Luis según la LOPCYMAT, y a quién debe avisar?
+2. Si ocurre un accidente de trabajo, ¿qué debe hacer el empleador, y en qué plazo?
+3. Un compañero dice que el programa de seguridad de la empresa «se hace con la NT-01-2008». ¿Sigue vigente esa norma o está derogada? ¿Cuál se usa hoy?
+4. El supervisor insiste: «la NFPA 70E no es ley en Venezuela, así que no aplica». ¿Qué le contestas?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. El derecho a rehusarse.** <Revision id="ej-m6-007-r01" tipo="legal" severidad="alta" ref="LOPCYMAT, art. 53, numeral 5" confianza="media" estado="pendiente" motivo="Artículo y numeral citados de memoria de la LOPCYMAT (G.O. 38.236, 26-07-2005); confirmar el número de artículo y la redacción con la Gaceta Oficial.">La LOPCYMAT, art. 53, numeral 5, reconoce el derecho a rehusarse a trabajar, alejarse de una condición insegura o interrumpir una tarea cuando, por tu formación y experiencia, tienes motivos razonables para creer que hay un peligro inminente para tu salud o tu vida. No se considera abandono de trabajo. Luis debe comunicarlo al Delegado o Delegada de Prevención y a su supervisor inmediato.</Revision>
+
+Cambiar un interruptor en un tablero de 480 V energizado es un peligro inminente, y aquí faltan además el permiso, el análisis de riesgo y el EPP contra el arco. Lo correcto es proponer el cambio con el tablero desenergizado y bloqueado, en una parada programada.
+
+<Revision id="ej-m6-007-r05" tipo="normativa" severidad="media" ref="NFPA 70E (2024), 130.2(A)" confianza="media" estado="pendiente" motivo="Condiciones que justifican el trabajo en tensión (peligro mayor al desenergizar, o inviabilidad por el diseño del equipo o limitaciones de operación), resumidas de NFPA 70E 2024, 130.2(A); cotejar con 2027.">Aun con permiso y EPP, «no se puede parar la línea» no justifica trabajar en tensión. NFPA 70E (referencia internacional) solo lo admite cuando desenergizar crea un peligro mayor o cuando la tarea no se puede hacer sin tensión por el diseño del equipo, como algunas pruebas y diagnósticos. Cambiar un interruptor sí se puede hacer sin tensión.</Revision>
+
+**Paso 2. Si ocurre un accidente.** <Revision id="ej-m6-007-r02" tipo="legal" severidad="alta" ref="LOPCYMAT, art. 73" confianza="media" estado="pendiente" motivo="Obligación de informar y plazo de 24 horas citados de memoria de la LOPCYMAT, art. 73; confirmar artículo, destinatarios y plazos con la Gaceta Oficial y con el Reglamento Parcial (Decreto 5.078).">La LOPCYMAT, art. 73, obliga al empleador a informar el accidente de inmediato al Instituto Nacional de Prevención, Salud y Seguridad Laborales (INPSASEL), al Comité de Seguridad y Salud Laboral y a los Delegados de Prevención. La declaración formal se hace dentro de las 24 horas siguientes al accidente.</Revision>
+
+**Paso 3. La norma técnica vigente.** <Revision id="ej-m6-007-r03" tipo="legal" severidad="alta" ref="NT-04-2023; NT-01-2008 (derogada)" confianza="media" estado="pendiente" motivo="Vigencia de la NT-04-2023 desde el 12-09-2023 y derogación de la NT-01-2008 según el plan del módulo; confirmar con la Gaceta Oficial y con el INPSASEL.">No es correcto. La NT-01-2008 está derogada. Hoy el Programa de Seguridad y Salud en el Trabajo se elabora según la NT-04-2023, vigente desde el 12-09-2023.</Revision>
+
+**Paso 4. NFPA 70E y la ley.** <Revision id="ej-m6-007-r04" tipo="legal" severidad="media" ref="LOPCYMAT; NT-04-2023" confianza="media" estado="pendiente" motivo="Interpretación general de la relación entre la obligación legal venezolana y las referencias internacionales; sin artículos citados. Confirmar la redacción con el dueño.">Es cierto que NFPA 70E no es ley venezolana: es una referencia internacional de buenas prácticas. Pero la ley sí obliga: la LOPCYMAT exige al empleador garantizar condiciones de trabajo seguras, y el Programa de Seguridad y Salud en el Trabajo debe identificar y controlar los riesgos, incluido el eléctrico. NFPA 70E es una forma reconocida de cumplir esa obligación.</Revision>
+
+**Resultado:** Luis puede rehusarse por peligro inminente y debe avisar al Delegado de Prevención y a su supervisor. Ante un accidente, el empleador informa de inmediato y declara formalmente dentro de las 24 horas. La norma vigente es la NT-04-2023. NFPA 70E no es ley, pero la obligación de trabajar seguro sí lo es.
+
+**Errores frecuentes**
+
+- **Creer que negarse es «abandono».** La ley protege la negativa ante un peligro inminente, siempre que la comuniques.
+- **Negarse sin avisar.** Hay que comunicarlo al Delegado de Prevención y al supervisor inmediato.
+- **Citar la NT-01-2008.** Está derogada.
+- **Presentar NFPA 70E u OSHA como ley venezolana.** Son referencias internacionales; la ley es la LOPCYMAT, su Reglamento y las normas técnicas.
+
+**Norma:** LOPCYMAT (Gaceta Oficial 38.236, 26-07-2005), arts. 53 y 73; NT-04-2023.
+
+</Solucion>
+</Ejercicio>
+
+### Emergencias
+
+<Ejercicio id="EJ-M6-008" dificultad={1} tipo="diseno">
+<Enunciado>
+
+En un edificio de oficinas de Caracas, la sala de tableros del sótano tiene el tablero general de 480Y/277 V, un transformador seco de 480 V a 208Y/120 V y los tableros de distribución. El Servicio de Seguridad y Salud en el Trabajo te pide diseñar la «estación de emergencia eléctrica» que irá junto a la puerta de la sala.
+
+**Datos**
+
+- En la sala trabajan, a veces, dos electricistas del edificio; uno tiene curso vigente de primeros auxilios y reanimación cardiopulmonar (RCP).
+- El edificio tiene un desfibrilador externo automático (DEA) en la recepción, en planta baja.
+- En el depósito hay extintores de agua a presión, de dióxido de carbono (CO₂) y de polvo químico seco (PQS).
+
+**Se pide**
+
+1. Los pasos de la tarjeta de rescate para una persona que quedó pegada a un conductor energizado, en orden (máximo seis).
+2. El extintor que pondrías en la estación y el que no debe estar ahí, con su razón.
+3. Lo que debe tener la estación, además del extintor.
+4. Qué pasa con la víctima y con el evento después del rescate, aunque la persona diga que está bien.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Tarjeta de rescate.**
+
+<Revision id="ej-m6-008-r01" tipo="seguridad" severidad="alta" ref="Práctica reconocida de rescate en baja tensión" confianza="media" estado="pendiente" motivo="Secuencia de rescate de una persona electrizada en baja tensión (pasos 1 a 4), resumida de la práctica reconocida. Debe coincidir con la secuencia de M6-L09.">
+
+<Pasos>
+
+1. **No toques a la persona.** Si la tocas mientras sigue en contacto con la tensión, la corriente te atraviesa a ti también: serían dos víctimas.
+2. **Pide ayuda.** Que otra persona llame al 911 (VEN 911) y que alguien traiga el DEA de la recepción.
+3. **Corta la corriente.** Abre el interruptor del circuito o el general de la sala; la tarjeta dice dónde está y cómo se abre.
+4. **Si no puedes cortarla rápido, separa a la persona con la pértiga de rescate aislante**, parado sobre una superficie seca. Solo en baja tensión; en media o alta tensión nadie se acerca hasta que la distribuidora desenergice.
+
+</Pasos>
+
+</Revision>
+
+<Revision id="ej-m6-008-r04" tipo="medico" severidad="alta" ref="Primeros auxilios básicos (RCP y DEA); Cruz Roja Venezolana" confianza="media" estado="pendiente" motivo="Pasos 5 y 6 de la tarjeta: evaluación de la víctima, RCP con DEA y atención médica tras un choque eléctrico, según los primeros auxilios básicos reconocidos. Debe coincidir con M6-L09.">
+
+<Pasos>
+
+5. **Con la persona ya libre, revisa si responde y respira.** Si no respira con normalidad, el compañero formado inicia la RCP y usa el DEA en cuanto llegue; si nadie está formado, sigue las instrucciones del operador del 911.
+6. **Atención médica siempre**, aunque la persona se recupere.
+
+</Pasos>
+
+</Revision>
+
+**Paso 2. Extintor.**
+
+<Revision id="ej-m6-008-r02" tipo="seguridad" severidad="media" ref="COVENIN 1040" confianza="baja" estado="pendiente" motivo="Clases de fuego, agentes adecuados para equipos eléctricos energizados y riesgo de asfixia por CO₂ en salas pequeñas, según la práctica general; el número y la vigencia de la COVENIN 1040 (extintores) están por verificar.">
+
+Un incendio en un tablero energizado es un fuego **clase C**. En la estación va un extintor de **CO₂**: no conduce la corriente y no deja residuos sobre los equipos. El PQS también sirve para clase C, pero deja un polvo que ensucia y corroe los contactos.
+
+El de **agua a presión no debe estar ahí**: el chorro conduce la corriente y electrocuta a quien lo usa.
+
+El CO₂ desplaza el aire: en una sala pequeña, descarga y sal, y ventila antes de volver a entrar. Si el fuego no se apaga en segundos, evacúa y llama al 911.
+
+</Revision>
+
+**Paso 3. Lo que debe tener la estación.**
+
+- El número 911 (VEN 911) y el número interno de emergencias, bien visibles.
+- La ubicación del interruptor general de la sala y cómo se abre, con los tableros identificados.
+- El extintor de CO₂, fuera del espacio de trabajo de los tableros y cerca de la puerta.
+- Una pértiga o gancho de rescate aislante para baja tensión, con su fecha de inspección.
+- La ubicación del DEA (recepción) y del botiquín.
+- La tarjeta de rescate y, en la puerta, la señal de riesgo eléctrico según la NVF 187:2003.
+
+**Paso 4. Después del rescate.**
+
+<Revision id="ej-m6-008-r03" tipo="medico" severidad="alta" ref="Primeros auxilios básicos tras un choque eléctrico; Cruz Roja Venezolana" confianza="media" estado="pendiente" motivo="Primeros auxilios básicos tras un choque eléctrico (evaluación médica siempre, cuidado de quemaduras) y remisión a formación certificada; debe coincidir con M6-L09.">
+
+La persona va a evaluación médica aunque diga que está bien: la corriente puede causar alteraciones del ritmo cardíaco y quemaduras internas que no se ven al principio. Las quemaduras se cubren con una gasa limpia y seca, sin cremas, pasta dental ni remedios caseros.
+
+Los primeros auxilios y la RCP se aprenden en cursos certificados, por ejemplo con la Cruz Roja Venezolana.
+
+</Revision>
+
+Además, el evento se reporta y se investiga: si hubo un accidente, el empleador lo notifica al INPSASEL, como viste en el ejercicio EJ-M6-007.
+
+**Resultado:** tarjeta de seis pasos que empieza por «no toques» y «corta la corriente»; extintor de CO₂ en la estación y nunca de agua; 911, ubicación del interruptor general, pértiga, DEA y señalización; evaluación médica y reporte después de cualquier choque.
+
+**Errores frecuentes**
+
+- **Halar a la víctima con las manos.** Primero se corta la corriente o se separa con la pértiga.
+- **Improvisar con lo que esté a mano.** Un tubo metálico o un palo húmedo conducen: por eso la pértiga se deja en la estación.
+- **Echar agua en un tablero.** El agua conduce; en un fuego eléctrico se usa CO₂ o PQS.
+- **Mandar a la víctima a su casa porque «se ve bien».** Después de un choque, siempre hay evaluación médica.
+
+<Revision id="ej-m6-008-r05" tipo="normativa" severidad="baja" ref="COVENIN 1040; NVF 187:2003" confianza="media" estado="pendiente" motivo="Número y título de la norma COVENIN de extintores portátiles citados de memoria; confirmar el número, el título y la edición vigente.">
+
+**Norma:** COVENIN 1040 (extintores portátiles) y NVF 187:2003 (señalización).
+
+</Revision>
+
+</Solucion>
+</Ejercicio>

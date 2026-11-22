@@ -1,0 +1,62 @@
+{
+  "id": "cen-cap9-tabla-4-pvc40",
+  "titulo": "Dimensiones y porcentaje disponible de tubo rígido de PVC cédula 40",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "Capítulo 9, Tabla 4 (Sección 352)",
+  "edicionTranscrita": "NEC 2008 (NFPA 70-2008), Chapter 9, Table 4, sección «Articles 352 and 353 — Rigid PVC Conduit (PVC), Schedule 40, and HDPE Conduit (HDPE)», pág. 70–675 (pág. 679 del PDF), leída directamente del texto del PDF y cotejada con el OCR de archive.org. Se cotejó celda por celda con el CEN FONDONORMA 200:2004 (basado en el NEC 2002), Capítulo 9, «Tabla 4 Continuación 5», «Sección 352 – Tubo No Metálico Rígido Tipo RNC, Schedule 40 y Tubo de HDPE», pág. 698 (pág. 865 del PDF), de donde salen los encabezados en español. La columna de 40 % se cotejó también con el NEC 2005 (OCR de archive.org). Los valores son idénticos en las tres ediciones, salvo una errata del CEN 2004 en el área total de 2 pulg (ver notas). No se tuvo acceso al texto del CEN FONDONORMA 200:2009: el PDF público de CODELECTRA es solo un resumen sin tablas.",
+  "fuentes": [
+    "https://www.powerandcables.com/wp-content/uploads/2020/01/2008-National-Electrical-Code-NFPA-70.pdf",
+    "https://archive.org/details/gov.law.nfpa.nec.2008",
+    "https://archive.org/download/gov.law.nfpa.nec.2008/nfpa.nec.2008_djvu.txt",
+    "https://mitigarconsultores.wordpress.com/wp-content/uploads/2011/08/200-2004.pdf",
+    "https://archive.org/details/gov.law.nfpa.nec.2005",
+    "https://archive.org/download/gov.law.nfpa.nec.2005/nfpa.nec.2005_djvu.txt",
+    "https://codelectra.org/wp-content/uploads/2020/11/NTF-200-2009.pdf"
+  ],
+  "descripcion": "Diámetro interno nominal y área interna del tubo rígido de PVC cédula 40, de 1/2 a 4 pulg, junto con el área que pueden ocupar los conductores cuando son más de dos (40 % del área total, según la Tabla 1 del Capítulo 9). Con ella se elige el tamaño de tubo: la suma de las áreas de los conductores no debe superar la columna de 40 %.",
+  "columnas": [
+    { "id": "tamano_comercial", "titulo": "Tamaño comercial", "unidad": "pulg" },
+    { "id": "designador_metrico", "titulo": "Designación métrica" },
+    { "id": "diametro_interno_mm", "titulo": "Diámetro interno nominal", "unidad": "mm" },
+    { "id": "area_total_mm2", "titulo": "Área total 100 %", "unidad": "mm²" },
+    { "id": "area_40_mm2", "titulo": "Más de 2 conductores 40 %", "unidad": "mm²" }
+  ],
+  "filas": [
+    { "tamano_comercial": "1/2", "designador_metrico": 16, "diametro_interno_mm": 15.3, "area_total_mm2": 184, "area_40_mm2": 74 },
+    { "tamano_comercial": "3/4", "designador_metrico": 21, "diametro_interno_mm": 20.4, "area_total_mm2": 327, "area_40_mm2": 131 },
+    { "tamano_comercial": "1", "designador_metrico": 27, "diametro_interno_mm": 26.1, "area_total_mm2": 535, "area_40_mm2": 214 },
+    { "tamano_comercial": "1 1/4", "designador_metrico": 35, "diametro_interno_mm": 34.5, "area_total_mm2": 935, "area_40_mm2": 374 },
+    { "tamano_comercial": "1 1/2", "designador_metrico": 41, "diametro_interno_mm": 40.4, "area_total_mm2": 1282, "area_40_mm2": 513 },
+    { "tamano_comercial": "2", "designador_metrico": 53, "diametro_interno_mm": 52, "area_total_mm2": 2124, "area_40_mm2": 849 },
+    { "tamano_comercial": "2 1/2", "designador_metrico": 63, "diametro_interno_mm": 62.1, "area_total_mm2": 3029, "area_40_mm2": 1212 },
+    { "tamano_comercial": "3", "designador_metrico": 78, "diametro_interno_mm": 77.3, "area_total_mm2": 4693, "area_40_mm2": 1877 },
+    { "tamano_comercial": "3 1/2", "designador_metrico": 91, "diametro_interno_mm": 89.4, "area_total_mm2": 6277, "area_40_mm2": 2511 },
+    { "tamano_comercial": "4", "designador_metrico": 103, "diametro_interno_mm": 101.5, "area_total_mm2": 8091, "area_40_mm2": 3237 }
+  ],
+  "notas": [
+    "Uso: la Tabla 1 del Capítulo 9 limita la ocupación del tubo al 53 % del área total con 1 conductor, al 31 % con 2 conductores y al 40 % con más de 2. La columna de 40 % es el área máxima que pueden ocupar los conductores en el caso habitual de más de dos; se compara con la suma de las áreas de los conductores (Tabla 5 del Capítulo 9 para conductores aislados).",
+    "Encabezado de la sección en cada edición. NEC 2008: «Articles 352 and 353 — Rigid PVC Conduit (PVC), Schedule 40, and HDPE Conduit (HDPE)». NEC 2005: «Articles 352 and 353 — Rigid PVC Conduit (RNC), Schedule 40, and HDPE Conduit». CEN 2004: «Sección 352 – Tubo No Metálico Rígido Tipo RNC, Schedule 40 y Tubo de HDPE». Las mismas dimensiones valen para el tubo de polietileno de alta densidad (HDPE, Sección 353).",
+    "Solo vale para PVC cédula 40. El PVC cédula 80, el tipo A y el tipo EB tienen otras secciones de la Tabla 4, con diámetros internos distintos. Por ejemplo, el PVC cédula 80 de 1/2 pulg tiene 13,4 mm y 141 mm² de área total.",
+    "Columnas de la tabla que no se transcriben como columnas aquí, en mm², de 1/2 a 4 pulg (NEC 2008, coinciden con el CEN 2004). 60 %: 110, 196, 321, 561, 769, 1274, 1817, 2816, 3766, 4855. 1 conductor (53 %): 97, 173, 284, 495, 679, 1126, 1605, 2487, 3327, 4288. 2 conductores (31 %): 57, 101, 166, 290, 397, 658, 939, 1455, 1946, 2508.",
+    "Valores en pulgadas del NEC 2008, de 1/2 a 4 pulg. Diámetro interno: 0.602, 0.804, 1.029, 1.360, 1.590, 2.047, 2.445, 3.042, 3.521, 3.998 pulg. Área total: 0.285, 0.508, 0.832, 1.453, 1.986, 3.291, 4.695, 7.268, 9.737, 12.554 pulg². 40 %: 0.114, 0.203, 0.333, 0.581, 0.794, 1.316, 1.878, 2.907, 3.895, 5.022 pulg².",
+    "Comprobación geométrica: π/4·d² con el diámetro interno reproduce el área total redondeada en las 10 filas (15,3 mm → 183,85 ≈ 184 mm²; 101,5 mm → 8091,37 ≈ 8091 mm²), y el 40 % del área sin redondear reproduce la última columna. En 2 pulg: π/4·52,0² = 2123,72 mm² ≈ 2124, y 0,4 × 2123,72 = 849,49 ≈ 849. Por eso la tabla trae 849 y no 850 (que saldría de 0,4 × 2124).",
+    "La tabla también trae el renglón 3/8 (designación 12), sin datos, y los tamaños 5 y 6 pulg (designaciones 129 y 155). Quedan fuera del alcance de esta transcripción (1/2 a 4 pulg).",
+    "Errata del CEN 2004: en la fila de 2 pulg el área total aparece como «1,124» mm². El valor correcto es 2124 mm², como dan el NEC 2008 y el NEC 2005, el valor en pulgadas del propio CEN (3,291 pulg²) y la geometría (π/4·52,0²). Las columnas de porcentaje de esa fila en el CEN 2004 son correctas.",
+    "Al leer el CEN 2004 hay que tener en cuenta que usa la coma como separador decimal en milímetros y pulgadas (15,3; 0,602) pero también como separador de miles en las áreas en mm² (1,282 significa 1282 mm²). Además ordena las columnas de porcentaje como 31 %, 40 %, 53 % y 60 %, mientras que el NEC 2008 las ordena 60 %, 53 %, 31 % y 40 %.",
+    "Las fracciones mixtas del tamaño comercial se escriben con espacio («1 1/4», «1 1/2», «2 1/2», «3 1/2»), como en el CEN 2004. El NEC 2008 imprime la fracción con barra tipográfica (1 1⁄4). Ese texto es la clave de fila para <ValorTabla>, por ejemplo fila=\"1 1/4\". La designación métrica se guarda como número."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Formato del tamaño comercial en las filas 1 1/4, 1 1/2, 2 1/2 y 3 1/2 (las 4 diferencias detectadas): la transcripción 1 escribió «1 1/4» y la 2 «1-1/4». Es solo de formato; el valor es el mismo. Se adoptó la forma con espacio («1 1/4», «1 1/2», «2 1/2», «3 1/2») porque es la que imprime el CEN 2004 en la Tabla 4 (pág. 698), porque el NEC 2008 separa también el entero de la fracción con un espacio (1 1⁄4) y porque es la convención de las demás tablas del sitio (cen-430-248 y cen-430-250 usan «1 1/2»). Como la primera columna es la clave de fila de <ValorTabla>, un formato único evita búsquedas fallidas.",
+      "Valores numéricos: no hubo diferencias. Las dos transcripciones coinciden en las 40 celdas numéricas (10 tamaños × 4 columnas). El resolvedor las confirmó contra el texto del PDF del NEC 2008, pág. 70–675, contra el OCR del NEC 2008 de archive.org y contra el texto del PDF del CEN 2004, pág. 698. Coinciden celda por celda, salvo la errata del CEN 2004 en el área total de 2 pulg («1,124» por 2124), que se descartó. La columna de 40 % coincide además con el NEC 2005.",
+      "Fila de 2 pulg, columna de 40 %: las dos transcripciones pusieron 849 y la 2 dudaba entre 849 y 850. El NEC 2008 y el CEN 2004 imprimen 849. Cuadra con la geometría: 0,4 × π/4 × 52,0² = 849,49, que se redondea a 849. El 850 solo sale si se redondea primero el área a 2124 y luego se toma el 40 %.",
+      "Edición transcrita: la transcripción 1 partió del OCR de archive.org del NEC 2008 y del NEC 2005; la 2 transcribió de memoria, sin poder cotejar ninguna fuente. El resolvedor registra como fuente principal el NEC 2008, leído del PDF con capa de texto, y lo cotejó con el CEN 2004, también leído directamente. No se consiguió el CEN 2009.",
+      "Título de la columna de designación métrica: las dos transcripciones usaron «Designador métrico». Se cambió a «Designación métrica», según el encabezado del CEN 2004 («Designación … Métrico»). El id de la columna (designador_metrico) no cambia."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

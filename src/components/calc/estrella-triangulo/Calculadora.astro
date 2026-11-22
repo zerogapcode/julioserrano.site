@@ -1,0 +1,247 @@
+---
+/**
+ * C07 · Arranque estrella–triángulo. Sin props.
+ * Lógica pura: src/lib/calc/estrella-triangulo.ts. Elemento: ./calc-et.ts.
+ * Viene cargada con el ejemplo de la página (10 HP, red de 240 V, I_n 28 A, placa 230 V Δ, 6 puntas,
+ * k = 6, -F2 en las fases del devanado). Todo el contenido dinámico se escribe dentro de .c07
+ * (estilos :global con ámbito en ese nodo).
+ */
+const id = 'c07';
+const ej = { In: '28', V: '240', P: '10', unidadP: 'HP', k: '6', par: '', puntas: '6', Udelta: '230', posicionF2: 'devanado', derivacionK3: 'salida-k1' };
+---
+<calc-estrella-triangulo class="c07" data-ejemplo={JSON.stringify(ej)}>
+  <form class="c07-form" novalidate aria-describedby={`${id}-intro`}>
+    <p class="c07-intro" id={`${id}-intro`}>
+      Escribe los datos con coma o punto decimal. Solo la corriente de placa es obligatoria; el resultado se
+      actualiza mientras escribes.
+    </p>
+
+    <div class="c07-campos">
+      <div class="c07-campo">
+        <label for={`${id}-In`}>Corriente de placa <i>I</i><sub>n</sub></label>
+        <span class="c07-entrada">
+          <input id={`${id}-In`} name="In" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" required value={ej.In} aria-describedby={`${id}-In-a ${id}-In-e`} />
+          <span class="c07-u" aria-hidden="true">A</span>
+        </span>
+        <p class="c07-ayuda" id={`${id}-In-a`}>La de la placa, a la tensión de la red (conexión en triángulo).</p>
+        <p class="c07-error" id={`${id}-In-e`} data-error="In"></p>
+      </div>
+
+      <div class="c07-campo">
+        <label for={`${id}-V`}>Tensión de la red <i>V</i><sub>L</sub></label>
+        <span class="c07-entrada">
+          <input id={`${id}-V`} name="V" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.V} aria-describedby={`${id}-V-a ${id}-V-e`} />
+          <span class="c07-u" aria-hidden="true">V</span>
+        </span>
+        <p class="c07-ayuda" id={`${id}-V-a`}>Entre fases. Hace falta para comprobar el motor.</p>
+        <p class="c07-error" id={`${id}-V-e`} data-error="V"></p>
+      </div>
+
+      <div class="c07-campo">
+        <label for={`${id}-P`}>Potencia del motor <i>P</i></label>
+        <span class="c07-entrada">
+          <input id={`${id}-P`} name="P" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.P} aria-describedby={`${id}-P-a ${id}-P-e`} />
+          <select name="unidadP" class="c07-sel" aria-label="Unidad de la potencia">
+            <option value="HP" selected>HP</option>
+            <option value="kW">kW</option>
+          </select>
+        </span>
+        <p class="c07-ayuda" id={`${id}-P-a`}>Opcional: comprueba que la corriente cuadre con la placa.</p>
+        <p class="c07-error" id={`${id}-P-e`} data-error="P"></p>
+      </div>
+
+      <div class="c07-campo">
+        <label for={`${id}-k`}>Multiplicador de arranque <i>k</i></label>
+        <span class="c07-entrada">
+          <input id={`${id}-k`} name="k" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.k} aria-describedby={`${id}-k-a ${id}-k-e`} />
+          <span class="c07-u" aria-hidden="true">× <i>I</i><sub>n</sub></span>
+        </span>
+        <p class="c07-ayuda" id={`${id}-k-a`}>Corriente de arranque directo entre <i>I</i><sub>n</sub>, según el fabricante. Vacío: 6.</p>
+        <p class="c07-error" id={`${id}-k-e`} data-error="k"></p>
+      </div>
+
+      <div class="c07-campo">
+        <label for={`${id}-par`}>Par de arranque directo</label>
+        <span class="c07-entrada">
+          <input id={`${id}-par`} name="par" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.par} aria-describedby={`${id}-par-a ${id}-par-e`} />
+          <span class="c07-u" aria-hidden="true">× <i>T</i><sub>n</sub></span>
+        </span>
+        <p class="c07-ayuda" id={`${id}-par-a`}>Opcional, del catálogo (por ejemplo, 2,2 veces el par nominal).</p>
+        <p class="c07-error" id={`${id}-par-e`} data-error="par"></p>
+      </div>
+
+      <div class="c07-campo">
+        <label for={`${id}-Udelta`}>Tensión en triángulo <i>U</i><sub>Δ</sub></label>
+        <span class="c07-entrada">
+          <input id={`${id}-Udelta`} name="Udelta" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.Udelta} aria-describedby={`${id}-Udelta-a ${id}-Udelta-e`} />
+          <span class="c07-u" aria-hidden="true">V</span>
+        </span>
+        <p class="c07-ayuda" id={`${id}-Udelta-a`}>La de la placa: en «230/400 V» es 230 V. En 12 puntas, la de la conexión que vas a usar.</p>
+        <p class="c07-error" id={`${id}-Udelta-e`} data-error="Udelta"></p>
+      </div>
+    </div>
+
+    <div class="c07-fila">
+      <fieldset class="c07-grupo">
+        <legend>Puntas del motor</legend>
+        <div class="c07-opciones">
+          <label class="c07-op"><input type="radio" name="puntas" value="6" checked /> 6</label>
+          <label class="c07-op"><input type="radio" name="puntas" value="9" /> 9</label>
+          <label class="c07-op"><input type="radio" name="puntas" value="12" /> 12</label>
+        </div>
+      </fieldset>
+      <fieldset class="c07-grupo">
+        <legend>Posición del relé -F2</legend>
+        <div class="c07-opciones">
+          <label class="c07-op"><input type="radio" name="posicionF2" value="devanado" checked /> En las fases del devanado</label>
+          <label class="c07-op"><input type="radio" name="posicionF2" value="linea" /> En la línea</label>
+        </div>
+      </fieldset>
+      <fieldset class="c07-grupo">
+        <legend>Derivación de -K3</legend>
+        <div class="c07-opciones">
+          <label class="c07-op"><input type="radio" name="derivacionK3" value="salida-k1" checked /> A la salida de -K1 (esquema del curso)</label>
+          <label class="c07-op"><input type="radio" name="derivacionK3" value="antes-k1" /> Antes de -K1</label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="c07-acciones">
+      <button type="submit" class="btn btn-primary">Calcular</button>
+      <button type="button" class="btn" data-accion="ejemplo">Ejemplo</button>
+      <button type="button" class="btn" data-accion="limpiar">Limpiar</button>
+    </div>
+  </form>
+
+  <output class="c07-resumen" id={`${id}-resumen`} aria-live="polite" aria-atomic="true">
+    Necesitas JavaScript activo para usar esta calculadora.
+  </output>
+
+  <div class="c07-res" data-res hidden>
+    <div class="c07-cifras" data-cifras></div>
+    <ul class="c07-avisos" data-avisos hidden></ul>
+    <div class="c07-aptitud" data-aptitud></div>
+    <figure class="c07-fig">
+      <ul class="c07-barras" data-barras></ul>
+      <figcaption>
+        Corriente de línea en arranque directo, en el arranque en estrella y en marcha. La punta de corriente al
+        pasar a triángulo no se calcula: depende de la velocidad que alcanzó el motor en estrella.
+      </figcaption>
+    </figure>
+    <details class="c07-pasos">
+      <summary>Cómo se calculó</summary>
+      <ol data-pasos></ol>
+    </details>
+  </div>
+</calc-estrella-triangulo>
+
+<script>
+  import { definirCalculadoraET } from './calc-et.ts';
+  definirCalculadoraET();
+</script>
+
+<style>
+  .c07 { display: block; background: var(--panel); border: 1px solid var(--line-2); padding: 20px; }
+  .c07-form { display: grid; gap: 18px; }
+  .c07-intro { margin: 0; font-size: 16px; color: var(--muted); }
+  .c07-fila { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .c07-grupo { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .c07-grupo legend, .c07-campo label {
+    padding: 0; margin-bottom: 6px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--fg-2);
+  }
+  .c07-campo label i, .c07-campo label sub { text-transform: none; }
+  .c07-opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .c07-op {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+    border: 1px solid var(--line-3); background: var(--card); font-size: 16px; cursor: pointer;
+  }
+  .c07-op:has(:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .c07-op:has(:focus-visible) { outline: var(--focus); outline-offset: 2px; }
+  .c07-op input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+  .c07-op input:focus-visible { outline: none; }
+  .c07-campos { display: grid; gap: 14px 18px; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  .c07-campo { display: flex; flex-direction: column; min-width: 0; }
+  .c07-campo label { display: block; }
+  .c07-entrada { display: flex; align-items: center; gap: 8px; }
+  .c07-entrada input, .c07-sel {
+    height: 46px; border-radius: 0; background: var(--input); border: 1px solid var(--field-border); color: var(--fg);
+    font-family: var(--mono); font-size: 17px;
+  }
+  .c07-entrada input { flex: 1 1 auto; min-width: 0; width: 100%; padding: 0 12px; }
+  .c07-sel { flex: 0 0 auto; padding: 0 8px; }
+  .c07-entrada input:focus-visible, .c07-sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .c07-entrada input[aria-invalid="true"] { border-color: var(--fault); }
+  .c07-u { flex: 0 0 3.2em; font-family: var(--mono); font-size: 15px; color: var(--fg-2); white-space: nowrap; }
+  .c07-ayuda { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted-2); }
+  .c07-error { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--fault); }
+  .c07-error:empty { display: none; }
+  .c07-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+  .c07-acciones .btn { min-height: 44px; font-size: 16px; padding: 0 18px; }
+
+  .c07-resumen {
+    display: block; margin: 20px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent);
+    background: var(--card); font-size: 17px; line-height: 1.5;
+  }
+  .c07-resumen[data-estado="incompleto"] { border-left-color: var(--line-3); color: var(--fg-2); }
+  .c07-resumen[data-estado="error"] { border-left-color: var(--fault); }
+  .c07-res { display: grid; gap: 18px; margin-top: 18px; min-width: 0; }
+  .c07-form > *, .c07-res > * { min-width: 0; }
+
+  .c07-cifras { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); }
+  .c07-cifras :global(.c07-cifra) { margin: 0; padding: 12px 14px; background: var(--card); border: 1px solid var(--line-2); min-width: 0; }
+  .c07-cifras :global(.c07-cifra.principal) { border-color: var(--accent); }
+  .c07-cifras :global(dt) { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); }
+  .c07-cifras :global(dd) { margin: 0; }
+  .c07-cifras :global(.valor) { display: block; font-family: var(--mono); font-size: 22px; line-height: 1.3; color: var(--fg); }
+  .c07-cifras :global(.principal .valor) { color: var(--accent); }
+  .c07-cifras :global(.detalle) { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+  .c07-avisos { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .c07-avisos :global(li) { padding: 8px 12px; border-left: 3px solid var(--fault); background: var(--card); font-size: 15px; line-height: 1.5; }
+  .c07-avisos :global(li)::before { content: 'Atención: '; font-weight: 600; color: var(--fault); }
+
+  .c07-aptitud { padding: 10px 14px; border: 1px solid var(--line-2); border-left: 3px solid var(--line-3); background: var(--card); }
+  .c07-aptitud[data-estado="apto"] { border-left-color: var(--ok); }
+  .c07-aptitud[data-estado="no-apto"] { border-left-color: var(--fault); }
+  .c07-aptitud :global(p) { margin: 0; font-size: 15px; line-height: 1.5; }
+  .c07-aptitud :global(p + p) { margin-top: 4px; color: var(--fg-2); }
+  .c07-aptitud :global(.chip) { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); }
+  .c07-aptitud[data-estado="apto"] :global(.chip strong) { color: var(--ok); }
+  .c07-aptitud[data-estado="no-apto"] :global(.chip strong) { color: var(--fault); }
+
+  .c07-fig { margin: 0; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); }
+  .c07-barras { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .c07-barras :global(li) {
+    display: grid; gap: 4px 12px; align-items: center;
+    grid-template-columns: minmax(9rem, 13rem) 1fr; grid-template-areas: 'nom val' 'pista pista';
+  }
+  .c07-barras :global(.nom) { grid-area: nom; font-size: 15px; color: var(--fg-2); }
+  .c07-barras :global(.val) { grid-area: val; justify-self: end; font-family: var(--mono); font-size: 15px; color: var(--fg); white-space: nowrap; }
+  .c07-barras :global(.mult) { color: var(--muted); }
+  .c07-barras :global(.pista) { grid-area: pista; display: block; height: 14px; background: var(--card); border: 1px solid var(--line-2); }
+  .c07-barras :global(.barra) { display: block; height: 100%; background: var(--fg-2); }
+  .c07-barras :global(.estrella .barra) { background: var(--accent); }
+  .c07-barras :global(.marcha .barra) { background: var(--ok); }
+  .c07-fig figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+  .c07-pasos { border: 1px solid var(--line-2); background: var(--card); padding: 0 14px; }
+  .c07-pasos[open] { padding-bottom: 12px; }
+  .c07-pasos > summary {
+    min-height: 44px; display: flex; align-items: center; cursor: pointer;
+    font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .c07-pasos ol { margin: 4px 0 0; padding-left: 1.5em; display: grid; gap: 12px; }
+  .c07-pasos :global(li) { font-size: 16px; line-height: 1.55; }
+  .c07-pasos :global(li)::marker { font-family: var(--mono); color: var(--accent); }
+  .c07-pasos :global(.tit) { display: block; font-weight: 600; color: var(--fg); }
+  .c07-pasos :global(.f) { display: block; font-family: var(--mono); font-size: 14.5px; color: var(--fg-2); overflow-wrap: anywhere; }
+  .c07-pasos :global(.f strong) { color: var(--accent); font-weight: 500; }
+  .c07-pasos :global(.n) { display: block; font-size: 14.5px; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .c07 { padding: 14px; }
+    .c07-barras :global(li) { grid-template-columns: 1fr; grid-template-areas: 'nom' 'val' 'pista'; }
+    .c07-barras :global(.val) { justify-self: start; }
+  }
+</style>

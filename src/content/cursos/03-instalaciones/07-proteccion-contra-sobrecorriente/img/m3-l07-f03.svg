@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" font-family="JetBrains Mono, monospace" font-size="12">
+<title>Corriente de cortocircuito con y sin fusible limitador: el fusible corta la corriente antes del primer pico presunto</title>
+<g stroke="var(--line-2)" stroke-width="1">
+<path d="M144 236 V40"/>
+<path d="M224 236 V40"/>
+<path d="M304 236 V40"/>
+<path d="M384 236 V40"/>
+</g>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2">
+<path d="M64 30 V236 H464"/>
+<path d="M59 38 L64 28 L69 38"/>
+<path d="M456 231 L466 236 L456 241"/>
+</g>
+<g fill="var(--muted)" text-anchor="middle">
+<text x="64" y="254">0</text>
+<text x="144" y="254">2</text>
+<text x="224" y="254">4</text>
+<text x="304" y="254">6</text>
+<text x="384" y="254">8</text>
+</g>
+<text x="464" y="272" fill="var(--fg-2)" text-anchor="end">t (ms)</text>
+<text x="74" y="34" fill="var(--fg-2)">i</text>
+<!-- presunta -->
+<path d="M64.0 236.0 L68.0 229.6 L72.0 223.2 L76.0 216.8 L80.0 210.5 L84.0 204.1 L88.0 197.9 L92.0 191.7 L96.0 185.5 L100.0 179.4 L104.0 173.4 L108.0 167.5 L112.0 161.7 L116.0 156.0 L120.0 150.4 L124.0 144.9 L128.0 139.6 L132.0 134.4 L136.0 129.3 L140.0 124.4 L144.0 119.6 L148.0 115.0 L152.0 110.6 L156.0 106.4 L160.0 102.3 L164.0 98.5 L168.0 94.8 L172.0 91.3 L176.0 88.1 L180.0 85.0 L184.0 82.2 L188.0 79.6 L192.0 77.2 L196.0 75.0 L200.0 73.1 L204.0 71.3 L208.0 69.9 L212.0 68.6 L216.0 67.6 L220.0 66.9 L224.0 66.3 L228.0 66.1 L232.0 66.0 L236.0 66.2 L240.0 66.7 L244.0 67.3 L248.0 68.3 L252.0 69.4 L256.0 70.8 L260.0 72.5 L264.0 74.3 L268.0 76.4 L272.0 78.7 L276.0 81.3 L280.0 84.0 L284.0 87.0 L288.0 90.2 L292.0 93.6 L296.0 97.2 L300.0 101.0 L304.0 105.0 L308.0 109.2 L312.0 113.5 L316.0 118.1 L320.0 122.8 L324.0 127.6 L328.0 132.7 L332.0 137.8 L336.0 143.1 L340.0 148.5 L344.0 154.1 L348.0 159.8 L352.0 165.6 L356.0 171.4 L360.0 177.4 L364.0 183.5 L368.0 189.6 L372.0 195.8 L376.0 202.0 L380.0 208.4 L384.0 214.7 L388.0 221.1 L392.0 227.5 L396.0 233.9" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>
+<!-- limitada -->
+<path d="M64.0 236.0 L68.0 229.6 L72.0 223.2 L76.0 216.8 L80.0 210.5 L84.0 204.1 L88.0 197.9 L92.0 191.7 L96.0 185.5 L100.0 179.4 L104.0 173.4 L108.0 167.5 L112.0 161.7 C120.0 153.2 128.0 153.2 140.0 165.1 C160.0 195.7 184.0 227.5 200.0 236.0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+<!-- medio ciclo -->
+<path d="M397.32 236 V50" stroke="var(--fg-2)" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="403.32" y="120" fill="var(--fg-2)">medio</text>
+<text x="403.32" y="136" fill="var(--fg-2)">ciclo:</text>
+<text x="403.32" y="152" fill="var(--fg-2)">8,3 ms</text>
+<!-- pico presunto -->
+<circle cx="230.66799999999998" cy="66" r="3.5" fill="var(--muted)"/>
+<text x="240.66799999999998" y="62" fill="var(--fg)">pico presunto</text>
+<!-- fusion -->
+<circle cx="112.0" cy="161.7" r="4" fill="var(--accent)"/>
+<path d="M112.0 155.7 L104.0 122" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="82.0" y="116" fill="var(--fg)">fusión</text>
+<text x="172.0" y="193.5" fill="var(--fg)">arco</text>
+<text x="208.0" y="134.0" fill="var(--fg)">pico limitado</text>
+<path d="M206.0 136.0 L134.0 150.9" stroke="var(--fg-2)" stroke-width="1.5"/>
+<!-- leyenda -->
+<path d="M64 268 H96" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="104" y="272" fill="var(--fg-2)">presunta (sin fusible)</text>
+<path d="M64 288 H96" stroke="var(--accent)" stroke-width="3"/>
+<text x="104" y="292" fill="var(--fg-2)">a través del fusible limitador</text>
+</svg>

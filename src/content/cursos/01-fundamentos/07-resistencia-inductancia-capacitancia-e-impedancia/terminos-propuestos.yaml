@@ -1,0 +1,60 @@
+# Términos que usa M1-L07 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+# «fasor» también puede proponerlo M1-L06, donde se presenta el fasor giratorio: unificar en una sola entrada.
+terminos:
+  - slug: fasor
+    termino: "fasor"
+    ingles: "phasor"
+    categoria: fundamentos
+    definicion: "Flecha que representa una magnitud senoidal: su largo es el valor eficaz y su ángulo, la fase. Se dibuja congelada para comparar magnitudes de la misma frecuencia; el ángulo entre dos fasores es su desfase."
+    sinonimos: ["fasores"]
+    relacionados: [onda-senoidal, angulo-de-fase, valor-eficaz]
+    leccion: M1-L07
+  - slug: reactancia
+    termino: "reactancia"
+    ingles: "reactance"
+    categoria: fundamentos
+    definicion: "Oposición de una bobina o de un capacitor a la corriente alterna, en ohmios, que guarda y devuelve energía en lugar de convertirla en calor. En un circuito serie, la reactancia neta es X = XL − XC."
+    sinonimos: ["reactancias"]
+    relacionados: [reactancia-inductiva, reactancia-capacitiva, impedancia]
+    leccion: M1-L07
+  - slug: henrio
+    termino: "henrio"
+    ingles: "henry"
+    categoria: fundamentos
+    definicion: "Unidad de inductancia del Sistema Internacional, de símbolo H: una bobina tiene 1 H cuando una corriente que cambia a razón de 1 A por segundo induce en ella 1 V."
+    sinonimos: ["henrios"]
+    relacionados: [inductancia, bobina]
+    leccion: M1-L07
+  - slug: faradio
+    termino: "faradio"
+    ingles: "farad"
+    categoria: fundamentos
+    definicion: "Unidad de capacitancia del Sistema Internacional, de símbolo F: un capacitor tiene 1 F cuando guarda 1 C de carga con 1 V entre sus placas. En la práctica se usa el microfaradio (µF), la millonésima parte."
+    sinonimos: ["faradios"]
+    relacionados: [capacitancia, capacitor]
+    leccion: M1-L07
+  - slug: dielectrico
+    termino: "dieléctrico"
+    ingles: "dielectric"
+    categoria: fundamentos
+    definicion: "Material aislante que separa las placas de un capacitor: entre ellas se establece un campo eléctrico, pero no pasa corriente de una placa a la otra."
+    sinonimos: ["dieléctricos"]
+    relacionados: [capacitor, aislante, capacitancia]
+    leccion: M1-L07
+  - slug: entrehierro
+    termino: "entrehierro"
+    ingles: "air gap"
+    categoria: fundamentos
+    definicion: "Espacio de aire en un circuito magnético, como el que queda entre el núcleo y la armadura de un contactor abierto o entre el estator y el rotor de un motor. Dificulta el paso del flujo y baja la inductancia de la bobina."
+    sinonimos: ["entrehierros"]
+    relacionados: [electroiman, flujo-magnetico, inductancia]
+    leccion: M1-L07
+  - slug: consumo-de-la-bobina
+    termino: "consumo de la bobina"
+    ingles: "coil consumption"
+    categoria: control
+    definicion: "Potencia aparente, en VA, que toma la bobina de un contactor o de un relé. El consumo de llamada, al cerrar con la armadura abierta, es varias veces mayor que el de mantenimiento, con la armadura cerrada."
+    sinonimos: ["consumos de la bobina"]
+    relacionados: [contactor, corriente-de-irrupcion, inductancia]
+    leccion: M1-L07

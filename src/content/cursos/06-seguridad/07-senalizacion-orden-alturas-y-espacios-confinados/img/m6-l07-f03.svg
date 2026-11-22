@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 480 304" font-family="JetBrains Mono, monospace" font-size="12">
+  <title>Escalera apoyada con la regla 4:1: por cada 4 partes de altura, 1 parte de separación en la base; sobresale al menos 1 m del apoyo</title>
+  <line x1="10" y1="250" x2="317.5" y2="250" stroke="var(--fg)" stroke-width="2"/>
+  <line x1="317.5" y1="60" x2="317.5" y2="250" stroke="var(--fg)" stroke-width="2"/>
+  <line x1="317.5" y1="60" x2="470" y2="60" stroke="var(--fg)" stroke-width="2"/>
+  <text x="330" y="80" fill="var(--muted)">techo o</text>
+  <text x="330" y="96" fill="var(--muted)">plataforma</text>
+  <line x1="270" y1="250" x2="329.4" y2="12.5" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="260" y1="250" x2="319.4" y2="12.5" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="264.5" y1="232" x2="274.5" y2="232" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="270.5" y1="208" x2="280.5" y2="208" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="276.5" y1="184" x2="286.5" y2="184" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="282.5" y1="160" x2="292.5" y2="160" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="288.5" y1="136" x2="298.5" y2="136" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="294.5" y1="112" x2="304.5" y2="112" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="300.5" y1="88" x2="310.5" y2="88" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="306.5" y1="64" x2="316.5" y2="64" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="312.5" y1="40" x2="322.5" y2="40" stroke="var(--accent)" stroke-width="2"/>
+  <path d="M 300 250 A 30 30 0 0 0 277.3 220.9" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <line x1="270" y1="266" x2="317.5" y2="266" stroke="var(--fg-2)" stroke-width="2"/>
+  <line x1="270" y1="260" x2="270" y2="272" stroke="var(--fg-2)" stroke-width="2"/>
+  <line x1="317.5" y1="260" x2="317.5" y2="272" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="293.75" y="290" text-anchor="middle" fill="var(--fg)">1 parte</text>
+  <line x1="456" y1="60" x2="456" y2="250" stroke="var(--fg-2)" stroke-width="2"/>
+  <line x1="450" y1="60" x2="462" y2="60" stroke="var(--fg-2)" stroke-width="2"/>
+  <line x1="450" y1="250" x2="462" y2="250" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="444" text-anchor="end" y="155" fill="var(--fg)">altura h:</text>
+  <text x="444" text-anchor="end" y="171" fill="var(--fg)">4 partes</text>
+  <line x1="346" y1="12.5" x2="346" y2="60" stroke="var(--fg-2)" stroke-width="2"/>
+  <line x1="340" y1="12.5" x2="352" y2="12.5" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="356" y="26" fill="var(--fg)">≥ 1 m</text>
+  <text x="356" y="40" fill="var(--fg-2)">sobre el</text>
+  <text x="356" y="54" fill="var(--fg-2)">apoyo</text>
+  <text x="10" y="30" font-size="13" fill="var(--fg)">Regla 4:1</text>
+  <text x="10" y="50" fill="var(--fg-2)">por cada 4 de altura,</text>
+  <text x="10" y="66" fill="var(--fg-2)">1 de separación en la base</text>
+  <text x="10" y="96" fill="var(--fg)">Ángulo con el piso: ≈ 76°</text>
+  <text x="10" y="126" fill="var(--muted)">Escalera de fibra de vidrio,</text>
+  <text x="10" y="142" fill="var(--muted)">limpia y seca, en buen estado</text>
+</svg>

@@ -1,0 +1,92 @@
+# Autoevaluación de M3-L06 · Canalizaciones, cajas y porcentaje de llenado
+# 8 preguntas; p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+# Las áreas de las Tablas 4 y 5 del Capítulo 9 se copiaron de src/data/tablas (en revisión técnica).
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "Una bajante de tubería va a la vista junto a un muelle de carga donde pasan montacargas todo el día. ¿Qué canalización es la más adecuada?"
+    opciones:
+      - { texto: "RMC (o IMC) de acero galvanizado, roscada.", correcta: true, retro: "Correcto: la pared gruesa y la unión roscada aguantan el daño físico severo de un muelle de carga." }
+      - { texto: "EMT con conectores de tornillo.", retro: "La EMT es de pared delgada: el CEN no la admite donde sufrirá daño físico severo. Un golpe de montacargas la aplasta y daña los conductores." }
+      - { texto: "PVC cédula 40.", retro: "El PVC cédula 40 no está identificado para daño físico. Para PVC a la vista en esa zona haría falta uno identificado para ese uso, como la cédula 80, y aun así la RMC resiste mejor." }
+      - { texto: "Tubería flexible metálica en todo el recorrido.", retro: "La tubería flexible se usa en tramos cortos hacia equipos que vibran o se mueven, no en recorridos largos expuestos a golpes." }
+    explicacion: "La pregunta clave del lugar es «¿habrá golpes?». Donde el daño físico es severo se usa RMC o IMC; la EMT queda descartada y el PVC solo sirve si está identificado para ese uso."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Por una EMT de 3/4 pulg van tres circuitos trifásicos (nueve conductores THHN de 12 AWG) y un conductor de puesta a tierra THHN de 12 AWG. La Tabla 5 da 8,581 mm² por conductor y la Tabla 4, un área interna de 343 mm². ¿Qué porcentaje de llenado tiene el tubo?"
+    respuesta: { valor: 25.0, unidad: "%", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "10*8.581/343*100" }
+    erroresComunes:
+      - { valor: 22.5, tolerancia: { abs: 0.2 }, retro: "Olvidaste el conductor de puesta a tierra: también ocupa área y se suma. Son diez conductores, no nueve." }
+      - { valor: 62.6, tolerancia: { abs: 0.3 }, retro: "Dividiste entre el área permitida (40 %, 137 mm²). El porcentaje de llenado se calcula con el área interna total, 343 mm²." }
+    explicacion: "A_c = 10 × 8,581 mm² = 85,81 mm². Llenado = 85,81 / 343 × 100 = 25,0 %, por debajo del 40 % que permite la Tabla 1 con más de dos conductores. Con nueve portadores de corriente, además, hay que aplicar el factor de agrupamiento a la ampacidad (M3-L04)."
+    dificultad: 2
+
+  - id: p03
+    tipo: numerica
+    enunciado: "Un alimentador de 2/0 AWG va en tubos de 2 pulg y cruza una caja de paso en línea recta (entra por un lado y sale por el opuesto). Según la Sección 314.28(A), ¿cuál es el largo mínimo de la caja, en pulgadas?"
+    respuesta: { valor: 16, unidad: "pulg", tolerancia: { abs: 0.1 }, decimales: 0 }
+    verificar: { expr: "8*2" }
+    erroresComunes:
+      - { valor: 12, tolerancia: { abs: 0.1 }, retro: "Usaste el factor 6, que es para halados en ángulo o en U. En halado recto el factor es 8." }
+    explicacion: "En halado recto con conductores de 4 AWG o mayores, la caja mide por lo menos 8 veces el diámetro comercial del tubo mayor: 8 × 2 pulg = 16 pulg (unos 406 mm). Este factor está en revisión técnica contra el texto del CEN 2009."
+    dificultad: 2
+
+  - id: p04
+    tipo: opcion-multiple
+    enunciado: "¿Cuáles de estas canalizaciones puede aceptar el CEN como conductor de puesta a tierra de equipos, si están bien instaladas y con uniones firmes? Marca todas las correctas."
+    opciones:
+      - { texto: "EMT", correcta: true, retro: "Sí: la EMT continua, con conectores y uniones firmes, está en la lista de la Sección 250.118." }
+      - { texto: "RMC", correcta: true, retro: "Sí: la tubería metálica rígida roscada es un camino de retorno aceptado." }
+      - { texto: "IMC", correcta: true, retro: "Sí: igual que la RMC, con uniones roscadas firmes." }
+      - { texto: "Tubería de PVC cédula 40", retro: "No: el PVC no conduce. Siempre lleva un conductor de puesta a tierra de equipos por dentro." }
+      - { texto: "Tubería flexible metálica de 10 m hacia un motor de 40 A", retro: "No: la flexible metálica solo se acepta en tramos cortos y con condiciones de longitud y de protección del circuito; un tramo de 10 m en un circuito de 40 A no las cumple." }
+    explicacion: "La EMT, la IMC y la RMC pueden servir de conductor de puesta a tierra de equipos si la continuidad es firme en todas las uniones. La flexible metálica solo en tramos cortos y con condiciones, y el PVC nunca. Aun con tubería metálica, muchas especificaciones exigen además un conductor de puesta a tierra dentro del tubo."
+    dificultad: 2
+
+  - id: p05
+    tipo: ordenar
+    enunciado: "Ordena los pasos para hallar el diámetro comercial mínimo de una tubería."
+    elementos:
+      - "Lista todos los conductores: fases, neutro y conductor de puesta a tierra de equipos."
+      - "Suma sus áreas, con aislamiento, según la Tabla 5."
+      - "Elige el porcentaje de la Tabla 1 según cuántos conductores van."
+      - "En la Tabla 4 de ese tipo de tubería, busca el primer tamaño cuya área permitida no quede por debajo de la suma."
+      - "Calcula el porcentaje de llenado de ese tamaño y revisa curvas y ampacidad."
+    explicacion: "Primero se sabe qué va dentro y cuánto ocupa (Tabla 5); luego, cuánto se permite (Tabla 1); después se busca el tamaño en la Tabla 4 del tipo de tubería elegido. Al final se confirma el porcentaje y se revisan, por separado, las curvas y el ajuste de ampacidad."
+    dificultad: 1
+
+  - id: p06
+    tipo: verdadero-falso
+    enunciado: "Entre dos cajas, un tramo de EMT con cinco curvas de 90° cumple el CEN si las curvas son de radio amplio."
+    respuesta: false
+    retroVerdadero: "Es falso: el límite es de 360° entre puntos de halado, sin importar el radio. Cinco curvas de 90° suman 450°."
+    retroFalso: "Correcto: cinco curvas de 90° suman 450°, más que los 360° permitidos entre puntos de halado. Hace falta una caja de paso o un cuerpo de conduit."
+    explicacion: "Las secciones de cada tubería (por ejemplo, 358.26 para la EMT) limitan las curvas a cuatro de 90° (360°) entre puntos de halado. El radio debe cumplir otra regla (no reducir el diámetro interno), pero no cambia la suma de grados."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M3-L04
+    enunciado: "En una EMT que cumple el 40 % de llenado van seis conductores portadores de corriente. ¿Qué pasa con su ampacidad?"
+    opciones:
+      - { texto: "Se reduce con el factor de ajuste por agrupamiento, aunque el llenado cumpla.", correcta: true, retro: "Correcto: con más de tres portadores en la misma canalización el calor se suma, y la ampacidad de la Tabla 310.16 se multiplica por el factor de ajuste." }
+      - { texto: "No cambia, porque el tubo cumple la Tabla 1.", retro: "El llenado y la ampacidad son revisiones distintas: cumplir el 40 % no evita el ajuste por agrupamiento." }
+      - { texto: "Aumenta, porque la EMT disipa el calor.", retro: "La EMT disipa algo de calor, pero el CEN no da un aumento por eso: con más de tres portadores la ampacidad se reduce." }
+      - { texto: "Solo cambia si la temperatura ambiente pasa de 30 °C.", retro: "Esa es otra corrección, por temperatura ambiente, y se aplica aparte. El ajuste por agrupamiento depende del número de portadores, no de la temperatura." }
+    explicacion: "La ampacidad de la Tabla 310.16 vale para hasta tres conductores portadores de corriente. Con más, se aplica el factor de ajuste por agrupamiento (M3-L04), independientemente del porcentaje de llenado."
+    dificultad: 2
+
+  - id: p08
+    tipo: verdadero-falso
+    repasoDe: M3-L05
+    enunciado: "Si cambias la tubería de un circuito por una de mayor diámetro, sin cambiar los conductores, la caída de tensión baja."
+    respuesta: false
+    retroVerdadero: "Es falso: la caída de tensión depende de la corriente, de la longitud y de la resistencia del conductor (su calibre), no del tamaño del tubo."
+    retroFalso: "Correcto: el tubo no cambia la resistencia del conductor. Para reducir la caída de tensión se sube el calibre o se acorta el recorrido."
+    explicacion: "La caída de tensión es la corriente por la impedancia del conductor en la longitud del circuito (M3-L05). Un tubo más grande solo da más espacio; lo que baja la caída es un calibre mayor, que a su vez puede obligar a un tubo más grande."
+    dificultad: 1

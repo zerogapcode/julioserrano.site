@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 330" role="img" font-family="JetBrains Mono, monospace">
+<title>Diagrama de tiempos de un protector de tensión: al bajar la tensión de V mín la salida se desconecta; al volver a la banda espera el retardo de reconexión antes de conectar; una sobretensión por encima de V máx la desconecta de nuevo</title>
+<!-- ejes -->
+<g stroke="var(--fg-2)" stroke-width="1.5" fill="none">
+<line x1="64" y1="30" x2="64" y2="180"/>
+<line x1="64" y1="180" x2="455" y2="180"/>
+<line x1="64" y1="222" x2="64" y2="292"/>
+<line x1="64" y1="292" x2="455" y2="292"/>
+</g>
+<text x="72" y="38" font-size="13" fill="var(--fg)">Tensión de red</text>
+<text x="72" y="216" font-size="13" fill="var(--fg)">Salida al equipo</text>
+<text x="446" y="198" font-size="13" fill="var(--fg)" font-style="italic">t</text>
+<text x="446" y="310" font-size="13" fill="var(--fg)" font-style="italic">t</text>
+<!-- banda -->
+<g stroke="var(--muted)" stroke-width="1" stroke-dasharray="5 4">
+<line x1="64" y1="64" x2="455" y2="64"/>
+<line x1="64" y1="130" x2="455" y2="130"/>
+</g>
+<g font-size="12" fill="var(--muted)" text-anchor="end">
+<text x="58" y="68">V máx</text>
+<text x="58" y="134">V mín</text>
+</g>
+<!-- traza de tensión -->
+<polyline points="64,98 120,98 126,156 176,156 182,98 372,98 378,50 422,50 428,98 455,98" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+<text x="151" y="174" font-size="12" fill="var(--fg)" text-anchor="middle">Bajón</text>
+<text x="368" y="48" font-size="12" fill="var(--fg)" text-anchor="end">Sobretensión</text>
+<!-- guías verticales -->
+<g stroke="var(--line-2)" stroke-width="1" stroke-dasharray="3 3">
+<line x1="126" y1="140" x2="126" y2="292"/>
+<line x1="182" y1="104" x2="182" y2="292"/>
+<line x1="302" y1="104" x2="302" y2="292"/>
+<line x1="378" y1="70" x2="378" y2="292"/>
+</g>
+<!-- salida -->
+<polyline points="64,236 128,236 128,282 302,282 302,236 380,236 380,282 455,282" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linejoin="round"/>
+<g font-size="12" fill="var(--fg)">
+<text x="70" y="252">Conectado</text>
+<text x="196" y="276">Desconectado</text>
+<text x="388" y="276">Desc.</text>
+</g>
+<!-- retardo -->
+<g stroke="var(--fg)" stroke-width="1.5" fill="none">
+<line x1="182" y1="256" x2="302" y2="256"/>
+<polyline points="190,251 182,256 190,261"/>
+<polyline points="294,251 302,256 294,261"/>
+</g>
+<text x="242" y="250" font-size="12" fill="var(--fg)" text-anchor="middle">Retardo</text>
+<text x="242" y="322" font-size="12" fill="var(--muted)" text-anchor="middle">Retardo de reconexión: p. ej., 3 min (según el fabricante)</text>
+</svg>

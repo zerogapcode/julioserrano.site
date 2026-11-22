@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" role="img" font-family="JetBrains Mono, monospace">
+<title>Conexión triángulo-estrella (Δ–Y) de un transformador de distribución, grupo Dyn1</title>
+<desc>Izquierda: primario en triángulo entre H1, H2 y H3, a 13,8 kV entre fases; cada devanado tiene la tensión de línea, 13 800 V. Derecha: secundario en estrella con neutro X0 puesto a tierra y bornes X1, X2 y X3, 208Y/120 V; cada devanado tiene 120 V. Cada devanado del secundario está dibujado paralelo al devanado del primario de la misma columna: por eso X1 queda girado 30° respecto de H1.</desc>
+<line x1="39.3" y1="182" x2="63.6" y2="139.8" stroke="var(--fg)" stroke-width="2"/>
+<path d="M-24 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0" transform="translate(75.6 119) rotate(-60)" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<line x1="87.6" y1="98.2" x2="112" y2="56" stroke="var(--fg)" stroke-width="2"/>
+<text x="56.6" y="113" font-size="13" text-anchor="middle" fill="var(--accent)">1</text>
+<line x1="112" y1="56" x2="136.4" y2="98.2" stroke="var(--fg)" stroke-width="2"/>
+<path d="M-24 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0" transform="translate(148.4 119) rotate(60)" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<line x1="160.4" y1="139.8" x2="184.7" y2="182" stroke="var(--fg)" stroke-width="2"/>
+<text x="167.4" y="113" font-size="13" text-anchor="middle" fill="var(--accent)">2</text>
+<line x1="184.7" y1="182" x2="136" y2="182" stroke="var(--fg)" stroke-width="2"/>
+<path d="M-24 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0" transform="translate(112 182) rotate(180)" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<line x1="88" y1="182" x2="39.3" y2="182" stroke="var(--fg)" stroke-width="2"/>
+<text x="112" y="209" font-size="13" text-anchor="middle" fill="var(--accent)">3</text>
+<circle cx="112" cy="56" r="3.5" fill="var(--fg)"/>
+<text x="112" y="44" font-size="14" text-anchor="middle" fill="var(--fg)">H1</text>
+<circle cx="184.7" cy="182" r="3.5" fill="var(--fg)"/>
+<text x="198.7" y="202" font-size="14" text-anchor="middle" fill="var(--fg)">H2</text>
+<circle cx="39.3" cy="182" r="3.5" fill="var(--fg)"/>
+<text x="25.3" y="202" font-size="14" text-anchor="middle" fill="var(--fg)">H3</text>
+<line x1="340" y1="140" x2="349" y2="124.4" stroke="var(--fg)" stroke-width="2"/>
+<path d="M-24 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0" transform="translate(361 103.6) rotate(-60)" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<line x1="373" y1="82.8" x2="379.5" y2="71.6" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="382" cy="67.3" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="392" y="54.9" font-size="14" text-anchor="middle" fill="var(--fg)">X1</text>
+<text x="352.1" y="96.5" font-size="13" text-anchor="middle" fill="var(--accent)">1</text>
+<line x1="340" y1="140" x2="349" y2="155.6" stroke="var(--fg)" stroke-width="2"/>
+<path d="M-24 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0" transform="translate(361 176.4) rotate(60)" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<line x1="373" y1="197.2" x2="379.5" y2="208.4" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="382" cy="212.7" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="392" y="235.1" font-size="14" text-anchor="middle" fill="var(--fg)">X2</text>
+<text x="376" y="179.7" font-size="13" text-anchor="middle" fill="var(--accent)">2</text>
+<line x1="340" y1="140" x2="322" y2="140" stroke="var(--fg)" stroke-width="2"/>
+<path d="M-24 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0" transform="translate(298 140) rotate(-180)" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<line x1="274" y1="140" x2="261" y2="140" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="256" cy="140" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="236" y="145" font-size="14" text-anchor="middle" fill="var(--fg)">X3</text>
+<text x="291.9" y="131.2" font-size="13" text-anchor="middle" fill="var(--accent)">3</text>
+<circle cx="340" cy="140" r="3.5" fill="var(--fg)"/>
+<line x1="340" y1="140" x2="340" y2="206" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="340" cy="211" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="326" y="216" font-size="14" text-anchor="end" fill="var(--fg)">X0</text>
+<line x1="340" y1="216" x2="340" y2="230" stroke="var(--fg)" stroke-width="2"/><line x1="329" y1="230" x2="351" y2="230" stroke="var(--fg)" stroke-width="2"/><line x1="333" y1="235" x2="347" y2="235" stroke="var(--fg)" stroke-width="2"/><line x1="337" y1="240" x2="343" y2="240" stroke="var(--fg)" stroke-width="2"/>
+<line x1="230" y1="20" x2="230" y2="250" stroke="var(--line-2)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="112" y="18" font-size="14" text-anchor="middle" fill="var(--fg)" font-weight="500">Primario en Δ</text>
+<text x="345" y="18" font-size="14" text-anchor="middle" fill="var(--fg)" font-weight="500">Secundario en Y</text>
+<text x="112" y="262" font-size="13" text-anchor="middle" fill="var(--fg)">13,8 kV entre fases</text>
+<text x="112" y="282" font-size="13" text-anchor="middle" fill="var(--fg-2)">cada devanado: 13 800 V</text>
+<text x="345" y="262" font-size="13" text-anchor="middle" fill="var(--fg)">208Y/120 V con neutro</text>
+<text x="345" y="282" font-size="13" text-anchor="middle" fill="var(--fg-2)">cada devanado: 120 V</text>
+<text x="230" y="310" font-size="12" text-anchor="middle" fill="var(--muted)">Mismo número = misma columna del núcleo</text>
+</svg>

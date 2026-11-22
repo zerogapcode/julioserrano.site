@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 476" role="img" font-family="JetBrains Mono, monospace" font-size="12">
+<title>Plano de planta del taller con la ubicación de cada salida, su número de circuito, el recorrido de las tuberías y la leyenda de símbolos</title>
+<!-- Paredes y puerta -->
+<path d="M60 300 H14 V14 H466 V300 H100" fill="none" stroke="var(--fg-2)" stroke-width="4" stroke-linejoin="miter"/>
+<path d="M60 300 V262" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<path d="M60 262 A38 38 0 0 1 98 300" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"/>
+<!-- Banco de trabajo (mueble) -->
+<rect x="130" y="52" width="220" height="20" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="240" y="66" text-anchor="middle" fill="var(--muted)">Banco de trabajo</text>
+<text x="170" y="168" text-anchor="middle" fill="var(--muted)">TALLER</text>
+<!-- Tubería por techo o pared (alumbrado) -->
+<g fill="none" stroke="var(--fg-2)" stroke-width="1.5">
+<path d="M140 110 H230 M250 110 H340"/>
+<path d="M140 210 H230 M250 210 H340"/>
+<path d="M130 120 V200"/>
+<path d="M120 282 Q138 250 131 220"/>
+<path d="M120 210 H52"/>
+</g>
+<!-- Tubería por piso (tomacorrientes y salidas especiales) -->
+<g fill="none" stroke="var(--fg-2)" stroke-width="1.5" stroke-dasharray="6 4">
+<path d="M157 28 H203 M217 28 H263 M277 28 H323"/>
+<path d="M143 28 H114"/>
+<path d="M452 97 V153 M452 167 V223 M452 237 V288 H407 M393 288 H337"/>
+<path d="M323 288 H294"/>
+<path d="M27 117 V176"/>
+<path d="M443 40 H408"/>
+<path d="M286 160 H258"/>
+</g>
+<!-- Flechas de retorno al tablero -->
+<g fill="var(--fg-2)">
+<polygon points="44,210 52,206 52,214"/>
+<polygon points="106,28 114,24 114,32"/>
+<polygon points="286,288 294,284 294,292"/>
+<polygon points="27,184 23,176 31,176"/>
+<polygon points="400,40 408,36 408,44"/>
+<polygon points="250,160 258,156 258,164"/>
+</g>
+<!-- Tablero ST-1 -->
+<rect x="16" y="198" width="14" height="46" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<polygon points="16,198 16,244 30,244" fill="var(--fg)"/>
+<!-- Luminarias -->
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<circle cx="130" cy="110" r="10"/><circle cx="240" cy="110" r="10"/><circle cx="350" cy="110" r="10"/>
+<circle cx="130" cy="210" r="10"/><circle cx="240" cy="210" r="10"/><circle cx="350" cy="210" r="10"/>
+<path d="M123 103 L137 117 M137 103 L123 117 M233 103 L247 117 M247 103 L233 117 M343 103 L357 117 M357 103 L343 117"/>
+<path d="M123 203 L137 217 M137 203 L123 217 M233 203 L247 217 M247 203 L233 217 M343 203 L357 217 M357 203 L343 217"/>
+</g>
+<!-- Tomacorrientes dobles -->
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<circle cx="150" cy="28" r="7"/><circle cx="210" cy="28" r="7"/><circle cx="270" cy="28" r="7"/><circle cx="330" cy="28" r="7"/>
+<path d="M147 18 V38 M153 18 V38 M207 18 V38 M213 18 V38 M267 18 V38 M273 18 V38 M327 18 V38 M333 18 V38"/>
+<circle cx="452" cy="90" r="7"/><circle cx="452" cy="160" r="7"/><circle cx="452" cy="230" r="7"/>
+<path d="M442 87 H462 M442 93 H462 M442 157 H462 M442 163 H462 M442 227 H462 M442 233 H462"/>
+<circle cx="400" cy="288" r="7"/><circle cx="330" cy="288" r="7"/>
+<path d="M397 278 V298 M403 278 V298 M327 278 V298 M333 278 V298"/>
+<circle cx="27" cy="110" r="7"/>
+<path d="M17 107 H37 M17 113 H37"/>
+</g>
+<!-- Salidas especiales de 240 V -->
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<circle cx="452" cy="40" r="8"/>
+<circle cx="295" cy="160" r="8"/>
+</g>
+<g fill="var(--fg)">
+<polygon points="452,34 457,44 447,44"/>
+<polygon points="295,154 300,164 290,164"/>
+</g>
+<!-- Interruptor y rótulos -->
+<text x="112" y="292" fill="var(--fg)" font-size="15" font-weight="500">S</text>
+<text x="36" y="226" fill="var(--fg)" font-weight="500">ST-1</text>
+<g fill="var(--accent)" font-weight="500">
+<text x="66" y="203">C1</text>
+<text x="108" y="46">C2</text>
+<text x="296" y="280">C3</text>
+<text x="34" y="156">C4</text>
+<text x="404" y="31">C5</text>
+<text x="256" y="152">C6</text>
+</g>
+<g fill="var(--fg)">
+<text x="159" y="46">2</text><text x="219" y="46">2</text><text x="279" y="46">2</text><text x="339" y="46">2</text>
+<text x="438" y="94" text-anchor="end">3</text><text x="438" y="164" text-anchor="end">3</text><text x="438" y="234" text-anchor="end">3</text>
+<text x="400" y="273" text-anchor="middle">3</text><text x="330" y="273" text-anchor="middle">3</text>
+<text x="42" y="114">4</text>
+<text x="452" y="64" text-anchor="middle">5</text>
+<text x="307" y="156">6</text>
+</g>
+<!-- Leyenda -->
+<text x="14" y="334" fill="var(--fg)" font-size="13" font-weight="500">Leyenda</text>
+<rect x="23" y="347" width="14" height="20" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<polygon points="23,347 23,367 37,367" fill="var(--fg)"/>
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<circle cx="30" cy="382" r="9"/>
+<path d="M24 376 L36 388 M36 376 L24 388"/>
+<circle cx="30" cy="434" r="7"/>
+<path d="M27 424 V444 M33 424 V444"/>
+<circle cx="30" cy="460" r="8"/>
+</g>
+<polygon points="30,454 35,464 25,464" fill="var(--fg)"/>
+<text x="30" y="413" text-anchor="middle" fill="var(--fg)" font-size="15" font-weight="500">S</text>
+<path d="M252 356 H284" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<path d="M252 382 H284" fill="none" stroke="var(--fg-2)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M284 408 H260" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<polygon points="252,408 260,404 260,412" fill="var(--fg-2)"/>
+<text x="268" y="438" text-anchor="middle" fill="var(--fg)">3</text>
+<g fill="var(--fg)">
+<text x="52" y="361">Tablero</text>
+<text x="52" y="386">Luminaria en techo</text>
+<text x="52" y="412">Interruptor sencillo</text>
+<text x="52" y="438">Tomacorriente doble</text>
+<text x="52" y="464">Salida especial 240 V</text>
+<text x="294" y="360">Tubería por techo o pared</text>
+<text x="294" y="386">Tubería por piso</text>
+<text x="294" y="412">Retorno al tablero</text>
+<text x="294" y="438">Número de circuito</text>
+</g>
+</svg>

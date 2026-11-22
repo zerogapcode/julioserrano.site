@@ -1,0 +1,24 @@
+# Términos que usa M4-L08 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: gobernador
+    termino: "gobernador"
+    ingles: "governor"
+    categoria: maquinas
+    definicion: "Regulador de velocidad del motor de una planta: ajusta el combustible para mantener la velocidad y, con ella, la frecuencia."
+  - slug: reactancia-transitoria
+    termino: "reactancia transitoria"
+    ingles: "transient reactance"
+    categoria: maquinas
+    definicion: "Reactancia interna del alternador, X'd, que limita la corriente y fija la caída de tensión en los primeros instantes de un cambio brusco de carga."
+  - slug: excitatriz
+    termino: "excitatriz"
+    ingles: "exciter"
+    categoria: maquinas
+    definicion: "Pequeño generador montado en el eje del alternador que, con un puente de diodos giratorio, alimenta el campo del rotor sin escobillas."
+  - slug: monoxido-de-carbono
+    termino: "monóxido de carbono"
+    sigla: "CO"
+    ingles: "carbon monoxide"
+    categoria: seguridad
+    definicion: "Gas sin olor ni color del escape de los motores de combustión; respirarlo en lugares cerrados intoxica y puede matar."

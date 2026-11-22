@@ -1,0 +1,256 @@
+---
+/**
+ * SIM-05 «diagnostico»: banco de diagnóstico de fallas con multímetro virtual (motor: personalizado).
+ * Solo se muestra en /simuladores/<slug>/ (dentro de una lección, <Simulador id> enlaza aquí).
+ *
+ * En el build: lee el frontmatter, valida el circuito y las fallas (crearConfig lanza con el lugar
+ * del error), dibuja el mando y la potencia (IEC 60617) y deja la configuración en JSON.
+ * En el navegador: <sim-diagnostico> (diagnostico-element.ts) maneja el banco puro de
+ * src/lib/sims/diagnostico/banco.ts y solo alterna clases y textos.
+ *
+ * Props: `id` = slug del simulador; `compacto` = sin circuito de potencia ni registro de eventos.
+ */
+import { getEntry } from 'astro:content';
+import '../../../../styles/iec.css';
+import '../../sim.css';
+import './diagnostico.css';
+import { renderEsquema, textoErrores } from '../../../../lib/ladder/index.ts';
+import { crearConfig } from '../../../../lib/sims/diagnostico/config.ts';
+import { controlesDe } from '../../datos.ts';
+import type { OpcionDx, PuntoBanco } from '../../../../lib/sims/diagnostico/tipos.ts';
+
+interface Props {
+  id: string;
+  compacto?: boolean;
+}
+
+const { id, compacto = false } = Astro.props;
+const entrada = await getEntry('simuladores', id);
+if (!entrada) throw new Error(`<Simulador diagnostico id="${id}">: no existe src/content/simuladores/${id}.mdx`);
+const d = entrada.data;
+if (!d.circuito) throw new Error(`<Simulador diagnostico id="${id}">: falta el circuito`);
+const cfg = crearConfig(id, d.circuito, d.fallas);
+const uid = `dx-${id}${compacto ? '-c' : ''}`;
+const r = renderEsquema(d.circuito, { id: uid, tituloPorDefecto: d.titulo });
+if (r.errores.length) throw new Error(`<Simulador diagnostico id="${id}">: el circuito no es válido — ${textoErrores(r.errores)}`);
+const json = JSON.stringify(cfg).replace(/</g, '\\u003c');
+
+function agrupar(ops: readonly OpcionDx[]): [string, OpcionDx[]][] {
+  const m = new Map<string, OpcionDx[]>();
+  for (const o of ops) m.set(o.grupo, [...(m.get(o.grupo) ?? []), o]);
+  return [...m];
+}
+const grupos = agrupar(cfg.opciones);
+const mando: PuntoBanco[] = cfg.puntos.filter((p) => p.ambito === 'mando');
+const potencia: PuntoBanco[] = compacto ? [] : cfg.puntos.filter((p) => p.ambito === 'potencia');
+const rojaInicial = mando.find((p) => p.id !== 'L1' && p.id !== 'N')?.id ?? 'L1';
+const controles = controlesDe(cfg.principal);
+const ordenRol = { marcha: 0, paro: 1, emergencia: 2, otro: 3 } as const;
+const pulsadores = controles.filter((c) => c.tipo === 'pulsador').sort((a, b) => ordenRol[a.rol] - ordenRol[b.rol]);
+const interruptores = controles.filter((c) => c.tipo === 'interruptor');
+const termicos = controles.filter((c) => c.tipo === 'termico');
+const contactores = cfg.principal.loads.filter((l) => l.kind === 'coil').map((l) => l.dev);
+const q = interruptores[0]?.dev ?? null;
+const niveles = [
+  ['', 'Cualquiera'],
+  ['basico', 'Básico'],
+  ['intermedio', 'Intermedio'],
+  ['avanzado', 'Avanzado'],
+] as const;
+---
+<sim-diagnostico class:list={['sim', 'dx', { 'sim-compacto': compacto }]} id={uid} data-sim={id} data-modo="diagnostico" data-estado="parado">
+  <div class="sim-cab">
+    <span class="sim-cab-tit">{d.codigo} · {d.titulo}</span>
+    <span class="sim-cab-meta"><span data-dx-reloj>t = 00:00,0</span> · IEC 60617 · modelo didáctico</span>
+  </div>
+
+  <div class="sim-barra">
+    <label class="sim-campo">
+      <span>Nivel</span>
+      <select data-dx="nivel">{niveles.map(([v, t]) => <option value={v}>{t}</option>)}</select>
+    </label>
+    <button type="button" class="sim-btn sim-btn-sec" data-dx="nueva">Otra avería</button>
+    <span class="sim-nota">Caso <code data-dx="semilla">—</code> · <a data-dx="enlace" href="?semilla=">enlace para compartir</a></span>
+    <span class="sim-nota dx-sesion" data-dx="sesion">Casos resueltos en esta visita: 0</span>
+  </div>
+
+  <p class="sim-sintoma dx-sintoma"><strong>El operador reporta:</strong> <span data-dx="sintoma">Activa JavaScript para recibir una avería.</span> <span class="sim-nota">(nivel <span data-dx="nivel-actual">—</span>)</span></p>
+
+  <div class="sim-cuerpo">
+    <div class="sim-mando">
+      <section class="sim-lienzo" data-lienzo="mando" tabindex="0" aria-label={`Esquema de mando: ${r.titulo}. Un clic en un borne mueve la punta del multímetro.`}>
+        <Fragment set:html={r.svg} />
+      </section>
+      <details class="sim-desc">
+        <summary>Descripción del esquema</summary>
+        <ul>{r.lineasDescripcion.map((l) => <li>{l}</li>)}</ul>
+      </details>
+    </div>
+
+    <div class="sim-lateral">
+      {q && (
+        <div class="sim-motor" data-dx-motor data-giro="parado" data-etapa="parado">
+          <svg class="sim-vent" viewBox="-44 -44 88 88" aria-hidden="true" focusable="false">
+            <circle class="sim-vent-caja" r="34" />
+            <g class="sim-vent-aspas" data-aspas>
+              <path d="M0 -6C7 -12 9 -26 0 -30C-7 -26 -7 -12 0 -6Z" />
+              <path d="M0 -6C7 -12 9 -26 0 -30C-7 -26 -7 -12 0 -6Z" transform="rotate(120)" />
+              <path d="M0 -6C7 -12 9 -26 0 -30C-7 -26 -7 -12 0 -6Z" transform="rotate(240)" />
+            </g>
+            <circle class="sim-vent-eje" r="5" />
+            <path class="sim-vent-flecha sim-vent-h" d="M28 -28A40 40 0 0 1 40 0M40 0l-6 -8M40 0l6 -7" />
+          </svg>
+          <div class="sim-motor-datos">
+            <p class="sim-motor-estado" data-motor-estado>-M1 detenido</p>
+            <p class="sim-motor-sub"><span data-motor-rpm>0 r/min</span> · <span data-motor-ruido>sin ruido</span></p>
+            <p class="sim-nota">Modelo didáctico, valores aproximados.</p>
+          </div>
+        </div>
+      )}
+
+      <p class="sim-estado" role="status" aria-live="polite">
+        <span class="sim-estado-punto" aria-hidden="true"></span>
+        <span data-dx-estado>-Q1 abierto: el tablero no tiene tensión.</span>
+      </p>
+
+      <div class="sim-grupo dx-ves">
+        <span class="sim-grupo-tit">Lo que ves en el tablero</span>
+        <ul class="dx-ind" data-dx="indicadores"></ul>
+      </div>
+
+      <div class="sim-controles">
+        <div class="sim-grupo" role="group" aria-labelledby={`${uid}-g-mando`}>
+          <span class="sim-grupo-tit" id={`${uid}-g-mando`}>Mando</span>
+          <div class="sim-botones">
+            {pulsadores.map((c) => (
+              <button type="button" class="sim-btn sim-pb" data-ctl="pulsador" data-dev={c.dev} data-rol={c.rol}>
+                <span class="sim-led" aria-hidden="true"></span>
+                <span>{c.rotulo === c.dev ? `-${c.dev}` : c.rotulo}</span>
+                {c.rotulo !== c.dev && <span class="sim-tag">-{c.dev}</span>}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="sim-grupo" role="group" aria-labelledby={`${uid}-g-prot`}>
+          <span class="sim-grupo-tit" id={`${uid}-g-prot`}>Protecciones</span>
+          <div class="sim-botones">
+            {interruptores.map((c) => (
+              <button type="button" class="sim-btn sim-sw" data-ctl="interruptor" data-dev={c.dev} aria-pressed="false">
+                <span>Interruptor</span><span class="sim-tag">-{c.dev}</span><span class="sim-pos" data-pos aria-hidden="true">0</span>
+              </button>
+            ))}
+            {termicos.map((c) => <button type="button" class="sim-btn" data-ctl="rearmar" data-dev={c.dev} aria-disabled="true">Rearmar -{c.dev}</button>)}
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-grupo sim-ajustes">
+        <label class="sim-check"><input type="checkbox" data-ctl="retener" /> Mantener pulsado con un clic (para medir con un pulsador pulsado)</label>
+        <label class="sim-check"><input type="checkbox" data-ctl="lenta" /> Cámara lenta (×10)</label>
+        <button type="button" class="sim-btn sim-btn-sec" data-ctl="reiniciar">Reiniciar el tablero</button>
+        <p class="sim-nota">Reiniciar deja el tablero como al llegar (-Q1 abierto); no borra tus mediciones.</p>
+      </div>
+    </div>
+
+    {!compacto && r.svgPotencia && (
+      <div class="sim-potencia">
+        <section class="sim-lienzo" data-lienzo="potencia" tabindex="0" aria-label={`Circuito de potencia: ${r.titulo}. Un clic en un conductor mueve la punta del multímetro.`}>
+          <Fragment set:html={r.svgPotencia} />
+        </section>
+      </div>
+    )}
+  </div>
+
+  <section class="sim-modo-panel sim-diag" aria-labelledby={`${uid}-mm-t`}>
+    <div class="sim-diag-rejilla">
+      <div class="sim-multimetro" role="group" aria-labelledby={`${uid}-mm-t`}>
+        <span class="sim-grupo-tit" id={`${uid}-mm-t`}>Multímetro</span>
+        <fieldset class="sim-opciones">
+          <legend>Función</legend>
+          <label class="sim-radio"><input type="radio" name={`${uid}-mm`} value="voltios" data-dx="modo-medida" checked /> Tensión (V~)</label>
+          <label class="sim-radio"><input type="radio" name={`${uid}-mm`} value="ohmios" data-dx="modo-medida" /> Resistencia (Ω)</label>
+          <label class="sim-check"><input type="checkbox" data-dx="loz" /> LoZ (baja impedancia)</label>
+        </fieldset>
+        {['roja', 'negra'].map((punta) => (
+          <label class="sim-campo">
+            <span>Punta {punta}</span>
+            <select data-dx={punta}>
+              <optgroup label="Mando">
+                {mando.map((p) => <option value={p.id} selected={punta === 'roja' ? p.id === rojaInicial : p.id === 'N'}>{p.etiqueta}</option>)}
+              </optgroup>
+              {potencia.length > 0 && <optgroup label="Potencia">{potencia.map((p) => <option value={p.id}>{p.etiqueta}</option>)}</optgroup>}
+            </select>
+          </label>
+        ))}
+        <fieldset class="sim-opciones">
+          <legend>Un clic en el esquema mueve la</legend>
+          <label class="sim-radio"><input type="radio" name={`${uid}-clic`} value="roja" data-dx="clic-punta" checked /> punta roja</label>
+          <label class="sim-radio"><input type="radio" name={`${uid}-clic`} value="negra" data-dx="clic-punta" /> punta negra</label>
+        </fieldset>
+        <div class="sim-lcd-fila">
+          <button type="button" class="sim-btn sim-btn-pri" data-dx="medir">Medir</button>
+          <span class="sim-lcd" aria-live="polite"><span class="sim-lcd-u" data-dx="unidad" aria-hidden="true">V~</span> <span data-dx="lectura">—</span></span>
+        </div>
+        <p class="sim-aviso-medida" aria-live="polite" data-dx="aviso"></p>
+        <p class="sim-nota">Mediciones: <span data-dx="n">0</span> · Puntuación: <span data-dx="puntos">100</span>/100</p>
+      </div>
+
+      <div class="sim-loto" role="group" aria-labelledby={`${uid}-loto-t`}>
+        <span class="sim-grupo-tit" id={`${uid}-loto-t`}>Bloqueo antes del óhmetro</span>
+        <ol class="sim-loto-pasos">
+          <li data-loto="abrir" data-ok="false">Abre -{q ?? 'Q1'} (botón «Interruptor»). <span class="sim-loto-estado" data-loto-estado>pendiente</span></li>
+          <li data-loto="candado" data-ok="false"><button type="button" class="sim-btn sim-btn-sec" data-dx="candado">Colocar candado y etiqueta</button> <span class="sim-loto-estado" data-loto-estado>pendiente</span></li>
+          <li data-loto="verificar" data-ok="false"><button type="button" class="sim-btn sim-btn-sec" data-dx="verificar">Verificar ausencia de tensión</button> <span class="sim-loto-estado" data-loto-estado>pendiente</span></li>
+        </ol>
+        {contactores.map((k) => <button type="button" class="sim-btn sim-btn-sec" data-dx="manual" data-dev={k} aria-pressed="false" aria-disabled="true">Accionar -{k} a mano</button>)}
+        {contactores.length > 0 && <p class="sim-nota">Con el bloqueo hecho puedes empujar el portacontactos de {contactores.map((k) => `-${k}`).join(', ')} para probar sus contactos con el óhmetro.</p>}
+        <button type="button" class="sim-btn sim-btn-sec" data-dx="retirar" hidden>Retirar candado y etiqueta</button>
+        <p class="sim-nota">Medir resistencia sin bloqueo es peligroso y daña el instrumento: aquí cuesta 15 puntos.</p>
+      </div>
+    </div>
+
+    <details class="sim-det dx-cuaderno" open>
+      <summary>Tus mediciones</summary>
+      <ol class="dx-lista" data-dx="cuaderno"></ol>
+    </details>
+
+    <form class="sim-dx" data-dx="form">
+      <span class="sim-grupo-tit">Tu diagnóstico</span>
+      <label class="sim-campo">
+        <span>Elemento</span>
+        <select data-dx="objetivo">
+          <option value="">Elige un elemento…</option>
+          {grupos.map(([g, ops]) => <optgroup label={g}>{ops.map((o) => <option value={o.valor}>{o.etiqueta}</option>)}</optgroup>)}
+        </select>
+      </label>
+      <label class="sim-campo"><span>Modo de falla</span><select data-dx="tipo"><option value="">Elige primero el elemento…</option></select></label>
+      <div class="sim-botones">
+        <button type="submit" class="sim-btn sim-btn-pri">Diagnosticar</button>
+        <button type="button" class="sim-btn sim-btn-sec" data-dx="pista">Pista (−10)</button>
+        <button type="button" class="sim-btn sim-btn-sec" data-dx="revelar" hidden>Ver la solución</button>
+      </div>
+      <p class="dx-pista" aria-live="polite" data-dx="pista-texto"></p>
+    </form>
+    <div class="sim-resultado dx-resultado" aria-live="polite" data-dx="resultado"></div>
+    <label class="sim-check dx-ver" hidden data-dx="ver-tension-caja"><input type="checkbox" data-dx="ver-tension" /> Mostrar en el esquema dónde hay tensión (vista potencial)</label>
+  </section>
+
+  {!compacto && (
+    <div class="sim-detalles">
+      <details class="sim-det">
+        <summary>Registro de eventos</summary>
+        <section class="sim-log-caja" tabindex="0" aria-label="Registro de eventos">
+          <ol class="sim-log" data-dx="log"></ol>
+        </section>
+        <button type="button" class="sim-btn sim-btn-sec" data-ctl="limpiar-log">Limpiar registro</button>
+      </details>
+    </div>
+  )}
+
+  <noscript><p class="sim-nojs">Activa JavaScript para usar el banco de diagnóstico. Mientras tanto puedes estudiar el esquema y su descripción.</p></noscript>
+  <script type="application/json" is:inline data-dx-datos set:html={json}></script>
+</sim-diagnostico>
+
+<script>
+  import './diagnostico-element.ts';
+</script>

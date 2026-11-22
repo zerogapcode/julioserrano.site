@@ -1,0 +1,22 @@
+# Progreso de producción (orquestación con agentes; briefs en docs/escritura/encargos/)
+- Redactadas sin revisión independiente: M1-L01..L09, M2-L01..L08, M3-L01..L09, M4-L01, M4-L02, M4-L03, M4-L04, M4-L05, M4-L06, M4-L08, M4-L07, M4-L09, M5-L01, M5-L02, M5-L03, M5-L05, M5-L06, M5-L07, M5-L08, M5-L09 (+ M5-L04 modelo, revisada)
+- En curso: ninguno. REDACCIÓN COMPLETA (53 lecciones, 20 prácticas, 160 ejercicios, 7 sims, 14 calcs, enlaces, 3 páginas). Siguiente: validar+build+commit; revisión independiente; W5b
+- Pendientes de redacción: ninguna (todo redactado; falta la revisión independiente)
+- Revisión independiente (revisar.md): todas
+- Herramientas: 7 sims + 14 calcs construidos; falta revisión+corrección
+- W5a hecho: enlaces, 160 ejercicios (M4-B corregida), empieza-aqui/acerca/aviso-legal
+- W5b pendiente: glosario (504 semilla + terminos-propuestos), fichas F01–F20, casos CI-01..04, modulo.mdx ×6
+- Plataforma pendiente: campo revision por pregunta de quiz; tablas 310.13 y 314.16(B)
+- PLATAFORMA/HERRAMIENTAS: unificar -K3 en plantilla DSL estrella-triangulo, SIM-04 y C07 (ver dudas M5-L06); unificar finales de carrera -S4/-S5 vs -B3/-B4 (ejercicios serie B)
+- GLOSARIO: 680 entradas completas (504 + 176 propuestas). MÓDULOS: 6 páginas de módulo hechas.
+- CASOS: CI-01..CI-04 hechos; en curso: fichas F01–F20 (4 agentes), módulos+términos (1 agente), fix de código (1 agente)
+- FICHAS: F01–F20 TODAS redactadas; PENDIENTE: build + PDFs de fichas; añadir F20 a M6-L07
+- CÓDIGO: astro check 0 errores; build 585 páginas; qa:html/enlaces/katex/peso en verde (cambios: <section> en Onda/Fasores/TrianguloPotencias/CurvaDisparo/CajaBornes y calculadoras; ids únicos por serie con rehype-ids-serie.ts; calculadoras sin CSS de simuladores vía mdx/sin-simulador.ts).
+- PENDIENTE código: vitest falla 1 test (tests/contenido/consistencia.test.ts): sinónimo «electrodos auxiliares» duplicado en electrodo-auxiliar.md y pica-de-prueba.md (probable obra del agente de términos nuevos en curso). Gaceta Oficial: https falla (SSL), se deja http.
+- BUILD: compila con 585+ páginas tras corregir CI-01 (verificar con tol 0,01). PDFs de fichas medidos: F07 8 pág., F09 6, F02/F03/F17 3, F01 2 → agente ajustando impresión (print.css con aviso único en cabecera + recorte de fichas).
+- REVISIÓN INDEPENDIENTE: LECCIONES 53/53, PRÁCTICAS 20/20; herramientas: C01–C14 TODAS hechas; SIM-03..SIM-09 TODOS hechos; C07 en curso (alinear con -K3); pendientes C13, C14 y 7 simuladores.
+- TAREA DE COHERENCIA (tras las revisiones de M6): (a) alinear M6-L04, F13, F12, F14 y prácticas P01, P03, P08–P11, P13, P16–P19 a la redacción de las cinco reglas de M6-L03; (b) sustituir «NFPA 70E 120.6 / 120.6(7)» por «NFPA 70E, Art. 120» (sin número) en todo el sitio (M2-L01, prácticas, fichas, glosario, ejercicios); (c) unificar «NTF 159» vs «COVENIN 159»; (d) -K3 de estrella-triángulo (plantilla DSL, SIM-04, C07); (e) finales de carrera -S4/-S5 vs -B3/-B4 en ejercicios serie B; (f) añadir F20 a M6-L07 (en curso por el revisor).
+- DECISIÓN DEL DUEÑO (2026-11-21): «publica al terminar» → terminar todo (revisiones, herramientas, coherencia, QA) y luego publicar (merge a main, Pages por Actions, verificación en vivo).
+- COHERENCIA PENDIENTE (añadido): alimentación de -T1 por -Q2 (P10/P19) en las demás prácticas de mando a 24 V.
+- COHERENCIA PENDIENTE (añadido, desde SIM-05): P18 líneas 45 y 237 (con LoZ; simulador vs 24 V real); M2-L02 pasos 3 y 4 (soltar A2) y reto r2.
+- ATENCIÓN: 2 pruebas fallan en src/lib/sims/control-de-bomba-por-nivel (circuitos.ts editado por el revisor de SIM-06/07 en curso): rehacer `npx vitest run` al terminar.

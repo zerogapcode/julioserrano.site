@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" role="img" font-family="JetBrains Mono, monospace" font-size="13">
+  <title>Sensor PNP y sensor NPN mandando la bobina de un relé</title>
+  <g fill="var(--accent)" text-anchor="middle" font-weight="700">
+    <text x="115" y="20">PNP</text>
+    <text x="345" y="20">NPN</text>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 46 H210"/><path d="M20 250 H210"/>
+    <path d="M250 46 H440"/><path d="M250 250 H440"/>
+    <rect x="40" y="90" width="80" height="100" rx="6"/>
+    <path d="M60 46 V90"/><path d="M60 190 V250"/>
+    <path d="M60 90 V112 H74"/><path d="M74 112 L94 100"/><path d="M98 112 H108 V140 H120"/>
+    <path d="M120 140 H175 V160"/><rect x="163" y="160" width="24" height="36"/><path d="M175 196 V250"/>
+    <rect x="270" y="90" width="80" height="100" rx="6"/>
+    <path d="M290 46 V90"/><path d="M290 190 V250"/>
+    <path d="M350 140 H340 V168 H328"/><path d="M328 168 L308 156"/><path d="M304 168 H290 V190"/>
+    <path d="M350 140 H405 V130"/><rect x="393" y="94" width="24" height="36"/><path d="M405 94 V46"/>
+  </g>
+  <g fill="var(--accent)">
+    <polygon points="150,140 140,134 140,146"/>
+    <polygon points="380,140 390,134 390,146"/>
+  </g>
+  <g fill="currentColor" font-size="12">
+    <text x="24" y="40">+24 V</text><text x="24" y="266">0 V</text>
+    <text x="254" y="40">+24 V</text><text x="254" y="266">0 V</text>
+    <text x="64" y="74">BN</text><text x="64" y="226">BU</text>
+    <text x="294" y="74">BN</text><text x="294" y="226">BU</text>
+    <text x="128" y="132">BK</text><text x="358" y="132">BK</text>
+    <text x="192" y="182">-K2</text><text x="422" y="116">-K2</text>
+  </g>
+  <g fill="var(--fg-2)" font-size="12" text-anchor="middle">
+    <text x="80" y="180">sensor</text>
+    <text x="310" y="122">sensor</text>
+    <text x="115" y="286">entrega +24 V;</text>
+    <text x="115" y="302">la carga va a 0 V</text>
+    <text x="345" y="286">lleva BK a 0 V;</text>
+    <text x="345" y="302">la carga va a +24 V</text>
+  </g>
+</svg>

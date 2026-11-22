@@ -1,0 +1,17 @@
+# Términos que usa M6-L06 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: persona-no-calificada
+    termino: "persona no calificada"
+    ingles: "unqualified person"
+    categoria: seguridad
+    definicion: "Persona que no ha demostrado las habilidades ni recibido la formación necesarias para trabajar con un equipo energizado concreto."
+    relacionados: [persona-calificada, frontera-de-aproximacion-limitada]
+    leccion: M6-L06
+  - slug: distancia-de-trabajo
+    termino: "distancia de trabajo"
+    ingles: "working distance"
+    categoria: seguridad
+    definicion: "Distancia entre las partes vivas posibles de arco y la cara y el torso del trabajador a la que se calcula la energía incidente."
+    relacionados: [energia-incidente, frontera-de-relampago-de-arco]
+    leccion: M6-L06

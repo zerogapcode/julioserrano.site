@@ -1,0 +1,87 @@
+---
+import { render } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import PageLayout from '../../../layouts/PageLayout.astro';
+import EstadoRevision from '../../../components/curso/EstadoRevision.astro';
+import { mdxComponents } from '../../../components/mdx/index.ts';
+import { cargarModulos, cargarSeries, etiquetaModulo, pendientes, retencionVisible, type ModuloNav } from '../../../components/curso/datos.ts';
+import { t } from '../../../i18n/ui.ts';
+
+export async function getStaticPaths() {
+  const [modulos, series] = await Promise.all([cargarModulos(), cargarSeries()]);
+  return modulos
+    .filter((m) => series.some((s) => s.publica && s.entrada.data.modulo === m.slug))
+    .map((m) => ({ params: { modulo: m.slug }, props: { slug: m.slug } }));
+}
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const [modulos, series] = await Promise.all([cargarModulos(), cargarSeries(slug)]);
+const m = modulos.find((x) => x.slug === slug) as ModuloNav;
+const bloques = await Promise.all(
+  series.map(async (s) => ({
+    s,
+    ancla: `serie-${s.entrada.data.serie.toLowerCase()}`,
+    Content: s.publica ? (await render(s.entrada)).Content : undefined,
+  })),
+);
+const headings: MarkdownHeading[] = bloques.map((b) => ({ depth: 2, slug: b.ancla, text: b.s.entrada.data.titulo }));
+const migas = [
+  { nombre: 'Inicio', url: '/' },
+  { nombre: 'Cursos', url: '/cursos/' },
+  // La página del módulo solo existe si está abierto (módulo o alguna lección públicos).
+  { nombre: `${etiquetaModulo(m.numero)}: ${m.tituloCorto}`, url: m.abierto ? m.url : undefined },
+  { nombre: t('curso.ejercicios') },
+];
+---
+<PageLayout
+  titulo={`Ejercicios: ${m.tituloCorto}`}
+  tituloSeo={`Ejercicios · ${etiquetaModulo(m.numero)}: ${m.tituloCorto}`}
+  descripcion={`Series de ejercicios resueltos y por resolver del ${etiquetaModulo(m.numero)}: ${m.tituloCorto}. Serie A básica, B intermedia y C avanzada.`}
+  eyebrow={`${etiquetaModulo(m.numero)} · ${t('curso.ejercicios')}`}
+  lead="Tres series de dificultad creciente: A (básico), B (intermedio) y C (avanzado y diagnóstico). Intenta cada ejercicio antes de abrir la solución."
+  migas={migas}
+  headings={headings}
+  pagefind={{ tipo: 'Ejercicios', modulo: m.tituloCorto }}
+  prosa={false}
+>
+  {bloques.map((b) => {
+    const Contenido = b.Content;
+    return (
+    <section class="serie" id={b.ancla} aria-labelledby={`${b.ancla}-tit`}>
+      <div class="serie-cab">
+        <p class="eyebrow">Serie {b.s.entrada.data.serie}</p>
+        <h2 id={`${b.ancla}-tit`}>{b.s.entrada.data.titulo}</h2>
+        {b.s.entrada.data.descripcion && <p class="serie-desc">{b.s.entrada.data.descripcion}</p>}
+        {Contenido && (
+          <div class="serie-estado" data-pagefind-ignore>
+            <EstadoRevision estado={b.s.entrada.data.estado} retencion={retencionVisible(b.s.entrada)} modo="insignias" />
+            <EstadoRevision
+              estado={b.s.entrada.data.estado}
+              pendientes={pendientes(b.s.entrada.body)}
+              retencion={retencionVisible(b.s.entrada)}
+              modo="avisos"
+            />
+          </div>
+        )}
+      </div>
+      {Contenido ? (
+        <div class="prose"><Contenido components={mdxComponents} /></div>
+      ) : (
+        <p class="proximamente">{t('estado.proximamente')}</p>
+      )}
+    </section>
+    );
+  })}
+</PageLayout>
+
+<style>
+  .serie { display: flex; flex-direction: column; gap: 20px; padding: 32px 0; border-top: 1px solid var(--line); }
+  .serie:first-child { border-top: 0; padding-top: 8px; }
+  .serie-cab { display: flex; flex-direction: column; gap: 10px; }
+  .serie-cab .eyebrow { margin: 0; }
+  .serie-desc { margin: 0; color: var(--muted); max-width: 62ch; }
+  .serie-estado { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+</style>

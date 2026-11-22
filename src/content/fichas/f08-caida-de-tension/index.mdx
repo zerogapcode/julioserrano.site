@@ -1,0 +1,44 @@
+---
+codigo: F08
+titulo: "Caída de tensión"
+descripcion: "Fórmulas de caída de tensión monofásica y trifásica, longitud máxima, recomendación de 3 % y 5 %, extracto de resistencias de la Tabla 8 y un ejemplo resuelto."
+modulo: general
+lecciones: [M3-L05, M3-L04]
+paginas: 1
+orientacion: vertical
+estado: generado
+actualizado: 2026-11-21
+---
+
+<Formula nombre="Caída de tensión y longitud máxima" variables={[{s:'k', d:'2 en monofásico; √3 en trifásico equilibrado'}, {s:'I,\ L,\ R', d:'corriente (A), longitud en un solo sentido (m) y resistencia de la Tabla 8 (Ω/km)'}, {s:'V', d:'tensión del circuito, entre fases en trifásico', u:'V'}]}>
+
+$$
+\Delta V = \frac{k \cdot I \cdot L \cdot R}{1000} \qquad \Delta V\% = \frac{\Delta V}{V} \cdot 100
+$$
+
+</Formula>
+
+- **Meta.** <Revision id="f08-r01" tipo="normativa" severidad="media" ref="CEN, Sección 210.19(A), Nota 4; Sección 215.2, Nota 2" confianza="media" estado="pendiente" motivo="Notas informativas del NEC 2005/2008; confirmar texto y numeración en el CEN 2009.">Recomendación informativa del CEN: 3 % en el ramal o en el alimentador y 5 % en total.</Revision>
+
+<Tabla titulo="Extracto de la Tabla 8: resistencia en Ω/km por calibre">
+
+<table><tbody>
+<tr><th scope="col" align="left">Calibre</th><th scope="col" align="right">14</th><th scope="col" align="right">12</th><th scope="col" align="right">10</th><th scope="col" align="right">8</th><th scope="col" align="right">6</th><th scope="col" align="right">4</th><th scope="col" align="right">2</th><th scope="col" align="right">1/0</th><th scope="col" align="right">3/0</th><th scope="col" align="right">250</th><th scope="col" align="right">500</th></tr>
+<tr><th scope="row" align="left"><strong>R Cu</strong></th><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="14" columna="cu_ohm_km" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="cu_ohm_km" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="10" columna="cu_ohm_km" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="8" columna="cu_ohm_km" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="6" columna="cu_ohm_km" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="4" columna="cu_ohm_km" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="2" columna="cu_ohm_km" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="1/0" columna="cu_ohm_km" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="3/0" columna="cu_ohm_km" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="250" columna="cu_ohm_km" /></td><td align="right"><ValorTabla tabla="cen-cap9-tabla-8" fila="500" columna="cu_ohm_km" /></td></tr>
+</tbody></table>
+
+</Tabla>
+
+- **Tabla 8.** <Revision id="f08-r03" tipo="tabla" severidad="alta" ref="CEN, Capítulo 9, Tabla 8" confianza="media" estado="pendiente" motivo="Valores de cen-cap9-tabla-8 (NEC 2008 cotejado con el CEN 2004), sin verificar contra el CEN 2009. Extracto de calibres.">Resistencia en c.c. a 75 °C; de 250 en adelante, kcmil.</Revision> <Revision id="f08-r02" tipo="normativa" severidad="baja" ref="CEN, Capítulo 9, Tabla 9" confianza="media" estado="pendiente" motivo="Uso de la impedancia eficaz de la Tabla 9 en lugar de la R en c.c.; ver M3-L05.">Desde 1/0 AWG, o con factor de potencia bajo, usa la impedancia eficaz de la Tabla 9: la $R$ de c.c. subestima la caída.</Revision>
+
+<EjemploResuelto titulo="Circuito de 240 V, 20 A, a 40 m, con cobre 10 AWG" verificar={[{expr:'2*20*40*4.07/1000', esperado:6.512}, {expr:'2*20*40*4.07/1000/240*100', esperado:2.713}, {expr:'10*3*240/(2*20*4.07)', esperado:44.23}, {expr:'2*20*40*2.551/1000', esperado:4.082}]}>
+  <Datos>Monofásico ($k = 2$), $V = 240$ V, $I = 20$ A, $L = 40$ m, meta de 3 %.</Datos>
+  <Paso n="1" titulo="Calcula la caída">$R$ = <ValorTabla tabla="cen-cap9-tabla-8" fila="10" columna="cu_ohm_km" /> Ω/km, así que $\Delta V = 2 \cdot 20 \cdot 40 \cdot 4{,}07 / 1000 = 6{,}51$ V, el 2,7 % de 240 V.</Paso>
+  <Resultado>Cumple el 3 %. Hasta $L_{\text{máx}} = 10 \cdot 3 \cdot 240 / (2 \cdot 20 \cdot 4{,}07) = 44{,}2$ m.</Resultado>
+  <Comprobacion>Con 8 AWG ($R$ = <ValorTabla tabla="cen-cap9-tabla-8" fila="8" columna="cu_ohm_km" /> Ω/km): $\Delta V = 4{,}08$ V, el 1,7 % ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Antes de entregar el calibre
+
+- [ ] Ampacidad (F07); si subes el calibre, sube la puesta a tierra de equipos en proporción.
+- [ ] Motor: revisa la caída al arrancar; con 90 % de la tensión, el par baja a 81 %.

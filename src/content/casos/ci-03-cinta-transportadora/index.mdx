@@ -1,0 +1,290 @@
+---
+codigo: CI-03
+titulo: "Cinta transportadora"
+descripcion: "Diseña y revisa el mando de dos cintas: protecciones del motor, arranque secuencial, marcha atrás para destrabar, variador, sensores y programa en ladder."
+modulos: [control, maquinas, seguridad]
+lecciones: [M4-L05, M5-L03, M5-L04, M5-L05, M5-L07, M5-L08, M5-L09, M6-L04]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-21
+---
+
+## El problema
+
+En una planta de alimento para animales en Guanare (Portuguesa), el maíz llega del silo por la cinta de alimentación -M2 y pasa a la cinta de descarga -M1, que lo lleva a la tolva de los camiones. El supervisor te entrega este encargo: arrancar y parar las dos cintas en el orden correcto, poder retroceder -M2 para liberar atascos, suavizar el arranque de -M1 y preparar el mando para un PLC.
+
+Los datos de los motores, trifásicos de jaula de ardilla en la red de 460 V:
+
+<Tabla titulo="Datos de placa de los motores">
+
+| Motor | Potencia | Corriente de placa | Factor de servicio |
+|---|---|---|---|
+| -M1 (descarga) | 10 HP (7,5 kW) | 12,5 A | 1,15 |
+| -M2 (alimentación) | 5 HP (3,7 kW) | 6,8 A | 1,15 |
+
+</Tabla>
+
+Resolverás seis etapas. En cada una intenta responder antes de abrir la solución, y usa el simulador y las calculadoras para comprobar.
+
+<Seguridad nivel="advertencia" titulo="Los números son datos del caso">
+
+<Revision id="ci-03-r01" tipo="seguridad" severidad="alta" confianza="alta" estado="pendiente" motivo="Recordatorio general de seguridad del caso; el procedimiento de bloqueo y etiquetado está en M6-L04 con sus propias marcas.">
+
+Toda intervención en una cinta (destrabar, limpiar, cambiar un rodillo) se hace con el motor desenergizado, bloqueado y etiquetado, como se explica en M6-L04. Las mediciones con tensión las hace solo personal calificado, con EPP y procedimiento. Para practicar, usa los simuladores o un mando de 24 V con tu instructor.
+
+</Revision>
+
+</Seguridad>
+
+## Etapa 1: motor y protecciones
+
+Antes del mando, el circuito ramal de -M1 con el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): corriente de tabla, conductores, sobrecarga y cortocircuito. Repasa M4-L05 y M5-L03, y comprueba con la calculadora:
+
+<Herramienta tipo="calculadora" id="corriente-de-motor-y-protecciones">Introduce trifásico, 10 HP, 460 V, placa 12,5 A, FS 1,15, interruptor de tiempo inverso, cobre y terminales sin marca. Debes obtener 14 A de tabla, 14 AWG, sobrecarga hasta 15,6 A e interruptor de 35 A.</Herramienta>
+
+<Ejercicio id="EJ-CI03-001" dificultad={2} tipo="calculo" respuesta={{valor:35, unidad:'A', tolerancia:{rel:0.01}}} verificar={{expr:'2.5*14'}}>
+<Enunciado>
+
+Para -M1 (10 HP, 460 V, placa 12,5 A, FS 1,15), con interruptor automático de tiempo inverso, cobre y terminales sin marca de temperatura:
+
+1. ¿Cuál es la corriente a plena carga de tabla?
+2. ¿Qué corriente mínima debe admitir el conductor y qué calibre sirve?
+3. ¿Hasta cuánto puede ajustarse como máximo el relé térmico -F2?
+4. ¿Qué valor máximo tiene el interruptor contra cortocircuito? Escribe ese valor en amperios.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Corriente de tabla.** Tabla 430.250, fila 10 HP, columna 460 V: <ValorTabla tabla="cen-430-250" fila="10" columna="v460" /> A. Con ella se calculan conductores y cortocircuito, no con la placa.
+
+**Paso 2. Conductor.** $1{,}25 \cdot 14\ \text{A} = 17{,}5\ \text{A}$. El 14 AWG de cobre admite <ValorTabla tabla="cen-310-16" fila="14 AWG" columna="cu60" /> A en la columna de 60 °C, que es suficiente.
+
+**Paso 3. Relé térmico.** Con FS de 1,15 el tope es 125 % de la placa: $1{,}25 \cdot 12{,}5\ \text{A} = 15{,}6\ \text{A}$ <Norma ref="CEN, Sección 430.32(A)(1)" />. El dial se pone normalmente en 12,5 A.
+
+**Paso 4. Cortocircuito.** Interruptor de tiempo inverso: <ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="interruptor_tiempo_inverso" /> % de la corriente de tabla: $2{,}5 \cdot 14\ \text{A} = 35\ \text{A}$, valor normalizado (<ValorTabla tabla="cen-240-6-a" fila="35" columna="amperios" /> A).
+
+<Revision id="ci-03-r02" tipo="tabla" severidad="alta" ref="CEN, Tablas 430.250, 430.52 y 310.16" confianza="media" estado="pendiente" motivo="Valores de tablas transcritas de NEC 2005/2008 sin cotejar con el CEN 2009 (verificado: false).">
+Los cuatro resultados salen de tablas aún en revisión técnica: confírmalos con el texto del CEN antes de aplicarlos en una instalación.
+</Revision>
+
+**Respuestas:** 14 A; 17,5 A, 14 AWG; hasta 15,6 A; 35 A.
+
+</Solucion>
+</Ejercicio>
+
+## Etapa 2: arranque secuencial y paro en orden inverso
+
+Si -M1 se detiene con -M2 en marcha, el maíz se amontona sobre una cinta parada. Por eso -M2 solo arranca después de -M1, y -M1 no puede parar mientras -M2 funcione. Es el mando del simulador SIM-07, que ya conoces de M5-L04.
+
+```esquema titulo="Dos cintas: arranque secuencial con paro en orden inverso" id="ci-03-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+S0 = pulsador-emergencia "Emergencia"
+F2 = rele-termico
+F5 = rele-termico
+S1 = pulsador "Paro M1"
+S2 = pulsador "Marcha M1"
+S3 = pulsador "Paro M2"
+S4 = pulsador "Marcha M2"
+K1 = contactor "Cinta de descarga"
+K2 = contactor "Cinta de alimentación"
+H1 = lampara verde "M1 en marcha"
+H3 = lampara verde "M2 en marcha"
+H2 = lampara ambar "Falla"
+via: S0[11-12] {2} F2[95-96] {3} ( S1[11-12] | K2[23-24] ) {4} ( S2[13-14] | K1[13-14] ) {5} K1
+via: {2} F5[95-96] {6} S3[11-12] {7} ( S4[13-14] | K2[13-14] ) {8} K1[23-24] {9} K2
+via: K1[43-44] H1
+via: K2[43-44] H3
+via: ( F2[97-98] | F5[97-98] ) H2
+potencia: directo Q1 K1 F2 M1
+```
+
+<Ejercicio id="EJ-CI03-002" dificultad={2} tipo="lectura-de-esquema">
+<Enunciado>
+
+1. Con todo parado, el operador pulsa -S4. ¿Qué pasa?
+2. Con las dos cintas en marcha pulsa -S1. ¿Qué pasa y cómo se detiene -M1 correctamente?
+3. Dispara -F2 con las dos en marcha. ¿Qué cintas paran? ¿Y si dispara -F5?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1.** La bobina de -K2 tiene en serie el 23-24 de -K1 (conductores 8 y 9). Con -K1 abierto, -S4 no hace nada: -M2 no arranca antes que -M1.
+
+**Paso 2.** El NC de -S1 está en paralelo con el 23-24 de -K2. Mientras -K2 esté cerrado, la corriente pasa por ese contacto y -M1 sigue. Primero se pulsa -S3 (para -M2) y, cuando la descarga se vacía, -S1.
+
+**Paso 3.** -F2 está en la vía de -K1 y, además, quita el 23-24 de -K1 de la vía de -K2: paran las dos cintas. -F5 está solo en la vía de -K2 (después de {2}): para -M2 y -M1 sigue, lo que es correcto porque descarga lo que ya tiene. En los dos casos se enciende -H2.
+
+</Solucion>
+</Ejercicio>
+
+Prueba estas fallas en el simulador:
+
+<Herramienta tipo="simulador" id="arranque-secuencial">Arranca las dos cintas, prueba la emergencia y cada térmico, y resuelve una falla del modo diagnóstico midiendo.</Herramienta>
+
+## Etapa 3: marcha atrás para destrabar
+
+Un atasco en la tolva de -M2 se libera con un par de vueltas en sentido contrario. Se añade el contactor -K3. Hay dos reglas: nunca -K2 y -K3 a la vez (enclavamiento eléctrico y mecánico, M5-L05) y la marcha atrás **por impulso**: solo gira mientras mantienes pulsado -S5, sin retención.
+
+```esquema titulo="Cinta de alimentación con marcha atrás por impulso" id="ci-03-f02"
+alimentacion: 120 V CA, F3
+F3 = fusible
+S0 = pulsador-emergencia "Emergencia"
+F5 = rele-termico
+S3 = pulsador "Paro M2"
+S4 = pulsador "Adelante"
+S5 = pulsador "Atrás (impulso)"
+K2 = contactor "Adelante"
+K3 = contactor "Atrás"
+H3 = lampara verde "Adelante"
+H4 = lampara blanco "Atrás"
+H2 = lampara ambar "Falla"
+via: S0[11-12] {2} F5[95-96] {3} S3[11-12] {4} ( S4[13-14] | K2[13-14] ) {5} S5[21-22] K3[21-22] K2
+via: {4} S5[13-14] {6} S4[21-22] K2[21-22] K3
+via: K2[43-44] H3
+via: K3[43-44] H4
+via: F5[97-98] H2
+enclavamiento: K2 K3
+potencia: inversion Q2 K2 K3 F5 M2
+```
+
+<Ejercicio id="EJ-CI03-003" dificultad={2} tipo="diagnostico">
+<Enunciado>
+
+1. ¿Por qué la marcha atrás no tiene retención?
+2. Con -M2 girando hacia adelante, alguien pulsa -S5. ¿Qué pasa?
+3. ¿Qué conductores del circuito de potencia se intercambian para invertir el giro?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1.** Quien destraba tiene las manos cerca de la banda. Si suelta el pulsador, el movimiento se detiene solo. Una marcha atrás retenida podría quedar en marcha mientras alguien trabaja.
+
+**Paso 2.** El NC 21-22 de -S5 abre la vía de -K2, que suelta; su 21-22 vuelve a cerrar y entonces -K3 puede entrar por el NA de -S5. Es una inversión directa con frenado por contracorriente, severa para el motor y la banda. Lo correcto es pulsar primero -S3 y esperar a que pare.
+
+<Revision id="ci-03-r03" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Si el motor, el reductor y el contactor admiten inversiones con la banda cargada depende del fabricante (categoría AC-4).">
+Que un motor y su contactor aguanten una inversión con carga depende del fabricante: consúltalo antes de permitirla.
+</Revision>
+
+**Paso 3.** -K3 intercambia dos fases (L1 y L3), como muestra el circuito de potencia de la figura.
+
+</Solucion>
+</Ejercicio>
+
+## Etapa 4: variador para -M1
+
+La descarga arranca con la banda llena y el golpe daña el reductor. Con arranque directo el motor toma de 5 a 8 veces su corriente de placa; con variador, de 1 a 1,5 veces (M5-L08). Además el variador regula la velocidad: la banda debe bajar a 1,5 m/s según la humedad del grano.
+
+<Ejercicio id="EJ-CI03-004" dificultad={3} tipo="calculo" respuesta={{valor:47.7, unidad:'Hz', tolerancia:{rel:0.01}}} verificar={{expr:'60*1.5/(pi*0.4*(120*60/4/20)/60)'}}>
+<Enunciado>
+
+El motor -M1 tiene 4 polos y 60 Hz; el reductor es de 20:1 y el tambor motriz mide 0,40 m de diámetro. Desprecia el deslizamiento.
+
+1. Si el arranque directo toma 6 veces la placa, ¿cuántos amperios? ¿Y con el variador, a 1,5 veces?
+2. ¿Cuál es la velocidad de la banda a 60 Hz?
+3. ¿A qué frecuencia debe trabajar el variador para 1,5 m/s?
+
+Escribe la frecuencia del punto 3.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1.** $6 \cdot 12{,}5\ \text{A} = 75\ \text{A}$ frente a $1{,}5 \cdot 12{,}5\ \text{A} = 18{,}8\ \text{A}$.
+
+**Paso 2.** Velocidad sincrónica: $n_s = 120 \cdot 60 / 4 = 1800\ \text{rpm}$. Tras el reductor: $1800/20 = 90\ \text{rpm}$. $v = \pi \cdot 0{,}40\ \text{m} \cdot 90 / 60 = 1{,}885\ \text{m/s}$.
+
+**Paso 3.** La velocidad es proporcional a la frecuencia: $f = 60 \cdot 1{,}5/1{,}885 = 47{,}7\ \text{Hz}$. Con el deslizamiento real la banda va un poco más lenta: ajusta con un tacómetro. En el variador pon P02 con la placa (12,5 A), no con otro valor, o dispara por sobrecarga (OL).
+
+</Solucion>
+</Ejercicio>
+
+<Herramienta tipo="simulador" id="variador-de-frecuencia">Parametriza el variador con la placa de -M1 (12,5 A), sube la referencia hasta unos 48 Hz y provoca una falla OL para ver qué la causa.</Herramienta>
+
+## Etapa 5: sensores
+
+Se agrega un sensor inductivo PNP de tres hilos, normalmente abierto, que vigila el giro de un rodillo de retorno: si la banda patina o se rompe, deja de dar pulsos y el PLC para la línea. Otro, fotoeléctrico en el final de -M1, detecta tolva llena.
+
+<Ejercicio id="EJ-CI03-005" dificultad={2} tipo="diagnostico">
+<Enunciado>
+
+1. ¿Cómo se conectan los tres hilos del sensor PNP a una fuente de 24 V y a una entrada de PLC?
+2. Con el sensor activado, ¿qué tensión mides entre la señal y 0 V? ¿Y desactivado?
+3. Si el cable de señal se corta, ¿qué ve el PLC y cómo debes programar la protección para que falle seguro?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1.** Marrón a +24 V, azul a 0 V y negro a la entrada del PLC (colores usuales de los sensores; <Revision id="ci-03-r04" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Colores y comportamiento dependen del fabricante; confirma con la hoja de datos.">confirma con la hoja de datos</Revision>).
+
+**Paso 2.** Un PNP entrega positivo a la carga: activado, cerca de 24 V; desactivado, cerca de 0 V.
+
+**Paso 3.** El PLC ve 0, igual que un sensor desactivado. Un cable roto es indistinguible de «sin pulsos»: con la lógica de «giro presente» la línea para al fallar, lo cual es seguro. La señal de «tolva llena» sí necesita el criterio contrario si su pérdida deja pasar grano sin freno.
+
+</Solucion>
+</Ejercicio>
+
+## Etapa 6: el mando en ladder
+
+La planta cambia los relés por un PLC (M5-L09). Los paros y térmicos se cablean NC y se programan con contactos NA. Asignación:
+
+<Tabla titulo="Entradas y salidas del PLC">
+
+| Dirección | Función |
+|---|---|
+| %IX0.6 | Emergencia -S0 (NC) |
+| %IX0.2 | Térmico -F2 (NC) |
+| %IX0.0 | Paro M1 -S1 (NC) |
+| %IX0.1 | Marcha M1 -S2 (NA) |
+| %IX0.5 | Térmico -F5 (NC) |
+| %IX0.3 | Paro M2 -S3 (NC) |
+| %IX0.4 | Marcha M2 -S4 (NA) |
+| %QX0.0 / %QX0.1 | -K1 / -K2 |
+
+</Tabla>
+
+<Ejercicio id="EJ-CI03-006" dificultad={3} tipo="diseno">
+<Enunciado>
+
+1. Escribe el renglón de %QX0.0 (-K1) con la misma lógica del mando de relés.
+2. Escribe el de %QX0.1 (-K2).
+3. ¿Qué pasa si el contacto de la salida %QX0.0 se suelda?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1.** Todos con contactos NA, salvo que se indique otra cosa:
+
+```text
+R1: %IX0.6 - %IX0.2 - ( %IX0.0 | %QX0.1 ) - ( %IX0.1 | %QX0.0 ) --> ( %QX0.0 )
+```
+
+El paro de -M1 va en paralelo con %QX0.1 (la retención de -M2 equivale al 23-24 de -K2); la marcha, en paralelo con la retención %QX0.0.
+
+**Paso 2.**
+
+```text
+R2: %IX0.6 - %IX0.5 - %IX0.3 - ( %IX0.4 | %QX0.1 ) - %QX0.0 --> ( %QX0.1 )
+```
+
+%QX0.0 en serie hace que -M2 solo corra con -M1 en marcha.
+
+**Paso 3.** El programa abre la salida, pero el contacto soldado mantiene a -K1 energizado: ningún programa detiene ese motor. La emergencia no debe depender solo del PLC: la seta debe cortar también el circuito de potencia o la alimentación de las bobinas por hardware.
+
+<Revision id="ci-03-r05" tipo="normativa" severidad="media" ref="IEC 60204-1" confianza="media" estado="pendiente" motivo="Requisito de paro de emergencia independiente del PLC resumido; confirmar categoría de paro y redacción en la edición vigente.">
+La IEC 60204-1 pide que la función de paro de emergencia se realice con componentes cableados, sin depender solo del programa.
+</Revision>
+
+</Solucion>
+</Ejercicio>
+
+## Qué debes llevarte
+
+<Resumen>
+
+- El circuito ramal del motor se calcula con la tabla y la placa: cada protección tiene su regla.
+- Las cintas se arrancan en orden y se paran en orden inverso, con enclavamientos que lo garanticen.
+- La marcha atrás para destrabar va por impulso, enclavada, y siempre con el motor bloqueado para trabajar.
+- El variador reduce el pico de arranque y regula la velocidad, pero hay que programarlo con la placa.
+- Un cable roto debe llevar a la máquina a un estado seguro: paros y sensores de vigilancia, cableados con lógica positiva.
+
+</Resumen>

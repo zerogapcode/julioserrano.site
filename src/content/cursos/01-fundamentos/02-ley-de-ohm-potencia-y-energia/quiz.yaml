@@ -1,0 +1,84 @@
+# Autoevaluación de M1-L02 · Ley de Ohm, potencia y energía
+# 7 preguntas: 5 de la lección y 2 de repaso espaciado de M1-L01 (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: numerica
+    enunciado: "Un hervidor eléctrico tiene en su placa 1200 W y 120 V. ¿Qué corriente toma cuando trabaja a su tensión nominal?"
+    respuesta: { valor: 10, unidad: "A", tolerancia: { rel: 0.02 }, decimales: 1 }
+    verificar: { expr: "1200/120" }
+    erroresComunes:
+      - { valor: 0.1, tolerancia: { abs: 0.01 }, retro: "Dividiste la tensión entre la potencia. La corriente es I = P/V: la potencia entre la tensión." }
+      - { valor: 144000, tolerancia: { rel: 0.01 }, retro: "Multiplicaste la potencia por la tensión. Como P = V·I, la corriente se despeja dividiendo: I = P/V." }
+      - { valor: 12, tolerancia: { abs: 0.1 }, retro: "12 Ω es la resistencia del elemento (R = V²/P), no la corriente. La corriente es I = P/V." }
+    explicacion: "I = P/V = 1200 W / 120 V = 10 A. Compruébalo al revés: 120 V × 10 A = 1200 W."
+    dificultad: 1
+
+  - id: p02
+    tipo: opcion-unica
+    enunciado: "Un calentador de agua de 240 V y 4500 W se conecta por error a 120 V. ¿Qué potencia da?"
+    opciones:
+      - { texto: "Unos 2250 W, la mitad.", retro: "Con la mitad de la tensión también baja a la mitad la corriente. Como P = V·I, la potencia baja a la cuarta parte, no a la mitad." }
+      - { texto: "4500 W, porque la potencia de placa no cambia.", retro: "La potencia de placa solo vale a la tensión de placa. A otra tensión, la potencia de una resistencia cambia con el cuadrado de la tensión." }
+      - { texto: "Unos 1125 W, la cuarta parte.", correcta: true, retro: "Correcto: la resistencia no cambia (12,8 Ω) y P = V²/R. Con la mitad de la tensión, la potencia queda en la cuarta parte." }
+      - { texto: "Unos 9000 W, el doble.", retro: "La potencia sube solo si sube la tensión. Aquí la tensión baja a la mitad, así que la potencia baja." }
+    explicacion: "Con la placa calculas la resistencia: R = V²/P = 240² / 4500 = 12,8 Ω. A 120 V: P = 120² / 12,8 = 1125 W, la cuarta parte de 4500 W. El calentador no se daña, pero tarda unas cuatro veces más en calentar la misma agua."
+    dificultad: 2
+
+  - id: p03
+    tipo: numerica
+    enunciado: "Un empalme flojo tiene 0,1 Ω de resistencia de contacto y por él pasan 20 A. ¿Qué potencia se convierte en calor en el empalme?"
+    respuesta: { valor: 40, unidad: "W", tolerancia: { rel: 0.02 }, decimales: 0 }
+    verificar: { expr: "20^2*0.1" }
+    erroresComunes:
+      - { valor: 2, tolerancia: { abs: 0.05 }, retro: "2 V es la caída de tensión en el empalme (V = I·R), no la potencia. La potencia es P = I²·R, o también V·I = 2 V × 20 A." }
+      - { valor: 4000, tolerancia: { rel: 0.01 }, retro: "Dividiste I² entre R. En el efecto Joule la resistencia multiplica: P = I²·R." }
+      - { valor: 200, tolerancia: { rel: 0.01 }, retro: "Dividiste la corriente entre la resistencia. Esa operación no da la potencia: usa P = I²·R." }
+    explicacion: "P = I²·R = (20 A)² × 0,1 Ω = 400 × 0,1 = 40 W. Son 40 W concentrados en un punto pequeño, suficientes para dañar el aislamiento con el tiempo: el empalme hay que rehacerlo."
+    dificultad: 2
+
+  - id: p04
+    tipo: numerica
+    enunciado: "Una cocina eléctrica de una hornilla, de 1800 W, se usa 1,5 h al día durante 30 días. ¿Cuánta energía consume en el mes, como máximo?"
+    respuesta: { valor: 81, unidad: "kWh", tolerancia: { rel: 0.02 }, decimales: 0 }
+    verificar: { expr: "1.8*1.5*30" }
+    erroresComunes:
+      - { valor: 81000, tolerancia: { rel: 0.01 }, retro: "Ese resultado está en Wh. Divide entre 1000 para pasarlo a kWh, o usa desde el principio la potencia en kW (1,8 kW)." }
+      - { valor: 2.7, tolerancia: { abs: 0.05 }, retro: "2,7 kWh es el consumo de un solo día. Multiplica por los 30 días del mes." }
+      - { valor: 54, tolerancia: { abs: 0.5 }, retro: "Multiplicaste 1,8 kW por 30 y olvidaste las 1,5 h de uso de cada día." }
+    explicacion: "Horas del mes: 1,5 h × 30 = 45 h. Energía: E = P·t = 1,8 kW × 45 h = 81 kWh. Es un máximo: el control de la hornilla la apaga y la prende a ratos."
+    dificultad: 1
+
+  - id: p05
+    tipo: opcion-unica
+    enunciado: "La placa de un motor dice 3,7 kW y eficiencia 86 %. Trabajando a plena carga, ¿qué afirmación es correcta?"
+    opciones:
+      - { texto: "Toma de la red 3,7 kW y entrega unos 3,2 kW en el eje.", retro: "La placa de un motor indica la potencia mecánica en el eje, no la que toma. Por eso se divide entre la eficiencia, no se multiplica." }
+      - { texto: "Toma de la red unos 4,3 kW, y unos 0,6 kW se convierten en calor.", correcta: true, retro: "Correcto: los 3,7 kW de la placa son la potencia en el eje. La entrada es 3,7 / 0,86 ≈ 4,3 kW, y la diferencia, unos 0,6 kW, son pérdidas." }
+      - { texto: "Toma de la red 3,7 kW y no tiene pérdidas, porque trabaja a su potencia nominal.", retro: "Todo motor tiene pérdidas, también a su potencia nominal. Con 86 % de eficiencia, el 14 % de lo que toma sale como calor." }
+      - { texto: "Toma de la red unos 4,3 kW, y los 0,6 kW de diferencia vuelven a la red.", retro: "Las pérdidas no vuelven a la red: se convierten en calor dentro del motor, en los devanados, el núcleo, los rodamientos y el ventilador." }
+    explicacion: "En un motor, la potencia de placa es la de salida, en el eje. Entrada = salida / η = 3,7 kW / 0,86 ≈ 4,30 kW. Pérdidas = 4,30 − 3,7 ≈ 0,60 kW, que calientan el motor."
+    dificultad: 2
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M1-L01
+    enunciado: "Cambias un conductor de cobre por otro del mismo material y la misma sección, pero del doble de longitud. ¿Qué pasa con su resistencia?"
+    opciones:
+      - { texto: "Se reduce a la mitad.", retro: "Eso pasaría si duplicaras la sección S, no la longitud." }
+      - { texto: "No cambia, porque el material es el mismo.", retro: "El material fija la resistividad ρ, pero la resistencia también depende de la longitud y de la sección." }
+      - { texto: "Se cuadruplica.", retro: "La longitud entra en R = ρ·L/S sin elevarse al cuadrado: doble longitud, doble resistencia." }
+      - { texto: "Se duplica.", correcta: true, retro: "Correcto: R = ρ·L/S es proporcional a la longitud L." }
+    explicacion: "R = ρ·L/S. Con el mismo ρ y la misma S, la resistencia es proporcional a L: doble longitud, doble resistencia. Por eso, en tramos largos, la caída de tensión en el cable crece (M3-L05)."
+    dificultad: 1
+
+  - id: p07
+    tipo: verdadero-falso
+    repasoDe: M1-L01
+    enunciado: "Una corriente de 1 A significa que pasa 1 culombio de carga por segundo a través de la sección del conductor."
+    respuesta: true
+    retroVerdadero: "Correcto: la corriente es la carga que pasa por unidad de tiempo, I = Q/t, y 1 A = 1 C/s."
+    retroFalso: "Es verdadero: la corriente es la carga que pasa por unidad de tiempo, I = Q/t. Un amperio es un culombio por segundo."
+    explicacion: "La corriente mide cuánta carga atraviesa una sección del conductor cada segundo: I = Q/t. Un amperio es un culombio por segundo; los 12,5 A del calentador de la lección son 12,5 C cada segundo."
+    dificultad: 1

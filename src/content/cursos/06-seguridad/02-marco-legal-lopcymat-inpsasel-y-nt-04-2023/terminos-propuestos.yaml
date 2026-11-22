@@ -1,0 +1,10 @@
+# Términos que usa M6-L02 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: delegados-de-prevencion-escala
+    termino: "escala de delegados de prevención"
+    ingles: "prevention delegates scale"
+    categoria: seguridad
+    definicion: "Número mínimo de delegados de prevención que fija la LOPCYMAT según el total de trabajadores del centro de trabajo."
+    relacionados: [delegado-de-prevencion, comite-de-seguridad-y-salud-laboral, lopcymat]
+    leccion: M6-L02

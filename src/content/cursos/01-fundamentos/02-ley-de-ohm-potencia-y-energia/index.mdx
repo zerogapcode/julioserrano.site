@@ -1,0 +1,221 @@
+---
+codigo: M1-L02
+titulo: "Ley de Ohm, potencia y energía"
+descripcion: "Calcula tensión, corriente, resistencia, potencia y energía en cargas resistivas y estima el consumo de un equipo con los datos de su placa."
+nivel: basico
+duracionMin: 30
+lecturaMin: 12
+objetivos:
+  - "Calcular tensión, corriente o resistencia con la ley de Ohm a partir de dos datos."
+  - "Calcular la potencia de una carga resistiva con P = V·I, P = I²·R o P = V²/R."
+  - "Predecir cómo cambian la corriente y la potencia de una resistencia cuando cambia la tensión."
+  - "Estimar la energía en kWh que consume un equipo a partir de su placa y sus horas de uso."
+  - "Calcular la eficiencia de un equipo y la potencia que pierde como calor."
+terminosClave:
+  - { slug: ley-de-ohm, definicion: "Relación V = I·R entre tensión, corriente y resistencia: con la resistencia constante, la corriente es proporcional a la tensión." }
+  - { slug: potencia, definicion: "Energía que una carga convierte por unidad de tiempo; se mide en vatios (W). En una carga resistiva, P = V·I." }
+  - { slug: efecto-joule, definicion: "Calentamiento de toda resistencia por la que circula corriente; la potencia que se convierte en calor es P = I²·R." }
+  - { slug: kilovatio-hora, definicion: "Unidad de energía: la que consume una carga de 1 kW durante 1 h (3,6 MJ). Es la que cuenta el medidor de energía." }
+  - { slug: eficiencia, definicion: "Cociente entre la potencia útil que entrega un equipo y la que toma, en %. Lo que falta se pierde, casi siempre como calor." }
+  - { slug: placa-de-datos, definicion: "Placa o etiqueta de un equipo con sus valores nominales: tensión, potencia, corriente, frecuencia y otros datos del fabricante." }
+prerrequisitos: [M1-L01]
+repasoDe: [M1-L01]
+herramientas:
+  - { tipo: calculadora, id: ley-de-ohm-y-potencia }
+practicas: []
+fichas: [F01]
+normas: ["SI (BIPM, 9.ª edición)", "IEC 60050-131", "IEC 60034-1"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En el taller de mantenimiento de una planta de Barquisimeto, alguien conectó a 240 V un calentador de agua hecho para 120 V. Duró poco: el elemento se puso al rojo y se quemó. Con dos fórmulas que caben en una tarjeta habría sabido que iba a tomar el doble de corriente y cuatro veces la potencia. Con esas mismas fórmulas calculas cuánto consume un equipo al mes.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿Qué es la tensión y en qué unidad se mide?">Es la diferencia de potencial entre dos puntos: lo que empuja a las cargas por el circuito. Se mide en voltios (V).</Comprueba>
+
+<Comprueba pregunta="Un conductor de cobre más largo y más delgado, ¿tiene más o menos resistencia?">Más. Según $R = \rho \cdot L / S$, la resistencia crece con la longitud $L$ y baja cuando aumenta la sección $S$.</Comprueba>
+
+## La ley de Ohm
+
+En M1-L01 viste tres magnitudes: la tensión empuja a las cargas, la corriente es el flujo de cargas y la resistencia se opone a ese flujo. La ley de Ohm las une: la corriente que pasa por una resistencia es proporcional a la tensión aplicada.
+
+<Formula nombre="Ley de Ohm" variables={[{s:'V', d:'tensión', u:'V'}, {s:'I', d:'corriente', u:'A'}, {s:'R', d:'resistencia', u:'Ω'}]}>
+
+$$
+V = I \cdot R
+$$
+
+</Formula>
+
+Despejando salen las otras dos formas: $I = V / R$ y $R = V / I$. Con dos datos cualesquiera calculas el tercero. Un ohmio es la resistencia por la que pasa 1 A cuando le aplicas 1 V.
+
+Haz el experimento: aplicas 30, 60, 90 y 120 V a una resistencia de 24 Ω y mides la corriente. Lees 1,25; 2,5; 3,75 y 5 A. En el gráfico, los puntos caen sobre una recta que pasa por el origen: doble tensión, doble corriente. Con 48 Ω la recta queda más baja: a la misma tensión pasa la mitad de la corriente.
+
+<Figura src="./img/m1-l02-f01.svg" alt="Gráfico de corriente contra tensión: las rectas de 24 Ω y de 48 Ω pasan por el origen y a 120 V dan 5 A y 2,5 A; la curva de un filamento no es recta." pie="Característica tensión-corriente. Una resistencia óhmica da una recta: cuanto mayor es R, más baja queda. El filamento da una curva (forma cualitativa)." />
+
+A un elemento que sigue esa recta se le llama óhmico: los conductores metálicos y las resistencias de calefacción, que cambian poco de valor al calentarse. El filamento de una lámpara incandescente no lo es: al encenderse, su resistencia sube varias veces. Por eso, en frío, toma un pico de corriente. En cada punto sigue valiendo $R = V / I$, pero R ya no es constante.
+
+En corriente alterna todo esto vale para cargas resistivas (calentadores, hornos, lámparas incandescentes) si usas valores eficaces, que son los que marcan el multímetro y las placas. En motores y bobinas aparece la impedancia, que verás en M1-L07.
+
+<Comprueba pregunta="Por una resistencia pasan 2 A cuando le aplicas 24 V. ¿Cuánta corriente pasa si le aplicas 60 V?">Primero la resistencia: $R = 24\ \text{V} / 2\ \text{A} = 12\ \Omega$. Con 60 V, $I = 60\ \text{V} / 12\ \Omega = 5\ \text{A}$. También sale por proporción: 2,5 veces la tensión, 2,5 veces la corriente.</Comprueba>
+
+## Potencia eléctrica y efecto Joule
+
+La potencia dice qué tan rápido una carga convierte energía eléctrica en otra forma: calor, luz o movimiento. Se mide en vatios (W); 1 W es 1 julio por segundo. En una carga resistiva, la potencia es el producto de la tensión por la corriente.
+
+<Formula nombre="Potencia en una carga resistiva" variables={[{s:'P', d:'potencia', u:'W'}, {s:'V', d:'tensión', u:'V'}, {s:'I', d:'corriente', u:'A'}, {s:'R', d:'resistencia', u:'Ω'}]}>
+
+$$
+P = V \cdot I = I^2 \cdot R = \frac{V^2}{R}
+$$
+
+</Formula>
+
+Las dos últimas formas salen de sustituir la ley de Ohm en $P = V \cdot I$. Con cuatro magnitudes (V, I, R y P) hay doce fórmulas, y la rueda las agrupa por la magnitud que buscas. No hace falta memorizarla: basta con $V = I \cdot R$ y $P = V \cdot I$, y despejar.
+
+<Figura src="./img/m1-l02-f02.svg" alt="Rueda de fórmulas. P = V·I = I²·R = V²/R. V = I·R = P/I = √(P·R). I = V/R = P/V = √(P/R). R = V/I = V²/P = P/I²." pie="Rueda de fórmulas: elige el cuadrante de la magnitud que buscas y usa la fórmula que tenga los dos datos que conoces." />
+
+Toda resistencia por la que pasa corriente se calienta: es el efecto Joule. La potencia que se convierte en calor es $P = I^2 \cdot R$. En un calentador, un horno o una plancha, ese calor es justo lo que buscas. En los conductores, los empalmes y los bornes es una pérdida, y puede ser un peligro.
+
+Fíjate en el cuadrado: si la corriente se duplica, el calor se multiplica por cuatro. Un borne flojo con apenas 0,05 Ω de resistencia de contacto, por el que pasan 25 A, disipa $25^2 \cdot 0{,}05 \approx 31\ \text{W}$ en un punto del tamaño de una uña: tanto como un cautín pequeño. Así empiezan muchos bornes quemados.
+
+Por la misma razón, cada conductor tiene una corriente máxima: el calor que produce no debe pasar la temperatura que aguanta su aislamiento. Es la ampacidad, que verás en M3-L04.
+
+<Comprueba pregunta="Por un cable pasa ahora el doble de corriente que antes. ¿Cuánto calor más produce en su resistencia?">Cuatro veces más, porque $P = I^2 \cdot R$ y $2^2 = 4$. Por eso una sobrecarga calienta tan rápido los conductores.</Comprueba>
+
+## La placa de datos: valores nominales
+
+Todo equipo trae una placa de datos o una etiqueta con sus valores nominales: tensión, potencia y, a veces, corriente y frecuencia. Son los valores para los que el fabricante lo diseñó. La potencia nominal solo se cumple a la tensión nominal.
+
+En una carga resistiva, lo que no cambia al cambiar la tensión es la resistencia. Con la placa calculas R una vez, con $R = V^2 / P$, y con ese valor predices qué pasa a cualquier otra tensión.
+
+La figura compara dos calentadores de agua de 1500 W. El de 120 V tiene un elemento de 9,6 Ω y toma 12,5 A; el de 240 V, 38,4 Ω y 6,25 A. Con la mitad de la corriente, el de 240 V da el mismo calor, y en un mismo cable las pérdidas por efecto Joule bajan a la cuarta parte. Por eso los calentadores grandes suelen ser de 240 V o más.
+
+<Figura src="./img/m1-l02-f03.svg" alt="Calentador de 1500 W y 120 V: 9,6 Ω y 12,5 A. Calentador de 1500 W y 240 V: 38,4 Ω y 6,25 A. El elemento de 120 V conectado a 240 V toma 25 A y 6000 W, y se quema." pie="Misma potencia, distinta tensión: el calentador de 240 V tiene cuatro veces más resistencia y toma la mitad de la corriente." />
+
+El error de la entrada fue conectar el elemento de 9,6 Ω a 240 V. La corriente se duplica, a 25 A, y la potencia se cuadruplica, a 6000 W: el elemento se quema y el circuito queda sobrecargado. Al revés no hay daño, pero sí sorpresa: un calentador de 240 V conectado a 120 V da solo la cuarta parte de su potencia.
+
+En un motor, la placa indica la potencia mecánica en el eje, no la que toma de la red. Además, en corriente alterna su corriente no sale de $P / V$: falta el factor de potencia (M1-L08). Para un motor, la corriente se lee en la placa.
+
+<Comprueba pregunta="Un calentador de 1500 W y 240 V se conecta por error a 120 V. ¿Cuánta potencia da?">Su resistencia no cambia: $R = 240^2 / 1500 = 38{,}4\ \Omega$. A 120 V, $P = 120^2 / 38{,}4 = 375\ \text{W}$, la cuarta parte. No se daña, pero calienta muy poco.</Comprueba>
+
+## Energía, kilovatio-hora y eficiencia
+
+La potencia es un ritmo; la energía es lo acumulado en el tiempo. Si la potencia está en kilovatios y el tiempo en horas, la energía sale en kilovatios-hora (kWh): la unidad que cuenta el medidor de energía y que aparece en la factura.
+
+<Formula nombre="Energía" variables={[{s:'E', d:'energía', u:'kWh'}, {s:'P', d:'potencia', u:'kW'}, {s:'t', d:'tiempo de uso', u:'h'}]}>
+
+$$
+E = P \cdot t
+$$
+
+</Formula>
+
+Un kWh es la energía de una carga de 1 kW durante 1 h, o de 100 W durante 10 h; equivale a 3,6 millones de julios (3,6 MJ). No confundas kW con kWh: el kW dice cuánta potencia toma un equipo en un momento; el kWh, cuánta energía consumió en total.
+
+Para estimar el consumo de un equipo, multiplica la potencia de placa por las horas de uso. El resultado es un tope: un calentador con termostato se apaga y se prende, y un motor rara vez trabaja a plena carga. El consumo real se mide, como verás en M2-L04.
+
+Ningún equipo convierte en trabajo útil toda la energía que recibe: parte se pierde, casi siempre como calor. La eficiencia (η, también llamada rendimiento) es la fracción útil.
+
+<Formula nombre="Eficiencia" variables={[{s:'\\eta', d:'eficiencia (se expresa en %)'}, {s:'P_{\\text{salida}}', d:'potencia útil que entrega', u:'W'}, {s:'P_{\\text{entrada}}', d:'potencia que toma', u:'W'}]}>
+
+$$
+\eta = \frac{P_{\text{salida}}}{P_{\text{entrada}}}
+$$
+
+</Formula>
+
+Un motor que entrega 5,5 kW (7,5 HP) en el eje con una eficiencia de 88 % toma de la red $5{,}5 / 0{,}88 = 6{,}25\ \text{kW}$. La diferencia, 0,75 kW, calienta el motor y el aire de su alrededor. En 8 horas de trabajo, el medidor cuenta 50 kWh, no 44 kWh.
+
+<Figura src="./img/m1-l02-f04.svg" alt="Flujo de potencia de un motor: entran 6,25 kW de la red, salen 5,5 kW en el eje y 0,75 kW se pierden como calor; la eficiencia es 88 %." pie="La energía no desaparece: la que no sale como trabajo útil sale como calor." />
+
+En un elemento calefactor, en cambio, prácticamente toda la energía eléctrica se convierte en calor. Lo que se pierde es el calor que escapa del tanque o del horno.
+
+<Comprueba pregunta="Una lámpara de 100 W queda encendida toda la noche, 10 horas. ¿Cuánta energía consume?">$E = 0{,}1\ \text{kW} \cdot 10\ \text{h} = 1\ \text{kWh}$. Pasa los vatios a kilovatios antes de multiplicar.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Corriente, resistencia y consumo de un calentador de 1500 W a 120 V" verificar={[{expr:'1500/120', esperado:12.5}, {expr:'120^2/1500', esperado:9.6}, {expr:'2*30', esperado:60}, {expr:'1500/1000', esperado:1.5}, {expr:'1.5*60', esperado:90}, {expr:'12.5*9.6', esperado:120}, {expr:'120*12.5', esperado:1500}, {expr:'1500*60/1000', esperado:90}]}>
+  <Datos>Placa del calentador de agua: 1500 W · 120 V · 60 Hz. Uso: 2 h al día durante 30 días.</Datos>
+  <Paso n="1" titulo="Elige la fórmula de la corriente">$I = \dfrac{P}{V}$ <Porque>Conoces la potencia y la tensión, y el elemento es una carga resistiva: $P = V \cdot I$.</Porque></Paso>
+  <Paso n="2" titulo="Sustituye con unidades">$I = \dfrac{1500\ \text{W}}{120\ \text{V}} = 12{,}5\ \text{A}$</Paso>
+  <Paso n="3" titulo="Resistencia del elemento">$R = \dfrac{V^2}{P} = \dfrac{(120\ \text{V})^2}{1500\ \text{W}} = 9{,}6\ \Omega$ <Porque>La resistencia es el dato que no cambia si cambia la tensión: con ella predices qué pasa a otra tensión.</Porque></Paso>
+  <Paso n="4" titulo="Horas de uso en el mes">$t = 2\ \text{h/día} \cdot 30\ \text{días} = 60\ \text{h}$</Paso>
+  <Paso n="5" titulo="Energía del mes">$E = P \cdot t = 1{,}5\ \text{kW} \cdot 60\ \text{h} = 90\ \text{kWh}$ <Porque>Pasas 1500 W a 1,5 kW para que la energía salga en kWh, la unidad del medidor.</Porque></Paso>
+  <Resultado>I = 12,5 A · R = 9,6 Ω · E = 90 kWh al mes como máximo, porque el termostato apaga el elemento a ratos.</Resultado>
+  <Comprobacion>Ley de Ohm: 12,5 A × 9,6 Ω = 120 V ✓. Potencia: 120 V × 12,5 A = 1500 W ✓. Energía por otro camino: 1500 W × 60 h son 90 mil Wh; entre 1000, 90 kWh ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="El mismo elemento conectado por error a 240 V">
+  <Paso n="1" visible>La resistencia del elemento no cambia: R = 9,6 Ω. Lo que cambia es la tensión: V = 240 V.</Paso>
+  <Paso n="2" oculto respuesta="25" unidad="A" tolerancia="0.1">Calcula la corriente con la ley de Ohm: $I = V / R$.</Paso>
+  <Paso n="3" oculto respuesta="6000" unidad="W" tolerancia="10">Calcula la potencia: $P = V^2 / R$.</Paso>
+  <Paso n="4" oculto pregunta="La tensión solo se duplicó. ¿Por qué la potencia se multiplicó por cuatro?">Porque se duplican a la vez la tensión y la corriente (ley de Ohm), y $P = V \cdot I$ recoge las dos: 2 × 2 = 4. El elemento, hecho para disipar 1500 W, recibe 6000 W y se quema.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m1-l02-r01" tipo="dato-local" severidad="baja" confianza="alta" estado="pendiente" motivo="Suministro habitual en viviendas y comercios; confirmar la redacción con M1-L09 y con la norma de tensiones normalizadas (NTF 159:2008).">
+En viviendas y comercios el servicio suele ser monofásico trifilar de 120/240 V a 60 Hz: 120 V entre cada fase y el neutro, y 240 V entre las dos fases. Hay calentadores de agua y cocinas para 120 V y para 240 V; lee la placa antes de conectar (M1-L09).
+</Revision>
+
+<Revision id="m1-l02-r02" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Regionalismo «bajón» y caídas de tensión en horas de más consumo: dato de experiencia, sin medición que lo respalde.">
+En muchas zonas la tensión baja en las horas de más consumo («bajones»).
+</Revision>
+
+Una carga resistiva lo nota con el cuadrado de la tensión: a 108 V, un 10 % menos, un calentador de 1500 W y 120 V da $1500 \cdot (108 / 120)^2 = 1215\ \text{W}$, un 19 % menos de calor. No se daña; solo calienta más lento. Los motores reaccionan distinto, como verás en el módulo 4.
+
+<Revision id="m1-l02-r03" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Facturación de CORPOELEC por energía en kWh; la tarifa del ejemplo es inventada a propósito y no corresponde a ningún pliego tarifario.">
+CORPOELEC factura la energía que registra el medidor, en kWh. Para saber cuánto suma un equipo a la factura, multiplica sus kWh por la tarifa. Con una tarifa inventada, solo para practicar, de 0,05 USD por kWh, los 90 kWh del ejemplo resuelto costarían 4,50 USD al mes. La tarifa real está en tu factura y cambia con el tiempo.
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Calor, tensión equivocada y mediciones">
+- Antes de conectar un equipo, compara la tensión de su placa con la del circuito. Un equipo de 120 V conectado a 240 V toma el doble de corriente y cuatro veces la potencia: se quema y puede iniciar un incendio.
+- Un borne flojo o un empalme mal hecho se calienta por efecto Joule aunque la corriente sea normal. Si ves aislamiento derretido o descolorido, o hueles a plástico quemado, deja ese circuito fuera de servicio y avisa a personal calificado.
+- <Revision id="m1-l02-r04" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de la medición de resistencia; la verificación de ausencia de tensión y el uso seguro del multímetro se tratan en M2-L01, M2-L02 y el módulo 6.">La resistencia se mide con el óhmetro solo con el equipo desconectado y sin tensión: el óhmetro usa su propia batería, y con tensión presente la lectura es falsa y el instrumento puede dañarse. Las mediciones con tensión las hace solo personal calificado, con EPP y procedimiento.</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Usar la potencia de placa a otra tensión** → la potencia de una resistencia cambia con el cuadrado de la tensión: calcula R con la placa y recalcula P a la tensión real.
+- **Confundir kW con kWh** → el kW es potencia, un ritmo; el kWh es energía, potencia por tiempo. El medidor y la factura cuentan kWh.
+- **Multiplicar vatios por horas y llamar kWh al resultado** → 1500 W durante 60 h son 90 mil Wh, es decir, 90 kWh: divide entre 1000.
+- **Calcular la corriente de un motor con I = P/V** → la placa da la potencia en el eje y en CA falta el factor de potencia: toma la corriente de la placa (M1-L08 y M4-L04).
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="ley-de-ohm-y-potencia">Elige «Corriente continua» (para una carga resistiva en CA da lo mismo, con valores eficaces) y escribe 240 V y 3500 W, los datos de un horno eléctrico. Resultado esperado: 14,6 A y 16,5 Ω. Después escribe 120 V y 16,5 Ω: la potencia baja a unos 873 W, casi la cuarta parte.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- Ley de Ohm: $V = I \cdot R$. Con dos datos sacas el tercero; en una resistencia óhmica, doble tensión da doble corriente.
+- Potencia en una carga resistiva: $P = V \cdot I = I^2 \cdot R = V^2 / R$, en vatios. Las doce fórmulas de la rueda salen de despejar estas dos leyes.
+- Efecto Joule: toda resistencia con corriente se calienta, y el calor crece con $I^2$. Es útil en un calentador y peligroso en un borne flojo.
+- La potencia de placa solo vale a la tensión de placa: calcula R con la placa y, a otra tensión, la potencia cambia con $V^2$.
+- Energía: $E = P \cdot t$, en kWh. Eficiencia: $\eta = P_{\text{salida}} / P_{\text{entrada}}$; lo que falta sale como calor.
+</Resumen>
+
+<FichaDescarga id="f01-formulas-esenciales-de-electricidad" />
+
+## Normas y fuentes
+
+- Oficina Internacional de Pesas y Medidas (BIPM): *El Sistema Internacional de Unidades (SI)*, 9.ª edición (2019). Definiciones de voltio, amperio, ohmio, vatio y julio.
+- IEC 60050-131:2002 y sus enmiendas: Vocabulario Electrotécnico Internacional, teoría de circuitos.
+- IEC 60034-1:2022: máquinas eléctricas rotativas, valores asignados y funcionamiento. Referencia internacional usada en la industria venezolana.
+- Calculadora «Ley de Ohm y potencia» del sitio: herramienta educativa; no reemplaza el diseño profesional.

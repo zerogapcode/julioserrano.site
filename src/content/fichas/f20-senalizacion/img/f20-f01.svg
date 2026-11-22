@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 130" role="img" font-family="JetBrains Mono, monospace">
+<title>Cuatro familias de señales de seguridad: prohibición, advertencia, obligación y condición segura</title>
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<circle cx="57" cy="42" r="28"/>
+<line x1="37" y1="62" x2="77" y2="22"/>
+<polygon points="172,16 200,66 144,66"/>
+<circle cx="287" cy="42" r="28"/>
+<circle cx="287" cy="42" r="21" stroke-width="1"/>
+<rect x="344" y="14" width="56" height="56"/>
+</g>
+<polyline points="172,32 166,50 176,50 170,60" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M276 42 l8 8 l14 -16" fill="none" stroke="var(--fg)" stroke-width="3"/>
+<path d="M360 44 l8 8 l16 -18" fill="none" stroke="var(--fg)" stroke-width="3"/>
+<g font-size="12" fill="var(--fg)" text-anchor="middle">
+<text x="57" y="90" font-weight="bold">PROHIBIR</text>
+<text x="57" y="106">rojo, círculo</text>
+<text x="57" y="120">con barra</text>
+<text x="172" y="90" font-weight="bold">ADVERTIR</text>
+<text x="172" y="106">amarillo,</text>
+<text x="172" y="120">triángulo</text>
+<text x="287" y="90" font-weight="bold">OBLIGAR</text>
+<text x="287" y="106">azul,</text>
+<text x="287" y="120">círculo</text>
+<text x="400" y="90" font-weight="bold">INFORMAR</text>
+<text x="400" y="106">verde, cuadrado</text>
+<text x="400" y="120">o rectángulo</text>
+</g>
+</svg>

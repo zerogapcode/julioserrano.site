@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 262" role="img" font-family="Barlow, sans-serif" font-size="12">
+<title>Mando de tres arrancadores: arranque directo con retención, inversión de giro con enclavamiento eléctrico y arranque estrella–triángulo con temporizador</title>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 30 L78 30" stroke-width="3"/>
+<path d="M4 252 L78 252" stroke-width="3"/>
+<path d="M86 30 L234 30" stroke-width="3"/>
+<path d="M86 252 L234 252" stroke-width="3"/>
+<path d="M242 30 L466 30" stroke-width="3"/>
+<path d="M242 252 L466 252" stroke-width="3"/>
+<path d="M14 30 L14 38"/>
+<path d="M14 38 L14 46"/>
+<path d="M14 64 L14 56"/>
+<path d="M14 56 L6 46"/>
+<path d="M6 46 L14 46"/>
+<text x="23" y="56" fill="var(--fg)" stroke="none">F2</text>
+<path d="M14 64 L14 72"/>
+<path d="M14 72 L14 80"/>
+<path d="M14 98 L14 90"/>
+<path d="M14 90 L6 80"/>
+<path d="M6 80 L14 80"/>
+<text x="23" y="90" fill="var(--fg)" stroke="none">S1</text>
+<path d="M14 98 L14 106"/>
+<path d="M14 106 L52 106"/>
+<path d="M14 132 L52 132"/>
+<path d="M14 106 L14 114"/>
+<path d="M14 132 L14 124"/>
+<path d="M14 124 L6 114"/>
+<text x="23" y="124" fill="var(--fg)" stroke="none">S2</text>
+<path d="M52 106 L52 114"/>
+<path d="M52 132 L52 124"/>
+<path d="M52 124 L44 114"/>
+<text x="61" y="124" fill="var(--fg)" stroke="none">K1</text>
+<path d="M52 106 L52 106"/>
+<path d="M14 132 L14 208"/>
+<path d="M14 208 L14 214"/>
+<rect x="5" y="214" width="18" height="26"/>
+<path d="M14 240 L14 252"/>
+<text x="27" y="231" fill="var(--fg)" stroke="none">K1</text>
+<circle cx="14" cy="30" r="2.6" fill="var(--fg)" stroke="none"/>
+<circle cx="14" cy="252" r="2.6" fill="var(--fg)" stroke="none"/>
+<path d="M96 30 L96 38"/>
+<path d="M96 38 L96 46"/>
+<path d="M96 64 L96 56"/>
+<path d="M96 56 L88 46"/>
+<path d="M88 46 L96 46"/>
+<text x="105" y="56" fill="var(--fg)" stroke="none">F2</text>
+<path d="M96 64 L96 72"/>
+<path d="M96 72 L96 80"/>
+<path d="M96 98 L96 90"/>
+<path d="M96 90 L88 80"/>
+<path d="M88 80 L96 80"/>
+<text x="105" y="90" fill="var(--fg)" stroke="none">S1</text>
+<path d="M96 98 L96 106"/>
+<path d="M96 106 L134 106"/>
+<path d="M96 132 L134 132"/>
+<path d="M96 106 L96 114"/>
+<path d="M96 132 L96 124"/>
+<path d="M96 124 L88 114"/>
+<text x="105" y="124" fill="var(--fg)" stroke="none">S2</text>
+<path d="M134 106 L134 114"/>
+<path d="M134 132 L134 124"/>
+<path d="M134 124 L126 114"/>
+<text x="143" y="124" fill="var(--fg)" stroke="none">K1</text>
+<path d="M134 106 L134 106"/>
+<path d="M96 132 L96 140"/>
+<path d="M96 140 L96 148"/>
+<path d="M96 166 L96 158"/>
+<path d="M96 158 L88 148"/>
+<path d="M88 148 L96 148"/>
+<text x="105" y="158" fill="var(--fg)" stroke="none">K2</text>
+<path d="M96 166 L96 208"/>
+<path d="M96 208 L96 214"/>
+<rect x="87" y="214" width="18" height="26"/>
+<path d="M96 240 L96 252"/>
+<text x="109" y="231" fill="var(--fg)" stroke="none">K1</text>
+<path d="M96 102 L168 102"/>
+<circle cx="96" cy="102" r="2.6" fill="var(--fg)" stroke="none"/>
+<path d="M168 102 L168 106"/>
+<path d="M168 106 L206 106"/>
+<path d="M168 132 L206 132"/>
+<path d="M168 106 L168 114"/>
+<path d="M168 132 L168 124"/>
+<path d="M168 124 L160 114"/>
+<text x="177" y="124" fill="var(--fg)" stroke="none">S3</text>
+<path d="M206 106 L206 114"/>
+<path d="M206 132 L206 124"/>
+<path d="M206 124 L198 114"/>
+<text x="215" y="124" fill="var(--fg)" stroke="none">K2</text>
+<path d="M206 106 L206 106"/>
+<path d="M168 132 L168 140"/>
+<path d="M168 140 L168 148"/>
+<path d="M168 166 L168 158"/>
+<path d="M168 158 L160 148"/>
+<path d="M160 148 L168 148"/>
+<text x="177" y="158" fill="var(--fg)" stroke="none">K1</text>
+<path d="M168 166 L168 208"/>
+<path d="M168 208 L168 214"/>
+<rect x="159" y="214" width="18" height="26"/>
+<path d="M168 240 L168 252"/>
+<text x="181" y="231" fill="var(--fg)" stroke="none">K2</text>
+<circle cx="96" cy="30" r="2.6" fill="var(--fg)" stroke="none"/>
+<circle cx="96" cy="252" r="2.6" fill="var(--fg)" stroke="none"/>
+<circle cx="168" cy="252" r="2.6" fill="var(--fg)" stroke="none"/>
+<path d="M252 30 L252 38"/>
+<path d="M252 38 L252 46"/>
+<path d="M252 64 L252 56"/>
+<path d="M252 56 L244 46"/>
+<path d="M244 46 L252 46"/>
+<text x="261" y="56" fill="var(--fg)" stroke="none">F2</text>
+<path d="M252 64 L252 72"/>
+<path d="M252 72 L252 80"/>
+<path d="M252 98 L252 90"/>
+<path d="M252 90 L244 80"/>
+<path d="M244 80 L252 80"/>
+<text x="261" y="90" fill="var(--fg)" stroke="none">S1</text>
+<path d="M252 98 L252 106"/>
+<path d="M252 106 L290 106"/>
+<path d="M252 132 L290 132"/>
+<path d="M252 106 L252 114"/>
+<path d="M252 132 L252 124"/>
+<path d="M252 124 L244 114"/>
+<text x="261" y="124" fill="var(--fg)" stroke="none">S2</text>
+<path d="M290 106 L290 114"/>
+<path d="M290 132 L290 124"/>
+<path d="M290 124 L282 114"/>
+<text x="299" y="124" fill="var(--fg)" stroke="none">K1</text>
+<path d="M290 106 L290 106"/>
+<path d="M252 132 L252 208"/>
+<path d="M252 208 L252 214"/>
+<rect x="243" y="214" width="18" height="26"/>
+<path d="M252 240 L252 252"/>
+<text x="265" y="231" fill="var(--fg)" stroke="none">K4</text>
+<path d="M252 136 L438 136"/>
+<circle cx="252" cy="136" r="2.6" fill="var(--fg)" stroke="none"/>
+<path d="M324 136 L324 140"/>
+<path d="M324 140 L324 148"/>
+<path d="M324 166 L324 158"/>
+<path d="M324 158 L316 148"/>
+<path d="M316 148 L324 148"/>
+<text x="333" y="158" fill="var(--fg)" stroke="none">K4</text>
+<path d="M324 166 L324 174"/>
+<path d="M324 174 L324 182"/>
+<path d="M324 200 L324 192"/>
+<path d="M324 192 L316 182"/>
+<path d="M316 182 L324 182"/>
+<text x="333" y="192" fill="var(--fg)" stroke="none">K3</text>
+<path d="M324 200 L324 208"/>
+<path d="M324 208 L324 214"/>
+<rect x="315" y="214" width="18" height="26"/>
+<path d="M324 240 L324 252"/>
+<text x="337" y="231" fill="var(--fg)" stroke="none">K2</text>
+<path d="M366 136 L366 140"/>
+<path d="M366 140 L404 140"/>
+<path d="M366 166 L404 166"/>
+<path d="M366 140 L366 148"/>
+<path d="M366 166 L366 158"/>
+<path d="M366 158 L358 148"/>
+<text x="375" y="158" fill="var(--fg)" stroke="none">K2</text>
+<path d="M404 140 L404 148"/>
+<path d="M404 166 L404 158"/>
+<path d="M404 158 L396 148"/>
+<text x="413" y="158" fill="var(--fg)" stroke="none">K1</text>
+<path d="M404 140 L404 140"/>
+<path d="M366 166 L366 208"/>
+<path d="M366 208 L366 214"/>
+<rect x="357" y="214" width="18" height="26"/>
+<path d="M366 240 L366 252"/>
+<text x="379" y="231" fill="var(--fg)" stroke="none">K1</text>
+<path d="M438 136 L438 140"/>
+<path d="M438 140 L438 148"/>
+<path d="M438 166 L438 158"/>
+<path d="M438 158 L430 148"/>
+<text x="447" y="158" fill="var(--fg)" stroke="none">K4</text>
+<path d="M438 166 L438 174"/>
+<path d="M438 174 L438 182"/>
+<path d="M438 200 L438 192"/>
+<path d="M438 192 L430 182"/>
+<path d="M430 182 L438 182"/>
+<text x="447" y="192" fill="var(--fg)" stroke="none">K2</text>
+<path d="M438 200 L438 208"/>
+<path d="M438 208 L438 214"/>
+<rect x="429" y="214" width="18" height="26"/>
+<path d="M438 240 L438 252"/>
+<text x="451" y="231" fill="var(--fg)" stroke="none">K3</text>
+<circle cx="252" cy="252" r="2.6" fill="var(--fg)" stroke="none"/>
+<circle cx="324" cy="252" r="2.6" fill="var(--fg)" stroke="none"/>
+<circle cx="366" cy="252" r="2.6" fill="var(--fg)" stroke="none"/>
+<circle cx="438" cy="252" r="2.6" fill="var(--fg)" stroke="none"/>
+<circle cx="252" cy="30" r="2.6" fill="var(--fg)" stroke="none"/>
+</g>
+<g fill="var(--fg)" font-weight="700">
+<text x="6" y="15" fill="var(--fg)" stroke="none">Directo</text>
+<text x="88" y="15" fill="var(--fg)" stroke="none">Inversión</text>
+<text x="244" y="15" fill="var(--fg)" stroke="none">Estrella–triángulo</text>
+</g></svg>

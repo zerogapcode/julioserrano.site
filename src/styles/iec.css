@@ -1,0 +1,200 @@
+/*
+ * Símbolos IEC 60617 (src/lib/iec) y esquemas generados — colores y estados.
+ * Se aplica dentro de cualquier contenedor con clase .iec (normalmente el <svg>).
+ *
+ * Variables (sobrescribibles por contenedor):
+ *   --wire        conductor sin tensión          --wire-live   conductor con potencial / corriente
+ *   --wire-fault  conductor o elemento en falla  --ink         dibujo auxiliar y designaciones
+ *   --term        números de borne y rótulos      --lamp        color de la lámpara encendida (data-color)
+ *
+ * Estados (clases que pone el simulador sobre [data-node], [data-el] o [data-load]):
+ *   .is-live      tiene potencial respecto de N (color + trazo 2,5)
+ *   .is-live-a / .is-live-b   solo el lado del borne superior / inferior del símbolo
+ *   .is-current   circula corriente (color + trazo 3,5: no depende solo del color)
+ *   .is-actuated  contacto accionado: gira .blade (--blade-rot) y desplaza .iec-act (--act-dx)
+ *   .is-on        carga energizada: bobina rellena; lámpara encendida (relleno fijo, sin parpadeo) con rayos
+ *   .has-fault    elemento o conductor en falla: trazo discontinuo + color de falla
+ *
+ * Contacto conmutado: los estados se ponen en los lados (.iec-cc-nc «K1:11-12», .iec-cc-na «K1:11-14»);
+ * la cuchilla y el común (.iec-cc-com, hermano posterior) los heredan con «~». Tripolares: el enlace
+ * (.iec-act) se desplaza también cuando solo los polos (.iec-polo) están accionados.
+ */
+.iec {
+  --wire: var(--off, gray);
+  --wire-live: var(--accent, orange);
+  --wire-fault: var(--fault, tomato);
+  --ink: var(--fg-2, silver);
+  --term: var(--muted-2, gray);
+  --lamp: var(--wire-live);
+  color: var(--ink);
+  font-family: var(--mono, 'JetBrains Mono', ui-monospace, monospace);
+}
+svg.iec { display: block; max-width: 100%; height: auto; overflow: visible; }
+
+/* ── Trazos base ─────────────────────────────────────────── */
+.iec .iec-w,
+.iec [data-node] {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 2;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  transition: stroke .25s ease, stroke-width .25s ease, fill .25s ease;
+}
+.iec .iec-ink { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.iec .iec-link { stroke-dasharray: 3 3; }
+.iec .iec-solid { fill: var(--wire); }
+.iec .iec-dot { fill: var(--wire); stroke: none; }
+.iec .iec-coil, .iec .iec-bulb, .iec .iec-horn, .iec .iec-motor, .iec .iec-led { fill: transparent; }
+.iec .iec-caja { stroke: var(--ink); }
+
+/* ── Textos ──────────────────────────────────────────────── */
+.iec text { stroke: none; font-family: var(--mono, 'JetBrains Mono', ui-monospace, monospace); }
+.iec .iec-tag { fill: var(--ink); font-size: 12px; font-weight: 500; }
+.iec .iec-term { fill: var(--term); font-size: 11px; }
+.iec .iec-rotulo { fill: var(--term); font-size: 11px; }
+.iec .iec-txt { fill: var(--ink); }
+
+/* ── Potencial (.is-live) ────────────────────────────────── */
+.iec [data-node].is-live,
+.iec .is-live .iec-w,
+.iec .is-live.iec-w,
+.iec .is-live-a .iec-a,
+.iec .is-live-b .iec-b {
+  stroke: var(--wire-live);
+  stroke-width: 2.5;
+}
+.iec .iec-dot.is-live,
+.iec .is-live .iec-dot,
+.iec .is-live .iec-solid { fill: var(--wire-live); }
+
+/* ── Corriente (.is-current): más grueso además de color ─── */
+.iec [data-node].is-current,
+.iec .is-current .iec-w,
+.iec .is-current.iec-w {
+  stroke: var(--wire-live);
+  stroke-width: 3.5;
+}
+.iec .iec-dot.is-current,
+.iec .is-current .iec-dot,
+.iec .is-current .iec-solid { fill: var(--wire-live); }
+.iec .iec-dot.is-current { r: 5px; }
+
+/* ── Accionamiento (.is-actuated) ────────────────────────── */
+.iec .blade {
+  stroke-linecap: square;
+  transform-box: fill-box;
+  transform-origin: var(--blade-origin, 50% 100%);
+  transition: transform .15s ease, stroke .25s ease, stroke-width .25s ease;
+}
+.iec .is-actuated .blade { transform: rotate(var(--blade-rot, 0deg)); }
+.iec .iec-act { transition: transform .15s ease; }
+.iec .is-actuated .iec-act,
+.iec .iec-polo.is-actuated ~ .iec-act { transform: translateX(var(--act-dx, 0px)); }
+.iec .is-actuated .iec-led { fill: var(--wire-live); stroke: var(--wire-live); }
+
+/* ── Cargas energizadas (.is-on) ─────────────────────────── */
+.iec [data-color='verde'] { --lamp: var(--ok, mediumseagreen); }
+.iec [data-color='ambar'] { --lamp: var(--accent, orange); }
+.iec [data-color='rojo'] { --lamp: var(--stop, crimson); }
+.iec [data-color='blanco'] { --lamp: var(--fg, white); }
+.iec [data-color='azul'] { --lamp: var(--info, cornflowerblue); }
+
+.iec .is-on .iec-coil,
+.iec .is-on.iec-coil { fill: var(--wire-live); fill-opacity: .25; }
+.iec .is-on .iec-coil-aux { fill: var(--wire-live); fill-opacity: .25; }
+/* Relleno fijo: sin parpadeo (WCAG 2.2.2); los rayos marcan el estado sin depender del color. */
+.iec .is-on .iec-bulb {
+  fill: var(--lamp);
+  fill-opacity: .45;
+  stroke: var(--lamp);
+}
+.iec .is-on .iec-horn { fill: var(--wire-live); fill-opacity: .35; }
+.iec .is-on .iec-motor { fill: var(--wire-live); fill-opacity: .15; }
+.iec .iec-rays { display: none; }
+.iec .is-on .iec-rays { display: inline; }
+.iec .iec-ray { stroke: var(--lamp); stroke-width: 2; stroke-linecap: round; }
+
+/* ── Falla (.has-fault): discontinuo + color ─────────────── */
+.iec [data-node].has-fault,
+.iec .has-fault .iec-w,
+.iec .has-fault.iec-w {
+  stroke: var(--wire-fault);
+  stroke-dasharray: 4 3;
+}
+.iec .has-fault .iec-solid,
+.iec .iec-dot.has-fault { fill: var(--wire-fault); }
+.iec .has-fault .iec-tag { fill: var(--wire-fault); text-decoration: underline; }
+
+/* ── Contacto conmutado: cuchilla y común siguen a cualquiera de los dos lados ── */
+.iec .iec-cc-nc.is-live ~ .iec-cc-com .iec-w,
+.iec .iec-cc-na.is-live ~ .iec-cc-com .iec-w,
+.iec .iec-cc-nc.is-live-b ~ .iec-cc-com .iec-b,
+.iec .iec-cc-na.is-live-b ~ .iec-cc-com .iec-b {
+  stroke: var(--wire-live);
+  stroke-width: 2.5;
+}
+.iec .iec-cc-nc.is-current ~ .iec-cc-com .iec-w,
+.iec .iec-cc-na.is-current ~ .iec-cc-com .iec-w {
+  stroke: var(--wire-live);
+  stroke-width: 3.5;
+}
+.iec .iec-cc-nc.has-fault ~ .iec-cc-com .iec-w,
+.iec .iec-cc-na.has-fault ~ .iec-cc-com .iec-w {
+  stroke: var(--wire-fault);
+  stroke-dasharray: 4 3;
+}
+.iec .iec-cc-nc.is-actuated ~ .iec-cc-com .blade,
+.iec .iec-cc-na.is-actuated ~ .iec-cc-com .blade { transform: rotate(var(--blade-rot, 0deg)); }
+
+/* Enlace mecánico hasta la cuchilla del conmutado (relé de supervisión): se acorta con ella. */
+.iec .iec-link-cc {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  transition: transform .15s ease;
+}
+.iec .is-actuated .iec-link-cc,
+.iec .iec-cc-nc.is-actuated ~ .iec-cc-com .iec-link-cc,
+.iec .iec-cc-na.is-actuated ~ .iec-cc-com .iec-link-cc { transform: scaleX(var(--link-sx, 1)); }
+
+/* ── Movimiento reducido ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .iec,
+  .iec * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── Alto contraste del sistema ──────────────────────────── */
+@media (forced-colors: active) {
+  .iec {
+    --wire: CanvasText;
+    --wire-live: Highlight;
+    --wire-fault: Highlight;
+    --ink: CanvasText;
+    --term: CanvasText;
+    --lamp: Highlight;
+  }
+  /* data-color redefine --lamp en el grupo de la lámpara: hay que pisarlo ahí también. */
+  .iec [data-color] { --lamp: Highlight; }
+}
+
+/* ── Impresión: tinta negra, sin animación ni rellenos de estado ── */
+@media print {
+  .iec {
+    --wire: black;
+    --wire-live: black;
+    --wire-fault: black;
+    --ink: black;
+    --term: black;
+    --lamp: black;
+    color: black;
+  }
+  .iec [data-color] { --lamp: black; }
+  .iec .is-on .iec-bulb,
+  .iec .is-on .iec-coil,
+  .iec .is-on .iec-motor,
+  .iec .is-on .iec-horn { fill-opacity: .12; }
+  .iec * { transition: none !important; }
+}

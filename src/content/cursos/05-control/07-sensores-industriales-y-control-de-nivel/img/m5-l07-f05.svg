@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" font-family="JetBrains Mono, monospace" font-size="12">
+  <title>Histéresis del presostato: arranque a 20 psi y parada a 40 psi</title>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <path d="M100 30 V200 H445"/>
+  </g>
+  <g fill="none" stroke="var(--fg-2)" stroke-width="1.5" stroke-dasharray="5 4">
+    <path d="M100 60 H445"/><path d="M100 150 H445"/>
+  </g>
+  <path d="M130 105 L170 60 L270 150 L310 60 L410 150 L440 105" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M110 64 V146" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <g fill="currentColor"><polygon points="110,60 105,70 115,70"/><polygon points="110,150 105,140 115,140"/></g>
+  <path d="M130 235 H170 V260 H270 V235 H310 V260 H410 V235 H440" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+  <g fill="currentColor" text-anchor="end">
+    <text x="95" y="64">40 psi</text>
+    <text x="95" y="154">20 psi</text>
+    <text x="95" y="110" fill="var(--fg-2)">Δp 20 psi</text>
+    <text x="95" y="252">bomba</text>
+    <text x="445" y="216">tiempo</text>
+  </g>
+  <g fill="currentColor">
+    <text x="104" y="22">presión</text>
+  </g>
+  <g fill="var(--fg-2)" text-anchor="middle">
+    <text x="150" y="229">marcha</text>
+    <text x="220" y="276">parada</text>
+    <text x="290" y="229">marcha</text>
+    <text x="360" y="276">parada</text>
+    <text x="220" y="50">para a 40 psi</text>
+    <text x="330" y="166">arranca a 20 psi</text>
+  </g>
+  <text x="270" y="294" text-anchor="middle" fill="var(--fg-2)">la presión sube con la bomba y baja con el consumo</text>
+</svg>

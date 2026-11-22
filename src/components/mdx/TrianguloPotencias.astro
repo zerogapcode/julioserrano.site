@@ -1,0 +1,35 @@
+---
+/**
+ * <TrianguloPotencias P={40} Q={30} unidad="kW" corregido?={Q2} />
+ * Triángulo de potencias generado en el build (SVG en línea, sin JS): P horizontal, Q vertical
+ * (arriba si es inductiva), S hipotenusa; calcula S, φ y FP = P/S. Con `corregido` (Q2, misma unidad
+ * reactiva que Q; exige Q > 0 y Q2 < Q; Q2 < 0 = sobrecorrección, se indica «capacitivo») superpone
+ * el triángulo corregido y muestra Qc = Q − Q2, S2, φ2 y FP2.
+ * unidad: 'W' | 'kW' (defecto) | 'MW' → VAR/kVAR/MVAR y VA/kVA/MVA. Extras: titulo, descripcion, pie.
+ */
+import { svgTrianguloPotencias, type TrianguloOpciones } from '../../lib/graficos/triangulo-potencias.ts';
+import { siguienteId } from '../../lib/graficos/svg.ts';
+
+interface Props extends TrianguloOpciones {
+  /** Pie de figura (texto plano). */
+  pie?: string;
+}
+const { pie, ...opciones } = Astro.props;
+const id = siguienteId('triangulo-potencias', Astro.locals);
+const svg = svgTrianguloPotencias(opciones, id);
+---
+<figure class="mx-figura grafico" data-grafico="triangulo-potencias">
+  <section class="mx-figura-lienzo grafico-lienzo" tabindex="0" aria-labelledby={`${id}-t`} data-pagefind-ignore set:html={svg} />
+  {pie && <figcaption class="mx-figura-pie">{pie}</figcaption>}
+</figure>
+
+<style is:global>
+  /* Gráficos paramétricos: bloque idéntico en los cinco componentes (≈ 230 B; pendiente de pasar a
+     prose.css). La base viene de .mx-figura / .mx-figura-lienzo (prose.css). En pantallas angostas el
+     SVG conserva un ancho mínimo para que los textos de 12–13 unidades se vean a ≥ 11 px, y el lienzo
+     se desplaza en horizontal (región enfocable con teclado, como <Tabla>). */
+  @media (max-width: 479.98px) {
+    .grafico > .grafico-lienzo { overflow-x: auto; padding: 4px; scrollbar-width: thin; scrollbar-color: var(--line-3) transparent; }
+    .grafico > .grafico-lienzo > svg { min-width: 440px; }
+  }
+</style>

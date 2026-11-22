@@ -1,0 +1,43 @@
+# Términos que usa M2-L06 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: zona-de-influencia
+    termino: "zona de influencia"
+    ingles: "resistance area"
+    categoria: medicion
+    definicion: "Volumen de suelo alrededor de un electrodo donde está casi toda su resistencia de puesta a tierra; las sondas del telurómetro deben quedar fuera de la del electrodo y fuera entre sí."
+    sinonimos: ["zonas de influencia", "esfera de influencia", "área de resistencia"]
+    relacionados: [resistencia-de-puesta-a-tierra, metodo-de-caida-de-potencial, regla-del-62]
+    leccion: M2-L06
+  - slug: tierra-remota
+    termino: "tierra remota"
+    ingles: "remote earth"
+    categoria: medicion
+    definicion: "Zona del suelo tan alejada de un electrodo que su potencial ya no cambia al alejarse más; es la referencia contra la que se mide la resistencia de puesta a tierra."
+    sinonimos: ["tierra lejana", "tierra de referencia"]
+    relacionados: [resistencia-de-puesta-a-tierra, electrodo-de-puesta-a-tierra, zona-de-influencia]
+    leccion: M2-L06
+  - slug: meseta-de-la-curva-de-potencial
+    termino: "meseta de la curva de potencial"
+    ingles: "plateau (fall-of-potential curve)"
+    categoria: medicion
+    definicion: "Tramo casi plano de la curva de resistencia contra la posición de la sonda P en el método de caída de potencial; su valor es la resistencia real del electrodo."
+    sinonimos: ["meseta de potencial"]
+    relacionados: [metodo-de-caida-de-potencial, regla-del-62, zona-de-influencia]
+    leccion: M2-L06
+    nota: "No usar «meseta» sola como sinónimo: es una palabra común (y un relieve geográfico); enlazar con <Termino slug=…> cuando aparezca sola."
+  - slug: pica-de-prueba
+    termino: "pica de prueba"
+    ingles: "test stake; auxiliary electrode"
+    categoria: medicion
+    definicion: "Varilla corta que se clava en el suelo como sonda de corriente o de potencial del telurómetro; no forma parte del sistema de puesta a tierra."
+    sinonimos: ["picas de prueba", "electrodo auxiliar", "electrodos auxiliares", "estaca de prueba"]
+    relacionados: [telurometro, metodo-de-caida-de-potencial, metodo-de-wenner]
+    leccion: M2-L06
+  - slug: metodo-selectivo
+    termino: "método selectivo"
+    ingles: "selective measurement"
+    categoria: medicion
+    definicion: "Variante de la caída de potencial en la que el telurómetro mide con una pinza la corriente que entra solo en el electrodo bajo prueba, para medirlo sin soltarlo del sistema."
+    relacionados: [metodo-de-caida-de-potencial, telurometro, telurometro-de-pinza]
+    leccion: M2-L06

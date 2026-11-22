@@ -1,0 +1,223 @@
+---
+codigo: M1-L07
+titulo: "R, L y C en corriente alterna: reactancia e impedancia"
+descripcion: "Calcula la reactancia de bobinas y capacitores y la impedancia de una carga RL, y entiende por qué la corriente se atrasa o se adelanta respecto de la tensión."
+nivel: basico
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Calcular la reactancia inductiva de una bobina y la reactancia capacitiva de un capacitor a 60 Hz."
+  - "Explicar el desfase entre tensión y corriente en una resistencia, una bobina y un capacitor."
+  - "Calcular la impedancia, la corriente y el ángulo de desfase de un circuito RL serie."
+  - "Distinguir una carga inductiva de una capacitiva por el sentido del desfase."
+  - "Estimar la corriente de la bobina de un contactor a partir de su resistencia y su inductancia."
+terminosClave:
+  - { slug: inductancia, definicion: "Propiedad de una bobina de oponerse a los cambios de su corriente induciendo una tensión; se mide en henrios (H)." }
+  - { slug: capacitancia, definicion: "Carga que guarda un capacitor por cada voltio aplicado entre sus placas; se mide en faradios (F) y, en la práctica, en microfaradios (µF)." }
+  - { slug: reactancia-inductiva, definicion: "Oposición de una bobina a la corriente alterna: XL = 2π·f·L, en ohmios. Crece con la frecuencia y no produce calor." }
+  - { slug: reactancia-capacitiva, definicion: "Oposición de un capacitor a la corriente alterna: XC = 1/(2π·f·C), en ohmios. Baja cuando sube la frecuencia." }
+  - { slug: impedancia, definicion: "Oposición total de una carga a la corriente alterna, Z = V/I, en ohmios. Junta resistencia y reactancia: Z = √(R² + X²)." }
+  - { slug: triangulo-de-impedancias, definicion: "Triángulo rectángulo con R en el cateto horizontal, X en el vertical y Z en la hipotenusa; el ángulo entre R y Z es el desfase φ." }
+prerrequisitos: [M1-L02, M1-L05, M1-L06]
+repasoDe: [M1-L05, M1-L06]
+herramientas:
+  - { tipo: calculadora, id: ley-de-ohm-y-potencia }
+practicas: []
+fichas: [F01]
+normas: ["SI (BIPM, 9.ª edición)", "IEC 60050-131", "IEC 60617", "IEC 60947-4-1"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En la subestación de una planta de Puerto Ordaz, un técnico conectó un contactor con bobina de 120 V CA al banco de baterías de 125 V de corriente continua. «Es casi la misma tensión», pensó. A los pocos minutos olía a barniz quemado. El óhmetro marca unos 200 Ω en esa bobina, y en CA toma menos de una décima de amperio. Lo que la protegía en CA no existe en CC: la reactancia.
+
+## Antes de empezar
+
+<Comprueba pregunta="A 60 Hz, ¿cuánto dura un ciclo y cuánto tiempo es un cuarto de ciclo?">Un ciclo dura $T = 1/60\ \text{s} \approx 16{,}7\ \text{ms}$. Un ciclo completo son 360°, así que un cuarto de ciclo son 90°, unos 4,2 ms.</Comprueba>
+
+<Comprueba pregunta="Según la ley de Lenz, ¿qué hace la tensión inducida en una bobina cuando cambia la corriente que la recorre?">Se opone al cambio que la produce: si la corriente sube, la tensión inducida trata de frenarla; si baja, trata de sostenerla.</Comprueba>
+
+## La resistencia en CA: tensión y corriente en fase
+
+La ley de Ohm de M1-L02 sigue valiendo para una resistencia en CA si usas valores eficaces (M1-L06): con 120 V sobre 9,6 Ω pasan 12,5 A.
+
+En CA la tensión sube, baja y cambia de sentido 60 veces por segundo. En una resistencia, la corriente la sigue al instante: en cada momento vale $i = v / R$. Las dos pasan por cero juntas y llegan juntas a su máximo: están en fase, con un ángulo de desfase φ = 0°.
+
+Para comparar dos ondas se usan fasores: flechas cuyo largo es el valor eficaz y cuyo ángulo es la fase. El ángulo entre dos flechas es el desfase. En una resistencia, V e I apuntan hacia el mismo lado.
+
+<Fasores vectores={[{mod:120, ang:0, rot:'V = 120 V'}, {mod:75, ang:0, rot:'I = 12,5 A', color:'info'}]} titulo="Resistencia de 9,6 Ω a 120 V: tensión y corriente en fase" descripcion="Diagrama fasorial: el fasor de la tensión, 120 V, y el de la corriente, 12,5 A, apuntan los dos a 0°; el desfase es cero." pie="Resistencia en CA: la corriente está en fase con la tensión (φ = 0°). V e I se dibujan con escalas distintas." />
+
+Toda la energía que entra en una resistencia se convierte en calor (efecto Joule), y su valor casi no depende de la frecuencia.
+
+<Comprueba pregunta="Un horno resistivo de 16,5 Ω se conecta a 240 V, 60 Hz. ¿Qué corriente toma y qué desfase hay?">$I = 240 / 16{,}5 = 14{,}5\ \text{A}$, con desfase 0°.</Comprueba>
+
+## La bobina: reactancia inductiva y corriente atrasada
+
+Una bobina es un alambre enrollado, casi siempre sobre un núcleo de hierro: la de un contactor, los devanados de un transformador o de un motor. Su propiedad es la inductancia (L), en henrios (H): una bobina tiene 1 H cuando una corriente que cambia a razón de 1 A por segundo induce en ella 1 V.
+
+Por la ley de Lenz (M1-L05), una corriente que cambia induce una tensión que se opone al cambio. En CC, con la corriente estabilizada, nada cambia: la bobina es solo alambre y únicamente su resistencia limita la corriente.
+
+En CA la corriente cambia todo el tiempo y la bobina se opone todo el tiempo. Esa oposición es la reactancia inductiva ($X_L$): se mide en ohmios, como la resistencia, pero no convierte la energía en calor.
+
+<Formula nombre="Reactancia inductiva" variables={[{s:'X_L', d:'reactancia inductiva', u:'Ω'}, {s:'f', d:'frecuencia', u:'Hz'}, {s:'L', d:'inductancia', u:'H'}]}>
+
+$$
+X_L = 2\pi \cdot f \cdot L
+$$
+
+</Formula>
+
+$X_L$ crece con la frecuencia y con la inductancia. A 60 Hz, $2\pi \cdot f \approx 377$, así que una bobina de 1 H tiene 377 Ω. En CC, con f = 0, la reactancia es cero.
+
+Ahora el desfase. La tensión inducida es mayor cuanto más rápido cambia la corriente, y una senoide cambia más rápido al pasar por cero. Por eso, en una bobina ideal (sin resistencia), la tensión es máxima cuando la corriente vale cero, y la corriente llega a su máximo un cuarto de ciclo después: se atrasa 90° respecto de la tensión, unos 4,2 ms a 60 Hz.
+
+<Figura src="./img/m1-l07-f02.svg" alt="Ondas de tensión y corriente en una bobina ideal: la tensión llega a su máximo a 90°, cuando la corriente pasa por cero, y la corriente llega a su máximo a 180°, 90° (4,2 ms) después." pie="Bobina ideal a 60 Hz: la corriente se atrasa 90° respecto de la tensión. La tensión es máxima cuando la corriente pasa por cero, porque ahí cambia más rápido." />
+
+Una bobina ideal no consume energía: la guarda en su campo magnético durante un cuarto de ciclo y la devuelve en el siguiente. Ese ir y venir es la potencia reactiva (M1-L08). Una bobina real tiene además la resistencia de su alambre, y su desfase es algo menor de 90°.
+
+<Comprueba pregunta="Una bobina toma 0,5 A conectada a 120 V CA. Si la conectas a 120 V de corriente continua, ¿toma más o menos corriente? ¿Por qué?">Más, y puede ser mucho más. En CC la reactancia es cero y solo queda la resistencia del alambre, varias veces menor que la impedancia en CA. Así se queman las bobinas de CA conectadas a CC.</Comprueba>
+
+## El capacitor: reactancia capacitiva y corriente adelantada
+
+Un capacitor (condensador) son dos placas conductoras separadas por un aislante, el dieléctrico. Su propiedad es la capacitancia (C), en faradios (F); como el faradio es enorme, en la práctica se usa el microfaradio: $1\ \mu\text{F} = 10^{-6}\ \text{F}$. El capacitor guarda energía en el campo eléctrico entre sus placas.
+
+Conectado a CC, se carga hasta la tensión de la fuente y la corriente se detiene: bloquea la CC. En CA la polaridad se invierte 120 veces por segundo y el capacitor se carga y se descarga sin parar: circula corriente, aunque ninguna carga atraviesa el dieléctrico.
+
+Su oposición a la CA es la reactancia capacitiva ($X_C$), también en ohmios, y se comporta al revés que la de la bobina: baja cuando suben la frecuencia o la capacitancia.
+
+<Formula nombre="Reactancia capacitiva" variables={[{s:'X_C', d:'reactancia capacitiva', u:'Ω'}, {s:'f', d:'frecuencia', u:'Hz'}, {s:'C', d:'capacitancia', u:'F'}]}>
+
+$$
+X_C = \frac{1}{2\pi \cdot f \cdot C}
+$$
+
+</Formula>
+
+Un capacitor de 10 µF a 60 Hz tiene $X_C = 1 / (2\pi \cdot 60 \cdot 10 \cdot 10^{-6}) \approx 265\ \Omega$ y, a 120 V, deja pasar 0,45 A. En la fórmula, C va en faradios.
+
+El desfase también es el opuesto: la corriente del capacitor es mayor cuando la tensión cambia más rápido, al pasar por cero. En un capacitor ideal, la corriente llega a su máximo un cuarto de ciclo antes que la tensión: se adelanta 90°. Los fasores giran en sentido antihorario, así que un fasor por encima de la tensión va adelantado, y uno por debajo, atrasado.
+
+<Fasores vectores={[{mod:1, ang:0, rot:'V'}, {mod:0.55, ang:0, rot:'I en R: en fase', color:'ok'}, {mod:0.55, ang:-90, rot:'I en L: atrasada 90°', color:'info'}, {mod:0.55, ang:90, rot:'I en C: adelantada 90°', color:'fault'}]} mostrarAngulo={false} titulo="Corriente en una resistencia, una bobina y un capacitor con la misma tensión" descripcion="Diagrama fasorial con la tensión V a 0°. La corriente en la resistencia está a 0°, en fase; la de la bobina, a −90°, atrasada; la del capacitor, a +90°, adelantada." pie="Con la misma tensión de referencia: en la resistencia la corriente va en fase; en la bobina, 90° atrás; en el capacitor, 90° adelante." />
+
+Como la bobina, un capacitor ideal guarda y devuelve energía sin consumirla. Y como uno atrasa la corriente y el otro la adelanta, los capacitores compensan las cargas inductivas: es la corrección del factor de potencia (M1-L08).
+
+<Comprueba pregunta="Cambias un capacitor de 10 µF por uno de 20 µF a 120 V y 60 Hz. ¿Qué pasa con la corriente?">Se duplica, de 0,45 A a 0,90 A: más capacitancia, menos reactancia.</Comprueba>
+
+## Impedancia: resistencia y reactancia juntas
+
+Las cargas reales mezclan resistencia y reactancia. La bobina de un contactor tiene la resistencia de su cobre y la inductancia de su núcleo; un motor de inducción, visto desde la red, se parece a una R y una L en serie. La oposición total a la CA es la impedancia (Z), en ohmios, y la ley de Ohm en CA queda $V = I \cdot Z$.
+
+En un circuito RL serie pasa la misma corriente por R y por L. La tensión en la resistencia, $V_R = I \cdot R$, está en fase con la corriente; la de la bobina, $V_L = I \cdot X_L$, va 90° adelante. Por eso no se suman como números, sino como los catetos de un triángulo rectángulo: con R = 30 Ω, $X_L$ = 40 Ω y 2,4 A, los 72 V y los 96 V suman 120 V, no 168 V.
+
+<Fasores vectores={[{mod:72, ang:0, rot:'VR = 72 V'}, {mod:96, ang:90, rot:'VL = 96 V', color:'info'}, {mod:120, ang:53.13, rot:'V = 120 V', color:'fg'}]} mostrarAngulo={[[0, 2]]} simboloAngulo="φ" referencia="I = 2,4 A" titulo="Tensiones en un circuito RL serie con R = 30 Ω y XL = 40 Ω" descripcion="Diagrama fasorial con la corriente de 2,4 A como referencia. La tensión en la resistencia, 72 V, va en fase con la corriente; la de la bobina, 96 V, va 90° adelante; su suma es la tensión de la red, 120 V, adelantada 53,1° respecto de la corriente." pie="RL serie: VR va en fase con la corriente y VL, 90° adelante. Su suma fasorial es 120 V, no 168 V." />
+
+Si divides cada lado entre la corriente, el triángulo de tensiones se convierte en el triángulo de impedancias: R en el cateto horizontal, X en el vertical y Z en la hipotenusa. El ángulo entre R y Z es el desfase φ.
+
+<Formula nombre="Impedancia de un circuito serie" variables={[{s:'Z', d:'impedancia', u:'Ω'}, {s:'R', d:'resistencia', u:'Ω'}, {s:'X', d:'reactancia neta (XL − XC)', u:'Ω'}, {s:'\\varphi', d:'ángulo de desfase entre la tensión y la corriente', u:'°'}]}>
+
+$$
+Z = \sqrt{R^2 + X^2} \qquad \varphi = \arctan \frac{X}{R} \qquad X = X_L - X_C
+$$
+
+</Formula>
+
+<Figura src="./img/m1-l07-f05.svg" alt="Triángulo de impedancias: R de 30 Ω en el cateto horizontal, XL de 40 Ω en el vertical y Z de 50 Ω en la hipotenusa, con φ = 53,1°; a 120 V la corriente es 2,4 A." pie="Triángulo de impedancias de una carga inductiva: X hacia arriba. En una carga capacitiva, X se dibuja hacia abajo y φ queda negativo." />
+
+Con R = 30 Ω y $X_L$ = 40 Ω, la impedancia es 50 Ω, no 70 Ω, y a 120 V la carga toma 2,4 A. El desfase es 53,1°: la resistencia acerca la corriente a la tensión, y el atraso queda entre 0° y 90°. El cociente R/Z, cos φ = 0,6, será el factor de potencia en M1-L08.
+
+Si hay bobina y capacitor en serie, sus reactancias se restan. Si gana $X_L$, la carga es inductiva y la corriente se atrasa: motores, transformadores, bobinas y balastos magnéticos. Si gana $X_C$, la carga es capacitiva y la corriente se adelanta, como en un banco de capacitores.
+
+<Comprueba pregunta="A la carga de R = 30 Ω y XL = 40 Ω le agregas en serie un capacitor con XC = 10 Ω. ¿Cuánto valen la reactancia neta, la impedancia y la corriente a 120 V? ¿Sigue siendo inductiva?">$X = 40 - 10 = 30\ \Omega$; $Z = \sqrt{30^2 + 30^2} = 42{,}4\ \Omega$; $I = 120\ \text{V} / 42{,}4\ \Omega = 2{,}83\ \text{A}$. Sigue siendo inductiva, porque $X_L$ es mayor que $X_C$, pero el desfase bajó de 53,1° a 45°: el capacitor compensó parte de la bobina.</Comprueba>
+
+## Ejemplo resuelto
+
+La bobina de un contactor se modela como una resistencia en serie con una inductancia. La resistencia es la del cobre y la mide el óhmetro. La inductancia depende del circuito magnético: es grande con la armadura cerrada y mucho menor con la armadura abierta, porque el aire del entrehierro dificulta el paso del flujo (M1-L05).
+
+<Figura src="./img/m1-l07-f06.svg" alt="La bobina -K1 de 120 V CA equivale a una resistencia de 200 Ω, la del cobre, en serie con una inductancia, la del núcleo y la armadura: 3,5 H con la armadura cerrada y 0,5 H con la armadura abierta." pie="Modelo RL serie de la bobina de un contactor, con valores didácticos. VR y VL son las tensiones en cada parte del modelo." />
+
+<EjemploResuelto titulo="Corriente de la bobina de un contactor de 120 V" verificar={[{expr:'2*pi*60*3.5', esperado:1319.5}, {expr:'sqrt(200^2+1319.5^2)', esperado:1334.5}, {expr:'120/1334.5', esperado:0.0899}, {expr:'deg(atan(1319.5/200))', esperado:81.4}, {expr:'200/1334.5', esperado:0.15}, {expr:'0.0899*200', esperado:18.0}, {expr:'0.0899*1319.5', esperado:118.6}, {expr:'sqrt(18^2+118.6^2)', esperado:120}, {expr:'18+118.6', esperado:136.6}, {expr:'120/200', esperado:0.6}, {expr:'0.6/0.0899', esperado:6.7}]}>
+  <Datos>Bobina de -K1: 120 V CA, 60 Hz · R = 200 Ω, medida con el óhmetro con la bobina desconectada · L = 3,5 H con la armadura cerrada (valor didáctico).</Datos>
+  <Paso n="1" titulo="Reactancia inductiva">$X_L = 2\pi \cdot f \cdot L = 2\pi \cdot 60\ \text{Hz} \cdot 3{,}5\ \text{H} = 1319{,}5\ \Omega$ <Porque>En CA la bobina se opone a los cambios de corriente; a 60 Hz esa oposición es mucho mayor que la resistencia del cobre.</Porque></Paso>
+  <Paso n="2" titulo="Impedancia">$Z = \sqrt{R^2 + X_L^2} = \sqrt{(200\ \Omega)^2 + (1319{,}5\ \Omega)^2} = 1334{,}5\ \Omega$ <Porque>R y $X_L$ están en serie y a 90°: se suman como los catetos de un triángulo rectángulo.</Porque></Paso>
+  <Paso n="3" titulo="Corriente">$I = \dfrac{V}{Z} = \dfrac{120\ \text{V}}{1334{,}5\ \Omega} = 0{,}0899\ \text{A} \approx 90\ \text{mA}$ <Porque>Es la ley de Ohm en CA: la impedancia ocupa el lugar de la resistencia.</Porque></Paso>
+  <Paso n="4" titulo="Desfase">$\varphi = \arctan \dfrac{X_L}{R} = \arctan \dfrac{1319{,}5}{200} = 81{,}4^\circ$ y $\cos \varphi = \dfrac{R}{Z} = \dfrac{200}{1334{,}5} = 0{,}15$ <Porque>$X_L$ es más de seis veces R: la carga es casi una inductancia pura y la corriente se atrasa casi 90°.</Porque></Paso>
+  <Resultado>Z = 1334,5 Ω · I ≈ 90 mA (0,0899 A), atrasada 81,4° respecto de la tensión.</Resultado>
+  <Comprobacion>Tensiones en el modelo: $V_R = 0{,}0899\ \text{A} \cdot 200\ \Omega = 18{,}0\ \text{V}$ y $V_L = 0{,}0899\ \text{A} \cdot 1319{,}5\ \Omega = 118{,}6\ \text{V}$. Como fasores, $\sqrt{18{,}0^2 + 118{,}6^2} = 120\ \text{V}$ ✓, aunque 18,0 + 118,6 = 136,6 V. Con solo la R del óhmetro habrías calculado $120 / 200 = 0{,}6\ \text{A}$, unas 6,7 veces más: en CA manda la impedancia.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="La misma bobina en el instante de cerrar">
+  <Paso n="1" visible>Al energizar la bobina, la armadura todavía está abierta. El aire del entrehierro dificulta el paso del flujo y la inductancia baja a unos 0,5 H (valor didáctico). La resistencia del cobre no cambia: R = 200 Ω, a 120 V y 60 Hz.</Paso>
+  <Paso n="2" oculto respuesta="188.5" unidad="Ω" tolerancia="0.5">Calcula la reactancia con la armadura abierta: $X_L = 2\pi \cdot f \cdot L$.</Paso>
+  <Paso n="3" oculto respuesta="0.437" unidad="A" tolerancia="0.005">Calcula la impedancia, $Z = \sqrt{R^2 + X_L^2}$, y con ella la corriente, $I = V / Z$.</Paso>
+  <Paso n="4" oculto pregunta="Al cerrar, la bobina toma casi cinco veces la corriente que necesita para mantenerse cerrada. ¿Qué le pasa si la armadura se traba y no termina de cerrar?">Se queda tomando unos 0,44 A en lugar de 0,09 A. El calor en el cobre crece con el cuadrado de la corriente (M1-L02): $0{,}437^2 \cdot 200 \approx 38\ \text{W}$ contra unos 1,6 W con la armadura cerrada, unas 24 veces más. La bobina se recalienta y se quema. Por eso queman bobinas una armadura trabada por suciedad o una tensión de mando tan baja que no alcanza para cerrar.</Paso>
+</EjemploGuiado>
+
+<Nota tipo="en-campo">
+<Revision id="m1-l07-r03" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Forma habitual de dar el consumo de la bobina en los catálogos; la relación entre el consumo de llamada y el de mantenimiento depende del fabricante y del tamaño del contactor.">
+Los catálogos de contactores no suelen dar R ni L, sino el consumo de la bobina en VA: al cierre (llamada) y en mantenimiento, y el de llamada es varias veces mayor. Con ellos estimas la corriente, $I = S / V$. El transformador de mando se elige teniendo en cuenta la llamada de las bobinas que cierran a la vez (M4-L02).
+</Revision>
+</Nota>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m1-l07-r01" tipo="dato-local" severidad="baja" confianza="alta" estado="pendiente" motivo="Frecuencia de la red venezolana y procedencia habitual de equipos importados; confirmar la redacción con M1-L06 y M1-L09.">
+La red venezolana trabaja a 60 Hz, pero muchos equipos y repuestos importados están hechos para redes de 50 Hz, o para las dos frecuencias.
+</Revision>
+
+Como $X_L$ y $X_C$ dependen de la frecuencia, un mismo aparato no se comporta igual a 50 Hz que a 60 Hz. Un capacitor de corrección especificado para 50 Hz, conectado a 60 Hz con la misma tensión, ve bajar su reactancia a 50/60 = 0,83 de su valor: toma un 20 % más de corriente y entrega un 20 % más de potencia reactiva.
+
+Una bobina de 50 Hz conectada a 60 Hz tiene un 20 % más de reactancia y su electroimán atrae con menos fuerza.
+
+<Revision id="m1-l07-r02" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Marcado de bobinas para dos frecuencias (por ejemplo, 110 V 50 Hz / 120 V 60 Hz) y criterio para usarlas a otra frecuencia: dependen del fabricante.">
+Por eso muchas bobinas de contactor traen dos valores en la placa, por ejemplo «110 V 50 Hz / 120 V 60 Hz». Si la placa dice solo 50 Hz, consulta al fabricante antes de usarla en la red venezolana.
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Capacitores cargados y bobinas en la tensión equivocada">
+- <Revision id="m1-l07-r04" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de energía almacenada; el procedimiento de descarga y de verificación de ausencia de tensión se trata en M6-L03.">Un capacitor puede quedar cargado después de desconectar el equipo, y el de un motor o el de un banco de corrección puede dar un choque peligroso. No toques sus bornes hasta verificar la ausencia de tensión con el procedimiento de M6-L03: aunque traiga resistencia de descarga, puede estar dañada.</Revision>
+- Antes de energizar una bobina, compara su placa con la alimentación: tensión, CA o CC y frecuencia. Una bobina de 120 V CA conectada a 120 V CC toma la corriente que deja pasar solo su resistencia: con la del ejemplo, 0,6 A y 72 W en lugar de unos 1,6 W. Se quema.
+- <Revision id="m1-l07-r05" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de la medición de resistencia; la verificación de ausencia de tensión y el uso seguro del multímetro se tratan en M2-L01, M2-L02 y el módulo 6.">La resistencia de una bobina se mide con el óhmetro solo con la bobina desconectada y sin tensión. Las mediciones con tensión las hace solo personal calificado, con EPP y procedimiento.</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Sumar R y X como números (30 Ω + 40 Ω = 70 Ω)** → están a 90° y se suman como catetos: $Z = \sqrt{30^2 + 40^2} = 50\ \Omega$.
+- **Calcular la corriente de una bobina con la resistencia que mide el óhmetro** → el óhmetro mide en CC y solo ve R. En CA limita la impedancia, que en la bobina del ejemplo es casi siete veces mayor.
+- **Confundir atraso con adelanto** → la referencia es siempre la tensión. En la bobina (carga inductiva) la corriente se atrasa; en el capacitor (carga capacitiva) se adelanta.
+- **Meter los µF o los mH directo en la fórmula** → convierte primero: $10\ \mu\text{F} = 10 \cdot 10^{-6}\ \text{F}$ y $500\ \text{mH} = 0{,}5\ \text{H}$.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="ley-de-ohm-y-potencia">Elige «CA monofásica» y escribe 120 V, 2,4 A y un factor de potencia de 0,6: es la carga de R = 30 Ω y XL = 40 Ω del triángulo de impedancias. Resultado esperado: impedancia 50 Ω, resistencia 30 Ω, reactancia 40 Ω y ángulo de desfase 53,1°. Después cambia el factor de potencia a 1: la reactancia pasa a 0 y Z = R = 50 Ω, como en una carga resistiva pura.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- En una resistencia, la tensión y la corriente están en fase (φ = 0°) y toda la energía se convierte en calor.
+- En una bobina, $X_L = 2\pi \cdot f \cdot L$: crece con la frecuencia y vale cero en CC. La corriente se atrasa 90° respecto de la tensión.
+- En un capacitor, $X_C = 1 / (2\pi \cdot f \cdot C)$: baja al subir la frecuencia, y una vez cargado bloquea la CC. La corriente se adelanta 90°.
+- La impedancia junta R y X a 90°: $Z = \sqrt{R^2 + X^2}$, con $X = X_L - X_C$. En CA, $I = V / Z$ y $\varphi = \arctan (X / R)$.
+- Casi todas las cargas industriales son inductivas (corriente atrasada): motores, transformadores y bobinas. Los capacitores las compensan (M1-L08).
+</Resumen>
+
+<FichaDescarga id="f01-formulas-esenciales-de-electricidad" />
+
+## Normas y fuentes
+
+- Oficina Internacional de Pesas y Medidas (BIPM): *El Sistema Internacional de Unidades (SI)*, 9.ª edición (2019). Definiciones de henrio, faradio, ohmio y hercio.
+- IEC 60050-131:2002 y sus enmiendas: Vocabulario Electrotécnico Internacional, teoría de circuitos (reactancia, impedancia y desfase).
+- IEC 60617: símbolos gráficos de las figuras (equivalente a DIN EN 60617).
+- IEC 60947-4-1:2018: contactores y arrancadores de motor; el consumo de la bobina lo da cada fabricante.
+- Calculadora «Ley de Ohm y potencia» del sitio: herramienta educativa; no reemplaza el diseño profesional.

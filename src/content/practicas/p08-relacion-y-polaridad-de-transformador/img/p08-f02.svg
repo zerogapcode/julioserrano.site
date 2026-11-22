@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 380" role="img" font-family="JetBrains Mono, monospace">
+<title>Prueba de polaridad de un transformador de 120/24 V con puente H1-X1 y voltímetro H2-X2</title>
+<desc>Se aplican 24 V entre H1 y H2 con la fuente aislada, se une H1 con X1 mediante un puente y el voltímetro se conecta entre H2 y X2. En el secundario aparecen 4,8 V. Si el voltímetro marca 19,2 V, menos que lo aplicado, la polaridad es sustractiva y X1 está del lado de H1. Si marca 28,8 V, más que lo aplicado, es aditiva.</desc>
+<line x1="170" y1="66" x2="170" y2="48" stroke="var(--fg)" stroke-width="2"/>
+<line x1="290" y1="66" x2="290" y2="48" stroke="var(--fg)" stroke-width="2"/>
+<path d="M170 48 H215" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M290 48 H245" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="230" cy="48" r="15" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M221 48 q4.5 -8 9 0 t9 0" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="230" y="24" font-size="13" text-anchor="middle" fill="var(--accent)">24,0 V aplicados</text>
+<rect x="130" y="66" width="200" height="110" rx="8" fill="var(--fg-2)" fill-opacity="0.08" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="230" y="116" font-size="14" text-anchor="middle" fill="var(--fg)">-T1 120/24 V</text>
+<text x="230" y="136" font-size="12" text-anchor="middle" fill="var(--muted)">en el secundario: 4,8 V</text>
+<circle cx="170" cy="66" r="5" fill="var(--fg)"/>
+<circle cx="290" cy="66" r="5" fill="var(--fg)"/>
+<text x="170" y="92" font-size="13" text-anchor="middle" fill="var(--fg)">H1</text>
+<text x="290" y="92" font-size="13" text-anchor="middle" fill="var(--fg)">H2</text>
+<circle cx="170" cy="176" r="5" fill="var(--fg)"/>
+<circle cx="290" cy="176" r="5" fill="var(--fg)"/>
+<text x="170" y="164" font-size="13" text-anchor="middle" fill="var(--fg)">X1</text>
+<text x="290" y="164" font-size="13" text-anchor="middle" fill="var(--fg)">X2</text>
+<path d="M165 66 H110 V176 H165" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="102" y="126" font-size="12" text-anchor="end" fill="var(--accent)">puente</text>
+<path d="M295 66 H380 V108" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M295 176 H380 V148" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="380" cy="128" r="20" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="380" y="134" font-size="16" text-anchor="middle" fill="var(--fg)">V</text>
+<text x="408" y="133" font-size="12" text-anchor="start" fill="var(--fg)">¿?</text>
+<rect x="8" y="214" width="214" height="152" rx="6" fill="none" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="115" y="240" font-size="15" text-anchor="middle" fill="var(--fg)">lee 19,2 V</text>
+<text x="115" y="262" font-size="12" text-anchor="middle" fill="var(--muted)">24,0 − 4,8: menos</text>
+<text x="115" y="280" font-size="12" text-anchor="middle" fill="var(--muted)">que lo aplicado</text>
+<text x="115" y="310" font-size="14" text-anchor="middle" fill="var(--accent)">SUSTRACTIVA</text>
+<text x="115" y="336" font-size="12" text-anchor="middle" fill="var(--fg)">X1 del lado</text>
+<text x="115" y="354" font-size="12" text-anchor="middle" fill="var(--fg)">de H1</text>
+<rect x="238" y="214" width="214" height="152" rx="6" fill="none" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="345" y="240" font-size="15" text-anchor="middle" fill="var(--fg)">lee 28,8 V</text>
+<text x="345" y="262" font-size="12" text-anchor="middle" fill="var(--muted)">24,0 + 4,8: más</text>
+<text x="345" y="280" font-size="12" text-anchor="middle" fill="var(--muted)">que lo aplicado</text>
+<text x="345" y="310" font-size="14" text-anchor="middle" fill="var(--accent)">ADITIVA</text>
+<text x="345" y="336" font-size="12" text-anchor="middle" fill="var(--fg)">X1 en diagonal</text>
+<text x="345" y="354" font-size="12" text-anchor="middle" fill="var(--fg)">con H1</text>
+</svg>

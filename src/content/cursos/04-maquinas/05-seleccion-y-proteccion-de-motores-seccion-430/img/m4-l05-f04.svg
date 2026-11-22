@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 400" role="img" font-family="JetBrains Mono, monospace">
+<title>Orden del cálculo del circuito ramal de un motor en siete pasos</title>
+<desc>Diagrama de flujo de arriba abajo: 1 leer la placa; 2 buscar la corriente de tabla; 3 conductores con 1,25 por la corriente de tabla; 4 sobrecarga con 1,15 o 1,25 por la corriente de placa; 5 cortocircuito con el porcentaje de la Tabla 430.52 por la corriente de tabla y valor normalizado; 6 desconectador con 1,15 por la corriente de tabla; 7 puesta a tierra con la Tabla 250.122 sin pasar del calibre de las fases.</desc>
+<defs><marker id="m4l05f04a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--fg-2)"/></marker></defs>
+<g font-size="12" fill="var(--fg)">
+<rect x="20" y="10" width="420" height="40" rx="6" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="34" y="27">1 Lee la placa</text><text x="34" y="43" fill="var(--muted)">HP, tensión, I placa, FS, rpm</text>
+<rect x="20" y="66" width="420" height="40" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="34" y="83">2 Busca I tabla</text><text x="34" y="99" fill="var(--muted)">Tabla 430.248 o 430.250, columna del motor</text>
+<rect x="20" y="122" width="420" height="40" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="34" y="139">3 Conductores: A mín = 1,25 · I tabla</text><text x="34" y="155" fill="var(--muted)">Tabla 310.16, columna de los terminales</text>
+<rect x="20" y="178" width="420" height="40" rx="6" fill="none" stroke="var(--ok)" stroke-width="2"/>
+<text x="34" y="195">4 Sobrecarga: ≤ 1,15 o 1,25 · I placa</text><text x="34" y="211" fill="var(--muted)">dial en I placa, según el fabricante</text>
+<rect x="20" y="234" width="420" height="40" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="34" y="251">5 Cortocircuito: ≤ % 430.52 · I tabla</text><text x="34" y="267" fill="var(--muted)">si no es normalizado, el inmediato superior</text>
+<rect x="20" y="290" width="420" height="40" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="34" y="307">6 Desconectador: ≥ 1,15 · I tabla</text><text x="34" y="323" fill="var(--muted)">y capacidad en HP ≥ la del motor</text>
+<rect x="20" y="346" width="420" height="40" rx="6" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="34" y="363">7 Puesta a tierra: Tabla 250.122</text><text x="34" y="379" fill="var(--muted)">con el paso 5; no mayor que las fases</text>
+</g>
+<g stroke="var(--fg-2)" stroke-width="2" marker-end="url(#m4l05f04a)">
+<path d="M410 50 V64"/><path d="M410 106 V120"/><path d="M410 162 V176"/><path d="M410 218 V232"/><path d="M410 274 V288"/><path d="M410 330 V344"/>
+</g>
+</svg>

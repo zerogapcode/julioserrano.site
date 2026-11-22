@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/site/Breadcrumbs.astro';
+import TarjetaRecurso from '../../../components/curso/TarjetaRecurso.astro';
+import { cargarFichas, cargarModulos } from '../../../components/curso/datos.ts';
+import { t } from '../../../i18n/ui.ts';
+
+const [fichas, modulos] = await Promise.all([cargarFichas(), cargarModulos()]);
+const nombreModulo = new Map<string, string>(modulos.map((m) => [m.slug, m.tituloCorto]));
+nombreModulo.set('general', 'General');
+---
+<BaseLayout
+  titulo="Fichas imprimibles"
+  descripcion="Fichas de consulta rápida para imprimir en papel Carta: fórmulas, tensiones en Venezuela, simbología IEC, bornes, colores, conductores, motores, LOTO y EPP."
+>
+  <Breadcrumbs migas={[{ nombre: 'Inicio', url: '/' }, { nombre: 'Recursos', url: '/recursos/' }, { nombre: 'Fichas' }]} />
+  <header class="pagina-cab">
+    <p class="eyebrow">// Recursos · Fichas</p>
+    <h1>Fichas imprimibles</h1>
+    <p class="lead">
+      Una hoja por tema para pegar en el tablero o llevar en la carpeta. Se imprimen en papel Carta a tamaño real y
+      también caben en A4. Están pensadas para fotocopiarse en blanco y negro.
+    </p>
+  </header>
+  <section class="seccion" aria-label="Lista de fichas">
+    {fichas.length === 0 ? (
+      <p class="proximamente">{t('estado.proximamente')}</p>
+    ) : (
+      <div class="rejilla">
+        {fichas.map((f) => (
+          <TarjetaRecurso
+            titulo={f.entrada.data.titulo}
+            descripcion={f.entrada.data.descripcion}
+            url={f.publica ? f.url : undefined}
+            etiqueta={f.entrada.data.codigo}
+            icono="ficha"
+            meta={`${nombreModulo.get(f.entrada.data.modulo) ?? f.entrada.data.modulo}${f.entrada.data.paginas === 2 ? ' · 2 páginas' : ''}`}
+            enRevision={f.entrada.data.estado === 'generado'}
+            pdf={f.publica ? f.url.replace(/\/$/, '.pdf') : undefined}
+            nivel={2}
+          />
+        ))}
+      </div>
+    )}
+  </section>
+</BaseLayout>

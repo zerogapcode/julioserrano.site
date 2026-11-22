@@ -1,0 +1,32 @@
+---
+codigo: F10
+titulo: "Placa y conexiones de motores"
+descripcion: "Placa NEMA anotada con su equivalente IEC, caja de bornes de 6 puntas en estrella y triángulo, conexiones de 9 y 12 puntas y equivalencia U1…W2 con T1…T6."
+modulo: general
+lecciones: [M4-L04, M5-L06]
+paginas: 1
+orientacion: vertical
+estado: generado
+actualizado: 2026-11-21
+---
+
+<Figura src="./img/f10-f01.svg" alt="Placa NEMA de 15 HP, 230/460 V, 38/19 A, 1765 rpm, factor de servicio 1,15, letra de código G, diseño B, aislamiento F, 40 °C, servicio continuo, carcasa 254T, TEFC y 9 puntas, con el campo equivalente en IEC y qué comprobar en cada línea." />
+
+<Revision id="f10-r01" tipo="fabricante" severidad="media" ref="NEMA MG 1; IEC 60034-1" confianza="media" estado="pendiente" motivo="Campos de placa y equivalencias habituales; el contenido exacto depende del fabricante y de la norma de diseño.">La red no debe apartarse más de 10 % de la tensión de placa.</Revision> Letra G: hasta <ValorTabla tabla="cen-430-7-b" fila="G" columna="kva_hp_max" /> kVA/HP.
+
+<Figura src="./img/f10-f02.svg" alt="Caja de bornes de 6 puntas: en estrella un puente une W2/T6, U2/T4 y V2/T5; en triángulo tres puentes verticales unen U1/T1 con W2/T6, V1/T2 con U2/T4 y W1/T3 con V2/T5." />
+
+<Revision id="f10-r02" tipo="fabricante" severidad="alta" ref="NEMA MG 1, parte 2" confianza="media" estado="pendiente" motivo="Conexiones normalizadas de motores NEMA de 9 puntas (estrella) y de 12 puntas; una conexión equivocada quema el motor. Las de 12 puntas en triángulo se dedujeron de la topología de los devanados. Siempre manda el diagrama de la placa.">Manda siempre el diagrama de la placa. Conexiones NEMA normalizadas, con las puntas por número:</Revision>
+
+<table><tbody>
+<tr><th scope="col" align="left">Motor y tensión</th><th scope="col" align="left">L1</th><th scope="col" align="left">L2</th><th scope="col" align="left">L3</th><th scope="col" align="left">Unir entre sí</th></tr>
+<tr><th scope="row" align="left">9 puntas, Y, alta (serie)</th><td align="left">1</td><td align="left">2</td><td align="left">3</td><td align="left">4-7, 5-8, 6-9</td></tr>
+<tr><th scope="row" align="left">9 puntas, Y, baja (paralelo)</th><td align="left">1 y 7</td><td align="left">2 y 8</td><td align="left">3 y 9</td><td align="left">4-5-6</td></tr>
+<tr><th scope="row" align="left">12 puntas, Y, alta (serie)</th><td align="left">1</td><td align="left">2</td><td align="left">3</td><td align="left">4-7, 5-8, 6-9 y 10-11-12</td></tr>
+<tr><th scope="row" align="left">12 puntas, Y, baja (paralelo)</th><td align="left">1 y 7</td><td align="left">2 y 8</td><td align="left">3 y 9</td><td align="left">4-5-6-10-11-12</td></tr>
+<tr><th scope="row" align="left">12 puntas, Δ, alta (serie)</th><td align="left">1 y 12</td><td align="left">2 y 10</td><td align="left">3 y 11</td><td align="left">4-7, 5-8, 6-9</td></tr>
+<tr><th scope="row" align="left">12 puntas, Δ, baja (paralelo)</th><td align="left">1, 6, 7 y 12</td><td align="left">2, 4, 8 y 10</td><td align="left">3, 5, 9 y 11</td><td align="left">—</td></tr>
+</tbody></table>
+
+- <Revision id="f10-r03" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Unión interna del motor de 9 puntas; consecuencia para el arranque estrella-triángulo.">El de 9 puntas no sirve para arranque estrella-triángulo: pide uno de 6 o de 12.</Revision>
+- <Revision id="f10-r04" tipo="normativa" severidad="baja" ref="IEC 60034-8" confianza="media" estado="pendiente" motivo="Sentido de giro según IEC 60034-8; confirmar en la edición vigente.">L1, L2 y L3 en U1, V1 y W1: giro horario visto desde el lado del eje; cambia dos líneas para invertirlo.</Revision>

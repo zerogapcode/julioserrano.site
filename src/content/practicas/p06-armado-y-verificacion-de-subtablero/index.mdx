@@ -1,0 +1,254 @@
+---
+codigo: P06
+titulo: "Armado y verificación de un subtablero con GFCI y DPS"
+descripcion: "Arma un subtablero 120/240 V con principal, GFCI, alumbrado y DPS; verifícalo en frío con el multímetro y ponlo en servicio con el instructor."
+modulo: instalaciones
+nivel: intermedio
+duracionMin: 180
+estado: generado
+actualizado: 2026-11-21
+modo: taller-supervisado
+prerrequisitos: [M2-L01, M3-L03, M3-L07, M3-L08, M3-L09, M6-L03, M6-L04, M6-L05]
+lecciones: [M3-L03, M3-L07, M3-L08, M3-L09]
+simuladores: []
+fichas: [F07, F12, F13, F14, F18]
+seguridadCritica: true
+---
+
+## Datos de la práctica
+
+| Dato | Valor |
+|---|---|
+| Código y nivel | P06 · intermedio |
+| Duración | 180 min (armado 90, prueba en frío 40, puesta en servicio y registro 50) |
+| Modo | Taller supervisado; el instructor está presente siempre |
+
+<Seguridad nivel="advertencia" titulo="Tensión de red">
+Este subtablero se alimenta a 120/240 V: no existe variante a 24 V. Armado y prueba en frío se hacen sin tensión; **la puesta en servicio solo se hace con el instructor**. Sin instructor, la práctica termina en la prueba en frío.
+</Seguridad>
+
+## Objetivo y competencias
+
+Al terminar, sabrás armar un subtablero con principal, interruptor automático con GFCI, circuito de alumbrado y DPS, y comprobarlo con un procedimiento escrito.
+
+- Cablear con el calibre, el color y la terminal correctos.
+- Mantener separados el neutro y la puesta a tierra aguas abajo de la acometida.
+- Hacer una prueba en frío y registrar los resultados.
+- Probar el GFCI y detectar una falla de cableado.
+
+## Requisitos previos
+
+Haber cursado M2-L01, M3-L03, M3-L07, M3-L08, M3-L09 y, de seguridad, M6-L03, M6-L04 y M6-L05.
+
+## Simúlalo primero
+
+<Herramienta tipo="calculadora" id="caida-de-tension-y-calibre">Calcula 30 A en 3 m de 10 AWG de cobre; resultado esperado: una caída de unos 0,7 V (0,6 % de 120 V), muy por debajo del 3 % recomendado.</Herramienta>
+
+<Herramienta tipo="calculadora" id="ley-de-ohm-y-potencia">Calcula la corriente de una lámpara de 100 W a 120 V; resultado esperado: 0,83 A, mucho menos que el límite de -Q2.</Herramienta>
+
+## Materiales, equipos y herramientas
+
+<Tabla titulo="Materiales con valores nominales">
+
+| Ítem | Designación | Valor nominal |
+|---|---|---|
+| Gabinete con barras de fase, neutro y tierra | -X4, -X5, -X2, -X3 | 120/240 V, 6 espacios |
+| Interruptor principal | -Q1 | 2 polos, 30 A |
+| Interruptor automático con GFCI | -Q2 | 1 polo, 20 A, clase A |
+| Interruptor automático | -Q3 | 1 polo, 15 A |
+| Interruptor de respaldo del DPS | -Q4 | 2 polos, 20 A |
+| DPS Tipo 2 | -F1 | 120/240 V monofásico |
+| Tomacorriente, interruptor sencillo, lámpara | -XS1, -S1, -E2 | 15 A, 120 V; 60 W |
+| Cable THHN | — | 10, 12 y 14 AWG |
+
+</Tabla>
+
+Equipos: multímetro CAT III, probador de tomacorrientes con prueba de GFCI, probador de tensión de dos polos, candado y etiqueta, destornilladores aislados y llave de torque. Neutro blanco o gris; tierra verde.
+
+## EPP requerido
+
+<Revision id="p06-r01" tipo="seguridad" severidad="alta" ref="M6-L05; COVENIN 2237-89" confianza="media" estado="pendiente" motivo="EPP básico de taller con tensión baja; la clase del guante y el tipo de calzado los fija el instructor según la evaluación de riesgos.">
+Lentes de seguridad, calzado dieléctrico, ropa de algodón de manga larga sin joyas, y guantes aislantes según indique el instructor en la puesta en servicio. Herramientas con aislamiento para 1000 V.
+</Revision>
+
+## Análisis de riesgo (ART)
+
+<Tabla titulo="ART de la práctica">
+
+| Peligro | Consecuencia | Control |
+|---|---|---|
+| Tablero con tensión mientras cableas | Choque, quemadura | Alimentador desconectado, bloqueo y etiquetado, y vivo–muerto–vivo |
+| Borne flojo | Calentamiento, arco | Torque del fabricante, revisión con tirón |
+| Neutro unido a tierra | Corriente de retorno en el chasis | Barra de neutro aislada del gabinete |
+| Cable de DPS largo | Tensión extra en el impulso | Conductores cortos y rectos |
+| Megóhmetro con DPS conectado | Daño del varistor | No usar megóhmetro con DPS ni GFCI |
+
+</Tabla>
+
+## Esquemas y lista de cables
+
+<Figura src="./img/p06-f01.svg" alt="Unifilar: el alimentador entra por -Q1 de 30 A a las barras de fase L1 y L2. De L1 salen -Q2 con GFCI de 20 A hacia el tomacorriente -XS1 y -Q3 de 15 A hacia el interruptor -S1 y la lámpara -E2. -Q4 de 20 A en dos polos respalda al DPS -F1. Neutro y tierra van a sus barras separadas." pie="Unifilar del subtablero de la práctica. Neutro y tierra no se unen en este tablero." />
+
+```esquema titulo="Circuitos ramales: GFCI y alumbrado" id="p06-f02"
+titulo: Circuitos ramales del subtablero
+Q2 = interruptor "GFCI 20 A"
+Q3 = interruptor "15 A"
+S1 = selector "Interruptor sencillo"
+E1 = lampara blanco "Prueba en tomacorriente"
+E2 = lampara blanco "Alumbrado"
+via: Q2 {5} E1
+via: Q3 {6} S1[13-14] {7} E2
+```
+
+<Tabla titulo="Lista de cables, borne a borne">
+
+| N.º | Desde | Hasta | Calibre |
+|---|---|---|---|
+| 1, 2 | -X1:L1, -X1:L2 | -Q1:1, -Q1:3 | 10 |
+| 3, 4 | -X1:N, -X1:PE | -X2, -X3 | 10 |
+| 5 | -Q2:2 | -XS1 (borne dorado) | 12 |
+| 6, 7 | -Q3:2; -S1 | -S1; -E2 | 14 |
+| 8, 9 | -Q1:2, -Q1:4 | -X4, -X5 | 10 |
+| 10, 11, 12 | -X4 | -Q2:1, -Q3:1, -Q4:1 | 12, 14, 12 |
+| 13 | -X5 | -Q4:3 | 12 |
+| 14, 15 | -Q4:2, -Q4:4 | -F1:L1, -F1:L2 | 12 |
+| 16, 17 | -X2, -X3 | -F1:N, -F1:PE | 12 |
+| 18 | -Q2:N (neutro de carga) | -XS1 (borne plateado) | 12 |
+| 19, 20 | -X2, -X3 | -E2:N, -XS1:PE | 14, 12 |
+| 21 | -X3 | -E2:PE | 14 |
+| 22 | -Q2:N (cable flexible) | -X2 | 12 |
+
+</Tabla>
+
+<Revision id="p06-r02" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.16; Tabla 250.122; Sección 240.4(D)" confianza="media" estado="pendiente" motivo="Valores de las tablas transcritas del NEC 2008 y del CEN 2004, aún sin cotejar con el CEN 2009 impreso; las protecciones de 15, 20 y 30 A salen de la limitación de 240.4(D).">
+El 10 AWG de cobre admite <ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu60" /> A a 60 °C, justo lo de -Q1; con 20 A de -Q2 y -Q4 sirve el 12 AWG, y con 15 A de -Q3 el 14 AWG. El conductor de tierra de un circuito de 20 A es de <ValorTabla tabla="cen-250-122" fila="20" columna="cobre" /> AWG y, con 30 A, de <ValorTabla tabla="cen-250-122" fila="30" columna="cobre" /> AWG.
+</Revision>
+
+<Revision id="p06-r03" tipo="normativa" severidad="alta" ref="CEN, Secciones 250.24(A)(5) y 250.142(B)" confianza="media" estado="pendiente" motivo="Prohibición tomada del NEC 2005/2008; confirmar redacción y excepciones en el CEN 2009.">
+Aguas abajo de la acometida, el neutro no se une a la tierra: la barra de neutro va aislada del gabinete y no lleva el tornillo de unión <Norma ref="CEN, Sección 250.142(B)" />.
+</Revision>
+
+## Montaje paso a paso
+
+<Revision id="p06-r04" tipo="seguridad" severidad="alta" ref="M6-L03; M6-L04; NFPA 70E (2024), Art. 120" confianza="media" estado="pendiente" motivo="Procedimiento de trabajo sin tensión y bloqueo resumido de M6-L03 y M6-L04; NFPA 70E es referencia internacional, no ley venezolana.">
+Antes de tocar el alimentador, el instructor aplica las cinco reglas de oro: 1) desconectar (seccionar); 2) impedir la reconexión (bloqueo y etiquetado); 3) verificar la ausencia de tensión (vivo–muerto–vivo: probador en una fuente conocida, medición entre todos los pares de conductores y tierra, y de nuevo la fuente conocida); 4) poner a tierra y en cortocircuito, solo si el instructor lo exige; 5) proteger frente a elementos próximos en tensión y delimitar la zona. Quien arma pone su candado y no empieza hasta que el instructor confirme.
+</Revision>
+
+<Pasos>
+
+1. **Espacio.** Coloca el gabinete con la profundidad libre de <ValorTabla tabla="cen-110-26-a-1" fila="0–150" columna="condicion1_m" /> m delante. Verifica: nada estorba y el espacio se mide con cinta.
+2. **Barras.** Instala las barras y comprueba que la de neutro está aislada del gabinete. Verifica: no suena continuidad entre -X2 y el cuerpo metálico.
+3. **Principal.** Monta -Q1 y los conductores 8 y 9 a las barras con el par de apriete del fabricante. Verifica: tirón suave a cada borne.
+4. **Ramales.** Monta -Q2, -Q3 y los cables 5 a 7, 10 a 13, 18 a 21. Verifica: calibre y color iguales a la lista.
+5. **GFCI.** Conecta el neutro de carga del GFCI al conductor 18 y su cable flexible a -X2 (conductor 22). Verifica: ningún neutro compartido con otro circuito.
+6. **DPS.** Monta -Q4 y -F1 con los cables 14 a 17, cortos y rectos. Verifica: sin bucles; el DPS cerca de las barras.
+7. **Cargas.** Conecta -XS1, -S1 y -E2. Verifica: tierra verde a cada caja y a cada tomacorriente.
+8. **Directorio.** Rotula cada interruptor en la puerta. Verifica: todo circuito nombrado y legible.
+
+</Pasos>
+
+## Prueba en frío
+
+Con el alimentador desconectado y los interruptores cerrados, mide en continuidad o resistencia. Antes, pon a cero la lectura con las puntas juntas.
+
+<Tabla titulo="Valores esperados en la prueba en frío">
+
+| Medición | Esperado |
+|---|---|
+| Cada conductor 1 a 22, de punta a punta | Menor que 0,5 Ω |
+| -X3 a gabinete metálico | Menor que 0,5 Ω |
+| -X2 a gabinete o a -X3 | Abierto (OL) |
+| -X4 a -X5 y -X4 a -X3 | Abierto (OL) |
+| -X4 a -X2, con -Q2 abierto | Abierto (OL) |
+| -Q1:1 a -Q1:2, abierto y cerrado | OL y menor que 0,5 Ω |
+| -S1 abierto y cerrado en -E2 | OL y menor que 0,5 Ω |
+
+</Tabla>
+
+No uses megóhmetro con el DPS ni el GFCI conectados: los dañarías.
+
+<EjemploResuelto titulo="Corriente de prueba del GFCI con una resistencia" verificar={[{expr:'120/15000*1000', esperado:8}, {expr:'120^2/15000', esperado:0.96}]}>
+  <Datos>Resistencia de 15 kΩ entre fase y tierra a 120 V; umbral de GFCI clase A: 4 a 6 mA.</Datos>
+  <Paso n="1" titulo="Calcula la fuga">$I = 120\ \text{V} / 15\,000\ \Omega = 8\ \text{mA}$.</Paso>
+  <Paso n="2" titulo="Calcula la potencia">$P = 120^2 / 15\,000 = 0{,}96\ \text{W}$.</Paso>
+  <Resultado>8 mA, por encima del umbral: el GFCI debe disparar. La resistencia disipa 0,96 W.</Resultado>
+  <Comprobacion>Un probador comercial hace algo parecido.</Comprobacion>
+</EjemploResuelto>
+
+## Puesta en servicio
+
+<Revision id="p06-r05" tipo="seguridad" severidad="alta" ref="M6-L03; CEN, Sección 110.26" confianza="media" estado="pendiente" motivo="Secuencia de energización supervisada; el orden y los criterios los confirma el instructor en el taller.">
+Solo con el instructor: despeja el área, abre todos los interruptores, coloca la tapa frontal y retira el bloqueo cuando él lo indique. Cierra -Q1 de pie a un lado del gabinete, con el rostro apartado. Las mediciones en las barras las hace el instructor, o tú bajo su vigilancia, con EPP y puntas CAT III. Luego cierra los demás interruptores uno por uno.
+</Revision>
+
+1. **Barras primero.** Con -Q1 cerrado, mide tensiones en las barras: -X4 a -X2, -X5 a -X2 y -X4 a -X5. Esperado: 120, 120 y 240 V, con holgura de unos ±5 % (114 a 126 V y 228 a 252 V).
+2. **Circuitos después.** Cierra -Q3 y comprueba que -E2 enciende con -S1; cierra -Q2 y enchufa la lámpara de prueba; cierra -Q4 y revisa el indicador del DPS.
+3. **Prueba del GFCI.** Pulsa el botón de prueba (TEST): debe disparar. Rearma, usa el probador de tomacorriente y verifica la polaridad. Esperado: «cableado correcto» y disparo con el botón del probador.
+
+<Revision id="p06-r06" tipo="normativa" severidad="alta" ref="CEN, Sección 210.8; UL 943" confianza="media" estado="pendiente" motivo="Lugares y umbral tomados del NEC 2005/2008 y de UL 943; confirmar contra el CEN 2009.">
+El CEN pide GFCI en ciertos tomacorrientes de 125 V y 15 o 20 A <Norma ref="CEN, Sección 210.8" />; la clase A dispara entre 4 y 6 mA. El botón TEST prueba el mecanismo, no la puesta a tierra.
+</Revision>
+
+<Revision id="p06-r07" tipo="fabricante" severidad="media" ref="Instrucciones del fabricante del DPS y de los interruptores" confianza="media" estado="pendiente" motivo="El respaldo del DPS, la longitud máxima de sus cables y el par de apriete varían por fabricante; 20 A es un valor didáctico.">
+El interruptor de respaldo del DPS, la longitud máxima de sus conductores, el par de apriete y la lectura de la electrónica interna del GFCI los fija el fabricante. Sigue su hoja de instalación.
+</Revision>
+
+## Hoja de registro
+
+<Tabla titulo="Hoja de registro (imprimir)">
+
+| Dato | Anotación |
+|---|---|
+| Fecha, equipo, nombres | |
+| Prueba en frío: lecturas fuera de lo esperado | |
+| Tensiones L1-N, L2-N y L1-L2 (V) | |
+| Resultado del botón TEST y del probador | |
+| Estado del indicador del DPS | |
+| Observaciones y firma del instructor | |
+
+</Tabla>
+
+## Fallas comunes y cómo encontrarlas
+
+<ErroresComunes>
+
+- **-Q2 dispara al cerrar y no tiene carga** → neutro de carga compartido con otro circuito o puente entre -X2 y -X3. Ábrelo todo y busca continuidad entre N y PE.
+- **El GFCI no se deja rearmar** → LÍNEA y CARGA invertidos, o neutro de carga mal puesto. Revisa los conductores 5 y 18.
+- **-E2 no enciende con -S1 cerrado** → conductor 6 o 7 flojo o cruzado. Mide continuidad por tramos sin tensión.
+- **El probador indica «sin tierra»** → conductor 20 sin conectar. Mide -X3 contra el borne de tierra del tomacorriente.
+- **Lecturas inestables entre fase y neutro, y 240 V entre fases** → neutro del alimentador (conductor 3) abierto o flojo. Revisa -X1 y -X2.
+
+</ErroresComunes>
+
+## Preguntas de cierre
+
+<Comprueba pregunta="¿Por qué el neutro no se une a la tierra en este tablero?">Porque solo se une en la acometida; si lo unes aquí, la corriente de retorno se reparte entre el neutro y la tierra y circula por el gabinete.</Comprueba>
+
+<Comprueba pregunta="Mides 120 V entre -X4 y -X2 y 0 V entre -X5 y -X2. ¿Qué sospechas?">Que -Q1 solo cierra un polo o el conductor 9 está flojo: falta la fase L2.</Comprueba>
+
+<Comprueba pregunta="¿Por qué cables cortos y rectos al DPS? Con 0,5 µH y una subida de 10 kA en 8 µs, ¿qué tensión suman?">Porque la inductancia del cable suma tensión durante el impulso: 0,5 µH · 10 kA / 8 µs = 625 V extra, aparte del nivel de protección del DPS.</Comprueba>
+
+<Comprueba pregunta="¿El botón TEST del GFCI prueba la tierra?">No: prueba el toroide y el mecanismo. La tierra se verifica con continuidad y con el probador.</Comprueba>
+
+## Rúbrica
+
+<Tabla titulo="Rúbrica de evaluación">
+
+| Criterio | Cumple |
+|---|---|
+| Bloqueo y vivo-muerto-vivo bien hechos | Sí / No |
+| EPP completo | Sí / No |
+| Calibres y colores según la lista | Sí / No |
+| Neutro y tierra separados | Sí / No |
+| Apriete y tirón de bornes | Sí / No |
+| DPS con cables cortos | Sí / No |
+| Prueba en frío con registro | Sí / No |
+| GFCI dispara con TEST y probador | Sí / No |
+| Directorio legible | Sí / No |
+| Orden y limpieza del puesto | Sí / No |
+
+</Tabla>
+
+## Variante sin taller
+
+Sin taller, haz el armado en papel: dibuja el unifilar y la lista de cables, elige cada calibre con <Norma ref="CEN, Tabla 310.16" /> y <Norma ref="CEN, Tabla 250.122" />, y predice las lecturas de la prueba en frío.

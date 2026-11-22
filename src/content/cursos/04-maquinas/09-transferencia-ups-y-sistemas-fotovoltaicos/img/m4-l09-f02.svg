@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 440" role="img" font-family="JetBrains Mono, monospace">
+<title>Unifilar de una planta con interruptor de transferencia</title>
+<desc>La red llega por el medidor y el interruptor principal a la posición Red del interruptor de transferencia; la planta llega con su interruptor a la posición Planta. La cuchilla común conecta el tablero de cargas a una sola fuente. Con 3 polos el neutro es sólido y se une a tierra solo en la acometida; con 4 polos el neutro se conmuta y la planta lleva su propio puente.</desc>
+<text x="110" y="24" font-size="12" text-anchor="middle" fill="var(--fg)">Red de la distribuidora</text>
+<text x="350" y="24" font-size="12" text-anchor="middle" fill="var(--fg)">Planta</text>
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<path d="M110 32 V72"/>
+<circle cx="110" cy="88" r="16"/>
+<path d="M110 104 V130"/>
+<rect x="100" y="130" width="20" height="20"/>
+<path d="M110 150 V170 H190 V200"/>
+<circle cx="350" cy="58" r="22"/>
+<path d="M350 80 V130"/>
+<rect x="340" y="130" width="20" height="20"/>
+<path d="M350 150 V170 H270 V200"/>
+<rect x="140" y="185" width="180" height="80" rx="4" stroke-dasharray="6 4" stroke="var(--fg-2)"/>
+<circle cx="190" cy="204" r="4"/>
+<circle cx="270" cy="204" r="4"/>
+<circle cx="230" cy="250" r="4"/>
+<path d="M230 246 L193 208" stroke="var(--accent)"/>
+<path d="M230 254 V300"/>
+<rect x="155" y="300" width="150" height="36" rx="3"/>
+</g>
+<path d="M230 246 L267 208" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="110" y="92" font-size="12" text-anchor="middle" fill="var(--fg)">kWh</text>
+<text x="132" y="92" font-size="12" fill="var(--fg-2)">Medidor</text>
+<text x="128" y="145" font-size="12" fill="var(--fg-2)">Principal</text>
+<text x="350" y="55" font-size="14" text-anchor="middle" fill="var(--fg)">G</text>
+<text x="350" y="70" font-size="13" text-anchor="middle" fill="var(--fg)">~</text>
+<text x="368" y="145" font-size="12" fill="var(--fg-2)">Interruptor</text>
+<text x="176" y="236" font-size="12" text-anchor="middle" fill="var(--accent)">Red</text>
+<text x="290" y="236" font-size="12" text-anchor="middle" fill="var(--muted)">Planta</text>
+<text x="240" y="290" font-size="12" fill="var(--fg-2)">Transferencia</text>
+<text x="230" y="323" font-size="12" text-anchor="middle" fill="var(--fg)">Tablero de cargas</text>
+<text x="20" y="368" font-size="12" fill="var(--fg)">3 polos: neutro sólido; puente neutro-tierra</text>
+<text x="20" y="384" font-size="12" fill="var(--fg)">solo en la acometida.</text>
+<text x="20" y="408" font-size="12" fill="var(--fg)">4 polos: neutro conmutado; la planta es un</text>
+<text x="20" y="424" font-size="12" fill="var(--fg)">sistema derivado separadamente, con su puente.</text>
+</svg>

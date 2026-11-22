@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 290" role="img" font-family="JetBrains Mono, monospace">
+<title>Trayectos de la corriente por el cuerpo</title>
+<g stroke="var(--fg)" stroke-width="2" fill="none">
+<circle cx="76" cy="36" r="10"/><line x1="76" y1="46" x2="76" y2="108"/><line x1="76" y1="58" x2="40" y2="94"/><line x1="76" y1="58" x2="112" y2="94"/><line x1="76" y1="108" x2="58" y2="156"/><line x1="76" y1="108" x2="94" y2="156"/>
+<circle cx="230" cy="36" r="10"/><line x1="230" y1="46" x2="230" y2="108"/><line x1="230" y1="58" x2="194" y2="94"/><line x1="230" y1="58" x2="266" y2="94"/><line x1="230" y1="108" x2="212" y2="156"/><line x1="230" y1="108" x2="248" y2="156"/>
+<circle cx="384" cy="36" r="10"/><line x1="384" y1="46" x2="384" y2="108"/><line x1="384" y1="58" x2="348" y2="94"/><line x1="384" y1="58" x2="420" y2="94"/><line x1="384" y1="108" x2="366" y2="156"/><line x1="384" y1="108" x2="402" y2="156"/>
+</g>
+<g fill="var(--fault)">
+<circle cx="82" cy="70" r="6"/><circle cx="236" cy="70" r="6"/><circle cx="390" cy="70" r="6"/>
+</g>
+<g fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="40,94 76,62 112,94"/>
+<polyline points="194,94 230,62 230,108 212,156"/>
+<polyline points="230,108 248,156"/>
+<polyline points="366,156 384,122 402,156"/>
+</g>
+<g font-size="13" fill="var(--fg)" font-weight="bold" text-anchor="middle">
+<text x="76" y="188">Mano–mano</text><text x="230" y="188">Mano–pies</text><text x="384" y="188">Pie–pie</text>
+</g>
+<g font-size="12" fill="var(--fg-2)" text-anchor="middle">
+<text x="76" y="208">Cruza el tórax</text><text x="76" y="224">y el corazón.</text>
+<text x="230" y="208">Trayecto de</text><text x="230" y="224">referencia de</text><text x="230" y="240">la IEC 60479-1.</text>
+<text x="384" y="208">Casi no pasa por</text><text x="384" y="224">el corazón: puede</text><text x="384" y="240">hacerte caer.</text>
+</g>
+<circle cx="14" cy="272" r="6" fill="var(--fault)"/>
+<text x="26" y="276" font-size="12" fill="var(--fg-2)">Corazón</text>
+<line x1="110" y1="272" x2="146" y2="272" stroke="var(--accent)" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="156" y="276" font-size="12" fill="var(--fg-2)">Camino de la corriente</text>
+</svg>

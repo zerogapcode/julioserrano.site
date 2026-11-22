@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 276" role="img" font-family="JetBrains Mono, monospace">
+<title>Transformador reductor-elevador conectado como autotransformador para subir de 208 V a 230 V</title>
+<desc>Entre L1 y L2 entran 208 V. El devanado H está conectado entre las dos líneas; el devanado X, del mismo núcleo, está en serie con L1 y suma 22 V en fase, marcados con los puntos de polaridad. A la salida hay 230 V y circulan 40 A. El transformador solo maneja 22 V por 40 A, 880 VA, aunque la carga recibe 9,2 kVA. Entrada y salida quedan unidas por L2 y por el devanado: no hay aislamiento.</desc>
+<circle cx="30" cy="60" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="30" cy="200" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="30" y="46" font-size="13" text-anchor="middle" fill="var(--fg)">L1</text>
+<text x="30" y="224" font-size="13" text-anchor="middle" fill="var(--fg)">L2</text>
+<line x1="35" y1="60" x2="150" y2="60" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="150" cy="60" r="3.5" fill="var(--fg)"/>
+<line x1="35" y1="200" x2="425" y2="200" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="150" cy="200" r="3.5" fill="var(--fg)"/>
+<line x1="150" y1="60" x2="150" y2="106" stroke="var(--fg)" stroke-width="2"/>
+<path d="M-24 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0" transform="translate(150 130) rotate(90)" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="150" y1="154" x2="150" y2="200" stroke="var(--fg)" stroke-width="2"/>
+<text x="138" y="128" font-size="14" text-anchor="end" fill="var(--fg)">H</text>
+<line x1="150" y1="60" x2="226" y2="60" stroke="var(--fg)" stroke-width="2"/>
+<path d="M-24 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0" transform="translate(250 60) rotate(0)" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="274" y1="60" x2="425" y2="60" stroke="var(--fg)" stroke-width="2"/>
+<text x="250" y="38" font-size="13" text-anchor="middle" fill="var(--fg)">X: +22 V</text>
+<circle cx="160" cy="98" r="3" fill="var(--fg)"/>
+<circle cx="226" cy="74" r="3" fill="var(--fg)"/>
+<rect x="110" y="24" width="190" height="150" fill="none" stroke="var(--line-2)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="228" y="166" font-size="12" text-anchor="middle" fill="var(--muted)">un solo núcleo</text>
+<circle cx="430" cy="60" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="430" cy="200" r="5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M0 0 l-11 -5 v10 z" transform="translate(372 60) rotate(0)" fill="var(--fg)"/>
+<text x="362" y="48" font-size="13" text-anchor="middle" fill="var(--fg)">40 A</text>
+<line x1="60" y1="74" x2="60" y2="186" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M0 0 l-11 -5 v10 z" transform="translate(60 72) rotate(-90)" fill="var(--muted)"/><path d="M0 0 l-11 -5 v10 z" transform="translate(60 188) rotate(90)" fill="var(--muted)"/>
+<text x="70" y="134" font-size="12" text-anchor="start" fill="var(--fg-2)">entra</text>
+<text x="70" y="150" font-size="13" text-anchor="start" fill="var(--fg)">208 V</text>
+<line x1="400" y1="74" x2="400" y2="186" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M0 0 l-11 -5 v10 z" transform="translate(400 72) rotate(-90)" fill="var(--accent)"/><path d="M0 0 l-11 -5 v10 z" transform="translate(400 188) rotate(90)" fill="var(--accent)"/>
+<text x="390" y="134" font-size="12" text-anchor="end" fill="var(--fg-2)">sale</text>
+<text x="390" y="150" font-size="13" text-anchor="end" fill="var(--accent)">230 V</text>
+<text x="230" y="246" font-size="12" text-anchor="middle" fill="var(--fg)">El transformador solo maneja 22 V × 40 A = 880 VA;</text>
+<text x="230" y="264" font-size="12" text-anchor="middle" fill="var(--fg)">la carga recibe 230 V × 40 A = 9,2 kVA</text>
+</svg>

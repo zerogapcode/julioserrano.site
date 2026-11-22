@@ -1,0 +1,110 @@
+---
+/**
+ * Armazón de todas las páginas (agente G): lang="es", «Saltar al contenido», franja de peligro,
+ * cabecera con navegación y búsqueda, menú móvil (<dialog>), pie, SEO (canonical, OG, Twitter)
+ * y JSON-LD. Con MOSTRAR_RETENIDO=1 muestra la banda «MODO REVISIÓN».
+ */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../components/site/sitio.css';
+import '../styles/print.css';
+import fuenteCuerpo from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
+import fuenteTitulos from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url';
+import Header from '../components/site/Header.astro';
+import Footer from '../components/site/Footer.astro';
+import Seo from '../components/site/Seo.astro';
+import JsonLd from '../components/site/JsonLd.astro';
+import BandaRevision from '../components/site/BandaRevision.astro';
+import { SITIO, urlAbsoluta } from '../data/site.ts';
+import { t } from '../i18n/ui.ts';
+import { mostrarTodo } from '../lib/content/publish.ts';
+import { ProgresoScript } from '../components/site/externos/ProgresoScript.ts';
+
+interface Props {
+  /** Título de la página (se le añade « | Julio Serrano» salvo en la portada). */
+  titulo: string;
+  descripcion?: string | undefined;
+  /** Ruta o URL canónica; por defecto, la ruta actual. */
+  canonical?: string | undefined;
+  /** Ruta de la imagen OG (1200 × 630); por defecto /og/predeterminada.png. */
+  ogImage?: string | undefined;
+  noindex?: boolean | undefined;
+  jsonld?: Record<string, unknown> | Record<string, unknown>[] | undefined;
+  ogType?: 'website' | 'article' | undefined;
+  /** Fecha de modificación (article:modified_time). */
+  modificado?: Date | undefined;
+  /** normal = .wrap de 1200 px; amplio = 1360 px (lecciones); completo = sin envoltorio (portada). */
+  ancho?: 'normal' | 'amplio' | 'completo' | undefined;
+  /** Clase extra para <body>. */
+  clase?: string | undefined;
+}
+
+const {
+  titulo,
+  descripcion,
+  canonical,
+  ogImage,
+  noindex = false,
+  jsonld,
+  ogType = 'website',
+  modificado,
+  ancho = 'normal',
+  clase,
+} = Astro.props;
+
+const ruta = Astro.url.pathname;
+const esPortada = ruta === '/';
+/**
+ * <title> de 70 caracteres como máximo: se quitan primero los segmentos finales « · …» (módulo, sección)
+ * y, si aún no cabe, la marca; nunca se recorta el título propio.
+ */
+const MAX_TITULO = 70;
+function componerTitulo(base: string): string {
+  if (esPortada || base.includes(SITIO.nombre)) return base;
+  const partes = base.split(' · ');
+  const opciones: string[] = [];
+  for (let n = partes.length; n >= 1; n--) opciones.push(`${partes.slice(0, n).join(' · ')} | ${SITIO.nombre}`);
+  for (let n = partes.length; n >= 1; n--) opciones.push(partes.slice(0, n).join(' · '));
+  return opciones.find((o) => o.length <= MAX_TITULO) ?? partes[0] ?? base;
+}
+const tituloCompleto = componerTitulo(titulo);
+const desc = (descripcion && descripcion.trim()) || SITIO.descripcion;
+const urlCanonica = urlAbsoluta(canonical ?? ruta);
+const revision = mostrarTodo();
+---
+<!doctype html>
+<html lang="es" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo
+      titulo={tituloCompleto}
+      descripcion={desc}
+      canonical={urlCanonica}
+      ogImagen={ogImage ?? SITIO.ogImagen}
+      ogTipo={ogType}
+      noindex={noindex || revision}
+      modificado={modificado}
+    />
+    <meta name="theme-color" content={SITIO.colorTema} />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={fuenteCuerpo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fuenteTitulos} as="font" type="font/woff2" crossorigin />
+    <JsonLd datos={jsonld} />
+    <slot name="head" />
+  </head>
+  <body class={clase}>
+    <a class="skip-link" href="#contenido">{t('sitio.saltar')}</a>
+    {revision && <BandaRevision />}
+    <div class="hazard" aria-hidden="true"></div>
+    <Header actual={ruta} />
+    <main id="contenido" tabindex="-1" class:list={[{ wrap: ancho !== 'completo', 'ancho-amplio': ancho === 'amplio' }]}>
+      <slot />
+    </main>
+    <Footer />
+    {ProgresoScript && <ProgresoScript />}
+  </body>
+</html>

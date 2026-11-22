@@ -1,0 +1,343 @@
+---
+codigo: SIM-06
+titulo: "Control de bomba por nivel"
+descripcion: "Bombea de la cisterna al tanque elevado o al hidroneumático con relé de nivel, flotador o presostato y relé de supervisión; provoca cortes, falta de agua y tensión fuera de rango."
+nivel: intermedio
+modulo: control
+lecciones: [M5-L07, M5-L03, M2-L08]
+motor: personalizado
+componente: control-de-bomba-por-nivel
+modos: [libre, guiado, diagnostico]
+fallas:
+  - id: D01
+    nivel: basico
+    tipo: fusible-fundido
+    objetivo: F3
+    sintoma: "No funciona nada: la bomba no arranca y ninguna lámpara del tablero enciende, ni siquiera la de falla de red."
+    explicacion: "El fusible de mando -F3 está fundido: aguas abajo no hay tensión para -K5, -K1 ni las lámparas. La red y las fases están bien (por eso las luces del edificio funcionan). Antes de reponerlo busca la causa, por ejemplo un cable pelado en la caja de los electrodos, y usa un fusible del mismo valor."
+    medicionClave: "F3:1 a N = 120 V; F3:2 a N = 0 V"
+  - id: D02
+    nivel: basico
+    tipo: termico-disparado
+    objetivo: F2
+    sintoma: "La bomba no arranca y la lámpara ámbar «Falla» -H2 está encendida."
+    explicacion: "El relé térmico -F2 disparó: su 95-96 abrió el mando y su 97-98 encendió -H2. No basta con rearmarlo: busca por qué el motor tomó más corriente (impulsor trabado, rodamientos dañados, tensión baja, una fase floja) y mide la corriente cuando vuelva a arrancar."
+    medicionClave: "F2:95 a N = 120 V; F2:96 a N = 0 V"
+  - id: D03
+    nivel: intermedio
+    tipo: cable-abierto
+    objetivo: "K5:E1"
+    sintoma: "La cisterna está llena, pero la bomba no arranca y la lámpara «Cisterna sin agua» -H4 está encendida."
+    explicacion: "El cable del electrodo alto E1 está cortado (o el electrodo está cubierto de sarro): el relé de nivel -K5 nunca «ve» agua arriba y su 13-14 se queda abierto. Con el circuito sin tensión y bloqueado, revisa la caja de empalmes de los electrodos y limpia las puntas."
+    medicionClave: "K5:13 a N = 120 V; K5:14 a N = 0 V con la cisterna llena"
+  - id: D04
+    nivel: avanzado
+    tipo: cable-abierto
+    objetivo: "K5:E2"
+    sintoma: "Con la cisterna a media altura, la bomba arranca y para cada pocos segundos."
+    explicacion: "El cable del electrodo bajo E2 está cortado: -K5 perdió la histéresis y sigue solo al electrodo alto E1. Cuando la bomba saca agua y el nivel baja de E1, para; entra agua de la calle, el nivel vuelve a E1 y arranca otra vez. Tantos arranques recalientan el motor y gastan el contactor."
+    medicionClave: "-K5 abre 13-14 apenas el nivel baja de E1 (60 %), no de E2 (20 %)"
+  - id: D05
+    nivel: intermedio
+    tipo: contacto-abierto
+    objetivo: "B2:11-12"
+    sintoma: "El tanque elevado se vacía y la bomba no arranca; no hay ninguna lámpara de falla encendida."
+    explicacion: "El contacto 11-12 del flotador -B2 no cierra: el flotador está trabado arriba (enredado en su cable) o su contacto está quemado. Para el mando es como si el tanque estuviera siempre lleno."
+    medicionClave: "B2:11 a N = 120 V; B2:12 a N = 0 V con el tanque bajo"
+  - id: D06
+    nivel: intermedio
+    tipo: contacto-soldado
+    objetivo: "B2:11-12"
+    sintoma: "El agua sale por el rebose del tanque elevado: la bomba no para aunque el tanque está lleno."
+    explicacion: "El contacto 11-12 del flotador -B2 no abre: el flotador está trabado abajo o su contacto se pegó. La bomba solo para si falta agua en la cisterna. Se pierde agua y energía, y el motor trabaja sin descanso."
+    medicionClave: "Con el tanque lleno: B2:11 a N = 120 V y B2:12 a N = 120 V"
+  - id: D07
+    nivel: avanzado
+    tipo: perdida-de-fase
+    objetivo: L2
+    sintoma: "La bomba no arranca y la lámpara «Falla de red» -H3 está encendida, aunque las luces del edificio funcionan."
+    explicacion: "Falta la fase L2 aguas arriba. El mando sigue vivo porque se alimenta de L1 y N, pero -F4 detecta la falta de fase, abre su 11-14 y enciende -H3 por su 11-12. Así evita que el motor arranque en dos fases. Mide las tres tensiones entre fases a la entrada de -Q1."
+    medicionClave: "Entrada de -Q1: L1 a L2 = 0 V; L2 a L3 = 0 V; L3 a L1 = 208 V"
+  - id: D08
+    nivel: intermedio
+    tipo: bobina-abierta
+    objetivo: K1
+    sintoma: "El selector está en Automático, hay agua en la cisterna y el tanque está bajo, pero el contactor no se mueve y -H1 sigue apagada."
+    explicacion: "La bobina de -K1 está abierta (quemada o con un hilo cortado): le llega tensión por la vía 2, pero no circula corriente y el contactor no cierra. En la vista «Potencial» verás tensión hasta A1. Bajo bloqueo, una bobina abierta marca OL en el óhmetro."
+    medicionClave: "K1:A1 a N = 120 V; bajo bloqueo, K1:A1 a K1:A2 = OL"
+  - id: D09
+    nivel: avanzado
+    tipo: error-de-cableado
+    objetivo: "K5:13-14"
+    sintoma: "Cuando se va el agua de la calle, la bomba sigue funcionando con la cisterna vacía y hace un ruido extraño."
+    explicacion: "Alguien puenteó el contacto 13-14 del relé de nivel -K5, quizás porque «disparaba mucho». Ahora nada protege a la bomba contra la marcha en seco: aspira aire, el sello mecánico se recalienta y se daña. Quita el puente y averigua por qué -K5 abría (electrodos sucios, cables flojos)."
+    medicionClave: "Con -H4 encendida (-K5 abierto): K5:14 a N = 120 V"
+escenarios:
+  - id: histeresis
+    titulo: "Histéresis del flotador: arranca abajo y para arriba"
+    pasos:
+      - accion: "selector S5 on"
+        espera: { K1: true, H1: true, motor: marcha }
+        texto: "Con el tanque al 40 %, el 11-12 de -B2 está cerrado y -K5 ve agua: la bomba arranca."
+      - accion: "esperar 35s"
+        espera: { B2: true, K1: false, motor: parado, "tanque>=": 80 }
+        texto: "Al llegar al 90 %, el flotador abre su 11-12 y -K1 cae."
+      - accion: "esperar 20s"
+        espera: { B2: true, K1: false, "tanque<": 70, "tanque>": 50 }
+        texto: "El tanque baja, pero la bomba no arranca todavía: entre 50 % y 90 % manda la histéresis."
+      - accion: "esperar 15s"
+        espera: { B2: false, K1: true, arranques: 2 }
+        texto: "Al bajar al 50 %, -B2 cierra su 11-12 y la bomba arranca otra vez."
+  - id: diferencial-estrecho
+    titulo: "Diferencial estrecho: muchos más arranques"
+    pasos:
+      - accion: "diferencial estrecho"
+        espera: {}
+        texto: "Ahora el flotador para la bomba al 90 % y la arranca al 80 %."
+      - accion: "selector S5 on"
+        espera: { K1: true }
+      - accion: "esperar 2 min"
+        espera: { "arranques>=": 5 }
+        texto: "Con una banda angosta, la bomba arranca varias veces por minuto: el motor y el contactor sufren."
+  - id: marcha-en-seco
+    titulo: "Protección contra marcha en seco con -K5"
+    pasos:
+      - accion: "nivel cisterna 30"
+        espera: { K5: true }
+        texto: "El simulador deja la cisterna al 30 %: entre los electrodos E2 y E1."
+      - accion: "agua cortada"
+        espera: {}
+        texto: "No llega agua de la calle."
+      - accion: "selector S5 on"
+        espera: { K1: true, motor: marcha }
+      - accion: "esperar 10s"
+        espera: { K5: false, K1: false, H4: true, motor: parado, seco: false }
+        texto: "Al bajar del electrodo E2 (20 %), -K5 abre su 13-14: la bomba para antes de aspirar aire y -H4 avisa."
+      - accion: "agua continua"
+        espera: {}
+        texto: "Vuelve el agua de la calle."
+      - accion: "esperar 25s"
+        espera: { K5: false, K1: false, H4: true, "cisterna>": 30 }
+        texto: "El nivel sube, pero -K5 no cierra todavía: espera a que el agua toque el electrodo alto E1."
+      - accion: "esperar 20s"
+        espera: { K5: true, K1: true, H4: false }
+        texto: "Con el agua en E1 (60 %), -K5 cierra y la bomba arranca sola."
+  - id: puente-en-k5
+    titulo: "Puente en -K5: la bomba gira en seco"
+    pasos:
+      - accion: "nivel cisterna 25"
+        espera: {}
+      - accion: "agua cortada"
+        espera: {}
+      - accion: "puentear K5"
+        espera: {}
+        texto: "Mala práctica: un puente en el 13-14 de -K5."
+      - accion: "selector S5 on"
+        espera: { K1: true }
+      - accion: "esperar 15s"
+        espera: { seco: true, K1: true, K5: false, H4: true }
+        texto: "-K5 ya abrió su 13-14, pero el puente sigue alimentando a -K1: la bomba aspira aire."
+      - accion: "esperar 20s"
+        espera: { dano: true }
+        texto: "Sin agua que lo enfríe, el sello mecánico se recalienta."
+      - accion: "quitar puente K5"
+        espera: { K1: false, motor: parado }
+        texto: "Sin el puente, -K5 vuelve a mandar y la bomba para."
+  - id: corte-y-reconexion
+    titulo: "Corte de red y reconexión retardada de -F4"
+    pasos:
+      - accion: "selector S5 on"
+        espera: { K1: true }
+      - accion: "corte"
+        espera: { K1: false, H3: false, red: false }
+        texto: "Sin red no hay mando: ni siquiera -H3 puede encender."
+      - accion: "retorno"
+        espera: { K1: false, F4: reconexion, H3: true }
+        texto: "Vuelve la red: -F4 espera 5 s con su 11-14 abierto y -H3 encendida."
+      - accion: "esperar 4s"
+        espera: { K1: false, F4: reconexion }
+      - accion: "esperar 1,5 s"
+        espera: { K1: true, F4: sana, H3: false, arranques: 2 }
+        texto: "Pasado el retardo, -F4 cierra su 11-14 y la bomba arranca sola: es un mando de 2 hilos."
+  - id: retorno-inestable
+    titulo: "Red inestable: el retardo de -F4 escalona el rearranque"
+    pasos:
+      - accion: "selector S5 on"
+        espera: { K1: true, arranques: 1 }
+      - accion: "retardo F4 10s"
+        espera: {}
+      - accion: "corte"
+        espera: { K1: false }
+      - accion: "retorno inestable"
+        espera: { K1: false }
+        texto: "La red vuelve, se va y vuelve otra vez antes de quedarse."
+      - accion: "esperar 8s"
+        espera: { K1: false, arranques: 1 }
+        texto: "Mientras la red va y viene, -F4 no deja arrancar la bomba."
+      - accion: "esperar 9s"
+        espera: { K1: true, arranques: 2, "pico<=": 10.5 }
+        texto: "Un solo arranque, con la red ya estable y después de que arrancaron las demás cargas del edificio."
+  - id: retorno-inestable-sin-f4
+    titulo: "Red inestable con -F4 puenteado: arranques repetidos"
+    pasos:
+      - accion: "puentear F4"
+        espera: {}
+      - accion: "selector S5 on"
+        espera: { K1: true, arranques: 1 }
+      - accion: "corte"
+        espera: { K1: false }
+      - accion: "retorno inestable"
+        espera: { K1: true, arranques: 2 }
+        texto: "Sin retardo, la bomba arranca en el mismo instante que todo el edificio."
+      - accion: "esperar 8s"
+        espera: { K1: true, arranques: 4, "pico>": 14 }
+        texto: "Tres arranques en seis segundos y picos de corriente altos en el tablero general."
+  - id: tension-baja
+    titulo: "Tensión baja: -F4 detiene la bomba"
+    pasos:
+      - accion: "selector S5 on"
+        espera: { K1: true }
+      - accion: "tension baja"
+        espera: { K1: false, F4: falla, H3: true }
+        texto: "Con −15 %, la tensión sale de la banda de -F4: abre su 11-14."
+      - accion: "esperar 10s"
+        espera: { K1: false, F2: normal }
+      - accion: "tension normal"
+        espera: { F4: reconexion, K1: false }
+      - accion: "esperar 5,5 s"
+        espera: { K1: true, F4: sana, H3: false }
+  - id: tension-baja-sin-f4
+    titulo: "Tensión baja con -F4 puenteado: dispara -F2"
+    pasos:
+      - accion: "puentear F4"
+        espera: {}
+      - accion: "selector S5 on"
+        espera: { K1: true }
+      - accion: "tension baja"
+        espera: { K1: true, H3: true, F4: falla }
+        texto: "-F4 detecta la tensión baja y enciende -H3, pero el puente mantiene la bomba en marcha."
+      - accion: "esperar 20s"
+        espera: { K1: true, F2: calentando }
+        texto: "El motor toma más corriente y -F2 se calienta."
+      - accion: "esperar 8s"
+        espera: { F2: disparado, K1: false, H2: true }
+        texto: "-F2 dispara: protegió el motor, pero tarde y con la bomba ya caliente."
+  - id: perdida-de-fase
+    titulo: "Pérdida de L3 con -F4 y con -F4 puenteado"
+    pasos:
+      - accion: "selector S5 on"
+        espera: { K1: true }
+      - accion: "perder L3"
+        espera: { K1: false, motor: parado, H3: true, F4: falla }
+        texto: "-F4 detecta la falta de fase y para la bomba al instante."
+      - accion: "restaurar L3"
+        espera: { F4: reconexion, K1: false }
+      - accion: "esperar 5,5 s"
+        espera: { K1: true, motor: marcha }
+      - accion: "puentear F4"
+        espera: {}
+      - accion: "perder L3"
+        espera: { K1: true, motor: dos-fases, H3: true }
+        texto: "Con el puente, el motor queda en dos fases: zumba y toma corriente alta."
+      - accion: "esperar 3,5 s"
+        espera: { F2: disparado, K1: false, H2: true, motor: parado }
+        texto: "Solo lo salva el disparo de -F2."
+  - id: perdida-de-l1
+    titulo: "Pérdida de L1: se apaga todo el mando"
+    pasos:
+      - accion: "selector S5 on"
+        espera: { K1: true }
+      - accion: "perder L1"
+        espera: { K1: false, H3: false, K5alimentado: false }
+        texto: "El mando se alimenta entre L1 y N: sin L1 no enciende ni la lámpara de falla de red, y -K5 pierde su memoria."
+      - accion: "restaurar L1"
+        espera: { F4: reconexion, K5: false, K1: false }
+        texto: "Vuelve L1, pero -K5 cuelga del 11-14 de -F4: sigue sin alimentación hasta que termina el retardo."
+      - accion: "esperar 5,5 s"
+        espera: { K5: true, K1: true }
+        texto: "-F4 cierra su 11-14, -K5 se energiza (con agua en E1) y la bomba arranca sola."
+
+  - id: hidroneumatico
+    titulo: "Hidroneumático: el presostato arranca a 20 psi y para a 40 psi"
+    pasos:
+      - accion: "instalacion hidroneumatico"
+        espera: { instalacion: hidroneumatico, K1: false }
+      - accion: "selector S5 on"
+        espera: { K1: true }
+        texto: "Con 25 psi, el 11-12 del presostato -B2 está cerrado: la bomba arranca."
+      - accion: "esperar 12s"
+        espera: { B2: true, K1: false, "presion>=": 35 }
+        texto: "A 40 psi el presostato abre su 11-12 y la bomba para."
+      - accion: "esperar 5s"
+        espera: { K1: false, "presion<": 35, "presion>": 20 }
+        texto: "El consumo baja la presión, pero la bomba espera."
+      - accion: "esperar 5s"
+        espera: { K1: true, B2: false, arranques: 2 }
+        texto: "A 20 psi el presostato cierra y la bomba arranca otra vez."
+retos:
+  - id: r1
+    titulo: "Histéresis: arranca abajo, para arriba"
+    enunciado: "Con consumo medio, anota a qué nivel arranca y a qué nivel para la bomba. Cuenta los arranques en 2 minutos con el diferencial amplio y luego con el estrecho. ¿Por qué conviene una banda ancha para el motor y el contactor?"
+  - id: r2
+    titulo: "Protección contra marcha en seco"
+    enunciado: "Corta el agua de la calle y deja que la bomba vacíe la cisterna. ¿En qué nivel para? Devuelve el agua: ¿por qué no arranca apenas el agua toca E2? Repite con el puente en -K5 y explica qué le pasa a la bomba."
+  - id: r3
+    titulo: "Rearranque escalonado después de un corte"
+    enunciado: "Con la bomba en marcha, marca «Retorno inestable», corta la red y devuélvela. Compara los arranques y el pico de corriente del tablero con el retardo de -F4 en 1 s, en 10 s y con -F4 puenteado. ¿Qué retardo elegirías y por qué?"
+  - id: r4
+    titulo: "Tensión baja y tensión alta"
+    enunciado: "Pon la tensión baja y después alta, primero con -F4 y luego con -F4 puenteado. ¿Qué protección actúa en cada caso? ¿Por qué -F2 no se entera de la tensión alta?"
+  - id: r5
+    titulo: "Pérdida de fase"
+    enunciado: "Pierde L3 con la bomba en marcha, con y sin el puente en -F4. Después pierde L1. ¿Qué lámpara avisa en cada caso y por qué, sin L1, se apaga todo el mando?"
+  - id: r6
+    titulo: "Hidroneumático con consumo alto"
+    enunciado: "Cambia a la instalación con presostato y pon el consumo en alto. ¿Llega la presión a 40 psi? ¿Qué le pasa a la bomba y qué le recomendarías al administrador del edificio?"
+estado: generado
+---
+
+## Cómo usar
+
+El simulador arranca en reposo: red sana, -Q1 cerrado, cisterna al 80 %, tanque elevado al 40 % y el selector -S5 en 0. Gira -S5 a **Automático** y deja que el proceso mande: el relé de nivel -K5 vigila la cisterna con sus electrodos y el flotador -B2 vigila el tanque. En **Instalación** puedes cambiar el tanque elevado por un hidroneumático con presostato.
+
+Con los controles de **Agua** decides si llega agua de la calle, cuánto consume el edificio y si el diferencial de -B2 es amplio o estrecho. Con los de **Red eléctrica** provocas cortes, un retorno inestable, tensión baja, muy baja o alta y la pérdida de una fase, y ajustas el retardo de reconexión de -F4. Los **puentes** muestran lo que pasa cuando alguien anula una protección.
+
+La vista **Potencial** colorea todo lo que tiene tensión respecto de N; la vista **Corriente**, solo el camino por donde circula. La línea de estado y el registro de eventos lo dicen también en texto, y la gráfica suma la corriente de la bomba y la del resto del edificio. El mando del simulador es de 120 V (L1-N), como en la práctica P14 con mando de red; si la armas a 24 V con -T1, la lógica es la misma y las mediciones dan 24 V en lugar de 120 V. Los tiempos y caudales son de un modelo didáctico: usa la velocidad rápida para no esperar, la cámara lenta para ver el orden de los contactos y **Pausa** para congelar todo.
+
+## Modos de práctica
+
+- **Libre:** pruebas lo que quieras.
+- **Guiado:** sigues una práctica paso a paso; el tiempo solo corre en los pasos de espera.
+- **Averías:** el simulador esconde una falla y te cuenta el síntoma. Observa, usa la vista Potencial como si midieras con el voltímetro y elige la causa.
+
+## Qué aprenderás
+
+- Qué es la histéresis y por qué una banda ancha entre arranque y parada reduce los arranques por hora.
+- Cómo el relé de nivel con dos electrodos protege a la bomba contra la marcha en seco y por qué espera al electrodo alto para volver a arrancar.
+- Por qué un mando automático de 2 hilos arranca solo al volver la energía, y cómo el retardo de -F4 escalona ese rearranque.
+- Qué hace un relé de supervisión ante la falta de fase y la tensión fuera de rango, y por qué el relé térmico no basta.
+- Por qué un puente en una protección convierte una parada molesta en una avería cara.
+
+<EnVenezuela>
+<Revision id="sim-06-r01" tipo="dato-local" severidad="media" confianza="alta" estado="pendiente" motivo="Descripción general del servicio de agua y de energía; confirmar que el tono es adecuado para todo el país.">
+En muchas zonas el agua de la calle llega por días y la energía puede irse y volver varias veces en pocos minutos. Por eso las bombas de edificios y viviendas llevan relé de nivel en la cisterna y relé de supervisión de fases con retardo de reconexión.
+</Revision>
+</EnVenezuela>
+
+<Revision id="sim-06-r02" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="La banda de ±10 % y los retardos de 1 a 20 s son valores didácticos; los rangos ajustables y el comportamiento del relé de nivel al energizarse dependen del modelo.">
+En el simulador, -F4 cae si la tensión se aparta más de ±10 % de la nominal y reconecta después del retardo elegido; -K5 se alimenta por el 11-14 de -F4 y pierde su memoria cuando -F4 abre (falta de fase, tensión fuera de banda o retardo de reconexión) o cuando se va el mando. En un relé real, la banda, el retardo y ese comportamiento se ajustan o se consultan según el fabricante.
+</Revision>
+
+## Retos
+
+Los seis retos de la columna lateral recorren la histéresis, la marcha en seco, el rearranque escalonado, la calidad de la tensión, la pérdida de fase y el hidroneumático. Antes de cada prueba escribe qué esperas y compruébalo con las lámparas, la línea de estado y el registro.
+
+<Seguridad nivel="advertencia" titulo="Esto es un modelo">
+El simulador ayuda a entender el circuito, pero no reemplaza la práctica supervisada. Una bomba automática puede arrancar sola en cualquier momento: nunca confíes en que está parada. Toda intervención o medición en el tablero la hace solo personal calificado, con equipo de protección y procedimiento. Herramienta educativa; no reemplaza el diseño profesional ni la consulta del CEN.
+</Seguridad>
+
+## Lecciones relacionadas
+
+Este simulador acompaña la lección de sensores industriales y control de nivel de bombas (M5-L07), la de protección del motor y relés de supervisión de red (M5-L03) y la de calidad de energía (M2-L08). En el taller lo llevas a la práctica P14, con instructor. Para seguir el esquema con el lápiz, imprime la ficha de esquemas básicos de mando.
+
+<FichaDescarga id="f11-esquemas-basicos-de-mando" />

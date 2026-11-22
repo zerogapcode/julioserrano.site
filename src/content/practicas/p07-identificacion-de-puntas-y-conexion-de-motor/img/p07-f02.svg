@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" font-family="JetBrains Mono, monospace">
+<title>Grupos de continuidad de un motor de 9 puntas: tres pares T1-T4, T2-T5 y T3-T6 de 5,0 ohmios y un trío T7-T8-T9 con 10,0 ohmios entre dos puntas</title>
+<g font-size="13" fill="var(--fg)" text-anchor="middle">
+<text x="105" y="26" fill="var(--accent)">PARES: 5,0 Ω</text>
+<text x="350" y="26" fill="var(--accent)">TRÍO: 10,0 Ω</text>
+</g>
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<circle cx="25" cy="70" r="5"/><circle cx="185" cy="70" r="5"/>
+<circle cx="25" cy="130" r="5"/><circle cx="185" cy="130" r="5"/>
+<circle cx="25" cy="190" r="5"/><circle cx="185" cy="190" r="5"/>
+</g>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2">
+<line x1="30" y1="70" x2="70" y2="70"/><rect x="70" y="58" width="80" height="24"/><line x1="150" y1="70" x2="180" y2="70"/>
+<line x1="30" y1="130" x2="70" y2="130"/><rect x="70" y="118" width="80" height="24"/><line x1="150" y1="130" x2="180" y2="130"/>
+<line x1="30" y1="190" x2="70" y2="190"/><rect x="70" y="178" width="80" height="24"/><line x1="150" y1="190" x2="180" y2="190"/>
+</g>
+<g font-size="13" fill="var(--fg)" text-anchor="middle">
+<text x="25" y="54">T1</text><text x="185" y="54">T4</text>
+<text x="25" y="114">T2</text><text x="185" y="114">T5</text>
+<text x="25" y="174">T3</text><text x="185" y="174">T6</text>
+</g>
+<g font-size="12" fill="var(--muted)" text-anchor="middle">
+<text x="110" y="100">5,0 Ω</text><text x="110" y="160">5,0 Ω</text><text x="110" y="220">5,0 Ω</text>
+</g>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2">
+<line x1="350" y1="130" x2="350" y2="75"/><line x1="350" y1="130" x2="300" y2="190"/><line x1="350" y1="130" x2="400" y2="190"/>
+</g>
+<circle cx="350" cy="130" r="5" fill="var(--accent)" stroke="none"/>
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<circle cx="350" cy="70" r="5"/><circle cx="296" cy="195" r="5"/><circle cx="404" cy="195" r="5"/>
+</g>
+<g font-size="13" fill="var(--fg)" text-anchor="middle">
+<text x="350" y="54">T7</text><text x="296" y="222">T8</text><text x="404" y="222">T9</text>
+</g>
+<g font-size="12" fill="var(--muted)">
+<text x="340" y="112" text-anchor="end">neutro interno</text>
+</g>
+<text x="230" y="262" font-size="12" fill="var(--fg-2)" text-anchor="middle">Entre grupos distintos: abierto</text>
+<text x="230" y="284" font-size="12" fill="var(--muted)" text-anchor="middle">Valores de ejemplo de un motor de 1 HP</text>
+</svg>

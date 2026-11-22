@@ -1,0 +1,645 @@
+---
+modulo: control
+serie: C
+titulo: "Serie C — Control industrial: avanzado y diagnóstico"
+descripcion: "Seis problemas de mando: cable de una botonera remota, cintas temporizadas, térmico en estrella-triángulo, una sierra que arranca sola, un portón y un PLC que pierde pulsos."
+estado: generado
+actualizado: 2026-11-19
+---
+
+Estos seis ejercicios piden leer esquemas completos, seguir tiempos, ajustar protecciones y encontrar fallas como se hace en el taller. Cada uno mezcla varias lecciones del módulo. Trabaja con el esquema delante, escribe tu resultado en el campo cuando lo haya y abre la solución solo al final. Si te trancas, repasa la lección del tema y vuelve.
+
+<Seguridad nivel="advertencia" titulo="Las lecturas son datos del ejercicio">
+<Revision id="ej-m5-c-r01" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Recordatorio general para las mediciones y pruebas de la serie; el procedimiento de bloqueo y etiquetado se trata en el módulo 6 con sus propias marcas.">
+
+En una planta, medir o probar un mando con tensión es trabajo de personal calificado, con EPP y el procedimiento de la planta. Las medidas de continuidad se hacen con el circuito desenergizado, bloqueado y verificado sin tensión (lo verás en el módulo 6). Para practicar, usa los simuladores del sitio o un mando de 24 V con instructor.
+
+</Revision>
+</Seguridad>
+
+<Ejercicio id="EJ-M5-025" dificultad={3} tipo="lectura-de-esquema" respuesta={{valor:7, unidad:'conductores', tolerancia:{abs:0}}} verificar={{expr:'6+1'}}>
+<Enunciado>
+
+**El cable de la botonera del molino.** En una planta de alimentos balanceados en Turmero (Aragua), el molino de martillos -M1 tiene arranque directo. El tablero está en el cuarto eléctrico y el operador trabaja junto al molino, a 40 m, así que hay dos estaciones de mando: una en la puerta del tablero y otra en la máquina. Antes de tender el cable, te piden revisar el esquema.
+
+```esquema titulo="Molino con mando desde el tablero y desde la máquina" id="ej-m5-025-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+S0 = pulsador-emergencia "Emergencia"
+F2 = rele-termico
+S1 = pulsador "Paro tablero"
+S3 = pulsador "Paro máquina"
+S2 = pulsador "Marcha tablero"
+S4 = pulsador "Marcha máquina"
+K1 = contactor "Molino"
+H1 = lampara verde "Marcha"
+H4 = lampara verde "Marcha máquina"
+H2 = lampara ambar "Falla"
+via: S0[11-12] {2} F2[95-96] {3} S1[11-12] {4} S3[11-12] {5} ( S2[13-14] | S4[13-14] | K1[13-14] ) {6} K1
+via: K1[43-44] {7} H1
+via: K1[23-24] {8} H4
+via: F2[97-98] {9} H2
+potencia: directo Q1 K1 F2 M1
+```
+
+**Datos**
+
+- Mando a 120 V CA entre L1 y N. Toma como conductor 1 la barra L1 de mando, después de -F3. El neutro de mando es N.
+- Dentro del tablero: -F3, -F2 y -K1. En la puerta del tablero: -S1, -S2, -H1 y -H2.
+- En la estación de la máquina: la seta de emergencia -S0, -S3, -S4 y -H4.
+- Cada número de conductor es un solo punto eléctrico: todos los bornes con el mismo número están unidos entre sí.
+
+**Se pide**
+
+1. ¿Qué bornes llevan el número 5? ¿Y el 6? Di dónde está cada uno: tablero o máquina.
+2. ¿Cuántos conductores debe llevar el cable entre el tablero y la estación de la máquina, sin contar el de puesta a tierra? **Escribe ese número en el campo.**
+3. Reordena los contactos en serie de la vía 1, sin cambiar lo que hace el circuito, para necesitar menos conductores. ¿Cuántos quedan?
+4. Un compañero propone conectar -H4 entre el conductor 6 y N, dentro de la estación de la máquina, para ahorrar otro conductor. ¿Qué indicaría entonces -H4? ¿Lo aceptas?
+
+</Enunciado>
+<Solucion>
+
+**1. Bornes con el número 5 y con el 6.** El número de un conductor cambia solo al atravesar un contacto o una carga. El 5 nace en la salida de -S3 y llega a la entrada de las tres ramas del paralelo. El 6 sale de las tres ramas y llega a la bobina.
+
+| Conductor | Bornes en la máquina | Bornes en el tablero |
+|---|---|---|
+| 5 | -S3:12, -S4:13 | -S2:13, -K1:13 |
+| 6 | -S4:14 | -S2:14, -K1:14, -K1:A1 |
+
+Los dos tienen bornes en ambos sitios, así que los dos viajan por el cable.
+
+**2. Conductores del cable.** Recorre todos los números del esquema y quédate con los que tienen bornes en el tablero y en la máquina:
+
+- 1 (barra L1 de mando): del tablero a -S0:11. Va.
+- 2: de -S0:12 (máquina) a -F2:95 (tablero). Va.
+- 3: de -F2:96 a -S1:11, los dos en el tablero. No va.
+- 4: de -S1:12 (tablero) a -S3:11 (máquina). Va.
+- 5 y 6: los viste en el punto 1. Van.
+- 7 y 9: solo en el tablero, para -H1 y -H2. No van.
+- 8: de -K1:24 (tablero) a -H4:X1 (máquina). Va.
+- N: -H4:X2 está en la máquina. Va.
+
+Son seis conductores numerados (1, 2, 4, 5, 6 y 8) más el neutro: $6 + 1 =$ **7 conductores**. Aparte va el conductor de puesta a tierra de equipos para la caja metálica de la estación.
+
+**3. Reordenar para ahorrar.** Con el orden actual el cable va y viene: sale a la máquina por -S0 (1 y 2), vuelve al tablero para -F2 y -S1, y sale otra vez para -S3 (4 y 5).
+
+La regla es poner seguidos los contactos de la estación remota, justo antes del paralelo donde está su marcha. Así, el conductor que sale del último contacto remoto es el mismo que alimenta la marcha remota.
+
+```esquema titulo="Molino: vía 1 reordenada para ahorrar conductores" id="ej-m5-025-f02"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro tablero"
+S0 = pulsador-emergencia "Emergencia"
+S3 = pulsador "Paro máquina"
+S2 = pulsador "Marcha tablero"
+S4 = pulsador "Marcha máquina"
+K1 = contactor "Molino"
+H1 = lampara verde "Marcha"
+H4 = lampara verde "Marcha máquina"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} S0[11-12] {4} S3[11-12] {5} ( S2[13-14] | S4[13-14] | K1[13-14] ) {6} K1
+via: K1[43-44] {7} H1
+via: K1[23-24] {8} H4
+via: F2[97-98] {9} H2
+```
+
+Ahora van al cable el 3 (de -S1:12 a -S0:11), el 5, el 6, el 8 y N: **5 conductores**. El 4 une -S0:12 con -S3:11 dentro de la propia estación. Ahorraste dos.
+
+El funcionamiento no cambia. En una serie el orden no altera la lógica Y: si se abre cualquiera de -F2, -S1, -S0 o -S3, la bobina de -K1 pierde tensión, igual que antes. Las lámparas tampoco cambian, porque sus vías no pasaban por esos contactos.
+
+**4. -H4 entre el conductor 6 y N.** El conductor 6 tiene tensión cuando la tiene la bobina de -K1. -H4 quedaría en paralelo con la bobina y diría «hay orden de marcha», no «-K1 cerró».
+
+Si la bobina se abre o el contactor se traba, la lámpara enciende al pulsar la marcha aunque el molino no arranque. Con el 23-24 de -K1, en cambio, -H4 confirma que el contactor se movió.
+
+Se puede hacer, pero pierdes información. En un molino, donde el operador mira la lámpara antes de echar material, conviene que -H4 confirme el contactor: deja el conductor 8. Ninguna de las dos lámparas prueba que el eje gire; un acople roto no las apaga.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Contar todos los números del esquema** → un conductor va en el cable solo si tiene bornes en los dos sitios; el 3, el 7 y el 9 se quedan en el tablero.
+- **Olvidar el neutro de la lámpara remota** → -H4 necesita N en la máquina; sin él no enciende.
+- **Creer que el orden de una serie cambia la prioridad** → en una serie todos pesan igual: cualquiera que abra corta la bobina.
+- **Ponerle un número nuevo a cada tramo de cable** → el número es del punto eléctrico: todos los bornes unidos llevan el mismo número, en los dos extremos de cada cable.
+
+</ErroresComunes>
+
+**Norma.** <Revision id="ej-m5-025-r01" tipo="normativa" severidad="media" ref="CEN, Sección 250.110; CEN, Sección 250.119" confianza="media" estado="pendiente" motivo="Numeración tomada del NEC 2005/2008 (250.110: partes metálicas expuestas de equipos fijos; 250.119: identificación del conductor de puesta a tierra de equipos). Cotejar con el texto del CEN 2009.">La caja metálica de la estación se conecta al conductor de puesta a tierra de equipos (CEN, Sección 250.110), que se identifica con aislamiento verde o verde con franjas amarillas (CEN, Sección 250.119).</Revision>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M5-026" dificultad={3} tipo="calculo" respuesta={{valor:17, unidad:'s', tolerancia:{abs:0.5}}} verificar={{expr:'9+8'}}>
+<Enunciado>
+
+**Dos cintas y dos temporizadores.** En una planta de alimentos balanceados en Acarigua (Portuguesa), la cinta de alimentación M2 descarga maíz molido sobre la cinta de descarga M1, que lo lleva al silo. Para que el material no se amontone, M1 arranca primero y M2 lo hace 8 s después. Al parar, M2 se detiene de inmediato y M1 sigue 20 s más para vaciarse.
+
+```esquema titulo="Dos cintas con arranque y paro temporizados" id="ej-m5-026-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+F5 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K3 = rele "Línea en marcha"
+K4 = temporizador-on
+K5 = temporizador-off
+K1 = contactor "Cinta de descarga"
+K2 = contactor "Cinta de alimentación"
+H1 = lampara verde "M1 en marcha"
+H3 = lampara verde "M2 en marcha"
+H2 = lampara ambar "Falla"
+retardo: K4 8s
+retardo: K5 20s
+via: F2[95-96] {2} F5[95-96] {3} S1[11-12] {4} ( S2[13-14] | K3[13-14] ) {5} K3
+via: {3} K3[23-24] {6} K4
+via: {3} K3[33-34] {7} K5
+via: {3} K5[15-18] {8} K1
+via: {3} K4[15-18] {9} K1[23-24] {10} K2
+via: K1[43-44] H1
+via: K2[43-44] H3
+via: ( F2[97-98] | F5[97-98] ) H2
+```
+
+**Datos**
+
+- -K3 es un relé auxiliar que se mantiene por su propio contacto 13-14 (autorretención) y cae al abrirse -S1, -F2 o -F5. -F2 protege a M1 y -F5 a M2.
+- -K4: temporizador a la conexión, 8 s. -K5: temporizador a la desconexión, 20 s.
+- Las vías 2 a 5 arrancan en el conductor 3, después de los dos térmicos.
+- Los tiempos de cierre y apertura de los contactores son despreciables.
+- Lo que pasa en un lote:
+  - $t = 0$ s: pulsas y sueltas -S2.
+  - $t = 5$ s: un ayudante pulsa -S1 por error y lo suelta enseguida.
+  - $t = 9$ s: pulsas -S2 otra vez.
+  - $t = 60$ s: termina el lote y pulsas -S1.
+
+**Se pide**
+
+1. Arma el diagrama de tiempos (cronograma) de -K3, -K4 (15-18), -K5 (15-18), -K1 y -K2 entre 0 y 90 s.
+2. ¿En qué instante arranca la cinta de alimentación M2? **Escribe ese instante en el campo, en s.**
+3. ¿Se detuvo M1 en algún momento? ¿En qué instante se para y cuánto tiempo trabajó M2?
+4. En otro lote, con las dos cintas en marcha, dispara -F2. ¿Qué pasa con M1 y M2? ¿Qué pasaría si -F2 estuviera en la vía 1 después del conductor 3, por ejemplo entre -S1 y el paralelo?
+
+</Enunciado>
+<Solucion>
+
+**1. Qué hace cada elemento.** Antes del cronograma, lee el esquema vía por vía:
+
+- Vía 1: -K3 se retiene por su 13-14 y cae con -S1, -F2 o -F5.
+- Vía 2: -K4 recibe tensión por -K3 (23-24). Su 15-18 cierra cuando la bobina lleva 8 s **seguidos** con tensión. Si pierde la tensión antes, el conteo se borra y la próxima vez empieza desde cero.
+- Vía 3: -K5 recibe tensión por -K3 (33-34). Su 15-18 cierra al instante y abre 20 s después de que la bobina pierde la tensión. Si vuelve la tensión antes, el conteo se cancela y el contacto sigue cerrado.
+- Vía 4: -K1 (M1) se alimenta por el 15-18 de -K5.
+- Vía 5: -K2 (M2) necesita el 15-18 de -K4 **y** el 23-24 de -K1: M2 no puede andar con M1 parada.
+
+<Tabla titulo="Cronograma del lote (Sí = energizado o contacto cerrado)">
+
+| Intervalo | -K3 | -K4 15-18 | -K5 15-18 | M1 (-K1) | M2 (-K2) |
+|---|---|---|---|---|---|
+| 0 a 5 s | Sí | No (cuenta 5 s) | Sí | Sí | No |
+| 5 a 9 s | No | No (conteo borrado) | Sí (cuenta 4 s) | Sí | No |
+| 9 a 17 s | Sí | No (cuenta desde cero) | Sí (conteo cancelado) | Sí | No |
+| 17 a 60 s | Sí | Sí | Sí | Sí | Sí |
+| 60 a 80 s | No | No | Sí (cuenta 20 s) | Sí | No |
+| Desde 80 s | No | No | No | No | No |
+
+</Tabla>
+
+**2. Arranque de M2.** A los 5 s, -K4 llevaba 5 de sus 8 s, pero el paro le quitó la tensión y borró el conteo. Vuelve a contar desde cero cuando -K3 cierra otra vez:
+
+$$
+t_{M2} = 9\ \text{s} + 8\ \text{s} = 17\ \text{s}
+$$
+
+**3. M1 y M2.** M1 nunca se detuvo antes del final. A los 5 s, -K5 empezó a contar sus 20 s, pero a los 9 s (4 s después) recibió tensión otra vez y el conteo se canceló. M1 trabajó sin parar desde 0 hasta:
+
+$$
+t_{\text{paro } M1} = 60\ \text{s} + 20\ \text{s} = 80\ \text{s}
+$$
+
+M2 trabajó desde 17 s hasta 60 s: $60 - 17 = 43$ s.
+
+**4. Disparo de -F2.** El 95-96 de -F2 abre antes del conductor 3, y de ese conductor cuelgan las vías 1 a 5. Todas pierden la tensión a la vez: caen -K3, -K4, -K5, -K1 y -K2. El 15-18 de -K5 sigue cerrado 20 s, pero ya no hay tensión que pase por él. Las dos cintas se paran de inmediato y el 97-98 enciende -H2.
+
+Si -F2 estuviera después del conductor 3, su disparo solo soltaría a -K3. M2 pararía, pero M1, la que tiene la sobrecarga, seguiría 20 s más por el 15-18 de -K5. El relé térmico protege abriendo el mando; cualquier camino que lo rodee le quita la protección.
+
+<Seguridad nivel="advertencia" titulo="«Paro» no quiere decir «cinta detenida»">
+<Revision id="ej-m5-026-r01" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Principios generales de parada temporizada y de parada de emergencia; confirmar redacción con IEC 60204-1 (apartados de parada y parada de emergencia) y con el módulo 6.">
+
+Con este mando, M1 sigue andando hasta 20 s después de pulsar -S1. Nadie mete las manos en la cinta porque «ya le dieron paro»: para intervenir se abre el interruptor de cada motor y se bloquea. Si la línea lleva parada de emergencia, esa parada tiene que detener las dos cintas de inmediato, sin pasar por el temporizador.
+
+</Revision>
+</Seguridad>
+
+<Nota tipo="dato">
+<Revision id="ej-m5-026-r02" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="El modo de conexión de los temporizadores electrónicos a la desconexión varía según el fabricante.">
+En el esquema, -K5 se dibuja como un temporizador que cuenta al perder la tensión de su bobina. Muchos modelos electrónicos necesitan alimentación permanente y una entrada de mando aparte para hacer lo mismo: revisa el manual del fabricante antes de cablearlo.
+</Revision>
+</Nota>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Sumar los tramos del temporizador a la conexión** (5 s antes del paro y 3 s después, M2 a los 12 s) → -K4 no acumula: al perder la tensión se reinicia. M2 arranca a los 17 s.
+- **Responder 8 s sin mirar el resto del lote** → el paro de los 5 s cambia todo lo que viene después.
+- **Pensar que M1 se paró a los 5 s, o que se para a los 25 s** → -K5 la mantiene; al volver la tensión a los 9 s, el conteo se cancela y M1 se para a los 80 s.
+- **Confundir los dos temporizadores** → a la conexión, el contacto espera para cerrar; a la desconexión, cierra al instante y espera para abrir.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M5-027" dificultad={3} tipo="consulta-normativa" respuesta={{valor:35.2, unidad:'A', tolerancia:{rel:0.01}}} verificar={{expr:'61/sqrt(3)'}}>
+<Enunciado>
+
+**El térmico del arrancador estrella-triángulo.** En una estación de rebombeo de agua de un urbanismo de Barquisimeto (Lara), se quemó el motor de una bomba que arrancaba en estrella-triángulo. Se instaló un motor nuevo y te toca ajustar el relé térmico -F2 antes de ponerlo en servicio. En el tablero encuentras el relé viejo con el dial en 61 A, igual que la corriente de placa.
+
+**Datos**
+
+- Red de 480 V, 60 Hz. Mando a 120 V CA con transformador -T1.
+- Placa del motor -M1: 50 HP (37 kW), 460 V en triángulo, 61,0 A, factor de servicio (FS) 1,15, 1775 rpm, 6 puntas.
+- Circuito de potencia, revisado cable por cable en el tablero:
+  - -Q1 → -K1 (línea) → -F2 → bornes U1, V1 y W1 del motor.
+  - -K3 (triángulo) toma la tensión en la salida de -K1, **antes** de -F2, y la lleva a W2, U2 y V2.
+  - -K2 (estrella) une U2, V2 y W2.
+- En el almacén hay dos relés térmicos clase 10: uno con rango de 30 a 40 A y otro de 48 a 65 A. El viejo es de 48 a 65 A.
+
+**Se pide**
+
+1. ¿Qué corriente circula por cada elemento de -F2 con el motor en triángulo a plena carga?
+2. ¿Qué relé usas y en qué valor pones el dial? **Escribe el ajuste en el campo, en A.**
+3. Según el CEN, ¿cuál es el ajuste máximo de -F2 en esta posición?
+4. Con el dial en 61 A, ¿hasta qué corriente de devanado puede trabajar el motor sin que -F2 dispare? ¿Estaba protegido el motor viejo?
+5. El plano del tablero muestra -K3 conectado **después** de -F2. Si el arrancador estuviera cableado así, ¿cuál sería el ajuste?
+6. Consulta el CEN: ¿qué ampacidad mínima necesitan los conductores del lado de línea del arrancador y los seis que van del arrancador al motor?
+
+</Enunciado>
+<Solucion>
+
+**1. Corriente que ve -F2.** En triángulo, cada fase de la red alimenta dos devanados. Sigue L1: sale de -K1 y se divide. Una parte pasa por -F2 hacia U1 (devanado U1-U2) y la otra va por -K3 hacia W2 (devanado W1-W2). Como -K3 se conecta antes de -F2, cada elemento del relé ve solo la corriente de un devanado:
+
+$$
+I_{\text{dev}} = \frac{I_n}{\sqrt{3}} = \frac{61{,}0\ \text{A}}{\sqrt{3}} = 35{,}2\ \text{A}
+$$
+
+donde $I_n$ es la corriente de placa (de línea) y $I_{\text{dev}}$ la de cada devanado. En estrella, la corriente de línea es la misma del devanado, así que -F2 vigila los devanados en las dos etapas.
+
+**2. Relé y dial.** Necesitas un relé cuyo rango incluya 35,2 A: el de 30 a 40 A. El de 48 a 65 A no baja de 48 A. <Revision id="ej-m5-027-r01" tipo="fabricante" severidad="media" ref="IEC 60947-4-1; instrucciones del fabricante" confianza="media" estado="pendiente" motivo="Criterio de ajuste del dial en la corriente de placa (aquí, la de devanado), según la práctica habitual de los fabricantes; confirmar con el manual del relé usado.">El dial se pone en la corriente que el relé verá con el motor a plena carga, como indica la mayoría de los fabricantes: **35,2 A**.</Revision>
+
+**3. Tope del CEN.** <Revision id="ej-m5-027-r02" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Porcentajes tomados del NEC 2005/2008; el texto no trata por separado el relé colocado en los devanados de un estrella-triángulo: el porcentaje se aplica aquí a la corriente que pasa por el relé. Confirmar contra el texto del CEN 2009.">Con FS de 1,15 o más, el relé se ajusta a no más de 125 % de la corriente de placa (CEN, Sección 430.32(A)(1)). Como -F2 mide corriente de devanado, el porcentaje se aplica a esa corriente:</Revision>
+
+$$
+I_{\text{máx}} = 1{,}25 \cdot 35{,}2\ \text{A} = 44{,}0\ \text{A}
+$$
+
+El 125 % es el tope normal, no el valor del dial.
+
+<Revision id="ej-m5-027-r06" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(C)" confianza="media" estado="pendiente" motivo="Condición y porcentaje (140 % con FS de 1,15 o más) tomados del NEC 2005/2008, 430.32(C); aquí se aplica a la corriente que pasa por el relé, como en ej-m5-027-r02. Confirmar contra el texto del CEN 2009.">Solo si con ese ajuste el motor no arranca o no aguanta la carga, el CEN permite un ajuste mayor, siempre que la corriente de disparo de -F2 no pase de 140 % de la corriente que vigila: $1{,}40 \cdot 35{,}2\ \text{A} = 49{,}3\ \text{A}$ (CEN, Sección 430.32(C)). Es un último recurso: el motor nuevo se pone en servicio con el ajuste normal.</Revision>
+
+**4. El dial viejo en 61 A.** <Revision id="ej-m5-027-r03" tipo="fabricante" severidad="media" ref="IEC 60947-4-1, límites de funcionamiento de los relés de sobrecarga" confianza="media" estado="pendiente" motivo="Límite de 1,2 veces el ajuste (disparo en menos de 2 h) según la tabla de límites de funcionamiento de IEC 60947-4-1; el comportamiento exacto depende del relé.">Un relé térmico dispara, en menos de 2 h, cuando la corriente llega a 1,2 veces su ajuste.</Revision> Con el dial en 61 A:
+
+$$
+I_{\text{disparo}} = 1{,}2 \cdot 61\ \text{A} = 73{,}2\ \text{A} \qquad \frac{73{,}2\ \text{A}}{35{,}2\ \text{A}} = 2{,}08
+$$
+
+El devanado podía llegar a 208 % de su corriente nominal sin que -F2 tuviera que disparar. En la línea eso son $\sqrt{3} \cdot 73{,}2 = 126{,}8$ A. Con ese ajuste el motor trabajaba prácticamente sin protección contra sobrecarga: es una causa muy probable de que se quemara.
+
+**5. Si -K3 estuviera después de -F2.** Entonces el elemento de L1 llevaría la corriente de los dos devanados, es decir, la corriente de línea completa. El ajuste sería la corriente de placa, **61 A**, con el relé de 48 a 65 A, y el tope, $1{,}25 \cdot 61 = 76{,}3$ A.
+
+Por eso el valor del dial depende de dónde se conecta -K3. El plano puede estar desactualizado: el ajuste se decide con el cableado real.
+
+**6. Ampacidad de los conductores.** <Revision id="ej-m5-027-r04" tipo="normativa" severidad="alta" ref="CEN, Sección 430.6(A); CEN, Sección 430.22(A); CEN, Sección 430.22(C)" confianza="baja" estado="pendiente" motivo="Numeración tomada del NEC 2005/2008. Su 430.22(C) «Wye-Start, Delta-Run Motor» dice «based on the motor full-load current» para el lado de línea y «based on 58 percent of the motor full-load current» para los conductores entre el controlador y el motor. Aplicar encima el 125 % de 430.22(A) es una interpretación (ediciones posteriores del NEC lo escriben explícito: 125 % y 72 %). Cotejar con el texto del CEN 2009 y alinear con c07-r05.">Para conductores no se usa la placa sino la tabla del CEN (Sección 430.6(A)(1)); la placa sirve para el relé de sobrecarga (430.6(A)(2)). En un motor estrella-triángulo, el CEN, Sección 430.22(C), basa los conductores del lado de línea del arrancador en la corriente a plena carga y los seis que van del arrancador al motor, en 58 % de esa corriente. Como la bomba trabaja en servicio continuo, a los dos se les aplica el 125 % de la Sección 430.22(A).</Revision>
+
+<Revision id="ej-m5-027-r05" tipo="tabla" severidad="alta" ref="CEN, Tabla 430.250" confianza="media" estado="pendiente" motivo="Valor de la tabla cen-430-250 (sin verificar). Si cambia, recalcula 81,3 A y 47,1 A.">Para 50 HP a 460 V, la Tabla 430.250 da <ValorTabla tabla="cen-430-250" fila="50" columna="v460" /> A.</Revision> Entonces:
+
+- Lado de línea: 1,25 · <ValorTabla tabla="cen-430-250" fila="50" columna="v460" /> A = 81,3 A.
+- Del arrancador al motor: 1,25 · 0,58 · <ValorTabla tabla="cen-430-250" fila="50" columna="v460" /> A = 47,1 A, unos 72 % de la corriente de tabla.
+
+El 0,58 es $1/\sqrt{3}$: cada uno de esos seis conductores lleva corriente de devanado, no de línea. Con estas ampacidades eliges el calibre con la tabla de ampacidad y las correcciones que viste en el módulo 3.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Ajustar -F2 a la corriente de placa sin mirar dónde está** → depende de si el relé mide corriente de línea o de devanado; sigue el cableado de -K3.
+- **Usar la Tabla 430.250 para el térmico** → el relé de sobrecarga se ajusta con la placa; la tabla es para conductores y protecciones contra cortocircuito.
+- **Poner el dial en el 125 %** → es el tope del CEN, no el ajuste.
+- **Calcular los seis conductores del motor con el 125 % de la corriente de línea** → cada uno lleva corriente de devanado, $1/\sqrt{3}$ (unos 58 %) de la de línea; revisa el punto 6.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M5-028" dificultad={3} tipo="diagnostico">
+<Enunciado>
+
+**La sierra que arranca sola.** En una carpintería de Barinas, la sierra sinfín -M1 (5 HP, 3,7 kW, 208 V) tiene arranque directo con mando a 120 V CA entre L1 y N. Un montacargas golpeó la botonera y el electricista de guardia la cambió por una nueva. Cada pulsador nuevo trae un bloque con un contacto NA (13-14) y uno NC (21-22). A la mañana siguiente el operador reporta:
+
+- Al cerrar -Q1, la sierra arranca sola, sin pulsar «Marcha», y -H1 enciende.
+- Al pulsar -S1, la sierra se detiene; al soltarlo, arranca otra vez.
+- Pulsar -S2 con la sierra en marcha no cambia nada.
+
+El electricista de guardia dice que el contactor «está pegado» y quiere cambiarlo. Este es el esquema del plano; los conductores 2, 3 y 4 llegan a la botonera por la bornera -X1 del tablero:
+
+```esquema titulo="Sierra sinfín: mando según el plano" id="ej-m5-028-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Sierra"
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+potencia: directo Q1 K1 F2 M1
+```
+
+**Datos**
+
+<Revision id="ej-m5-028-r01" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Mediciones de continuidad con el circuito desenergizado; el procedimiento completo de bloqueo y verificación de ausencia de tensión se trata en el módulo 6.">
+
+Con -Q1 abierto, bloqueado y verificado sin tensión, mides con el óhmetro en la bornera -X1. La botonera está conectada y -K1 en reposo:
+
+</Revision>
+
+| Entre | Condición | Lectura |
+|---|---|---|
+| X1:2 y X1:3 | -S1 en reposo | 0,3 Ω |
+| X1:2 y X1:3 | -S1 pulsado | OL |
+| X1:3 y X1:4 | -S2 en reposo | 0,4 Ω |
+| X1:3 y X1:4 | -S2 pulsado | OL |
+
+Después retiras el cable 4 del borne 14 de -K1 y mides entre 13 y 14 de -K1: OL en reposo y 0,1 Ω con el portacontactos hundido a mano.
+
+**Se pide**
+
+1. ¿Qué deberías leer entre X1:3 y X1:4, con -S2 en reposo y pulsado, si el mando estuviera sano?
+2. ¿Dónde está la falla? Justifícalo con las mediciones y descarta el contactor pegado y un puente entre los conductores 3 y 4.
+3. Explica los tres síntomas con el circuito tal como quedó.
+4. ¿Por qué esta falla es especialmente peligrosa en una sierra?
+5. Después de corregirla, ¿qué pruebas haces antes de entregar la máquina?
+
+</Enunciado>
+<Solucion>
+
+**1. Lecturas de un mando sano.** Entre los conductores 3 y 4 están en paralelo -S2 (13-14, NA) y -K1 (13-14, NA). Con -K1 en reposo, los dos están abiertos: **OL** con -S2 en reposo y casi **0 Ω** con -S2 pulsado.
+
+**2. Dónde está la falla.** Las lecturas están al revés: 0,4 Ω en reposo y OL al pulsar. Lo que hay entre 3 y 4 se comporta como un contacto NC que abre al pulsar -S2. Los cables 3 y 4 quedaron en el **bloque NC 21-22** de -S2, no en el NA 13-14.
+
+Descarta lo demás con las mismas mediciones:
+
+- **Contactor pegado:** su 13-14 marca OL en reposo y cierra al hundirlo a mano, así que está sano. Además, si -K1 tuviera los contactos soldados, la sierra seguiría girando con -S1 pulsado, y se detiene.
+- **Puente entre 3 y 4:** un puente marcaría casi 0 Ω siempre. Aquí la lectura cambia al pulsar -S2: el camino pasa por el pulsador.
+
+```esquema titulo="Sierra sinfín: mando como quedó cableado" id="ej-m5-028-f02"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Sierra"
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[21-22] | K1[13-14] ) {4} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+```
+
+**3. Los síntomas, uno por uno.** Con -S2 cableado en su NC, la marcha queda cerrada en reposo:
+
+- **Arranca sola al cerrar -Q1:** -F2 (95-96), -S1 (11-12) y -S2 (21-22) están cerrados en reposo. En cuanto hay tensión, la bobina de -K1 la recibe. Es un mando de dos hilos sin querer.
+- **Paro solo mientras lo pulsas:** -S1 abre la vía y -K1 cae, también su 13-14. Al soltarlo, la vía se cierra otra vez por el NC de -S2 y -K1 vuelve a entrar.
+- **Marcha no hace nada:** al pulsar -S2 se abre su NC, pero -K1 sigue retenido por su 13-14.
+
+**4. Por qué es peligrosa.** La protección contra el rearranque se perdió. La sierra arranca al cerrar -Q1, al volver la luz después de un corte y al rearmar -F2, sin que nadie pulse «Marcha». Un operador que limpia aserrín o revisa la hoja creyendo que la máquina está parada puede encontrarse la cinta de corte en movimiento.
+
+<Revision id="ej-m5-028-r02" tipo="normativa" severidad="media" ref="IEC 60204-1:2016, apartado 7.5" confianza="media" estado="pendiente" motivo="Resumen del requisito de protección contra rearranque tras falta de tensión; confirmar redacción y numeración en la edición vigente.">
+La IEC 60204-1, referencia internacional usada en la industria venezolana, pide que una máquina no rearranque sola al volver la tensión cuando eso pueda causar peligro <Norma ref="IEC 60204-1, apartado 7.5" />.
+</Revision>
+
+<Revision id="ej-m5-028-r03" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de seccionamiento; el procedimiento completo de bloqueo y etiquetado se trata en el módulo 6.">
+Recuerda además que el pulsador de paro no es un medio de seccionamiento: para cambiar la hoja o limpiar la sierra se abre -Q1 y se bloquea.
+</Revision>
+
+**5. Corrección y pruebas.** Pasa los cables 3 y 4 al 13-14 de -S2. Lee los números grabados en el bloque, no te guíes por la posición ni por el color: las cifras de función 3-4 son NA y 1-2 son NC <Revision id="ej-m5-028-r04" tipo="normativa" severidad="baja" ref="IEC 60947-5-1, marcado de bornes" confianza="alta" estado="pendiente" motivo="Convención de cifras de función de los contactos auxiliares; confirmar referencia exacta del anexo.">según la IEC 60947-5-1</Revision>. Repite las medidas con el óhmetro: entre X1:3 y X1:4, OL en reposo y casi 0 Ω al pulsar -S2.
+
+<Revision id="ej-m5-028-r05" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Prueba funcional con tensión después de la reparación; confirmar con el módulo 6 y la práctica P10.">
+
+Después, con tensión, como personal calificado y con el procedimiento de la planta, prueba:
+
+<Pasos>
+
+1. Con la guarda de la hoja puesta y nadie junto a la sierra, cierra -Q1: la sierra debe quedarse quieta.
+2. Pulsa y suelta -S2: arranca y sigue en marcha (retención).
+3. Pulsa y suelta -S1: se para y se queda parada.
+4. Mantén -S1 pulsado y pulsa -S2: no debe arrancar (el paro tiene prioridad).
+5. Con la sierra en marcha, abre y cierra -Q1: debe quedarse parada al volver la tensión.
+
+</Pasos>
+
+</Revision>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Cambiar el contactor porque «está pegado»** → si el paro lo detiene, los contactos principales abren; mide antes de cambiar piezas.
+- **Cablear por la posición del contacto en el bloque** → lee las cifras: x3-x4 es NA y x1-x2 es NC.
+- **Probar solo que «arranca y para»** → también tienes que comprobar que no arranque solo al dar tensión.
+- **Buscar la falla con la sierra energizada y el operador al lado** → con -Q1 bloqueado, el óhmetro encuentra esta falla sin riesgo.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M5-029" dificultad={3} tipo="diseno">
+<Enunciado>
+
+**El portón del depósito.** Un depósito de Puerto Cabello (Carabobo) tiene un portón corredizo movido por un motorreductor trifásico de 1 HP (0,75 kW), 208 V. El mando se quemó y te piden diseñar uno nuevo con inversión de giro: -K1 abre y -K2 cierra.
+
+**Datos**
+
+- Potencia: -Q1 → -K1 o -K2 → -F2 → -M1. -K2 intercambia L1 y L3.
+- Mando a 120 V CA entre L1 y N, de tres hilos: -S1 «Paro», -S2 «Abrir», -S3 «Cerrar».
+- Finales de carrera: -S4 «Abierto» y -S5 «Cerrado». Cada uno tiene un NC 11-12 que se abre cuando el portón llega a su extremo.
+- Fotocelda -B1 en la entrada del portón, con salida de relé: ese relé está energizado mientras la fotocelda tiene alimentación y recibe el haz. Su contacto NA 13-14 está cerrado con el haz libre y se abre cuando algo interrumpe el haz.
+- El fabricante del motorreductor pide no invertir el giro en marcha: hay que parar antes de cambiar de sentido.
+- Señalización: -H1 verde «Abriendo», -H3 blanca «Cerrando», -H2 ámbar «Falla».
+
+**Se pide**
+
+1. Escribe o dibuja el circuito de mando, vía por vía, con los enclavamientos necesarios.
+2. ¿Dónde va cada final de carrera? ¿Por qué después del paralelo de la marcha y la retención?
+3. ¿Pones enclavamiento de pulsadores? Justifícalo con los requisitos.
+4. ¿Qué pasa si la palanca de -S4 se rompe y el contacto no abre?
+5. ¿Qué condición debe cumplir la fotocelda para que una falla suya no deje cerrar el portón sin vigilancia? ¿Por qué se usa su 13-14 y no un 11-12?
+6. Después de cambiar la acometida, ¿qué compruebas en el primer arranque?
+
+</Enunciado>
+<Solucion>
+
+**1. Circuito de mando.** Si -K1 y -K2 cerraran a la vez, harían un cortocircuito entre L1 y L3. Por eso cada bobina lleva en serie el NC 21-22 del otro contactor (enclavamiento eléctrico), y las dos se unen con un enclavamiento mecánico.
+
+```esquema titulo="Portón corredizo con finales de carrera y fotocelda" id="ej-m5-029-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Abrir"
+S3 = pulsador "Cerrar"
+S4 = final-de-carrera "Abierto"
+S5 = final-de-carrera "Cerrado"
+B1 = sensor "Haz libre"
+K1 = contactor "Abrir"
+K2 = contactor "Cerrar"
+H1 = lampara verde "Abriendo"
+H3 = lampara blanco "Cerrando"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} S4[11-12] {5} K2[21-22] K1
+via: {3} ( S3[13-14] | K2[13-14] ) {6} S5[11-12] {7} B1[13-14] {8} K1[21-22] K2
+via: K1[43-44] H1
+via: K2[43-44] H3
+via: F2[97-98] H2
+enclavamiento: K1 K2
+potencia: inversion Q1 K1 K2 F2 M1
+```
+
+- Vía 1 (abrir): -F2, -S1, la marcha -S2 en paralelo con la retención -K1 (13-14), el final -S4 y el enclavamiento -K2 (21-22).
+- Vía 2 (cerrar): arranca en el conductor 3, después del paro. Lleva -S3 en paralelo con -K2 (13-14), el final -S5, la fotocelda -B1 (13-14) y el enclavamiento -K1 (21-22).
+- Vías 3 a 5: -H1 por -K1 (43-44), -H3 por -K2 (43-44) y -H2 por -F2 (97-98).
+
+**2. Finales de carrera.** -S4 va en la vía de abrir y -S5 en la de cerrar: cada uno corta solo el movimiento hacia su extremo. Con el portón abierto, -S4 sigue abierto y «Abrir» no hace nada, pero «Cerrar» funciona.
+
+Van después del paralelo porque así cortan las dos ramas. Si -S4 estuviera en serie solo con la retención, mantener pulsado -S2 llevaría el portón más allá del extremo y lo estrellaría contra el tope.
+
+**3. Sin enclavamiento de pulsadores.** Con él, el NC de -S3 en la vía 1 soltaría a -K1 y su NA cerraría -K2 de una vez: el portón invertiría en marcha, justo lo que prohíbe el fabricante. Sin él, pulsar -S3 mientras abre no hace nada, porque el 21-22 de -K1 está abierto en la vía 2. Hay que pulsar -S1 primero.
+
+El enclavamiento eléctrico impide que una bobina entre mientras el otro contactor está cerrado. El mecánico lo respalda si las dos órdenes llegan a la vez o si un contacto principal se suelda.
+
+**4. -S4 no abre.** -K1 sigue cerrado y el portón empuja contra el tope mecánico. El motor queda bloqueado, su corriente sube varias veces sobre la nominal y -F2 dispara en unos segundos, según su clase de disparo.
+
+Mientras tanto la cremallera, el piñón o el riel pueden dañarse. Para limitarlo se usa un segundo final de sobrerrecorrido, más allá de -S4, que corta el mando, o un temporizador que suelte -K1 si el recorrido dura más de lo normal.
+
+Los finales se cablean con su NC por la misma razón que el paro: si se corta un cable, la vía se abre y el portón se detiene.
+
+**5. Fotocelda de seguridad positiva.** <Revision id="ej-m5-029-r01" tipo="seguridad" severidad="media" ref="Instrucciones del fabricante de la fotocelda" confianza="media" estado="pendiente" motivo="Criterio de seguridad positiva para la salida de la fotocelda; confirmar con el fabricante del equipo.">Su contacto en la vía 2 tiene que estar cerrado solo con el haz libre **y** la fotocelda alimentada. Por eso se usa el NA 13-14 de un relé que está energizado mientras recibe el haz: si la fotocelda se queda sin alimentación o se daña, el relé cae, el 13-14 abre y el portón no cierra.</Revision>
+
+En el esquema, dibujado sin tensión, ese 13-14 sale abierto, igual que el 11-14 del relé de supervisión. Un 11-12 también se abriría al interrumpirse el haz, pero quedaría cerrado con la fotocelda sin alimentación: el portón cerraría sin vigilancia. Es la misma lógica del paro NC: la falla tiene que llevar al estado seguro.
+
+<Revision id="ej-m5-029-r03" tipo="normativa" severidad="media" ref="EN 12453" confianza="media" estado="pendiente" motivo="Alcance de las protecciones exigidas a puertas y portones motorizados; confirmar con la edición vigente de la norma y con el fabricante del equipo.">Aun así, la fotocelda sola no basta para un portón automático. Las normas de puertas motorizadas (por ejemplo, la EN 12453, referencia internacional) piden además otras protecciones, como bordes sensibles o limitación de fuerza, según el caso y el fabricante.</Revision>
+
+**6. Primer arranque: el sentido de giro.** Si al cambiar la acometida se intercambiaron dos fases, «Abrir» mueve el portón hacia el cierre. Entonces -S4, que está en la vía de abrir, nunca se acciona en ese recorrido, y el portón choca contra el extremo cerrado.
+
+<Revision id="ej-m5-029-r02" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Prueba funcional de sentido de giro y finales de carrera con tensión; confirmar redacción con la práctica P12 y el módulo 6.">
+Con el portón a mitad de recorrido, la zona despejada y la mano sobre -S1, da un toque a -S2 y confirma que abre. Luego, con el portón en movimiento hacia cada extremo, acciona a mano el final de ese lado: el motor debe parar.
+
+Si el sentido está al revés, abre y bloquea -Q1 e intercambia dos fases entre -F2 y el motor. No cambies los pulsadores de lugar: los finales de carrera quedarían en la vía equivocada.
+</Revision>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Poner el final de carrera solo en serie con la retención** → mantener pulsada la marcha lo puentea; va después del paralelo.
+- **Cruzar los finales** (-S4 en la vía de cerrar) → cada final va en la vía del movimiento que debe detener.
+- **Agregar el enclavamiento de pulsadores «porque es más completo»** → aquí convierte el cambio de sentido en una inversión en marcha que el fabricante no permite.
+- **Usar el 11-12 de la fotocelda porque «abre al cortar el haz»** → también queda cerrado sin alimentación, y una falla de la fotocelda dejaría cerrar el portón sin vigilancia; va el 13-14 del relé energizado con el haz libre.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M5-030" dificultad={3} tipo="escenario" respuesta={{valor:25, unidad:'%', tolerancia:{abs:0.5}}} verificar={{expr:'100*(1-(0.024/0.8)/0.040)'}}>
+<Enunciado>
+
+**El PLC que cuenta de menos.** En una envasadora de Valencia (Carabobo), un PLC cuenta los frascos pequeños (viales) que salen de la llenadora. El sensor fotoeléctrico -B1 va a la entrada %IX0.3. En el programa ladder (IEC 61131-3), un contacto NA de %IX0.3 alimenta un contador CTU, que suma 1 cada vez que el PLC ve que %IX0.3 pasa de 0 a 1.
+
+**Datos**
+
+- Entradas del PLC: 24 V CC, para sensores PNP. El común del grupo de entradas va a M (0 V) y cada entrada se activa cuando recibe +24 V.
+- Sensor original: fotoeléctrico de 3 hilos, salida PNP, NA (se activa con un vial delante). Cables: BN (marrón) a +24 V, BU (azul) a M y BK (negro) a %IX0.3.
+- **Parte A.** El sensor se dañó y lo cambiaron por uno igual por fuera, pero con salida NPN. El LED del sensor parpadea con cada vial; el LED de la entrada %IX0.3 nunca enciende y el contador no avanza.
+- **Parte B.** Ya con un sensor PNP correcto, el contador marca unos 27 000 viales por hora, y la llenadora entrega 36 000.
+- Viales de 24 mm de diámetro, separados 80 mm entre centros, en una banda a 0,8 m/s.
+- El diagnóstico del PLC indica un tiempo de ciclo de 40 ms. Supón que el PLC lee todas las entradas una vez por ciclo, en instantes que no tienen relación con el paso de los viales, y que el sensor y el filtro de entrada no acortan el pulso.
+
+**Se pide**
+
+1. Parte A: ¿por qué la entrada nunca se activa con el sensor NPN? ¿Qué tensión medirías entre %IX0.3 y M con un vial delante?
+2. ¿Por qué no se arregla cambiando en el programa el contacto NA de %IX0.3 por uno NC?
+3. Parte B: calcula cuánto dura el pulso de cada vial y la pausa entre dos viales.
+4. ¿Qué porcentaje de los viales no cuenta el PLC, en promedio? **Escribe el porcentaje en el campo.**
+5. Propón dos soluciones y, para una de ellas, calcula el valor que ajustarías.
+
+</Enunciado>
+<Solucion>
+
+**1. PNP o NPN.** <Revision id="ej-m5-030-r01" tipo="normativa" severidad="baja" ref="IEC 60947-5-2" confianza="alta" estado="pendiente" motivo="Colores de los cables de sensores de 3 hilos de CC según IEC 60947-5-2; confirmar referencia del anexo.">Los dos sensores usan los mismos colores de cable (IEC 60947-5-2): BN al positivo, BU al negativo y BK a la salida.</Revision> Lo que cambia es hacia dónde conmuta la salida:
+
+- **PNP:** al detectar, une BK con +24 V. La carga (la entrada del PLC) va entre BK y M.
+- **NPN:** al detectar, une BK con M (0 V). La carga tiene que ir entre +24 V y BK.
+
+La entrada del PLC tiene su común en M: se activa solo cuando su borne recibe +24 V. Con el sensor NPN, al detectar, BK queda unido a M: la entrada ve **0 V**.
+
+Sin vial, la salida NPN queda abierta y la entrada también ve 0 V. Nunca llega a 24 V, así que el LED de %IX0.3 no enciende. El sensor funciona (su LED lo muestra), pero su tipo no sirve para esa entrada.
+
+<Revision id="ej-m5-030-r02" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Los nombres de los tipos de entrada (tipo P, sumidero, sink) y la posibilidad de cambiar el común dependen del fabricante del PLC.">
+La solución es un sensor PNP como el original. Algunos módulos permiten llevar el común del grupo a +24 V para aceptar sensores NPN, pero eso cambia todas las entradas del grupo, y los demás sensores de la máquina son PNP. Cada fabricante nombra estas entradas a su manera (tipo P, sumidero, sink): revisa el manual.
+</Revision>
+
+**2. Invertir el contacto no sirve.** El contacto del programa pregunta si el borne tiene tensión; no puede leer una señal que nunca llega. Con un contacto NC, %IX0.3 seguiría siempre en 0, el contacto estaría siempre cerrado y el CTU no vería pasar ningún vial. Primero se corrige el cableado; el programa viene después.
+
+**3. Pulso y pausa.** Cada vial tapa el haz mientras recorre su propio diámetro:
+
+$$
+t_p = \frac{d}{v} = \frac{0{,}024\ \text{m}}{0{,}8\ \text{m/s}} = 0{,}030\ \text{s} = 30\ \text{ms}
+$$
+
+$$
+t_{\text{pausa}} = \frac{0{,}080\ \text{m} - 0{,}024\ \text{m}}{0{,}8\ \text{m/s}} = 0{,}070\ \text{s} = 70\ \text{ms}
+$$
+
+donde $d$ es el diámetro del vial y $v$ la velocidad de la banda. Pasa un vial cada 100 ms: 10 viales por segundo, 36 000 por hora.
+
+**4. Viales perdidos.** El PLC mira la entrada una vez cada $T = 40$ ms. El vial se cuenta solo si una lectura cae dentro de su pulso de 30 ms. Como el pulso es más corto que el ciclo, a veces cae entre dos lecturas. La probabilidad de verlo es $t_p / T$:
+
+$$
+\text{Perdidos} = \left(1 - \frac{t_p}{T}\right) \cdot 100\ \% = \left(1 - \frac{30\ \text{ms}}{40\ \text{ms}}\right) \cdot 100\ \% = 25\ \%
+$$
+
+La pausa de 70 ms es mayor que el ciclo, así que entre dos viales siempre hay al menos una lectura en 0: el contador no junta dos viales en uno. Se cuentan $36\,000 \cdot 0{,}75 = 27\,000$ viales por hora, justo lo que marca el contador.
+
+**5. Soluciones.**
+
+- **Entrada de contador rápido.** <Revision id="ej-m5-030-r03" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Disponibilidad y frecuencia máxima de los contadores rápidos según el fabricante del PLC.">Muchos PLC tienen entradas que cuentan pulsos por hardware, sin depender del ciclo; el manual dice cuáles son y hasta qué frecuencia cuentan.</Revision> Es la solución más robusta.
+- **Bajar el tiempo de ciclo.** Pasa las comunicaciones y las tareas lentas a una tarea periódica aparte, hasta que el ciclo quede bien por debajo de 30 ms. <Revision id="ej-m5-030-r04" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Tiempo de filtro de entrada configurable según el fabricante del PLC.">Revisa además el filtro de entrada del PLC: un filtro largo se come los pulsos cortos.</Revision>
+- **Alargar el pulso en el sensor.** <Revision id="ej-m5-030-r05" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Función de retardo a la desconexión (alargamiento de pulso) disponible solo en algunos sensores.">Algunos sensores tienen una función de retardo a la desconexión que alarga cada pulso un tiempo ajustable.</Revision> Abajo calculas ese tiempo.
+
+Si alargas el pulso un tiempo $X$, el pulso crece y la pausa se acorta. Los dos tienen que durar, cada uno, al menos un ciclo de 40 ms:
+
+$$
+30 + X \geq 40 \Rightarrow X \geq 10\ \text{ms} \qquad 70 - X \geq 40 \Rightarrow X \leq 30\ \text{ms}
+$$
+
+Con $X = 20$ ms, pulso y pausa quedan en 50 ms, con margen a los dos lados.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Pensar que PNP y NPN son intercambiables porque usan los mismos colores** → los colores son iguales, pero la salida conmuta a polos opuestos.
+- **Dar el sensor por bien conectado porque su LED parpadea** → ese LED indica que detecta; el que dice si la señal llega es el LED de la entrada del PLC.
+- **Responder 75 %** → esa es la fracción que sí se cuenta ($30/40$); se pierde el 25 %.
+- **Alargar el pulso sin límite** → si pasa de 30 ms, la pausa queda por debajo del ciclo y el PLC empieza a juntar viales.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>

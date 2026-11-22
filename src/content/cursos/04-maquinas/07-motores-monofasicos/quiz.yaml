@@ -1,0 +1,97 @@
+# Autoevaluación de M4-L07 · Motores monofásicos: fase partida, capacitor y usos
+# 8 preguntas; p04, p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "¿Por qué un motor monofásico con un solo devanado no arranca solo?"
+    opciones:
+      - { texto: "Porque su campo magnético es pulsante: no gira y, con el rotor quieto, el par neto es cero.", correcta: true, retro: "Correcto: el campo crece, se anula y se invierte en el mismo eje. Empuja igual hacia los dos lados, así que el rotor no sabe hacia dónde girar." }
+      - { texto: "Porque la tensión monofásica es demasiado baja para mover el rotor.", retro: "No es cuestión de tensión: aun con la tensión nominal, un campo pulsante no da par de arranque. Con el eje empujado, el mismo motor sí sigue girando." }
+      - { texto: "Porque el rotor de jaula de ardilla no funciona con corriente alterna.", retro: "El rotor de jaula es justamente el de los motores de inducción de CA. Lo que falta al arrancar es un campo que gire, no otro rotor." }
+      - { texto: "Porque el protector térmico está abierto hasta que el motor se calienta.", retro: "Es al revés: el protector térmico está cerrado en frío y abre cuando el motor se calienta demasiado." }
+    explicacion: "Un solo devanado alimentado con una fase produce un campo pulsante. Con el rotor quieto no hay par neto. Por eso todos los motores monofásicos llevan un recurso de arranque: un devanado auxiliar con su corriente desfasada, a veces ayudado por un capacitor."
+    dificultad: 1
+
+  - id: p02
+    tipo: relacionar
+    enunciado: "Relaciona cada tipo de motor con la característica que lo identifica."
+    pares:
+      - { izquierda: "Fase partida", derecha: "Auxiliar de alambre fino con interruptor centrífugo, sin capacitor" }
+      - { izquierda: "Arranque por capacitor", derecha: "Capacitor electrolítico e interruptor centrífugo en serie con el auxiliar" }
+      - { izquierda: "Capacitor permanente (PSC)", derecha: "Capacitor de marcha siempre conectado, sin interruptor centrífugo" }
+      - { izquierda: "Capacitor de dos valores", derecha: "Capacitor de arranque y capacitor de marcha en el mismo motor" }
+    explicacion: "El de fase partida logra el desfase con la resistencia del auxiliar. El de arranque por capacitor añade un electrolítico que sale con el centrífugo y da par alto. El PSC deja el auxiliar y el capacitor de marcha siempre conectados. El de dos valores arranca con los dos capacitores y sigue solo con el de marcha."
+    dificultad: 1
+
+  - id: p03
+    tipo: numerica
+    enunciado: "La etiqueta de un capacitor de marcha dice 45 µF ±6 %, 370 V. ¿Cuál es la capacitancia mínima aceptable?"
+    respuesta: { valor: 42.3, unidad: "µF", tolerancia: { abs: 0.1 }, decimales: 1 }
+    verificar: { expr: "45*0.94" }
+    erroresComunes:
+      - { valor: 47.7, tolerancia: { abs: 0.1 }, retro: "Ese es el máximo: 45 × 1,06. El mínimo resta el 6 %." }
+      - { valor: 39, tolerancia: { abs: 0.1 }, retro: "Restaste 6 µF en lugar del 6 %: el 6 % de 45 µF es 2,7 µF." }
+      - { valor: 2.7, tolerancia: { abs: 0.1 }, retro: "2,7 µF es la tolerancia (6 % de 45 µF), no el valor mínimo: réstala de 45 µF." }
+    explicacion: "El 6 % de 45 µF es 2,7 µF: el mínimo es 45 × 0,94 = 42,3 µF y el máximo 45 × 1,06 = 47,7 µF. Una lectura fuera de ese rango indica que el capacitor debe cambiarse por uno de 45 µF y 370 V o más."
+    dificultad: 1
+
+  - id: p04
+    tipo: ordenar
+    repasoDe: M2-L02
+    enunciado: "Ordena los pasos para probar el capacitor de marcha de una bomba monofásica."
+    elementos:
+      - "Abre el interruptor del circuito, bloquéalo y etiquétalo."
+      - "Verifica ausencia de tensión en los bornes del motor con un voltímetro probado."
+      - "Descarga el capacitor con una resistencia de unos 20 kΩ y 5 W con pinzas aisladas."
+      - "Mide 0 V entre los bornes del capacitor."
+      - "Retira y anota sus cables, y mide la capacitancia con el multímetro."
+      - "Compara la lectura con la tolerancia de la etiqueta."
+    explicacion: "Primero se deja el circuito sin tensión y bloqueado, y se verifica. El capacitor puede seguir cargado aunque el circuito esté abierto: se descarga con resistencia y se confirma 0 V. Solo entonces se desconecta y se mide su capacitancia, y se compara con el rango de la etiqueta."
+    dificultad: 2
+
+  - id: p05
+    tipo: opcion-unica
+    enunciado: "Un compresor de taller con motor de arranque por capacitor zumba y no arranca; si alguien le gira la polea, arranca hacia ese lado. ¿Cuál es la causa más probable?"
+    opciones:
+      - { texto: "El capacitor de arranque o el interruptor centrífugo están abiertos.", correcta: true, retro: "Correcto: el devanado principal funciona, porque el motor sigue girando una vez empujado. Lo que no actúa es el circuito de arranque: auxiliar, capacitor o contacto centrífugo." }
+      - { texto: "El interruptor centrífugo está pegado cerrado.", retro: "Con el centrífugo pegado cerrado el motor sí arranca; el problema aparece después, cuando el auxiliar se recalienta en marcha." }
+      - { texto: "El devanado principal está abierto.", retro: "Con el principal abierto el motor no seguiría girando aunque lo empujaran: el principal es el que trabaja en marcha." }
+      - { texto: "La alimentación tiene fase y neutro invertidos.", retro: "Intercambiar fase y neutro no afecta el arranque ni el giro: invierte a la vez los dos devanados." }
+    explicacion: "Si el motor zumba, no arranca, pero sigue girando cuando se le da impulso, el principal está bien y falla el circuito de arranque. Se diagnostica sin tensión: descargando y midiendo el capacitor y revisando la continuidad del interruptor centrífugo. Empujar una polea de un motor energizado es peligroso."
+    dificultad: 2
+
+  - id: p06
+    tipo: verdadero-falso
+    enunciado: "Para invertir el giro de un motor monofásico basta con intercambiar los dos cables de la alimentación."
+    respuesta: false
+    retroVerdadero: "Es falso: al intercambiar la alimentación se invierten a la vez el principal y el auxiliar, y el campo sigue girando hacia el mismo lado."
+    retroFalso: "Correcto: hay que intercambiar las puntas de un solo devanado, casi siempre el auxiliar (T5 con T8), según el diagrama de la placa."
+    explicacion: "El sentido lo decide qué corriente adelanta, la del principal o la del auxiliar. Si inviertes las dos, la relación entre ellas no cambia. En el trifásico se intercambian dos fases (M4-L03); en el monofásico, las puntas de un devanado, con el motor parado y desconectado."
+    dificultad: 1
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M4-L03
+    enunciado: "Un motor monofásico de 4 polos trabaja a 60 Hz. ¿Cuál es su velocidad sincrónica?"
+    respuesta: { valor: 1800, unidad: "rpm", tolerancia: { abs: 1 }, decimales: 0 }
+    verificar: { expr: "120*60/4" }
+    erroresComunes:
+      - { valor: 3600, tolerancia: { abs: 1 }, retro: "Usaste 2 en lugar de 4 en el denominador: P es el número de polos, no de pares de polos." }
+      - { valor: 900, tolerancia: { abs: 1 }, retro: "Usaste 8 polos. Con la fórmula $n_s = 120 f / P$, P = 4." }
+      - { valor: 1750, tolerancia: { abs: 1 }, retro: "1750 rpm es una velocidad típica de placa, ya con deslizamiento. La sincrónica es la del campo: 1800 rpm." }
+    explicacion: "$n_s = 120 \\cdot f / P = 120 \\cdot 60 / 4 = 1800$ rpm. El rotor gira algo más lento, por el deslizamiento. En el motor de fase partida, el interruptor centrífugo abre hacia el 70 a 80 % de ese valor."
+    dificultad: 1
+
+  - id: p08
+    tipo: numerica
+    repasoDe: M1-L07
+    enunciado: "¿Cuál es la reactancia capacitiva de un capacitor de marcha de 10 µF a 60 Hz?"
+    respuesta: { valor: 265.3, unidad: "Ω", tolerancia: { rel: 0.01 }, decimales: 1 }
+    verificar: { expr: "1/(2*pi*60*10e-6)" }
+    erroresComunes:
+      - { valor: 0.00377, tolerancia: { rel: 0.02 }, retro: "Calculaste 2πfC; la reactancia capacitiva es su inverso: 1 / (2πfC)." }
+      - { valor: 1666.7, tolerancia: { rel: 0.01 }, retro: "Olvidaste el 2π: $X_C = 1/(2\\pi f C)$." }
+    explicacion: "$X_C = \\dfrac{1}{2\\pi f C} = \\dfrac{1}{2\\pi \\cdot 60 \\cdot 10 \\cdot 10^{-6}} = 265{,}3\\ \\Omega$. Esa reactancia, en serie con el auxiliar, hace que su corriente adelante respecto a la del principal."
+    dificultad: 2

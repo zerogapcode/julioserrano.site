@@ -1,0 +1,33 @@
+# Términos que usa M3-L09 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: sistema-de-electrodos-de-puesta-a-tierra
+    termino: "sistema de electrodos de puesta a tierra"
+    ingles: "grounding electrode system"
+    categoria: instalaciones
+    definicion: "Conjunto de todos los electrodos presentes en un edificio (tubería metálica de agua, estructura metálica, electrodo empotrado en concreto, anillo, varillas) unidos entre sí, según el CEN, Sección 250.50."
+    relacionados: [electrodo-de-puesta-a-tierra, conductor-del-electrodo-de-puesta-a-tierra, varilla-de-puesta-a-tierra]
+    leccion: M3-L09
+  - slug: electrodo-empotrado-en-concreto
+    termino: "electrodo empotrado en concreto"
+    ingles: "concrete-encased electrode"
+    categoria: instalaciones
+    definicion: "Electrodo formado por la cabilla o un conductor de cobre desnudo embebido en el concreto de la fundación, en contacto con el suelo, según el CEN, Sección 250.52."
+    sinonimos: ["electrodos empotrados en concreto", "electrodo Ufer"]
+    relacionados: [sistema-de-electrodos-de-puesta-a-tierra, electrodo-de-puesta-a-tierra]
+    leccion: M3-L09
+  - slug: puente-de-union-del-sistema
+    termino: "puente de unión del sistema"
+    ingles: "system bonding jumper"
+    categoria: instalaciones
+    definicion: "Conexión entre el conductor puesto a tierra y el conductor de puesta a tierra de equipos de un sistema derivado separadamente, en la fuente o en su primer medio de desconexión."
+    relacionados: [puente-de-union-principal, sistema-derivado-separadamente]
+    leccion: M3-L09
+  - slug: electrodo-auxiliar
+    termino: "electrodo auxiliar"
+    ingles: "auxiliary grounding electrode"
+    categoria: instalaciones
+    definicion: "Electrodo adicional unido al conductor de puesta a tierra de equipos de una máquina o estructura; está permitido, pero no reemplaza a ese conductor como camino de la corriente de falla."
+    sinonimos: ["electrodos auxiliares"]
+    relacionados: [conductor-de-puesta-a-tierra-de-equipos, trayectoria-de-la-corriente-de-falla]
+    leccion: M3-L09

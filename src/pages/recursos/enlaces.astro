@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/site/Breadcrumbs.astro';
+import Icono from '../../components/site/Icono.astro';
+import { mostrarTodo } from '../../lib/content/publish.ts';
+import { cargarEnlaces } from '../../components/curso/datos.ts';
+import { COSTOS_ENLACE_UI, fecha, IDIOMAS_UI, plural, t, TIPOS_ENLACE_UI } from '../../i18n/ui.ts';
+
+const revision = mostrarTodo();
+const categorias = (await cargarEnlaces())
+  .sort((a, b) => a.data.orden - b.data.orden)
+  .map((c) => ({
+    ...c.data,
+    enlaces: c.data.enlaces.filter((e) => e.estado === 'activo' || (revision && e.estado === 'por-verificar')),
+  }))
+  .filter((c) => c.enlaces.length > 0);
+const total = categorias.reduce((s, c) => s + c.enlaces.length, 0);
+---
+<BaseLayout
+  titulo="Enlaces útiles"
+  descripcion="Enlaces verificados para electricistas en Venezuela: organismos, normas de libre consulta, guías de fabricantes, software de simulación y formación gratuita."
+>
+  <Breadcrumbs migas={[{ nombre: 'Inicio', url: '/' }, { nombre: 'Recursos', url: '/recursos/' }, { nombre: 'Enlaces útiles' }]} />
+  <header class="pagina-cab">
+    <p class="eyebrow">// Recursos · Enlaces</p>
+    <h1>Enlaces útiles</h1>
+    <p class="lead">
+      Sitios oficiales, guías técnicas y programas gratuitos que vale la pena conocer. Revisamos cada enlace antes de
+      publicarlo y de nuevo cada mes. Nunca enlazamos copias no autorizadas de normas.
+    </p>
+    {total > 0 && <p class="seccion-nota">{plural(total, 'enlace', 'enlaces')} · {plural(categorias.length, 'categoría', 'categorías')}</p>}
+  </header>
+
+  {categorias.length === 0 && <p class="seccion proximamente">{t('estado.proximamente')}</p>}
+
+  {categorias.length > 1 && (
+    <nav class="enl-indice" aria-label="Categorías de enlaces">
+      <ul>
+        {categorias.map((c) => <li><a href={`#${c.categoria}`}>{c.titulo}</a></li>)}
+      </ul>
+    </nav>
+  )}
+
+  {categorias.map((c) => (
+    <section class="seccion" id={c.categoria} aria-labelledby={`${c.categoria}-tit`}>
+      <div class="seccion-cab">
+        <h2 id={`${c.categoria}-tit`}>{c.titulo}</h2>
+        <span class="seccion-nota">{plural(c.enlaces.length, 'enlace', 'enlaces')}</span>
+      </div>
+      {c.descripcion && <p class="enl-desc-cat">{c.descripcion}</p>}
+      <ul class="enl-lista">
+        {c.enlaces.map((e) => (
+          <li class="enl-item">
+            <a class="enl-titulo" href={e.url} rel="noopener noreferrer" hreflang={e.idioma}>
+              {e.titulo}
+              <Icono nombre="externo" tam={16} />
+              <span class="visually-hidden"> (sitio externo{e.idioma !== 'es' ? `, en ${IDIOMAS_UI[e.idioma]?.toLowerCase()}` : ''})</span>
+            </a>
+            <p class="enl-desc">{e.descripcion}</p>
+            <p class="enl-meta">
+              <span class="insignia">{TIPOS_ENLACE_UI[e.tipo] ?? e.tipo}</span>
+              <span class="insignia">{COSTOS_ENLACE_UI[e.costo] ?? e.costo}</span>
+              {e.idioma !== 'es' && <span class="insignia">{IDIOMAS_UI[e.idioma] ?? e.idioma}</span>}
+              {e.registro && e.costo !== 'gratis-con-registro' && <span class="insignia">Requiere registro</span>}
+              {e.estado === 'por-verificar' && <span class="insignia insignia-retenida">Por verificar</span>}
+              <span class="enl-fecha">Verificado: {fecha(e.verificado)}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>
+
+<style>
+  .enl-indice { padding: 20px 0 0; }
+  .enl-indice ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .enl-indice a {
+    display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--line-2);
+    font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); text-decoration: none;
+  }
+  .enl-indice a:hover { border-color: var(--accent); color: #fff; }
+  .enl-desc-cat { margin: 0; max-width: 68ch; color: var(--muted); }
+  .enl-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+  .enl-item { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+  .enl-titulo {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-weight: 600; font-size: 19px;
+    color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 4px; overflow-wrap: anywhere;
+  }
+  .enl-titulo :global(svg) { flex-shrink: 0; color: var(--muted); }
+  .enl-titulo:hover { color: #fff; }
+  .enl-desc { margin: 0; font-size: 16px; line-height: 1.5; color: var(--muted); }
+  .enl-meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .enl-fecha { font-family: var(--mono); font-size: 12px; color: var(--muted-2); }
+</style>

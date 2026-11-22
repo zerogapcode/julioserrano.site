@@ -1,0 +1,235 @@
+---
+codigo: M5-L08
+titulo: "Arrancadores suaves y variadores de frecuencia"
+descripcion: "Cómo arrancan un motor el arrancador suave y el variador de frecuencia, cómo se conectan y qué parámetros básicos se cargan sin poner en riesgo el equipo ni a nadie."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Comparar la corriente de arranque del arranque directo, el estrella–triángulo, el arrancador suave y el variador de frecuencia."
+  - "Explicar cómo el arrancador suave regula la tensión con tiristores y para qué sirve su contactor de bypass."
+  - "Identificar los bloques del variador (rectificador, bus de CC, inversor con IGBT) y calcular la tensión de salida con la relación V/f."
+  - "Conectar la potencia (L1-L2-L3 y U-V-W) y el mando (DI y AI) de un variador y cargar sus parámetros básicos."
+  - "Relacionar las fallas OC, OV y UV con su causa más probable y aplicar la espera de descarga del bus de CC."
+terminosClave:
+  - { slug: arrancador-suave, definicion: "Equipo electrónico que sube poco a poco la tensión del motor durante el arranque para reducir la corriente y el golpe mecánico." }
+  - { slug: tiristor, definicion: "Semiconductor de potencia que conduce cuando recibe un pulso en su compuerta y deja de conducir cuando la corriente pasa por cero." }
+  - { slug: contactor-de-bypass, definicion: "Contactor que puentea los tiristores del arrancador suave cuando el motor llega a su velocidad, para que no se calienten en servicio." }
+  - { slug: variador-de-frecuencia, definicion: "Equipo que convierte la red de 60 Hz en una tensión de frecuencia y amplitud variables para regular la velocidad del motor." }
+  - { slug: bus-de-cc, definicion: "Etapa intermedia del variador, con condensadores, donde la tensión rectificada queda en corriente continua; sigue cargada después de apagar." }
+  - { slug: modulacion-por-ancho-de-pulso, definicion: "Técnica con la que el inversor conmuta el bus de CC en pulsos de ancho variable para formar una tensión alterna de la frecuencia deseada." }
+prerrequisitos: [M4-L03, M4-L04, M5-L03, M5-L04]
+repasoDe: [M4-L03, M5-L04, M5-L06]
+herramientas:
+  - { tipo: simulador, id: variador-de-frecuencia, retos: [r1, r3, r7] }
+practicas: [P16]
+fichas: []
+normas: ["CEN, Sección 430.122", "IEC 61800-5-1", "IEC 60947-4-2", "IEEE 519"]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En una planta de alimentos de Aragua, la cinta que lleva las cajas al paletizador arrancaba directo: cada arranque daba un tirón que volcaba cajas y un bajón que hacía parpadear las lámparas del galpón. Le pusieron un variador de frecuencia y ahora sale despacio, sin tirón, y el operador ajusta la velocidad con un potenciómetro. A la semana, el mismo variador dispara cada vez que alguien abre el contactor de salida «para parar más rápido». En esta lección aprendes cómo funcionan estos equipos, cómo se conectan y qué no se debe hacer.
+
+## Antes de empezar
+
+<Comprueba pregunta="Un motor de 4 polos a 60 Hz gira a 1765 rpm. ¿Cuál es su velocidad sincrónica y de qué depende?">1800 rpm, porque $n_s = 120 f / P = 120 \cdot 60 / 4$. Depende de la frecuencia y del número de polos; si cambias la frecuencia, cambia la velocidad. Esa es la idea del variador.</Comprueba>
+
+<Comprueba pregunta="En el arranque directo, ¿cuántas veces la corriente de placa toma el motor durante el arranque?">Suele tomar de 5 a 8 veces la corriente de placa durante unos segundos (M5-L04). Con estrella–triángulo baja a cerca de un tercio de ese valor (M5-L06).</Comprueba>
+
+## Cuatro formas de arrancar un motor
+
+Arrancar un motor de inducción es sacarlo del reposo hasta su velocidad. Con el rotor parado, el deslizamiento es 100 % y el motor se comporta casi como un transformador en cortocircuito: por eso toma tanta corriente. Cada método de arranque ataca ese pico de una forma distinta.
+
+El arranque directo aplica de golpe la tensión plena: es barato y da todo el par, pero también todo el pico de corriente y un golpe mecánico en acoples, correas y engranajes. El estrella–triángulo reduce la tensión de cada devanado a $1/\sqrt{3}$: corriente y par bajan a un tercio, pero al pasar a triángulo hay un segundo pico.
+
+El arrancador suave y el variador son electrónicos. El primero sube la tensión poco a poco a 60 Hz fijos; el segundo cambia a la vez la frecuencia y la tensión, y el motor arranca casi con su corriente nominal. El variador, además, regula la velocidad en servicio: el arrancador suave no.
+
+<Figura src="./img/m5-l08-f01.svg" alt="Comparación de la corriente de arranque típica, en múltiplos de la corriente nominal: arranque directo de 5 a 8 veces, estrella–triángulo de 2 a 2,7 veces, arrancador suave de 2 a 4 veces según su ajuste y variador de 1 a 1,5 veces." pie="Corriente de arranque típica de cada método. Son rangos orientativos: el valor real depende del motor, de la carga y del ajuste." />
+
+<Revision id="m5-l08-r01" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Rangos típicos de corriente de arranque por método tomados de catálogos y literatura técnica general; dependen del motor (letra de código), de la carga y del ajuste del equipo.">
+Como orden de magnitud, el arrancador suave arranca con 2 a 4 veces la corriente nominal, según el límite que ajustes, y el variador con 1 a 1,5 veces, según la carga y la rampa.
+</Revision>
+
+<Comprueba pregunta="Una bomba necesita arrancar con poco golpe y después trabaja siempre a la misma velocidad. ¿Qué método le basta?">Un arrancador suave: reduce el pico de corriente y el golpe de ariete en la tubería, y no hace falta regular la velocidad. Si además quisieras ajustar el caudal cambiando la velocidad, necesitarías un variador.</Comprueba>
+
+## El arrancador suave: tiristores, rampa y bypass
+
+En cada fase, el arrancador suave tiene dos tiristores en antiparalelo: uno conduce el semiciclo positivo y el otro el negativo. Cada tiristor empieza a conducir cuando recibe un pulso en su compuerta y se apaga solo cuando la corriente pasa por cero. Si el pulso llega tarde en cada semiciclo, al motor llega solo un trozo de la onda y su tensión eficaz baja.
+
+Durante la rampa de aceleración, el equipo adelanta poco a poco los pulsos: la tensión sube desde un valor inicial, por ejemplo 40 %, hasta 100 %. Como la frecuencia sigue siendo 60 Hz, la corriente baja en proporción a la tensión, pero el par baja con su cuadrado: con media tensión, el motor da solo un cuarto de su par de arranque.
+
+<Formula nombre="Par con tensión reducida" variables={[{s:'T', d:'par de arranque con la tensión reducida', u:'N·m'}, {s:'T_{\\text{plena}}', d:'par de arranque a tensión plena', u:'N·m'}, {s:'V', d:'tensión aplicada al motor', u:'V'}, {s:'V_n', d:'tensión nominal', u:'V'}]}>
+
+$$
+T = T_{\text{plena}} \cdot \left( \frac{V}{V_n} \right)^2
+$$
+
+</Formula>
+
+Por eso el arrancador suave conviene en bombas centrífugas, ventiladores y compresores que arrancan con poca carga; no en una trituradora llena o una cinta cargada en subida. Muchos equipos tienen, además de la rampa, un límite de corriente (por ejemplo 3 veces la nominal) y una rampa de parada, útil en bombas para evitar el golpe de ariete.
+
+Cuando el motor llega a su velocidad, cierra el contactor de bypass y puentea los tiristores. Así dejan de calentarse y el tablero no necesita tanta ventilación. Si el bypass es externo, el relé térmico va aguas abajo de los dos caminos, para que vea la corriente del motor siempre.
+
+<Figura src="./img/m5-l08-f02.svg" alt="Circuito de potencia de un arrancador suave: -Q1 y -K1 alimentan los tiristores en antiparalelo de -T1, con el contactor de bypass -K2 en paralelo; después van -F2 y el motor -M1. A la derecha, la tensión del motor sube en rampa desde 40 % hasta 100 % y en ese momento cierra -K2." pie="Arrancador suave con bypass externo. Se dibuja una sola fase; las otras dos son iguales. -F2 queda aguas abajo del paralelo y mide la corriente en la rampa y con el bypass cerrado." />
+
+<Revision id="m5-l08-r02" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Tensión inicial, límite de corriente, tiempos de rampa y existencia de bypass interno y protección electrónica de sobrecarga dependen del modelo de arrancador suave.">
+La tensión inicial, el límite de corriente, los tiempos de rampa y si el bypass y la protección de sobrecarga vienen incorporados dependen del modelo: ajústalos según el fabricante.
+</Revision>
+
+<Comprueba pregunta="¿Por qué un arrancador suave con bypass ya cerrado no ahorra energía en servicio?">Porque con el bypass cerrado el motor queda conectado directo a la red, a 60 Hz y tensión plena, igual que con un contactor. El arrancador suave solo actúa en el arranque y en la parada.</Comprueba>
+
+## El variador por dentro: rectificador, bus de CC e inversor
+
+El variador de frecuencia tiene tres etapas de potencia. El rectificador, con seis diodos, convierte la red trifásica en corriente continua. El bus de CC guarda esa energía en condensadores grandes. El inversor, con seis IGBT, vuelve a formar una tensión alterna trifásica, pero de la frecuencia y la amplitud que pide el control.
+
+<Formula nombre="Tensión del bus de CC (en vacío)" variables={[{s:'V_{CC}', d:'tensión del bus de CC', u:'V'}, {s:'V_L', d:'tensión de línea de la red', u:'V'}]}>
+
+$$
+V_{CC} \approx \sqrt{2} \cdot V_L
+$$
+
+</Formula>
+
+Con una red de 480 V, el bus queda cerca de 679 V en vacío y algo menos, unos 650 V, con carga. Esa tensión continua es mayor que la de la red y es la que encuentras en los bornes del bus, también después de apagar.
+
+Los IGBT conmutan miles de veces por segundo. Con la modulación por ancho de pulso (PWM), el inversor hace pulsos anchos donde la senoide debe ser alta y angostos donde debe ser baja. El devanado del motor, que es inductivo, suaviza esos pulsos y la corriente sale casi senoidal.
+
+Para que el motor dé su par sin saturarse, el control V/f mantiene constante la relación entre tensión y frecuencia. Un motor de 460 V y 60 Hz trabaja con 7,67 V/Hz: a 30 Hz recibe unos 230 V y gira a la mitad de la velocidad.
+
+<Formula nombre="Control V/f" variables={[{s:'V', d:'tensión de salida a la frecuencia f', u:'V'}, {s:'V_n', d:'tensión nominal del motor', u:'V'}, {s:'f', d:'frecuencia de salida', u:'Hz'}, {s:'f_n', d:'frecuencia nominal del motor', u:'Hz'}]}>
+
+$$
+V = V_n \cdot \frac{f}{f_n}
+$$
+
+</Formula>
+
+Por encima de 60 Hz la tensión ya no puede subir: el motor gira más rápido pero pierde par. A muy baja frecuencia, el ventilador propio del motor enfría poco: si trabaja mucho tiempo lento y con carga, puede necesitar ventilación forzada.
+
+<Figura src="./img/m5-l08-f03.svg" alt="Diagrama de bloques del variador: la red trifásica de 480 V y 60 Hz entra al rectificador de diodos, pasa al bus de CC de unos 650 a 680 V con condensadores, y el inversor con IGBT forma por PWM la tensión variable que llega al motor por U-V-W. La tarjeta de control recibe las entradas DI y AI y manda el inversor." pie="Bloques del variador. Debajo de cada etapa, la forma de onda: alterna de la red, continua en el bus, pulsos PWM a la salida y corriente casi senoidal en el motor." />
+
+<Comprueba pregunta="Con P01 = 460 V y P03 = 60 Hz, ¿qué tensión entrega el variador a 15 Hz?">115 V: $460 \cdot 15 / 60 = 115$ V. La relación V/f se mantiene en 7,67 V/Hz.</Comprueba>
+
+## Conexión, parámetros y fallas típicas
+
+La red entra por L1-L2-L3 y el motor sale por U-V-W, con el conductor de puesta a tierra de equipos (PE) en los dos lados. Si conectas la red a U-V-W, al energizar dañas el inversor. Para invertir el giro lo normal es usar la entrada de «atrás» o el parámetro de sentido; cruzar dos fases de salida también lo invierte, pero solo con el variador sin tensión y bloqueado, nunca con la red conectada a U-V-W.
+
+<Revision id="m5-l08-r03" tipo="normativa" severidad="media" ref="CEN, Sección 430.122(A)" confianza="media" estado="pendiente" motivo="Requisito del NEC 2005/2008, Artículo 430 Parte X (sistemas de accionamiento de velocidad ajustable); confirmar numeración y texto en el CEN 2009.">
+El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) pide que los conductores que alimentan el variador tengan una ampacidad de al menos 125 % de su corriente nominal de entrada <Norma ref="CEN, Sección 430.122(A)" />. La corriente de entrada sale de la placa del variador, no de la del motor.
+</Revision>
+
+<Revision id="m5-l08-r04" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Prácticas de instalación (cable apantallado, conexión de la pantalla, separación de cables, contactor de salida, alimentación monofásica y su desclasificación) que cada fabricante detalla en su manual.">
+Entre el variador y el motor usa cable apantallado, con la pantalla unida a tierra en los dos extremos y separado de los cables de mando. Si hay contactor de salida -K2, maniobra solo con el motor parado: abrirlo en marcha corta la corriente de golpe y cerrarlo con el variador entregando tensión equivale a un arranque directo. Alimentar un variador trifásico con una sola fase exige desclasificarlo, a menudo hasta la mitad de su corriente, según el fabricante.
+</Revision>
+
+El mando va por la regleta de control. Las entradas digitales (DI) reciben órdenes de 24 V CC: marcha adelante, atrás, rearme. Las entradas analógicas (AI) reciben la referencia de velocidad: un potenciómetro de 0-10 V o un transmisor de 4-20 mA. Un selector en DI1 es mando de dos hilos: si vuelve la energía con él cerrado, la máquina puede arrancar sola.
+
+<Figura src="./img/m5-l08-f04.svg" alt="Conexión de un variador: la red pasa por -Q1 a los bornes L1, L2, L3 y PE; de U, V, W y PE sale un cable apantallado al motor -M1 con la pantalla a tierra en los dos extremos. En la regleta de control, -S1 une +24 V con DI1 para la marcha y el potenciómetro -R1 va entre +10 V, AI1 y GND como referencia; AI2 recibe 4-20 mA de un transmisor." pie="Conexión de potencia y de mando. La red nunca va a U-V-W; los cables de mando van separados del cable del motor." />
+
+<Tabla titulo="Parámetros básicos (numeración del simulador del sitio)">
+
+| Parámetro | Qué es | Qué se carga |
+|---|---|---|
+| P01 a P04 | Tensión, corriente, frecuencia y velocidad del motor | Los datos de placa |
+| P05 y P06 | Tiempos de aceleración y desaceleración | Según la carga y su inercia |
+| P07 y P08 | Frecuencias mínima y máxima | Los límites del proceso |
+| P09 y P10 | Fuente de mando y de referencia | Teclado o bornes; teclado o AI1 |
+
+</Tabla>
+
+P02 es clave: con la corriente de placa el variador calcula la protección térmica del motor. Las fallas más comunes son tres. Sobrecorriente (OC): rampa de aceleración demasiado corta o carga trabada. Sobretensión del bus (OV): frenar rápido una carga de gran inercia, que devuelve energía al bus; se corrige alargando la rampa o con una resistencia de frenado. Subtensión (UV): un hueco de tensión o una fase perdida.
+
+<Revision id="m5-l08-r05" tipo="normativa" severidad="baja" ref="IEEE 519-2022" confianza="media" estado="pendiente" motivo="Descripción general de armónicos y corrientes en rodamientos; la IEEE 519 es referencia internacional y sus límites se aplican en el punto de conexión común, no en cada equipo.">
+El rectificador toma corriente en pulsos y llena la red de armónicos (M2-L08); se reducen con reactancias o filtros, y la IEEE 519, referencia internacional usada en la industria venezolana, fija límites en el punto de conexión. Los pulsos de salida también pueden inducir corrientes en los rodamientos del motor y picarlos: el cable apantallado y una buena puesta a tierra las reducen.
+</Revision>
+
+<Comprueba pregunta="Al parar un ventilador grande en 3 s, el variador dispara por OV. ¿Por qué y cómo lo corriges?">Al frenar rápido, la inercia del ventilador hace trabajar al motor como generador y devuelve energía al bus de CC, que sube de su límite. Se corrige alargando la rampa de desaceleración, con parada libre o con una resistencia de frenado.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Velocidad de una cinta a 45 Hz con referencia por AI1" verificar={[{expr:'460/60', esperado:7.667}, {expr:'460*45/60', esperado:345}, {expr:'120*45/4 - (1800-1765)', esperado:1315}, {expr:'(45-10)/(60-10)*10', esperado:7}, {expr:'10*45/60', esperado:7.5}, {expr:'45*1765/60', esperado:1323.75}]}>
+  <Datos>Motor -M1: 460 V · 60 Hz · 12,5 A · 1765 rpm · 4 polos. Variador: P07 = 10 Hz, P08 = 60 Hz, P05 = 10 s, referencia por AI1 de 0-10 V. La cinta debe trabajar a 45 Hz.</Datos>
+  <Paso n="1" titulo="Relación V/f">$V/f = 460\ \text{V} / 60\ \text{Hz} = 7{,}67\ \text{V/Hz}$ <Porque>Con P01 y P03 cargados desde la placa, el variador mantiene esa relación hasta la frecuencia nominal.</Porque></Paso>
+  <Paso n="2" titulo="Tensión de salida a 45 Hz">$V = 460\ \text{V} \cdot \dfrac{45}{60} = 345\ \text{V}$ <Porque>Tensión y frecuencia bajan en la misma proporción: el flujo del motor no cambia y el par disponible se mantiene.</Porque></Paso>
+  <Paso n="3" titulo="Velocidad aproximada">$n_s = \dfrac{120 \cdot 45}{4} = 1350\ \text{rpm}$; el deslizamiento a plena carga es $1800 - 1765 = 35\ \text{rpm}$, así que $n \approx 1350 - 35 = 1315\ \text{rpm}$. <Porque>Con control V/f y el mismo par, el motor resbala casi las mismas rpm a cualquier frecuencia.</Porque></Paso>
+  <Paso n="4" titulo="Tensión en AI1">$V_{AI1} = \dfrac{45 - 10}{60 - 10} \cdot 10\ \text{V} = 7{,}0\ \text{V}$ <Porque>0 V equivale a P07 (10 Hz) y 10 V a P08 (60 Hz): la escala es lineal entre esos dos puntos.</Porque></Paso>
+  <Paso n="5" titulo="Tiempo de subida">$t = 10\ \text{s} \cdot \dfrac{45}{60} = 7{,}5\ \text{s}$ <Porque>P05 es el tiempo de 0 Hz a la frecuencia máxima P08; para llegar a 45 Hz se usa la parte proporcional.</Porque></Paso>
+  <Resultado>345 V a la salida, unas 1315 rpm, 7,0 V en AI1 y 7,5 s de rampa.</Resultado>
+  <Comprobacion>El simulador estima la velocidad en proporción a la placa: 45 × 1765 / 60 ≈ 1324 rpm, menos de 1 % de diferencia con 1315 rpm ✓. Y 345 V / 45 Hz = 7,67 V/Hz ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Arrancador suave con límite de corriente para una bomba">
+  <Paso n="1" visible>Motor de bomba: corriente de placa 12,5 A; en arranque directo toma 6 veces esa corriente, 75 A, y da 200 % de su par nominal. El arrancador suave limita la corriente a 3 veces la nominal.</Paso>
+  <Paso n="2" oculto respuesta="37.5" unidad="A" tolerancia="0.2">Calcula la corriente máxima en el arranque: 3 × 12,5 A.</Paso>
+  <Paso n="3" oculto pregunta="¿A qué fracción de la tensión nominal tiene que quedarse el arrancador para no pasar de ese límite?">A la mitad: la corriente es proporcional a la tensión, y 37,5 A / 75 A = 0,5.</Paso>
+  <Paso n="4" oculto respuesta="50" unidad="%" tolerancia="1">Calcula el par de arranque, en % del nominal: $200\ \% \cdot 0{,}5^2$.</Paso>
+  <Paso n="5" oculto pregunta="¿Le alcanza a la bomba ese par para arrancar?">Sí, si es centrífuga y arranca con la válvula poco abierta: pide poco par a baja velocidad. Una cinta cargada en subida quizá no arrancaría con 50 % del par nominal.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m5-l08-r06" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Descripción general de prácticas locales (huecos de tensión, alimentación monofásica en zonas rurales); no hay estadística publicada.">
+En muchas plantas los huecos de tensión son la causa más frecuente de disparos por subtensión del variador. En fincas y zonas rurales, donde solo llega servicio monofásico, se usan variadores para mover bombas trifásicas desde una sola fase: funciona, pero con el variador desclasificado.
+</Revision>
+
+En la industria la red habitual es de 480 V y los variadores se compran para esa tensión; en edificios se encuentran de 208 V o 240 V. Revisa la placa del variador antes de conectarlo: uno de 240 V en una red de 480 V se daña al energizarlo.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="El bus de CC sigue cargado después de apagar">
+<Revision id="m5-l08-r07" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Procedimiento de trabajo sin tensión en un variador: espera de descarga y verificación del bus de CC. Tiempo de espera según el fabricante; coordinar con el procedimiento de bloqueo y etiquetado del módulo 6.">
+- Con -Q1 abierto y la pantalla apagada, el bus puede tener cientos de voltios durante varios minutos. Antes de tocar bornes: abre y bloquea -Q1, espera el tiempo que indica el rótulo del variador (suele estar entre 5 y 15 min, según el fabricante) y verifica con un instrumento adecuado que el bus de CC (+ y −) y los bornes U-V-W no tienen tensión.
+- Esa verificación la hace solo personal calificado, con EPP y procedimiento.
+</Revision>
+- Un variador mandado por bornes con un selector o con rearranque automático puede arrancar solo al volver la energía o al rearmar una falla. Antes de intervenir la máquina, da por hecho que puede arrancar.
+- Para practicar, usa el simulador; en el taller, con instructor (práctica P16).
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Conectar la red a U-V-W** → la red va a L1-L2-L3; U-V-W son la salida al motor. El error daña el inversor al energizar.
+- **Abrir o cerrar el contactor de salida con el motor en marcha** → -K2 se maniobra solo con el variador parado; para parar se usa la orden de paro.
+- **Dejar P02 con el valor de fábrica** → copia la corriente de placa del motor: con un valor mayor, el variador no protege el devanado.
+- **Acortar la rampa para que la máquina «responda más rápido»** → una aceleración corta dispara por OC y una desaceleración corta, por OV.
+- **Creer que el arrancador suave regula la velocidad** → solo controla el arranque y la parada; para regular la velocidad hace falta un variador.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="simulador" id="variador-de-frecuencia" reto="r1">Carga en P01 a P04 los datos de placa de -M1 (460 V, 12,5 A, 60 Hz, 1765 rpm) y arranca desde el teclado a 30 Hz. Resultado esperado: unos 230 V a la salida y unas 880 rpm.</Herramienta>
+
+<Herramienta tipo="simulador" id="variador-de-frecuencia" reto="r3">Con la carga pesada, pon P05 = 1 s y arranca. Resultado esperado: falla OC; con P05 = 5 s arranca sin disparar.</Herramienta>
+
+<Herramienta tipo="simulador" id="variador-de-frecuencia" reto="r7">Con el motor en marcha abre -Q1 y observa el bus. Resultado esperado: la pantalla se apaga antes de que el bus baje de 50 V.</Herramienta>
+
+En el taller, con instructor, haces la puesta en marcha de un variador en la práctica P16.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El arranque directo toma de 5 a 8 veces la corriente nominal; el estrella–triángulo, un tercio; el arrancador suave, de 2 a 4 veces; el variador, cerca de la nominal.
+- El arrancador suave recorta la onda con tiristores en antiparalelo; el par baja con el cuadrado de la tensión y, al final de la rampa, el bypass puentea los tiristores.
+- El variador rectifica la red, la guarda en el bus de CC y la vuelve alterna con IGBT por PWM, manteniendo la relación V/f.
+- Red a L1-L2-L3, motor a U-V-W con cable apantallado; datos de placa en P01 a P04; el contactor de salida nunca se maniobra en marcha.
+- OC = rampa corta o carga trabada; OV = frenado de gran inercia; UV = hueco o fase perdida. Antes de tocar bornes, espera la descarga del bus y verifica.
+</Resumen>
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Sección 430, Parte X, sistemas de accionamiento de velocidad ajustable; Sección 430.122(A), conductores de alimentación del variador.
+- IEC 61800-5-1: accionamientos eléctricos de potencia de velocidad variable, requisitos de seguridad. Referencia internacional usada en la industria venezolana.
+- IEC 60947-4-2: arrancadores suaves y controladores de motor a semiconductores.
+- IEEE 519-2022: control de armónicos en sistemas eléctricos. Referencia internacional.
+- IEC 60617: símbolos gráficos para esquemas.
+- Simulador «Variador de frecuencia» del sitio: modelo didáctico con valores aproximados.

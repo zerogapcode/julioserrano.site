@@ -1,0 +1,207 @@
+/*
+ * Impresión (agente G). Redefine los tokens a tinta negra sobre blanco (tokens.css lo delega aquí),
+ * oculta la interfaz del sitio y define las hojas de las fichas:
+ *   - Carta 216 × 279 mm con área segura 186 × 255 mm (cabe también en A4 sin recortes);
+ *   - fichas horizontales: 279 × 216 mm con área 255 × 186 mm.
+ * Las fichas tienen en pantalla una versión oscura (PrintLayout) y aquí su versión clara.
+ */
+
+/* Página general (lecciones, glosario…): Carta con márgenes cómodos. */
+@page {
+  size: 216mm 279mm;
+  margin: 14mm 15mm 16mm;
+}
+/* Fichas: área segura 186 × 255 mm. */
+@page ficha {
+  size: 216mm 279mm;
+  margin: 12mm 15mm;
+}
+@page ficha-horizontal {
+  size: 279mm 216mm;
+  margin: 15mm 12mm;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #FFFFFF;
+    --panel: #FFFFFF;
+    --card: #FFFFFF;
+    --card-open: #FFFFFF;
+    --input: #FFFFFF;
+    --line: #B8B8B8;
+    --line-2: #8C8C8C;
+    --line-3: #5C5C5C;
+    --field-border: #5C5C5C;
+    --fg: #000000;
+    --fg-2: #111111;
+    --muted: #333333;
+    --muted-2: #444444;
+    --accent: #000000;
+    --accent-ink: #FFFFFF;
+    --accent-soft: transparent;
+    --off: #6B6B6B;
+    --fault: #000000;
+    --stop: #000000;
+    --ok: #000000;
+    --info: #000000;
+    --focus: none;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body { font-size: 11pt; line-height: 1.45; display: block; min-height: 0; }
+  *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; animation: none !important; transition: none !important; }
+
+  /* Interfaz del sitio fuera del papel. */
+  .skip-link, .hazard, .cab, .menu-movil, .pie, .migas, .banda-revision,
+  .curso-nav, .toc, .paginacion, .no-imprimir, [data-no-imprimir],
+  .cab-buscar, .mm-buscar, dialog, video, audio, iframe {
+    display: none !important;
+  }
+  main#contenido { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  .wrap { max-width: none; padding: 0; }
+
+  a { color: #000000; text-decoration: underline; }
+  .prose a[href^="http"]::after { content: ' (' attr(href) ')'; font-size: 85%; overflow-wrap: anywhere; }
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; color: #000000; }
+  figure, table, pre, blockquote, img, svg, .katex-display, .tarjeta, .aviso { break-inside: avoid; page-break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+
+  .tarjeta, .aviso { border-color: #8C8C8C !important; background: #FFFFFF !important; }
+  .insignia { border-color: #5C5C5C; color: #000000; }
+  .btn, button { display: none !important; }
+
+  /* -------------------------------------------------------------- fichas */
+  /* Todo el documento usa la página con nombre: así no se cuela una página Carta «normal» en blanco. */
+  body.cuerpo-ficha { page: ficha; font-size: 9pt; }
+  body.cuerpo-ficha-horizontal { page: ficha-horizontal; }
+  .ficha-pagina { display: block !important; padding: 0 !important; margin: 0 !important; }
+  .ficha-barra, .ficha-ayuda, .ficha-cab-pantalla { display: none !important; }
+
+  .hoja {
+    width: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 9pt;
+    line-height: 1.3;
+  }
+  .hoja::before { display: none !important; }
+
+  .hoja-cab {
+    display: flex !important; align-items: center; gap: 4mm;
+    padding: 0 0 2mm !important; margin: 0 0 2.5mm !important;
+    border-bottom: 0.6mm solid #000000 !important;
+  }
+  /* Título a la izquierda y código/versión pegados al margen derecho. */
+  .hoja-tits { flex: 1 1 auto; }
+  .hoja-codigo { margin-left: auto !important; display: flex !important; flex-direction: column; align-items: flex-end; text-align: right; gap: 0.5mm; }
+  .hoja-logo { width: 9mm !important; height: 9mm !important; border: 0.5mm solid #000000 !important; color: #000000 !important; }
+  .hoja-logo svg { width: 5mm; height: 5mm; }
+  .hoja-titulo { font-size: 16pt !important; line-height: 1.05 !important; color: #000000 !important; }
+  .hoja-datos, .hoja-codigo { font-size: 8pt !important; color: #000000 !important; }
+  .hoja-codigo { border-color: #000000 !important; }
+
+  .hoja .prose { max-width: none !important; font-size: 9pt !important; line-height: 1.3 !important; color: #000000 !important; }
+  .hoja .prose p, .hoja .prose li { font-size: 9pt !important; margin-top: 0; margin-bottom: 1.2mm; }
+  .hoja .prose h2 { font-size: 11pt !important; margin: 2.5mm 0 1mm !important; padding: 0 !important; border: 0 !important; }
+  .hoja .prose h3 { font-size: 9.5pt !important; margin: 1.5mm 0 0.8mm !important; }
+  /* Títulos de <Tabla>, <Formula> y ejemplos: por debajo del h2 de la hoja (jerarquía). */
+  .hoja .prose :is(.mx-etq, .esquema-titulo) { font-size: 8pt !important; }
+  .hoja .prose :is(.mx-tabla-titulo, .mx-formula-nombre, .mx-ejemplo-titulo, .mx-figura figcaption, .esquema-pie) {
+    font-size: 9pt !important; line-height: 1.25 !important; margin: 0 0 1mm !important; padding: 0 !important;
+  }
+  .hoja .prose .mx-formula-donde { font-size: 8.5pt !important; padding: 1mm 2mm !important; }
+  /* En papel no hay <details> que abrir: fuera el resumen plegado del esquema (el dibujo ya está). */
+  .esquema-descripcion { display: none !important; }
+  .hoja .prose table { font-size: 8.5pt !important; width: 100%; border-collapse: collapse; }
+  .hoja .prose th, .hoja .prose td { padding: 0.4mm 1.5mm !important; border: 0.25mm solid #5C5C5C !important; color: #000000 !important; background: #FFFFFF !important; }
+  /* Los grosores de trazo se conservan tal cual vienen en cada SVG (jerarquía potencia/mando/energizado). */
+  .hoja .prose svg { max-height: 80mm; }
+
+  .hoja-pie {
+    display: flex !important; flex-wrap: wrap; justify-content: space-between; gap: 1mm 4mm;
+    margin-top: 2mm !important; padding-top: 1mm !important; border-top: 0.3mm solid #000000 !important;
+    font-size: 8pt !important; color: #000000 !important;
+  }
+
+  /* Aviso único de revisión: en papel, una sola frase en la cabecera si la ficha contiene alguna marca
+     pendiente/corregida o algún valor de tabla sin verificar. Los avisos por valor/por marca se ocultan. */
+  .hoja:has(.mx-vt-pend, .mx-rev[data-revision-estado="pendiente"], .mx-rev[data-revision-estado="corregido"]) .hoja-aviso-print {
+    display: block !important;
+    margin: 0 0 2mm; padding: 0.6mm 2mm; border: 0.3mm dashed #000000;
+    font-size: 8.5pt; line-height: 1.3; color: #000000;
+  }
+  .hoja .mx-vt-pend, .hoja .mx-tt-pop, .hoja .mx-rev-chip, .hoja .mx-rev-insignia, .hoja .mx-rev-retenido { display: none !important; }
+  .hoja .mx-rev[data-revision-estado] { border: 0 !important; padding: 0 !important; margin: 0 !important; text-decoration: none !important; }
+  .hoja .mx-rev--bloque { display: block; }
+
+  /* Compacidad de componentes en papel (cuerpo >= 9 pt, tablas >= 8 pt). */
+  .hoja .prose :is(.mx-seguridad, .mx-callout, .mx-formula, .mx-ejemplo, .mx-figura, .mx-tabla) { margin: 2mm 0 !important; font-size: 9pt !important; line-height: 1.3 !important; }
+  .hoja .prose :is(.mx-callout, .mx-seg-cuerpo, .mx-ejemplo-cuerpo) { padding: 1.5mm 2.5mm !important; }
+  .hoja .prose .mx-seg-franja { height: 2.5mm !important; }
+  .hoja .prose .mx-seg-cab { padding: 1mm 2.5mm !important; gap: 0 2mm !important; }
+  .hoja .prose .mx-seg-icono { width: 5mm !important; height: 5mm !important; }
+  .hoja .prose .mx-seg-palabra { font-size: 11pt !important; }
+  .hoja .prose .mx-seg-titulo { font-size: 10pt !important; }
+  .hoja .prose :is(.mx-seg-cuerpo, .mx-callout-cuerpo) > :is(p, ul, ol) { margin-bottom: 1mm !important; }
+  .hoja .prose :is(ul, ol) { margin: 0 0 1.5mm !important; padding-left: 5mm !important; }
+  .hoja .prose .mx-tabla-desplazable { overflow: visible !important; }
+  .hoja .prose .mx-tabla-desplazable :is(td, th) { min-width: 0 !important; hyphens: manual; }
+  .hoja .prose .mx-tabla-fuente { font-size: 8pt !important; margin: 0.5mm 0 0 !important; }
+  .hoja .prose hr { margin: 2mm 0 !important; }
+
+  /* Tablas y matemáticas más densas. */
+  .hoja .prose :is(th, td) { font-size: 8.5pt !important; line-height: 1.1 !important; }
+  .hoja .prose td .katex, .hoja .prose th .katex { line-height: 1.1 !important; }
+  .hoja .prose th { font-family: inherit; letter-spacing: 0; text-transform: none; }
+  .hoja .prose .katex { font-size: 1em !important; }
+  .hoja .prose .katex-display { margin: 1mm 0 !important; }
+  .hoja .prose .mx-formula-expr { padding: 1mm 2mm !important; }
+  .hoja .prose .mx-formula-donde dl, .hoja .prose .mx-formula-donde ul { margin: 0 !important; }
+
+  /* Ejemplos resueltos: pasos en línea, sin barras ni rellenos grandes. */
+  .hoja .prose .mx-ejemplo { border-top-width: 1mm; padding: 1.5mm 2.5mm !important; }
+  .hoja .prose .mx-ejemplo .mx-ejemplo-titulo { font-size: 10pt !important; margin: 0 0 1mm !important; }
+  .hoja .prose .mx-ejemplo-cuerpo { gap: 0.8mm !important; }
+  .hoja .prose .mx-datos { padding: 0.8mm 2mm !important; gap: 0 2mm !important; }
+  .hoja .prose .mx-datos-cuerpo { font-size: 8.5pt !important; line-height: 1.3 !important; }
+  .hoja .prose .mx-paso { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 2mm; padding: 0 0 0 2mm !important; border-left-width: 0.5mm !important; }
+  .hoja .prose .mx-paso-cab { margin: 0 !important; gap: 0 2mm !important; }
+  .hoja .prose .mx-paso-n { font-size: 8pt !important; }
+  .hoja .prose .mx-paso-cuerpo { min-width: 0; }
+  .hoja .prose .mx-resultado { padding: 0.8mm 2mm !important; gap: 0 2mm !important; font-size: 9pt !important; }
+  .hoja .prose .mx-comprueba { padding: 0 !important; }
+  .hoja .prose .mx-comprueba > summary { min-height: 0 !important; padding: 0.8mm 2mm !important; font-size: 9pt !important; }
+  .hoja .prose .mx-comprueba-resp { padding: 0.8mm 2mm !important; font-size: 9pt !important; }
+  .hoja .prose .mx-porque { margin: 0.5mm 0 0 !important; padding: 0 0 0 2mm !important; font-size: 9pt !important; }
+
+  /* Listas de errores y pasos numerados: sin tarjetas ni sangrías grandes. */
+  .hoja .prose .mx-errores li { margin: 0.8mm 0 !important; padding: 0.8mm 2mm !important; }
+  .hoja .prose .mx-pasos > ol > li { margin: 0.6mm 0 !important; padding: 0 0 0 0.5mm !important; }
+  .hoja .prose .mx-pasos > ol { padding-left: 6mm !important; }
+  .hoja .prose .mx-figura-lienzo { padding: 1mm !important; }
+  .hoja .prose .mx-figura-pie { font-size: 8.5pt !important; margin: 0.5mm 0 0 !important; }
+  .hoja .prose :is(.mx-herramienta, .mx-ficha) { padding: 1.5mm 2.5mm !important; margin: 2mm 0 !important; }
+
+  .hoja .prose .mx-comprobacion { padding: 0.8mm 2mm !important; gap: 0 2mm !important; font-size: 9pt !important; border-left-width: 0.8mm !important; }
+  .hoja .prose .mx-comprobacion-cuerpo { font-size: 9pt !important; }
+  .hoja .prose .mx-formula-donde { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 4mm; }
+  .hoja .prose .mx-donde-titulo { margin: 0 !important; }
+  .hoja .prose .mx-donde { display: flex !important; flex-wrap: wrap; gap: 0 5mm !important; }
+  .hoja .prose .mx-donde-fila { gap: 2mm !important; }
+  .hoja .prose .mx-formula-donde { padding: 0.6mm 2mm !important; font-size: 8.5pt !important; }
+  .hoja .prose .mx-formula-expr { padding: 0 2mm !important; }
+  .hoja .prose .mx-formula-expr .katex-display { margin: 0.6mm 0 !important; }
+  .hoja .prose :is(.mx-comprobacion, .mx-resultado, .mx-datos) { padding-top: 0.4mm !important; padding-bottom: 0.4mm !important; }
+  .hoja .prose .mx-ejemplo-cuerpo { gap: 0.5mm !important; }
+}

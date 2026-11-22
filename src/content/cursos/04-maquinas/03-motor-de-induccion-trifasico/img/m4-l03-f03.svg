@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 318" role="img" font-family="JetBrains Mono, monospace">
+<title>Curvas típicas de par y de corriente contra velocidad de un motor de inducción de diseño B</title>
+<line x1="62" y1="270" x2="440" y2="270" stroke="var(--line-2)" stroke-width="1"/>
+<text x="56" y="274" font-size="12" text-anchor="end" fill="var(--muted)">0</text>
+<line x1="62" y1="235.7" x2="440" y2="235.7" stroke="var(--line-2)" stroke-width="1"/>
+<text x="56" y="239.7" font-size="12" text-anchor="end" fill="var(--muted)">100</text>
+<line x1="62" y1="201.4" x2="440" y2="201.4" stroke="var(--line-2)" stroke-width="1"/>
+<text x="56" y="205.4" font-size="12" text-anchor="end" fill="var(--muted)">200</text>
+<line x1="62" y1="167.1" x2="440" y2="167.1" stroke="var(--line-2)" stroke-width="1"/>
+<text x="56" y="171.1" font-size="12" text-anchor="end" fill="var(--muted)">300</text>
+<line x1="62" y1="132.9" x2="440" y2="132.9" stroke="var(--line-2)" stroke-width="1"/>
+<text x="56" y="136.9" font-size="12" text-anchor="end" fill="var(--muted)">400</text>
+<line x1="62" y1="98.6" x2="440" y2="98.6" stroke="var(--line-2)" stroke-width="1"/>
+<text x="56" y="102.6" font-size="12" text-anchor="end" fill="var(--muted)">500</text>
+<line x1="62" y1="64.3" x2="440" y2="64.3" stroke="var(--line-2)" stroke-width="1"/>
+<text x="56" y="68.3" font-size="12" text-anchor="end" fill="var(--muted)">600</text>
+<line x1="62" y1="30" x2="440" y2="30" stroke="var(--line-2)" stroke-width="1"/>
+<text x="56" y="34" font-size="12" text-anchor="end" fill="var(--muted)">700</text>
+<line x1="62" y1="270" x2="62" y2="275" stroke="var(--muted)" stroke-width="1"/>
+<text x="62" y="288" font-size="12" text-anchor="middle" fill="var(--muted)">0</text>
+<line x1="156.5" y1="270" x2="156.5" y2="275" stroke="var(--muted)" stroke-width="1"/>
+<text x="156.5" y="288" font-size="12" text-anchor="middle" fill="var(--muted)">25</text>
+<line x1="251" y1="270" x2="251" y2="275" stroke="var(--muted)" stroke-width="1"/>
+<text x="251" y="288" font-size="12" text-anchor="middle" fill="var(--muted)">50</text>
+<line x1="345.5" y1="270" x2="345.5" y2="275" stroke="var(--muted)" stroke-width="1"/>
+<text x="345.5" y="288" font-size="12" text-anchor="middle" fill="var(--muted)">75</text>
+<line x1="440" y1="270" x2="440" y2="275" stroke="var(--muted)" stroke-width="1"/>
+<text x="440" y="288" font-size="12" text-anchor="middle" fill="var(--muted)">100</text>
+<line x1="62" y1="270" x2="440" y2="270" stroke="var(--fg)" stroke-width="1.5"/>
+<line x1="62" y1="270" x2="62" y2="30" stroke="var(--fg)" stroke-width="1.5"/>
+<text x="251" y="306" font-size="12" text-anchor="middle" fill="var(--fg-2)">Velocidad (% de la velocidad sincrónica)</text>
+<text x="16" y="150" font-size="12" text-anchor="middle" fill="var(--fg-2)" transform="rotate(-90 16 150)">% del valor nominal</text>
+<path d="M62 47.1 C77.8 48.2 125 50.5 156.5 53.3 C188 56.2 225.8 60.5 251 64.3 C276.2 68.1 290.1 70.6 307.7 76.3 C325.3 82 343.6 90.3 356.8 98.6 C370.1 106.9 378.9 115.7 387.1 126 C395.3 136.3 400.6 147.7 406 160.3 C411.3 172.9 415.3 188.9 419.2 201.4 C423.1 214 426 226.3 429.4 235.7 C432.9 245.1 438.2 254.3 440 258" fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-dasharray="7 4"/>
+<path d="M62 208.3 C69.6 209.3 91.6 212.7 107.4 214.1 C123.1 215.5 138.9 216.8 156.5 216.9 C174.1 216.9 194.3 215.9 213.2 214.5 C232.1 213 252.3 210.7 269.9 208.3 C287.5 205.8 304.6 202.9 319 199.7 C333.5 196.6 346.1 192 356.8 189.4 C367.6 186.9 375.7 184.5 383.3 184.3 C390.9 184.1 396.5 184.4 402.2 188.4 C407.9 192.4 412.8 200.4 417.3 208.3 C421.9 216.2 425.6 225.4 429.4 235.7 C433.2 246 438.2 264.3 440 270" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+<circle cx="62" cy="208.3" r="4" fill="var(--accent)"/>
+<circle cx="156.5" cy="216.9" r="4" fill="var(--accent)"/>
+<circle cx="383.3" cy="184.3" r="4" fill="var(--accent)"/>
+<circle cx="429.4" cy="235.7" r="4" fill="var(--fg)"/>
+<text x="67.7" y="198.3" font-size="12" text-anchor="start" fill="var(--accent)">Par de arranque</text>
+<text x="156.5" y="236.9" font-size="12" text-anchor="middle" fill="var(--accent)">Par mínimo</text>
+<text x="364.4" y="172.3" font-size="12" text-anchor="end" fill="var(--accent)">Par máximo</text>
+<text x="402.2" y="245.7" font-size="12" text-anchor="end" fill="var(--fg)">Plena carga</text>
+<line x1="404.1" y1="241.7" x2="426.4" y2="236.7" stroke="var(--muted)" stroke-width="1"/>
+<text x="73.3" y="37.1" font-size="12" text-anchor="start" fill="var(--fg-2)">Corriente de arranque ≈ 6,5 × In</text>
+<line x1="296.4" y1="108.9" x2="326.6" y2="108.9" stroke="var(--accent)" stroke-width="2.5"/>
+<text x="334.2" y="112.9" font-size="12" text-anchor="start" fill="var(--fg)">par</text>
+<line x1="296.4" y1="126" x2="326.6" y2="126" stroke="var(--fg-2)" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="334.2" y="130" font-size="12" text-anchor="start" fill="var(--fg)">corriente</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" font-family="JetBrains Mono, monospace">
+<title>Medición de la relación: fuente de 24 V al primario H1-H2 y dos voltímetros</title>
+<desc>Una fuente variable aislada de 24 V pasa por el fusible -F1 y alimenta el primario H1-H2 del transformador -T1 de 120/24 V. El voltímetro V1 mide el primario y el voltímetro V2 mide el secundario X1-X2. Con 24,0 V en el primario deben aparecer unos 4,8 V en el secundario.</desc>
+<rect x="10" y="50" width="80" height="140" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="50" y="112" font-size="13" text-anchor="middle" fill="var(--fg)">FUENTE</text>
+<text x="50" y="130" font-size="12" text-anchor="middle" fill="var(--accent)">24 V c.a.</text>
+<text x="50" y="148" font-size="12" text-anchor="middle" fill="var(--muted)">aislada</text>
+<circle cx="90" cy="80" r="5" fill="var(--fg)"/>
+<circle cx="90" cy="160" r="5" fill="var(--fg)"/>
+<text x="76" y="76" font-size="12" text-anchor="end" fill="var(--fg)">L</text>
+<text x="76" y="176" font-size="12" text-anchor="end" fill="var(--fg)">N</text>
+<path d="M95 80 H120" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="120" y="72" width="40" height="16" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="140" y="62" font-size="12" text-anchor="middle" fill="var(--fg)">-F1</text>
+<path d="M160 80 H230" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M95 160 H230" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="230" y="50" width="100" height="140" fill="var(--fg-2)" fill-opacity="0.08" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="280" y="116" font-size="14" text-anchor="middle" fill="var(--fg)">-T1</text>
+<text x="280" y="134" font-size="12" text-anchor="middle" fill="var(--muted)">120/24 V</text>
+<circle cx="230" cy="80" r="5" fill="var(--fg)"/>
+<circle cx="230" cy="160" r="5" fill="var(--fg)"/>
+<circle cx="330" cy="80" r="5" fill="var(--fg)"/>
+<circle cx="330" cy="160" r="5" fill="var(--fg)"/>
+<text x="240" y="100" font-size="12" fill="var(--fg)">H1</text>
+<text x="240" y="152" font-size="12" fill="var(--fg)">H2</text>
+<text x="320" y="100" font-size="12" text-anchor="end" fill="var(--fg)">X1</text>
+<text x="320" y="152" font-size="12" text-anchor="end" fill="var(--fg)">X2</text>
+<path d="M195 80 V104 M195 136 V160" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="195" cy="120" r="16" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="195" y="125" font-size="13" text-anchor="middle" fill="var(--accent)">V1</text>
+<path d="M335 80 H400 V104 M400 136 V160 H335" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="400" cy="120" r="16" fill="none" stroke="var(--ok)" stroke-width="2"/>
+<text x="400" y="125" font-size="13" text-anchor="middle" fill="var(--ok)">V2</text>
+<text x="10" y="226" font-size="12" fill="var(--accent)">V1 = 24,0 V en el primario</text>
+<text x="10" y="246" font-size="12" fill="var(--ok)">V2 = 4,8 V en el secundario</text>
+<text x="10" y="272" font-size="13" fill="var(--fg)">a = V1 / V2 = 24,0 / 4,8 = 5,0</text>
+<text x="10" y="290" font-size="12" fill="var(--muted)">sin carga y sin puente entre bornes</text>
+</svg>

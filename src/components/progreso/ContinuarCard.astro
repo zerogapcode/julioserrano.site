@@ -1,0 +1,82 @@
+---
+/**
+ * Tarjeta «Continúa donde quedaste».
+ * - Sin progreso: «Empieza por el Módulo N: <título corto>» → `inicio` (página del primer módulo ABIERTO).
+ *   Sin `inicio` (ningún módulo publicado todavía) enlaza a /cursos/, que siempre existe: «Empieza por los cursos».
+ * - Con progreso: rótulo «Continúa donde quedaste» y el título completo de la última lección o práctica
+ *   visitada → su URL.
+ * Los textos nunca se recortan. Para evitar saltos de diseño la caja reserva el alto habitual
+ * (título: 3 líneas en tarjetas estrechas, 2 en medianas y 1 en muy anchas; meta: 2 líneas en estrechas);
+ * solo un título más largo que eso hace crecer la tarjeta (medido con los 79 títulos del temario: a 320 px
+ * crecen 30, a 360 px 10 y a 600 px 2, una línea casi todos; a 390–480 px y de 700 px en adelante, ninguno).
+ * Los textos alternativos viven aquí, en data-alt ({titulo}, {fecha}); data-def guarda el texto inicial.
+ */
+interface Props {
+  /** URL de la página del primer módulo abierto (calcúlala con los módulos: solo si existe). */
+  inicio?: string | undefined;
+  /** Número de ese módulo, para el texto «Empieza por el Módulo N». */
+  moduloInicio?: number | undefined;
+  /** Título corto de ese módulo («Fundamentos»): «Empieza por el Módulo 1: Fundamentos». */
+  tituloInicio?: string | undefined;
+}
+const { inicio, moduloInicio, tituloInicio } = Astro.props;
+const base = moduloInicio ? `Empieza por el Módulo ${moduloInicio}` : 'Empieza por el primer módulo';
+const href = inicio || '/cursos/';
+const def = {
+  eyebrow: 'Empieza aquí',
+  titulo: !inicio ? 'Empieza por los cursos' : tituloInicio ? `${base}: ${tituloInicio}` : base,
+  meta: 'Tu avance se guarda en este navegador.',
+};
+---
+<div class="continuar" data-progreso-continuar>
+  <p class="c-eyebrow" data-def={def.eyebrow} data-alt="Continúa donde quedaste">{def.eyebrow}</p>
+  <a class="c-enlace" href={href} data-def={href}>
+    <span class="c-titulo" data-def={def.titulo} data-alt="{titulo}">{def.titulo}</span>
+    <span class="c-flecha" aria-hidden="true">→</span>
+  </a>
+  <p class="c-meta" data-def={def.meta} data-alt="Última visita: {fecha}">{def.meta}</p>
+</div>
+
+<script>
+  import './progreso-ui.ts';
+</script>
+
+<style>
+  .continuar {
+    position: relative; display: grid; gap: 8px; padding: 20px 22px;
+    background: var(--card); border: 1px solid var(--line-2); border-left: 4px solid var(--accent);
+    transition: background-color .15s ease;
+    /* Las reservas de alto dependen del ancho de la tarjeta, no de la pantalla. */
+    container-type: inline-size;
+  }
+  .continuar:hover { background: var(--card-open); }
+  .c-eyebrow, .c-meta { margin: 0; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; }
+  .c-eyebrow { color: var(--accent); text-transform: uppercase; }
+  /* Texto inicial: 2 líneas en tarjetas estrechas; «Última visita: …»: 1 línea. Se reservan 2. */
+  .c-meta { color: var(--muted); line-height: 1.5; min-height: 3em; }
+  .c-enlace {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+    color: var(--fg); text-decoration: none;
+  }
+  .c-enlace:hover { color: #fff; }
+  /* Toda la tarjeta es clicable; el anillo de foco rodea la tarjeta entera. */
+  .c-enlace::after { content: ''; position: absolute; inset: 0; }
+  .c-enlace:focus-visible { outline: none; }
+  .c-enlace:focus-visible::after { outline: var(--focus); outline-offset: 3px; }
+  /* Sin recorte (WCAG 1.4.10): la caja reserva el alto que ocupan casi todos los títulos del temario. */
+  .c-titulo {
+    min-width: 0; min-height: 3.45em;
+    font-family: var(--display); font-weight: 700; font-size: clamp(22px, 5vw, 28px); line-height: 1.15;
+    text-transform: uppercase; letter-spacing: .01em; overflow-wrap: anywhere;
+  }
+  .c-flecha { flex: none; font-family: var(--mono); font-size: 24px; line-height: 1.15; color: var(--accent); }
+  @container (min-width: 360px) {
+    .c-meta { min-height: 0; }
+  }
+  @container (min-width: 500px) {
+    .c-titulo { min-height: 2.3em; }
+  }
+  @container (min-width: 1000px) {
+    .c-titulo { min-height: 1.15em; }
+  }
+</style>

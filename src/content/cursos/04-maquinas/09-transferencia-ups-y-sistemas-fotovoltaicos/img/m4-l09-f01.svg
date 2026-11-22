@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" font-family="JetBrains Mono, monospace">
+<title>Energización inversa: la planta sin transferencia energiza la línea de distribución</title>
+<desc>Una planta de 240 V conectada al tablero sin interruptor de transferencia envía energía por el medidor al transformador del poste de 13 800/240 V, que la eleva a unos 13 800 V en la línea donde trabaja un liniero.</desc>
+<text x="12" y="28" font-size="12" fill="var(--fg-2)">Planta conectada</text>
+<text x="12" y="44" font-size="12" fill="var(--fg-2)">sin transferencia</text>
+<text x="330" y="26" font-size="12" fill="var(--fg-2)">Línea de 13,8 kV</text>
+<text x="330" y="46" font-size="13" font-weight="700" fill="var(--fault)">≈ 13 800 V</text>
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<circle cx="50" cy="230" r="22"/>
+<path d="M72 230 H110"/>
+<rect x="110" y="205" width="60" height="50" rx="3"/>
+<path d="M170 230 H212"/>
+<circle cx="230" cy="230" r="18"/>
+<path d="M248 230 H300 V196"/>
+<circle cx="300" cy="180" r="16"/>
+<circle cx="300" cy="156" r="16"/>
+<path d="M300 140 V60 H450"/>
+</g>
+<path d="M430 60 V285" stroke="var(--muted)" stroke-width="6"/>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2">
+<circle cx="405" cy="96" r="8"/>
+<path d="M405 104 V136 M405 114 L392 68 M405 118 L430 124 M405 136 L398 162 M405 136 L414 162"/>
+</g>
+<text x="50" y="227" font-size="14" text-anchor="middle" fill="var(--fg)">G</text>
+<text x="50" y="243" font-size="13" text-anchor="middle" fill="var(--fg)">~</text>
+<text x="230" y="234" font-size="12" text-anchor="middle" fill="var(--fg)">kWh</text>
+<text x="140" y="234" font-size="12" text-anchor="middle" fill="var(--fg)">T</text>
+<text x="50" y="272" font-size="12" text-anchor="middle" fill="var(--fg)">Planta</text>
+<text x="50" y="288" font-size="12" text-anchor="middle" fill="var(--fault)">240 V</text>
+<text x="140" y="272" font-size="12" text-anchor="middle" fill="var(--fg)">Tablero</text>
+<text x="230" y="272" font-size="12" text-anchor="middle" fill="var(--fg)">Medidor</text>
+<text x="274" y="252" font-size="12" text-anchor="middle" fill="var(--fault)">240 V</text>
+<text x="274" y="164" font-size="12" text-anchor="end" fill="var(--fg)">Transformador</text>
+<text x="274" y="180" font-size="12" text-anchor="end" fill="var(--fg)">13 800/240 V</text>
+<text x="420" y="252" font-size="12" text-anchor="end" fill="var(--fg-2)">El liniero cree</text>
+<text x="420" y="268" font-size="12" text-anchor="end" fill="var(--fg-2)">la línea sin</text>
+<text x="420" y="284" font-size="12" text-anchor="end" fill="var(--fg-2)">tensión</text>
+<g fill="var(--fault)">
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(96 230)"/>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(196 230)"/>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(280 230)"/>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(300 100) rotate(-90)"/>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(370 60)"/>
+</g>
+<text x="12" y="140" font-size="12" fill="var(--fault)">→ sentido de</text>
+<text x="12" y="156" font-size="12" fill="var(--fault)">la energía</text>
+</svg>

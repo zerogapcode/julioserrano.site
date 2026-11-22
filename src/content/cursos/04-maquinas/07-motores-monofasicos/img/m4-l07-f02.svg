@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 440" role="img" font-family="JetBrains Mono, monospace">
+<title>Motor de arranque por capacitor y motor de capacitor permanente (PSC)</title>
+<desc>Arriba, motor de arranque por capacitor: el devanado auxiliar T5-T8 va en serie con el capacitor de arranque y el interruptor centrífugo, en paralelo con el principal T1-T4; el capacitor sale del circuito cuando el centrífugo abre. Abajo, motor PSC: el auxiliar va en serie solo con el capacitor de marcha, sin interruptor, y queda conectado siempre.</desc>
+<text x="20" y="18" font-size="14" text-anchor="start" fill="var(--fg)">A · Arranque por capacitor</text>
+<line x1="50" y1="36" x2="410" y2="36" stroke="var(--fg)" stroke-width="2"/>
+<line x1="50" y1="204" x2="410" y2="204" stroke="var(--fg)" stroke-width="2"/>
+<text x="42" y="41" font-size="13" text-anchor="end" fill="var(--fg)">L1</text>
+<text x="42" y="209" font-size="13" text-anchor="end" fill="var(--fg)">N</text>
+<circle cx="130" cy="36" r="3.5" fill="var(--fg)"/>
+<circle cx="130" cy="204" r="3.5" fill="var(--fg)"/>
+<line x1="130" y1="36" x2="130" y2="52" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="130" cy="56" r="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="130" y1="60" x2="130" y2="68" stroke="var(--fg)" stroke-width="2"/>
+<path d="M130 68 a7 7 0 0 1 0 14 a7 7 0 0 1 0 14 a7 7 0 0 1 0 14 a7 7 0 0 1 0 14 a7 7 0 0 1 0 14" fill="none" stroke="var(--fg)" stroke-width="2.5"/>
+<line x1="130" y1="138" x2="130" y2="178" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="130" cy="182" r="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="130" y1="186" x2="130" y2="204" stroke="var(--fg)" stroke-width="2"/>
+<text x="118" y="61" font-size="13" text-anchor="end" fill="var(--fg)">T1</text>
+<text x="118" y="187" font-size="13" text-anchor="end" fill="var(--fg)">T4</text>
+<text x="146" y="100" font-size="13" text-anchor="start" fill="var(--fg)">Principal</text>
+<text x="146" y="116" font-size="12" text-anchor="start" fill="var(--muted)">(marcha)</text>
+<circle cx="280" cy="36" r="3.5" fill="var(--fg)"/>
+<circle cx="280" cy="204" r="3.5" fill="var(--fg)"/>
+<line x1="280" y1="36" x2="280" y2="52" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="280" cy="56" r="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="280" y1="60" x2="280" y2="66" stroke="var(--fg)" stroke-width="2"/>
+<path d="M280 66 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<line x1="280" y1="116" x2="280" y2="126" stroke="var(--fg)" stroke-width="2"/>
+<line x1="268" y1="126" x2="292" y2="126" stroke="var(--accent)" stroke-width="2.5"/>
+<line x1="268" y1="134" x2="292" y2="134" stroke="var(--accent)" stroke-width="2.5"/>
+<text x="268" y="61" font-size="13" text-anchor="end" fill="var(--fg)">T5</text>
+<text x="268" y="187" font-size="13" text-anchor="end" fill="var(--fg)">T8</text>
+<text x="294" y="88" font-size="13" text-anchor="start" fill="var(--accent)">Auxiliar</text>
+<text x="300" y="128" font-size="13" text-anchor="start" fill="var(--fg)">C arranque</text>
+<text x="300" y="143" font-size="12" text-anchor="start" fill="var(--muted)">electrolítico</text>
+<line x1="280" y1="134" x2="280" y2="150" stroke="var(--fg)" stroke-width="2"/>
+<line x1="280" y1="150" x2="294" y2="150" stroke="var(--fg)" stroke-width="2"/>
+<line x1="280" y1="172" x2="298" y2="146" stroke="var(--fg)" stroke-width="2"/>
+<line x1="280" y1="172" x2="280" y2="178" stroke="var(--fg)" stroke-width="2"/>
+<line x1="289" y1="159" x2="320" y2="159" stroke="var(--fg-2)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="320" y="147" width="24" height="24" rx="3" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="332" y="164" font-size="14" text-anchor="middle" fill="var(--fg-2)">n</text>
+<text x="352" y="164" font-size="12" text-anchor="start" fill="var(--muted)">centrífugo</text>
+<line x1="280" y1="186" x2="280" y2="204" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="280" cy="182" r="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="20" y1="222" x2="440" y2="222" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="20" y="246" font-size="14" text-anchor="start" fill="var(--fg)">B · Capacitor permanente (PSC)</text>
+<line x1="50" y1="264" x2="410" y2="264" stroke="var(--fg)" stroke-width="2"/>
+<line x1="50" y1="432" x2="410" y2="432" stroke="var(--fg)" stroke-width="2"/>
+<text x="42" y="269" font-size="13" text-anchor="end" fill="var(--fg)">L1</text>
+<text x="42" y="437" font-size="13" text-anchor="end" fill="var(--fg)">N</text>
+<circle cx="130" cy="264" r="3.5" fill="var(--fg)"/>
+<circle cx="130" cy="432" r="3.5" fill="var(--fg)"/>
+<line x1="130" y1="264" x2="130" y2="280" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="130" cy="284" r="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="130" y1="288" x2="130" y2="296" stroke="var(--fg)" stroke-width="2"/>
+<path d="M130 296 a7 7 0 0 1 0 14 a7 7 0 0 1 0 14 a7 7 0 0 1 0 14 a7 7 0 0 1 0 14 a7 7 0 0 1 0 14" fill="none" stroke="var(--fg)" stroke-width="2.5"/>
+<line x1="130" y1="366" x2="130" y2="406" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="130" cy="410" r="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="130" y1="414" x2="130" y2="432" stroke="var(--fg)" stroke-width="2"/>
+<text x="118" y="289" font-size="13" text-anchor="end" fill="var(--fg)">T1</text>
+<text x="118" y="415" font-size="13" text-anchor="end" fill="var(--fg)">T4</text>
+<text x="146" y="328" font-size="13" text-anchor="start" fill="var(--fg)">Principal</text>
+<text x="146" y="344" font-size="12" text-anchor="start" fill="var(--muted)">(marcha)</text>
+<circle cx="280" cy="264" r="3.5" fill="var(--fg)"/>
+<circle cx="280" cy="432" r="3.5" fill="var(--fg)"/>
+<line x1="280" y1="264" x2="280" y2="280" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="280" cy="284" r="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="280" y1="288" x2="280" y2="294" stroke="var(--fg)" stroke-width="2"/>
+<path d="M280 294 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<line x1="280" y1="344" x2="280" y2="354" stroke="var(--fg)" stroke-width="2"/>
+<line x1="268" y1="354" x2="292" y2="354" stroke="var(--accent)" stroke-width="2.5"/>
+<line x1="268" y1="362" x2="292" y2="362" stroke="var(--accent)" stroke-width="2.5"/>
+<text x="268" y="289" font-size="13" text-anchor="end" fill="var(--fg)">T5</text>
+<text x="268" y="415" font-size="13" text-anchor="end" fill="var(--fg)">T8</text>
+<text x="294" y="316" font-size="13" text-anchor="start" fill="var(--accent)">Auxiliar</text>
+<text x="300" y="356" font-size="13" text-anchor="start" fill="var(--fg)">C marcha</text>
+<text x="300" y="371" font-size="12" text-anchor="start" fill="var(--muted)">siempre conectado</text>
+<line x1="280" y1="362" x2="280" y2="406" stroke="var(--fg)" stroke-width="2"/>
+<line x1="280" y1="414" x2="280" y2="432" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="280" cy="410" r="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+</svg>

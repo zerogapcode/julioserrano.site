@@ -1,0 +1,147 @@
+categoria: a-normativa-y-organismos-venezolanos
+titulo: "Normativa y organismos venezolanos"
+orden: 1
+descripcion: "Dónde adquirir el Código Eléctrico Nacional, leer las leyes de seguridad laboral y confirmar gacetas, y qué organismos se ocupan de la prevención en el trabajo, el ejercicio de la ingeniería y la formación técnica en Venezuela. Todos son sitios oficiales en español."
+enlaces:
+  - titulo: "FONDONORMA: Centro de Información Técnica (dónde adquirir el CEN)"
+    url: "https://fondonorma.org.ve/centro-de-informacion-tecnica/"
+    descripcion: "FONDONORMA edita el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009). Aquí están los teléfonos, el correo y el formulario del centro que atiende la consulta y la venta de normas venezolanas (NTF) e internacionales ISO. Pide allí tu ejemplar original: la página es gratis, las normas se pagan."
+    idioma: es
+    tipo: organismo
+    costo: pago
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M3-L01]
+
+  - titulo: "Catálogo de normas venezolanas de FONDONORMA"
+    url: "https://fondonorma.abcdonline.info/"
+    descripcion: "Buscador gratuito con la ficha de cada norma: número, título, objeto, fecha y comité. Busca «código eléctrico nacional» y verás la 200:2009; también hallas la NTF 159:2008 (tensiones), 398 y 391 (símbolos), 2237 (EPP, revisada en 2018) y 2249 (iluminancias). Sin texto completo; mejor en computadora."
+    idioma: es
+    tipo: herramienta
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M1-L09, M3-L01, M3-L02, M6-L05, M6-L08]
+
+  - titulo: "INPSASEL: Instituto Nacional de Prevención, Salud y Seguridad Laborales"
+    url: "https://www.inpsasel.gob.ve/"
+    descripcion: "Sitio oficial del ente que vigila el cumplimiento de la LOPCYMAT. Allí se registran la entidad de trabajo, los delegados de prevención, el comité de seguridad y salud laboral y el programa de SST. Si su plataforma está en mantenimiento, la portada explica cómo hacer cada trámite por correo."
+    idioma: es
+    tipo: organismo
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M6-L02]
+
+  - titulo: "Ministerio del Poder Popular para el Proceso Social de Trabajo: leyes"
+    url: "https://www.mpppst.gob.ve/mpppstweb/index.php/leyes/"
+    descripcion: "Página oficial del Ministerio del Trabajo con las leyes laborales en PDF: la LOPCYMAT, la Ley Orgánica del Trabajo, los Trabajadores y las Trabajadoras (LOTTT), la Ley Orgánica del Sistema de Seguridad Social y la Ley del INCES, entre otras. Descarga gratis y sin registro."
+    idioma: es
+    tipo: norma
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M6-L02]
+
+  - titulo: "Texto de la LOPCYMAT (PDF del Ministerio del Trabajo)"
+    url: "https://www.mpppst.gob.ve/mpppstweb/wp-content/uploads/2014/03/LEY_ORGANICA_DE_PREVENCION_CONDICIONES_Y_MEDIO_AMBIENTE_DE_TRABAJO.pdf"
+    descripcion: "Ley Orgánica de Prevención, Condiciones y Medio Ambiente de Trabajo completa, en 94 páginas, alojada en el sitio del Ministerio. Te sirve para leer de primera mano los derechos y deberes de trabajadores y patronos, el papel del comité y de los delegados de prevención, y las sanciones."
+    idioma: es
+    tipo: norma
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M6-L02]
+
+  - titulo: "Ministerio del Trabajo: reglamentos y normativas"
+    url: "https://www.mpppst.gob.ve/mpppstweb/index.php/reglamentos/"
+    descripcion: "Reúne en PDF el Reglamento Parcial de la LOPCYMAT (vigente desde 2007) y el Reglamento de las Condiciones de Higiene y Seguridad en el Trabajo (reforma de 1973), vigente en lo que no contradiga al primero. Detallan las obligaciones en la empresa; el de 1973 trata además iluminación y ruido."
+    idioma: es
+    tipo: norma
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M6-L02, M6-L08]
+
+  - titulo: "Gaceta Oficial N.º 42.712: Norma Técnica NT-04-2023"
+    url: "http://www.gacetaoficial.gob.ve/gacetas/42712"
+    descripcion: "Gaceta del 12-09-2023 con la resolución del Ministerio del Trabajo que dicta la Norma Técnica Programa de Seguridad y Salud en el Trabajo (NT-04-2023) y deja derogada la NT-01-2008. Incluye las providencias del INPSASEL sobre el programa y los servicios de SST. PDF oficial gratuito de unos 13 MB."
+    idioma: es
+    tipo: norma
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M6-L02]
+
+  - titulo: "Gaceta Oficial de la República Bolivariana de Venezuela"
+    url: "http://www.gacetaoficial.gob.ve/"
+    descripcion: "Portal de la Imprenta Nacional con las gacetas desde 2010 en un calendario y búsqueda avanzada por número, fecha, órgano o texto. Es la fuente oficial de leyes, decretos y resoluciones: úsalo para confirmar el número y la fecha de una gaceta antes de citarla. Solo funciona por http, no por https."
+    idioma: es
+    tipo: herramienta
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M3-L01, M6-L02]
+
+  - titulo: "Colegio de Ingenieros de Venezuela (CIV)"
+    url: "https://civ.net.ve/"
+    descripcion: "Portal oficial del CIV: requisitos para inscribir el título, solvencia en línea, centros regionales, sociedades y cursos. Útil cuando te pidan la solvencia del ingeniero que firma un proyecto eléctrico o, si estudias ingeniería, cuando te toque colegiarte."
+    idioma: es
+    tipo: organismo
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M3-L01]
+
+  - titulo: "Ley de Ejercicio de la Ingeniería, la Arquitectura y Profesiones Afines"
+    url: "https://civ.net.ve/uploaded_pdf/lep.pdf"
+    descripcion: "Texto de la ley (Decreto 444 del 24-11-1958) publicado por el CIV. Define quién es profesional de la ingeniería, regula el uso del título y exige inscribirlo en el Colegio. Léela junto con la lección sobre el CEN y la normativa venezolana."
+    idioma: es
+    tipo: norma
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M3-L01]
+
+  - titulo: "Código de Ética Profesional del CIV"
+    url: "https://civ.net.ve/uploaded_pdf/cep.pdf"
+    descripcion: "Dos páginas con las conductas que el Colegio considera contrarias a la ética, como firmar planos hechos por otros sin dirigirlos ni revisarlos, o encargarse de obras sin los estudios técnicos necesarios. Buena lectura antes de firmar o recibir un proyecto."
+    idioma: es
+    tipo: norma
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: [M3-L01]
+
+  - titulo: "INCES: Instituto Nacional de Capacitación y Educación Socialista"
+    url: "https://inces.gob.ve/"
+    descripcion: "Portal del ente nacional de formación para el trabajo. Ofrece formación presencial en sedes de todo el país, el Programa Nacional de Aprendizaje y un buscador de cursos por estado y modalidad. Es una vía para formarte o certificarte en oficios técnicos."
+    idioma: es
+    tipo: organismo
+    costo: gratis
+    registro: false
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: []
+
+  - titulo: "Campus virtual del INCES: cursos de electricidad"
+    url: "https://campus.inces.edu.ve/course/search.php?search=electricidad"
+    descripcion: "Búsqueda en el campus en línea del INCES con cursos gratuitos como Electricidad Básica, Instalaciones Eléctricas Industriales, Sistemas de Control en Motores Eléctricos y Lectura e Interpretación de Planos de Circuitos Eléctricos. Para inscribirte debes crear una cuenta."
+    idioma: es
+    tipo: curso
+    costo: gratis-con-registro
+    registro: true
+    verificado: 2026-11-19
+    estado: activo
+    lecciones: []

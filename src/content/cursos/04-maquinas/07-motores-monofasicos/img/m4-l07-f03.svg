@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" role="img" font-family="JetBrains Mono, monospace">
+<title>Inversión de giro de un motor monofásico en la placa de bornes</title>
+<desc>Dos conexiones de la placa de bornes. Sentido 1: L1 se une a T1 y T8; N a T4 y T5. Sentido 2: L1 se une a T1 y T5; N a T4 y T8. El devanado principal T1-T4 se conecta igual en los dos casos; solo se intercambian las puntas del auxiliar, T5 y T8, y el motor gira al revés.</desc>
+<text x="12" y="24" font-size="14" text-anchor="start" fill="var(--fg)">Sentido 1</text>
+<path d="M200 11 A11 11 0 1 1 189 22" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M184 27 L189 20 L194 27" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<rect x="12" y="44" width="200" height="104" rx="6" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="35" y1="162" x2="35" y2="104" stroke="var(--fg)" stroke-width="2"/>
+<line x1="35" y1="104" x2="43" y2="104" stroke="var(--fg)" stroke-width="2"/>
+<path d="M43 104 a4.25 4.25 0 0 1 8.5 0 a4.25 4.25 0 0 1 8.5 0 a4.25 4.25 0 0 1 8.5 0 a4.25 4.25 0 0 1 8.5 0" fill="none" stroke="var(--fg)" stroke-width="2.5"/>
+<line x1="77" y1="104" x2="85" y2="104" stroke="var(--fg)" stroke-width="2"/>
+<line x1="85" y1="104" x2="85" y2="162" stroke="var(--fg)" stroke-width="2"/>
+<line x1="140" y1="162" x2="140" y2="104" stroke="var(--fg)" stroke-width="2"/>
+<line x1="140" y1="104" x2="148" y2="104" stroke="var(--fg)" stroke-width="2"/>
+<path d="M148 104 a4.25 4.25 0 0 1 8.5 0 a4.25 4.25 0 0 1 8.5 0 a4.25 4.25 0 0 1 8.5 0 a4.25 4.25 0 0 1 8.5 0" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<line x1="182" y1="104" x2="190" y2="104" stroke="var(--fg)" stroke-width="2"/>
+<line x1="190" y1="104" x2="190" y2="162" stroke="var(--fg)" stroke-width="2"/>
+<text x="60" y="84" font-size="12" text-anchor="middle" fill="var(--fg)">Principal</text>
+<text x="165" y="84" font-size="12" text-anchor="middle" fill="var(--accent)">Auxiliar</text>
+<circle cx="35" cy="166" r="4.5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="35" y="190" font-size="13" text-anchor="middle" fill="var(--fg)">T1</text>
+<circle cx="85" cy="166" r="4.5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="85" y="190" font-size="13" text-anchor="middle" fill="var(--fg)">T4</text>
+<circle cx="140" cy="166" r="4.5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="140" y="190" font-size="13" text-anchor="middle" fill="var(--fg)">T5</text>
+<circle cx="190" cy="166" r="4.5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="190" y="190" font-size="13" text-anchor="middle" fill="var(--fg)">T8</text>
+<line x1="85" y1="171" x2="85" y2="176" stroke="var(--fg)" stroke-width="2"/>
+<line x1="85" y1="196" x2="85" y2="228" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="85" cy="228" r="3.5" fill="var(--fg)"/>
+<line x1="140" y1="171" x2="140" y2="176" stroke="var(--fg)" stroke-width="2"/>
+<line x1="140" y1="196" x2="140" y2="228" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="140" cy="228" r="3.5" fill="var(--fg)"/>
+<line x1="35" y1="171" x2="35" y2="176" stroke="var(--fg)" stroke-width="2"/>
+<line x1="35" y1="196" x2="35" y2="262" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="35" cy="262" r="3.5" fill="var(--fg)"/>
+<line x1="190" y1="171" x2="190" y2="176" stroke="var(--fg)" stroke-width="2"/>
+<line x1="190" y1="196" x2="190" y2="262" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="190" cy="262" r="3.5" fill="var(--fg)"/>
+<line x1="65" y1="228" x2="140" y2="228" stroke="var(--fg)" stroke-width="2"/>
+<line x1="15" y1="262" x2="190" y2="262" stroke="var(--fg)" stroke-width="2"/>
+<text x="61" y="232" font-size="13" text-anchor="end" fill="var(--fg)">N</text>
+<text x="14" y="255" font-size="13" text-anchor="start" fill="var(--fg)">L1</text>
+<line x1="230" y1="10" x2="230" y2="270" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="248" y="24" font-size="14" text-anchor="start" fill="var(--fg)">Sentido 2</text>
+<path d="M436 11 A11 11 0 1 0 447 22" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M442 27 L447 20 L452 27" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<rect x="248" y="44" width="200" height="104" rx="6" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="271" y1="162" x2="271" y2="104" stroke="var(--fg)" stroke-width="2"/>
+<line x1="271" y1="104" x2="279" y2="104" stroke="var(--fg)" stroke-width="2"/>
+<path d="M279 104 a4.25 4.25 0 0 1 8.5 0 a4.25 4.25 0 0 1 8.5 0 a4.25 4.25 0 0 1 8.5 0 a4.25 4.25 0 0 1 8.5 0" fill="none" stroke="var(--fg)" stroke-width="2.5"/>
+<line x1="313" y1="104" x2="321" y2="104" stroke="var(--fg)" stroke-width="2"/>
+<line x1="321" y1="104" x2="321" y2="162" stroke="var(--fg)" stroke-width="2"/>
+<line x1="376" y1="162" x2="376" y2="104" stroke="var(--fg)" stroke-width="2"/>
+<line x1="376" y1="104" x2="384" y2="104" stroke="var(--fg)" stroke-width="2"/>
+<path d="M384 104 a4.25 4.25 0 0 1 8.5 0 a4.25 4.25 0 0 1 8.5 0 a4.25 4.25 0 0 1 8.5 0 a4.25 4.25 0 0 1 8.5 0" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<line x1="418" y1="104" x2="426" y2="104" stroke="var(--fg)" stroke-width="2"/>
+<line x1="426" y1="104" x2="426" y2="162" stroke="var(--fg)" stroke-width="2"/>
+<text x="296" y="84" font-size="12" text-anchor="middle" fill="var(--fg)">Principal</text>
+<text x="401" y="84" font-size="12" text-anchor="middle" fill="var(--accent)">Auxiliar</text>
+<circle cx="271" cy="166" r="4.5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="271" y="190" font-size="13" text-anchor="middle" fill="var(--fg)">T1</text>
+<circle cx="321" cy="166" r="4.5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="321" y="190" font-size="13" text-anchor="middle" fill="var(--fg)">T4</text>
+<circle cx="376" cy="166" r="4.5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="376" y="190" font-size="13" text-anchor="middle" fill="var(--fg)">T5</text>
+<circle cx="426" cy="166" r="4.5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="426" y="190" font-size="13" text-anchor="middle" fill="var(--fg)">T8</text>
+<line x1="321" y1="171" x2="321" y2="176" stroke="var(--fg)" stroke-width="2"/>
+<line x1="321" y1="196" x2="321" y2="228" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="321" cy="228" r="3.5" fill="var(--fg)"/>
+<line x1="426" y1="171" x2="426" y2="176" stroke="var(--accent)" stroke-width="2"/>
+<line x1="426" y1="196" x2="426" y2="228" stroke="var(--accent)" stroke-width="2"/>
+<circle cx="426" cy="228" r="3.5" fill="var(--fg)"/>
+<line x1="271" y1="171" x2="271" y2="176" stroke="var(--fg)" stroke-width="2"/>
+<line x1="271" y1="196" x2="271" y2="262" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="271" cy="262" r="3.5" fill="var(--fg)"/>
+<line x1="376" y1="171" x2="376" y2="176" stroke="var(--accent)" stroke-width="2"/>
+<line x1="376" y1="196" x2="376" y2="262" stroke="var(--accent)" stroke-width="2"/>
+<circle cx="376" cy="262" r="3.5" fill="var(--fg)"/>
+<line x1="301" y1="228" x2="369" y2="228" stroke="var(--fg)" stroke-width="2"/>
+<path d="M369 228 a7 7 0 0 1 14 0" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="383" y1="228" x2="426" y2="228" stroke="var(--fg)" stroke-width="2"/>
+<line x1="251" y1="262" x2="376" y2="262" stroke="var(--fg)" stroke-width="2"/>
+<text x="297" y="232" font-size="13" text-anchor="end" fill="var(--fg)">N</text>
+<text x="250" y="255" font-size="13" text-anchor="start" fill="var(--fg)">L1</text>
+<text x="230" y="290" font-size="12" text-anchor="middle" fill="var(--muted)">solo se intercambian T5 y T8; T1-T4 queda igual</text>
+<text x="230" y="308" font-size="12" text-anchor="middle" fill="var(--muted)">el auxiliar incluye su capacitor y su centrífugo</text>
+</svg>

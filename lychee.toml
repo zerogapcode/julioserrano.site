@@ -1,0 +1,33 @@
+# Configuración de lychee (enlaces externos del contenido). Ver .github/workflows/links.yml.
+
+# Caché entre ejecuciones para no golpear a los mismos servidores cada semana.
+cache = true
+max_cache_age = "6d"
+
+# Educado con los servidores (muchos organismos venezolanos tienen poca capacidad).
+max_concurrency = 4
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+user_agent = "Mozilla/5.0 (compatible; revisor-de-enlaces)"
+
+# 429 = límite de peticiones: no es un enlace roto.
+accept = ["200..=299", "403", "429"]
+
+scheme = ["https", "http"]
+include_mail = false
+include_verbatim = false
+
+exclude = [
+  # Internos: los revisa scripts/check-links.ts sobre dist.
+  '^https?://(www\.)?julioserrano\.site',
+  '^https?://localhost',
+  '^https?://127\.0\.0\.1',
+  # Ejemplos de documentación y espacios de nombres XML.
+  '^https?://(www\.)?example\.(com|org|net)',
+  '^https?://www\.w3\.org/',
+  # Servidores que bloquean robots de forma sistemática (se revisan a mano).
+  '^https?://(www\.)?linkedin\.com',
+]
+
+exclude_path = ["node_modules", "dist", "tests"]

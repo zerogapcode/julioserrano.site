@@ -1,0 +1,48 @@
+# Términos que usa M2-L05 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: prueba-puntual
+    termino: "prueba puntual"
+    ingles: "spot reading test"
+    categoria: medicion
+    definicion: "Prueba de aislamiento en la que se aplica la tensión del megóhmetro durante 1 minuto y se anota la lectura en ese instante."
+    sinonimos: ["pruebas puntuales"]
+    relacionados: [megohmetro, resistencia-de-aislamiento, indice-de-polarizacion]
+    leccion: M2-L05
+  - slug: corriente-de-absorcion
+    termino: "corriente de absorción"
+    ingles: "absorption current"
+    categoria: medicion
+    definicion: "Corriente que toma el aislamiento mientras sus moléculas se orientan con la tensión continua de prueba; baja durante varios minutos y hace subir la lectura del megóhmetro."
+    sinonimos: ["corriente de polarización"]
+    relacionados: [indice-de-polarizacion, relacion-de-absorcion-dielectrica, corriente-de-fuga]
+    leccion: M2-L05
+  - slug: corriente-de-carga-capacitiva
+    termino: "corriente de carga capacitiva"
+    ingles: "capacitive charging current"
+    categoria: medicion
+    definicion: "Corriente inicial que carga la capacitancia de un devanado o de un cable al aplicar la tensión de prueba; se apaga en segundos."
+    relacionados: [capacitancia, megohmetro, corriente-de-fuga]
+    leccion: M2-L05
+  - slug: borne-de-guarda
+    termino: "borne de guarda"
+    ingles: "guard terminal"
+    categoria: medicion
+    definicion: "Borne del megóhmetro que recoge la corriente de fuga superficial y la devuelve al instrumento sin pasar por su medidor, para que la lectura refleje solo el aislamiento por dentro."
+    relacionados: [megohmetro, corriente-de-fuga]
+    leccion: M2-L05
+  - slug: punto-de-rocio
+    termino: "punto de rocío"
+    ingles: "dew point"
+    categoria: medicion
+    definicion: "Temperatura a la que el vapor de agua del aire empieza a condensarse sobre una superficie; por debajo de ella, el aislamiento se moja y la prueba no es fiable."
+    relacionados: [resistencia-de-aislamiento]
+    leccion: M2-L05
+  - slug: resistencia-anticondensacion
+    termino: "resistencia anticondensación"
+    ingles: "space heater"
+    categoria: maquinas
+    definicion: "Resistencia instalada dentro de un motor o tablero que se enciende mientras el equipo está parado, para mantenerlo más caliente que el aire y evitar que se condense humedad."
+    sinonimos: ["resistencias anticondensación", "resistencia de calefacción"]
+    relacionados: [resistencia-de-aislamiento, motor-de-induccion]
+    leccion: M2-L05

@@ -1,0 +1,24 @@
+---
+/**
+ * <EjemploResuelto titulo="…" verificar={[{expr:'1500/120', esperado:12.5}]}>
+ *   <Datos>…</Datos> <Paso n="1" titulo="…">… <Porque>…</Porque></Paso> <Resultado>…</Resultado> <Comprobacion>…</Comprobacion>
+ * </EjemploResuelto>
+ * `verificar` (objeto o lista {expr, esperado, tol?, abs?}) se recalcula en el BUILD con
+ * src/lib/calc/expr.ts; si no coincide, se lanza un Error y el build falla.
+ */
+import SinCortes from '../site/SinCortes.astro';
+import { verificarCalculos, type PropVerificar } from '../../lib/calc/verificar.ts';
+
+interface Props {
+  titulo: string;
+  verificar?: PropVerificar;
+}
+const { titulo, verificar } = Astro.props;
+if (!titulo) throw new Error('<EjemploResuelto>: falta «titulo».');
+const verificados = verificarCalculos(titulo, verificar, { componente: 'EjemploResuelto' });
+---
+<div class="mx-ejemplo mx-ejemplo--resuelto" data-verificados={verificados.length > 0 ? verificados.length : undefined}>
+  <p class="mx-etq">Ejemplo resuelto</p>
+  <h3 class="mx-ejemplo-titulo"><SinCortes texto={titulo} /></h3>
+  <div class="mx-ejemplo-cuerpo"><slot /></div>
+</div>

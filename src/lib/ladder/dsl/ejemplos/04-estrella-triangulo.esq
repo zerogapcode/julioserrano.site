@@ -1,0 +1,24 @@
+# Arranque estrella–triángulo con temporizador a la conexión -K4
+# K1 = línea, K2 = estrella, K3 = triángulo. K2 cierra antes que K1 (no conecta con carga).
+titulo: Arranque estrella-triángulo
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Línea"
+K2 = contactor "Estrella"
+K3 = contactor "Triángulo"
+K4 = temporizador-on
+H1 = lampara verde "Marcha"
+H3 = lampara blanco "Estrella"
+H2 = lampara ambar "Falla"
+retardo: K4 6s
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K4
+via: {4} K4[15-16] K3[21-22] K2
+via: {4} ( K2[13-14] | K1[43-44] ) K1
+via: {4} K4[15-18] K2[21-22] K3
+via: K2[43-44] H3
+via: K3[43-44] H1
+via: F2[97-98] H2
+potencia: estrella-triangulo Q1 K1 K2 K3 F2 M1

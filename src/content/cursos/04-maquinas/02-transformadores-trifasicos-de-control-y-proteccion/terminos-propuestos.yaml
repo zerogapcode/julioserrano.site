@@ -1,0 +1,20 @@
+- termino: "VA de irrupción"
+  categoria: maquinas
+  ingles: "inrush VA"
+  definicion: "Potencia aparente que toma la bobina de un contactor o relé de CA en el instante de cerrar, con la armadura abierta; es varias veces su potencia sellada."
+- termino: "VA sellados"
+  categoria: maquinas
+  ingles: "sealed VA"
+  definicion: "Potencia aparente que toma la bobina de un contactor o relé de CA una vez cerrada la armadura; también se llama potencia de mantenimiento."
+- termino: "grupo de conexión"
+  categoria: maquinas
+  ingles: "vector group"
+  definicion: "Designación de cómo se conectan los devanados de un transformador trifásico y del desfase entre alta y baja, por ejemplo Dyn1 o Dyn11."
+- termino: "fase alta"
+  categoria: instalaciones
+  ingles: "high leg"
+  definicion: "En un sistema en triángulo de cuatro hilos con toma central, la fase que marca unos 208 V al neutro; se identifica con color naranja."
+- termino: "transformador reductor-elevador"
+  categoria: maquinas
+  ingles: "buck-boost transformer"
+  definicion: "Transformador pequeño conectado como autotransformador para subir o bajar la tensión unos pocos por ciento, por ejemplo de 208 V a 230 V."

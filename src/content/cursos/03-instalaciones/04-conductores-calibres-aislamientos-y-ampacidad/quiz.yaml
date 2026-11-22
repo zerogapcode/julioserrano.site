@@ -1,0 +1,99 @@
+# Autoevaluación de M3-L04 · Conductores: calibres, aislamientos y ampacidad
+# 8 preguntas; p06, p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+# Los valores de tabla citados en los enunciados vienen de src/data/tablas (cen-310-16 y sus factores),
+# que siguen en revisión técnica contra el CEN 2009 impreso.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: numerica
+    enunciado: "Un circuito con conductores THHN 10 AWG de cobre (tres portadores) pasa por un cuarto de máquinas a 43 °C y termina en bornes marcados para 75 °C. Datos de las tablas del CEN: ampacidad del 10 AWG de cobre, 30 A a 60 °C, 35 A a 75 °C y 40 A a 90 °C; factores para 41 a 45 °C, 0,71 (60 °C), 0,82 (75 °C) y 0,87 (90 °C). ¿Cuál es la ampacidad final del conductor?"
+    respuesta: { valor: 34.8, unidad: "A", tolerancia: { abs: 0.1 }, decimales: 1 }
+    verificar: { expr: "min(40*0.87, 35)" }
+    erroresComunes:
+      - { valor: 40, tolerancia: { abs: 0.1 }, retro: "Ese es el valor de la tabla a 30 °C. A 43 °C tienes que multiplicarlo por el factor de corrección de la columna de 90 °C." }
+      - { valor: 35, tolerancia: { abs: 0.1 }, retro: "35 A es el tope de la columna de los terminales, no la ampacidad corregida. La corregida, 40 A × 0,87 = 34,8 A, es menor, así que manda ella." }
+      - { valor: 28.7, tolerancia: { abs: 0.1 }, retro: "Partiste de la columna de 75 °C con su factor (35 A × 0,82). El THHN es de 90 °C: puedes partir de su columna y luego limitar por los terminales." }
+      - { valor: 30, tolerancia: { abs: 0.1 }, retro: "Usaste la columna de 60 °C, la que corresponde a bornes sin marca. Estos bornes están marcados para 75 °C." }
+    explicacion: "Parte de la columna del aislamiento: THHN es de 90 °C, 40 A. Corrige por temperatura: 40 A × 0,87 = 34,8 A. Con tres portadores no hay factor de agrupamiento. Compara con la columna de los terminales, 75 °C: 35 A. La final es la menor: 34,8 A. Además, por la Sección 240.4(D), su protección no puede pasar de 30 A."
+    dificultad: 2
+
+  - id: p02
+    tipo: opcion-unica
+    enunciado: "Un tubo lleva un circuito trifásico de cuatro hilos (L1, L2, L3 y N) que alimenta luminarias LED, un circuito de 120 V (una fase y su neutro) y el conductor de puesta a tierra de equipos. ¿Cuántos conductores portadores de corriente cuentan para el factor de agrupamiento?"
+    opciones:
+      - { texto: "6", correcta: true, retro: "Correcto: las tres fases y el neutro del trifásico (la carga LED es no lineal, así que el neutro lleva corriente de armónicos y cuenta), más la fase y el neutro del circuito de 120 V." }
+      - { texto: "5", retro: "Dejaste fuera el neutro del trifásico. Con carga mayormente no lineal, como las luminarias LED, ese neutro lleva armónicos triples y cuenta." }
+      - { texto: "7", retro: "Contaste el conductor de puesta a tierra de equipos. Ese nunca cuenta: no lleva corriente en servicio normal." }
+      - { texto: "4", retro: "Contaste solo las fases. El neutro de un circuito de 120 V lleva la misma corriente que su fase y siempre cuenta." }
+    explicacion: "Cuentan las cuatro fases (L1, L2, L3 y la del circuito de 120 V), el neutro del circuito de 120 V y el neutro del trifásico, porque su carga es no lineal. El conductor de puesta a tierra no cuenta. Seis portadores caen en la fila de 4 a 6 del factor de ajuste."
+    dificultad: 2
+
+  - id: p03
+    tipo: verdadero-falso
+    enunciado: "Un conductor THHN 12 AWG de cobre puede protegerse con un interruptor de 30 A, porque la Tabla 310.16 le da 30 A en la columna de 90 °C."
+    respuesta: false
+    retroVerdadero: "Es falso: la Sección 240.4(D) limita la protección del 12 AWG de cobre a 20 A, aunque la tabla le dé más ampacidad."
+    retroFalso: "Correcto: el asterisco de la tabla remite a 240.4(D), que limita la protección del 12 AWG de cobre a 20 A."
+    explicacion: "Los calibres 14, 12 y 10 AWG llevan en la Tabla 310.16 un asterisco que remite a la Sección 240.4(D). Para el 12 AWG de cobre, la protección contra sobrecorriente no pasa de 20 A, salvo los casos especiales que el CEN permite, como los circuitos de motores. Además, con bornes sin marca, la ampacidad usable sería la de 60 °C. Estos valores están en revisión técnica contra el CEN 2009."
+    dificultad: 1
+
+  - id: p04
+    tipo: relacionar
+    enunciado: "Relaciona cada letra o sufijo del tipo de aislamiento con lo que indica."
+    pares:
+      - { izquierda: "T", derecha: "Aislamiento termoplástico, casi siempre PVC" }
+      - { izquierda: "HH", derecha: "Alta resistencia al calor: 90 °C" }
+      - { izquierda: "W", derecha: "Apto para lugares mojados" }
+      - { izquierda: "N", derecha: "Cubierta exterior de nailon" }
+      - { izquierda: "X", derecha: "Polietileno reticulado (XLPE)" }
+      - { izquierda: "-2", derecha: "90 °C también en lugares mojados" }
+    explicacion: "Así se leen THW (termoplástico, 75 °C, mojado), THHN (termoplástico, 90 °C, nailon), THWN-2 (90 °C también en mojado) y XHHW-2 (XLPE, 90 °C también en mojado). Las temperaturas por tipo vienen de la Tabla 310.13 del CEN, en revisión técnica."
+    dificultad: 1
+
+  - id: p05
+    tipo: opcion-unica
+    enunciado: "Un circuito de 40 A con conductores THHN 8 AWG de cobre termina en un interruptor automático que no indica temperatura en sus bornes. ¿Qué columna de la Tabla 310.16 fija el máximo de la ampacidad final?"
+    opciones:
+      - { texto: "La de 60 °C.", correcta: true, retro: "Correcto: con bornes sin marca, en circuitos de 100 A o menos, se usa la columna de 60 °C como límite (Sección 110.14(C))." }
+      - { texto: "La de 90 °C, porque el conductor es THHN.", retro: "La de 90 °C solo sirve como punto de partida para aplicar los factores. El resultado no puede pasar la columna de los terminales." }
+      - { texto: "La de 75 °C, porque es el valor intermedio.", retro: "La de 75 °C solo se puede usar si los bornes están marcados para 75 °C, o en circuitos de más de 100 A." }
+      - { texto: "Ninguna: manda solo la ampacidad corregida por temperatura y agrupamiento.", retro: "La corregida es una de las dos condiciones. La otra es no pasar la columna de los terminales; la final es la menor de las dos." }
+    explicacion: "El borne también tiene una temperatura máxima. Según la Sección 110.14(C), si el equipo no dice otra cosa, en circuitos de 100 A o menos se usa la columna de 60 °C. La ampacidad final es la menor entre la corregida y la de esa columna."
+    dificultad: 2
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M1-L01
+    enunciado: "Dos conductores de cobre tienen la misma longitud, pero uno tiene el doble de sección que el otro. ¿Cómo es la resistencia del más grueso?"
+    opciones:
+      - { texto: "La mitad.", correcta: true, retro: "Correcto: R = ρ·L/A. Si A se duplica con la misma longitud y el mismo material, R se reduce a la mitad." }
+      - { texto: "El doble.", retro: "Es al revés: la sección está en el denominador de R = ρ·L/A. Más sección, menos resistencia." }
+      - { texto: "La cuarta parte.", retro: "La resistencia es inversamente proporcional a la sección, no a su cuadrado. Con el doble de diámetro sí sería la cuarta parte, porque la sección se multiplica por cuatro." }
+      - { texto: "Igual, porque es el mismo material.", retro: "El material fija la resistividad ρ, pero la resistencia también depende de la longitud y la sección." }
+    explicacion: "La resistencia de un conductor es R = ρ·L/A. Con el mismo material (ρ) y la misma longitud, duplicar la sección la reduce a la mitad. En AWG, tres números menos duplican la sección."
+    dificultad: 1
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M1-L02
+    enunciado: "Un tramo de conductor tiene 0,05 Ω y lleva 30 A. ¿Cuánto calor produce, en vatios?"
+    respuesta: { valor: 45, unidad: "W", tolerancia: { rel: 0.02 }, decimales: 0 }
+    verificar: { expr: "30^2*0.05" }
+    erroresComunes:
+      - { valor: 1.5, tolerancia: { abs: 0.05 }, retro: "1,5 es I·R: la caída de tensión en voltios. La potencia es I²·R." }
+      - { valor: 600, tolerancia: { rel: 0.02 }, retro: "Dividiste la corriente entre la resistencia. La potencia que se disipa en una resistencia es I²·R." }
+    explicacion: "P = I²·R = 30² × 0,05 = 900 × 0,05 = 45 W. Como el calor crece con el cuadrado de la corriente, cada conductor tiene una corriente máxima: su ampacidad."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M3-L01
+    enunciado: "Revisando el CEN encuentras, después de una sección, un párrafo que empieza con «Nota». ¿Qué valor tiene ese texto?"
+    opciones:
+      - { texto: "Es informativo: explica o recomienda, pero no es un requisito exigible.", correcta: true, retro: "Correcto: las Notas orientan. Por ejemplo, el 3 % de caída de tensión de 210.19(A) es una recomendación." }
+      - { texto: "Es obligatorio, igual que el texto de la sección.", retro: "Lo obligatorio es el texto que dice «debe». Una Nota explica o recomienda; no se puede exigir como requisito." }
+      - { texto: "Es una excepción que anula el requisito.", retro: "Las excepciones se marcan como «Excepción» y sí son parte del texto exigible. La Nota es otra cosa: información." }
+      - { texto: "Solo aplica a instalaciones de más de 600 V.", retro: "Las Notas aparecen en todo el código, sin importar la tensión. Su característica es que son informativas." }
+    explicacion: "En el CEN conviven el texto obligatorio («debe»), el permisivo («se permite»), las excepciones y las Notas informativas. Solo las Notas carecen de fuerza obligatoria: orientan o recomiendan, como el 3 % y 5 % de caída de tensión que verás en M3-L05."
+    dificultad: 1

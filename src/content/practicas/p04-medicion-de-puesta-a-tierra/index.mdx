@@ -1,0 +1,212 @@
+---
+codigo: P04
+titulo: "Medición de puesta a tierra por caída de potencial"
+descripcion: "Mide un electrodo con telurómetro por caída de potencial, comprueba la meseta al 52, 62 y 72 % y decide si hace falta un electrodo suplementario."
+modulo: medicion
+nivel: intermedio
+duracionMin: 120
+estado: generado
+actualizado: 2026-11-21
+modo: taller-supervisado
+prerrequisitos: [M2-L01, M2-L03, M2-L06, M3-L09, M6-L03, M6-L04, M6-L05]
+lecciones: [M2-L06, M2-L01, M3-L09, M6-L03, M6-L04, M6-L05]
+simuladores: []
+fichas: [F18, F12, F13]
+seguridadCritica: true
+---
+
+<Seguridad nivel="peligro" titulo="Soltar un electrodo real: solo con instructor">
+<Revision id="p04-r01" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Frontera de la práctica: la medición se hace sobre un electrodo de práctica aislado; soltar un electrodo conectado a una instalación real exige instructor y procedimiento (M2-L06, M6-L04).">
+Esta práctica se hace sobre una varilla de práctica que no está conectada a ninguna instalación. Si el instructor decide medir un electrodo real, el conductor se suelta solo con él presente, sin corriente en el conductor y con la instalación desenergizada, bloqueada y etiquetada. Con tormenta cerca, no se mide.
+</Revision>
+</Seguridad>
+
+## Datos de la práctica
+
+- **Código:** P04 · **Nivel:** intermedio · **Duración:** 120 min · **Modo:** taller supervisado, en el patio (con variante sin taller).
+- **Grupo:** tres personas: una opera el telurómetro, una mide distancias y clava las sondas, otra anota y vigila. Se rotan los papeles.
+- **Producto:** resistencia del electrodo con su comprobación, decisión frente al CEN y hoja de registro firmada.
+
+## Objetivo y competencias
+
+Al terminar podrás:
+
+- Colocar las sondas P y C en línea y a la distancia correcta (M2-L06).
+- Medir por caída de potencial y comprobar la meseta con lecturas al 52, 62 y 72 %.
+- Decidir si la lectura vale y si la varilla necesita un electrodo suplementario.
+- Registrar fecha, clima, distancias y equipo, para poder repetir la medición.
+
+## Requisitos previos
+
+Lecciones M2-L01, M2-L03, M2-L06, M3-L09, M6-L03, M6-L04 y M6-L05 aprobadas. Lleva impresa la ficha F18 (puesta a tierra). Repasa antes M2-L06.
+
+## Simúlalo primero
+
+<Herramienta tipo="calculadora" id="resistencias-serie-paralelo">Modela un telurómetro de pinza: un electrodo de 20 Ω en serie con 8 puestas a tierra de 25 Ω en paralelo. Escribe `20 + (25 // 25 // 25 // 25 // 25 // 25 // 25 // 25)`. Resultado esperado: 23,1 Ω. Con solo dos de 25 Ω, la lectura sube a 32,5 Ω.</Herramienta>
+
+No hay simulador de telurómetro: antes de ir al patio, calcula en papel las posiciones de P para tu distancia a C (ver «Esquemas»).
+
+## Materiales, equipos y herramientas
+
+<Tabla titulo="Por grupo">
+
+| Elemento | Valor nominal | Cantidad |
+|---|---|---|
+| Telurómetro de 3 o 4 bornes | Según el fabricante; con batería cargada | 1 |
+| Sondas (picas) P y C | Acero, 30 a 50 cm | 2 |
+| Carretes de cable de prueba E, P y C | 5 m, 20 m y 30 m | 3 |
+| Cinta métrica | 30 m o más | 1 |
+| Multímetro con selector V~ | CAT III 600 V | 1 |
+| Varilla de práctica | 2,4 m, clavada y aislada de toda instalación | 1 |
+| Mazo, cepillo de alambre, agua | Para clavar sondas y humedecer | 1 juego |
+| Hoja de registro y bolígrafo | — | 1 |
+
+</Tabla>
+
+<Revision id="p04-r02" tipo="fabricante" severidad="media" ref="Manual del telurómetro" confianza="media" estado="pendiente" motivo="Nombres de bornes (E, P, C o E, S, H), frecuencia de prueba y umbral de tensión parásita dependen del fabricante.">
+Los bornes pueden llamarse E, P y C o E, S y H. Lee el manual de tu equipo: allí está también la tensión parásita máxima que tolera.
+</Revision>
+
+## EPP requerido
+
+<Revision id="p04-r03" tipo="seguridad" severidad="alta" ref="COVENIN 2237-89; M6-L05" confianza="media" estado="pendiente" motivo="EPP mínimo para trabajo de campo; los guantes dieléctricos solo si hay riesgo eléctrico según el análisis del instructor.">
+Gafas de seguridad, guantes de trabajo para clavar las sondas, calzado de seguridad y ropa de algodón de mangas largas, con gorra o protección solar. Si hay riesgo eléctrico, el instructor define el EPP adicional, como los guantes dieléctricos ya inspeccionados (P20).
+</Revision>
+
+## Análisis de riesgo (ART)
+
+<Tabla titulo="ART de la práctica P04">
+
+| Peligro | Consecuencia | Control |
+|---|---|---|
+| Tormenta eléctrica cerca | Descarga por potencial del suelo y de los cables | No medir; esperar a que pase |
+| Clavar sondas sobre cables o tuberías enterrados | Contacto con un servicio, daño | Consultar planos y detectar antes |
+| Tocar picas o cables durante la prueba | Descarga leve, lectura falsa | Nadie los toca mientras se mide |
+| Electrodo unido a una instalación energizada | Tensión entre los extremos al soltarlo | Medir corriente con la pinza; LOTO con instructor |
+| Cables tendidos en un paso | Caídas y tirones | Señalizar y recoger al terminar |
+| Calor y sol | Golpe de calor | Agua, sombra y pausas |
+
+</Tabla>
+
+## Esquemas y lista de cables
+
+La práctica no tiene circuito de potencia ni de mando: es una medición. Las tres posiciones van en línea recta. Con C a 25 m del electrodo, P queda a 15,5 m para la lectura del 62 %; a 13 m para el 52 % y a 18 m para el 72 %.
+
+<Figura src="./img/p04-f01.svg" alt="Montaje de la caída de potencial: el borne E del telurómetro va a la varilla, el P a una sonda a 15,5 m de la varilla y el C a una sonda a 25 m, las tres en línea recta." pie="Caída de potencial: E, P y C en línea; P al 62 % de la distancia de E a C." />
+
+<Tabla titulo="Lista de conexiones del telurómetro">
+
+| N.º | De | A |
+|---|---|---|
+| 1 | Borne E | Varilla (conector limpio) |
+| 2 | Borne P | Sonda P, a 15,5 m de E |
+| 3 | Borne C | Sonda C, a 25 m de E |
+
+</Tabla>
+
+## Montaje paso a paso
+
+<Pasos>
+1. Revisa el equipo, los cables y el estado de la batería, y comprueba que no haya tormenta. **Verifica:** sin cables pelados y con el aviso de batería normal.
+2. Limpia con el cepillo el punto de conexión de la varilla de práctica. **Verifica:** metal brillante, sin pintura ni óxido.
+3. Mide con cinta 25 m desde la varilla en línea recta y clava C. **Verifica:** 25 m desde la varilla, en la dirección acordada.
+4. Clava P en la misma línea, a 15,5 m de la varilla. **Verifica:** P queda sobre la línea E-C y a 62 % de la distancia.
+5. Conecta los cables: E a la varilla, P a la sonda P y C a la sonda C. **Verifica:** los colores o rótulos de los carretes coinciden con los bornes.
+6. Si el suelo está seco, humedece alrededor de las sondas P y C. **Verifica:** el telurómetro no indica error de resistencia de sonda.
+7. Pide al instructor que revise el montaje antes de medir. **Verifica:** firma en la hoja de registro.
+</Pasos>
+
+## Prueba en frío
+
+Antes de conectar a la varilla, comprueba el equipo y los cables sin tensión externa. La tensión parásita entre E y P se mide después, ya con los cables conectados (paso 1 de la puesta en servicio).
+
+<Tabla titulo="Valores esperados antes de medir">
+
+| Comprobación | Condición | Esperado |
+|---|---|---|
+| Continuidad de cada cable de prueba | Punta a punta, con el multímetro | Cercano a 0 Ω |
+| Cables entre sí | Sin tocarse | Sin continuidad |
+| Resistencia de las sondas | Función del equipo | Sin error indicado |
+| Verificación con resistencia patrón | Si el equipo la tiene | Valor patrón dentro de su tolerancia |
+
+</Tabla>
+
+**Verifica:** si los cables marcan una resistencia alta o continuidad entre sí, no midas: cámbialos antes.
+
+## Puesta en servicio
+
+<Revision id="p04-r04" tipo="seguridad" severidad="alta" ref="IEEE 81-2012; M2-L06" confianza="media" estado="pendiente" motivo="Secuencia de medición con el instructor; el criterio de aceptación de las lecturas al 52 y 72 % varía según la guía.">
+<Pasos>
+1. Con el instructor, mide antes la tensión parásita entre E y P con el multímetro. **Verifica:** menor que el límite del manual; si no, no mides.
+2. Todos se apartan de las sondas y los cables. **Verifica:** nadie los toca mientras dure la prueba.
+3. Pulsa la medición con P a 15,5 m y anota. **Verifica:** lectura estable, sin error de ruido.
+4. Mueve P a 13 m y mide; luego a 18 m y mide. **Verifica:** las tres lecturas difieren pocos por ciento entre sí.
+5. Si no coinciden, aleja C unos 10 m, ajusta P y repite. **Verifica:** aparece una meseta.
+6. Recoge: primero desconecta los bornes, después retira las sondas y los cables. **Verifica:** la varilla de práctica queda como estaba.
+</Pasos>
+</Revision>
+
+<Revision id="p04-r05" tipo="normativa" severidad="alta" ref="CEN, Sección 250.56" confianza="media" estado="pendiente" motivo="Criterio de 25 Ω tomado del NEC 2005/2008; confirmar texto en el CEN 2009. No es una meta de diseño.">
+Con la lectura del 62 %, decide: si una varilla sola pasa de 25 Ω, el CEN pide un electrodo suplementario <Norma ref="CEN, Sección 250.56" />. Con ese electrodo instalado, la sección no exige bajar de 25 Ω.
+</Revision>
+
+## Hoja de registro
+
+Anota fecha, hora, clima y si llovió en los últimos días, integrantes, equipo, instructor y firma. Luego:
+
+<Tabla titulo="Registro de mediciones">
+
+| Posición de P | Distancia (m) | Lectura (Ω) |
+|---|---|---|
+| 52 % | 13 | |
+| 62 % | 15,5 | |
+| 72 % | 18 | |
+
+</Tabla>
+
+Anota también: distancia E-C, diferencia porcentual entre lecturas, ¿hay meseta?, valor adoptado y decisión frente al CEN.
+
+## Fallas comunes y cómo encontrarlas
+
+<ErroresComunes>
+- **El equipo indica error de sonda o marca OL** → suelo seco o cable roto; humedece las sondas, revisa continuidad de cables y conexiones.
+- **La lectura cambia mucho al mover P** → C demasiado cerca; no hay meseta. Aleja C y repite.
+- **La lectura no se estabiliza** → tensión parásita o picas flojas; mide la tensión entre E y P, clava mejor.
+- **Lectura muy baja y sospechosa** → la varilla sigue unida a otros electrodos; el electrodo real solo se desconecta con el instructor, con la instalación desenergizada, bloqueada y etiquetada (ver el aviso inicial).
+- **Sondas fuera de línea** → mide con cinta, no a pasos: un error de línea falsea la lectura.
+</ErroresComunes>
+
+## Preguntas de cierre
+
+<Comprueba pregunta="¿Por qué no se usa el óhmetro del multímetro para medir una puesta a tierra?">Porque su corriente continua polariza el suelo, las tensiones parásitas lo falsean y no hay una referencia lejana. Hace falta un telurómetro con corriente alterna.</Comprueba>
+
+<Comprueba pregunta="Con C a 25 m, ¿dónde pones P para las lecturas del 52, 62 y 72 %?">A 13 m, 15,5 m y 18 m de la varilla, en la misma línea de E a C.</Comprueba>
+
+<Comprueba pregunta="Mides 18 Ω, 26 Ω y 37 Ω al mover P. ¿Qué concluyes?">No hay meseta: C está demasiado cerca. Hay que alejar C y repetir.</Comprueba>
+
+<Comprueba pregunta="Una varilla da 42,5 Ω en temporada seca. ¿Qué haces según la Sección 250.56 del CEN (base NEC)?">Como pasa de 25 Ω, se agrega un electrodo suplementario y se anota la temporada de la medición.</Comprueba>
+
+## Rúbrica
+
+<Tabla titulo="Criterios (cada uno vale 0, 1 o 2 puntos; total 20)">
+
+| Criterio | Evidencia | Máx. |
+|---|---|---|
+| Seguridad: ART y EPP | Revisados antes de empezar | 2 |
+| Seguridad: tormenta y servicios enterrados | Verificados y anotados | 2 |
+| Inspección del equipo y los cables | Prueba en frío completa | 2 |
+| Distancias | Medidas con cinta y en línea | 2 |
+| Conexión de bornes | E, P y C correctos | 2 |
+| Tres lecturas | Al 52, 62 y 72 % | 2 |
+| Interpretación de la meseta | Decide si vale | 2 |
+| Decisión frente al CEN | Aplica la Sección 250.56 | 2 |
+| Registro | Hoja completa y legible | 2 |
+| Orden y trabajo en equipo | Recoge y rota papeles | 2 |
+
+</Tabla>
+
+Un fallo en los criterios 1 y 2 repite la práctica, sin importar el total.
+
+## Variante sin taller
+
+Analiza estos datos de un electrodo con C a 25 m: 41,8 Ω con P a 13 m, 42,5 Ω a 15,5 m y 43,6 Ω a 18 m. Las diferencias respecto a la del 62 % son 1,6 % y 2,6 %: hay meseta y vale 42,5 Ω. Como pasa de 25 Ω, necesita electrodo suplementario. Luego usa la calculadora de resistencias para modelar la lectura de pinza con 8 y con 2 puestas a tierra en paralelo, y anota ambas en la hoja de registro.

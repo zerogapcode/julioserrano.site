@@ -1,0 +1,117 @@
+# Autoevaluación de M5-L02 · Contactores, relés auxiliares y temporizadores
+# 8 preguntas; p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "Un puente grúa posiciona la carga con muchos impulsos cortos y a veces invierte el giro en marcha. ¿Con qué categoría de empleo eliges su contactor?"
+    opciones:
+      - { texto: "AC-4.", correcta: true, retro: "Correcto: impulsos e inversión en marcha obligan a abrir corrientes de arranque; es el servicio de AC-4." }
+      - { texto: "AC-3.", retro: "AC-3 supone que el motor se para cuando ya está en marcha y abre solo Ie. Con impulsos abre unas 6 veces Ie y se gasta mucho antes." }
+      - { texto: "AC-1.", retro: "AC-1 es para cargas casi resistivas, sin corriente de arranque." }
+      - { texto: "Da igual: basta con que la Ie sea mayor que la corriente de placa.", retro: "La Ie depende de la categoría: el mismo aparato tiene una Ie mucho menor en AC-4 que en AC-3." }
+    explicacion: "En AC-4 el contactor cierra y abre unas 6 veces Ie. Por eso su Ie en AC-4 es la menor del catálogo y hay que elegir con ella."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Un horno trifásico de resistencias de 24 kW trabaja a 480 V con FP = 1. ¿Qué corriente de línea debe manejar su contactor en AC-1?"
+    respuesta: { valor: 28.9, unidad: "A", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "24000/(sqrt(3)*480)" }
+    erroresComunes:
+      - { valor: 50, tolerancia: { abs: 0.2 }, retro: "Dividiste P entre V sin √3: esa fórmula es monofásica." }
+      - { valor: 16.67, tolerancia: { abs: 0.2 }, retro: "Dividiste entre 3 en lugar de √3." }
+    explicacion: "I = P / (√3 · V) = 24 000 W / (1,732 · 480 V) = 28,9 A. Eliges un contactor cuya Ie en AC-1 a 480 V sea igual o mayor."
+    dificultad: 2
+
+  - id: p03
+    tipo: verdadero-falso
+    enunciado: "Si la bobina de un temporizador a la conexión pierde la tensión antes de cumplir el tiempo ajustado, su contacto 15-18 no llega a cerrarse."
+    respuesta: true
+    retroVerdadero: "Correcto: el conteo se interrumpe y vuelve a cero; el contacto temporizado no conmuta."
+    retroFalso: "Es verdadero: el temporizador a la conexión solo conmuta si la bobina se mantiene energizada todo el tiempo t."
+    explicacion: "En el temporizador a la conexión, los contactos temporizados conmutan t después de energizar la bobina, siempre que siga energizada. Un pulso más corto que t no los mueve."
+    dificultad: 1
+
+  - id: p04
+    tipo: relacionar
+    enunciado: "Relaciona cada par de bornes con lo que es."
+    pares:
+      - { izquierda: "A1-A2", derecha: "Bobina del contactor o del temporizador" }
+      - { izquierda: "1/L1 - 2/T1", derecha: "Contacto principal, en la potencia" }
+      - { izquierda: "13-14", derecha: "Contacto auxiliar NA" }
+      - { izquierda: "21-22", derecha: "Contacto auxiliar NC" }
+      - { izquierda: "15-18", derecha: "Contacto NA temporizado" }
+      - { izquierda: "15-16", derecha: "Contacto NC temporizado" }
+    explicacion: "Los principales se marcan con una cifra (1-2, 3-4, 5-6). En los auxiliares, la segunda cifra es la función: 1-2 NC, 3-4 NA. En los temporizadores, 15-16 es el NC temporizado y 15-18 el NA temporizado, con común 15."
+    dificultad: 1
+
+  - id: p05
+    tipo: encontrar-falla
+    enunciado: "Revisa el esquema y el síntoma. ¿Cuál es el elemento defectuoso más probable?"
+    esquema: |
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F2 = rele-termico
+      F5 = rele-termico
+      S1 = pulsador "Paro"
+      S2 = pulsador "Marcha"
+      K1 = contactor "Bomba 1"
+      K4 = temporizador-on "Retardo"
+      K2 = contactor "Bomba 2"
+      H1 = lampara verde "Bomba 1"
+      H3 = lampara verde "Bomba 2"
+      H2 = lampara ambar "Falla"
+      retardo: K4 10s
+      via: F2[95-96] {2} F5[95-96] {3} S1[11-12] {4} ( S2[13-14] | K1[13-14] ) {5} K1
+      via: {5} K4
+      via: {5} K4[15-18] {6} K2
+      via: K1[43-44] H1
+      via: K2[43-44] H3
+      via: ( F2[97-98] | F5[97-98] ) H2
+    sintoma: "Al pulsar -S2, las dos bombas arrancan en el mismo instante, sin esperar los 10 s. Al pulsar -S1 se paran las dos."
+    candidatos:
+      - { id: "K4:15-18", etiqueta: "-K4 (15-18)", correcta: true, retro: "Correcto: si -K2 cierra en cuanto hay tensión en el conductor 5, el 15-18 ya está cerrado (contacto pegado) o el temporizador está ajustado a cero o en otra función." }
+      - { id: "K4", etiqueta: "Bobina de -K4", retro: "Con la bobina abierta, el 15-18 nunca cerraría: la bomba 2 no arrancaría nunca." }
+      - { id: "K1:13-14", etiqueta: "-K1 (13-14)", retro: "Una retención abierta haría que todo se parara al soltar -S2; no adelanta el arranque de -K2." }
+      - { id: "S1:11-12", etiqueta: "-S1 (11-12)", retro: "-S1 funciona: al pulsarlo se paran las dos bombas." }
+      - { id: "{6}", etiqueta: "Conductor 6", retro: "Un conductor 6 cortado impediría que -K2 cerrara; no lo haría cerrar antes." }
+    explicacion: "-K2 solo recibe tensión a través del 15-18 de -K4. Si cierra sin esperar, ese contacto ya conduce desde el principio: contacto soldado, perilla en el tiempo mínimo o temporizador de otra función. Se comprueba sin tensión, con el óhmetro en 15-18 y la bobina de -K4 sin energizar."
+    dificultad: 2
+
+  - id: p06
+    tipo: opcion-multiple
+    enunciado: "¿Qué datos necesitas para elegir un contactor? Marca todos los correctos."
+    opciones:
+      - { texto: "La categoría de empleo.", correcta: true, retro: "Sí: define con qué Ie del catálogo trabajas." }
+      - { texto: "La Ie de esa categoría a la tensión de la red.", correcta: true, retro: "Sí: debe ser igual o mayor que la corriente de la carga." }
+      - { texto: "La tensión y la frecuencia de la bobina.", correcta: true, retro: "Sí: deben coincidir con el circuito de mando." }
+      - { texto: "El calibre del conductor del mando.", retro: "El conductor del mando no define el contactor." }
+      - { texto: "La clase de disparo del relé térmico.", retro: "La clase de disparo es del relé térmico (M5-L03), no del contactor." }
+    explicacion: "Categoría, Ie a la tensión de la red y tensión/frecuencia de bobina. Luego verificas los auxiliares que necesitas."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M1-L05
+    enunciado: "Un contactor de 120 V CA cierra pero zumba fuerte y vibra. La tensión en A1-A2 es correcta. ¿Qué pieza revisas primero?"
+    opciones:
+      - { texto: "La espira de sombra y las caras polares.", correcta: true, retro: "Correcto: si la espira está partida o las caras sucias, la fuerza cae a cero en cada paso por cero y la armadura vibra." }
+      - { texto: "El contacto auxiliar 13-14.", retro: "El 13-14 no influye en la fuerza del electroimán." }
+      - { texto: "El relé térmico.", retro: "El térmico no actúa sobre el electroimán del contactor." }
+      - { texto: "Nada: todos los contactores de CA zumban así.", retro: "Un contactor sano de CA hace un ruido leve; un zumbido fuerte indica falla." }
+    explicacion: "En CA la fuerza del electroimán pasa por cero 120 veces por segundo a 60 Hz. La espira de sombra crea un flujo desfasado que la mantiene; si falla, el contactor vibra y se recalienta."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M5-L01
+    enunciado: "En el contacto auxiliar 33-34 de un contactor, ¿qué indica cada cifra?"
+    opciones:
+      - { texto: "El primer 3 es el número de orden; el 3-4 indica un contacto NA.", correcta: true, retro: "Correcto: la segunda cifra de cada borne da la función." }
+      - { texto: "El primer 3 indica la fase L3; el 4 es la salida a T3.", retro: "Las fases se marcan en los principales, con una sola cifra (5/L3-6/T3)." }
+      - { texto: "Es un contacto NC porque empieza en 3.", retro: "La función la da la segunda cifra: 3-4 es NA y 1-2 es NC." }
+      - { texto: "Es un contacto temporizado.", retro: "Los temporizados usan las cifras de función 5-6 y 5-8 (15-16, 15-18)." }
+    explicacion: "En los auxiliares, la primera cifra numera el contacto y la segunda indica su función: 1-2 NC, 3-4 NA; 5-6 y 5-8, funciones especiales como temporizados o de protección."
+    dificultad: 1

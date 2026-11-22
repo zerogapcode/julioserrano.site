@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" role="img" aria-labelledby="t1" font-family="JetBrains Mono, monospace" font-size="12" fill="none" stroke="currentColor" stroke-width="2">
+<title id="t1">Cableado de entradas y salidas del PLC en la práctica P17</title>
+<rect x="180" y="55" width="120" height="215" rx="4" stroke="var(--fg-2)"/>
+<path d="M30 40H420" stroke="var(--accent)"/>
+<path d="M30 310H440" stroke="var(--muted)"/>
+<path d="M30 40V200M30 250V310" stroke="var(--accent)"/>
+<path d="M30 250V310" stroke="var(--muted)"/>
+<path d="M30 100H70M106 100H180M30 150H70M106 150H180M30 200H70M106 200H180M30 250H180"/>
+<path d="M70 88V112M106 88V112M70 138V162M106 138V162M70 188V212M106 188V212" stroke="var(--accent)"/>
+<path d="M68 114L108 86M68 214L108 186" stroke="var(--fault)"/>
+<path d="M300 100H420M420 40V100" stroke="var(--accent)"/>
+<path d="M300 150H320M356 150H372M372 138H412V162H372ZM412 150H440"/>
+<path d="M320 138V162M356 138V162" stroke="var(--accent)"/>
+<path d="M318 164L358 136" stroke="var(--fault)"/>
+<path d="M300 200H339M361 200H440M300 250H339M361 250H440"/>
+<circle cx="350" cy="200" r="11"/><path d="M342 192L358 208M358 192L342 208"/>
+<circle cx="350" cy="250" r="11"/><path d="M342 242L358 258M358 242L342 258"/>
+<path d="M440 150V310" stroke="var(--muted)"/>
+<g fill="var(--fg-2)" stroke="none">
+<text x="30" y="30" fill="var(--accent)">+24 V CC</text>
+<text x="34" y="330" fill="var(--muted)">0 V</text>
+<text x="36" y="76">-S1 NC 11-12</text>
+<text x="36" y="126">-S2 NA 13-14</text>
+<text x="36" y="176">-F2 NC 95-96</text>
+<text x="186" y="104">%IX0.0</text><text x="186" y="154">%IX0.1</text><text x="186" y="204">%IX0.2</text><text x="186" y="254">M</text>
+<text x="294" y="104" text-anchor="end">1L</text>
+<text x="294" y="154" text-anchor="end">%QX0.0</text>
+<text x="294" y="204" text-anchor="end">%QX0.1</text>
+<text x="294" y="254" text-anchor="end">%QX0.2</text>
+<text x="310" y="132">-S0 NC</text><text x="378" y="132">-K1</text>
+<text x="350" y="226" text-anchor="middle">-H1 verde</text>
+<text x="350" y="276" text-anchor="middle">-H2 ámbar</text>
+<text x="240" y="78" text-anchor="middle">PLC</text>
+</g>
+</svg>

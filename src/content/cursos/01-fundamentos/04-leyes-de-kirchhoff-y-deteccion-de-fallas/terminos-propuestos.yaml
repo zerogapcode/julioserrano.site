@@ -1,0 +1,29 @@
+# Términos que usa M1-L04 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: rama
+    termino: "rama"
+    ingles: "branch"
+    categoria: fundamentos
+    definicion: "Tramo de un circuito entre dos nodos, formado por uno o más elementos en serie; por toda la rama circula la misma corriente."
+    sinonimos: ["ramas"]
+    relacionados: [nodo, malla, primera-ley-de-kirchhoff]
+    leccion: M1-L04
+    nota: "Proponer autoenlace: false («rama» también es la rama de un árbol o de una industria)."
+  - slug: potencial-electrico
+    termino: "potencial eléctrico"
+    ingles: "electric potential"
+    categoria: fundamentos
+    definicion: "Tensión de un punto del circuito respecto a un punto de referencia, que en los esquemas de mando suele ser el neutro N; la tensión entre dos puntos es la diferencia de sus potenciales."
+    sinonimos: ["potenciales eléctricos"]
+    relacionados: [tension, voltimetro, segunda-ley-de-kirchhoff]
+    leccion: M1-L04
+    nota: "«diferencia de potencial» ya es sinónimo de tension; no añadir «potencial» solo como sinónimo (ambiguo: «riesgo potencial»)."
+  - slug: punto-de-prueba
+    termino: "punto de prueba"
+    ingles: "test point"
+    categoria: medicion
+    definicion: "Borne o conductor numerado de un circuito donde se apoya la punta del instrumento para medir; en los esquemas del curso se escribe como «S1:11» (borne 11 de -S1)."
+    sinonimos: ["puntos de prueba"]
+    relacionados: [voltimetro, numeracion-de-conductores, borne]
+    leccion: M1-L04

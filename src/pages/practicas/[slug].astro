@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import LessonLayout from '../../layouts/LessonLayout.astro';
+import { mdxComponents } from '../../components/mdx/index.ts';
+import { contextoPractica, type EntradaPractica } from '../../components/curso/datos.ts';
+import { esPublica } from '../../lib/content/publish.ts';
+
+export async function getStaticPaths() {
+  const practicas = (await getCollection('practicas')).filter(esPublica);
+  return practicas.map((entrada) => ({ params: { slug: entrada.id }, props: { entrada } }));
+}
+
+interface Props {
+  entrada: EntradaPractica;
+}
+const { entrada } = Astro.props;
+const locales = Astro.locals as Record<string, unknown>;
+locales['leccionId'] = entrada.id;
+locales['coleccion'] = 'practicas';
+const ctx = await contextoPractica(entrada);
+const { Content, headings } = await render(entrada);
+---
+<LessonLayout ctx={ctx} headings={headings}>
+  <Content components={mdxComponents} />
+</LessonLayout>

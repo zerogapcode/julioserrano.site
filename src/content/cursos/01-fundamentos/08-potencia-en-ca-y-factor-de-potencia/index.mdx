@@ -1,0 +1,226 @@
+---
+codigo: M1-L08
+titulo: "Triángulo de potencias y factor de potencia"
+descripcion: "Calcula las potencias activa, reactiva y aparente y el factor de potencia, entiende por qué un FP bajo sube la corriente y cómo se corrige con capacitores."
+nivel: basico
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Calcular P, Q y S de una carga a partir de la tensión, la corriente y la potencia activa medidas."
+  - "Calcular el factor de potencia como P/S e identificar si una carga es inductiva o capacitiva."
+  - "Explicar por qué un FP bajo aumenta la corriente, las pérdidas y la caída de tensión."
+  - "Calcular los kVAR de capacitores que llevan el FP de una carga a un valor deseado."
+terminosClave:
+  - { slug: potencia-activa, definicion: "Potencia que se convierte en trabajo, calor o luz; se mide en vatios (W) y es la que el medidor cuenta en kWh." }
+  - { slug: potencia-reactiva, definicion: "Potencia que va y viene entre la red y los campos de bobinas y capacitores sin hacer trabajo; se mide en VAR." }
+  - { slug: potencia-aparente, definicion: "Producto de la tensión y la corriente eficaces, S = V·I; se mide en VA y es la que cargan cables y transformadores." }
+  - { slug: triangulo-de-potencias, definicion: "Triángulo rectángulo con P y Q como catetos y S como hipotenusa; el ángulo entre P y S es el desfase φ." }
+  - { slug: factor-de-potencia, definicion: "Cociente P/S, de 0 a 1: qué fracción de la potencia aparente se convierte en trabajo. Con ondas senoidales es igual a cos φ." }
+  - { slug: correccion-del-factor-de-potencia, definicion: "Instalación de capacitores que entregan en el sitio la potencia reactiva de las cargas inductivas para subir el FP." }
+prerrequisitos: [M1-L02, M1-L06, M1-L07]
+repasoDe: [M1-L02, M1-L07]
+herramientas:
+  - { tipo: calculadora, id: triangulo-de-potencias-y-correccion-fp }
+practicas: []
+fichas: [F01, F17]
+normas: ["CEN, Sección 460", "IEEE 1459-2010", "IEEE 1036", "IEC 60831-1"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En una planta de envasado de Aragua, el transformador de 300 kVA se calienta y el interruptor automático principal dispara en las horas de más producción, sin máquinas nuevas. Un analizador de redes muestra la causa: el factor de potencia bajó a 0,68 porque el banco de capacitores lleva meses con los fusibles quemados. La planta mueve corriente que no hace trabajo. Aquí aprendes a calcularlo y a corregirlo.
+
+## Antes de empezar
+
+<Comprueba pregunta="En una bobina conectada a CA, ¿la corriente va en fase con la tensión, adelantada o atrasada?">Atrasada. En una bobina ideal, 90°; en una carga real con resistencia e inductancia, como un motor o la bobina de un contactor, entre 0° y 90°, con $\varphi = \arctan(X_L/R)$.</Comprueba>
+
+<Comprueba pregunta="Un calentador de 1500 W a 120 V: ¿qué corriente toma y con qué fórmula?">12,5 A, con $I = P/V$. En una carga resistiva, la potencia es $P = V \cdot I$, con los valores eficaces de tensión y corriente.</Comprueba>
+
+## Tres potencias: activa, reactiva y aparente
+
+En un calentador, la tensión y la corriente van en fase. La potencia instantánea $p = v \cdot i$ es siempre positiva y toda la energía que entra sale como calor. Por eso en la lección M1-L02 bastaba con $P = V \cdot I$.
+
+Un motor, un transformador o un balasto necesitan además un campo magnético. Dos veces en cada ciclo, la red carga ese campo y el campo le devuelve la energía. Esa energía va y viene sin hacer trabajo, pero su corriente recorre los mismos cables. Esa corriente de magnetización va atrasada 90° respecto a la tensión; sumada a la que hace trabajo, deja la corriente total atrasada un ángulo φ.
+
+La figura separa la corriente en dos componentes perpendiculares. La que está en fase con la tensión, $I \cdot \cos\varphi$, hace el trabajo. La que está a 90°, $I \cdot \operatorname{sen}\varphi$, alimenta el campo. Multiplicadas por la tensión dan dos potencias; el producto completo, una tercera:
+
+- **Potencia activa** (P), en vatios (W) o kW: la que se convierte en trabajo, calor o luz. La mide el vatímetro y el medidor la cuenta en kWh. $P = V \cdot I \cdot \cos\varphi$.
+- **Potencia reactiva** (Q), en voltamperios reactivos (VAR) o kVAR: la que va y viene entre la red y los campos. Su promedio es cero, pero ocupa corriente. $Q = V \cdot I \cdot \operatorname{sen}\varphi$. La IEC escribe «var» y «kvar»; en Venezuela se usa kVAR.
+- **Potencia aparente** (S), en voltamperios (VA) o kVA: el producto de la tensión y la corriente eficaces, $S = V \cdot I$. Es la que soportan conductores, transformadores y grupos electrógenos.
+
+Por eso la placa de un transformador da kVA y no kW: su calentamiento depende de la corriente, no de lo que la carga haga con ella.
+
+Con un capacitor pasa lo contrario: la corriente se adelanta a la tensión. Por convención, la reactiva de una carga inductiva es positiva (la toma de la red) y la de un capacitor, negativa (la entrega). Esa diferencia de signo es la base de la corrección del FP.
+
+<Fasores vectores={[{mod:1, ang:0, rot:'V'}, {mod:0.8, ang:-36.87, rot:'I'}, {mod:0.64, ang:0, rot:'I·cos φ', color:'ok'}, {mod:0.48, ang:-90, rot:'I·sen φ', color:'info'}]} mostrarAngulo={[[0, 1]]} titulo="Componentes activa y reactiva de la corriente" descripcion="La corriente I se atrasa 36,9° respecto a la tensión V. Se descompone en I·cos φ, en fase con V, que produce la potencia activa, e I·sen φ, atrasada 90°, que produce la potencia reactiva." pie="Carga inductiva: I se atrasa φ = 36,9° respecto a V. La componente en fase (I·cos φ) hace trabajo; la componente a 90° (I·sen φ) solo alimenta el campo magnético." />
+
+<Comprueba pregunta="Un motor gira en vacío, sin carga en el eje. La pinza marca bastante corriente, pero el vatímetro marca poco. ¿Qué potencia predomina?">La reactiva. El motor sigue necesitando su campo magnético, así que toma casi toda su corriente de magnetización; la potencia activa solo cubre sus pérdidas. Por eso un motor en vacío tiene un FP muy bajo.</Comprueba>
+
+## El triángulo de potencias
+
+Como las dos componentes de la corriente son perpendiculares, las tres potencias forman un triángulo rectángulo: P es el cateto horizontal, Q el vertical y S la hipotenusa. El ángulo entre P y S es el mismo φ que hay entre la tensión y la corriente.
+
+<Formula nombre="Triángulo de potencias" variables={[{s:'S', d:'potencia aparente', u:'VA'}, {s:'P', d:'potencia activa', u:'W'}, {s:'Q', d:'potencia reactiva', u:'VAR'}, {s:'\\varphi', d:'ángulo entre la tensión y la corriente', u:'°'}]}>
+
+$$
+S = \sqrt{P^2 + Q^2} \qquad P = S \cdot \cos\varphi \qquad Q = S \cdot \operatorname{sen}\varphi
+$$
+
+</Formula>
+
+Con dos lados sacas el tercero, igual que con el triángulo de impedancias de la lección M1-L07. De hecho, es el mismo triángulo multiplicado por $I^2$: en un circuito RL serie, $P = I^2 \cdot R$, $Q = I^2 \cdot X_L$ y $S = I^2 \cdot Z$.
+
+<TrianguloPotencias P={40} Q={30} unidad="kW" titulo="Triángulo de potencias de una carga inductiva" descripcion="Carga de 40 kW y 30 kVAR: la potencia aparente es 50 kVA, el ángulo 36,9° y el factor de potencia 0,80 inductivo." pie="Carga de 40 kW y 30 kVAR: S = 50 kVA y FP = 0,80. Los lados están en proporción 4-3-5." />
+
+Consecuencia práctica: las potencias aparentes de cargas con distinto FP no se suman directamente. Para conocer la carga de un tablero, suma por separado las P (kW) y las Q (kVAR) de cada carga, con la reactiva de los capacitores en negativo, y calcula S al final.
+
+<Comprueba pregunta="Un tablero alimenta un horno de 20 kW (FP 1) y un motor que toma 20 kW y 20 kVAR. ¿Cuántos kVA lleva el alimentador?">P = 40 kW y Q = 20 kVAR, así que $S = \sqrt{40^2 + 20^2} = 44{,}7\ \text{kVA}$. Si sumaras los kVA de cada carga (20 + 28,3) obtendrías 48,3 kVA, un valor equivocado.</Comprueba>
+
+## Factor de potencia: por qué un FP bajo cuesta
+
+El factor de potencia (FP) dice qué fracción de la potencia aparente se convierte en trabajo:
+
+<Formula nombre="Factor de potencia" variables={[{s:'\\text{FP}', d:'factor de potencia, sin unidad, de 0 a 1', u:'—'}, {s:'P', d:'potencia activa', u:'W'}, {s:'S', d:'potencia aparente', u:'VA'}]}>
+
+$$
+\text{FP} = \frac{P}{S}
+$$
+
+</Formula>
+
+Una carga resistiva tiene FP = 1. <Revision id="m1-l08-r01" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Rangos típicos de FP de motores de inducción; varían con la potencia, el número de polos y el diseño de cada fabricante.">Un motor de inducción a plena carga suele trabajar con un FP de 0,75 a 0,90, según su tamaño y su diseño; a media carga baja, y en vacío puede quedar por debajo de 0,3.</Revision>
+
+El FP se acompaña de su carácter: inductivo (en atraso) cuando la corriente va detrás de la tensión, como en motores y transformadores; capacitivo (en adelanto) cuando va delante.
+
+Con ondas senoidales, FP = cos φ. Con cargas no lineales, como variadores de frecuencia, computadoras o fuentes de LED, la corriente se deforma y el FP real queda por debajo de cos φ. Por eso los analizadores muestran dos valores: el FP y el cos φ, llamado factor de potencia de desplazamiento. Los armónicos los estudias en la lección M2-L08.
+
+Lo caro de un FP bajo es la corriente. Despejando del triángulo, en un circuito monofásico:
+
+<Formula nombre="Corriente de una carga monofásica" variables={[{s:'I', d:'corriente', u:'A'}, {s:'P', d:'potencia activa', u:'W'}, {s:'V', d:'tensión', u:'V'}, {s:'\\text{FP}', d:'factor de potencia', u:'—'}]}>
+
+$$
+I = \frac{P}{V \cdot \text{FP}}
+$$
+
+</Formula>
+
+Con la misma potencia activa, la corriente es inversamente proporcional al FP. Un taller que toma 12 kW a 240 V necesita 52,6 A con FP 0,95, pero 71,4 A con FP 0,70: casi un 36 % más para hacer el mismo trabajo. En trifásico se divide además entre √3 (lección M1-L09), pero la proporción es la misma.
+
+Esa corriente de más tiene costos concretos. Las pérdidas en los conductores crecen con $I^2 \cdot R$: con FP 0,70 son 1,84 veces las de FP 0,95. Aumenta la caída de tensión. Y el transformador, los cables y los interruptores se llenan de corriente que no hace trabajo: capacidad que ya no queda para cargas nuevas.
+
+<Figura src="./img/m1-l08-f03.svg" alt="Barras de corriente para 12 kW a 240 V: 50,0 A con FP 1,00; 52,6 A con 0,95; 58,8 A con 0,85; 71,4 A con 0,70 y 100,0 A con 0,50. Las pérdidas pasan de 1 a 1,11; 1,38; 2,04 y 4 veces." pie="La misma carga de 12 kW a 240 V con distintos FP. La corriente que hace trabajo es siempre 50 A; el resto de la barra es el precio del FP bajo. Pérdidas comparadas con las de FP 1." />
+
+<Comprueba pregunta="La potencia activa de una carga no cambia, pero su FP baja de 0,90 a 0,60. ¿Cuántas veces sube la corriente? ¿Y las pérdidas en el cable?">La corriente sube 0,90/0,60 = 1,5 veces. Las pérdidas crecen con el cuadrado de la corriente: 1,5² = 2,25 veces.</Comprueba>
+
+## Corrección del FP con capacitores
+
+Un capacitor toma una corriente adelantada 90°: entrega potencia reactiva. Conectado junto a un motor, le da la reactiva que su campo necesita, y la red deja de mandarla por los cables. La potencia activa no cambia; bajan la reactiva que viene de la red, la potencia aparente y la corriente.
+
+<Formula nombre="Potencia del capacitor de corrección" variables={[{s:'Q_c', d:'potencia reactiva del capacitor o del banco', u:'kVAR'}, {s:'P', d:'potencia activa de la carga', u:'kW'}, {s:'\\varphi_1', d:'ángulo con el FP actual', u:'°'}, {s:'\\varphi_2', d:'ángulo con el FP deseado', u:'°'}]}>
+
+$$
+Q_c = P \cdot (\tan\varphi_1 - \tan\varphi_2)
+$$
+
+</Formula>
+
+Lo usual es llevar el FP a 0,95. Más arriba, cada kVAR adicional reduce poco la corriente y aumenta el riesgo de sobrecompensar.
+
+<TrianguloPotencias P={50} Q={51.01} corregido={16.43} unidad="kW" titulo="Corrección del FP de 0,70 a 0,95" descripcion="Carga de 50 kW con FP 0,70: 51 kVAR y 71,4 kVA. Un banco de 34,6 kVAR deja 16,4 kVAR, 52,6 kVA y FP 0,95. La potencia activa no cambia." pie="50 kW de FP 0,70 a 0,95: el banco aporta Qc = 34,6 kVAR; P no cambia y S baja de 71,4 a 52,6 kVA." />
+
+Según dónde se conecten, hay tres esquemas:
+
+- **Individual:** un capacitor fijo en cada motor grande, conectado después del contactor para que entre y salga con el motor. <Revision id="m1-l08-r02" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Criterio de dimensionado contra la autoexcitación; el valor máximo de kVAR por motor sale de las tablas del fabricante del motor o del capacitor.">Su potencia no debe superar la reactiva del motor en vacío: si sobra, el motor puede autoexcitarse al desconectarlo y generar sobretensiones. Los fabricantes publican tablas con los kVAR máximos.</Revision>
+- **Por grupo:** un banco en el tablero de un área.
+- **Central:** un banco automático en el tablero principal, con escalones que un controlador conecta según el FP medido. Es lo indicado cuando la carga varía mucho.
+
+<Revision id="m1-l08-r03" tipo="normativa" severidad="media" ref="CEN, Sección 460.9" confianza="media" estado="pendiente" motivo="Requisito tomado del NEC 2005/2008; confirmar numeración y texto en FONDONORMA 200:2009.">Si el capacitor queda entre el relé térmico y el motor, el relé ve menos corriente, y el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) pide ajustarlo con la corriente del circuito ya corregido <Norma ref="CEN, Sección 460.9" />. En la figura, -C1 se conecta antes de -F2, así que -F2 mide la corriente real del motor.</Revision>
+
+<Figura src="./img/m1-l08-f05.svg" alt="Esquema unifilar de un motor con capacitor: tras el interruptor automático -Q1 y el contactor -K1 sale una derivación al banco -C1; la línea sigue por el relé térmico -F2 al motor -M1. Antes de la derivación la corriente es menor (FP 0,95); entre la derivación y el motor es la de siempre (FP 0,70)." pie="El capacitor entrega en el sitio la reactiva que pide el motor: la corriente baja solo entre la red y el punto de conexión." />
+
+Dos límites. Sobrecompensar deja el FP capacitivo y sube la tensión, sobre todo cuando la carga baja. Y con mucha carga no lineal, el banco puede entrar en resonancia con los armónicos y dañarse: ahí se usan bancos desintonizados, con reactores en serie, después de un estudio.
+
+<Comprueba pregunta="Instalas un capacitor en los bornes de un motor. ¿Baja la corriente en el cable entre el tablero y el capacitor? ¿Y entre el capacitor y el motor?">Baja entre el tablero y el capacitor, porque la red ya no manda la reactiva. Entre el capacitor y el motor la corriente sigue igual: el motor necesita la misma reactiva, solo que ahora se la da el capacitor que tiene al lado.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Triángulo de potencias del compresor de un taller" verificar={[{expr:'240*25', esperado:6000}, {expr:'4200/6000', esperado:0.70}, {expr:'sqrt(6^2-4.2^2)', esperado:4.28}, {expr:'deg(acos(0.70))', esperado:45.6}, {expr:'sqrt(4.2^2+4.28^2)', esperado:6.00}, {expr:'240*25*0.70', esperado:4200}]}>
+  <Datos>Compresor monofásico de un taller · el analizador de redes mide V = 240 V, I = 25,0 A y P = 4,20 kW · ondas senoidales.</Datos>
+  <Paso n="1" titulo="Calcula la potencia aparente">$S = V \cdot I = 240\ \text{V} \cdot 25{,}0\ \text{A} = 6000\ \text{VA} = 6{,}00\ \text{kVA}$ <Porque>S es el producto de la tensión y la corriente eficaces que marcan los instrumentos, sin importar el desfase.</Porque></Paso>
+  <Paso n="2" titulo="Calcula el FP">$\text{FP} = \dfrac{P}{S} = \dfrac{4{,}20\ \text{kW}}{6{,}00\ \text{kVA}} = 0{,}70$ <Porque>Solo el 70 % de la potencia aparente se convierte en trabajo. Es un motor: el FP es inductivo.</Porque></Paso>
+  <Paso n="3" titulo="Calcula la potencia reactiva">$Q = \sqrt{S^2 - P^2} = \sqrt{(6{,}00\ \text{kVA})^2 - (4{,}20\ \text{kW})^2} = 4{,}28\ \text{kVAR}$ <Porque>P, Q y S forman un triángulo rectángulo y S es la hipotenusa.</Porque></Paso>
+  <Paso n="4" titulo="Calcula el ángulo">$\varphi = \arccos 0{,}70 = 45{,}6^\circ$ <Porque>Con ondas senoidales, FP = cos φ: la corriente se atrasa 45,6° respecto a la tensión.</Porque></Paso>
+  <Resultado>S = 6,00 kVA · FP = 0,70 inductivo · Q = 4,28 kVAR · φ = 45,6°</Resultado>
+  <Comprobacion>$\sqrt{4{,}20^2 + 4{,}28^2} = 6{,}00\ \text{kVA}$ ✓ y $P = V \cdot I \cdot \text{FP} = 240 \cdot 25{,}0 \cdot 0{,}70 = 4200\ \text{W}$ ✓</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Corrige el FP del compresor a 0,95">
+  <Paso n="1" visible>La potencia activa no cambia: P = 4,20 kW. Con el FP deseado, $\tan\varphi_2 = \tan(\arccos 0{,}95) = 0{,}329$, y la reactiva que debe quedar es $Q_2 = 4{,}20 \cdot 0{,}329 = 1{,}38\ \text{kVAR}$.</Paso>
+  <Paso n="2" oculto respuesta="2.90" unidad="kVAR" tolerancia="0.05">Calcula la potencia del capacitor: $Q_c = Q_1 - Q_2$, con $Q_1 = 4{,}28\ \text{kVAR}$ del ejemplo resuelto.</Paso>
+  <Paso n="3" oculto respuesta="18.4" unidad="A" tolerancia="0.1">Calcula la nueva corriente del circuito: $I_2 = \dfrac{P}{V \cdot \text{FP}_2}$.</Paso>
+  <Paso n="4" oculto pregunta="¿Cuánto bajan las pérdidas en el cable que alimenta el compresor?">Quedan en $(18{,}4/25{,}0)^2 = 0{,}54$ de las anteriores: un 46 % menos. Con el capacitor en los bornes del compresor, todo el cable desde el tablero se beneficia.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m1-l08-r04" tipo="dato-local" severidad="media" confianza="baja" estado="pendiente" motivo="Verificar en el pliego tarifario vigente de CORPOELEC si hay recargo por FP bajo, desde qué valor (se cita 0,90 como límite habitual), en qué contratos y cómo se factura la energía reactiva.">
+Los clientes industriales y comerciales grandes, con medición de demanda, suelen tener medidores que registran también la energía reactiva (kVARh). Las condiciones tarifarias de CORPOELEC para esos contratos han previsto recargos cuando el FP del mes baja de un límite, habitualmente 0,90. En las tarifas residenciales se factura solo la energía activa, en kWh.
+</Revision>
+
+Revisa tu contrato y tus facturas: si aparecen kVARh o un recargo por FP, un banco bien calculado puede recuperar su costo con el ahorro. Aunque no haya recargo, el FP bajo sigue costando: más corriente, más pérdidas y menos capacidad libre en el transformador.
+
+En muchas plantas el problema no es la falta de banco, sino un banco descuidado: fusibles quemados, capacitores hinchados o un controlador mal ajustado. Revisarlo es parte del mantenimiento. En los catálogos verás «capacitor» y «condensador»: son lo mismo.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Los capacitores guardan carga">
+- <Revision id="m1-l08-r05" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Advertencia general sobre energía almacenada; el procedimiento completo de trabajo sin tensión se trata en el módulo 6.">Un capacitor desconectado puede conservar una tensión peligrosa. Las resistencias de descarga la bajan, pero tardan y pueden estar dañadas: trátalo como energizado hasta comprobar la ausencia de tensión con el procedimiento de trabajo sin tensión del módulo 6. Un capacitor hinchado, con fugas o caliente está fallando: no lo toques y repórtalo.</Revision>
+- <Revision id="m1-l08-r06" tipo="normativa" severidad="alta" ref="CEN, Sección 460.6(A)" confianza="media" estado="pendiente" motivo="Tiempo y tensión de descarga tomados del NEC 2005/2008 para capacitores de hasta 600 V; confirmar contra el texto del CEN 2009.">El CEN pide que, en instalaciones de hasta 600 V, la tensión residual de un capacitor baje a 50 V o menos en un minuto después de desconectarlo <Norma ref="CEN, Sección 460.6(A)" />. Es un requisito de diseño: no reemplaza la comprobación.</Revision>
+- <Revision id="m1-l08-r07" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Advertencia general sobre mediciones en tableros con tensión; el procedimiento, el EPP y las fronteras de aproximación se tratan en el módulo 6.">Medir el FP con un analizador en un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento; el trabajo en tensión no es la forma normal de trabajar.</Revision> Para practicar los cálculos, usa la calculadora.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Sumar los kVA de cargas con distinto FP** → suma por separado los kW y los kVAR, y calcula S al final con $\sqrt{P^2 + Q^2}$.
+- **Creer que los capacitores bajan los kWh de las máquinas** → la potencia activa del motor no cambia. Bajan la corriente, las pérdidas en los cables y el cargo por reactiva, si lo hay.
+- **Tomar cos φ como FP en cargas con variadores** → con armónicos, el FP real es menor que cos φ, y los capacitores no corrigen la distorsión: hasta pueden entrar en resonancia.
+- **Dejar fijo un banco calculado a plena carga en una carga variable** → con poca carga el FP queda capacitivo y la tensión sube. Para cargas variables se usa un banco automático por escalones.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="triangulo-de-potencias-y-correccion-fp">Elige «Monofásico» y «Conozco V, I y FP»; escribe 240 V, 25 A, FP actual 0,70 y FP deseado 0,95. Resultado esperado: P = 4,2 kW, banco de 2,90 kVAR y corriente que baja de 25,0 A a 18,4 A.</Herramienta>
+
+<Herramienta tipo="calculadora" id="triangulo-de-potencias-y-correccion-fp">Elige «Trifásico» y «Conozco P (kW)»; escribe 50 kW, 480 V, FP actual 0,70 y FP deseado 0,95. Resultado esperado: banco de 34,6 kVAR; la corriente de línea baja de 85,9 A a 63,3 A (la fórmula trifásica la ves en la lección M1-L09).</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- La potencia activa P (W) hace trabajo; la reactiva Q (VAR) va y viene entre la red y los campos; la aparente S = V·I (VA) es la que cargan cables y transformadores.
+- P, Q y S forman un triángulo rectángulo: $S = \sqrt{P^2 + Q^2}$. Las cargas se suman por kW y por kVAR, nunca por kVA.
+- FP = P/S. Es igual a cos φ solo con ondas senoidales; con armónicos, el FP real es menor.
+- Con la misma P, la corriente es inversamente proporcional al FP y las pérdidas crecen con su cuadrado.
+- Los capacitores entregan la reactiva en el sitio: $Q_c = P \cdot (\tan\varphi_1 - \tan\varphi_2)$. P no cambia; bajan S y la corriente aguas arriba.
+</Resumen>
+
+<FichaDescarga id="f01-formulas-esenciales-de-electricidad" />
+
+<FichaDescarga id="f17-correccion-del-fp" />
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Sección 460, capacitores; 460.6, descarga de la energía almacenada; 460.9, ajuste del relé de sobrecarga del motor.
+- IEEE 1459-2010: definiciones de las potencias y del FP con ondas senoidales y no senoidales. Referencia internacional usada en la industria venezolana.
+- IEEE 1036: guía de aplicación de capacitores de potencia en derivación. Referencia internacional.
+- IEC 60831-1: capacitores de potencia autorregenerables para redes de CA de hasta 1000 V. Referencia internacional.
+- IEC 60050-131: vocabulario electrotécnico, teoría de circuitos.

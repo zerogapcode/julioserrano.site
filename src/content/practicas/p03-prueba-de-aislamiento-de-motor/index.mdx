@@ -1,0 +1,225 @@
+---
+codigo: P03
+titulo: "Prueba de aislamiento e índice de polarización"
+descripcion: "Mide con megóhmetro el aislamiento de un motor trifásico, corrige la lectura a 40 °C, calcula el índice de polarización y decide si puede energizarse."
+modulo: medicion
+nivel: intermedio
+duracionMin: 120
+estado: generado
+actualizado: 2026-11-21
+modo: taller-supervisado
+prerrequisitos: [M2-L01, M2-L02, M2-L05, M6-L03, M6-L04, M6-L05]
+lecciones: [M2-L05, M6-L03, M6-L04]
+simuladores: []
+fichas: [F12, F13, F14]
+seguridadCritica: true
+---
+
+## Datos de la práctica
+
+<Tabla titulo="Ficha de la práctica">
+
+| Dato | Valor |
+|---|---|
+| Código y nivel | P03 · intermedio |
+| Duración | 120 min (prueba de 10 min más preparación y registro) |
+| Modo | Taller supervisado; sin taller, la variante de abajo |
+| Parejas | 2 aprendices por motor, un instructor por grupo |
+
+</Tabla>
+
+## Objetivo y competencias
+
+Al terminar podrás:
+
+- Dejar un motor sin tensión, bloqueado y verificado antes de tocar sus bornes.
+- Conectar el megóhmetro entre el devanado y la carcasa y tomar lecturas a 30 s, 1 min y 10 min.
+- Corregir a 40 °C, calcular el IP y el DAR, y compararlos con IEEE 43.
+- Descargar el devanado y registrar la decisión: energizar, secar o reparar.
+
+## Requisitos previos
+
+Lecciones M2-L01, M2-L02 y M2-L05 (instrumentos y megóhmetro) y M6-L03, M6-L04 y M6-L05 (cinco reglas de oro, LOTO y EPP). Sin ellas, no entras al taller.
+
+<Seguridad nivel="advertencia" titulo="Con instructor, siempre">
+Aunque el motor está sin tensión, el megóhmetro aplica 500 V c.c. y el tablero aguas arriba sigue energizado. Toda la práctica se hace con el instructor presente. Cualquier paso con tensión de red (verificación de ausencia, o el arranque final) solo lo hace el instructor o tú con él al lado.
+</Seguridad>
+
+## Simúlalo primero
+
+<Herramienta tipo="calculadora" id="resistencia-de-aislamiento">Escribe $IR_1$ = 240 MΩ, $IR_{10}$ = 600 MΩ, 28 °C, clase 155 (F) y 500 V. Debe darte $R_{40}$ = 104,5 MΩ e IP = 2,5. Luego prueba $IR_{10}$ = 260 MΩ y mira qué pasa con el IP.</Herramienta>
+
+## Materiales, equipos y herramientas
+
+- Motor trifásico de jaula de 1 a 10 HP (0,75 a 7,5 kW), 230/460 V, con placa legible y devanado de alambre redondo.
+- Megóhmetro de 500 V c.c., con descarga automática y puntas con pinzas de cocodrilo aisladas.
+- Multímetro CAT III 600 V (el de la práctica P01) y probador de tensión de dos polos.
+- Termómetro de contacto o infrarrojo, cronómetro, puente de cobre corto y puente de descarga con pinza.
+- Candado y etiqueta personales, tarjeta «NO OPERAR», destornilladores aislados, paño seco y alcohol isopropílico.
+
+## EPP requerido
+
+<Revision id="p03-r01" tipo="seguridad" severidad="alta" ref="COVENIN 2237-89; NFPA 70E-2024, Art. 120" confianza="media" estado="pendiente" motivo="Lista básica de EPP para la prueba; cotejar con el procedimiento de la planta, con la evaluación de riesgos y con la clase de guante que indique el instructor. NFPA 70E es referencia internacional, citada en su edición 2024: cotejar con 2027.">
+Gafas de seguridad, calzado dieléctrico, ropa de algodón de manga larga y guantes aislantes de la clase que fije el instructor, inspeccionados antes de usarlos (práctica P20). Sin joyas ni relojes metálicos.
+</Revision>
+
+## Análisis de riesgo (ART)
+
+<Tabla titulo="ART de la prueba de aislamiento">
+
+| Peligro | Consecuencia | Control |
+|---|---|---|
+| Motor o tablero energizado | Choque eléctrico | Abrir, bloquear, etiquetar y verificar ausencia de tensión |
+| 500 V c.c. en los bornes | Sacudida, caída por reflejo | Aviso, nadie toca bornes durante la prueba |
+| Devanado cargado al terminar | Descarga al soltar las puntas | Esperar descarga y poner a tierra |
+| Variador o capacitor conectado | Equipo dañado | Desconectar antes de probar |
+| Retorno de tensión por otra persona | Choque, arco | Candado personal y etiqueta |
+
+</Tabla>
+
+## Esquemas y lista de cables
+
+El motor se prueba separado de su arrancador. El esquema muestra el circuito que vas a abrir: aparte -Q1 y suelta los conductores del contactor -K1 y del relé -F2 hacia -M1. El mando de este arrancador funciona a 120 V CA; si después lo pruebas, usa la versión a 24 V con -T1.
+
+```esquema titulo="Arrancador del motor que vas a probar" id="p03-f02"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] {5} H1
+via: F2[97-98] {6} H2
+potencia: directo Q1 K1 F2 M1
+```
+
+<Figura src="./img/p03-f01.svg" alt="Conexión de la prueba: el borne L del megóhmetro va al puente que une U1, V1 y W1; el borne E va a la carcasa; G no se usa y los cables de alimentación quedan sueltos." pie="El instrumento mide la fuga del devanado completo hacia la carcasa." />
+
+<Tabla titulo="Lista de cables de la prueba">
+
+| Conductor | Desde | Hasta |
+|---|---|---|
+| 1 | Borne L del megóhmetro | Puente U1-V1-W1 |
+| 2 | Borne E del megóhmetro | Tornillo de tierra de la carcasa |
+| 3 | Borne G | Sin conexión |
+| 4 | Puente de descarga | Carcasa y puente U1-V1-W1 |
+
+</Tabla>
+
+## Montaje paso a paso
+
+<Revision id="p03-r02" tipo="seguridad" severidad="alta" ref="NFPA 70E-2024, Art. 120; M6-L03; M6-L04" confianza="media" estado="pendiente" motivo="Procedimiento de trabajo sin tensión y bloqueo con las cinco reglas de oro; cotejar con el procedimiento LOTO de la planta. NFPA 70E es referencia internacional, citada en su edición 2024: cotejar con 2027.">
+
+Las cinco reglas de oro, en este orden: 1) desconectar (seccionar); 2) impedir la reconexión (bloqueo y etiquetado); 3) verificar la ausencia de tensión (vivo–muerto–vivo); 4) poner a tierra y en cortocircuito; 5) proteger frente a elementos próximos en tensión y delimitar la zona. Los pasos 3 y 4 tocan conductores que podrían estar energizados: solo con el instructor.
+
+<Pasos>
+
+1. Con el instructor, abre -Q1 (seccionar) y delimita la zona con cinta; protege con una pantalla aislante lo que siga energizado en el tablero. Verifica: el motor está parado y nadie más entra a la zona.
+2. Coloca tu candado y la etiqueta «NO OPERAR» en -Q1. Verifica: la palanca no se puede cerrar.
+3. Con el instructor presente, comprueba el probador en una fuente conocida (vivo), mide entre fases y de cada fase a tierra en la caja de bornes del motor (muerto) y vuelve a comprobar el probador (vivo). Verifica: 0 V en todos los puntos y el probador funciona antes y después.
+4. Con el instructor, pon a tierra y en cortocircuito los tres cables de alimentación y luego suéltalos del motor. Verifica: ningún cable toca la carcasa ni otro borne, salvo el conjunto de puesta a tierra del instructor.
+5. Desconecta variador, capacitores o relés electrónicos si los hay. Verifica: nada electrónico queda unido al devanado.
+6. Mide la temperatura de la carcasa y anótala. Verifica: lectura escrita antes de empezar.
+7. Une U1, V1 y W1 con el puente de cobre y deja puestos los puentes de estrella o triángulo. Verifica: el multímetro marca menos de 1 Ω entre U1 y W1.
+8. Conecta E a la carcasa y L al puente (conductores 2 y 1). Verifica: puntas firmes, en metal limpio y fuera de tu mano.
+
+</Pasos>
+
+</Revision>
+
+## Prueba en frío
+
+Con todo sin tensión, comprueba con el multímetro en continuidad (las dos primeras filas, con el propio megóhmetro):
+
+<Tabla titulo="Valores esperados en frío">
+
+| Medición | Esperado |
+|---|---|
+| Entre puntas del megóhmetro, en corto | 0 MΩ (con la prueba a la tensión más baja) |
+| Entre puntas del megóhmetro, abiertas | Infinito |
+| U1-V1-W1 entre sí, con puente | Menos de 1 Ω |
+| Cualquier borne a la carcasa, con el multímetro | Sin continuidad |
+| Tierra de la caja de bornes a la carcasa | Menos de 1 Ω |
+
+</Tabla>
+
+## Puesta en servicio
+
+Primero, el instrumento; luego, el motor.
+
+1. Elige 500 V c.c. (menos de 1000 V nominales: <ValorTabla tabla="ieee-43-aislamiento" fila="tp-menor-1000" columna="valor" /> V c.c.), avisa en voz alta y pulsa PRUEBA.
+2. Anota a 30 s, 1 min y 10 min, con el cronómetro. No toques los bornes.
+
+<Revision id="p03-r03" tipo="seguridad" severidad="alta" ref="IEEE 43-2013" confianza="media" estado="pendiente" motivo="Procedimiento de descarga. Descarga después de la prueba (cuatro veces el tiempo de aplicación) según fuentes secundarias; cotejar con la norma y con el manual del instrumento.">
+Al terminar, no sueltes las puntas: deja que el instrumento descargue el devanado y espera a que marque casi 0 V. Luego conecta el puente de descarga (conductor 4), primero a la carcasa y después al puente U1-V1-W1, con guantes y sin tocar partes metálicas. Mantenlo al menos cuatro veces lo que duró la aplicación de tensión: 40 min para 10 min de prueba. Hasta entonces, los bornes siguen siendo peligrosos.
+</Revision>
+
+3. Corrige: $K_T = 0{,}5^{(40-T)/10}$ y $R_{40} = K_T \cdot R_1$; calcula $IP = R_{10}/R_1$. Con la tabla IEEE 43: mínimo de <ValorTabla tabla="ieee-43-aislamiento" fila="ir-aleatorio-bt" columna="valor" /> MΩ en baja tensión con alambre redondo; IP mínimo de <ValorTabla tabla="ieee-43-aislamiento" fila="ip-clase-f" columna="valor" /> en clase F. IEEE 43 es referencia internacional, no norma venezolana.
+4. Si cumple, el instructor restituye los cables, retira candado y etiqueta con su procedimiento y, solo con él al lado, cierra -Q1 y prueba primero el mando (24 V) y después la potencia. Si no cumple, no se energiza.
+
+## Hoja de registro
+
+<Tabla titulo="Hoja de registro (imprímela)">
+
+| Dato | Anota |
+|---|---|
+| Motor, HP/kW, tensión, clase | |
+| Fecha y temperatura (°C) | |
+| Lecturas a 30 s, 1 min, 10 min (MΩ) | |
+| $K_T$, $R_{40}$, IP y DAR (R a 60 s entre R a 30 s) | |
+| Decisión y firma del instructor | |
+
+</Tabla>
+
+<Revision id="p03-r04" tipo="tabla" severidad="media" ref="IEEE 43-2013, Tablas 3 y 4" confianza="media" estado="pendiente" motivo="Los mínimos salen de una tabla transcrita de fuentes secundarias; el criterio conjunto IR e IP debe cotejarse. La regla de la mitad cada 10 °C es aproximada: IEEE 43-2013 la conserva solo para aislamientos antiguos (termoplásticos); en motores modernos, con aislamiento termoestable, usa los factores de su Tabla 2 o compara a temperatura parecida.">
+Ejemplo: 7,5 HP, clase F, a 28 °C, con $R_1$ = 240 MΩ y $R_{10}$ = 600 MΩ. Entonces $K_T$ = 0,435, $R_{40}$ = 104,5 MΩ e IP = 2,5: cumple ambos mínimos.
+</Revision>
+
+## Fallas comunes y cómo encontrarlas
+
+<ErroresComunes>
+
+- **Lectura baja y estable:** humedad o suciedad en la caja de bornes → limpia, seca y repite.
+- **IP menor que 1:** fuga creciente → no energices; revisa si olvidaste desconectar un variador.
+- **Aguja inestable:** punta floja → reaprieta el cocodrilo sobre metal limpio.
+- **Lectura casi cero:** devanado a masa o puente de tierra puesto → separa el puente de descarga y repite.
+- **Comparas lecturas sin corregir:** una a 25 °C y otra a 45 °C → corrige ambas a 40 °C.
+
+</ErroresComunes>
+
+## Preguntas de cierre
+
+<Comprueba pregunta="¿Por qué se comprueba el probador antes y después de medir ausencia de tensión?">Para saber que funciona: un probador dañado marcaría 0 V en un circuito vivo.</Comprueba>
+
+<Comprueba pregunta="Mides 150 MΩ a 50 °C. ¿Cuánto vale la lectura corregida a 40 °C?">$K_T = 0{,}5^{(40-50)/10} = 2$, así que $R_{40}$ = 300 MΩ.</Comprueba>
+
+<Comprueba pregunta="Un motor da 3 MΩ a 1 min y 3,3 MΩ a 10 min. ¿Qué indica su IP y qué haces?">IP = 1,1: fuga manda, probable humedad. No se energiza; se seca y se repite.</Comprueba>
+
+<Comprueba pregunta="¿Por qué se descarga el devanado después de la prueba?">Queda cargado como un capacitor y puede dar una descarga al soltar las puntas.</Comprueba>
+
+## Rúbrica
+
+<Tabla titulo="Rúbrica (cada criterio, 0 a 2 puntos)">
+
+| Criterio | Evidencia |
+|---|---|
+| Cinco reglas de oro | Aplicadas en orden, con el instructor |
+| Bloqueo y etiquetado | Candado y etiqueta propios |
+| Verificación de ausencia | Probador comprobado antes y después |
+| EPP | Completo e inspeccionado |
+| Desconexión de electrónica | Nada conectado al devanado |
+| Conexión del megóhmetro | L, E y G correctos |
+| Prueba en frío | Tabla completa |
+| Lecturas | Tiempos exactos |
+| Cálculos | $R_{40}$, IP y DAR sin errores |
+| Descarga | Esperó y puso a tierra |
+| Orden y registro | Hoja firmada |
+
+</Tabla>
+
+## Variante sin taller
+
+Usa la calculadora de arriba con tres casos y justifica la decisión de cada uno: seco ($IR_1$ = 240, $IR_{10}$ = 600 MΩ), húmedo ($IR_1$ = 3, $IR_{10}$ = 3,3) y caliente (80 MΩ a 55 °C). Completa la hoja de registro con esos datos y describe, en tus palabras, las cinco reglas de oro y los ocho pasos de montaje.

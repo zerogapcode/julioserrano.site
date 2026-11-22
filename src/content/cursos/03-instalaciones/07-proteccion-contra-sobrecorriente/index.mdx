@@ -1,0 +1,225 @@
+---
+codigo: M3-L07
+titulo: "Sobrecorriente: fusibles e interruptores automáticos"
+descripcion: "Distingue sobrecarga de cortocircuito, lee curvas de disparo B, C y D y elige un interruptor o un fusible por corriente nominal y capacidad de interrupción."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Distinguir una sobrecarga de un cortocircuito por su magnitud, su duración y su causa."
+  - "Explicar cómo actúan el disparo térmico y el magnético de un interruptor automático y cómo limita la corriente un fusible."
+  - "Leer en una curva tiempo-corriente si un interruptor de curva B, C o D dispara ante una corriente dada."
+  - "Seleccionar la corriente nominal de un interruptor o fusible que protege un conductor según el CEN, Secciones 240.4 y 240.6(A)."
+  - "Verificar que la capacidad de interrupción supera la corriente de cortocircuito disponible (CEN, Sección 110.9)."
+terminosClave:
+  - { slug: sobrecorriente, definicion: "Corriente mayor que la nominal de un equipo o que la ampacidad de un conductor; la causan sobrecargas, cortocircuitos o fallas a tierra." }
+  - { slug: sobrecarga, definicion: "Exceso moderado y sostenido de corriente en un circuito sano; daña por calentamiento si dura lo suficiente." }
+  - { slug: interruptor-automatico, definicion: "Aparato que abre el circuito solo ante una sobrecorriente, con disparo térmico y magnético, y que se rearma con la palanca." }
+  - { slug: curva-tiempo-corriente, definicion: "Gráfico que indica cuánto tarda en abrir una protección para cada valor de corriente." }
+  - { slug: capacidad-de-interrupcion, definicion: "Corriente máxima que un interruptor o fusible puede abrir con seguridad a una tensión dada; se marca en kA." }
+  - { slug: selectividad, definicion: "Coordinación de protecciones en la que, ante una falla, abre solo el dispositivo más cercano a ella." }
+prerrequisitos: [M1-L02, M3-L01, M3-L04]
+repasoDe: [M1-L02, M3-L04]
+herramientas:
+  - { tipo: calculadora, id: ampacidad-de-conductores }
+practicas: [P06]
+fichas: [F07]
+normas: ["CEN, Sección 110.9", "CEN, Sección 240.4", "CEN, Sección 240.6(A)", "IEC 60898-1", "IEC 60269-1", "UL 489", "UL 248"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En una carpintería de Barquisimeto, el interruptor del circuito del banco se disparaba todas las tardes. Alguien lo cambió por uno «más grande» y ya no salta; un mes después, el aislamiento del 12 AWG estaba cristalizado dentro del tubo. En otro taller, un interruptor comprado a mitad de precio no disparó en un cortocircuito y el cable se quemó en la pared. Dos fallas distintas, dos errores de selección.
+
+## Antes de empezar
+
+<Comprueba pregunta="Si la corriente que pasa por un conductor se duplica, ¿cuánto aumenta el calor que produce?">Se cuadruplica, porque la potencia que se disipa en el conductor es $P = I^2 \cdot R$ (M1-L02). Ese calor es lo que daña el aislamiento en una sobrecarga y lo que «siente» el disparo térmico.</Comprueba>
+
+<Comprueba pregunta="Un conductor THHN tiene en la Tabla 310.16 más ampacidad en la columna de 90 °C que en la de 75 °C. ¿Qué columna usas si los terminales del interruptor son de 75 °C?">La de 75 °C: manda el elemento de menor temperatura de la conexión (CEN, Sección 110.14(C), M3-L04). En esta lección verás un tercer límite para los conductores pequeños: la Sección 240.4(D).</Comprueba>
+
+## Sobrecarga y cortocircuito: dos fallas distintas
+
+<Revision id="m3-l07-r01" tipo="normativa" severidad="media" ref="CEN, Sección 100" confianza="media" estado="pendiente" motivo="Definiciones de «sobrecorriente» y «sobrecarga» resumidas del NEC 2005/2008 (definiciones); confirmar la redacción del CEN 2009.">
+El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) llama sobrecorriente a cualquier corriente mayor que la nominal de un equipo o que la ampacidad de un conductor. Puede venir de una sobrecarga, de un cortocircuito o de una falla a tierra. Para el CEN, un cortocircuito no es una sobrecarga.
+</Revision>
+La falla a tierra la verás en M3-L08 y M3-L09.
+
+En la **sobrecarga**, el circuito está sano, pero le piden más de lo que aguanta: tres equipos en un circuito pensado para uno o un motor frenado por una correa muy tensa. La corriente sube de 1,1 a unas 6 veces la nominal y el daño es lento: el calor $I^2 R$ envejece el aislamiento. La protección puede esperar segundos o minutos, y así deja pasar el arranque de un motor.
+
+En el **cortocircuito**, dos conductores a distinto potencial se tocan sin carga de por medio. Solo limitan la corriente las impedancias del transformador y de los cables: puede llegar a miles de amperios, decenas o cientos de veces la nominal. En milisegundos aparecen arco, metal fundido y fuerzas que doblan barras. La protección tiene que abrir de inmediato.
+
+<Tabla titulo="Sobrecarga y cortocircuito">
+
+| Aspecto | Sobrecarga | Cortocircuito |
+|---|---|---|
+| Corriente | 1,1 a unas 6 veces la nominal | Decenas a cientos de veces la nominal |
+| Causa típica | Demasiada carga, motor frenado | Aislamiento dañado, error de conexión |
+| Daño | Calentamiento lento | Arco, fuego y esfuerzos en milisegundos |
+| Respuesta | Tiempo inverso: segundos a minutos | Instantánea: milisegundos |
+
+</Tabla>
+
+<Figura src="./img/m3-l07-f01.svg" alt="Dos circuitos iguales de fuente, interruptor de 20 A, conductor y cargas. Arriba, sobrecarga: tres cargas en paralelo piden 30 A, 1,5 veces la nominal; la corriente pasa por las cargas, el conductor se calienta y la protección puede esperar minutos. Abajo, cortocircuito: los conductores se tocan antes de la carga, la corriente no pasa por ella y llega a unos 3000 A, limitada solo por el transformador y los cables; la protección debe abrir en milisegundos." pie="La sobrecarga pasa por las cargas y crece poco; el cortocircuito las salta y crece mucho." />
+
+<Comprueba pregunta="La bomba de un pozo se atasca con arena y el motor queda frenado, tomando 6 veces su corriente nominal. ¿Es una sobrecarga o un cortocircuito?">Una sobrecarga: el circuito está sano y la corriente pasa por el motor, que la limita con su impedancia. La protección contra sobrecarga del motor debe abrir en segundos, antes de que se queme el devanado (M4-L05).</Comprueba>
+
+## El interruptor automático y su curva de disparo
+
+El interruptor automático (breaker) abre solo ante una sobrecorriente y se rearma con la palanca. Dentro tiene dos disparadores que sueltan el mismo cerrojo del mecanismo.
+
+El **disparo térmico** es una lámina bimetálica: dos metales que se dilatan distinto. La corriente la calienta, la lámina se curva y suelta el cerrojo. Con más corriente se calienta más rápido, y por eso dispara antes: es de tiempo inverso. El **disparo magnético** es una bobina de pocas espiras: con una corriente muy alta atrae una armadura y abre en milisegundos, sin retardo intencional.
+
+<Revision id="m3-l07-r02" tipo="fabricante" severidad="media" ref="Instrucciones del fabricante" confianza="media" estado="pendiente" motivo="Posición de la palanca al disparar y forma de rearme varían según el fabricante y el modelo.">
+Al separarse los contactos se forma un arco, que la cámara de extinción divide y enfría entre placas metálicas. El mecanismo es de disparo libre: abre aunque sujetes la palanca en «ON». Muchos modelos dejan la palanca en una posición intermedia al disparar; para rearmar, llévala a «OFF» y luego a «ON».
+</Revision>
+
+<Figura src="./img/m3-l07-f02.svg" alt="Corte de un interruptor automático de un polo. La corriente entra por el terminal de línea, pasa por la bobina del disparo magnético, por los contactos fijo y móvil y por la lámina bimetálica del disparo térmico, y sale por el terminal de carga. La bobina y el bimetal actúan sobre el mismo cerrojo del mecanismo de disparo, unido a la palanca. Junto a los contactos está la cámara de extinción con sus placas." pie="Un interruptor automático por dentro: un camino de corriente y dos disparadores sobre un mismo cerrojo." />
+
+La **curva tiempo-corriente** dice cuánto tarda en abrir para cada corriente. Las dos escalas son logarítmicas: la corriente, en múltiplos de la nominal (In); el tiempo, de milésimas de segundo a horas. No es una línea sino una banda: a la izquierda nunca dispara; a la derecha, siempre.
+
+<Revision id="m3-l07-r03" tipo="normativa" severidad="media" ref="IEC 60898-1:2015, apartados 3.5 y 8.6" confianza="media" estado="pendiente" motivo="Corrientes convencionales (1,13 y 1,45 In) y umbrales de disparo instantáneo B, C y D tomados de IEC 60898-1; confirmar apartados y edición.">
+En los interruptores de la IEC 60898-1 (riel DIN), en los de hasta 63 A la zona térmica no dispara en 1 h con 1,13 In y sí dispara antes de 1 h con 1,45 In (en los mayores, el plazo es de 2 h). El escalón magnético depende de la letra: curva B, de 3 a 5 In; curva C, de 5 a 10 In; curva D, de 10 a 20 In. Entre esos dos valores puede o no disparar al instante.
+</Revision>
+
+La B sirve para cables largos y cargas resistivas; la C, para alumbrado y tomacorrientes; la D, para cargas con gran corriente de arranque, como transformadores y motores.
+
+<CurvaDisparo tipo="C" mostrarZonas titulo="Curva de disparo C" descripcion="Banda de disparo de un interruptor de curva C: zona térmica de tiempo inverso por encima de 1,13 In y escalón magnético entre 5 y 10 In." pie="Curva C esquemática: zona térmica (sobrecarga) y escalón magnético entre 5 y 10 In. La curva real es la del fabricante." />
+
+<Revision id="m3-l07-r04" tipo="fabricante" severidad="media" ref="UL 489; NEMA AB 1" confianza="media" estado="pendiente" motivo="Los interruptores UL 489 no se clasifican por letras; el umbral instantáneo y la curva dependen del fabricante y del modelo.">
+Los interruptores norteamericanos de los tableros enchufables (UL 489, NEMA AB 1) no usan letras: el fabricante publica la curva de cada modelo. En los pequeños, el disparo magnético viene fijo; en los de caja moldeada más grandes suele ser ajustable.
+</Revision>
+
+<Comprueba pregunta="Un compresor de 16 A arranca con 7 veces su corriente nominal. Si lo proteges con un interruptor de curva C de 16 A, ¿qué puede pasar al arrancar?">El arranque pide 7 × 16 = 112 A, o sea 7 In: cae dentro del escalón magnético de la curva C (5 a 10 In), así que puede disparar al instante. Una curva D (10 a 20 In) lo dejaría arrancar. Para motores lo correcto es la protección de la Sección 430 (M4-L05).</Comprueba>
+
+## Fusibles: gG, aM, RK5 y J
+
+Un fusible es una lámina calibrada, con estrechamientos, dentro de un cuerpo lleno de arena de sílice. Con una sobrecarga, la lámina se calienta y se funde: también es de tiempo inverso. Con un cortocircuito, los estrechamientos se funden casi a la vez y la arena absorbe la energía del arco. Actúa una sola vez y se reemplaza por otro de la misma clase y corriente.
+
+Dentro de su rango limitador, los fusibles limitadores abren antes del primer pico de la corriente, en menos de medio ciclo (8,3 ms a 60 Hz). La corriente de falla no llega al valor que tendría sin fusible, la corriente presunta. Pasa mucha menos energía y los cables y aparatos aguas abajo sufren menos.
+
+<Figura src="./img/m3-l07-f03.svg" alt="Gráfico de corriente contra tiempo durante un cortocircuito. La corriente presunta, en línea discontinua, es una senoidal que alcanzaría su pico a los 4,2 ms. La corriente real a través del fusible limitador sube siguiendo esa curva hasta que la lámina se funde, hacia 1,2 ms; durante el arco sube un poco más y cae a cero antes de los 4 ms. El pico cortado es mucho menor que el pico presunto y todo ocurre antes del medio ciclo de 8,3 ms." pie="Un fusible limitador corta la corriente de cortocircuito antes de su primer pico." />
+
+<Revision id="m3-l07-r05" tipo="normativa" severidad="media" ref="IEC 60269-1; UL 248-8; UL 248-12" confianza="media" estado="pendiente" motivo="Categorías gG y aM (IEC 60269-1) y características de las clases J y RK5 (UL 248-8 y 248-12): tensión, capacidad de interrupción de 200 kA y rechazo; confirmar con las normas y los catálogos.">
+En la familia IEC 60269, el **gG** es de uso general: protege cables contra sobrecarga y cortocircuito. El **aM** es de acompañamiento de motor: solo protege contra cortocircuito, aguanta el arranque y necesita un relé térmico. En la familia UL 248, el **RK5** es limitador, de 250 o 600 V y 200 kA, con una ranura que impide colocar fusibles clase H, que no limitan. El **clase J**, de 600 V y 200 kA, limita más, es más pequeño y tiene medidas propias.
+</Revision>
+
+Frente al interruptor, el fusible tiene alta capacidad de interrupción a bajo costo y limita la corriente. Pero hay que reponerlo, y en un circuito trifásico puede fundirse uno solo y dejar el motor trabajando con dos fases. El interruptor se rearma y abre todos sus polos a la vez.
+
+<Comprueba pregunta="En el arrancador de una bomba encuentras fusibles aM y ningún relé térmico. ¿Está protegido el motor contra sobrecarga?">No. El aM solo protege contra cortocircuito: está hecho para aguantar el arranque y no abre ante una sobrecarga moderada. Hace falta un relé térmico, o cambiar a una protección que cubra la sobrecarga.</Comprueba>
+
+## Elegir la protección: corriente, interrupción y selectividad
+
+<Revision id="m3-l07-r06" tipo="normativa" severidad="alta" ref="CEN, Sección 240.4(B)" confianza="media" estado="pendiente" motivo="Regla general de 240.4 y condiciones de 240.4(B) resumidas del NEC 2005/2008 y de las notas de la tabla cen-240-6-a; confirmar en el CEN 2009.">
+**Primero, el conductor.** El CEN, Sección 240.4 pide proteger cada conductor según su ampacidad. Si esa ampacidad no coincide con un valor normalizado de la Sección 240.6(A), el apartado 240.4(B) permite el valor normalizado inmediato superior hasta 800 A, salvo en circuitos de varios tomacorrientes para cargas portátiles.
+</Revision>
+
+<Revision id="m3-l07-r07" tipo="tabla" severidad="alta" ref="CEN, Sección 240.4(D)" confianza="alta" estado="pendiente" motivo="Valores de la tabla cen-240-4-d, aún sin verificar (con la errata de 12 AWG del CEN 2009 corregida).">
+Los conductores pequeños tienen un tope propio, aunque la Tabla 310.16 les dé más: en cobre, <ValorTabla tabla="cen-240-4-d" fila="14 AWG" columna="maximo_a" /> A para 14 AWG, <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A para 12 AWG y <ValorTabla tabla="cen-240-4-d" fila="10 AWG · cobre" columna="maximo_a" /> A para 10 AWG <Norma ref="CEN, Sección 240.4(D)" />.
+</Revision>
+
+<Revision id="m3-l07-r08" tipo="normativa" severidad="alta" ref="CEN, Secciones 210.20(A) y 215.3" confianza="media" estado="pendiente" motivo="Regla del 125 % de la carga continua tomada del NEC 2005/2008; confirmar en el CEN 2009, incluida la excepción de dispositivos certificados al 100 %.">
+**Después, la carga.** Si hay cargas continuas, que trabajan 3 h o más, el dispositivo no puede ser menor que la carga no continua más el 125 % de la continua, salvo que esté certificado para trabajar al 100 %. Queda así: carga ≤ dispositivo ≤ lo que permite el conductor.
+</Revision>
+
+<Revision id="m3-l07-r09" tipo="normativa" severidad="alta" ref="CEN, Sección 110.9" confianza="media" estado="pendiente" motivo="Texto de 110.9 resumido del NEC 2005/2008; confirmar la redacción del CEN 2009.">
+**Por último, la capacidad de interrupción.** Todo aparato que deba abrir una falla necesita una capacidad de interrupción suficiente para la tensión del circuito y para la corriente de cortocircuito disponible en sus terminales de línea <Norma ref="CEN, Sección 110.9" />.
+</Revision>
+No la confundas con la corriente nominal: un interruptor de 20 A puede tener 10 kA de capacidad de interrupción.
+
+<Revision id="m3-l07-r10" tipo="normativa" severidad="media" ref="CEN, Secciones 620.62, 700.27 y 701.18" confianza="media" estado="pendiente" motivo="Obligación de coordinación selectiva en ascensores, emergencia y reserva legal tomada del NEC 2005/2008; confirmar numeración y alcance en el CEN 2009.">
+La **selectividad** pide que ante una falla abra solo el dispositivo más cercano, aguas abajo, y que el resto de la instalación siga con servicio. El CEN la exige en ascensores y en sistemas de emergencia y de reserva legal; en lo demás es buena práctica de diseño.
+</Revision>
+
+<Figura src="./img/m3-l07-f04.svg" alt="A la izquierda, unifilar: el interruptor -Q1 de 100 A del tablero principal alimenta el subtablero, donde el interruptor -Q2 de 20 A protege un circuito con una falla. A la derecha, curvas tiempo-corriente en escala logarítmica: la de -Q2 queda a la izquierda de la de -Q1. Con una falla de 500 A, por debajo del umbral magnético de -Q1, solo dispara -Q2: hay selectividad. Con una falla de 3000 A, por encima de los dos umbrales magnéticos, pueden disparar ambos." pie="Selectividad entre dos interruptores: se cumple mientras la corriente de falla no alcance el umbral magnético del de aguas arriba." />
+
+<Comprueba pregunta="Un alimentador va a un subtablero, no a tomacorrientes, y su ampacidad no coincide con ningún valor normalizado. ¿Qué te permite el CEN para elegir el interruptor?">El CEN, Sección 240.4(B) permite el valor normalizado inmediato superior a la ampacidad, siempre que no pase de 800 A. Igual tienes que revisar que el interruptor no sea menor que la carga calculada y que su capacidad de interrupción alcance.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Interruptor del alimentador del subtablero de un taller" verificar={[{expr:'1.25*40+8', esperado:58}, {expr:'150000/(sqrt(3)*208)', esperado:416.4}, {expr:'150000/(sqrt(3)*208)/0.03', esperado:13879}, {expr:'150000/(sqrt(3)*208)/0.03/1000', esperado:13.88}]}>
+  <Datos>Alimentador trifásico de 208Y/120 V · carga continua de 40 A y no continua de 8 A por fase · THHN de cobre 6 AWG, tres portadores, 30 °C · terminales de 75 °C · banco de transformadores de 150 kVA con impedancia de 3 % · el catálogo ofrece interruptores de 10 kA y de 22 kA.</Datos>
+  <Paso n="1" titulo="Corriente mínima del interruptor">$I_{\text{mín}} = 1{,}25 \cdot 40\ \text{A} + 8\ \text{A} = 58\ \text{A}$ <Porque>La carga continua se cuenta al 125 % (CEN, Sección 215.3), para que el interruptor no trabaje caliente y dispare sin falla.</Porque></Paso>
+  <Paso n="2" titulo="Ampacidad del conductor"><Revision id="m3-l07-r11" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.16" confianza="alta" estado="pendiente" motivo="Valor de la tabla cen-310-16, aún sin verificar.">Tabla 310.16, cobre a 75 °C: <ValorTabla tabla="cen-310-16" fila="6 AWG" columna="cu75" /> A, mayor que 58 A.</Revision> <Porque>Con terminales de 75 °C se usa esa columna aunque el THHN sea de 90 °C; a 30 °C y con tres portadores no hay corrección.</Porque></Paso>
+  <Paso n="3" titulo="Elige el valor normalizado"><Revision id="m3-l07-r12" tipo="tabla" severidad="alta" ref="CEN, Sección 240.6(A)" confianza="alta" estado="pendiente" motivo="Valor de la tabla cen-240-6-a, aún sin verificar.">Entre 58 A y la ampacidad del conductor está el valor normalizado de <ValorTabla tabla="cen-240-6-a" fila="60" columna="amperios" /> A.</Revision> <Porque>Cumple a la vez con la carga y con el conductor (240.4); no hace falta recurrir al inmediato superior de 240.4(B).</Porque></Paso>
+  <Paso n="4" titulo="Corriente de cortocircuito disponible">$I_n = \dfrac{150\,000\ \text{VA}}{\sqrt{3} \cdot 208\ \text{V}} = 416{,}4\ \text{A}$; $\quad I_{cc} \approx \dfrac{I_n}{0{,}03} = 13\,879\ \text{A} \approx 13{,}9\ \text{kA}$ <Porque>Suponer que la red aguas arriba es infinita y no restar la impedancia de los cables da un valor por exceso: del lado seguro.</Porque></Paso>
+  <Paso n="5" titulo="Capacidad de interrupción"><Revision id="m3-l07-r13" tipo="fabricante" severidad="media" ref="Catálogo del fabricante; CEN, Sección 110.9" confianza="media" estado="pendiente" motivo="Las capacidades de 10 kA y 22 kA son valores de catálogo de ejemplo; dependen del fabricante, del modelo y de la tensión.">Un interruptor de 10 kA no alcanza: 10 kA es menor que 13,9 kA. Eliges el de 22 kA a 240 V.</Revision> <Porque>Con una falla cerca del tablero, un aparato de 10 kA podría no abrir o reventar (Sección 110.9).</Porque></Paso>
+  <Resultado>Interruptor tripolar de 60 A con capacidad de interrupción de 22 kA a 240 V.</Resultado>
+  <Comprobacion>58 A ≤ 60 A ≤ ampacidad de 6 AWG ✓ · 22 kA ≥ 13,9 kA ✓. Un estudio de cortocircuito que incluya los cables daría un valor menor; si no lo tienes, usa el de los bornes del transformador.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="El interruptor «más grande» del banco de trabajo">
+  <Paso n="1" visible>El circuito de tomacorrientes del banco es de cobre 12 AWG THHN, con terminales de 75 °C. Alguien cambió el interruptor de 20 A por uno de 30 A porque «se disparaba».</Paso>
+  <Paso n="2" oculto pregunta="¿Cuál es la protección máxima de un 12 AWG de cobre y qué sección lo dice?"><Revision id="m3-l07-r14" tipo="tabla" severidad="alta" ref="CEN, Sección 240.4(D)" confianza="alta" estado="pendiente" motivo="Valor de la tabla cen-240-4-d, aún sin verificar (errata de 12 AWG del CEN 2009 corregida).">El CEN, Sección 240.4(D) limita la protección del 12 AWG de cobre a <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A, aunque la columna de 90 °C de la Tabla 310.16 dé más. El interruptor de 30 A no cumple.</Revision></Paso>
+  <Paso n="3" oculto respuesta="30" unidad="A" tolerancia="0.1">En el banco trabajan a la vez un compresor de 16 A, un esmeril de 9,5 A y un taladro de 4,5 A (corrientes de placa). Calcula la corriente total del circuito.</Paso>
+  <Paso n="4" oculto respuesta="1.5" unidad="veces In" tolerancia="0.02">¿Cuántas veces la corriente nominal del interruptor original de 20 A es esa corriente?</Paso>
+  <Paso n="5" oculto pregunta="¿Qué hacía el de 20 A, qué hace el de 30 A y cuál es la solución?">Con 1,5 In, el de 20 A estaba en su zona térmica: disparaba en minutos, como debe. El de 30 A trabaja a 1 In y nunca dispara, mientras el 12 AWG lleva más de su ampacidad a 75 °C y se calienta. Solución: reponer el de 20 A y pasar el compresor a un circuito propio.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m3-l07-r15" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Descripción general del mercado y de prácticas locales (tableros enchufables, equipos importados con riel DIN, fusibles «puenteados», interruptores falsificados y reciclados); confirmar con la experiencia del dueño.">
+En viviendas y comercios dominan los tableros enchufables de estilo norteamericano, con interruptores (breakers) de 1 y 2 polos. En máquinas importadas y tableros industriales aparecen interruptores IEC de riel DIN, con curvas B, C o D y valores como 16, 32 o 63 A. Todavía se ven fusibles «puenteados» con alambre en arrancadores viejos.
+
+Circulan interruptores falsificados que imitan marcas conocidas y otros reciclados de demoliciones. Señales de alerta: precio muy bajo, poco peso, rotulado borroso o con errores y ninguna marca de certificación. Un falso puede no disparar en una sobrecarga o reventar en un cortocircuito.
+</Revision>
+
+Compra a distribuidores autorizados, guarda la factura y no reutilices interruptores de origen desconocido: no sabes cuántas fallas abrieron.
+
+<Revision id="m3-l07-r16" tipo="normativa" severidad="media" ref="CEN, Secciones 240.4(D) y 240.6(A)" confianza="media" estado="pendiente" motivo="La Sección 240.6(A) admite valores no normalizados (nota de la tabla cen-240-6-a); el tope de 240.4(D) rige igual. Confirmar en el CEN 2009.">
+Un interruptor IEC de 16 A no es un valor normalizado de la Sección 240.6(A), pero el CEN admite usarlo. Lo que no cambia es el tope de 240.4(D): un 16 A no puede proteger un 14 AWG de cobre.
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Una protección que dispara está avisando">
+- <Revision id="m3-l07-r17" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principios generales de operación de protecciones; el procedimiento de bloqueo y etiquetado y el EPP se tratan en el módulo 6.">No rearmes una y otra vez un interruptor que dispara. Si fue un cortocircuito, revisa el circuito sin tensión antes de volver a energizar. Al rearmar, colócate a un lado del tablero, con la tapa puesta.</Revision>
+- Nunca puentees un fusible con alambre ni lo cambies por uno mayor o de otra clase, y nunca subas el interruptor por encima de lo que permite el conductor: así se queman instalaciones.
+- <Revision id="m3-l07-r18" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de trabajo sin tensión; el procedimiento completo de bloqueo y etiquetado se trata en el módulo 6.">Para cambiar fusibles, abre el seccionador, comprueba ausencia de tensión y usa un extractor de fusibles. El trabajo en un tablero con tensión es solo para personal calificado, con EPP y procedimiento (módulo 6).</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Subir el interruptor porque «se dispara mucho»** → el interruptor protege el conductor. Busca la causa: carga excesiva, motor frenado o aislamiento dañado.
+- **Confundir la corriente nominal con la capacidad de interrupción** → 20 A es lo que conduce sin disparar; 10 kA es la falla máxima que puede abrir. Las dos se revisan.
+- **Proteger un motor con curva B o C y culpar al interruptor** → el arranque cae en el escalón magnético. Usa curva D o la protección de motor de la Sección 430 (M4-L05).
+- **Usar fusibles aM sin relé térmico, o clase H en lugar de RK5** → el aM no protege contra sobrecarga y el clase H no limita ni tiene 200 kA.
+</ErroresComunes>
+
+## Practica
+
+<Revision id="m3-l07-r19" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.16; Sección 240.4(D)" confianza="alta" estado="pendiente" motivo="Valores de las tablas cen-310-16 y cen-240-4-d, aún sin verificar.">
+<Herramienta tipo="calculadora" id="ampacidad-de-conductores">Calcula la ampacidad de un conductor de cobre 12 AWG THHN con terminales de 75 °C, 30 °C de ambiente y tres portadores. Resultado esperado: ampacidad de <ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu75" /> A y protección máxima de <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A por la Sección 240.4(D).</Herramienta>
+</Revision>
+
+En el taller, con instructor, armas y verificas un subtablero en la práctica P06.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- La sobrecarga es un exceso moderado y lento en un circuito sano; el cortocircuito, una corriente enorme que exige abrir en milisegundos.
+- El interruptor automático tiene un disparo térmico (bimetal, tiempo inverso) y uno magnético (bobina, instantáneo); su curva tiempo-corriente es una banda.
+- Curvas IEC: B (3 a 5 In), C (5 a 10 In) y D (10 a 20 In); los interruptores UL 489 usan la curva del fabricante.
+- Fusibles gG protegen cables; aM, solo cortocircuito de motores; RK5 y J limitan la corriente con 200 kA.
+- Elige: carga ≤ dispositivo ≤ conductor (240.4, 240.4(D), 240.6(A)), capacidad de interrupción ≥ cortocircuito disponible (110.9) y, si se puede, selectividad.
+</Resumen>
+
+<FichaDescarga id="f07-conductores-calibres-y-ampacidad" />
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Secciones 100 (definiciones), 110.9, 110.14(C), 210.20(A), 215.3, 240.4, 240.4(B), 240.4(D) y 240.6(A); coordinación selectiva en 620.62, 700.27 y 701.18.
+- IEC 60898-1:2015: interruptores automáticos para instalaciones domésticas y análogas (curvas B, C y D). Referencia internacional usada en la industria venezolana.
+- IEC 60947-2: interruptores automáticos industriales. Referencia internacional.
+- IEC 60269-1 y 60269-2: fusibles de baja tensión (gG y aM). Referencia internacional.
+- UL 489 y NEMA AB 1: interruptores de caja moldeada; UL 248-8 y 248-12: fusibles clase J y clase R (RK5). Referencias internacionales.
+- Curvas de la figura y de la herramienta: esquemáticas; para diseñar, usa siempre la curva del fabricante.

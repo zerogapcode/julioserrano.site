@@ -1,0 +1,34 @@
+# Términos que usa M5-L07 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: histeresis
+    termino: "histéresis"
+    ingles: "hysteresis"
+    categoria: control
+    definicion: "Diferencia entre el valor al que un control conecta y el valor al que desconecta; evita que la carga arranque y pare continuamente alrededor de un solo punto."
+    sinonimos: ["diferencial", "banda muerta"]
+    relacionados: [presostato, interruptor-de-flotador, rele-de-nivel-por-electrodos]
+    leccion: M5-L07
+  - slug: distancia-de-deteccion
+    termino: "distancia de detección"
+    ingles: "sensing distance"
+    categoria: control
+    definicion: "Distancia a la que un sensor de proximidad detecta un blanco normalizado; la nominal Sn se mide con acero y la asegurada es una fracción de ella."
+    sinonimos: ["distancia de conmutación", "distancias de detección"]
+    relacionados: [sensor-de-proximidad]
+    leccion: M5-L07
+  - slug: io-link
+    termino: "IO-Link"
+    ingles: "IO-Link"
+    categoria: control
+    definicion: "Comunicación digital punto a punto entre un sensor o actuador y un maestro, por el cable estándar de 3 hilos, que transmite valores, diagnóstico y parámetros (IEC 61131-9)."
+    relacionados: [sensor-de-proximidad, lazo-de-corriente-de-4-20-ma, entradas-y-salidas-del-plc]
+    leccion: M5-L07
+  - slug: sensor-de-dos-hilos
+    termino: "sensor de dos hilos"
+    ingles: "two-wire sensor"
+    categoria: control
+    definicion: "Sensor electrónico que se conecta en serie con la carga, como un interruptor, y se alimenta por la misma línea; deja pasar una corriente de fuga en reposo."
+    sinonimos: ["sensores de dos hilos", "sensor de 2 hilos"]
+    relacionados: [sensor-de-proximidad, salida-pnp, salida-npn]
+    leccion: M5-L07

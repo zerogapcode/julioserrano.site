@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 336" role="img" font-family="JetBrains Mono, monospace">
+<title>Despiece de un motor de inducción cerrado con ventilación exterior</title>
+<rect x="22" y="60" width="14" height="104" fill="var(--fg-2)" fill-opacity="0.12" stroke="var(--fg)" stroke-width="2"/>
+<rect x="36" y="98" width="8" height="28" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="70" y="54" width="180" height="116" fill="var(--fg-2)" fill-opacity="0.12" stroke="var(--fg)" stroke-width="2"/>
+<line x1="76" y1="62" x2="244" y2="62" stroke="var(--muted)" stroke-width="1.5"/>
+<line x1="76" y1="70" x2="244" y2="70" stroke="var(--muted)" stroke-width="1.5"/>
+<line x1="76" y1="78" x2="244" y2="78" stroke="var(--muted)" stroke-width="1.5"/>
+<line x1="76" y1="146" x2="244" y2="146" stroke="var(--muted)" stroke-width="1.5"/>
+<line x1="76" y1="154" x2="244" y2="154" stroke="var(--muted)" stroke-width="1.5"/>
+<line x1="76" y1="162" x2="244" y2="162" stroke="var(--muted)" stroke-width="1.5"/>
+<rect x="88" y="86" width="144" height="52" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<line x1="96" y1="90" x2="96" y2="134" stroke="var(--accent)" stroke-width="1.2"/>
+<line x1="110" y1="90" x2="110" y2="134" stroke="var(--accent)" stroke-width="1.2"/>
+<line x1="124" y1="90" x2="124" y2="134" stroke="var(--accent)" stroke-width="1.2"/>
+<line x1="138" y1="90" x2="138" y2="134" stroke="var(--accent)" stroke-width="1.2"/>
+<line x1="152" y1="90" x2="152" y2="134" stroke="var(--accent)" stroke-width="1.2"/>
+<line x1="166" y1="90" x2="166" y2="134" stroke="var(--accent)" stroke-width="1.2"/>
+<line x1="180" y1="90" x2="180" y2="134" stroke="var(--accent)" stroke-width="1.2"/>
+<line x1="194" y1="90" x2="194" y2="134" stroke="var(--accent)" stroke-width="1.2"/>
+<line x1="208" y1="90" x2="208" y2="134" stroke="var(--accent)" stroke-width="1.2"/>
+<line x1="222" y1="90" x2="222" y2="134" stroke="var(--accent)" stroke-width="1.2"/>
+<rect x="140" y="30" width="46" height="24" fill="var(--fg-2)" fill-opacity="0.12" stroke="var(--fg)" stroke-width="2"/>
+<rect x="84" y="170" width="26" height="10" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="210" y="170" width="26" height="10" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="272" y="60" width="14" height="104" fill="var(--fg-2)" fill-opacity="0.12" stroke="var(--fg)" stroke-width="2"/>
+<rect x="264" y="98" width="8" height="28" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="314" y="104" width="12" height="16" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M320 104 L312 68 L330 68 Z" fill="var(--fg-2)" fill-opacity="0.25" stroke="var(--fg)" stroke-width="2"/>
+<path d="M320 120 L312 156 L330 156 Z" fill="var(--fg-2)" fill-opacity="0.25" stroke="var(--fg)" stroke-width="2"/>
+<path d="M350 58 L392 58 Q404 58 404 72 L404 152 Q404 166 392 166 L350 166 Z" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="392" y1="72" x2="404" y2="72" stroke="var(--muted)" stroke-width="1.2"/>
+<line x1="392" y1="82" x2="404" y2="82" stroke="var(--muted)" stroke-width="1.2"/>
+<line x1="392" y1="92" x2="404" y2="92" stroke="var(--muted)" stroke-width="1.2"/>
+<line x1="392" y1="102" x2="404" y2="102" stroke="var(--muted)" stroke-width="1.2"/>
+<line x1="392" y1="112" x2="404" y2="112" stroke="var(--muted)" stroke-width="1.2"/>
+<line x1="392" y1="122" x2="404" y2="122" stroke="var(--muted)" stroke-width="1.2"/>
+<line x1="392" y1="132" x2="404" y2="132" stroke="var(--muted)" stroke-width="1.2"/>
+<line x1="392" y1="142" x2="404" y2="142" stroke="var(--muted)" stroke-width="1.2"/>
+<line x1="392" y1="152" x2="404" y2="152" stroke="var(--muted)" stroke-width="1.2"/>
+<text x="163" y="20" font-size="12" text-anchor="middle" fill="var(--fg)">Caja de bornes</text>
+<line x1="163" y1="25" x2="163" y2="30" stroke="var(--muted)" stroke-width="1"/>
+<text x="29" y="182" font-size="12" text-anchor="middle" fill="var(--fg)">Tapa</text>
+<text x="29" y="196" font-size="12" text-anchor="middle" fill="var(--fg)">LA</text>
+<text x="279" y="182" font-size="12" text-anchor="middle" fill="var(--fg)">Tapa</text>
+<text x="279" y="196" font-size="12" text-anchor="middle" fill="var(--fg)">LOA</text>
+<text x="160" y="116" font-size="13" text-anchor="middle" fill="var(--accent)" font-weight="500">Estator</text>
+<text x="320" y="20" font-size="12" text-anchor="middle" fill="var(--fg)">Ventilador</text>
+<line x1="320" y1="25" x2="320" y2="66" stroke="var(--muted)" stroke-width="1"/>
+<text x="420" y="44" font-size="12" text-anchor="middle" fill="var(--fg)">Tapa del</text>
+<text x="420" y="58" font-size="12" text-anchor="middle" fill="var(--fg)">ventilador</text>
+<text x="160" y="202" font-size="12" text-anchor="middle" fill="var(--fg)">Carcasa con aletas</text>
+<rect x="28" y="263" width="380" height="10" fill="var(--fg-2)" fill-opacity="0.25" stroke="var(--fg)" stroke-width="2"/>
+<rect x="34" y="257" width="26" height="6" fill="var(--fg)" stroke="var(--fg)" stroke-width="1"/>
+<rect x="112" y="236" width="136" height="64" fill="var(--fg-2)" fill-opacity="0.12" stroke="var(--fg)" stroke-width="2"/>
+<line x1="120" y1="239" x2="132" y2="297" stroke="var(--accent)" stroke-width="2"/>
+<line x1="134" y1="239" x2="146" y2="297" stroke="var(--accent)" stroke-width="2"/>
+<line x1="148" y1="239" x2="160" y2="297" stroke="var(--accent)" stroke-width="2"/>
+<line x1="162" y1="239" x2="174" y2="297" stroke="var(--accent)" stroke-width="2"/>
+<line x1="176" y1="239" x2="188" y2="297" stroke="var(--accent)" stroke-width="2"/>
+<line x1="190" y1="239" x2="202" y2="297" stroke="var(--accent)" stroke-width="2"/>
+<line x1="204" y1="239" x2="216" y2="297" stroke="var(--accent)" stroke-width="2"/>
+<line x1="218" y1="239" x2="230" y2="297" stroke="var(--accent)" stroke-width="2"/>
+<line x1="232" y1="239" x2="244" y2="297" stroke="var(--accent)" stroke-width="2"/>
+<rect x="104" y="234" width="8" height="68" fill="var(--accent)" fill-opacity="0.35" stroke="var(--accent)" stroke-width="2"/>
+<rect x="248" y="234" width="8" height="68" fill="var(--accent)" fill-opacity="0.35" stroke="var(--accent)" stroke-width="2"/>
+<rect x="72" y="254" width="16" height="28" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="80" cy="260" r="3" fill="var(--fg)"/>
+<circle cx="80" cy="276" r="3" fill="var(--fg)"/>
+<rect x="276" y="254" width="16" height="28" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="284" cy="260" r="3" fill="var(--fg)"/>
+<circle cx="284" cy="276" r="3" fill="var(--fg)"/>
+<text x="180" y="224" font-size="13" text-anchor="middle" fill="var(--accent)" font-weight="500">Rotor de jaula</text>
+<text x="46" y="304" font-size="12" text-anchor="middle" fill="var(--fg)">Eje y</text>
+<text x="46" y="318" font-size="12" text-anchor="middle" fill="var(--fg)">chaveta</text>
+<text x="180" y="318" font-size="12" text-anchor="middle" fill="var(--fg)">barras inclinadas</text>
+<text x="180" y="332" font-size="12" text-anchor="middle" fill="var(--fg)">y anillos</text>
+<text x="330" y="304" font-size="12" text-anchor="middle" fill="var(--fg)">Rodamientos</text>
+<line x1="290" y1="292" x2="312" y2="296" stroke="var(--muted)" stroke-width="1"/>
+<text x="28" y="246" font-size="12" text-anchor="start" fill="var(--muted)">LA</text>
+<text x="408" y="246" font-size="12" text-anchor="end" fill="var(--muted)">LOA</text>
+</svg>

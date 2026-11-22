@@ -1,0 +1,254 @@
+---
+/**
+ * C09 · Ampacidad de conductores. Sin props.
+ * Lógica pura: src/lib/calc/ampacidad-de-conductores.ts. Elemento: ./calc-ampacidad.ts.
+ * Las tablas se importan aquí (en el build) desde src/data/tablas y viajan al navegador ya compactadas
+ * (data-datos), sin notas ni metadatos. Viene cargada con el ejemplo de la página (12 AWG THHN, 38 °C, 4 portadores).
+ * Todo el contenido dinámico se escribe dentro de .c09 (estilos :global con ámbito en ese nodo).
+ */
+import t31016 from '../../../data/tablas/cen-310-16.json';
+import tTemp from '../../../data/tablas/cen-310-16-correccion-temperatura.json';
+import tAgr from '../../../data/tablas/cen-310-15-b-2-a.json';
+import t2404d from '../../../data/tablas/cen-240-4-d.json';
+import t8 from '../../../data/tablas/cen-cap9-tabla-8.json';
+import {
+  TEMPERATURAS,
+  calibresDe,
+  etiquetaCalibre,
+  prepararDatos,
+  type TablasFuente,
+} from '../../../lib/calc/ampacidad-de-conductores.ts';
+
+const fuentes = {
+  'cen-310-16': t31016,
+  'cen-310-16-correccion-temperatura': tTemp,
+  'cen-310-15-b-2-a': tAgr,
+  'cen-240-4-d': t2404d,
+  'cen-cap9-tabla-8': t8,
+} as unknown as TablasFuente;
+const datos = prepararDatos(fuentes);
+
+const id = 'c09';
+const ej = {
+  modo: 'ampacidad',
+  material: 'cobre',
+  calibre: '12 AWG',
+  corriente: '',
+  continua: '0',
+  aislamiento: '90',
+  terminales: 'sin-marca',
+  ambiente: '38',
+  portadores: '4',
+};
+const calibres = calibresDe(datos, 'cobre');
+const tiposIniciales = datos.tipos.cobre[2];
+/** Tipos que la Tabla 310.16 pone a la vez en 75 y 90 °C (doble temperatura según el lugar). */
+const dobles = [...new Set((['cobre', 'aluminio'] as const).flatMap((m) => datos.tipos[m][1].filter((t) => datos.tipos[m][2].includes(t))))];
+const enLista = (l: string[]): string => (l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l[l.length - 1]}` : (l[0] ?? ''));
+---
+<calc-ampacidad class="c09" data-datos={JSON.stringify(datos)} data-ejemplo={JSON.stringify(ej)}>
+  <form class="c09-form" novalidate aria-describedby={`${id}-intro`}>
+    <p class="c09-intro" id={`${id}-intro`}>
+      Escribe los datos con coma o punto decimal. El resultado se actualiza mientras escribes.
+    </p>
+
+    <fieldset class="c09-bloque">
+      <legend>Qué quieres calcular</legend>
+      <div class="c09-opciones">
+        <label class="c09-op"><input type="radio" name="modo" value="ampacidad" checked /> Ampacidad de un calibre</label>
+        <label class="c09-op"><input type="radio" name="modo" value="calibre" /> Calibre para una corriente</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="c09-bloque">
+      <legend>Conductor</legend>
+      <div class="c09-fila">
+        <fieldset class="c09-grupo">
+          <legend class="c09-rotulo">Material</legend>
+          <div class="c09-opciones">
+            <label class="c09-op"><input type="radio" name="material" value="cobre" checked /> Cobre</label>
+            <label class="c09-op"><input type="radio" name="material" value="aluminio" /> Aluminio</label>
+          </div>
+        </fieldset>
+        <div class="c09-campo" data-modo="ampacidad">
+          <label for={`${id}-calibre`}>Calibre</label>
+          <select id={`${id}-calibre`} name="calibre" aria-describedby={`${id}-calibre-e`}>
+            {calibres.map((c) => <option value={c.calibre} selected={c.calibre === ej.calibre}>{etiquetaCalibre(c)}</option>)}
+          </select>
+          <p class="c09-error" id={`${id}-calibre-e`} data-error="calibre"></p>
+        </div>
+        <div class="c09-campo" data-modo="calibre" hidden>
+          <label for={`${id}-corriente`}>Corriente de la carga</label>
+          <span class="c09-entrada">
+            <input id={`${id}-corriente`} name="corriente" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.corriente} aria-describedby={`${id}-corriente-e`} />
+            <span class="c09-u" aria-hidden="true">A</span>
+          </span>
+          <p class="c09-error" id={`${id}-corriente-e`} data-error="corriente"></p>
+          <label class="c09-op c09-casilla">
+            <input type="checkbox" name="continua" value="1" aria-describedby={`${id}-continua-a`} /> Carga continua (3 h o más)
+          </label>
+          <p class="c09-ayuda" id={`${id}-continua-a`}>El conductor se elige con el 125 % de la corriente.</p>
+        </div>
+      </div>
+
+      <fieldset class="c09-grupo" aria-describedby={dobles.length > 0 ? `${id}-tipos ${id}-dobles` : `${id}-tipos`}>
+        <legend class="c09-rotulo">Temperatura del aislamiento</legend>
+        <div class="c09-opciones">
+          {TEMPERATURAS.map((t) => (
+            <label class="c09-op"><input type="radio" name="aislamiento" value={String(t)} checked={String(t) === ej.aislamiento} /> {t} °C</label>
+          ))}
+        </div>
+        <p class="c09-ayuda" id={`${id}-tipos`} data-tipos>Tipos de 90 °C en la Tabla 310.16 (cobre): {tiposIniciales.join(', ')}.</p>
+        {dobles.length > 0 && (
+          <p class="c09-ayuda" id={`${id}-dobles`}>{enLista(dobles)} aparecen en 75 y 90 °C: 90 °C en lugar seco y 75 °C en lugar mojado.</p>
+        )}
+      </fieldset>
+
+      <fieldset class="c09-grupo" aria-describedby={`${id}-terminales-a`}>
+        <legend class="c09-rotulo">Terminales del equipo</legend>
+        <div class="c09-opciones">
+          <label class="c09-op"><input type="radio" name="terminales" value="sin-marca" checked /> Sin marca</label>
+          <label class="c09-op"><input type="radio" name="terminales" value="60" /> Marcados 60 °C</label>
+          <label class="c09-op"><input type="radio" name="terminales" value="75" /> Marcados 75 °C</label>
+        </div>
+        <p class="c09-ayuda" id={`${id}-terminales-a`}>
+          Sin marca: 60 °C con calibres de 14 a 1 AWG o circuitos de 100 A o menos; 75 °C en los demás.
+        </p>
+      </fieldset>
+    </fieldset>
+
+    <fieldset class="c09-bloque">
+      <legend>Instalación</legend>
+      <div class="c09-campos">
+        <div class="c09-campo">
+          <label for={`${id}-ambiente`}>Temperatura ambiente</label>
+          <span class="c09-entrada">
+            <input id={`${id}-ambiente`} name="ambiente" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="30" value={ej.ambiente} aria-describedby={`${id}-ambiente-a ${id}-ambiente-e`} />
+            <span class="c09-u" aria-hidden="true">°C</span>
+          </span>
+          <p class="c09-ayuda" id={`${id}-ambiente-a`}>La del aire alrededor de la canalización en el punto más caliente. Vacío: 30 °C.</p>
+          <p class="c09-error" id={`${id}-ambiente-e`} data-error="ambiente"></p>
+        </div>
+        <div class="c09-campo">
+          <label for={`${id}-portadores`}>Conductores portadores</label>
+          <span class="c09-entrada">
+            <input id={`${id}-portadores`} name="portadores" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="3" value={ej.portadores} aria-describedby={`${id}-portadores-a ${id}-portadores-e`} />
+          </span>
+          <p class="c09-ayuda" id={`${id}-portadores-a`}>En la misma canalización o cable. No cuentes el de puesta a tierra. Vacío: 3.</p>
+          <p class="c09-error" id={`${id}-portadores-e`} data-error="portadores"></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="c09-acciones">
+      <button type="submit" class="btn btn-primary">Calcular</button>
+      <button type="button" class="btn" data-accion="ejemplo">Ejemplo</button>
+      <button type="button" class="btn" data-accion="limpiar">Limpiar</button>
+    </div>
+  </form>
+
+  <output class="c09-resumen" id={`${id}-resumen`} aria-live="polite" aria-atomic="true">
+    Necesitas JavaScript activo para usar esta calculadora.
+  </output>
+
+  <div class="c09-res" data-res hidden>
+    <div class="c09-cifras" data-cifras></div>
+    <ul class="c09-avisos" data-avisos hidden></ul>
+    <details class="c09-pasos">
+      <summary>Cómo se calculó</summary>
+      <ol data-pasos></ol>
+    </details>
+  </div>
+</calc-ampacidad>
+
+<script>
+  import { definirCalculadoraAmpacidad } from './calc-ampacidad.ts';
+  definirCalculadoraAmpacidad();
+</script>
+
+<style>
+  .c09 { display: block; background: var(--panel); border: 1px solid var(--line-2); padding: 20px; }
+  .c09-form { display: grid; gap: 18px; }
+  .c09-intro { margin: 0; font-size: 16px; color: var(--muted); }
+  .c09-bloque { margin: 0; padding: 14px; border: 1px solid var(--line-2); background: var(--card); min-width: 0; display: grid; gap: 16px; }
+  .c09-bloque > legend {
+    padding: 0 6px; font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--fg);
+  }
+  .c09-fila { display: grid; gap: 14px 18px; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); align-items: start; }
+  .c09-grupo { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .c09-rotulo, .c09-campo > label:not(.c09-op) {
+    display: block; padding: 0; margin-bottom: 6px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--fg-2);
+  }
+  .c09-opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .c09-op {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+    border: 1px solid var(--line-3); background: var(--panel); font-size: 16px; cursor: pointer;
+  }
+  .c09-op:has(:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .c09-op:has(:focus-visible) { outline: var(--focus); outline-offset: 2px; }
+  .c09-op input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; flex: 0 0 auto; }
+  .c09-op input:focus-visible { outline: none; }
+  .c09-casilla { margin-top: 10px; align-self: flex-start; }
+  .c09-campos { display: grid; gap: 14px 18px; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  .c09-campo { display: flex; flex-direction: column; min-width: 0; }
+  .c09-campo[hidden] { display: none; }
+  .c09-entrada { display: flex; align-items: center; gap: 8px; }
+  .c09-entrada input, .c09-campo select {
+    flex: 1 1 auto; min-width: 0; width: 100%; height: 46px; padding: 0 12px; border-radius: 0;
+    background: var(--input); border: 1px solid var(--field-border); color: var(--fg);
+    font-family: var(--mono); font-size: 17px;
+  }
+  .c09-campo select { font-size: 16px; }
+  .c09-entrada input:focus-visible, .c09-campo select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .c09-entrada input[aria-invalid="true"], .c09-campo select[aria-invalid="true"] { border-color: var(--fault); }
+  .c09-u { flex: 0 0 2.4em; font-family: var(--mono); font-size: 15px; color: var(--fg-2); }
+  .c09-ayuda { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted-2); }
+  .c09-ayuda:empty { display: none; }
+  .c09-error { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--fault); }
+  .c09-error:empty { display: none; }
+  .c09-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+  .c09-acciones .btn { min-height: 44px; font-size: 16px; padding: 0 18px; }
+
+  .c09-resumen {
+    display: block; margin: 20px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent);
+    background: var(--card); font-size: 17px; line-height: 1.5;
+  }
+  .c09-resumen[data-estado="incompleto"] { border-left-color: var(--line-3); color: var(--fg-2); }
+  .c09-resumen[data-estado="error"] { border-left-color: var(--fault); }
+  .c09-res { display: grid; gap: 18px; margin-top: 18px; min-width: 0; }
+  .c09-form > *, .c09-res > * { min-width: 0; }
+
+  .c09-cifras { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+  .c09-cifras :global(.c09-cifra) { margin: 0; padding: 12px 14px; background: var(--card); border: 1px solid var(--line-2); min-width: 0; }
+  .c09-cifras :global(.c09-cifra.principal) { border-color: var(--accent); }
+  .c09-cifras :global(dt) { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); }
+  .c09-cifras :global(dd) { margin: 0; }
+  .c09-cifras :global(.valor) { display: block; font-family: var(--mono); font-size: 22px; line-height: 1.3; color: var(--fg); }
+  .c09-cifras :global(.principal .valor) { color: var(--accent); }
+  .c09-cifras :global(.detalle) { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+  .c09-avisos { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .c09-avisos :global(li) { padding: 8px 12px; border-left: 3px solid var(--fault); background: var(--card); font-size: 15px; line-height: 1.5; }
+  .c09-avisos :global(li)::before { content: 'Atención: '; font-weight: 600; color: var(--fault); }
+
+  .c09-pasos { border: 1px solid var(--line-2); background: var(--card); padding: 0 14px; }
+  .c09-pasos[open] { padding-bottom: 12px; }
+  .c09-pasos > summary {
+    min-height: 44px; display: flex; align-items: center; cursor: pointer;
+    font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .c09-pasos ol { margin: 4px 0 0; padding-left: 1.5em; display: grid; gap: 12px; }
+  .c09-pasos :global(li) { font-size: 16px; line-height: 1.55; }
+  .c09-pasos :global(li)::marker { font-family: var(--mono); color: var(--accent); }
+  .c09-pasos :global(.tit) { display: block; font-weight: 600; color: var(--fg); }
+  .c09-pasos :global(.f) { display: block; font-family: var(--mono); font-size: 14.5px; color: var(--fg-2); overflow-wrap: anywhere; }
+  .c09-pasos :global(.f strong) { color: var(--accent); font-weight: 500; }
+  .c09-pasos :global(.n) { display: block; font-size: 14.5px; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .c09 { padding: 14px; }
+    .c09-bloque { padding: 12px; }
+  }
+</style>

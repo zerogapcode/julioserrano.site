@@ -1,0 +1,207 @@
+---
+codigo: M6-L04
+titulo: "Bloqueo y etiquetado (LOTO): individual y grupal"
+descripcion: "Aplica el bloqueo y etiquetado individual y grupal a un arrancador de motor: inventario de energías, ocho pasos, verificación y retiro seguro de candados."
+nivel: intermedio
+duracionMin: 40
+lecturaMin: 13
+objetivos:
+  - "Elaborar el inventario de energías de un motor y su máquina e identificar cada punto de aislamiento."
+  - "Ejecutar en orden los ocho pasos del bloqueo y etiquetado individual de un arrancador."
+  - "Distinguir qué hacen el candado personal, la pinza de bloqueo múltiple, la caja de bloqueo grupal y la tarjeta de peligro."
+  - "Calcular la energía que queda almacenada en un condensador o en una carga elevada antes de intervenir."
+  - "Aplicar las reglas del bloqueo grupal, del cambio de turno y del candado de un trabajador ausente."
+terminosClave:
+  - { slug: bloqueo-y-etiquetado, definicion: "Procedimiento que mantiene un equipo aislado de toda energía con candados y tarjetas mientras alguien trabaja en él." }
+  - { slug: candado-de-bloqueo, definicion: "Candado de uso personal, con una sola llave, que su dueño coloca en cada punto de aislamiento." }
+  - { slug: bloqueo-grupal, definicion: "Bloqueo en el que varias personas trabajan en el mismo equipo y cada una controla su propio candado." }
+  - { slug: tarjeta-de-peligro, definicion: "Tarjeta con la leyenda «PELIGRO – NO OPERAR», con nombre, fecha y motivo, que acompaña al candado." }
+  - { slug: energia-almacenada, definicion: "Energía que permanece en un equipo aislado, como la de condensadores, resortes, aire a presión o cargas elevadas." }
+prerrequisitos: [M6-L03]
+repasoDe: [M6-L01, M6-L03, M5-L04]
+herramientas:
+  - { tipo: simulador, id: diagnostico, retos: [r2] }
+practicas: [P19]
+fichas: [F13]
+normas:
+  - "OSHA 29 CFR 1910.147"
+  - "NFPA 70E (2024), 120"
+  - "CEN, Sección 110.25"
+  - "CEN, Sección 430.102"
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+Es lunes en una planta de bebidas de Aragua. El mecánico entra a destrabar un transportador que se atascó. El electricista, mientras tanto, abrió el interruptor y se fue a buscar un repuesto, sin avisar ni poner candado. Un operador, al ver la luz apagada, repone el interruptor: «ya está listo». Esa cadena de buenas intenciones es la que el bloqueo y etiquetado interrumpe. Aquí aprendes a hacerlo bien, solo y en equipo.
+
+## Antes de empezar
+
+<Comprueba pregunta="Según M6-L03, ¿puedes dar por hecho que un circuito está sin tensión porque abriste el interruptor?">No. Hay que verificar la ausencia de tensión con un probador adecuado, que se comprueba antes y después de medir. Abrir el interruptor es solo el comienzo.</Comprueba>
+
+<Comprueba pregunta="Con el motor parado, ¿sigue con tensión el mando de -K1 (120 V) y los bornes de entrada del contactor?">Sí, mientras -Q1 y -F3 estén cerrados. El pulsador de paro no es un medio de seccionamiento (M5-L04).</Comprueba>
+
+## Qué es el bloqueo y etiquetado y por qué un inventario de energías
+
+El bloqueo y etiquetado (en inglés, lockout/tagout, LOTO) es un procedimiento escrito que mantiene una máquina aislada de toda energía peligrosa mientras alguien trabaja en ella. Bloquear significa colocar un candado que impide operar el dispositivo de aislamiento. Etiquetar significa añadir una tarjeta que dice quién trabaja, desde cuándo y por qué.
+
+Las cinco reglas de oro de M6-L03 dicen qué hay que lograr, en este orden: 1) desconectar o seccionar, 2) impedir la reconexión (bloqueo y etiquetado), 3) verificar la ausencia de tensión, 4) poner a tierra y en cortocircuito, y 5) proteger frente a elementos próximos en tensión y delimitar la zona. Esta lección desarrolla la segunda y la integra con la primera y la tercera: cómo se impide la reconexión de manera que dependa de ti y no de la memoria de otros. Un solo seccionador no basta.
+
+Antes de tocar nada, haz el inventario de energías de la máquina. Una bomba con variador, por ejemplo, tiene energía eléctrica (red, planta, circuito de mando, condensadores del variador), mecánica (volante, acople, resorte de freno), hidráulica (la columna de agua que puede devolverse), gravedad (una compuerta o carga elevada) y térmica (fluido caliente).
+
+<Figura src="./img/m6-l04-f01.svg" alt="Esquema con el motor -M1 y su máquina al centro, rodeado de seis tipos de energía que deben aislarse, liberarse o bloquearse: eléctrica, mecánica, neumática, hidráulica, gravedad y térmica." pie="Seis familias de energía alrededor de un motor. Cada una tiene su propio punto de aislamiento y su propia forma de dejarla en cero." />
+
+Para cada energía anota tres datos: de dónde viene, cómo se corta y cómo se comprueba que quedó en cero. En un arrancador de motor, la energía eléctrica suele llegar por dos vías: la potencia, que se corta con -Q1, y el mando de 120 V, que se corta con -F3. Además puede haber un retorno desde otra fuente, como un grupo electrógeno o un circuito de enclavamiento de otro tablero.
+
+<Comprueba pregunta="Un motor mueve una bomba que alimenta un tanque elevado por una tubería vertical. Aislaste y bloqueaste -Q1. ¿Qué otra energía debes controlar?">La hidráulica y la gravedad: la columna de agua puede hacer girar la bomba al revés y el agua del tubo puede salir al abrir la bomba. Se cierra la válvula de aislamiento, se bloquea y se libera la presión por el punto previsto.</Comprueba>
+
+## Un trabajador, un candado, una llave
+
+La regla central del bloqueo es una frase: cada persona que trabaja en el equipo coloca su propio candado y se queda con su propia llave. Nadie más tiene copia. Así, el equipo no puede energizarse mientras tengas el candado puesto, aunque quien lo cierre sea un compañero apurado.
+
+Hay tres dispositivos básicos. El candado de bloqueo se usa solo para esto, es de un color o marca reconocible y lleva grabado el nombre o el número de su dueño. La pinza de bloqueo múltiple (en inglés, hasp) tiene varios agujeros: permite que varias personas pongan candado en un solo punto de aislamiento. La tarjeta de peligro cuelga junto al candado y dice «PELIGRO – NO OPERAR» con nombre, fecha y motivo.
+
+<Figura src="./img/m6-l04-f02.svg" alt="Tres dispositivos de bloqueo: un candado personal con una llave y un dueño, una pinza de bloqueo múltiple con tres agujeros para un candado por persona y una tarjeta de peligro con los campos nombre, fecha y motivo." pie="El candado retiene físicamente; la tarjeta informa. Nunca uses la tarjeta sola cuando el dispositivo admite candado." />
+
+El candado impide; la tarjeta solo avisa. Si el dispositivo se puede bloquear, se bloquea y además se etiqueta. Si no se puede bloquear (un seccionador antiguo sin orejas para candado), una tarjeta sola no equivale a un bloqueo: hacen falta medidas adicionales, como retirar los fusibles, desconectar físicamente el conductor o aislar más arriba, y que el responsable las apruebe.
+
+<Revision id="m6-l04-r01" tipo="normativa" severidad="media" ref="CEN, Sección 110.25 y Sección 430.102" confianza="baja" estado="pendiente" motivo="Resumen de dos exigencias del NEC 2005/2008 (medio de desconexión con capacidad de bloqueo y a la vista del motor); confirmar numeración y texto en el CEN 2009.">Para que el bloqueo sea posible, el medio de desconexión debe poder cerrarse con candado y el del motor debe estar a la vista del motor y de la máquina que mueve <Norma ref="CEN, Sección 430.102" /> <Norma ref="CEN, Sección 110.25" />.</Revision>
+
+<Seguridad nivel="advertencia" titulo="Los candados de bloqueo no se prestan ni se improvisan">
+- Usa candados exclusivos para bloqueo, nunca los del casillero ni los de una reja.
+- Una persona, un candado y una llave: no dejes la llave puesta, colgada ni en el tablero.
+- Si un dispositivo no admite candado, no lo des por bloqueado: consulta al responsable antes de seguir.
+</Seguridad>
+
+<Comprueba pregunta="Un compañero te dice: «Pon tu tarjeta y yo te cuido el interruptor». ¿Es válido?">No. Una tarjeta no impide nada y una persona vigilando no es un dispositivo de bloqueo. Cada trabajador debe colocar su candado y llevar su llave.</Comprueba>
+
+## Los ocho pasos del bloqueo individual
+
+El procedimiento es escrito, específico de cada máquina y conocido por quien lo ejecuta. Aquí tienes la secuencia general. Cada empresa tiene la suya; si la tuya difiere, se sigue la de la empresa, siempre que cumpla lo mismo.
+
+<Figura src="./img/m6-l04-f03.svg" alt="Lista de ocho pasos: prepara e inventaría, avisa, para con el mando normal, aísla, bloquea y etiqueta, controla la energía almacenada, verifica con intento de arranque y medición, y trabaja bajo bloqueo." pie="Los pasos 4, 5 y 7 (marcados con el contorno ámbar) son donde más se salta la gente: aislar todo, bloquear en persona y verificar de verdad." />
+
+<Revision id="m6-l04-r02" tipo="seguridad" severidad="alta" ref="OSHA 29 CFR 1910.147; NFPA 70E (2024), Artículo 120" confianza="media" estado="pendiente" motivo="Secuencia didáctica basada en las prácticas de OSHA y NFPA 70E; el orden y el texto exacto del procedimiento deben validarse con un instructor certificado y con el procedimiento de cada planta.">
+1. **Prepara e inventaría.** Reúne el procedimiento escrito, el esquema y el inventario de energías. Identifica -Q1, -F3, la planta y cualquier otro punto.
+2. **Avisa.** Informa a operación y a todo el que pueda verse afectado. Nadie debe operar la máquina.
+3. **Para con el mando normal.** Detén el equipo con su paro. No abras un seccionador que no esté hecho para cortar con carga.
+4. **Aísla.** Abre el medio de seccionamiento -Q1 y todas las demás fuentes: el mando (-F3), un retorno, una línea de la planta.
+5. **Bloquea y etiqueta.** Coloca tu candado y tu tarjeta en cada punto. Guarda la llave contigo.
+6. **Controla la energía almacenada.** Descarga condensadores, libera resortes, purga el aire o el aceite, calza o apoya las cargas elevadas.
+7. **Verifica.** Haz el intento de arranque desde el mando normal y mide la ausencia de tensión con un probador, comprobado antes y después.
+8. **Trabaja bajo bloqueo.** Solo si todo lo anterior se cumplió y el responsable lo permite.
+</Revision>
+
+Los ocho pasos cubren las reglas 1, 2 y 3. Las reglas 4 y 5 (puesta a tierra y en cortocircuito, y protección frente a elementos próximos en tensión con delimitación de la zona) se aplican cuando el trabajo y el nivel de tensión lo exigen, según M6-L03 y el procedimiento de la empresa; el bloqueo no las sustituye.
+
+El paso 7 tiene dos partes que no se sustituyen. El intento de arranque (en inglés, try-start) consiste en pulsar «Marcha» desde el mando normal, con todos a distancia segura, y comprobar que nada se mueve. Después se devuelve el mando a la posición de paro. Ese intento prueba el bloqueo, pero no prueba ausencia de tensión: un fusible de mando abierto, por ejemplo, también impediría el arranque.
+
+Por eso el intento va seguido de la medición. Mide entre cada par de fases y entre cada fase y tierra. Para tres fases más tierra son seis mediciones: entre L1-L2, L2-L3, L1-L3, L1-tierra, L2-tierra y L3-tierra. Prueba el probador en una fuente conocida antes y después. Medir es trabajo de personal calificado, con EPP y procedimiento.
+
+En el arrancador de M5-L04, los puntos de aislamiento son -Q1 para la potencia y -F3 para el mando. El paro -S1 no está entre ellos.
+
+<Comprueba pregunta="Hiciste el intento de arranque y el motor no giró. ¿Puedes empezar a trabajar en los bornes del motor?">No todavía. Falta medir la ausencia de tensión con un probador comprobado. Que el motor no gire solo prueba que el mando no lo arrancó, no que los bornes estén sin tensión.</Comprueba>
+
+## Bloqueo grupal, cambio de turno y candado ajeno
+
+Cuando varias personas trabajan en el mismo equipo, cada una debe estar protegida por su propio candado. Una pinza múltiple lo logra en un punto. Si hay muchos puntos de corte, se usa el bloqueo grupal con una caja de bloqueo grupal: los puntos se cierran con candados del grupo y sus llaves se guardan en la caja. Cada trabajador cierra la caja con su candado personal.
+
+<Figura src="./img/m6-l04-f04.svg" alt="Dos puntos de corte, -Q1 y -F3, con candado del grupo; sus llaves se guardan en la caja de grupo, que está cerrada con el candado personal del eléctrico A, del mecánico B y del operador C." pie="Mientras haya un solo candado personal en la caja, nadie puede sacar las llaves de los puntos de corte." />
+
+Un responsable (persona autorizada) coordina el bloqueo grupal: lleva el registro de quién trabaja, confirma que cada quien puso su candado antes de empezar y es el último en retirar el suyo. Si alguien termina antes, retira solo su candado y deja la caja cerrada para los demás.
+
+<Revision id="m6-l04-r03" tipo="seguridad" severidad="alta" ref="OSHA 29 CFR 1910.147(f)(3)" confianza="media" estado="pendiente" motivo="Reglas de cambio de turno y de retiro de un candado ajeno tomadas de la práctica de OSHA; confirmar con el procedimiento de la empresa y con instructor certificado.">
+En el cambio de turno, el que sale y el que entra se reúnen frente al equipo. El que entra coloca su candado y su tarjeta antes de que el que sale retire los suyos, de modo que el equipo nunca quede sin bloqueo. Si el trabajo no ha terminado, el responsable registra el relevo.
+
+El candado de un trabajador ausente no lo retira cualquiera. Solo se hace con un procedimiento de la empresa: se verifica que esa persona ya no está en la instalación, se intenta localizarla, el responsable comprueba que el equipo está seguro, se deja constancia escrita y se avisa al trabajador antes de que vuelva a trabajar.
+</Revision>
+
+Al terminar, el retiro también sigue un orden: se retiran herramientas y materiales, se repone toda protección y tapa, se retira al personal a zona segura, cada quien quita su candado y tarjeta, se avisa a operación y recién entonces se energiza.
+
+<Comprueba pregunta="Terminaste tu parte y tu compañero sigue dentro del tablero. ¿Qué haces con tu candado?">Retiras solo el tuyo, que está en la caja, y la dejas cerrada con el candado de tu compañero. Mientras quede un candado personal, nadie puede liberar las llaves.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Energía que queda en el variador de una bomba bloqueada" verificar={[{expr:'sqrt(2)*480', esperado:678.8}, {expr:'0.5*0.0047*(sqrt(2)*480)^2', esperado:1082.9}, {expr:'22000*0.0047', esperado:103.4}, {expr:'22000*0.0047*ln(sqrt(2)*480/50)', esperado:269.7}]}>
+  <Datos>Variador de una bomba de 480 V · condensadores del bus de CC: 4700 µF (0,0047 F) · resistencia de descarga: 22 kΩ · umbral de referencia: 50 V</Datos>
+  <Paso n="1" titulo="Tensión del bus de CC">$V_{\text{bus}} = \sqrt{2} \cdot 480\ \text{V} = 678{,}8\ \text{V}$ <Porque>El bus se carga al valor pico de la tensión de línea rectificada.</Porque></Paso>
+  <Paso n="2" titulo="Energía almacenada">$E = \tfrac{1}{2} C V^2 = 0{,}5 \cdot 0{,}0047\ \text{F} \cdot (678{,}8\ \text{V})^2 = 1083\ \text{J}$ <Porque>Aunque -Q1 esté abierto y bloqueado, esa energía sigue en los condensadores.</Porque></Paso>
+  <Paso n="3" titulo="Constante de tiempo">$\tau = R C = 22\,000\ \Omega \cdot 0{,}0047\ \text{F} = 103{,}4\ \text{s}$</Paso>
+  <Paso n="4" titulo="Tiempo para bajar a 50 V">$t = \tau \cdot \ln\!\left(\dfrac{678{,}8}{50}\right) = 103{,}4\ \text{s} \cdot 2{,}609 = 269{,}7\ \text{s}$ <Porque>La tensión cae de forma exponencial: $V(t) = V_0 \, e^{-t/\tau}$.</Porque></Paso>
+  <Resultado>Quedan unos 1083 J; la descarga hasta 50 V tarda unos 4,5 min (270 s).</Resultado>
+  <Comprobacion>Con $t = 270\ \text{s}$, $V = 678{,}8 \cdot e^{-270/103{,}4} = 678{,}8 \cdot 0{,}0735 \approx 49{,}9\ \text{V}$ ✓. Dato didáctico: el tiempo real lo indica el fabricante y se confirma midiendo.</Comprobacion>
+</EjemploResuelto>
+
+<Revision id="m6-l04-r04" tipo="fabricante" severidad="media" ref="Manual del variador" confianza="media" estado="pendiente" motivo="La capacidad, la resistencia de descarga y el tiempo de espera dependen del modelo; los valores del ejemplo son didácticos.">
+Los valores del ejemplo no son de ningún equipo. Antes de abrir un variador, lee en su manual cuánto tiempo hay que esperar y mide la tensión del bus con un instrumento adecuado: nunca confíes solo en el reloj.
+</Revision>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Fuerza de un cilindro neumático que sigue con aire">
+  <Paso n="1" visible>Un cilindro de 100 mm de diámetro tiene aire a 6 bar (600 kPa manométricos) tras cerrar la válvula de alimentación. El émbolo sostiene una compuerta.</Paso>
+  <Paso n="2" oculto respuesta="0.00785" unidad="m²" tolerancia="0.0001">Calcula el área del émbolo: $A = \pi \cdot (0{,}05\ \text{m})^2$.</Paso>
+  <Paso n="3" oculto respuesta="4712" unidad="N" tolerancia="10">Calcula la fuerza: $F = p \cdot A = 600\,000\ \text{Pa} \cdot A$.</Paso>
+  <Paso n="4" oculto pregunta="¿Qué debes hacer antes de intervenir y por qué no basta con cerrar la válvula?">Purgar el aire por el punto previsto y apoyar o calzar la compuerta. Aunque cierres la válvula, la presión atrapada empuja con unos 4712 N (unos 480 kgf) y puede mover la compuerta al soltar un racor.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m6-l04-r05" tipo="dato-local" severidad="media" ref="LOPCYMAT; NT-04-2023" confianza="media" estado="pendiente" motivo="Relación general entre el procedimiento de bloqueo y las obligaciones de formación y programa de seguridad; confirmar artículos exactos en M6-L02.">
+En este curso no se ha identificado una norma técnica venezolana dedicada solo al bloqueo y etiquetado; confirma con tu servicio de seguridad y salud si existe alguna aplicable a tu empresa. Se aplica como parte del programa de seguridad y salud en el trabajo de cada empresa y del deber del patrono de formar e informar al trabajador (M6-L02). OSHA 1910.147 y la NFPA 70E son referencia internacional usada en la industria venezolana, no leyes del país.
+</Revision>
+
+En plantas con grupo electrógeno (planta eléctrica), el seccionador de la red y el de la planta son puntos de aislamiento distintos: si abres uno y no el otro, la planta puede energizar de vuelta el tablero (energización inversa). Pon candado a los dos, o al interruptor de transferencia, según el procedimiento.
+
+Una buena práctica en los talleres: candados de colores o con etiquetas por oficio (eléctrico, mecánico, operación) y un tablero de bloqueo con el registro de cada trabajo.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="Bloqueo no es lo mismo que ausencia de tensión">
+- <Revision id="m6-l04-r06" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), 120" confianza="media" estado="pendiente" motivo="Principio general de la condición de trabajo eléctricamente segura; confirmar numeración en la edición vigente.">El candado impide que alguien energice el equipo, pero no demuestra que no haya tensión. Hay que verificar con un probador adecuado, después del bloqueo y antes de tocar, con personal calificado y EPP.</Revision>
+- Si algún paso no se pudo cumplir, detente y avisa. Trabajar en tensión nunca es el camino normal: se justifica solo con permiso y procedimiento propios.
+- Nunca quites el candado de otra persona, nunca puentees un dispositivo y nunca energices «para probar» con alguien dentro.
+- Para practicar, usa un mando de 24 V y el simulador, siempre con instructor.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Poner la tarjeta y no el candado** → la tarjeta solo avisa; si el dispositivo admite candado, se bloquea.
+- **Compartir un candado entre dos personas** → cada quien usa el suyo y guarda su llave.
+- **Bloquear -Q1 y olvidar el mando de 120 V o la planta** → aísla todas las fuentes que el inventario revele.
+- **Creer que el intento de arranque basta** → verifica también con un probador comprobado antes y después.
+- **Retirar un candado ajeno «porque ya se fue»** → solo con el procedimiento de la empresa y con constancia escrita.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="simulador" id="diagnostico" reto="r2">En nivel intermedio, confirma una bobina abierta con el óhmetro sin perder puntos: abre -Q1, coloca el candado, verifica la ausencia de tensión y mide. Resultado esperado: bobina sana cerca de 80 Ω; abierta, lectura OL.</Herramienta>
+
+En el taller, con instructor, practicas el procedimiento completo en la práctica P19 y llevas la ficha F13 en el bolsillo.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El bloqueo y etiquetado mantiene el equipo aislado de toda energía mientras trabajas en él; parte de un procedimiento escrito y un inventario de energías.
+- Cada persona: un candado y una llave. La tarjeta de peligro informa; el candado retiene.
+- Los ocho pasos: prepara, avisa, para, aísla, bloquea y etiqueta, controla la energía almacenada, verifica y trabaja.
+- Verificar es intento de arranque más medición con probador comprobado; ninguno de los dos sustituye al otro.
+- En el bloqueo grupal, cada trabajador cierra la caja con su candado; en el cambio de turno no hay instante sin bloqueo, y el candado ajeno solo se retira con el procedimiento de la empresa.
+</Resumen>
+
+<FichaDescarga id="f13-loto-y-cinco-reglas-de-oro" />
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Secciones 110.25 y 430.102, medio de desconexión con candado y a la vista del motor.
+- LOPCYMAT y NT-04-2023: programa de seguridad y salud en el trabajo y formación del trabajador (ver M6-L02).
+- OSHA 29 CFR 1910.147, control de energía peligrosa (bloqueo y etiquetado). Referencia internacional usada en la industria venezolana.
+- NFPA 70E (2024), Artículo 120, condición de trabajo eléctricamente segura. Referencia internacional; cotejar con la edición vigente.
+- Simulador «Diagnóstico de fallas con multímetro» del sitio: modelo didáctico con valores aproximados.

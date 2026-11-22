@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 480 300" font-family="JetBrains Mono, monospace" font-size="13">
+  <title>Corriente de arranque típica por método, en múltiplos de la corriente nominal In</title>
+  <!-- Rejilla y eje: x = 170 + 35·(múltiplo) -->
+  <g stroke="var(--line-2)" stroke-width="1">
+    <line x1="205" y1="30" x2="205" y2="236"/>
+    <line x1="240" y1="30" x2="240" y2="236"/>
+    <line x1="275" y1="30" x2="275" y2="236"/>
+    <line x1="310" y1="30" x2="310" y2="236"/>
+    <line x1="345" y1="30" x2="345" y2="236"/>
+    <line x1="380" y1="30" x2="380" y2="236"/>
+    <line x1="415" y1="30" x2="415" y2="236"/>
+    <line x1="450" y1="30" x2="450" y2="236"/>
+  </g>
+  <line x1="170" y1="30" x2="170" y2="236" stroke="var(--fg-2)" stroke-width="2"/>
+  <line x1="170" y1="236" x2="456" y2="236" stroke="var(--fg-2)" stroke-width="2"/>
+  <g fill="var(--fg-2)" font-size="12" text-anchor="middle">
+    <text x="170" y="254">0</text><text x="205" y="254">1</text><text x="240" y="254">2</text>
+    <text x="275" y="254">3</text><text x="310" y="254">4</text><text x="345" y="254">5</text>
+    <text x="380" y="254">6</text><text x="415" y="254">7</text><text x="450" y="254">8</text>
+  </g>
+  <text x="310" y="280" fill="var(--fg)" font-size="12" text-anchor="middle">Corriente de arranque (× In)</text>
+  <!-- Filas -->
+  <g fill="var(--fg)" font-size="13">
+    <text x="8" y="58">Arranque</text><text x="8" y="74">directo</text>
+    <text x="8" y="108">Estrella–</text><text x="8" y="124">triángulo</text>
+    <text x="8" y="158">Arrancador</text><text x="8" y="174">suave</text>
+    <text x="8" y="208">Variador</text>
+  </g>
+  <!-- Barras: tramo gris desde 0 hasta el mínimo y tramo de color en el rango -->
+  <g fill="var(--line-2)">
+    <rect x="170" y="48" width="175" height="18"/>
+    <rect x="170" y="98" width="70" height="18"/>
+    <rect x="170" y="148" width="70" height="18"/>
+    <rect x="170" y="198" width="35" height="18"/>
+  </g>
+  <g fill="var(--accent)">
+    <rect x="345" y="48" width="105" height="18"/>
+    <rect x="240" y="98" width="24.5" height="18"/>
+    <rect x="240" y="148" width="70" height="18"/>
+    <rect x="205" y="198" width="17.5" height="18"/>
+  </g>
+  <g fill="var(--fg-2)" font-size="12">
+    <text x="345" y="84">5 a 8</text>
+    <text x="272" y="112">2 a 2,7 (1/3)</text>
+    <text x="318" y="162">2 a 4 (ajustable)</text>
+    <text x="230" y="212">1 a 1,5</text>
+  </g>
+  <text x="8" y="20" fill="var(--muted)" font-size="12">Valores orientativos: dependen del motor y de la carga</text>
+</svg>

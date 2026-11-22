@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" role="img" font-family="JetBrains Mono, monospace">
+<title>Balance de potencia de un transformador de 25 kVA, 13 800/240 V</title>
+<desc>En el primario, 13 800 V por 1,81 A dan 25 kVA. En el secundario, 240 V por 104,2 A dan los mismos 25 kVA. La relación es a = 57,5: la tensión baja 57,5 veces y la corriente sube 57,5 veces.</desc>
+<text x="85" y="24" font-size="13" text-anchor="middle" fill="var(--muted)">alta (primario)</text>
+<text x="375" y="24" font-size="13" text-anchor="middle" fill="var(--muted)">baja (secundario)</text>
+<rect x="10" y="36" width="150" height="104" rx="6" fill="none" stroke="var(--line-2)" stroke-width="2"/>
+<text x="85" y="66" font-size="16" text-anchor="middle" fill="var(--fg)">13 800 V</text>
+<text x="85" y="90" font-size="14" text-anchor="middle" fill="var(--muted)">×</text>
+<text x="85" y="114" font-size="16" text-anchor="middle" fill="var(--fg-2)">1,81 A</text>
+<rect x="300" y="36" width="150" height="104" rx="6" fill="none" stroke="var(--line-2)" stroke-width="2"/>
+<text x="375" y="66" font-size="16" text-anchor="middle" fill="var(--fg)">240 V</text>
+<text x="375" y="90" font-size="14" text-anchor="middle" fill="var(--muted)">×</text>
+<text x="375" y="114" font-size="16" text-anchor="middle" fill="var(--fg-2)">104,2 A</text>
+<line x1="160" y1="88" x2="196" y2="88" stroke="var(--fg)" stroke-width="2"/>
+<line x1="264" y1="88" x2="300" y2="88" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="216" cy="88" r="20" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="244" cy="88" r="20" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="230" y="134" font-size="15" text-anchor="middle" fill="var(--accent)">a = 57,5</text>
+<text x="85" y="166" font-size="15" text-anchor="middle" fill="var(--ok)">= 25 kVA</text>
+<text x="375" y="166" font-size="15" text-anchor="middle" fill="var(--ok)">= 25 kVA</text>
+<text x="230" y="166" font-size="12" text-anchor="middle" fill="var(--muted)">energía →</text>
+<rect x="10" y="190" width="440" height="50" rx="4" fill="none" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="230" y="210" font-size="12.5" text-anchor="middle" fill="var(--fg)">tensión: 13 800 / 240 = 57,5 veces menos</text>
+<text x="230" y="229" font-size="12.5" text-anchor="middle" fill="var(--fg)">corriente: 104,2 / 1,81 ≈ 57,5 veces más</text>
+</svg>

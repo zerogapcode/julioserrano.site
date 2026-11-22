@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 412" role="img" font-family="JetBrains Mono, monospace" font-size="13">
+  <title>Circuito mixto y su reducción en tres pasos</title>
+    <text x="10" y="18" fill="var(--muted)">1 · Circuito original</text>
+  <g transform="translate(0 12)">
+  <g fill="var(--muted)">
+    <text x="10" y="238">2 · Reduce el paralelo</text>
+    <text x="244" y="238">3 · Suma la serie</text>
+  </g>
+  <!-- 1: circuito original -->
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 102 V50 H90"/>
+    <rect x="90" y="40" width="60" height="20"/>
+    <path d="M150 50 H350 V95"/>
+    <path d="M230 50 V95 M230 145 V180"/>
+    <rect x="220" y="95" width="20" height="50"/>
+    <rect x="340" y="95" width="20" height="50"/>
+    <path d="M350 145 V180 H40 V118"/>
+    <path d="M22 102 H58"/>
+    <path d="M31 118 H49" stroke-width="5"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="230" cy="50" r="4"/>
+    <circle cx="230" cy="180" r="4"/>
+    <text x="14" y="100" text-anchor="middle">+</text>
+    <text x="64" y="115">24 V</text>
+    <text x="120" y="32" text-anchor="middle">R1 = 4 Ω</text>
+    <text x="246" y="116">R2 = 6 Ω</text>
+    <text x="366" y="116">R3 = 12 Ω</text>
+  </g>
+  <g fill="var(--accent)">
+    <polygon points="114,180 126,174 126,186"/>
+    <text x="120" y="202" text-anchor="middle">I = 3 A</text>
+    <text x="120" y="80" text-anchor="middle">V1 = 12 V</text>
+    <text x="246" y="134">I2 = 2 A</text>
+    <text x="366" y="134">I3 = 1 A</text>
+    <text x="246" y="152">V23 = 12 V</text>
+  </g>
+  <!-- 2: paralelo reducido -->
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 297 V265 H55"/>
+    <rect x="55" y="255" width="50" height="20"/>
+    <path d="M105 265 H135"/>
+    <rect x="135" y="255" width="50" height="20"/>
+    <path d="M185 265 H205 V345 H30 V313"/>
+    <path d="M14 297 H46"/>
+    <path d="M22 313 H38" stroke-width="5"/>
+  </g>
+  <g fill="currentColor">
+    <text x="80" y="294" text-anchor="middle">R1</text>
+    <text x="80" y="311" text-anchor="middle">4 Ω</text>
+    <text x="160" y="294" text-anchor="middle">R23</text>
+    <text x="160" y="311" text-anchor="middle">4 Ω</text>
+  </g>
+  <g fill="var(--fg-2)" text-anchor="middle">
+    <text x="115" y="368">R23 = 6·12/(6+12)</text>
+    <text x="115" y="388">= 4 Ω</text>
+  </g>
+  <!-- 3: serie reducida -->
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M265 297 V265 H425 V280"/>
+    <rect x="415" y="280" width="20" height="50"/>
+    <path d="M425 330 V345 H265 V313"/>
+    <path d="M249 297 H281"/>
+    <path d="M257 313 H273" stroke-width="5"/>
+  </g>
+  <g fill="currentColor">
+    <text x="289" y="310">24 V</text>
+    <text x="405" y="301" text-anchor="end">Req</text>
+    <text x="405" y="318" text-anchor="end">8 Ω</text>
+  </g>
+  <g fill="var(--accent)">
+    <polygon points="351,265 339,259 339,271"/>
+    <text x="345" y="288" text-anchor="middle">I = 3 A</text>
+  </g>
+  <g fill="var(--fg-2)" text-anchor="middle">
+    <text x="345" y="368">Req = 4 Ω + 4 Ω = 8 Ω</text>
+    <text x="345" y="388">I = 24 V / 8 Ω = 3 A</text>
+  </g>
+  <g fill="none" stroke="var(--line-2)" stroke-width="1.5" stroke-dasharray="4 4">
+    <path d="M10 216 H450"/>
+    <path d="M230 226 V392"/>
+  </g>
+  </g>
+</svg>

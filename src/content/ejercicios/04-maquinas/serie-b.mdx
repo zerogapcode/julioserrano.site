@@ -1,0 +1,1094 @@
+---
+modulo: maquinas
+serie: B
+titulo: "Serie B — Máquinas eléctricas: nivel intermedio"
+descripcion: "Doce ejercicios intermedios: derivaciones, transformador de mando, delta abierto, deslizamiento, placa y conexiones, Sección 430 del CEN, eficiencia y grupo electrógeno."
+estado: generado
+actualizado: 2026-11-20
+---
+
+Doce ejercicios de nivel intermedio. Cada uno junta dos o más ideas del módulo en una situación de planta, edificio o taller. Resuélvelo en papel, escribe tu resultado en el campo y después abre la solución para comparar paso a paso.
+
+Los temas siguen el orden de las lecciones: relación de transformación (EJ-M4-013 y 014), transformadores trifásicos y de mando (015 y 016), velocidad y deslizamiento (017 y 018), placa y conexiones del motor (019 y 020), circuito del motor según el CEN, Sección 430 (021 y 022), ahorro por eficiencia (023) y grupo electrógeno (024).
+
+<Seguridad nivel="advertencia" titulo="Las lecturas son datos del ejercicio">
+
+<Revision id="ej-m4-b-r01" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Recordatorio general para mediciones con tensión y trabajos en transformadores y motores; no describe un procedimiento. Los procedimientos completos están en el módulo 6, con sus propias marcas.">
+En esta serie, las tensiones, corrientes y velocidades medidas vienen dadas. En una instalación real, toda medición con tensión la hace solo personal calificado, con EPP, un instrumento de la categoría adecuada y un procedimiento de trabajo. Cambiar derivaciones, puentes de la caja de bornes o conexiones se hace siempre con el equipo desenergizado, bloqueado y verificado sin tensión, como verás en el módulo 6.
+</Revision>
+
+</Seguridad>
+
+<Ejercicio id="EJ-M4-013" dificultad={2} tipo="calculo" respuesta={{valor:1.51, unidad:'A', tolerancia:{rel:0.01}}} verificar={{expr:'120*(98+76)/13800'}}>
+<Enunciado>
+
+En una urbanización de San Felipe (Yaracuy), los vecinos de una calle se quejan de que en las noches «baja la luz» y temen que el transformador de poste esté sobrecargado. Es un transformador monofásico con esta placa: 25 kVA, 13 800/240-120 V, 60 Hz.
+
+La cuadrilla de la distribuidora dejó un registrador una semana en el secundario. En la hora de mayor consumo anotó:
+
+- entre L1 y el neutro: 120 V y 98 A;
+- entre L2 y el neutro: 120 V y 76 A.
+
+Las casas tienen cargas de 120 V, conectadas entre una línea y el neutro, y algunas de 240 V, como los aires acondicionados, conectadas entre L1 y L2.
+
+<Datos>Transformador: 25 kVA, 13 800/240-120 V · Hora pico: L1 = 98 A, L2 = 76 A · Cada mitad del secundario: 120 V</Datos>
+
+**Se pide:**
+
+1. La relación de transformación y las corrientes nominales del primario y del secundario.
+2. La potencia aparente que entrega el transformador en la hora pico y su porcentaje de carga.
+3. La corriente del primario en ese momento.
+4. Qué tan cargada va la línea L1 respecto a su corriente nominal, y la corriente aproximada del neutro.
+
+En el campo, escribe la corriente del primario en la hora pico.
+
+</Enunciado>
+<Solucion>
+
+**1. Relación y corrientes nominales.** La relación de transformación se toma con la tensión completa del secundario, 240 V:
+
+$$
+a = \frac{V_1}{V_2} = \frac{13\,800\ \text{V}}{240\ \text{V}} = 57{,}5
+$$
+
+$$
+I_{1n} = \frac{S_n}{V_1} = \frac{25\,000\ \text{VA}}{13\,800\ \text{V}} = 1{,}812\ \text{A}
+\qquad
+I_{2n} = \frac{S_n}{V_2} = \frac{25\,000\ \text{VA}}{240\ \text{V}} = 104{,}2\ \text{A}
+$$
+
+Comprobación: $57{,}5 \cdot 1{,}812 = 104{,}2$. Las corrientes guardan la relación inversa de las tensiones.
+
+**2. Potencia en la hora pico.** Una carga de 120 V toma corriente de una sola línea. Una carga de 240 V toma la misma corriente de L1 y de L2, y su potencia es $240 \cdot I = 120 \cdot I + 120 \cdot I$. Por eso, en los dos casos, la potencia total se obtiene sumando lo que entrega cada mitad del secundario:
+
+$$
+S = 120\ \text{V} \cdot I_{L1} + 120\ \text{V} \cdot I_{L2} = 120 \cdot (98 + 76) = 20\,880\ \text{VA}
+$$
+
+$$
+\text{Carga} = \frac{20\,880\ \text{VA}}{25\,000\ \text{VA}} \cdot 100 = 83{,}5\ \%
+$$
+
+**3. Corriente del primario.** Sin contar las pérdidas ni la corriente de vacío, la potencia que sale por el secundario entra por el primario:
+
+$$
+I_1 = \frac{S}{V_1} = \frac{20\,880\ \text{VA}}{13\,800\ \text{V}} = 1{,}51\ \text{A}
+$$
+
+Con la relación llegas a lo mismo: la carga equivale a $20\,880 / 240 = 87{,}0\ \text{A}$ a 240 V, y $I_1 = 87{,}0\ \text{A} / 57{,}5 = 1{,}51\ \text{A}$.
+
+**4. La línea más cargada y el neutro.** Cada mitad del secundario (L1–N y L2–N) da la mitad de la potencia: 12 500 VA a 120 V, es decir, 104,2 A. La línea L1 lleva 98 A:
+
+$$
+\frac{98\ \text{A}}{104{,}2\ \text{A}} \cdot 100 = 94{,}1\ \%
+$$
+
+El transformador en conjunto va al 83,5 %, pero la mitad de L1 ya va al 94,1 %. El desbalance hace trabajar más a una mitad: con 87 A en cada línea, las dos irían al 83,5 %.
+
+Si las cargas de 120 V tienen factores de potencia parecidos, por el neutro circula la diferencia: $98 - 76 = 22\ \text{A}$.
+
+**Conclusión.** El transformador no está sobrecargado, pero la mitad de L1 está cerca de su límite. Pasar algunas acometidas de L1 a L2 equilibra la carga. Como en el secundario del transformador se midieron 120 V en la hora pico, la baja tensión no viene del transformador ni del primario. Mide la tensión en las casas afectadas para ubicar la caída en la red secundaria o en las acometidas.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Calcular $S = 240\ \text{V} \cdot 98\ \text{A} = 23\,520\ \text{VA}$** → eso supone que toda la carga es de 240 V y toma la corriente de la línea más cargada. La potencia real es la suma de las dos mitades.
+- **Sumar las corrientes y multiplicar por 240 V ($240 \cdot 174 = 41\,760\ \text{VA}$)** → cada línea está a 120 V del neutro; así cuentas dos veces la potencia.
+- **Multiplicar por $a$ para pasar al primario** → en el lado de alta tensión la corriente es menor: se divide por $a$.
+- **Concluir que con 83,5 % hay margen en las dos líneas** → con desbalance, la línea L1 ya va al 94,1 %.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M4-014" dificultad={2} tipo="diagnostico" respuesta={{valor:241.1, unidad:'V', tolerancia:{abs:0.5}}} verificar={{expr:'458*240/456'}}>
+<Enunciado>
+
+En una planta de envases de Valencia, las oficinas y el laboratorio se alimentan con un transformador seco monofásico de 15 kVA, 480/240-120 V, que toma 480 V de un tablero de la planta. Los usuarios reportan que los aires acondicionados de 240 V se apagan a ratos por su protector de tensión (protector de voltaje) y que las computadoras del laboratorio se reinician.
+
+El primario tiene cinco derivaciones, y hoy está en la nominal:
+
+<Tabla titulo="Derivaciones del primario según la placa">
+
+| Derivación | Tensión del primario |
+|---|---|
+| 1 (+5 %) | 504 V |
+| 2 (+2,5 %) | 492 V |
+| 3 (nominal) | 480 V |
+| 4 (−2,5 %) | 468 V |
+| 5 (−5 %) | 456 V |
+
+</Tabla>
+
+Un técnico de mantenimiento calificado mide en dos momentos:
+
+- el sábado, con casi toda la carga apagada: 458 V en el primario y 229 V entre L1 y L2 del secundario;
+- el lunes a mediodía, con la carga normal: 456 V en el primario y 224 V en el secundario.
+
+<Datos>Transformador: 15 kVA, 480/240-120 V, derivación 3 (480 V) · Sábado, casi en vacío: 458 V / 229 V · Lunes, con carga: 456 V / 224 V</Datos>
+
+**Se pide:**
+
+1. Con las medidas del sábado, comprueba si la relación de transformación es la de placa. ¿El transformador está dañado?
+2. ¿De dónde viene la baja tensión: del primario o del propio transformador? Usa también las medidas del lunes.
+3. Con la tensión del primario del sábado (458 V), elige la derivación que deja el secundario más cerca de 240 V en vacío y calcula esa tensión.
+4. Estima la tensión del secundario el lunes a mediodía con la nueva derivación.
+
+En el campo, escribe la tensión del secundario en vacío con la derivación que elegiste y 458 V en el primario.
+
+</Enunciado>
+<Solucion>
+
+**1. Relación medida.** En la derivación 3, la relación de placa es $480 / 240 = 2{,}00$. La medida del sábado da:
+
+$$
+a_{\text{medida}} = \frac{458\ \text{V}}{229\ \text{V}} = 2{,}00
+$$
+
+Coincide con la de placa. Un cortocircuito entre espiras cambiaría la relación y calentaría el transformador. Este transformador está sano: solo divide por 2 la tensión que recibe.
+
+**2. Origen de la baja tensión.** El primario recibe 458 V, el 95,4 % de 480 V, y el secundario da exactamente la mitad. La tensión baja viene de la alimentación del primario.
+
+El lunes, con 456 V en el primario, el secundario en vacío daría $456 / 2 = 228\ \text{V}$. Con carga mide 224 V: la caída interna es de 4 V, el 1,8 %. Es una caída pequeña, propia de un transformador con carga normal. No hay sobrecarga.
+
+**3. Elección de la derivación.** Con una derivación de tensión $V_{\text{der}}$, la relación es $V_{\text{der}} / 240$ y el secundario da:
+
+$$
+V_2 = V_1 \cdot \frac{240\ \text{V}}{V_{\text{der}}}
+$$
+
+Con la tensión del sábado, $V_1 = 458\ \text{V}$:
+
+$$
+\text{Derivación 4: } V_2 = 458 \cdot \frac{240}{468} = 234{,}9\ \text{V}
+\qquad
+\text{Derivación 5: } V_2 = 458 \cdot \frac{240}{456} = 241{,}1\ \text{V}
+$$
+
+La derivación 5 (456 V) deja el secundario en 241,1 V, solo 0,4 % sobre 240 V. Cada mitad queda en 120,5 V.
+
+¿Por qué una derivación «más baja» sube la tensión? La derivación de 456 V usa menos espiras en el primario. Como $V_2 = V_1 \cdot N_2 / N_1$, con menos espiras $N_1$ la tensión del secundario sube.
+
+**4. El lunes con la derivación 5.** En vacío, $456 \cdot 240 / 456 = 240\ \text{V}$. Con la carga normal se restan los 4 V de caída interna:
+
+$$
+V_2 \approx 240\ \text{V} - 4\ \text{V} = 236\ \text{V}
+$$
+
+Son 118 V en cada mitad, dentro de lo que toleran los equipos del laboratorio.
+
+<Revision id="ej-m4-b-r02" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Condición de trabajo sin tensión para cambiar derivaciones; el procedimiento completo de bloqueo y verificación está en el módulo 6.">
+El cambio de derivación se hace con el transformador desenergizado, bloqueado y verificado sin tensión en el primario y en el secundario. Este transformador no tiene cambiador bajo carga: nunca se mueven sus derivaciones con tensión.
+</Revision>
+
+<Nota tipo="en-campo">
+
+Antes de dejar la derivación 5, registra la tensión del primario varios días. Si en algún momento la planta sube a 480 V, el secundario llegaría a $480 \cdot 240 / 456 = 252{,}6\ \text{V}$, un 5,3 % por encima de lo nominal. La derivación se elige para la tensión habitual, no para un momento aislado.
+
+</Nota>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Pasar a la derivación 1 (+5 %, 504 V) «para subir la tensión»** → hace lo contrario: con más espiras en el primario, el secundario baja a $458 \cdot 240 / 504 = 218{,}1\ \text{V}$.
+- **Culpar al transformador** → la relación medida (2,00) es la de placa; la tensión baja llega por el primario.
+- **Elegir la derivación solo con la medida bajo carga** → esa medida mezcla la tensión de entrada con la caída interna. Elige con la medida en vacío y comprueba después con carga.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M4-015" dificultad={2} tipo="lectura-de-esquema" respuesta={{valor:321, unidad:'VA', tolerancia:{abs:1}}} verificar={{expr:'2*160+1'}}>
+<Enunciado>
+
+En una planta de alimentos de Maracay, la ventilación de un galpón tiene dos motores trifásicos de 480 V: el extractor (contactor -K1, relé térmico -F2) y el inyector de aire (contactor -K2, relé térmico -F4). Los dos arrancan con el mismo pulsador.
+
+El mando trabaja a 120 V CA y sale de un transformador de mando -T1 de 480/120 V, conectado entre L1 y L2, con el fusible -F3 en el secundario. El transformador actual, de 50 VA, se calienta, y al arrancar los contactores a veces vibran y zumban sin cerrar bien (castañetean). Hay que elegir uno nuevo.
+
+```esquema titulo="Ventilación del galpón: extractor e inyector con transformador de mando" id="ej-m4-b-f01"
+alimentacion: 120 V CA, T1, F3
+T1 = transformador
+F3 = fusible
+F2 = rele-termico
+F4 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Extractor"
+K2 = contactor "Inyector"
+H3 = lampara blanco "Mando con tensión"
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla extractor"
+H4 = lampara ambar "Falla inyector"
+via: H3
+via: F2[95-96] {2} F4[95-96] {3} S1[11-12] {4} ( S2[13-14] | K1[13-14] ) {5} K1
+via: {5} K2
+via: K1[43-44] H1
+via: F2[97-98] H2
+via: F4[97-98] H4
+```
+
+Datos de los aparatos, tomados de los catálogos del fabricante (úsalos como datos del ejercicio):
+
+- bobina de cada contactor a 120 V: 160 VA de irrupción (mientras cierra) y 18 VA de retención (ya cerrado);
+- cada lámpara piloto LED: 1 VA;
+- transformadores de mando disponibles, con la potencia de irrupción que admiten sin que la tensión del secundario baje de la necesaria para cerrar las bobinas:
+
+<Tabla titulo="Transformadores de mando 480/120 V (datos del ejercicio)">
+
+| Potencia nominal | Irrupción admisible |
+|---|---|
+| 50 VA | 170 VA |
+| 75 VA | 280 VA |
+| 100 VA | 400 VA |
+| 150 VA | 650 VA |
+
+</Tabla>
+
+**Se pide:**
+
+1. Lee el esquema: ¿qué bobinas se energizan a la vez al pulsar -S2? ¿Qué lámparas están encendidas en ese instante y cuáles con los motores en marcha?
+2. La potencia de retención máxima, con todo en marcha.
+3. La potencia de irrupción en el instante del arranque.
+4. El transformador que sirve, y por qué falla el de 50 VA.
+
+En el campo, escribe la potencia de irrupción en el arranque, en VA.
+
+</Enunciado>
+<Solucion>
+
+**1. Lectura del esquema.**
+
+- **Vía 2:** desde la barra pasan, en serie, el NC 95-96 de -F2, el NC 95-96 de -F4 y el NC 11-12 de -S1. Después, -S2 (13-14) en paralelo con la retención -K1 (13-14), hasta el conductor 5 y la bobina de -K1.
+- **Vía 3:** arranca en el conductor 5 y llega directo a la bobina de -K2. Las bobinas de -K1 y -K2 quedan en paralelo: al pulsar -S2 se energizan **las dos en el mismo instante**.
+- **Vía 1:** -H3 no tiene ningún contacto. Está encendida siempre que el mando tenga tensión.
+- **Vía 4:** -H1 se enciende por el 43-44 de -K1, es decir, después de que -K1 cierra.
+- **Vías 5 y 6:** -H2 y -H4 solo encienden si dispara su relé térmico (97-98). En ese caso se abre también el 95-96 y caen las dos bobinas.
+
+Los NC 95-96 de los dos relés están en serie: si dispara uno, paran los dos motores. Así el inyector no trabaja sin el extractor.
+
+**2. Retención máxima.** Con los dos motores en marcha están energizadas -K1, -K2, -H3 y -H1:
+
+$$
+S_{\text{ret}} = 18 + 18 + 1 + 1 = 38\ \text{VA}
+$$
+
+Con una falla caen las bobinas y quedan, como máximo, -H3, -H2 y -H4: 3 VA. El mayor consumo continuo es 38 VA.
+
+**3. Irrupción en el arranque.** Al pulsar -S2, las dos bobinas toman su corriente de irrupción a la vez, y la única lámpara encendida es -H3:
+
+$$
+S_{\text{irr}} = 2 \cdot 160 + 1 = 321\ \text{VA}
+$$
+
+-H1 enciende unos milisegundos después, cuando cierra -K1. Si la sumas, quedan 322 VA y la elección no cambia.
+
+**4. Selección.** El transformador debe cumplir dos condiciones: potencia nominal de al menos 38 VA e irrupción admisible de al menos 321 VA.
+
+- **50 VA:** cumple la retención (50 ≥ 38), pero admite solo 170 VA de irrupción. Al arrancar, la tensión del secundario se hunde, las bobinas no cierran del todo y castañetean. Mientras no cierran siguen tomando irrupción, y el transformador se calienta. Es el síntoma de la planta.
+- **75 VA:** 280 VA de irrupción, menos que 321 VA. No sirve.
+- **100 VA:** 400 VA de irrupción, más que 321 VA. **Es el que sirve.**
+
+Lo que decide es la irrupción, no la potencia continua. Con 100 VA, la corriente nominal del secundario es $100 / 120 = 0{,}83\ \text{A}$ y la del primario, $100 / 480 = 0{,}21\ \text{A}$.
+
+<Revision id="ej-m4-b-r03" tipo="fabricante" severidad="baja" confianza="alta" estado="pendiente" motivo="Los VA de irrupción y de retención de las bobinas y la irrupción admisible de los transformadores dependen del fabricante; los de este ejercicio son ilustrativos.">
+Los VA de las bobinas y la irrupción admisible de cada transformador cambian de un fabricante a otro. En un proyecto real se toman de los catálogos de los aparatos que se van a instalar.
+</Revision>
+
+<Revision id="ej-m4-b-r04" tipo="normativa" severidad="media" ref="CEN, Sección 430.72(C)" confianza="media" estado="pendiente" motivo="Remisión a 430.72(C) del NEC 2008 (base del CEN 2009) para la protección de transformadores de mando de motores; cotejar numeración y texto con el CEN 2009.">
+Los fusibles del primario y del secundario del transformador de mando se eligen según el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009), Sección 430.72(C), y los datos del fabricante.
+</Revision>
+
+<Nota tipo="en-campo">
+
+Otra solución es que -K2 no arranque a la vez que -K1. Si su bobina se alimenta desde un contacto NA de -K1, las irrupciones ya no coinciden: $160 + 18 + 1 + 1 = 180\ \text{VA}$, y bastaría el transformador de 75 VA.
+
+</Nota>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Elegir por la potencia de retención (38 VA, transformador de 50 VA)** → la irrupción manda. Con 50 VA, la tensión cae al arrancar y las bobinas castañetean.
+- **Tomar la irrupción de una sola bobina (160 VA)** → las bobinas de -K1 y -K2 están en paralelo desde el conductor 5: cierran juntas.
+- **Leer -H3 como lámpara de marcha** → su vía no tiene contactos: indica que el mando tiene tensión.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M4-016" dificultad={2} tipo="escenario" respuesta={{valor:109.7, unidad:'%', tolerancia:{abs:0.5}}} verificar={{expr:'100*95000/(sqrt(3)*480)/(50000/480)'}}>
+<Enunciado>
+
+Un aserradero cerca de Acarigua (Portuguesa) se alimenta de un banco propio de tres transformadores monofásicos de 50 kVA, 13 800/480 V, conectados en triángulo–triángulo (Δ–Δ). Una descarga atmosférica dañó uno de ellos y el repuesto tarda tres semanas en llegar.
+
+El encargado pregunta si puede seguir trabajando con los dos transformadores sanos, en delta abierto. La demanda máxima medida del aserradero es de 95 kVA a 480 V.
+
+<Datos>Banco: 3 × 50 kVA, 13 800/480 V, Δ–Δ · Quedan 2 transformadores sanos · Demanda máxima: 95 kVA a 480 V</Datos>
+
+**Se pide:**
+
+1. La capacidad del banco completo y la corriente nominal de cada transformador del lado de 480 V.
+2. La capacidad del banco en delta abierto y qué porcentaje es del banco completo.
+3. La corriente de línea con 95 kVA y el porcentaje de carga de cada transformador en delta abierto.
+4. Cuánta carga hay que dejar fuera, como mínimo.
+
+En el campo, escribe el porcentaje de carga de cada transformador en delta abierto con la demanda máxima.
+
+</Enunciado>
+<Solucion>
+
+**1. Banco completo.** La capacidad es $3 \cdot 50 = 150\ \text{kVA}$. Cada transformador tiene, en 480 V:
+
+$$
+I_T = \frac{50\,000\ \text{VA}}{480\ \text{V}} = 104{,}2\ \text{A}
+$$
+
+En triángulo, la corriente de línea es $\sqrt{3}$ veces la del devanado: $\sqrt{3} \cdot 104{,}2 = 180{,}4\ \text{A}$. Lo mismo sale de $150\,000 / (\sqrt{3} \cdot 480) = 180{,}4\ \text{A}$.
+
+**2. Delta abierto.** Con dos transformadores, cada corriente de línea pasa entera por un devanado: $I_L = I_T$. La corriente de línea máxima es la nominal de un transformador, 104,2 A:
+
+$$
+S_V = \sqrt{3} \cdot V_L \cdot I_T = \sqrt{3} \cdot 480\ \text{V} \cdot 104{,}2\ \text{A} = 86{,}6\ \text{kVA}
+$$
+
+Es lo mismo que $\sqrt{3} \cdot 50\ \text{kVA} = 86{,}6\ \text{kVA}$. Respecto al banco completo:
+
+$$
+\frac{86{,}6}{150} \cdot 100 = 57{,}7\ \%
+$$
+
+No es 2/3 (100 kVA). Con carga de factor de potencia 1, la corriente de cada transformador queda desfasada 30° de su tensión (en general, uno trabaja con φ + 30° y el otro con φ − 30°), y el banco solo aprovecha el 86,6 % de los 100 kVA instalados.
+
+**3. Con la demanda de 95 kVA.**
+
+$$
+I_L = \frac{95\,000\ \text{VA}}{\sqrt{3} \cdot 480\ \text{V}} = 114{,}3\ \text{A}
+$$
+
+$$
+\text{Carga de cada transformador} = \frac{114{,}3\ \text{A}}{104{,}2\ \text{A}} \cdot 100 = 109{,}7\ \%
+$$
+
+Los dos transformadores quedarían con casi 10 % de sobrecarga en la hora de mayor demanda.
+
+**4. Carga a dejar fuera.** Como mínimo $95 - 86{,}6 = 8{,}4\ \text{kVA}$. En la práctica conviene más margen, porque la demanda máxima medida no muestra los picos de arranque de los motores grandes. Una forma sencilla es no trabajar a la vez con las dos máquinas más grandes mientras dure la reparación.
+
+Mientras tanto, la tensión trifásica sigue disponible: el delta abierto mantiene las tres tensiones de línea, aunque con algo más de desbalance que el banco completo.
+
+<Revision id="ej-m4-b-r05" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Condición de trabajo en media tensión (aislar la unidad dañada); no describe el procedimiento, que corresponde a personal calificado y a las normas del propietario y de la distribuidora.">
+Aislar el transformador dañado es trabajo de media tensión. Lo hace solo personal calificado y autorizado, con el banco desenergizado, bloqueado y verificado sin tensión, según los procedimientos del propietario del banco y de la distribuidora.
+</Revision>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Pensar que con dos de tres transformadores queda 2/3 de la capacidad (100 kVA)** → en delta abierto queda el 57,7 % del banco completo: 86,6 kVA.
+- **Comparar 95 kVA con 2 × 50 = 100 kVA y concluir que cada transformador va al 95 %** → cada transformador lleva la corriente de línea completa: 114,3 A contra 104,2 A nominales, el 109,7 %.
+- **Tomar como límite la corriente de línea del banco completo (180,4 A)** → en delta abierto el límite es la corriente nominal de un solo transformador.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M4-017" dificultad={2} tipo="diagnostico" respuesta={{valor:48.4, unidad:'%', tolerancia:{abs:1}}} verificar={{expr:'100*(1200-1187)*(444/460)^2/(1200-1175)'}}>
+<Enunciado>
+
+En una planta textil de La Victoria (Aragua), el ventilador de tiro inducido de la caldera tiene un motor de inducción con esta placa: 25 HP (18,5 kW), 460 V, 30,0 A, 60 Hz, 1175 rpm. La caldera está al final de un alimentador largo y la tensión le llega algo baja.
+
+El jefe de mantenimiento sospecha que el motor es más grande de lo necesario. Con el ventilador trabajando normal, se toman estas medidas:
+
+<Revision id="ej-m4-b-r31" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Medición de velocidad, tensión y corriente con el equipo en marcha: la cinta se coloca con el ventilador detenido y bloqueado (remisión al procedimiento del módulo 6), la velocidad se mide desde fuera de la guarda y la tensión en el arrancador, por personal calificado con EPP. Confirmar la redacción.">
+Con el ventilador detenido y bloqueado según el procedimiento de la planta (módulo 6), se pegó una cinta reflectiva en el acople. Luego, con la guarda en su sitio y el ventilador en marcha, un técnico calificado, con EPP, mide:
+
+- velocidad, con un tacómetro óptico apuntado a la cinta a través de la rejilla de la guarda: 1187 rpm;
+- tensión entre fases en los bornes de salida del arrancador, que está junto al motor: 444 V;
+- corriente de línea, con una pinza amperimétrica: 18,6 A.
+</Revision>
+
+<Datos>Placa: 25 HP, 460 V, 30,0 A, 60 Hz, 1175 rpm · Medido: 1187 rpm, 444 V, 18,6 A</Datos>
+
+**Se pide:**
+
+1. El número de polos y la velocidad sincrónica.
+2. El deslizamiento nominal y el medido, en rpm y en %.
+3. El deslizamiento que tendría el motor con la misma carga y la tensión de placa. Con él, el porcentaje de carga por el método del deslizamiento y la potencia que entrega.
+4. Por qué la corriente medida no sirve para estimar la carga. ¿Qué concluyes del motor?
+
+En el campo, escribe el porcentaje de carga estimado, ya corregido por la tensión.
+
+</Enunciado>
+<Solucion>
+
+**1. Polos y velocidad sincrónica.**
+
+$$
+n_s = \frac{120 \cdot f}{P}
+$$
+
+donde $n_s$ es la velocidad sincrónica en rpm, $f$ la frecuencia en Hz y $P$ el número de polos. A 60 Hz: 4 polos dan 1800 rpm, 6 polos 1200 rpm y 8 polos 900 rpm. La velocidad de placa, 1175 rpm, queda justo por debajo de 1200 rpm: el motor es de **6 polos** y $n_s = 1200\ \text{rpm}$.
+
+En textos IEC verás $n_s = 60 \cdot f / p$, con $p$ = pares de polos. Para este motor, $p = 3$ y el resultado es el mismo.
+
+**2. Deslizamientos.**
+
+$$
+s_n = 1200 - 1175 = 25\ \text{rpm} \quad \left(\frac{25}{1200} \cdot 100 = 2{,}08\ \%\right)
+$$
+
+$$
+s_m = 1200 - 1187 = 13\ \text{rpm} \quad \left(\frac{13}{1200} \cdot 100 = 1{,}08\ \%\right)
+$$
+
+**3. Corrección por tensión y carga.** Entre vacío y plena carga, el par de un motor de inducción es casi proporcional al deslizamiento y al cuadrado de la tensión. Para el mismo par, si la tensión baja, el motor desliza más. Por eso, parte de los 13 rpm se deben a la tensión baja y no a la carga. El deslizamiento con la tensión de placa sería:
+
+$$
+s_{460} = s_m \cdot \left(\frac{V_m}{V_n}\right)^2 = 13\ \text{rpm} \cdot \left(\frac{444\ \text{V}}{460\ \text{V}}\right)^2 = 13 \cdot 0{,}932 = 12{,}1\ \text{rpm}
+$$
+
+donde $s_{460}$ es el deslizamiento con la tensión de placa, $s_m$ el medido, $V_m$ la tensión medida y $V_n$ la tensión de placa.
+
+Ahora sí se compara con el deslizamiento nominal, que es el de la tensión de placa:
+
+$$
+\text{Carga} \approx \frac{s_{460}}{s_n} \cdot 100 = \frac{12{,}1}{25} \cdot 100 = 48{,}4\ \%
+$$
+
+$$
+P_{\text{eje}} \approx 0{,}484 \cdot 25\ \text{HP} = 12{,}1\ \text{HP} \ (9{,}0\ \text{kW})
+$$
+
+Sin la corrección saldría $13 / 25 = 52\ \%$: con tensión baja, el método sin corregir sobrestima la carga.
+
+<Revision id="ej-m4-b-r06" tipo="normativa" severidad="baja" ref="NEMA MG 1, 12.46; IEC 60034-1" confianza="media" estado="pendiente" motivo="Tolerancia de 20 % del deslizamiento de placa (NEMA MG 1, 12.46, motores medianos; IEC 60034-1, tabla de tolerancias, motores de 1 kW o más). Confirmar cláusulas en las ediciones vigentes. La corrección del deslizamiento por el cuadrado de la tensión es la aproximación de la zona casi recta de la curva par–velocidad.">
+Es una estimación. Las normas de motores (NEMA MG 1 e IEC 60034-1, referencias internacionales) admiten que el deslizamiento real a plena carga difiera hasta en un 20 % del de placa. Por eso el resultado vale como «algo menos de la mitad de la carga», no como 48,4 % exacto.
+</Revision>
+
+**4. Por qué no sirve la corriente.** La corriente del motor tiene una parte que magnetiza el núcleo y que casi no cambia con la carga. A media carga, un motor de este tamaño todavía toma cerca de dos tercios de su corriente de placa. Si estimaras con la corriente, $18{,}6 / 30{,}0 = 62\ \%$, sobrestimarías la carga.
+
+**Conclusión.** El motor trabaja a menos de media carga: está sobredimensionado. A esa carga el factor de potencia baja. Cuando haya que cambiarlo, conviene evaluar uno de 15 HP, que quedaría a $12{,}1 / 15 = 81\ \%$, como verás en la lección de eficiencia. Revisa también por qué llega tan baja la tensión: 444 V son 7,5 % menos que los 480 V del sistema.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **No corregir por la tensión (52 %)** → con 444 V el motor desliza más que con 460 V para la misma carga; sin la corrección, sobrestimas la carga.
+- **Corregir al revés, con $(460/444)^2$ (55,8 %)** → con tensión baja el deslizamiento medido es mayor que el de placa; la corrección lo reduce.
+- **Estimar la carga con la corriente (62 %)** → la corriente de magnetización no baja con la carga.
+- **Medir el deslizamiento desde la velocidad de placa ($1187 - 1175$)** → el deslizamiento se cuenta desde la velocidad sincrónica, 1200 rpm.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M4-018" dificultad={2} tipo="escenario" respuesta={{valor:8.09, unidad:'kW', tolerancia:{rel:0.01}}} verificar={{expr:'4.6*(1750/1450)^3'}}>
+<Enunciado>
+
+Una planta de bebidas de Barcelona (Anzoátegui) compró en el exterior un equipo de bombeo completo: bomba centrífuga acoplada directamente a su motor. La placa del motor dice: 5,5 kW, 400 V, 50 Hz, 1450 rpm. Según la hoja de la bomba, en el punto de trabajo previsto, a 1450 rpm, la bomba pide 4,6 kW en el eje. Toma 1450 rpm como la velocidad de trabajo del conjunto a 50 Hz.
+
+El fabricante del motor confirmó por escrito que el motor puede trabajar en la red de la planta, de 480 V y 60 Hz, y que en esa condición su potencia asignada es 6,3 kW. Al ponerlo en marcha, el relé térmico dispara a los pocos minutos.
+
+<Datos>Motor: 5,5 kW, 400 V, 50 Hz, 1450 rpm · A 480 V y 60 Hz, según el fabricante: 6,3 kW · Bomba a 1450 rpm: 4,6 kW en el eje · Red: 480 V, 60 Hz</Datos>
+
+**Se pide:**
+
+1. El número de polos del motor, su velocidad sincrónica y su deslizamiento a 50 Hz.
+2. La velocidad sincrónica a 60 Hz y la velocidad de trabajo estimada, si el deslizamiento en rpm se mantiene.
+3. La potencia que pide la bomba a la nueva velocidad. En una bomba centrífuga, la potencia varía con el cubo de la velocidad.
+4. Por qué dispara el térmico, y dos soluciones.
+
+En el campo, escribe la potencia que pide la bomba a 60 Hz.
+
+</Enunciado>
+<Solucion>
+
+**1. A 50 Hz.** La velocidad de placa, 1450 rpm, queda justo por debajo de $120 \cdot 50 / 4 = 1500\ \text{rpm}$: el motor es de 4 polos.
+
+$$
+s = 1500 - 1450 = 50\ \text{rpm} \quad \left(\frac{50}{1500} \cdot 100 = 3{,}33\ \%\right)
+$$
+
+**2. A 60 Hz.**
+
+$$
+n_s = \frac{120 \cdot 60}{4} = 1800\ \text{rpm}
+$$
+
+La relación tensión/frecuencia es la misma en las dos redes: $400 / 50 = 480 / 60 = 8\ \text{V/Hz}$. Con esa relación constante, la curva par–velocidad se corre hasta la nueva velocidad sincrónica, y para el mismo par el deslizamiento en rpm es casi el mismo:
+
+$$
+n \approx 1800 - 50 = 1750\ \text{rpm}
+$$
+
+La bomba gira un $1750 / 1450 = 1{,}207$ veces más rápido: 20,7 % más.
+
+**3. Potencia de la bomba.** Por las leyes de afinidad de las bombas centrífugas, el caudal crece con la velocidad, la presión con su cuadrado y la potencia con su cubo:
+
+$$
+P_{60} = P_{50} \cdot \left(\frac{n_{60}}{n_{50}}\right)^3 = 4{,}6\ \text{kW} \cdot \left(\frac{1750}{1450}\right)^3 = 4{,}6 \cdot 1{,}758 = 8{,}09\ \text{kW}
+$$
+
+El caudal sube 20,7 % y la presión, $1{,}207^2 = 1{,}457$, un 45,7 %.
+
+**4. Diagnóstico y soluciones.** La bomba pide 8,09 kW y el motor admite 6,3 kW a 60 Hz: está un 28 % sobrecargado. El relé térmico hace bien en disparar. En la realidad la velocidad queda algo por debajo de 1750 rpm, porque con más par el deslizamiento crece, pero la sobrecarga sigue.
+
+Soluciones posibles:
+
+- alimentar el motor con un variador de frecuencia ajustado a 50 Hz: la bomba vuelve a 1450 rpm y a 4,6 kW;
+- recortar el impulsor de la bomba al diámetro que indique su fabricante para 60 Hz;
+- cambiar el conjunto por uno diseñado para 60 Hz.
+
+Revisa además que la presión 45,7 % mayor no pase la presión de trabajo de tuberías, válvulas y tanques.
+
+<Revision id="ej-m4-b-r07" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="La operación de un motor de 50 Hz en una red de 60 Hz y su potencia admisible dependen del fabricante; aquí es dato del enunciado. La constancia aproximada del deslizamiento en rpm con V/f constante es una aproximación de la teoría del motor de inducción.">
+Si un motor de 50 Hz puede trabajar a 60 Hz, y con qué potencia, lo dice su fabricante. Sin esa confirmación por escrito no se conecta.
+</Revision>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Suponer que la potencia crece en proporción a la velocidad ($4{,}6 \cdot 1{,}207 = 5{,}55\ \text{kW}$)** → en una bomba centrífuga crece con el cubo de la velocidad.
+- **Subir el ajuste del relé térmico** → el térmico detecta una sobrecarga real; subirlo termina quemando el motor.
+- **Mantener el deslizamiento en % (3,33 %)** → da 1740 rpm y 7,95 kW. La diferencia es pequeña, pero con V/f constante lo que se mantiene es el deslizamiento en rpm.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M4-019" dificultad={2} tipo="calculo" respuesta={{valor:16.39, unidad:'kW', tolerancia:{rel:0.01}}} verificar={{expr:'20*745.7/0.91/1000'}}>
+<Enunciado>
+
+En el almacén de una torrefactora de café de Valera (Trujillo) hay un motor de repuesto para el ventilador del tostador. La planta tiene red trifásica de 480 V, 60 Hz. La placa del motor dice:
+
+<Tabla titulo="Placa del motor de repuesto (marcación NEMA)">
+
+| Dato | Valor |
+|---|---|
+| Potencia | 20 HP (15 kW) |
+| Tensión | 230/460 V |
+| Corriente | 49,0/24,5 A |
+| Velocidad | 1765 rpm, 60 Hz |
+| Factor de servicio | 1,15 |
+| Eficiencia nominal | 91,0 % |
+| Factor de potencia | 0,84 |
+| Diseño / aislamiento | B / clase F, ambiente 40 °C |
+| Puntas | 9, conexión interna en triángulo |
+
+</Tabla>
+
+**Se pide:**
+
+1. La conexión para la red de 480 V: qué puntas van a L1, L2 y L3 y cuáles se unen entre sí. ¿Y si el motor fuera a una red de 240 V?
+2. La potencia que el motor toma de la red a plena carga.
+3. Comprueba que la corriente de placa a 460 V cuadra con esa potencia.
+4. ¿Se puede arrancar este motor en estrella–triángulo? ¿Por qué?
+
+En el campo, escribe la potencia que toma de la red a plena carga, en kW.
+
+</Enunciado>
+<Solucion>
+
+**1. Conexión.** En un motor de 9 puntas en triángulo, cada fase tiene dos grupos de bobinas. Los primeros tienen sus dos extremos afuera: T1–T4, T2–T5 y T3–T6. Los segundos sacan afuera solo su principio, T7, T8 y T9. Su final está unido por dentro a una punta de la fase siguiente: el grupo de T7 termina en T2, el de T8 en T3 y el de T9 en T1. Esas tres uniones internas cierran el triángulo.
+
+<Tabla titulo="Conexiones del motor de 9 puntas en triángulo">
+
+| Tensión | A la red | Se unen entre sí |
+|---|---|---|
+| 460 V (grupos en serie) | L1–T1, L2–T2, L3–T3 | T4–T7, T5–T8, T6–T9 |
+| 230 V (grupos en paralelo) | L1–T1–T6–T7, L2–T2–T4–T8, L3–T3–T5–T9 | ninguna aparte |
+
+</Tabla>
+
+En la red de 480 V se usa la conexión de 460 V: un motor de 460 V de placa es el que corresponde a un sistema de 480 V. Cada fase lleva sus dos grupos en serie, y cada grupo recibe la mitad de la tensión de línea. En una red de 240 V se usaría la de 230 V: los grupos quedan en paralelo y cada uno recibe la tensión de línea completa. En las dos conexiones, cada grupo trabaja a unos 230 V.
+
+<Revision id="ej-m4-b-r08" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Conexiones de 9 puntas en triángulo según la marcación NEMA habitual (NEMA MG 1); hay motores de 9 puntas en estrella, con otra tabla de conexión, y manda siempre el diagrama de la placa.">
+Antes de conectar, compara siempre con el diagrama de la placa o de la tapa de la caja de bornes. Hay motores de 9 puntas en estrella, y su tabla de conexión es otra: en la conexión de baja tensión unen T4, T5 y T6 aparte.
+</Revision>
+
+**2. Potencia de entrada.** La placa da la potencia en el eje. La de entrada se obtiene con la eficiencia:
+
+$$
+P_{\text{salida}} = 20 \cdot 745{,}7\ \text{W} = 14\,914\ \text{W}
+$$
+
+$$
+P_{\text{entrada}} = \frac{P_{\text{salida}}}{\eta} = \frac{14\,914\ \text{W}}{0{,}910} = 16\,389\ \text{W} = 16{,}39\ \text{kW}
+$$
+
+**3. Comprobación con la corriente.**
+
+$$
+I = \frac{P_{\text{entrada}}}{\sqrt{3} \cdot V \cdot FP} = \frac{16\,389\ \text{W}}{\sqrt{3} \cdot 460\ \text{V} \cdot 0{,}84} = 24{,}5\ \text{A}
+$$
+
+Cuadra con los 24,5 A de placa. A 230 V, con los grupos en paralelo, la corriente es el doble: 49,0 A, igual que la placa.
+
+**4. Estrella–triángulo.** No se puede. Para arrancar en estrella y pasar a triángulo hay que tener afuera los dos extremos de cada devanado, para unirlos primero en estrella y después en triángulo. En este motor, el triángulo está cerrado por dentro de la carcasa (T7 con T2, T8 con T3 y T9 con T1) y no se puede abrir: el motor nunca queda en estrella. Para estrella–triángulo en 480 V hace falta un motor de 6 o 12 puntas cuya conexión en triángulo sea para 460 V.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Usar la tabla de un motor de 9 puntas en estrella** → la tabla depende de cómo está cerrado el motor por dentro. En el de triángulo, la conexión de 230 V lleva tres puntas a cada línea y no se une nada aparte.
+- **Tomar la potencia de entrada como $20 \cdot 745{,}7 = 14{,}9\ \text{kW}$** → esa es la salida en el eje; la entrada siempre es mayor.
+- **Creer que todo motor de 9 puntas admite estrella–triángulo** → en el de 9 puntas en triángulo, el triángulo está cerrado por dentro.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M4-020" dificultad={2} tipo="lectura-de-esquema" respuesta={{valor:126, unidad:'%', tolerancia:{abs:1}}} verificar={{expr:'100*480/sqrt(3)/220'}}>
+<Enunciado>
+
+Un taller metalmecánico de Ciudad Guayana compró un torno usado. Su motor es IEC, de 6 puntas, con esta placa: 4 kW, Δ 220 V / Y 380 V, 15,0/8,7 A, 60 Hz, 1740 rpm.
+
+El taller tiene dos redes: 480 V trifásica para las máquinas grandes, y 208Y/120 V, que sale de un transformador seco, para iluminación y tomacorrientes. El vendedor entregó la caja de bornes así, «lista para 480 V»:
+
+<CajaBornes conexion="estrella" tipo="iec" esquema={false} titulo="Caja de bornes del motor del torno, como la entregó el vendedor" descripcion="Caja de 6 bornes del motor del torno tal como llegó; la red L1, L2 y L3 entra por U1, V1 y W1." pie="Caja de bornes del torno tal como llegó al taller." />
+
+**Se pide:**
+
+1. La caja llegó conectada como muestra la figura. ¿Qué tensión recibe cada devanado si se conecta así a la red de 480 V?
+2. ¿Qué porcentaje es esa tensión de la tensión asignada a cada devanado? ¿Qué le pasaría al motor?
+3. ¿Con qué red y qué conexión puede trabajar el motor sin transformador? ¿Qué porcentaje de su tensión asignada recibe entonces cada devanado, y qué corriente aproximada toma a plena carga?
+4. Si el taller prefiere usar la red de 480 V, ¿qué potencia mínima debe tener un transformador trifásico 480/220 V para el torno? Elige el tamaño en esta lista: 3, 6, 9 y 15 kVA.
+
+En el campo, escribe el porcentaje del punto 2.
+
+</Enunciado>
+<Solucion>
+
+**1. Lectura de la caja.** Un solo puente une W2, U2 y V2, y la red entra por U1, V1 y W1: es una conexión en **estrella**. En estrella, cada devanado queda entre una línea y el punto común:
+
+$$
+V_{\text{dev}} = \frac{V_L}{\sqrt{3}} = \frac{480\ \text{V}}{\sqrt{3}} = 277{,}1\ \text{V}
+$$
+
+**2. Comparación con la placa.** La placa dice Δ 220 V: en triángulo, cada devanado va entre dos líneas, así que cada devanado es de 220 V. La marca Y 380 V dice lo mismo: $380 / \sqrt{3} = 219{,}4\ \text{V}$ por devanado.
+
+$$
+\frac{277{,}1\ \text{V}}{220\ \text{V}} \cdot 100 = 126\ \%
+$$
+
+Con 26 % de sobretensión, el núcleo se satura: la corriente de magnetización sube mucho, el motor se calienta aun sin carga y el aislamiento sufre. Se quemaría en poco tiempo. «Lista para 480 V» es falso: la estrella de este motor es para 380 V.
+
+**3. Sin transformador: 208 V en triángulo.** En la red de 208Y/120 V, conectado en **triángulo**, cada devanado recibe la tensión de línea: $V_{\text{dev}} = 208\ \text{V}$, es decir, $\frac{208}{220} \cdot 100 = 94{,}5\ \%$ de la tensión asignada. En estrella, en cambio, recibiría solo $208 / \sqrt{3} = 120{,}1\ \text{V}$, y no podría con el torno.
+
+A plena carga, el torno pide al motor la misma potencia en el eje. Con menos tensión, la corriente sube más o menos en la misma proporción en que baja la tensión:
+
+$$
+I \approx 15{,}0\ \text{A} \cdot \frac{220\ \text{V}}{208\ \text{V}} = 15{,}9\ \text{A}
+$$
+
+Es una estimación: el factor de potencia y la eficiencia también cambian un poco con la tensión.
+
+<CajaBornes conexion="triangulo" tipo="iec" titulo="Caja de bornes en triángulo para la red de 208 V" pie="Triángulo: tres puentes, U1–W2, V1–U2 y W1–V2. Cada devanado queda entre dos líneas, a 208 V." />
+
+<Revision id="ej-m4-b-r09" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="La operación continua a 94,5 % de la tensión asignada y el aumento de corriente a plena carga dependen del diseño del motor; confirmar con el fabricante.">
+El motor trabaja, pero con 5,5 % menos de tensión: a plena carga toma algo más de corriente que la de placa y su par máximo baja. Para un torno, que rara vez trabaja mucho tiempo a plena carga, suele bastar; si va a trabajar cerca de su potencia nominal, consulta al fabricante.
+</Revision>
+
+**4. Con transformador desde 480 V.** Un transformador trifásico 480/220 V entrega 220 V entre líneas. Con el motor en triángulo, cada devanado recibe sus 220 V. El transformador debe dar la potencia aparente del motor a plena carga:
+
+$$
+S = \sqrt{3} \cdot V_L \cdot I_n = \sqrt{3} \cdot 220\ \text{V} \cdot 15{,}0\ \text{A} = 5716\ \text{VA} = 5{,}7\ \text{kVA}
+$$
+
+donde $V_L$ es la tensión de línea del secundario e $I_n$ la corriente de placa del motor en triángulo. En la lista, el tamaño siguiente es **6 kVA**.
+
+<Revision id="ej-m4-b-r32" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="El margen del transformador para el arranque directo de un motor depende de la impedancia del transformador y de la frecuencia de arranques; criterio orientativo, confirmar con el fabricante.">
+Al arrancar, el motor toma varias veces su corriente de plena carga, y un transformador justo tiene más caída de tensión en ese momento. Si el torno arranca muchas veces al día o con carga, conviene el de 9 kVA. Confírmalo con los datos del fabricante del transformador.
+</Revision>
+
+Otra opción es cambiar el motor por uno de 460 V, que trabaje directo en la red de 480 V.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Creer que «Y 380 V» sirve para 480 V porque es la tensión más alta de la placa** → cada devanado es de 220 V; para 480 V en estrella tendría que ser de 277 V.
+- **Mirar solo la tensión de línea** → en triángulo, el devanado recibe la tensión de línea; en estrella, la de línea dividida por $\sqrt{3}$.
+- **Calcular el transformador con $\sqrt{3} \cdot 480\ \text{V} \cdot 15{,}0\ \text{A} = 12{,}5\ \text{kVA}$** → los 15,0 A circulan del lado de 220 V; del lado de 480 V la corriente es menor, unos 6,9 A.
+- **Confundir los puentes** → un puente horizontal que une W2–U2–V2 es estrella; tres puentes verticales son triángulo.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M4-021" dificultad={2} tipo="consulta-normativa" respuesta={{valor:52.5, unidad:'A', tolerancia:{abs:0.1}}} verificar={{expr:'21*2.5'}}>
+<Enunciado>
+
+En una planta de alimentos balanceados de Turmero (Aragua) vas a instalar el circuito ramal del motor de un molino. La red es de 480 V y el circuito sale de un tablero con un interruptor automático de tiempo inverso.
+
+- Motor: 15 HP (11 kW), 460 V, trifásico, jaula de ardilla, Diseño B, corriente de placa 19,2 A, factor de servicio 1,15.
+- Conductores: cobre THHN/THWN, tres conductores portadores de corriente en tubería, ambiente de 30 °C o menos.
+- Todos los terminales del interruptor y del arrancador están marcados para 75 °C.
+
+<Datos>Motor: 15 HP, 460 V, 3φ, Diseño B, I de placa = 19,2 A, FS 1,15 · Conductores de cobre a 75 °C, 3 en tubería, 30 °C · Protección: interruptor de tiempo inverso</Datos>
+
+**Se pide**, con el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009):
+
+1. La corriente que usas para los conductores y para la protección contra cortocircuito, y de dónde sale.
+2. La ampacidad mínima de los conductores y su calibre.
+3. El valor máximo del interruptor y el valor normalizado que puedes instalar.
+4. El ajuste máximo de la protección contra sobrecarga.
+5. El conductor de puesta a tierra de equipos.
+
+En el campo, escribe el valor máximo del interruptor que da la Tabla 430.52, antes de pasar al valor normalizado.
+
+</Enunciado>
+<Solucion>
+
+**1. Corriente de cálculo.**
+
+<Revision id="ej-m4-b-r10" tipo="normativa" severidad="alta" ref="CEN, Sección 430.6(A)" confianza="media" estado="pendiente" motivo="Texto de 430.6(A)(1) y (2) tomado del NEC 2008 (base del CEN 2009); cotejar con el texto del CEN 2009.">
+Para los conductores, los interruptores y la protección contra cortocircuito y falla a tierra se usa la corriente de las tablas del CEN, no la de placa (CEN, Sección 430.6(A)(1)). La protección contra sobrecarga sí se calcula con la corriente de placa (CEN, Sección 430.6(A)(2)).
+</Revision>
+
+<Revision id="ej-m4-b-r11" tipo="tabla" severidad="alta" ref="CEN, Tabla 430.250" confianza="media" estado="pendiente" motivo="Valor de la Tabla 430.250 transcrito del NEC 2008 y cotejado con el CEN 2004; la tabla del proyecto aún no está cotejada con el CEN 2009 impreso. Si cambia, recalcula 26,3 A, 52,5 A y la expresión de verificar (21).">
+Para un motor trifásico de 15 HP a 460 V, la Tabla 430.250 da <ValorTabla tabla="cen-430-250" fila="15" columna="v460" /> A.
+</Revision>
+
+La corriente de placa (19,2 A) es menor, pero no se usa en los pasos 2, 3 y 5.
+
+**2. Conductores.**
+
+<Revision id="ej-m4-b-r12" tipo="normativa" severidad="alta" ref="CEN, Sección 430.22" confianza="media" estado="pendiente" motivo="Factor de 125 % para conductores de un solo motor, de 430.22 del NEC 2008; cotejar con el CEN 2009.">
+Los conductores de un circuito de un solo motor deben tener una ampacidad no menor que 125 % de la corriente de tabla (CEN, Sección 430.22): 1,25 × <ValorTabla tabla="cen-430-250" fila="15" columna="v460" /> A = 26,3 A.
+</Revision>
+
+<Revision id="ej-m4-b-r13" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.16; CEN, Sección 110.14(C)" confianza="media" estado="pendiente" motivo="Ampacidades de la Tabla 310.16 transcritas del NEC 2008, sin cotejar con el CEN 2009 impreso; uso de la columna de 75 °C con terminales marcados para 75 °C según 110.14(C) del NEC 2008.">
+Como los terminales están marcados para 75 °C, se usa la columna de cobre a 75 °C de la Tabla 310.16 (CEN, Sección 110.14(C)). El 12 AWG (<ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="area_mm2" /> mm²) admite <ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu75" /> A, menos que 26,3 A. El 10 AWG (<ValorTabla tabla="cen-cap9-tabla-8" fila="10" columna="area_mm2" /> mm²) admite <ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu75" /> A: **tres conductores 10 AWG de cobre**.
+</Revision>
+
+**3. Interruptor de tiempo inverso.**
+
+<Revision id="ej-m4-b-r14" tipo="tabla" severidad="alta" ref="CEN, Tabla 430.52" confianza="media" estado="pendiente" motivo="Porcentaje de la Tabla 430.52 transcrito del NEC 2008 y cotejado con el CEN 2004; sin cotejar con el CEN 2009 impreso. Si cambia, recalcula 52,5 A y la expresión de verificar (2.5).">
+Para un motor de jaula de ardilla con interruptor de tiempo inverso, la Tabla 430.52 da <ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="interruptor_tiempo_inverso" /> % de la corriente de tabla: <ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="interruptor_tiempo_inverso" /> % × <ValorTabla tabla="cen-430-250" fila="15" columna="v460" /> A = 52,5 A. Para este tipo de interruptor, la tabla da el mismo porcentaje a los motores de Diseño B de alta eficiencia.
+</Revision>
+
+<Revision id="ej-m4-b-r15" tipo="normativa" severidad="alta" ref="CEN, Sección 430.52(C)(1), Excepción 1; CEN, Sección 240.6(A)" confianza="media" estado="pendiente" motivo="Excepción 1 de 430.52(C)(1) tomada del NEC 2008; valores normalizados de 240.6(A) cotejados con el CEN 2009 en una copia pública, pendientes de verificación del dueño.">
+52,5 A no es un valor normalizado. El CEN, Sección 430.52(C)(1), Excepción 1, permite el valor normalizado inmediato superior. En la lista del CEN, Sección 240.6(A), después de <ValorTabla tabla="cen-240-6-a" fila="50" columna="amperios" /> A viene <ValorTabla tabla="cen-240-6-a" fila="60" columna="amperios" /> A: **interruptor de 3 polos de 60 A**.
+</Revision>
+
+<Revision id="ej-m4-b-r16" tipo="normativa" severidad="alta" ref="CEN, Sección 240.4(D); CEN, Sección 240.4(G)" confianza="media" estado="pendiente" motivo="Relación entre 240.4(D) y 240.4(G) (circuitos de motores remitidos a la Sección 430) según el NEC 2008; cotejar con el CEN 2009.">
+¿Un 10 AWG con 60 A? Para circuitos generales, el CEN, Sección 240.4(D), limita la protección del 10 AWG de cobre a <ValorTabla tabla="cen-240-4-d" fila="10 AWG · cobre" columna="maximo_a" /> A. Pero el CEN, Sección 240.4(G), remite los circuitos de motores a la Sección 430: el interruptor solo protege contra cortocircuito y falla a tierra, y de la sobrecarga del conductor se encarga el relé térmico.
+</Revision>
+
+**4. Protección contra sobrecarga.**
+
+<Revision id="ej-m4-b-r17" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Porcentajes de 125 % y 115 % de 430.32(A)(1) tomados del NEC 2008; cotejar con el CEN 2009.">
+Con factor de servicio de 1,15 o más, la protección contra sobrecarga separada se dimensiona a no más de 125 % de la corriente de placa (CEN, Sección 430.32(A)(1)): 1,25 × 19,2 A = 24,0 A. Con factor de servicio 1,0, y sin marca de calentamiento de 40 °C o menos, sería 115 %.
+</Revision>
+
+<Revision id="ej-m4-b-r18" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Práctica de ajuste de relés térmicos IEC con escala (ajuste a la corriente de placa; el relé dispara por encima según su curva); depende del fabricante del relé.">
+En un relé térmico con escala, el dial se ajusta normalmente a la corriente de placa (19,2 A): el relé ya dispara por encima de ese valor según su curva. Los 24,0 A son el máximo que admite el CEN, no el número que se marca en el dial. Sigue las instrucciones del fabricante del relé.
+</Revision>
+
+**5. Puesta a tierra de equipos.**
+
+<Revision id="ej-m4-b-r19" tipo="tabla" severidad="alta" ref="CEN, Tabla 250.122; CEN, Sección 250.122(D)(1)" confianza="media" estado="pendiente" motivo="Tabla 250.122 cotejada con el CEN 2009 en una copia pública, pendiente de verificación del dueño; regla de 250.122(D)(1) para circuitos de motores.">
+En un circuito de motor, el conductor de puesta a tierra de equipos se elige con la Tabla 250.122 según el dispositivo de protección contra cortocircuito y falla a tierra (CEN, Sección 250.122(D)(1)). Para <ValorTabla tabla="cen-250-122" fila="60" columna="amperios" /> A, la tabla da cobre <ValorTabla tabla="cen-250-122" fila="60" columna="cobre" /> AWG: **un 10 AWG de cobre**, igual que los conductores de fase.
+</Revision>
+
+**Norma:** <Norma ref="CEN, Sección 430.6(A)" /> <Norma ref="CEN, Sección 430.22" /> <Norma ref="CEN, Tabla 430.52" /> <Norma ref="CEN, Sección 430.32(A)(1)" /> <Norma ref="CEN, Tabla 250.122" />
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Calcular conductores e interruptor con la corriente de placa (19,2 A)** → el CEN, Sección 430.6(A)(1), pide la corriente de tabla.
+- **Elegir el 12 AWG porque 26,3 A «casi» cabe** → la ampacidad debe ser igual o mayor que la requerida.
+- **Creer que el 10 AWG no puede ir con 60 A por la regla de conductores pequeños** → en circuitos de motores, el CEN, Sección 240.4(G), remite a la Sección 430.
+- **Calcular la sobrecarga con la corriente de tabla** → la sobrecarga se calcula con la corriente de placa.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M4-022" dificultad={2} tipo="diseno" respuesta={{valor:30.4, unidad:'A', tolerancia:{abs:0.1}}} verificar={{expr:'26.4*1.15'}}>
+<Enunciado>
+
+En un hotel de Porlamar (Nueva Esparta), con servicio 208Y/120 V, cambian el motor del ventilador de una unidad manejadora de aire del aire acondicionado central. El motor nuevo es trifásico: 10 HP (7,5 kW), 208 V, jaula de ardilla, Diseño B, corriente de placa 26,4 A, factor de servicio 1,0. La placa no indica calentamiento (aumento de temperatura) de 40 °C o menos.
+
+El circuito llevará un interruptor de seguridad con fusibles de elemento dual (con retardo), que sirve también de medio de desconexión, y un arrancador con relé térmico. Conductores de cobre THHN/THWN, tres en tubería, ambiente de 30 °C o menos, terminales marcados para 75 °C.
+
+El instalador propone:
+
+- conductores 10 AWG, «porque el THHN a 90 °C admite 40 A»;
+- fusibles de elemento dual de 70 A, «para que no se fundan al arrancar»;
+- un interruptor de seguridad de 100 A, «para que quepan esos fusibles»;
+- el relé térmico ajustado para disparar a 35 A.
+
+<Datos>Motor: 10 HP, 208 V, 3φ, I de placa = 26,4 A, FS 1,0, sin marca de calentamiento de 40 °C · Fusibles de elemento dual · Cobre, terminales de 75 °C · Propuesta: 10 AWG, fusibles de 70 A, interruptor de 100 A, disparo a 35 A</Datos>
+
+**Se pide:**
+
+1. Diseña el circuito: corriente de tabla, conductores, fusibles, interruptor de seguridad, protección contra sobrecarga y puesta a tierra de equipos.
+2. Revisa la propuesta del instalador punto por punto.
+
+En el campo, escribe la corriente máxima de disparo de la protección contra sobrecarga.
+
+</Enunciado>
+<Solucion>
+
+**1. Corriente de tabla.**
+
+<Revision id="ej-m4-b-r20" tipo="tabla" severidad="alta" ref="CEN, Tabla 430.250" confianza="media" estado="pendiente" motivo="Valor de la Tabla 430.250 transcrito del NEC 2008 y cotejado con el CEN 2004; sin cotejar con el CEN 2009 impreso. Si cambia, recalcula 38,5 A, 53,9 A, 69,3 A y 35,4 A.">
+Para 10 HP a 208 V, la Tabla 430.250 da <ValorTabla tabla="cen-430-250" fila="10" columna="v208" /> A. Con ella se dimensionan conductores, fusibles e interruptor de seguridad. La corriente de placa, 26,4 A, se usa solo para la protección contra sobrecarga.
+</Revision>
+
+**2. Conductores.**
+
+<Revision id="ej-m4-b-r21" tipo="tabla" severidad="alta" ref="CEN, Sección 430.22; CEN, Tabla 310.16; CEN, Sección 110.14(C)" confianza="media" estado="pendiente" motivo="Factor de 125 % de 430.22, ampacidades de la Tabla 310.16 y límite por la temperatura de los terminales (110.14(C)) tomados del NEC 2008; sin cotejar con el CEN 2009 impreso.">
+125 % de la corriente de tabla (CEN, Sección 430.22): 1,25 × <ValorTabla tabla="cen-430-250" fila="10" columna="v208" /> A = 38,5 A. Con terminales de 75 °C se usa la columna de cobre a 75 °C de la Tabla 310.16 (CEN, Sección 110.14(C)). El 10 AWG admite <ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu75" /> A, menos que 38,5 A. El 8 AWG (<ValorTabla tabla="cen-cap9-tabla-8" fila="8" columna="area_mm2" /> mm²) admite <ValorTabla tabla="cen-310-16" fila="8 AWG" columna="cu75" /> A: **8 AWG de cobre**.
+
+El THHN es de 90 °C, y en esa columna el 10 AWG llega a <ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu90" /> A. Pero el conductor termina en bornes marcados para 75 °C: la columna de 90 °C no sirve para elegir el calibre.
+</Revision>
+
+**3. Fusibles de elemento dual.**
+
+<Revision id="ej-m4-b-r22" tipo="tabla" severidad="alta" ref="CEN, Tabla 430.52; CEN, Sección 430.52(C)(1), Excepción 1; CEN, Sección 240.6(A)" confianza="media" estado="pendiente" motivo="Porcentaje de la Tabla 430.52 y Excepción 1 de 430.52(C)(1) tomados del NEC 2008; sin cotejar con el CEN 2009 impreso.">
+La Tabla 430.52 da, para fusibles de elemento dual con motores de jaula de ardilla, <ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="fusible_elemento_dual" /> % de la corriente de tabla: <ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="fusible_elemento_dual" /> % × <ValorTabla tabla="cen-430-250" fila="10" columna="v208" /> A = 53,9 A. No es un valor normalizado. El CEN, Sección 430.52(C)(1), Excepción 1, permite el inmediato superior de la lista del CEN, Sección 240.6(A): **fusibles de <ValorTabla tabla="cen-240-6-a" fila="60" columna="amperios" /> A**.
+</Revision>
+
+**4. Interruptor de seguridad (medio de desconexión).**
+
+<Revision id="ej-m4-b-r23" tipo="normativa" severidad="alta" ref="CEN, Sección 430.110(A); CEN, Sección 430.109(A)(1)" confianza="media" estado="pendiente" motivo="Factor de 115 % de 430.110(A) y exigencia de valor en HP de 430.109(A)(1), tomados del NEC 2008; cotejar con el CEN 2009.">
+Su corriente nominal no debe ser menor que 115 % de la corriente de tabla (CEN, Sección 430.110(A)): 1,15 × <ValorTabla tabla="cen-430-250" fila="10" columna="v208" /> A = 35,4 A. Además, debe tener un valor en HP de al menos 10 HP a 208 V (CEN, Sección 430.109(A)(1)).
+</Revision>
+
+Uno de 30 A no llega a 35,4 A ni admite fusibles de más de 30 A. Se elige **uno de 60 A**: cumple el 115 %, aloja los fusibles de 60 A y debe estar marcado para 10 HP o más a 208 V.
+
+**5. Protección contra sobrecarga.**
+
+<Revision id="ej-m4-b-r24" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Porcentaje de 115 % de 430.32(A)(1) para motores sin FS de 1,15 ni marca de 40 °C, tomado del NEC 2008; cotejar con el CEN 2009.">
+Con factor de servicio 1,0 y sin marca de calentamiento de 40 °C o menos, la protección contra sobrecarga separada se dimensiona a no más de 115 % de la corriente de placa (CEN, Sección 430.32(A)(1)).
+</Revision>
+
+$$
+I_{\text{térm,máx}} = 1{,}15 \cdot 26{,}4\ \text{A} = 30{,}4\ \text{A}
+$$
+
+<Revision id="ej-m4-b-r33" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Según IEC 60947-4-1, un relé térmico no dispara a 1,05 veces su ajuste y dispara en menos de 2 h a 1,20 veces; con el dial en la corriente de placa (26,4 A), el disparo podría llegar a 31,7 A, por encima del máximo de 30,4 A. El ajuste de alrededor de 0,9 veces la corriente de placa en motores de FS 1,0 es práctica de fabricantes de relés; confirmar con la documentación del relé.">
+En un motor de FS 1,0, el relé dispara algo por encima del valor del dial: con el dial en 26,4 A, el disparo podría llegar a unos 31,7 A. Por eso muchos fabricantes indican ajustarlo por debajo de la corriente de placa, alrededor de 0,9 veces (unos 23,8 A), para que el disparo real no pase de 30,4 A. Sigue la tabla de ajuste del fabricante del relé.
+</Revision>
+
+**6. Puesta a tierra de equipos.**
+
+<Revision id="ej-m4-b-r25" tipo="tabla" severidad="alta" ref="CEN, Tabla 250.122; CEN, Sección 250.122(D)(1)" confianza="media" estado="pendiente" motivo="Tabla 250.122 cotejada con el CEN 2009 en una copia pública, pendiente de verificación del dueño; regla de 250.122(D)(1) para circuitos de motores.">
+En un circuito de motor, el conductor de puesta a tierra de equipos se elige con la Tabla 250.122 según el dispositivo de protección contra cortocircuito y falla a tierra (CEN, Sección 250.122(D)(1)). Con fusibles de <ValorTabla tabla="cen-250-122" fila="60" columna="amperios" /> A, la tabla da cobre <ValorTabla tabla="cen-250-122" fila="60" columna="cobre" /> AWG.
+</Revision>
+
+**Revisión de la propuesta.**
+
+- **10 AWG:** no sirve. La columna de 90 °C no vale con terminales de 75 °C, y a 75 °C el 10 AWG admite <ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu75" /> A, menos que 38,5 A. Va 8 AWG.
+- **Fusibles de 70 A:** <Revision id="ej-m4-b-r34" tipo="normativa" severidad="alta" ref="CEN, Sección 430.52(C)(1), Excepción 2" confianza="media" estado="pendiente" motivo="Excepción 2 de 430.52(C)(1) (fusible de elemento dual hasta 225 % de la corriente a plena carga si el motor no arranca) tomada del NEC 2008; cotejar con el CEN 2009.">pasan el máximo de 60 A. Un fusible mayor sí tolera mejor el arranque, pero solo si el motor no arranca con 60 A, el CEN, Sección 430.52(C)(1), Excepción 2, permite llegar a 225 % de la corriente de tabla (69,3 A, sin redondear hacia arriba). Aun así, 70 A no se permite.</Revision>
+- **Interruptor de seguridad de 100 A:** cumple el 115 % y aloja fusibles de 70 A, pero esos fusibles no se permiten. Con los fusibles de 60 A basta uno de 60 A. El que se instale debe estar marcado para 10 HP o más a 208 V.
+- **Disparo a 35 A:** pasa el máximo de 30,4 A. Con 35 A el motor puede trabajar sobrecargado sin que el relé actúe.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Calcular conductores y fusibles con la corriente de placa** → saldrían 1,25 × 26,4 A = 33,0 A, que el 10 AWG sí admite, y fusibles de <ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="fusible_elemento_dual" /> % × 26,4 A = 46,2 A. El CEN, Sección 430.22, y la Tabla 430.52 se aplican a la corriente de tabla.
+- **Elegir el calibre con la columna de 90 °C** → los terminales de 75 °C limitan la ampacidad que se puede usar.
+- **Elegir un interruptor de seguridad de 30 A porque la corriente de placa es menor** → el 115 % se calcula con la corriente de tabla (35,4 A), y además el interruptor tiene que alojar los fusibles.
+- **Ajustar la sobrecarga con 125 % en un motor de FS 1,0 (33,0 A)** → el 125 % es para FS de 1,15 o más, o para motores marcados con calentamiento de 40 °C o menos.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M4-023" dificultad={2} tipo="calculo" respuesta={{valor:8133, unidad:'kWh', tolerancia:{rel:0.01}}} verificar={{expr:'0.8*30*(1/0.90-1/0.941)*7000'}}>
+<Enunciado>
+
+En una procesadora de lácteos de Mérida se quemó el motor de la bomba de agua helada: 30 kW (40 HP), 4 polos, 60 Hz, clase de eficiencia IE1. La bomba trabaja 7000 h al año, con el motor al 80 % de su carga. Hay dos opciones:
+
+- **Rebobinarlo.** El taller estima que, rebobinado, quedará con 90,0 % de eficiencia.
+- **Comprar un motor nuevo** de 30 kW, 4 polos, clase IE3.
+
+Supón que la eficiencia al 80 % de carga es igual a la nominal; en motores de este tamaño la diferencia es pequeña. Supón también que el motor nuevo tiene justo la eficiencia mínima de su clase.
+
+<Datos>Motor: 30 kW, 4 polos, 60 Hz · Carga: 80 % · Uso: 7000 h/año · Rebobinado: η = 90,0 % · Nuevo: clase IE3 (IEC 60034-30-1), con la eficiencia mínima de la clase</Datos>
+
+**Se pide:**
+
+1. Las eficiencias mínimas IE1 e IE3 para 30 kW, 4 polos y 60 Hz.
+2. La potencia que toma de la red cada opción.
+3. La energía que ahorra al año el motor IE3 frente al rebobinado.
+4. Si el motor nuevo cuesta 2000 USD más que el rebobinado y la energía cuesta 0,10 USD/kWh (valores supuestos para el ejercicio), en cuánto tiempo se paga la diferencia.
+
+En el campo, escribe la energía ahorrada al año, en kWh.
+
+</Enunciado>
+<Solucion>
+
+**1. Eficiencias mínimas.**
+
+<Revision id="ej-m4-b-r26" tipo="tabla" severidad="media" ref="IEC 60034-30-1:2014, tablas de 60 Hz" confianza="media" estado="pendiente" motivo="Eficiencias de la IEC 60034-30-1:2014 tomadas de una reproducción literal (proyecto SASO); sin cotejar con el texto oficial. Si cambian, recalcula 25,505 kW, 1,162 kW, 8133 kWh y la expresión de verificar (0.941).">
+La IEC 60034-30-1, referencia internacional usada en la industria venezolana, fija para 30 kW, 4 polos y 60 Hz: IE1 <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="30" columna="ie1" /> % e IE3 <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="30" columna="ie3" /> %.
+</Revision>
+
+Rebobinado, el motor quedaría en 90,0 %, por debajo del mínimo IE1 que tenía.
+
+**2. Potencia de entrada.** La bomba pide lo mismo en las dos opciones:
+
+$$
+P_{\text{salida}} = 0{,}80 \cdot 30\ \text{kW} = 24{,}0\ \text{kW}
+$$
+
+$$
+P_{\text{reb}} = \frac{24{,}0\ \text{kW}}{0{,}900} = 26{,}667\ \text{kW}
+$$
+
+Con el motor IE3: 24,0 kW ÷ <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="30" columna="ie3" /> % = 25,505 kW.
+
+**3. Ahorro anual.**
+
+$$
+\Delta P = 26{,}667\ \text{kW} - 25{,}505\ \text{kW} = 1{,}162\ \text{kW}
+$$
+
+$$
+\Delta E = 1{,}162\ \text{kW} \cdot 7000\ \text{h} \approx 8130\ \text{kWh/año}
+$$
+
+Con todas las cifras, $\Delta P = 1{,}1619\ \text{kW}$ y $\Delta E = 8133\ \text{kWh/año}$. Si restas las potencias redondeadas a dos decimales ($26{,}67 - 25{,}50$), sale 1,17 kW y 8190 kWh: en una resta de números parecidos conviene llevar más cifras.
+
+**4. Retorno de la inversión.**
+
+$$
+\text{Ahorro} = 8133\ \text{kWh} \cdot 0{,}10\ \text{USD/kWh} = 813\ \text{USD/año}
+$$
+
+$$
+\text{Retorno simple} = \frac{2000\ \text{USD}}{813\ \text{USD/año}} = 2{,}5\ \text{años}
+$$
+
+Un motor bien mantenido dura muchos más años que eso. Después de dos años y medio, el ahorro queda para la planta. Repite el cálculo con la tarifa y los precios reales de tu planta.
+
+<Revision id="ej-m4-b-r27" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Efecto del rebobinado en la eficiencia según la práctica de los talleres locales; el 90,0 % es dato del enunciado, no una regla.">
+Cuánta eficiencia pierde un motor al rebobinarlo depende del taller: de cómo retira el devanado viejo, de la temperatura a que calienta el núcleo y de si respeta el calibre y las vueltas originales. Un buen taller puede conservarla casi igual.
+</Revision>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Restar las eficiencias y multiplicar ($4{,}1\ \% \cdot 24{,}0\ \text{kW} = 0{,}984\ \text{kW}$)** → la diferencia está en la potencia de entrada: se divide la salida por cada eficiencia y se restan las entradas.
+- **Usar la potencia nominal (30 kW) en vez de la de trabajo (24,0 kW)** → el motor trabaja al 80 %; con 30 kW sobrestimas el ahorro en un 25 %.
+- **Tomar una eficiencia de catálogo mayor que el mínimo IE3** → el enunciado pide el mínimo de la clase. Con un motor real, usa la eficiencia de su placa.
+- **Comparar con la eficiencia IE1 original** → el motor quemado ya no es una opción; se comparan las dos opciones reales.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M4-024" dificultad={2} tipo="diseno" respuesta={{valor:47.2, unidad:'kVA', tolerancia:{rel:0.01}}} verificar={{expr:'7.5*6.29'}}>
+<Enunciado>
+
+La junta de condominio de un edificio de Maracaibo quiere una planta eléctrica (grupo electrógeno) para los cortes de electricidad, que suelen durar varias horas. Durante los cortes deben quedar en servicio:
+
+- una bomba del hidroneumático a la vez: motor trifásico de 7 1/2 HP (5,5 kW), 208 V, arranque directo, letra de código G, eficiencia 88 %, que trabaja a plena carga;
+- alumbrado de áreas comunes, portón eléctrico y equipos varios: 15 kW en total.
+
+Un proveedor ofrece tres grupos. Los datos son de catálogo y valen para este ejercicio:
+
+<Tabla titulo="Grupos electrógenos ofrecidos (datos del ejercicio)">
+
+| Grupo | Potencia de reserva | Potencia principal | Arranque de motor con 30 % de caída |
+|---|---|---|---|
+| A | 30 kW | 27 kW | 45 kVA |
+| B | 40 kW | 36 kW | 70 kVA |
+| C | 60 kW | 54 kW | 105 kVA |
+
+</Tabla>
+
+La última columna son los kVA de arranque de motor que admite cada grupo sin que su tensión caiga más de 30 %.
+
+**Se pide:**
+
+1. La potencia que toma de la red la bomba en marcha y la carga total en régimen.
+2. Por qué se compara con la potencia principal y no con la de reserva.
+3. Los kVA con rotor bloqueado de la bomba al arrancar y su corriente de arranque aproximada.
+4. El grupo que eliges.
+
+En el campo, escribe los kVA con rotor bloqueado del motor.
+
+</Enunciado>
+<Solucion>
+
+**1. Carga en régimen.**
+
+$$
+P_{\text{bomba}} = \frac{7{,}5 \cdot 745{,}7\ \text{W}}{0{,}88} = 6355\ \text{W} = 6{,}36\ \text{kW}
+$$
+
+$$
+P_{\text{total}} = 6{,}36\ \text{kW} + 15\ \text{kW} = 21{,}4\ \text{kW}
+$$
+
+**2. Potencia principal o de reserva.**
+
+<Revision id="ej-m4-b-r28" tipo="fabricante" severidad="media" ref="ISO 8528-1" confianza="media" estado="pendiente" motivo="Definiciones de potencia de reserva (emergencia) y principal según ISO 8528-1; los límites de horas y de carga media los fija cada fabricante. Los datos de la tabla del enunciado son ilustrativos.">
+La potencia de reserva vale para emergencias de pocas horas al año. La potencia principal vale para trabajar muchas horas con carga variable. Con cortes de varias horas y frecuentes, se compara con la potencia principal. Los límites exactos de cada una los da el fabricante del grupo, según la ISO 8528-1.
+</Revision>
+
+**3. Arranque de la bomba.**
+
+<Revision id="ej-m4-b-r29" tipo="tabla" severidad="media" ref="CEN, Tabla 430.7(B)" confianza="media" estado="pendiente" motivo="Rangos de la Tabla 430.7(B) transcritos del NEC 2008 y cotejados con el NEC 2005 y el CEN 2004; sin cotejar con el CEN 2009 impreso. Si cambian, recalcula 47,2 kVA, 131 A y la expresión de verificar (6.29).">
+La letra de código G de la placa indica, según la Tabla 430.7(B) del CEN, entre <ValorTabla tabla="cen-430-7-b" fila="G" columna="kva_hp_min" /> y <ValorTabla tabla="cen-430-7-b" fila="G" columna="kva_hp_max" /> kVA por HP con el rotor bloqueado. Para quedar del lado seguro se usa el máximo: 7,5 HP × <ValorTabla tabla="cen-430-7-b" fila="G" columna="kva_hp_max" /> kVA/HP = 47,2 kVA.
+</Revision>
+
+$$
+I_{\text{rb}} = \frac{47\,200\ \text{VA}}{\sqrt{3} \cdot 208\ \text{V}} = 131\ \text{A}
+$$
+
+<Revision id="ej-m4-b-r35" tipo="tabla" severidad="alta" ref="CEN, Tabla 430.250" confianza="media" estado="pendiente" motivo="Valor de la Tabla 430.250 transcrito del NEC 2008; sin cotejar con el CEN 2009 impreso. Aquí solo sirve de comparación: si cambia, recalcula 5,4 veces.">
+Para comparar, la Tabla 430.250 da <ValorTabla tabla="cen-430-250" fila="7 1/2" columna="v208" /> A para 7 1/2 HP a 208 V: durante el arranque, la bomba toma unas 5,4 veces su corriente de plena carga.
+</Revision>
+
+**4. Elección.**
+
+- **Grupo A:** potencia principal de 27 kW, mayor que 21,4 kW. Pero admite 45 kVA de arranque, menos que 47,2 kVA. Al arrancar la bomba, la tensión caería más de 30 %: los contactores pueden soltar, las lámparas parpadean y el motor puede no acelerar. **No sirve.**
+- **Grupo B:** potencia principal de 36 kW, mayor que 21,4 kW, y 70 kVA de arranque, más que 47,2 kVA. **Sirve.**
+- **Grupo C:** sirve, pero trabajaría casi siempre por debajo del 40 % de su potencia principal. Un motor diésel que pasa muchas horas con tan poca carga se ensucia y se desgasta antes.
+
+Se elige el **grupo B**, con la bomba en marcha y las demás cargas al 59 % de su potencia principal. El arranque admisible del catálogo suele darse con el motor como única carga; si la bomba arranca con las otras cargas conectadas, la caída es algo mayor. En un proyecto real, el fabricante verifica la elección con su propio programa de cálculo.
+
+<Seguridad nivel="advertencia" titulo="Transferencia y gases de escape">
+
+<Revision id="ej-m4-b-r30" tipo="seguridad" severidad="media" ref="CEN, Sección 702.6" confianza="media" estado="pendiente" motivo="Exigencia de equipo de transferencia que impida interconectar fuentes (702.6 del NEC 2008, sistemas de reserva opcionales) y advertencia de monóxido de carbono; cotejar numeración con el CEN 2009. No describe un procedimiento de trabajo.">
+La planta se conecta al tablero del edificio solo a través de un interruptor de transferencia, que impide unir la red y el grupo (CEN, Sección 702.6). Sin él, el grupo puede energizar la red de la distribuidora y electrocutar a quien trabaje en una línea que cree desenergizada. Además, el grupo se instala en un lugar ventilado, lejos de ventanas y tomas de aire: el escape contiene monóxido de carbono.
+</Revision>
+
+</Seguridad>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Elegir solo por la potencia en marcha (21,4 kW, grupo A)** → en grupos pequeños, el arranque del motor más grande suele decidir el tamaño.
+- **Usar el mínimo del rango de la letra G** → con <ValorTabla tabla="cen-430-7-b" fila="G" columna="kva_hp_min" /> kVA/HP salen 42,0 kVA y el grupo A parece servir; se usa el máximo para no quedarse corto.
+- **Comparar con la potencia de reserva** → con cortes largos y frecuentes manda la potencia principal.
+- **Tomar la bomba como $7{,}5 \cdot 0{,}7457 = 5{,}59\ \text{kW}$** → esa es la salida en el eje; la red entrega la entrada, 6,36 kW.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>

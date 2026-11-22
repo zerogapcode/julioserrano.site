@@ -1,0 +1,244 @@
+---
+codigo: M2-L08
+titulo: "Calidad de energía: huecos, desbalance y armónicos"
+descripcion: "Reconoce huecos, sobretensiones, cortes, desbalance y armónicos, calcula la THD y la corriente del neutro, y elige la protección que corresponde a cada caso."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 13
+objetivos:
+  - "Identificar huecos, sobretensiones, interrupciones y transitorios en el registro de un analizador de redes, con sus causas y efectos."
+  - "Calcular el desbalance de tensión de NEMA MG 1 y la distorsión armónica total (THD) a partir de valores medidos."
+  - "Calcular la corriente del neutro y el factor de potencia real de un tablero con cargas no lineales."
+  - "Elegir entre protector de tensión, relé de supervisión de red, UPS, DPS, reactor de línea y filtro según la perturbación medida."
+terminosClave:
+  - { slug: hueco-de-tension, definicion: "Caída breve de la tensión eficaz, de medio ciclo a un minuto, que no llega a ser una interrupción." }
+  - { slug: sobretension, definicion: "Subida breve de la tensión eficaz por encima de la nominal, de medio ciclo a un minuto; si dura más, es sostenida." }
+  - { slug: carga-no-lineal, definicion: "Carga que toma una corriente no senoidal aunque la tensión sea senoidal: fuentes electrónicas, LED, UPS y variadores." }
+  - { slug: armonico, definicion: "Componente senoidal de una onda deformada cuya frecuencia es un múltiplo entero de la fundamental: 180 Hz, 300 Hz, 420 Hz…" }
+  - { slug: distorsion-armonica-total, definicion: "Valor eficaz de todos los armónicos dividido entre el de la fundamental, en %: THDv para la tensión y THDi para la corriente." }
+  - { slug: armonicos-triples, definicion: "Armónicos de orden múltiplo de 3 (3.º, 9.º, 15.º…): están en fase en las tres fases y se suman en el neutro." }
+prerrequisitos: [M1-L08, M1-L09, M2-L02, M2-L03, M2-L04]
+repasoDe: [M2-L02, M2-L03]
+herramientas:
+  - { tipo: simulador, id: control-de-bomba-por-nivel, retos: [r3, r4] }
+  - { tipo: calculadora, id: desbalance-de-tension }
+practicas: [P02, P14]
+fichas: [F12]
+normas: ["IEEE 1159", "IEEE 519", "IEC 61000-4-30", "NEMA MG 1, 14.36", "CEN, Sección 310.15(B)(4)(c)"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+Lunes, 10:40, en una planta de envases de Carabobo: los variadores de la línea 2 se disparan a la vez y los contactores sueltan, aunque nadie vio irse la luz. Ese día, en un edificio de oficinas de Caracas, el neutro de un tablero huele a quemado con las tres fases parejas. No son fallas de los equipos: son problemas de calidad de energía. Aquí aprendes a reconocerlos, medirlos y escoger la protección.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿Por qué una pinza de respuesta promedio puede marcar mal la corriente de una computadora?">Porque está calibrada para senoidales: mide el promedio de la onda rectificada y lo multiplica por 1,11. La corriente de una fuente electrónica llega en pulsos angostos y altos, y la pinza marca de menos. Con ondas deformadas se usa un instrumento de verdadero valor eficaz (TRMS), como viste en M2-L02.</Comprueba>
+
+<Comprueba pregunta="¿Cómo se calcula el desbalance de tensión con la definición de NEMA MG 1?">Promedias las tres tensiones entre fases, tomas la mayor desviación respecto de ese promedio y la divides entre el promedio; por 100, en porcentaje (M2-L03).</Comprueba>
+
+## Huecos, sobretensiones, interrupciones y transitorios
+
+La calidad de energía dice qué tan cerca está la red de lo ideal: una senoidal de 60 Hz, con su tensión nominal, igual en las tres fases y sin cortes. Un analizador de redes instalado varios días en un tablero (M2-L04) registra cada desviación como un evento, con fecha, duración y profundidad.
+
+<Revision id="m2-l08-r01" tipo="tabla" severidad="alta" ref="IEEE 1159-2019, Tabla 2" confianza="alta" estado="pendiente" motivo="Umbrales y duraciones de IEEE 1159-2019 (variaciones de corta y larga duración) escritos sin tabla de datos en src/data/tablas; cotejar con la norma.">
+
+La IEEE 1159, referencia internacional usada en la industria venezolana, clasifica los eventos por la tensión eficaz y por su duración <Norma ref="IEEE 1159-2019" />:
+
+- **Hueco de tensión:** la tensión baja a entre 10 % y 90 % de la nominal durante medio ciclo a un minuto.
+- **Sobretensión:** sube por encima de 110 % de la nominal, hasta 180 %, durante el mismo tiempo.
+- **Interrupción:** baja de 10 %. Si dura más de un minuto, es una interrupción sostenida: un corte.
+- **Más de un minuto fuera de la banda de 90 % a 110 %:** subtensión o sobretensión sostenida.
+
+</Revision>
+
+Los huecos son el evento más frecuente. Casi siempre los causa un cortocircuito en la red de distribución, aunque sea en otro circuito y a kilómetros: la tensión se hunde en todo el alimentador hasta que la protección despeja la falla, en décimas de segundo. También el arranque de un motor grande. Un hueco profundo basta para que los contactores suelten, los variadores se disparen y los PLC se reinicien.
+
+Las sobretensiones aparecen al desconectarse una carga grande, con un banco de capacitores conectado y poca carga, o en las fases sanas durante una falla a tierra. Un neutro flojo o cortado en un servicio de 120/240 V deja con sobretensión los equipos de una de las fases: una causa común de equipos quemados.
+
+Los <Termino slug="transitorio">transitorios</Termino> duran microsegundos o milisegundos y pueden llegar a miles de voltios: rayos y maniobras de capacitores. Las fluctuaciones de tensión son variaciones pequeñas y repetidas, de soldadoras, hornos de arco o arranques frecuentes; se notan como parpadeo (flicker) de las luces.
+
+<Figura src="./img/m2-l08-f01.svg" alt="Cuatro ondas de tensión de seis ciclos. Hueco: la amplitud baja a la mitad durante dos ciclos. Sobretensión: sube a 130 % durante dos ciclos. Interrupción: la tensión desaparece durante dos ciclos. Transitorio: un pico muy angosto aparece sobre la onda normal." pie="Las cuatro perturbaciones de la tensión que registra un analizador. La línea de trazos marca la amplitud nominal; el transitorio no está a escala." />
+
+<Comprueba pregunta="El analizador registra que la tensión bajó a 60 % durante 0,3 s y volvió sola, y los contactores de una línea soltaron. ¿Qué evento fue y por qué la línea quedó parada si la luz «no se fue»?">Un hueco: 60 % está entre 10 % y 90 %, y 0,3 s, entre medio ciclo y un minuto. Las bobinas no sostuvieron la armadura y los contactores soltaron, con sus retenciones: con mando de tres hilos, los motores esperan a que alguien pulse «Marcha» (M5-L04).</Comprueba>
+
+## Desbalance y pérdida de fase
+
+En un sistema trifásico sano, las tres tensiones entre fases miden casi lo mismo. El desbalance de tensión dice cuánto se apartan, con la definición de NEMA MG 1 (M2-L03).
+
+<Figura src="./img/m2-l08-f02.svg" alt="Gráfico de puntos de las tres tensiones entre fases de un motor: L1-L2 = 470 V, L2-L3 = 492 V y L3-L1 = 478 V, con el promedio de 480 V marcado. Las desviaciones son −10 V, +12 V y −2 V; la mayor, +12 V, da un desbalance de 100 · 12 / 480 = 2,5 %." pie="El desbalance de NEMA MG 1 usa la mayor desviación respecto del promedio, por encima o por debajo." />
+
+Las causas típicas: cargas monofásicas mal repartidas, sobre todo en edificios de 208Y/120 V; un borne flojo o un contacto picado en una fase; un fusible fundido en un banco de capacitores.
+
+<Revision id="m2-l08-r02" tipo="tabla" severidad="media" ref="NEMA MG 1, 14.36 (Figura 14-1)" confianza="media" estado="pendiente" motivo="Relación de 6 a 10 veces tomada del U.S. DOE (notas de la tabla nema-mg1-desbalance); factores leídos de una reproducción de la curva de NEMA MG 1, sin verificar.">
+
+Un desbalance de tensión pequeño produce uno de corriente mucho mayor, de 6 a 10 veces: la fase más cargada calienta su devanado, y la parte desbalanceada de la tensión crea un campo que gira al revés y calienta el rotor. Por eso NEMA MG 1 indica reducir la potencia del motor por encima de 1 % <Norma ref="NEMA MG 1, 14.36" />: con 2 % el factor es <ValorTabla tabla="nema-mg1-desbalance" fila="2" columna="factor" />; con 5 %, <ValorTabla tabla="nema-mg1-desbalance" fila="5" columna="factor" />, y por encima no recomienda operar el motor.
+
+</Revision>
+
+El caso extremo es la pérdida de fase, por un fusible fundido, un conductor cortado o un polo quemado del contactor. Un motor que ya giraba sigue en dos fases, zumba y toma más corriente por las fases que quedan; uno parado no arranca. Si el relé térmico no actúa a tiempo, el devanado se quema.
+
+<Comprueba pregunta="Un motor de 480 V trabaja con 3 % de desbalance de tensión. Su corriente promedio está por debajo de la de placa, pero se calienta. ¿Por qué?">El desbalance de corriente es varias veces mayor: una fase lleva bastante más que el promedio y calienta su devanado, y el campo que gira al revés calienta el rotor. Con 3 % hay que reducir la potencia del motor y, sobre todo, corregir la causa.</Comprueba>
+
+## Armónicos: distorsión, neutro y factor de potencia
+
+Una carga lineal, como una resistencia o un motor, toma corriente senoidal si la tensión lo es. Una carga no lineal la toma en pulsos: fuentes de computadoras, controladores de luminarias LED, UPS, cargadores y variadores de frecuencia rectifican la tensión y cargan un capacitor solo cerca del pico.
+
+Esa corriente es una suma de senoidales: la fundamental, de 60 Hz, y los armónicos, de frecuencia múltiplo: el 3.º a 180 Hz, el 5.º a 300 Hz, el 7.º a 420 Hz. Las fuentes monofásicas generan sobre todo el 3.º; los variadores trifásicos de seis pulsos, el 5.º y el 7.º.
+
+<Formula nombre="Distorsión armónica total de la corriente" variables={[{s:'\\text{THD}_I', d:'distorsión armónica total de la corriente', u:'%'}, {s:'I_1', d:'valor eficaz de la fundamental (60 Hz)', u:'A'}, {s:'I_2, I_3, \\ldots', d:'valores eficaces de cada armónico', u:'A'}]}>
+
+$$
+\text{THD}_I = 100 \cdot \frac{\sqrt{I_2^2 + I_3^2 + I_4^2 + \cdots}}{I_1}
+$$
+
+</Formula>
+
+<Figura src="./img/m2-l08-f03.svg" alt="Arriba, la corriente de una fuente electrónica: pulsos altos y angostos cerca de cada pico, comparados con la fundamental senoidal de trazos. Abajo, su espectro: armónico 1 (60 Hz) 100 %, armónico 3 (180 Hz) 60 %, armónico 5 (300 Hz) 30 % y armónico 7 (420 Hz) 15 %; THDi = 68,7 %." pie="Una corriente en pulsos y su espectro. El analizador muestra las dos vistas y resume los armónicos en la THDi." />
+
+El analizador muestra el espectro, la THDv (de la tensión) y la THDi (de la corriente). Una THDi alta es normal en una carga electrónica; lo que preocupa es que esa corriente, al pasar por el transformador y los cables, deforme la tensión de las demás cargas.
+
+En el neutro pasa algo más. Las fundamentales de las tres fases están desfasadas 120° y, con la carga balanceada, se cancelan. El 3.er armónico se desfasa 3 × 120° = 360°: queda en fase en las tres y en el neutro se suma. Lo mismo hacen el 9.º, el 15.º y los demás armónicos triples. Con mucha carga electrónica, el neutro puede llevar más corriente que las fases (en el caso extremo, √3 veces), y no tiene interruptor que lo proteja.
+
+<Figura src="./img/m2-l08-f04.svg" alt="Arriba, las corrientes fundamentales de L1, L2 y L3, desfasadas 120°, suman cero en el neutro en todo instante. Abajo, los terceros armónicos de las tres fases quedan en fase, superpuestos, y en el neutro se suman: tres veces la amplitud de una fase." pie="Las fundamentales se cancelan en el neutro; los terceros armónicos se suman." />
+
+<Revision id="m2-l08-r03" tipo="normativa" severidad="media" ref="CEN, Sección 310.15(B)(4)(c)" confianza="media" estado="pendiente" motivo="Numeración y contenido tomados de NEC 2005/2008, 310.15(B)(4)(c); cotejar con el texto del CEN 2009.">
+
+Por eso el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) cuenta el neutro como conductor portador de corriente cuando la mayor parte de la carga de un sistema en estrella de cuatro hilos es no lineal <Norma ref="CEN, Sección 310.15(B)(4)(c)" />.
+
+</Revision>
+
+Queda el factor de potencia. El FP real es P/S: los armónicos suben la corriente eficaz, y con ella S, sin aportar potencia activa, así que el FP queda por debajo del cos φ, el factor de potencia de desplazamiento (M1-L08). Con la tensión casi senoidal:
+
+<Formula nombre="Factor de potencia con armónicos de corriente" variables={[{s:'FP', d:'factor de potencia real, P/S', u:'—'}, {s:'\\cos\\varphi_1', d:'factor de potencia de desplazamiento, el de la fundamental', u:'—'}, {s:'\\text{THD}_I', d:'distorsión de la corriente en tanto por uno (68,7 % = 0,687)', u:'—'}]}>
+
+$$
+FP = \frac{\cos\varphi_1}{\sqrt{1 + \text{THD}_I^{\,2}}}
+$$
+
+</Formula>
+
+<Comprueba pregunta="Las tres fases de un tablero de computadoras llevan 30 A cada una, bien balanceadas. ¿Puede el neutro llevar más de 30 A?">Sí. Las fundamentales se cancelan, pero los armónicos triples se suman en el neutro, que puede superar la corriente de las fases. Mídelo con una pinza TRMS antes de dar por bueno un neutro del mismo calibre que las fases.</Comprueba>
+
+## Cómo se protegen los equipos
+
+Ninguna protección sirve para todo. Antes de comprar una, mide: el analizador dice qué perturbación tienes, cuántas veces ocurre y cuánto dura.
+
+El protector de tensión (en el comercio, «protector de voltaje») va enchufado entre el tomacorriente y el equipo, o en riel dentro del tablero. <Revision id="m2-l08-r04" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Banda de tensión y retardo de reconexión de los protectores: dependen del modelo; «algunos minutos» para compresores es un valor habitual, no normativo.">Desconecta cuando la tensión sale de una banda y reconecta tras un retardo de reconexión, que en los de neveras y aires acondicionados suele ser de algunos minutos, para que el compresor no arranque con presión alta. La banda y el retardo, según el fabricante.</Revision> Protege contra subtensiones y sobretensiones sostenidas, el neutro cortado y el ir y venir de la energía, pero es lento para los transitorios: para eso está el dispositivo de protección contra sobretensiones (DPS), en M3-L08.
+
+Los motores trifásicos llevan relé de supervisión de red, que vigila la pérdida de fase, la secuencia, la tensión fuera de rango y la asimetría. Con la red sana está energizado y su 11-14, en serie con la bobina del contactor, queda cerrado; ante una falla, o sin alimentación, abre y el motor para, y su 11-12 enciende -H3. <Revision id="m2-l08-r05" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Funciones, umbrales y retardos de los relés de supervisión: dependen del modelo.">Qué vigila cada modelo, sus umbrales y su retardo, según el fabricante.</Revision>
+
+```esquema titulo="Relé de supervisión de red -F4 en el mando de un motor" id="m2-l08-f05"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F4 = rele-supervision
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+H3 = lampara ambar "Falla de red"
+retardo: F4 5s
+via: F4[11-14] {2} F2[95-96] {3} S1[11-12] {4} ( S2[13-14] | K1[13-14] ) {5} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+via: F4[11-12] H3
+potencia: directo Q1 K1 F2 M1
+```
+
+Contra los huecos, el PLC, los instrumentos y el mando se alimentan desde una UPS. Contra los armónicos, un reactor de línea en la entrada de cada variador reduce su corriente armónica y lo protege de transitorios; en instalaciones grandes, filtros pasivos (sintonizados) o activos (inyectan una corriente opuesta). Para el neutro, mayor calibre o neutros separados por circuito.
+
+<Revision id="m2-l08-r06" tipo="normativa" severidad="media" ref="IEEE 519-2022" confianza="media" estado="pendiente" motivo="Alcance de IEEE 519 resumido (límites en el punto de acoplamiento común); confirmar redacción con la edición 2022.">
+
+La IEEE 519, referencia internacional, fija límites de distorsión de tensión y de corriente en el punto de acoplamiento común (PCC), donde la instalación se conecta con la red de la distribuidora: es un límite para la planta, no para cada equipo <Norma ref="IEEE 519-2022" />.
+
+</Revision>
+
+<Comprueba pregunta="Una bomba trifásica quedó trabajando en dos fases cuando se fundió un fusible de la acometida, y se quemó aunque tenía relé térmico. ¿Qué le faltaba y dónde se conecta?">Un relé de supervisión de red con su 11-14 en serie con la bobina del contactor, como -F4 en la figura: al faltar la fase, abre al instante. El relé térmico actúa por calentamiento y, con poca carga, puede tardar demasiado.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Neutro y FP de un tablero de oficinas con computadoras y LED" verificar={[{expr:'sqrt(12^2+6^2+3^2)', esperado:13.75}, {expr:'100*sqrt(12^2+6^2+3^2)/20', esperado:68.7}, {expr:'sqrt(20^2+12^2+6^2+3^2)', esperado:24.27}, {expr:'120*20*0.98', esperado:2352}, {expr:'120*sqrt(589)', esperado:2912}, {expr:'2352/(120*sqrt(589))', esperado:0.81}, {expr:'3*12', esperado:36}, {expr:'0.98/sqrt(1+0.687^2)', esperado:0.81}, {expr:'36/sqrt(589)', esperado:1.48}]}>
+  <Datos>Subtablero de 208Y/120 V con computadoras e iluminación LED, con la carga repartida por igual entre las fases. El analizador mide en cada fase: 120 V casi senoidales; fundamental $I_1 = 20\ \text{A}$; armónicos $I_3 = 12\ \text{A}$, $I_5 = 6\ \text{A}$ e $I_7 = 3\ \text{A}$; $\cos\varphi_1 = 0{,}98$.</Datos>
+  <Paso n="1" titulo="Distorsión de la corriente">$\text{THD}_I = 100 \cdot \dfrac{\sqrt{12^2 + 6^2 + 3^2}\ \text{A}}{20\ \text{A}} = 100 \cdot \dfrac{13{,}75\ \text{A}}{20\ \text{A}} = 68{,}7\ \%$ <Porque>Arriba van todos los armónicos medidos, sumados como cuadrados; abajo, solo la fundamental.</Porque></Paso>
+  <Paso n="2" titulo="Corriente eficaz de cada fase">$I = \sqrt{20^2 + 12^2 + 6^2 + 3^2}\ \text{A} = \sqrt{589}\ \text{A} = 24{,}27\ \text{A}$ <Porque>Es lo que marca una pinza TRMS y lo que calienta el cable: la fundamental y los armónicos también se suman como cuadrados.</Porque></Paso>
+  <Paso n="3" titulo="Factor de potencia real">$P = 120\ \text{V} \cdot 20\ \text{A} \cdot 0{,}98 = 2352\ \text{W}$; $S = 120\ \text{V} \cdot 24{,}27\ \text{A} = 2912\ \text{VA}$; $FP = \dfrac{2352\ \text{W}}{2912\ \text{VA}} = 0{,}81$ <Porque>Con la tensión senoidal, solo la fundamental de la corriente produce potencia activa; los armónicos inflan S.</Porque></Paso>
+  <Paso n="4" titulo="Corriente del neutro">$I_N = 3 \cdot I_3 = 3 \cdot 12\ \text{A} = 36\ \text{A}$ <Porque>Con la carga balanceada, las fundamentales y los armónicos 5.º y 7.º de las tres fases se cancelan en el neutro; los terceros, que están en fase, se suman.</Porque></Paso>
+  <Resultado>THDi = 68,7 %; 24,3 A por fase; FP real 0,81 aunque cos φ = 0,98; el neutro lleva 36 A.</Resultado>
+  <Comprobacion>Con la fórmula del FP: $0{,}98 / \sqrt{1 + 0{,}687^2} = 0{,}81$ ✓. El neutro lleva 36 A / 24,27 A = 1,48 veces la corriente de fase: si tiene el mismo calibre que las fases, trabaja con casi 50 % más de corriente, y ningún interruptor lo protege.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="El neutro de un piso con más computadoras">
+  <Paso n="1" visible>Otro subtablero de 208Y/120 V, con la carga balanceada. En cada fase: $I_1 = 10\ \text{A}$, $I_3 = 7\ \text{A}$ e $I_5 = 4\ \text{A}$; los demás armónicos son despreciables.</Paso>
+  <Paso n="2" oculto respuesta="80.6" unidad="%" tolerancia="0.5">Calcula la distorsión de la corriente: $\text{THD}_I = 100 \cdot \sqrt{I_3^2 + I_5^2} / I_1$.</Paso>
+  <Paso n="3" oculto respuesta="12.8" unidad="A" tolerancia="0.1">Calcula la corriente eficaz de cada fase, la que mide una pinza TRMS: $I = \sqrt{I_1^2 + I_3^2 + I_5^2}$.</Paso>
+  <Paso n="4" oculto respuesta="21" unidad="A" tolerancia="0.2">Calcula la corriente del neutro.</Paso>
+  <Paso n="5" oculto pregunta="Los interruptores de las fases son de 20 A. ¿Alguno dispara por la corriente del neutro?">No. Cada interruptor ve los 12,8 A de su fase, muy por debajo de 20 A. El neutro lleva 21 A, más que cualquier fase, y no tiene interruptor: se calienta sin que nada actúe. Revisa su calibre y su apriete y vigila su corriente con una pinza TRMS.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m2-l08-r07" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Descripción general del servicio eléctrico y de prácticas locales; regionalismos «bajón» y «protector».">
+En muchas zonas son frecuentes los huecos («bajones»), la tensión baja en las horas de más consumo y los cortes; al volver, la energía puede ir y venir varias veces. Por eso es tan común el protector de tensión («protector») en neveras y aires acondicionados.
+</Revision>
+
+En plantas y edificios, bombas y compresores llevan relé de supervisión con retardo de reconexión, distinto en cada equipo para que no arranquen todos a la vez (simulador de la bomba y práctica P14).
+
+Antes de culpar a la red, mide tu tablero: muchos desbalances vienen de cargas monofásicas mal repartidas, y muchos neutros calientes, de cargas electrónicas. <Revision id="m2-l08-r08" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Trámite de reclamo ante la distribuidora: práctica general, sin procedimiento oficial citado.">Si el problema viene de la acometida, lleva a la distribuidora (CORPOELEC) el reporte del analizador con fechas, duraciones y valores.</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Analizador en tablero energizado y neutro sobrecargado">
+- <Revision id="m2-l08-r09" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Condiciones de una medición con tensión resumidas; el procedimiento, las categorías CAT y el EPP se tratan en M2-L01 y en el módulo 6.">Conectar las puntas y las pinzas de un analizador en un tablero energizado es trabajo con tensión: solo personal calificado, con EPP, instrumento y accesorios de la categoría de medición adecuada para ese punto (M2-L01) y procedimiento. Siempre que puedas, instálalos con el tablero sin tensión y bloqueado, y energiza después.</Revision>
+- <Revision id="m2-l08-r10" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Riesgo de abrir un neutro con carga: principio general; el trabajo sin tensión se trata en el módulo 6.">Con cargas electrónicas, el neutro lleva corriente aunque las fases estén balanceadas. Nunca lo desconectes ni lo aflojes con carga: salta un arco, su extremo suelto queda con tensión y los equipos de las otras fases pueden recibir sobretensión.</Revision>
+- Un terminal de neutro descolorido o caliente es una alarma: mide la corriente del neutro con una pinza TRMS y revisa su calibre con los criterios del módulo 3.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Creer que con las fases balanceadas el neutro no lleva corriente** → eso vale solo con cargas lineales; con cargas no lineales, los armónicos triples se suman en el neutro.
+- **Medir corrientes deformadas con una pinza de respuesta promedio** → marca de menos; usa una TRMS.
+- **Poner capacitores para «corregir» el FP de una carga con armónicos** → los capacitores corrigen el desplazamiento, no la distorsión, y pueden entrar en resonancia con los armónicos: primero mide y pide un estudio.
+- **Confiar en el protector de tensión contra los rayos** → es demasiado lento para un transitorio; para eso está el DPS.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="simulador" id="control-de-bomba-por-nivel" reto="r4">Pon la tensión baja con -F4 y luego con -F4 puenteado. Resultado esperado: con -F4, la bomba para al instante y enciende -H3; puenteado, sigue con tensión baja hasta que dispara -F2.</Herramienta>
+
+<Herramienta tipo="simulador" id="control-de-bomba-por-nivel" reto="r3">Con «Retorno inestable», corta y devuelve la red con el retardo de -F4 en 10 s y luego con -F4 puenteado. Resultado esperado: con retardo, un solo arranque con la red ya estable; puenteado, varios arranques seguidos y picos de corriente más altos.</Herramienta>
+
+<Herramienta tipo="calculadora" id="desbalance-de-tension">Escribe 196 V, 203 V y 201 V. Resultado esperado: promedio de 200 V y desbalance de 2,0 %; la curva de NEMA MG 1 da un factor de <ValorTabla tabla="nema-mg1-desbalance" fila="2" columna="factor" />.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- En el registro del analizador, huecos, sobretensiones, interrupciones y transitorios se distinguen por su profundidad y su duración.
+- Los huecos son los eventos más comunes: sueltan contactores y disparan variadores aunque la luz «no se vaya».
+- Un desbalance de tensión pequeño produce uno de corriente mucho mayor y obliga a reducir la potencia del motor; la pérdida de fase puede quemarlo.
+- Las cargas no lineales generan armónicos: la THD los resume, el FP real cae por debajo de cos φ y los armónicos triples se suman en el neutro.
+- Cada perturbación tiene su protección: protector de tensión, relé de supervisión de red, UPS, DPS, reactor de línea y filtros.
+</Resumen>
+
+<FichaDescarga id="f12-medicion-segura" />
+
+## Normas y fuentes
+
+- IEEE 1159-2019: monitoreo de la calidad de energía; categorías de eventos. Referencia internacional usada en la industria venezolana.
+- IEC 61000-4-30:2015: métodos de medición de los analizadores de redes.
+- IEEE 519-2022: límites de armónicos en el punto de acoplamiento común.
+- IEEE 1459-2010: potencia con ondas no senoidales; FP y factor de potencia de desplazamiento.
+- NEMA MG 1, cláusula 14.36 (Figura 14-1): desbalance de tensión y reducción de potencia de motores.
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Sección 310.15(B)(4)(c), neutro con cargas no lineales.
+- Simulador «Control de bomba por nivel» y calculadora «Desbalance de tensión» del sitio: modelos didácticos.

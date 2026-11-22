@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 400" role="img" font-family="JetBrains Mono, monospace">
+<title>Segunda ley de Kirchhoff en una malla serie de 120 V: caídas de 20 V, 40 V y 60 V y potencial de cada punto respecto a N</title>
+<g stroke="var(--fg-2)" stroke-width="2" fill="none" stroke-linejoin="round">
+<polyline points="70,163 70,70 160,70"/>
+<polyline points="220,70 390,70 390,150"/>
+<polyline points="390,210 390,310 280,310"/>
+<polyline points="220,310 70,310 70,217"/>
+<circle cx="70" cy="190" r="27"/>
+<path d="M57 190 q6.5 -10 13 0 t13 0"/>
+<rect x="160" y="59" width="60" height="22"/>
+<rect x="379" y="150" width="22" height="60"/>
+<rect x="220" y="299" width="60" height="22"/>
+</g>
+<text x="108" y="195" font-size="15" fill="var(--fg)">120 V</text>
+<g fill="var(--accent)" stroke="none">
+<polygon points="70,108 62,124 78,124"/>
+</g>
+<text x="84" y="122" font-size="14" fill="var(--accent)">I = 2 A</text>
+<g font-size="14" fill="var(--fg)">
+<text x="190" y="50" text-anchor="middle">R₁ = 10 Ω</text>
+<text x="368" y="176" text-anchor="end">R₂ = 20 Ω</text>
+<text x="250" y="346" text-anchor="middle">R₃ = 30 Ω</text>
+</g>
+<g font-size="14" fill="var(--accent)">
+<text x="190" y="102" text-anchor="middle">20 V</text>
+<text x="368" y="196" text-anchor="end">40 V</text>
+<text x="250" y="290" text-anchor="middle">60 V</text>
+</g>
+<g fill="var(--fg)">
+<circle cx="120" cy="70" r="5"/>
+<circle cx="300" cy="70" r="5"/>
+<circle cx="390" cy="260" r="5"/>
+<circle cx="140" cy="310" r="5"/>
+</g>
+<g font-size="14" fill="var(--fg)" font-weight="500">
+<text x="120" y="50" text-anchor="middle">A</text>
+<text x="300" y="50" text-anchor="middle">B</text>
+<text x="406" y="265">C</text>
+<text x="140" y="340" text-anchor="middle">D</text>
+</g>
+<g font-size="13" fill="var(--muted)">
+<text x="120" y="30" text-anchor="middle">120 V</text>
+<text x="300" y="30" text-anchor="middle">100 V</text>
+<text x="406" y="284">60 V</text>
+<text x="140" y="358" text-anchor="middle">0 V (N)</text>
+</g>
+<text x="230" y="236" font-size="14" text-anchor="middle" fill="var(--fg)">20 V + 40 V + 60 V</text>
+<text x="230" y="256" font-size="14" text-anchor="middle" fill="var(--fg)">= 120 V</text>
+<text x="230" y="390" font-size="13" text-anchor="middle" fill="var(--muted)">Potencial de cada punto medido respecto a N</text>
+</svg>

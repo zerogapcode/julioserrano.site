@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="JetBrains Mono, monospace" font-size="12">
+  <title>Guante dieléctrico con los datos de su etiqueta: clase, tipo, talla y lote, y fecha de ensayo</title>
+  <path d="M60 250V150L50 110L66 106L78 138V70L94 66V134V56L110 54V134V64L126 66V140V90L142 94V190L160 210V250Z"/>
+  <rect x="62" y="190" width="80" height="44" rx="3" stroke="var(--accent)"/>
+  <g fill="currentColor" stroke="none">
+    <text x="68" y="208">CLASE 0</text>
+    <text x="68" y="224">TIPO I</text>
+    <text x="180" y="124">1 Clase (con su color)</text>
+    <text x="180" y="150">2 Tipo, talla, lote</text>
+    <text x="180" y="176">3 Fecha del ensayo</text>
+    <text x="180" y="202">4 Fabricante</text>
+    <text x="12" y="284">La tensión máx. de la clase supera la de fases</text>
+  </g>
+  <path d="M142 120H172M142 146H172M142 172H172M142 198H172" stroke="var(--muted)"/>
+</svg>

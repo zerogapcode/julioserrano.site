@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/site/Breadcrumbs.astro';
+import Icono from '../../components/site/Icono.astro';
+import ListaEntradas from '../../components/curso/ListaEntradas.astro';
+import { cargarModulos, cargarPracticas, etiquetaModulo, type Enlace } from '../../components/curso/datos.ts';
+import { MODOS_PRACTICA, minutos, NIVELES, t } from '../../i18n/ui.ts';
+
+const [modulos, practicas] = await Promise.all([cargarModulos(), cargarPracticas()]);
+const grupos = modulos
+  .map((m) => ({
+    m,
+    items: practicas
+      .filter((p) => p.entrada.data.modulo === m.slug)
+      .map(
+        (p): Enlace => ({
+          titulo: p.entrada.data.titulo,
+          codigo: p.entrada.data.codigo,
+          url: p.publica ? p.url : undefined,
+          detalle: [
+            MODOS_PRACTICA[p.entrada.data.modo] ?? p.entrada.data.modo,
+            NIVELES[p.entrada.data.nivel] ?? p.entrada.data.nivel,
+            minutos(p.entrada.data.duracionMin),
+          ].join(' · '),
+          leccionId: p.entrada.id,
+        }),
+      ),
+  }))
+  .filter((g) => g.items.length > 0);
+---
+<BaseLayout
+  titulo={t('curso.practicas')}
+  descripcion="Prácticas de taller guiadas: medición segura, montaje de tableros, conexión de motores, mando de motores, variadores, PLC y bloqueo y etiquetado."
+>
+  <Breadcrumbs migas={[{ nombre: 'Inicio', url: '/' }, { nombre: t('curso.practicas') }]} />
+  <header class="pagina-cab">
+    <p class="eyebrow">// Taller</p>
+    <h1>{t('curso.practicas')}</h1>
+    <p class="lead">
+      Cada práctica trae materiales, procedimiento paso a paso, verificación y preguntas. Primero estudia las lecciones
+      indicadas y, si puedes, ensaya el circuito en el simulador.
+    </p>
+    <div class="aviso aviso-peligro" role="note">
+      <Icono nombre="alerta" tam={20} />
+      <p>
+        <strong>Toda práctica con tensión de red se hace con instructor</strong>, con el equipo de protección personal y
+        el procedimiento de trabajo. Para iniciarte, monta el circuito de mando a 24 V. Antes de cualquier práctica con
+        tensión, repasa la medición segura y las cinco reglas de oro.
+      </p>
+    </div>
+  </header>
+
+  {grupos.length === 0 && <p class="seccion proximamente">{t('estado.proximamente')}</p>}
+  {grupos.map((g) => (
+    <section class="seccion" aria-labelledby={`pr-${g.m.slug}`}>
+      <div class="seccion-cab">
+        <h2 id={`pr-${g.m.slug}`}>{g.m.tituloCorto}</h2>
+        <span class="seccion-nota">{etiquetaModulo(g.m.numero)}</span>
+      </div>
+      <ListaEntradas items={g.items} indicador />
+    </section>
+  ))}
+</BaseLayout>

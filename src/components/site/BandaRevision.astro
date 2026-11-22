@@ -1,0 +1,23 @@
+---
+/** Banda superior que solo aparece con MOSTRAR_RETENIDO=1 (npm run revisar / build:revision). */
+import { t } from '../../i18n/ui.ts';
+---
+<div class="banda-revision" role="note" data-pagefind-ignore>
+  <div class="wrap banda-in">
+    <strong>{t('sitio.modoRevision')}</strong>
+    <span>{t('sitio.modoRevisionDetalle')}</span>
+    <a href="/revision/">{t('sitio.irRevision')}</a>
+  </div>
+</div>
+
+<style>
+  .banda-revision {
+    background: var(--fault); color: var(--accent-ink);
+    font-family: var(--mono); font-size: 13px; line-height: 1.5;
+  }
+  .banda-in { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding-top: 8px; padding-bottom: 8px; }
+  .banda-revision strong { letter-spacing: .06em; }
+  .banda-revision a { color: var(--accent-ink); font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
+  .banda-revision a:focus-visible { outline-color: var(--accent-ink); }
+  @media print { .banda-revision { display: none; } }
+</style>

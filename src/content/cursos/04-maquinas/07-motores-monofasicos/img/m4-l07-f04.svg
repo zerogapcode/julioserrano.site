@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 290" role="img" font-family="JetBrains Mono, monospace">
+<title>Prueba de un capacitor de motor: descarga, verificación de 0 V y medición de capacitancia</title>
+<desc>Paso 1: con el motor sin tensión y bloqueado, una resistencia de descarga de 20 kΩ y 5 W se conecta entre los bornes del capacitor de 35 µF y 370 V, y un voltímetro conectado a los mismos bornes lee 0 V. Paso 2: con los cables retirados, el multímetro en la función de capacitancia lee 35,2 µF, dentro del rango de 32,9 a 37,1 µF de la etiqueta.</desc>
+<text x="12" y="22" font-size="14" text-anchor="start" fill="var(--fg)">1 · Descarga y verifica</text>
+<text x="12" y="40" font-size="12" text-anchor="start" fill="var(--muted)">motor sin tensión y bloqueado</text>
+<rect x="60" y="92" width="80" height="80" rx="10" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<rect x="73" y="82" width="14" height="10" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="113" y="82" width="14" height="10" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="100" y="128" font-size="13" text-anchor="middle" fill="var(--fg)">35 µF</text>
+<text x="100" y="146" font-size="12" text-anchor="middle" fill="var(--muted)">370 V</text>
+<path d="M80 82 V62 H88" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="88" y="55" width="24" height="14" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<path d="M112 62 H120 V82" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="176" y="66" font-size="12" text-anchor="start" fill="var(--accent)">20 kΩ</text>
+<text x="176" y="82" font-size="12" text-anchor="start" fill="var(--accent)">5 W</text>
+<path d="M76 82 V76 H40 V230 H82" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M124 82 V76 H170 V230 H118" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="100" cy="230" r="18" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="100" y="235" font-size="14" text-anchor="middle" fill="var(--fg)">V</text>
+<text x="100" y="272" font-size="13" text-anchor="middle" fill="var(--ok)">lee 0 V ✓</text>
+<line x1="229" y1="10" x2="229" y2="290" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="248" y="22" font-size="14" text-anchor="start" fill="var(--fg)">2 · Mide los µF</text>
+<text x="248" y="40" font-size="12" text-anchor="start" fill="var(--muted)">cables retirados</text>
+<rect x="296" y="92" width="80" height="80" rx="10" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<rect x="309" y="82" width="14" height="10" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="349" y="82" width="14" height="10" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="336" y="128" font-size="13" text-anchor="middle" fill="var(--fg)">35 µF</text>
+<text x="336" y="146" font-size="12" text-anchor="middle" fill="var(--muted)">370 V</text>
+<path d="M316 82 V70 H276 V230 H288" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M356 82 V70 H406 V230 H384" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="288" y="206" width="96" height="48" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="296" y="214" width="80" height="22" rx="2" fill="none" stroke="var(--fg-2)" stroke-width="1.5"/>
+<text x="336" y="230" font-size="13" text-anchor="middle" fill="var(--accent)">35,2 µF</text>
+<text x="336" y="249" font-size="12" text-anchor="middle" fill="var(--muted)">función µF</text>
+<text x="336" y="272" font-size="12" text-anchor="middle" fill="var(--ok)">rango 32,9–37,1 µF</text>
+</svg>

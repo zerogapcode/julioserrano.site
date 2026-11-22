@@ -1,0 +1,195 @@
+---
+/**
+ * Fichas imprimibles: en pantalla, una hoja oscura con proporción Carta; al imprimir (print.css),
+ * hoja clara de 216 × 279 mm con área segura 186 × 255 mm (@page ficha), tinta negra y
+ * -webkit-print-color-adjust: exact. Enlace «Descargar PDF» (siempre visible, también sin JS) al PDF
+ * que genera scripts/fichas-pdf.ts tras el build (/recursos/fichas/<slug>.pdf) y botón
+ * «Imprimir / Guardar PDF» (solo con JS).
+ */
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/site/Breadcrumbs.astro';
+import Icono from '../components/site/Icono.astro';
+import MetaBusqueda from '../components/site/MetaBusqueda.astro';
+import ListaEntradas from '../components/curso/ListaEntradas.astro';
+import EstadoRevision from '../components/curso/EstadoRevision.astro';
+import type { Enlace, Miga } from '../components/curso/datos.ts';
+import { SITIO } from '../data/site.ts';
+import { fecha, t } from '../i18n/ui.ts';
+
+// Estilos del contenido MDX (agente F).
+import '../styles/prose.css';
+
+interface Props {
+  codigo: string;
+  titulo: string;
+  descripcion?: string | undefined;
+  url: string;
+  migas: Miga[];
+  estado: string;
+  actualizado?: Date | undefined;
+  orientacion?: 'vertical' | 'horizontal';
+  paginas?: 1 | 2;
+  modulo?: string | undefined;
+  lecciones?: Enlace[];
+  pendientes?: number;
+  retencion?: string[];
+  jsonld?: Record<string, unknown> | Record<string, unknown>[] | undefined;
+}
+const {
+  codigo,
+  titulo,
+  descripcion,
+  url,
+  migas,
+  estado,
+  actualizado,
+  orientacion = 'vertical',
+  paginas = 1,
+  modulo,
+  lecciones = [],
+  pendientes = 0,
+  retencion = [],
+  jsonld,
+} = Astro.props;
+const estadoTexto = estado === 'aprobado' ? t('estado.aprobado') : t('estado.enRevision');
+const urlVisible = `${SITIO.dominio}${url}`;
+/** /recursos/fichas/<slug>/ → /recursos/fichas/<slug>.pdf (contratos §1). */
+const urlPdf = url.replace(/\/$/, '.pdf');
+---
+<BaseLayout
+  titulo={`${codigo}: ${titulo} · Ficha imprimible`}
+  descripcion={descripcion}
+  jsonld={jsonld}
+  ogType="article"
+  modificado={actualizado}
+  clase={orientacion === 'horizontal' ? 'cuerpo-ficha cuerpo-ficha-horizontal' : 'cuerpo-ficha'}
+>
+  <Breadcrumbs migas={migas} />
+
+  <div class="ficha-pagina">
+    <div class="ficha-barra no-imprimir" data-pagefind-ignore>
+      <div class="ficha-barra-izq">
+        <p class="eyebrow">{t('ficha.pagina')} {codigo}{modulo ? ` · ${modulo}` : ''}</p>
+        <p class="ficha-ayuda">{t('ficha.ayudaImpresion')}{paginas === 2 ? ' Esta ficha ocupa dos páginas.' : ''}</p>
+      </div>
+      <div class="ficha-acciones">
+        <a class="btn btn-primary" href={urlPdf} type="application/pdf" download>
+          <Icono nombre="ficha" tam={18} />
+          {t('ficha.descargarPdf')}
+        </a>
+        <button type="button" class="btn" data-imprimir hidden>
+          <Icono nombre="imprimir" tam={18} />
+          {t('ficha.imprimir')}
+        </button>
+      </div>
+    </div>
+    <div class="ficha-avisos no-imprimir">
+      <EstadoRevision estado={estado} pendientes={pendientes} retencion={retencion} modo="avisos" />
+    </div>
+
+    <article class="hoja" data-orientacion={orientacion} data-paginas={paginas} data-pagefind-body>
+      <MetaBusqueda tipo="Ficha" modulo={modulo} />
+      <header class="hoja-cab">
+        <span class="hoja-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" focusable="false"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"></path></svg>
+        </span>
+        <div class="hoja-tits">
+          <p class="hoja-datos">{SITIO.nombre} · {SITIO.subtitulo}</p>
+          <h1 class="hoja-titulo">{titulo}</h1>
+        </div>
+        <p class="hoja-codigo">
+          <span class="hoja-cod">{codigo}</span>
+          <span>{t('ficha.version')} {fecha(actualizado)}</span>
+          <span>{estadoTexto}</span>
+        </p>
+      </header>
+      <p class="hoja-aviso-print" data-pagefind-ignore><strong>En revisión técnica:</strong> valores y datos pendientes de cotejar con el CEN y las normas citadas. Verifica siempre con la norma vigente.</p>
+      <div class="prose hoja-prose">
+        <slot />
+      </div>
+      <footer class="hoja-pie">
+        <span>{urlVisible}</span>
+        <span>{SITIO.avisoFicha}</span>
+        <span>{SITIO.derechos}</span>
+      </footer>
+    </article>
+
+    {lecciones.length > 0 && (
+      <section class="ficha-rel no-imprimir" aria-labelledby="ficha-rel-tit" data-pagefind-ignore>
+        <h2 id="ficha-rel-tit" class="ficha-rel-tit">{t('curso.leccionesRelacionadas')}</h2>
+        <ListaEntradas items={lecciones} indicador />
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-imprimir]').forEach((b) => {
+    b.hidden = false;
+    b.addEventListener('click', () => window.print());
+  });
+</script>
+
+<style>
+  .ficha-pagina { display: flex; flex-direction: column; gap: 20px; padding: 16px 0 64px; container-type: inline-size; }
+  .ficha-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .ficha-barra-izq { display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: 62ch; }
+  .ficha-barra .eyebrow { margin: 0; }
+  .ficha-acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .ficha-ayuda { margin: 0; font-size: 15px; color: var(--muted); }
+  .ficha-avisos:empty { display: none; }
+
+  /* Hoja en pantalla: versión oscura con proporción Carta. */
+  .hoja {
+    position: relative; width: 100%; max-width: 216mm; margin: 0 auto;
+    background: var(--panel); border: 1px solid var(--line-2); color: var(--fg);
+    padding: 28px 16px 20px;
+    display: flex; flex-direction: column;
+  }
+  .hoja::before {
+    content: ''; position: absolute; left: -1px; right: -1px; top: -1px; height: 6px;
+    background: repeating-linear-gradient(-45deg, var(--accent) 0 12px, var(--panel) 12px 24px);
+  }
+  .hoja[data-orientacion='horizontal'] { max-width: 279mm; }
+  .hoja-cab {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 16px; align-items: center;
+    padding-bottom: 14px; margin-bottom: 18px; border-bottom: 2px solid var(--accent);
+  }
+  .hoja-logo {
+    width: 40px; height: 40px; border: 2px solid var(--accent); color: var(--accent);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .hoja-tits { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .hoja-datos {
+    margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  }
+  .hoja-titulo { font-size: clamp(26px, 5vw, 40px); line-height: 1; }
+  .hoja-codigo {
+    grid-column: 1 / -1; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--muted);
+  }
+  .hoja-cod { color: var(--accent); border: 1px solid var(--accent); padding: 0 6px; }
+  /* Solo se muestra al imprimir (print.css) y únicamente si la ficha tiene marcas pendientes. */
+  .hoja-aviso-print { display: none; }
+  .hoja-prose { flex: 1 1 auto; min-width: 0; }
+  .hoja-pie {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px;
+    margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--line-2);
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere;
+  }
+  .ficha-rel { max-width: 216mm; width: 100%; margin: 12px auto 0; display: flex; flex-direction: column; gap: 12px; }
+  .ficha-rel-tit {
+    margin: 0; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent);
+  }
+
+  /* Proporción de la hoja como alto MÍNIMO (no aspect-ratio fijo): si el contenido no cabe, la hoja crece
+     en lugar de desbordarse sobre «Lecciones relacionadas» y el pie. 100cqi = ancho de .ficha-pagina. */
+  @media (min-width: 720px) {
+    .hoja { padding: 12mm 15mm; min-height: calc(min(100cqi, 216mm) * 279 / 216); }
+    .hoja[data-orientacion='horizontal'] { padding: 15mm 12mm; min-height: calc(min(100cqi, 279mm) * 216 / 279); }
+    .hoja[data-paginas='2'] { min-height: calc(min(100cqi, 216mm) * 558 / 216); }
+    .hoja-cab { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .hoja-codigo { grid-column: auto; flex-direction: column; align-items: flex-end; text-align: right; }
+  }
+</style>

@@ -1,0 +1,512 @@
+---
+modulo: fundamentos
+serie: C
+titulo: "Serie C — Avanzado y diagnóstico"
+descripcion: "Seis problemas de varios pasos: un calentador de 240 V en 208 V, un neutro abierto, el voltímetro en el mando, una planta lenta, una bobina de CA en CC y un banco de capacitores."
+estado: generado
+actualizado: 2026-11-19
+---
+
+Estos seis ejercicios mezclan varias lecciones del módulo y piden razonar, no solo sustituir en una fórmula. Haz el cálculo en papel, escribe tu resultado en el campo y abre la solución solo después. Si te trancas, repasa la lección del tema y vuelve.
+
+<Ejercicio id="EJ-M1-025" dificultad={3} tipo="diagnostico" respuesta={{valor:3380, unidad:'W', tolerancia:{rel:0.01}}} verificar={{expr:'208^2/(240^2/4500)'}}>
+<Enunciado>
+
+**El calentador que tarda en calentar.** En un edificio de Caracas alimentado con un sistema 208Y/120 V, una familia instala un calentador de agua que compró pensando en una casa de 120/240 V. A la semana se queja: el agua «tarda una eternidad» en calentarse.
+
+El electricista revisa el circuito: el interruptor automático (breaker) no dispara y las conexiones están firmes. <Revision id="ej-m1-025-r02" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Medición con el circuito energizado: confirmar las condiciones (personal calificado, EPP, instrumento de categoría adecuada) con el módulo 2.">Luego mide la tensión en los bornes del calentador: 208 V. Esa medición con tensión la hace solo personal calificado, con EPP, un instrumento de la categoría adecuada y siguiendo el procedimiento.</Revision>
+
+**Datos**
+
+- Placa del calentador: 4500 W a 240 V.
+- Tensión medida en sus bornes: 208 V, entre dos fases (L1 y L2) del sistema 208Y/120 V.
+- En una casa de 120/240 V, el mismo modelo calienta el tanque lleno en 60 min.
+- Supón que la resistencia del elemento no cambia con la tensión.
+
+**Se pide**
+
+1. La resistencia del elemento.
+2. La corriente y la potencia reales a 208 V. **Escribe la potencia en el campo, en W.**
+3. Cuánto tarda ahora en calentar el mismo tanque.
+4. ¿Está dañado el calentador? Justifica tu diagnóstico.
+
+</Enunciado>
+<Solucion>
+
+**1. Resistencia del elemento.** El elemento es una resistencia: lo que se mantiene fijo es $R$, no la potencia. De la placa:
+
+$$
+R = \frac{V_n^2}{P_n} = \frac{(240\ \text{V})^2}{4500\ \text{W}} = 12{,}8\ \Omega
+$$
+
+**2. Corriente y potencia a 208 V.**
+
+$$
+I = \frac{V}{R} = \frac{208\ \text{V}}{12{,}8\ \Omega} = 16{,}25\ \text{A} \approx 16{,}3\ \text{A}
+$$
+
+$$
+P = \frac{V^2}{R} = \frac{(208\ \text{V})^2}{12{,}8\ \Omega} = 3380\ \text{W}
+$$
+
+Comprobación: $P = V \cdot I = 208\ \text{V} \cdot 16{,}25\ \text{A} = 3380\ \text{W}$. Frente a la placa, el calentador entrega $(208/240)^2 = 0{,}751$, es decir, 75,1 % de su potencia: pierde casi la cuarta parte.
+
+**3. Tiempo de calentamiento.** Calentar el mismo tanque exige la misma energía, $E = P \cdot t$. A 240 V: $E = 4{,}5\ \text{kW} \cdot 1\ \text{h} = 4{,}5\ \text{kWh}$. A 208 V:
+
+$$
+t = \frac{E}{P} = \frac{4{,}5\ \text{kWh}}{3{,}38\ \text{kW}} = 1{,}331\ \text{h} \approx 79{,}9\ \text{min}
+$$
+
+Tarda unos 20 min más (33 % más). En la práctica algo más, porque el tanque pierde calor durante ese tiempo extra.
+
+**4. Diagnóstico.** El calentador no está dañado: se comporta como cualquier resistencia a menor tensión. El problema es de aplicación. En un sistema 208Y/120 V la tensión entre dos fases es $\sqrt{3} \cdot 120\ \text{V} = 207{,}8\ \text{V} \approx 208\ \text{V}$, no 240 V. La solución es un elemento para 208 V (consulta la placa y el manual del fabricante) o aceptar el tiempo mayor.
+
+Ojo con el caso contrario: un elemento de 4500 W a 208 V tiene $R = 208^2/4500 = 9{,}61\ \Omega$. Si ese calentador se muda a una casa de 240 V, entrega $240^2/9{,}61 \approx 5990\ \text{W}$: 33 % de exceso, y el elemento se quema pronto.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Suponer que la potencia de placa se mantiene** y calcular $I = 4500/208 = 21{,}6$ A → el elemento no «pide» 4500 W; su resistencia fija la corriente: 16,3 A.
+- **Reducir la potencia en proporción a la tensión** (208/240 = 86,7 %) → la potencia varía con el cuadrado de la tensión: 75,1 %.
+- **Culpar a la red por «baja tensión»** → 208 V es la tensión normal entre fases de un sistema 208Y/120 V.
+
+</ErroresComunes>
+
+**Norma.** <Revision id="ej-m1-025-r01" tipo="normativa" severidad="media" ref="CEN, Sección 422.13; CEN, Sección 110.3(B)" confianza="media" estado="pendiente" motivo="Contenido tomado de NEC 2005/2008 (422.13: calentador de almacenamiento de 450 L o menos como carga continua; 110.3(B): instalación según instrucciones). Cotejar con el texto del CEN 2009.">El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009), Sección 422.13, trata el calentador de agua de almacenamiento fijo de hasta 450 L como carga continua: su circuito derivado se dimensiona para no menos de 125 % de la corriente nominal del aparato. Además, todo equipo se instala según su placa y sus instrucciones (CEN, Sección 110.3(B)).</Revision>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-026" dificultad={3} tipo="escenario" respuesta={{valor:208.7, unidad:'V', tolerancia:{rel:0.01}}} verificar={{expr:'240*(120^2/300)/(120^2/2000+120^2/300)'}}>
+<Enunciado>
+
+**Neutro abierto en una casa de 120/240 V.** Una casa en Maracay recibe servicio monofásico trifilar 120/240 V: dos fases (L1 y L2) y el neutro. Una noche se suelta el neutro en la acometida. En ese momento están encendidos estos aparatos:
+
+**Datos**
+
+- Entre L1 y N: una plancha de 1200 W y una cafetera de 800 W (placa: 120 V).
+- Entre L2 y N: una lámpara incandescente de 100 W y un televisor de 200 W (placa: 120 V).
+- Tensión entre L1 y L2: 240 V.
+- Trata cada aparato como una resistencia fija calculada con su placa. En el televisor es solo una aproximación, pero sirve para ver qué pasa.
+- Supón que no queda ningún otro camino de retorno (por ejemplo, por el electrodo de puesta a tierra): así ves el peor caso.
+
+**Se pide**
+
+1. La resistencia equivalente de cada grupo (lado L1 y lado L2).
+2. La corriente en el neutro antes de la falla.
+3. Con el neutro abierto: la corriente, la tensión en cada grupo y la potencia en el lado del televisor. **Escribe en el campo la tensión que queda aplicada al televisor, en V.**
+4. ¿Qué ve el usuario y qué riesgo hay?
+
+</Enunciado>
+<Solucion>
+
+**1. Resistencias equivalentes.** Cada aparato: $R = V^2/P$ con $V = 120$ V.
+
+- Lado L1: plancha $120^2/1200 = 12\ \Omega$; cafetera $120^2/800 = 18\ \Omega$. En paralelo:
+
+$$
+R_A = \frac{12 \cdot 18}{12 + 18} = 7{,}2\ \Omega
+$$
+
+- Lado L2: lámpara $120^2/100 = 144\ \Omega$; televisor $120^2/200 = 72\ \Omega$. En paralelo:
+
+$$
+R_B = \frac{144 \cdot 72}{144 + 72} = 48\ \Omega
+$$
+
+Comprobación rápida: el lado L1 suma 2000 W, y $120^2/2000 = 7{,}2\ \Omega$; el lado L2 suma 300 W, y $120^2/300 = 48\ \Omega$.
+
+**2. Neutro sano.** Cada grupo tiene sus 120 V. $I_A = 120/7{,}2 = 16{,}7$ A e $I_B = 120/48 = 2{,}5$ A. En un sistema 120/240 V las corrientes de L1 y L2 van en sentidos opuestos por el neutro, así que este lleva la diferencia: $I_N = 16{,}7 - 2{,}5 = 14{,}2$ A.
+
+**3. Neutro abierto.** Sin neutro, y sin otro retorno, el camino es L1 → grupo A → punto común → grupo B → L2. Los dos grupos quedan **en serie** a 240 V:
+
+$$
+I = \frac{240\ \text{V}}{7{,}2\ \Omega + 48\ \Omega} = \frac{240\ \text{V}}{55{,}2\ \Omega} = 4{,}348\ \text{A} \approx 4{,}3\ \text{A}
+$$
+
+$$
+V_A = I \cdot R_A = 4{,}348\ \text{A} \cdot 7{,}2\ \Omega = 31{,}3\ \text{V}
+\qquad
+V_B = I \cdot R_B = 4{,}348\ \text{A} \cdot 48\ \Omega = 208{,}7\ \text{V}
+$$
+
+Ley de tensiones de Kirchhoff: $31{,}3 + 208{,}7 = 240$ V. Cuadra. La potencia en el lado del televisor:
+
+$$
+P_B = \frac{V_B^2}{R_B} = \frac{(208{,}7\ \text{V})^2}{48\ \Omega} = 907\ \text{W}
+$$
+
+Tres veces sus 300 W. En cambio, el lado de la plancha recibe 31,3 V y apenas consume 136 W.
+
+**4. Qué se ve y qué riesgo hay.** La lámpara brilla muchísimo y se funde. El televisor recibe 174 % de su tensión nominal: si su fuente es solo para 120 V (revisa su placa), puede dañarse en segundos. La plancha y la cafetera casi no calientan.
+
+El grupo **menos cargado** se lleva la mayor tensión, porque tiene la mayor resistencia. Si alguien apaga o enciende otro aparato, las tensiones vuelven a saltar: un neutro abierto produce tensiones erráticas.
+
+<Seguridad nivel="advertencia" titulo="Si sospechas un neutro abierto">
+<Revision id="ej-m1-026-r01" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Recomendación de actuación ante un neutro abierto y a quién reportarlo; confirmar la redacción con la práctica local de la distribuidora.">
+
+Bombillos que brillan de más en un lado y de menos en el otro, y que cambian al encender una carga grande, son la señal típica. Apaga el interruptor principal y llama a un electricista calificado. Si la falla está en la acometida, repórtala a la empresa distribuidora (CORPOELEC); no intentes repararla tú.
+
+</Revision>
+</Seguridad>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Suponer que cada lado sigue en 120 V** porque «el neutro viene del poste» → sin neutro, los dos grupos quedan en serie a 240 V.
+- **Pensar que el lado más cargado recibe más tensión** → es al revés: el grupo de menor potencia tiene mayor resistencia y se lleva la mayor parte de los 240 V.
+- **Sumar las corrientes de L1 y L2 en el neutro** (16,7 + 2,5 = 19,2 A) → en 120/240 V el neutro lleva la diferencia: 14,2 A.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-027" dificultad={3} tipo="lectura-de-esquema">
+<Enunciado>
+
+**La bobina que no recibe corriente.** El extractor de aire de un galpón en Valencia tiene arranque directo con mando a 120 V CA. Al pulsar -S2 «Marcha», -K1 no cierra y no se oye ningún zumbido. -H1 y -H2 siguen apagadas. El fusible -F3 está sano.
+
+Este es el esquema de mando. En la vía 1, los números 2, 3 y 4 junto a la línea son los conductores; los números 1 y 2 junto a -F3 son sus bornes, y los números 1, 2 y 3 bajo la barra N numeran las vías.
+
+```esquema titulo="Mando del extractor con conductores numerados" id="ej-m1-027-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Extractor"
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+potencia: directo Q1 K1 F2 M1
+```
+
+<Revision id="ej-m1-027-r01" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Medición con el mando energizado: confirmar la redacción de las condiciones (personal calificado, EPP, procedimiento) con el módulo 6.">
+
+Un técnico calificado, con EPP y siguiendo el procedimiento de la planta, mantiene pulsado -S2 y mide con un multímetro digital. Deja la punta negra fija en la barra N del tablero y mueve la roja:
+
+</Revision>
+
+| Punta roja en | Lectura |
+|---|---|
+| Barra L1 (después de -F3) | 120 V |
+| Conductor 2 | 120 V |
+| Conductor 3 | 120 V |
+| Conductor 4 (borne A1 de -K1) | 120 V |
+| Borne A2 de -K1 | 120 V |
+
+Después mide directamente entre A1 y A2 de -K1: **0 V**.
+
+**Se pide**
+
+1. Con la ley de tensiones de Kirchhoff, di en qué tramo del lazo aparecen los 120 V de la fuente.
+2. ¿Qué está abierto? ¿Por qué no puede ser la bobina?
+3. Si la bobina estuviera abierta, ¿qué leerías en A2 (respecto a N) y entre A1 y A2?
+4. ¿Cómo confirmas la falla sin tensión?
+
+</Enunciado>
+<Solucion>
+
+**1. Kirchhoff en el lazo.** Recorre el lazo desde L1, por la vía 1, hasta la barra N. La suma de las caídas es igual a la tensión de la fuente:
+
+$$
+V_{\text{F2}} + V_{\text{S1}} + V_{\text{S2}} + V_{\text{K1}} + V_{\text{ret}} = 120\ \text{V}
+$$
+
+donde $V_{\text{ret}}$ es la caída en el tramo de retorno, del borne A2 a la barra N. Cada caída es la diferencia entre las lecturas de sus dos extremos:
+
+- -F2 (95-96), de L1 al conductor 2: $120 - 120 = 0$ V → cerrado.
+- -S1 (11-12), del conductor 2 al 3: 0 V → cerrado.
+- -S2 (13-14) pulsado, del conductor 3 al 4: 0 V → cerrado.
+- Bobina de -K1, de A1 a A2: $120 - 120 = 0$ V (lo confirma la medición directa).
+- Retorno, de A2 a la barra N: $120 - 0 = 120$ V.
+
+Los 120 V completos aparecen en el retorno. Ahí está el circuito abierto.
+
+**2. Qué está abierto.** El tramo entre el borne A2 de -K1 y la barra N: el conductor cortado, su terminal flojo en A2 o su conexión suelta en la barra N.
+
+No circula corriente, y sin corriente ningún elemento sano tiene caída ($V = I \cdot R$ con $I = 0$). Por eso todos los puntos antes de la apertura quedan al potencial de L1, incluido A2: la bobina, sin corriente, «transmite» ese potencial. El multímetro digital casi no toma corriente, así que su lectura no cambia esto.
+
+No es la bobina: si estuviera abierta, A2 seguiría unido a N por un retorno sano y leería 0 V; los 120 V aparecerían entre A1 y A2. Aquí entre A1 y A2 hay 0 V: los dos extremos están al mismo potencial.
+
+**3. Con la bobina abierta** leerías: A2 respecto a N = 0 V; entre A1 y A2 = 120 V. La regla de taller es la misma: el elemento abierto es el que tiene **toda** la tensión entre sus bornes.
+
+**4. Confirmación sin tensión.** <Revision id="ej-m1-027-r02" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Referencia al trabajo sin tensión; el procedimiento completo de bloqueo y verificación se trata en el módulo 6.">Con el circuito desenergizado, bloqueado y con la ausencia de tensión comprobada con un probador, según el procedimiento de la planta (lo verás en el módulo 6), mide con el óhmetro entre el borne A2 y la barra N.</Revision> Si marca circuito abierto (OL), sigue el conductor, aprieta o rehace los terminales y vuelve a medir: debe dar casi 0 Ω. Comprueba también que la bobina tenga continuidad antes de volver a energizar.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Ver 120 V en A1 respecto a N y cambiar la bobina** → esa lectura solo dice que la tensión llega a A1; mide también entre A1 y A2 y en A2 respecto a N.
+- **Creer que «hay tensión» significa «hay corriente»** → un punto puede estar a 120 V sin que circule nada; lo que importa es dónde cae la tensión.
+- **Tomar como referencia un neutro cercano a la bobina** → si ese es justo el punto suelto, todas las lecturas engañan; usa la barra N del tablero.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-028" dificultad={3} tipo="calculo" respuesta={{valor:57.14, unidad:'Hz', tolerancia:{rel:0.01}}} verificar={{expr:'1/(2*8.75/1000)'}}>
+<Enunciado>
+
+**La planta que atrasa los relojes.** Durante un corte, un galpón de almacenamiento en Barquisimeto queda alimentado por su grupo electrógeno (planta eléctrica) de 4 polos. Los relojes de algunos equipos, que cuentan los ciclos de la red, se atrasan, y los ventiladores suenan más graves.
+
+<Revision id="ej-m1-028-r01" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Medición en un tomacorriente energizado: confirmar las condiciones (personal calificado, EPP, instrumento de categoría adecuada) con el módulo 2.">El técnico de mantenimiento, calificado, con EPP y un instrumento de la categoría adecuada, conecta un analizador de redes entre L1 y N de un tomacorriente de 120 V</Revision> y congela la forma de onda en la pantalla.
+
+**Datos**
+
+- Tiempo entre dos cruces por cero consecutivos de la onda: 8,75 ms.
+- Tensión pico a pico en la pantalla: 324 V.
+- La onda se ve senoidal, sin deformaciones.
+- Valores nominales de la planta: 120 V, 60 Hz, 4 polos.
+
+**Se pide**
+
+1. El periodo y la frecuencia de la planta. **Escribe la frecuencia en el campo, en Hz.**
+2. El valor pico y el valor eficaz (rms) de la tensión.
+3. La velocidad real de la planta y cuánto se alejan la frecuencia y la tensión de sus valores nominales.
+4. Cuántos minutos se atrasa en 1 h un reloj que cuenta los ciclos de la red.
+5. ¿Qué hay que ajustar en la planta?
+
+</Enunciado>
+<Solucion>
+
+**1. Periodo y frecuencia.** Entre dos cruces por cero consecutivos hay **medio** ciclo, no uno entero:
+
+$$
+T = 2 \cdot 8{,}75\ \text{ms} = 17{,}5\ \text{ms}
+\qquad
+f = \frac{1}{T} = \frac{1}{0{,}0175\ \text{s}} = 57{,}14\ \text{Hz}
+$$
+
+A 60 Hz el periodo sería $1/60 = 16{,}67$ ms.
+
+**2. Pico y eficaz.** El valor pico es la mitad del pico a pico; el eficaz de una senoide es el pico entre $\sqrt{2}$:
+
+$$
+V_p = \frac{V_{pp}}{2} = \frac{324\ \text{V}}{2} = 162\ \text{V}
+\qquad
+V_{\text{rms}} = \frac{V_p}{\sqrt{2}} = \frac{162\ \text{V}}{1{,}414} = 114{,}6\ \text{V}
+$$
+
+Con 120 V el pico sería $120 \cdot \sqrt{2} = 169{,}7$ V. La relación $V_p/\sqrt{2}$ vale solo porque la onda es senoidal.
+
+**3. Velocidad y desviaciones.** En un generador, $f = P \cdot n / 120$, donde $P$ es el número de polos y $n$ la velocidad en rpm. Despejando:
+
+$$
+n = \frac{120 \cdot f}{P} = \frac{120 \cdot 57{,}14}{4} = 1714\ \text{rpm}
+$$
+
+La nominal es $120 \cdot 60/4 = 1800$ rpm. Desviación de la frecuencia: $(57{,}14 - 60)/60 = -4{,}8\ \%$. Desviación de la tensión: $(114{,}6 - 120)/120 = -4{,}5\ \%$.
+
+**4. Atraso del reloj.** El reloj cuenta 60 ciclos como 1 s. En 1 h real recibe ciclos a 57,14 Hz, así que marca solo $60 \cdot 57{,}14/60 = 57{,}14$ min. Se atrasa $60 - 57{,}14 = 2{,}86$ min, casi 3 min por hora.
+
+**5. Qué ajustar.** La frecuencia depende solo de la velocidad del motor de la planta y del número de polos. Antes de ajustar, comprueba que la planta no esté sobrecargada: con un regulador de velocidad (gobernador) mecánico, la velocidad cae al subir la carga, y subirla solo escondería la sobrecarga. Si la carga está dentro de lo que indica la placa, ajusta el gobernador hasta 1800 rpm.
+
+La tensión depende de la excitación, que controla el regulador automático de tensión; revísala después de corregir la velocidad. Estos ajustes los hace personal calificado, según el manual del fabricante.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Tomar el tiempo entre dos cruces por cero como el periodo** → eso es medio ciclo; con 8,75 ms saldrían 114 Hz, un valor imposible para esta planta.
+- **Dividir el pico a pico entre $\sqrt{2}$** (324/1,414 = 229 V) → primero pasa a pico (÷ 2) y luego a eficaz (÷ $\sqrt{2}$).
+- **Subir la tensión para «arreglar» la frecuencia** → la frecuencia solo depende de la velocidad; se corrige en el gobernador.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-029" dificultad={3} tipo="diagnostico" respuesta={{valor:65.1, unidad:'W', tolerancia:{rel:0.02}}} verificar={{expr:'125^2/240'}}>
+<Enunciado>
+
+**La bobina que se quemó con «la misma tensión».** En una subestación cerca de Puerto Ordaz, el mando de los ventiladores de un transformador se alimenta del banco de baterías de 125 V CC. Al reemplazar un contactor, un técnico instala uno con bobina de 120 V CA, 60 Hz, porque «la tensión es casi la misma». A los pocos minutos la bobina huele a quemado y se abre.
+
+**Datos**
+
+- Placa de la bobina: 120 V CA, 60 Hz; consumo con el contactor cerrado (retención): 8 VA.
+- Resistencia de la bobina medida con el óhmetro, sin tensión: 240 Ω.
+- Tensión del banco de baterías: 125 V CC.
+- Modelo: con el contactor cerrado, la bobina es una $R$ en serie con una $X_L$ (desprecia las pérdidas en el hierro).
+- Los valores son de este ejercicio; los de un contactor real están en la hoja del fabricante.
+
+**Se pide**
+
+1. La corriente y la impedancia de la bobina en retención, a 120 V CA y 60 Hz.
+2. Su reactancia inductiva, su inductancia y el ángulo de desfase.
+3. La corriente y la potencia en la bobina con 125 V CC. **Escribe la potencia en CC en el campo, en W.**
+4. Compara con el calor que se produce en el cobre con CA y explica por qué se quemó.
+
+</Enunciado>
+<Solucion>
+
+**1. Corriente e impedancia en CA.**
+
+$$
+I = \frac{S}{V} = \frac{8\ \text{VA}}{120\ \text{V}} = 0{,}0667\ \text{A}
+\qquad
+Z = \frac{V}{I} = \frac{120\ \text{V}}{0{,}0667\ \text{A}} = 1800\ \Omega
+$$
+
+**2. Reactancia, inductancia y ángulo.** $R$ y $X_L$ forman un triángulo rectángulo con $Z$ como hipotenusa:
+
+$$
+X_L = \sqrt{Z^2 - R^2} = \sqrt{1800^2 - 240^2} = 1784\ \Omega
+$$
+
+$$
+L = \frac{X_L}{2 \pi f} = \frac{1784\ \Omega}{2 \pi \cdot 60\ \text{Hz}} = 4{,}73\ \text{H}
+$$
+
+$$
+\varphi = \arccos \frac{R}{Z} = \arccos \frac{240}{1800} = \arccos 0{,}133 = 82{,}3^\circ
+$$
+
+La corriente atrasa 82,3° respecto a la tensión: la bobina es casi pura inductancia. Lo que limita la corriente en CA es $X_L$, no $R$.
+
+**3. Con 125 V CC.** En corriente continua $f = 0$, así que $X_L = 2 \pi \cdot 0 \cdot L = 0$. Solo queda la resistencia del cobre:
+
+$$
+I = \frac{V}{R} = \frac{125\ \text{V}}{240\ \Omega} = 0{,}521\ \text{A}
+\qquad
+P = \frac{V^2}{R} = \frac{(125\ \text{V})^2}{240\ \Omega} = 65{,}1\ \text{W}
+$$
+
+**4. Por qué se quemó.** Con CA, el calor en el cobre es $P = I^2 R = (0{,}0667\ \text{A})^2 \cdot 240\ \Omega = 1{,}07$ W. Con CC son 65,1 W: unas 61 veces más calor, con una corriente 7,8 veces mayor. La bobina está hecha para disipar alrededor de 1 W; el esmalte del alambre se quema en minutos y la bobina se abre.
+
+La solución es una bobina para 125 V CC, o una que su fabricante declare apta para CC.
+
+El caso contrario también falla: una bobina de CC conectada a CA presenta una impedancia mucho mayor que su resistencia, toma poca corriente y el contactor no cierra bien o vibra.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Tomar la lectura del óhmetro como la impedancia en CA** → el óhmetro mide solo $R$ (240 Ω); en CA la bobina presenta 1800 Ω.
+- **Sumar $R$ y $X_L$ directamente** (240 + 1784) → están a 90°: $Z = \sqrt{R^2 + X_L^2}$.
+- **Pensar que «misma tensión» es «misma bobina»** → la bobina se diseña para el tipo de corriente y la frecuencia de su placa.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M1-030" dificultad={3} tipo="diseno" respuesta={{valor:71.0, unidad:'kVAR', tolerancia:{rel:0.02}}} verificar={{expr:'150*(tan(acos(0.78))-tan(acos(0.95)))'}}>
+<Enunciado>
+
+**Banco de capacitores para una planta de alimentos.** Una planta de alimentos en Valencia (Carabobo) tiene un tablero principal de 480 V trifásico, de un sistema 480Y/277 V, que alimenta bombas, compresores y transportadores. <Revision id="ej-m1-030-r03" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Instalación de un analizador en un tablero energizado: confirmar las condiciones (personal calificado, EPP, instrumento de categoría adecuada) con el módulo 2.">Personal calificado, con EPP y siguiendo el procedimiento de la planta, instaló un analizador de redes en el tablero y registró la hora de mayor carga.</Revision> Te piden diseñar la corrección del factor de potencia.
+
+**Datos**
+
+- Potencia activa: P = 150 kW; FP = 0,78 inductivo; tensión de línea: 480 V; 60 Hz.
+- Supón ondas senoidales, sin armónicos, de modo que FP = cos φ.
+- Meta: FP = 0,95 inductivo con un banco trifásico de capacitores conectado en triángulo (Δ) en el tablero principal.
+- Supón que el fabricante ofrece bancos en pasos de 25 kVAR (25, 50, 75 y 100 kVAR).
+
+**Se pide**
+
+1. La potencia aparente, la reactiva y la corriente de línea actuales.
+2. La potencia reactiva que debe aportar el banco para llegar a 0,95. **Escribe este valor en el campo, en kVAR.**
+3. El banco comercial que eliges, el FP que resulta y la nueva corriente de línea.
+4. La capacitancia de cada fase del banco, la corriente de cada capacitor y la corriente nominal de línea del banco.
+5. La ampacidad mínima de los conductores del banco según el CEN.
+
+</Enunciado>
+<Solucion>
+
+**1. Situación actual.**
+
+$$
+S_1 = \frac{P}{FP_1} = \frac{150\ \text{kW}}{0{,}78} = 192{,}3\ \text{kVA}
+\qquad
+Q_1 = P \cdot \tan \varphi_1 = 150 \cdot 0{,}8023 = 120{,}3\ \text{kVAR}
+$$
+
+donde $\varphi_1 = \arccos 0{,}78$. La corriente de línea:
+
+$$
+I_1 = \frac{S_1}{\sqrt{3} \cdot V_L} = \frac{192\,308\ \text{VA}}{\sqrt{3} \cdot 480\ \text{V}} = 231{,}3\ \text{A}
+$$
+
+**2. Potencia reactiva del banco.** La potencia activa no cambia al corregir; solo baja la reactiva. Con $\tan \varphi_2 = \tan(\arccos 0{,}95) = 0{,}3287$:
+
+$$
+Q_C = P \cdot (\tan \varphi_1 - \tan \varphi_2) = 150 \cdot (0{,}8023 - 0{,}3287) = 71{,}0\ \text{kVAR}
+$$
+
+<Herramienta tipo="calculadora" id="triangulo-de-potencias-y-correccion-fp">Repite este paso en modo trifásico con P = 150 kW, 480 V y FP de 0,78 a 0,95. El banco calculado debe salir de unos 71,0 kVAR.</Herramienta>
+
+**3. Banco comercial y resultado.** Eliges el paso inmediato superior: **75 kVAR** (tres pasos de 25 kVAR). Queda:
+
+$$
+Q_2 = 120{,}3 - 75 = 45{,}3\ \text{kVAR}
+\qquad
+S_2 = \sqrt{150^2 + 45{,}3^2} = 156{,}7\ \text{kVA}
+\qquad
+FP_2 = \frac{150}{156{,}7} = 0{,}957
+$$
+
+El FP queda en 0,957 inductivo: cumple la meta sin pasar a capacitivo. La nueva corriente:
+
+$$
+I_2 = \frac{156\,700\ \text{VA}}{\sqrt{3} \cdot 480\ \text{V}} = 188{,}5\ \text{A}
+$$
+
+Son 42,8 A menos (18,5 %), pero solo aguas arriba del banco. Las pérdidas en el cobre del transformador y en los conductores entre el transformador y el tablero principal van con $I^2$: bajan a $(188{,}5/231{,}3)^2 = 0{,}664$, alrededor de 34 % menos.
+
+Las pérdidas en el hierro (núcleo) del transformador no cambian, porque no dependen de la carga. Y los circuitos que salen del tablero hacia las bombas, los compresores y los transportadores siguen llevando la misma corriente: para aliviarlos, el capacitor tendría que ir junto a cada carga.
+
+**4. Capacitancia y corriente del banco.** En triángulo, cada capacitor queda entre dos fases, con los 480 V de línea, y aporta $75/3 = 25$ kVAR:
+
+$$
+X_C = \frac{V_L^2}{Q_{\text{fase}}} = \frac{(480\ \text{V})^2}{25\,000\ \text{VAR}} = 9{,}216\ \Omega
+\qquad
+C = \frac{1}{2 \pi f X_C} = \frac{1}{2 \pi \cdot 60 \cdot 9{,}216} = 287{,}8\ \mu\text{F}
+$$
+
+Si el banco fuera en estrella, cada capacitor tendría $480/\sqrt{3} = 277$ V y necesitaría el triple de capacitancia (863 µF) para los mismos kVAR. Por eso en baja tensión se prefiere el triángulo.
+
+Cada capacitor lleva su propia corriente; la corriente nominal de línea del banco es $\sqrt{3}$ veces mayor, como en toda carga en triángulo:
+
+$$
+I_{\text{cap}} = \frac{Q_{\text{fase}}}{V_L} = \frac{25\,000\ \text{VAR}}{480\ \text{V}} = 52{,}1\ \text{A}
+\qquad
+I_C = \frac{Q_C}{\sqrt{3} \cdot V_L} = \frac{75\,000\ \text{VAR}}{\sqrt{3} \cdot 480\ \text{V}} = 90{,}2\ \text{A}
+$$
+
+Comprobación: $\sqrt{3} \cdot 52{,}1\ \text{A} = 90{,}2\ \text{A}$. Por los conductores que llegan al banco circula la corriente de línea, 90,2 A.
+
+**5. Conductores del banco.** <Revision id="ej-m1-030-r01" tipo="normativa" severidad="alta" ref="CEN, Sección 460.8(A)" confianza="media" estado="pendiente" motivo="Factor de 135 % tomado de NEC 2005/2008, 460.8(A); cotejar con el texto del CEN 2009.">El CEN, Sección 460.8(A), pide que la ampacidad de los conductores de un capacitor no sea menor que 135 % de su corriente nominal: $1{,}35 \cdot 90{,}2\ \text{A} = 121{,}8\ \text{A}$.</Revision> El calibre se elige con las tablas de ampacidad del módulo 3.
+
+<Seguridad nivel="advertencia" titulo="Los capacitores guardan carga">
+<Revision id="ej-m1-030-r02" tipo="normativa" severidad="alta" ref="CEN, Sección 460.6(A)" confianza="media" estado="pendiente" motivo="Valores de descarga (50 V en 1 min, hasta 600 V) tomados de NEC 2005/2008, 460.6(A); cotejar con el texto del CEN 2009.">
+
+Un banco desconectado puede conservar una tensión peligrosa. Por eso el CEN, Sección 460.6(A), exige un medio de descarga que reduzca la tensión residual a 50 V o menos en 1 min después de desconectarlo.
+
+</Revision>
+<Revision id="ej-m1-030-r04" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Pasos previos para intervenir un banco de capacitores; el procedimiento completo de trabajo sin tensión se trata en el módulo 6.">
+
+Antes de tocarlo, desconéctalo, espera al menos el tiempo de descarga que indica el fabricante y comprueba con un probador que no queda tensión entre sus terminales (procedimiento completo en el módulo 6).
+
+</Revision>
+</Seguridad>
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Restar los factores de potencia** y multiplicar por S → la potencia del banco sale de la diferencia de las tangentes multiplicada por P.
+- **Usar S en lugar de P en la fórmula** → P es la única que no cambia al corregir; Q y S sí cambian.
+- **Olvidar el $\sqrt{3}$ en la corriente de línea** → en trifásico, $I = S/(\sqrt{3} \cdot V_L)$.
+- **Elegir un banco demasiado grande** → con poca carga el FP pasa a capacitivo y la tensión sube; por eso se elige el paso que deja el FP cerca de la meta, o un banco automático por pasos.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>

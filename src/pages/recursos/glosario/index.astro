@@ -1,0 +1,230 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/site/Breadcrumbs.astro';
+import { cargarGlosario } from '../../../components/curso/datos.ts';
+import { CATEGORIAS_GLOSARIO_UI, plural, t } from '../../../i18n/ui.ts';
+import { urlAbsoluta } from '../../../data/site.ts';
+
+const todos = await cargarGlosario();
+const publicos = todos.filter((x) => x.publica);
+const enPreparacion = todos.length - publicos.length;
+
+const ALFABETO = [...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'];
+const letraDe = (s: string): string => {
+  const c = s.trim().charAt(0).toUpperCase();
+  if (c === 'Ñ') return 'Ñ';
+  const base = c.normalize('NFD').replace(/\p{M}/gu, '');
+  return ALFABETO.includes(base) ? base : '#';
+};
+const normalizar = (s: string): string =>
+  s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim();
+const anclaLetra = (l: string): string => (l === '#' ? 'letra-otros' : l === 'Ñ' ? 'letra-enie' : `letra-${l.toLowerCase()}`);
+
+const grupos = new Map<string, typeof publicos>();
+for (const x of publicos) {
+  const l = letraDe(x.entrada.data.termino);
+  grupos.set(l, [...(grupos.get(l) ?? []), x]);
+}
+const letras = [...ALFABETO, '#'].filter((l) => l !== '#' || grupos.has('#'));
+const categorias = Object.keys(CATEGORIAS_GLOSARIO_UI).filter((c) => publicos.some((x) => x.entrada.data.categoria === c));
+
+const ld = {
+  '@type': 'DefinedTermSet',
+  '@id': `${urlAbsoluta('/recursos/glosario/')}#glosario`,
+  name: 'Glosario de electricidad industrial',
+  url: urlAbsoluta('/recursos/glosario/'),
+  inLanguage: 'es-VE',
+  hasDefinedTerm: publicos.map((x) => ({ '@type': 'DefinedTerm', name: x.entrada.data.termino, url: urlAbsoluta(x.url) })),
+};
+---
+<BaseLayout
+  titulo="Glosario de electricidad industrial"
+  descripcion="Glosario de electricidad industrial de la A a la Z: definiciones claras, símbolos, unidades, siglas y equivalentes en inglés usados en Venezuela."
+  jsonld={ld}
+>
+  <Breadcrumbs migas={[{ nombre: 'Inicio', url: '/' }, { nombre: 'Recursos', url: '/recursos/' }, { nombre: 'Glosario' }]} />
+  <header class="pagina-cab">
+    <p class="eyebrow">// Recursos · Glosario</p>
+    <h1>Glosario</h1>
+    <p class="lead">
+      Definiciones cortas de los términos del curso, con su símbolo, unidad y nombre en inglés. En las lecciones,
+      la primera aparición de cada término enlaza aquí.
+    </p>
+    <p class="seccion-nota">
+      {plural(publicos.length, 'término', 'términos')}{enPreparacion > 0 ? ` · ${enPreparacion} más en preparación` : ''}
+    </p>
+  </header>
+
+  {publicos.length === 0 ? (
+    <p class="seccion proximamente">{t('estado.proximamente')}</p>
+  ) : (
+    <div class="glosario" data-glosario>
+      <div class="glo-controles" data-glo-controles hidden>
+        <div class="glo-buscar">
+          <label for="glo-q">{t('glosario.buscar')}</label>
+          <input id="glo-q" type="search" autocomplete="off" placeholder="Por ejemplo: contactor, FP, ampacidad" data-glo-q />
+        </div>
+        <div class="glo-cats" role="group" aria-label={t('glosario.filtrar')}>
+          <button type="button" class="glo-cat" aria-pressed="true" data-glo-cat="">{t('glosario.todas')}</button>
+          {categorias.map((c) => (
+            <button type="button" class="glo-cat" aria-pressed="false" data-glo-cat={c}>{CATEGORIAS_GLOSARIO_UI[c]}</button>
+          ))}
+        </div>
+        <p class="glo-estado" role="status" aria-live="polite" data-glo-estado>{plural(publicos.length, 'término', 'términos')}</p>
+      </div>
+
+      <nav class="glo-az" aria-label={t('glosario.letras')}>
+        <ul>
+          {letras.map((l) => (
+            <li>
+              {grupos.has(l) ? (
+                <a href={`#${anclaLetra(l)}`} data-glo-letra={l}>{l === '#' ? '0–9' : l}</a>
+              ) : (
+                <span aria-hidden="true">{l}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {letras.filter((l) => grupos.has(l)).map((l) => (
+        <section class="glo-grupo" id={anclaLetra(l)} aria-labelledby={`${anclaLetra(l)}-tit`} data-glo-grupo={l}>
+          <h2 id={`${anclaLetra(l)}-tit`} class="glo-letra">{l === '#' ? '0–9' : l}</h2>
+          <ul class="glo-lista">
+            {grupos.get(l)!.map((x) => {
+              const d = x.entrada.data;
+              const busqueda = normalizar([d.termino, d.sigla ?? '', d.ingles ?? '', ...d.sinonimos, d.definicion].join(' '));
+              return (
+                <li class="glo-item" data-glo-cat={d.categoria} data-glo-texto={busqueda}>
+                  <div class="glo-item-cab">
+                    <a class="glo-termino" href={x.url}>{d.termino}</a>
+                    {d.sigla && d.sigla !== d.termino && <abbr class="glo-sigla">{d.sigla}</abbr>}
+                    <span class="glo-catetq">{CATEGORIAS_GLOSARIO_UI[d.categoria] ?? d.categoria}</span>
+                  </div>
+                  <p class="glo-def">{d.definicion}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+      <p class="glo-vacio" data-glo-vacio hidden>{t('glosario.sinResultados')}</p>
+    </div>
+  )}
+</BaseLayout>
+
+<script>
+  // Filtro local (mejora progresiva): sin JS se ve el glosario completo.
+  const raiz = document.querySelector<HTMLElement>('[data-glosario]');
+  if (raiz) {
+    const controles = raiz.querySelector<HTMLElement>('[data-glo-controles]')!;
+    const q = raiz.querySelector<HTMLInputElement>('[data-glo-q]')!;
+    const estado = raiz.querySelector<HTMLElement>('[data-glo-estado]')!;
+    const vacio = raiz.querySelector<HTMLElement>('[data-glo-vacio]')!;
+    const botones = Array.from(raiz.querySelectorAll<HTMLButtonElement>('button[data-glo-cat]'));
+    const items = Array.from(raiz.querySelectorAll<HTMLElement>('li[data-glo-texto]'));
+    const grupos = Array.from(raiz.querySelectorAll<HTMLElement>('[data-glo-grupo]'));
+    const letras = Array.from(raiz.querySelectorAll<HTMLAnchorElement>('[data-glo-letra]'));
+    const barra = raiz.querySelector<HTMLElement>('.glo-az');
+    controles.hidden = false;
+
+    // Alto real de la barra A–Z (fija desde 900 px): el foco y los saltos a letras quedan por debajo (WCAG 2.4.11).
+    if (barra && 'ResizeObserver' in window) {
+      new ResizeObserver(() => raiz.style.setProperty('--glo-az-h', `${Math.ceil(barra.offsetHeight)}px`)).observe(barra);
+    }
+
+    const normalizar = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').trim();
+    let categoria = '';
+    let temporizador = 0;
+
+    const aplicar = () => {
+      const texto = normalizar(q.value);
+      let visibles = 0;
+      for (const it of items) {
+        const ok = (!categoria || it.dataset.gloCat === categoria) && (!texto || (it.dataset.gloTexto ?? '').includes(texto));
+        it.hidden = !ok;
+        if (ok) visibles++;
+      }
+      const conItems = new Set<string>();
+      for (const g of grupos) {
+        const hay = g.querySelector('li[data-glo-texto]:not([hidden])') !== null;
+        g.hidden = !hay;
+        if (hay) conItems.add(g.dataset.gloGrupo ?? '');
+      }
+      for (const a of letras) a.classList.toggle('apagada', !conItems.has(a.dataset.gloLetra ?? ''));
+      vacio.hidden = visibles > 0;
+      estado.textContent = visibles === 1 ? '1 término' : `${visibles} términos`;
+    };
+
+    q.addEventListener('input', () => {
+      window.clearTimeout(temporizador);
+      temporizador = window.setTimeout(aplicar, 120);
+    });
+    for (const b of botones) {
+      b.addEventListener('click', () => {
+        categoria = b.dataset.gloCat ?? '';
+        for (const x of botones) x.setAttribute('aria-pressed', String(x === b));
+        aplicar();
+      });
+    }
+    const inicial = new URLSearchParams(location.search).get('q');
+    if (inicial) {
+      q.value = inicial;
+      aplicar();
+    }
+  }
+</script>
+
+<style>
+  .glosario { display: flex; flex-direction: column; gap: 8px; padding: 24px 0 64px; }
+  .glo-controles { display: flex; flex-direction: column; gap: 14px; padding-bottom: 8px; }
+  .glo-buscar { display: flex; flex-direction: column; gap: 6px; max-width: 520px; }
+  .glo-buscar label { font-size: 16px; font-weight: 500; }
+  .glo-buscar input {
+    height: 48px; padding: 0 14px; background: var(--input); border: 1px solid var(--field-border);
+    color: var(--fg); font-size: 17px; border-radius: 0;
+  }
+  .glo-cats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .glo-cat {
+    min-height: 36px; padding: 0 12px; background: transparent; border: 1px solid var(--line-2); color: var(--fg-2);
+    font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+  }
+  .glo-cat:hover { border-color: var(--line-3); color: #fff; }
+  .glo-cat[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .glo-cat[aria-pressed='true']::before { content: '✓ '; }
+  .glo-estado { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+  .glo-az { background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 6px 0; }
+  @media (min-width: 900px) {
+    .glo-az { position: sticky; top: var(--header-h); z-index: 5; }
+  }
+  .glo-az ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px; }
+  .glo-az a, .glo-az span {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; padding: 0 4px;
+    font-family: var(--mono); font-size: 14px;
+  }
+  .glo-az a { color: var(--fg); text-decoration: none; border: 1px solid var(--line-2); }
+  .glo-az a:hover { border-color: var(--accent); color: var(--accent); }
+  .glo-az a.apagada { color: var(--muted-2); border-style: dashed; }
+  .glo-az span { color: #5E6672; }
+  .glo-grupo { padding-top: 24px; }
+  /*
+   * Desde 900 px la barra A–Z es fija bajo la cabecera. scroll-margin-top se suma al scroll-padding-top de html
+   * (cabecera + 16 px) para que ni los grupos (saltos A–Z) ni los enlaces que reciben el foco (Tab y Mayús+Tab)
+   * queden tapados por la barra. --glo-az-h lo mide el script; sin JS, 88 px cubren la barra en dos filas.
+   */
+  .glosario { --glo-az-h: 88px; }
+  @media (min-width: 900px) {
+    .glo-grupo, .glo-grupo a, .glo-vacio { scroll-margin-top: calc(var(--glo-az-h) + 8px); }
+  }
+  .glo-letra { font-size: 40px; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .glo-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); column-gap: 32px; }
+  .glo-item { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+  .glo-item-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .glo-termino { font-weight: 600; font-size: 19px; color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 4px; }
+  .glo-termino:hover { color: #fff; }
+  .glo-sigla { font-family: var(--mono); font-size: 13px; color: var(--fg-2); text-decoration: none; }
+  .glo-catetq { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); }
+  .glo-def { margin: 0; font-size: 16px; line-height: 1.5; color: var(--muted); }
+  .glo-vacio { margin: 24px 0 0; color: var(--fg-2); }
+</style>

@@ -1,0 +1,232 @@
+---
+codigo: M2-L06
+titulo: "Medición de la resistencia de puesta a tierra"
+descripcion: "Mide un electrodo por caída de potencial y con telurómetro de pinza, comprueba la lectura con la regla del 62 % y júzgala frente al CEN."
+nivel: intermedio
+duracionMin: 40
+lecturaMin: 14
+objetivos:
+  - "Medir la resistencia de un electrodo por caída de potencial, con las sondas P y C en línea y a la distancia correcta."
+  - "Validar la lectura con la regla del 62 % y las mediciones al 52 % y al 72 % de la distancia."
+  - "Calcular la resistencia de un electrodo a partir de la lectura del telurómetro de pinza y explicar cuándo no sirve."
+  - "Decidir con la Sección 250.56 del CEN si una varilla necesita un electrodo suplementario."
+  - "Calcular la resistividad del suelo con el método de Wenner y anotar las condiciones de la medición."
+terminosClave:
+  - { slug: resistencia-de-puesta-a-tierra, definicion: "Resistencia entre un electrodo y la tierra lejana; casi toda está en el suelo de los primeros metros alrededor del electrodo." }
+  - { slug: telurometro, definicion: "Instrumento que hace circular una corriente alterna de prueba por el suelo y mide la tensión que produce para dar la resistencia de puesta a tierra." }
+  - { slug: metodo-de-caida-de-potencial, definicion: "Medición con tres puntos en línea: el electrodo E, una sonda de corriente C lejana y una sonda de potencial P entre ambos." }
+  - { slug: regla-del-62, definicion: "En suelo uniforme y con C bastante lejos, la lectura con P al 62 % de la distancia de E a C es la resistencia real del electrodo." }
+  - { slug: telurometro-de-pinza, definicion: "Telurómetro que abraza el conductor del electrodo y mide la resistencia de todo el lazo; necesita otras puestas a tierra en paralelo." }
+  - { slug: electrodo-suplementario, definicion: "Electrodo que se añade a una varilla, tubería o placa cuya resistencia no basta, según la Sección 250.56 del CEN." }
+prerrequisitos: [M1-L03, M2-L01, M2-L03]
+repasoDe: [M1-L03, M2-L03, M2-L05]
+herramientas:
+  - { tipo: calculadora, id: resistencias-serie-paralelo }
+practicas: [P04]
+fichas: [F18]
+normas: ["CEN, Sección 250.56", "CEN, Sección 250.24(A)", "CEN, Sección 250.4(A)(5)", "IEEE 81-2012", "IEEE 142-2007", "IEC 61557-5"]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+Después de una tormenta, en una estación de bombeo de Barquisimeto se queman dos variadores y el equipo de telemetría. El informe del año pasado dice «puesta a tierra: buena», pero no dice cuándo se midió, con qué método ni dónde se clavaron las picas. Sin esos datos, el número dice poco. En esta lección aprendes a medir un electrodo, a saber si la lectura vale y a juzgarla frente al Código Eléctrico Nacional (CEN, FONDONORMA 200:2009).
+
+## Antes de empezar
+
+<Comprueba pregunta="Tres resistencias de 30 Ω están en paralelo. ¿Cuánto vale la equivalente? ¿Y si añades una cuarta de 30 Ω?">Con ramas iguales, divide el valor de una rama entre el número de ramas: 10 Ω, y con la cuarta, 7,5 Ω. Cada rama nueva baja la equivalente (M1-L03). Lo usarás con el telurómetro de pinza.</Comprueba>
+
+<Comprueba pregunta="¿Por qué la pinza amperimétrica debe abrazar un solo conductor del circuito?">Porque mide la corriente neta que pasa por sus mandíbulas: con la fase y el neutro juntos, la ida y la vuelta se anulan y marca casi 0 A (M2-L03). El telurómetro de pinza usa el mismo principio.</Comprueba>
+
+## La resistencia de puesta a tierra y el telurómetro
+
+El electrodo de puesta a tierra, casi siempre una varilla, une la instalación con el suelo. Su resistencia de puesta a tierra es la oposición que encuentra la corriente para pasar del electrodo a la tierra lejana. El metal de la varilla casi no cuenta: la resistencia está en el suelo que la rodea, sobre todo en los primeros metros, donde la corriente atraviesa poco terreno.
+
+Un valor bajo ayuda a descargar al suelo las sobretensiones de rayos y maniobras y a fijar la tensión de la instalación respecto a tierra. <Revision id="m2-l06-r01" tipo="normativa" severidad="media" ref="CEN, Sección 250.4(A)(5)" confianza="media" estado="pendiente" motivo="Requisito tomado del NEC 2005/2008; confirmar numeración y redacción en el CEN 2009.">Pero no es el camino que hace disparar el interruptor automático en una falla: ese es el conductor de puesta a tierra de equipos (M3-L09). El CEN no admite el suelo como camino eficaz de la corriente de falla <Norma ref="CEN, Sección 250.4(A)(5)" />.</Revision>
+
+El óhmetro del multímetro no sirve: su corriente continua polariza el suelo húmedo, las tensiones galvánicas y las corrientes parásitas lo falsean, y no tiene una referencia lejana. Hace falta un telurómetro (medidor de puesta a tierra).
+
+El telurómetro hace circular una corriente alterna de prueba I entre el electrodo E y una sonda de corriente C, clavada lejos. Al mismo tiempo mide la tensión V que esa corriente produce entre E y una sonda de potencial P. Con la ley de Ohm obtiene la resistencia:
+
+<Formula nombre="Resistencia de puesta a tierra medida" variables={[{s:'R', d:'resistencia de puesta a tierra del electrodo', u:'Ω'}, {s:'V', d:'tensión entre E y la sonda P', u:'V'}, {s:'I', d:'corriente de prueba entre E y la sonda C', u:'A'}]}>
+
+$$
+R = \frac{V}{I}
+$$
+
+</Formula>
+
+<Revision id="m2-l06-r02" tipo="fabricante" severidad="media" ref="IEC 61557-5; instrucciones del fabricante" confianza="media" estado="pendiente" motivo="Frecuencia de prueba, filtrado y nombres de los bornes varían según el fabricante; confirmar con equipos comunes en el país.">
+El equipo trabaja a una frecuencia distinta de 60 Hz y de sus armónicos y filtra lo demás, para que las corrientes parásitas del suelo no falseen la lectura. Los bornes se llaman E, P y C; en algunos equipos, E, S y H.
+</Revision>
+
+<Figura src="./img/m2-l06-f01.svg" alt="Medición por caída de potencial. El telurómetro tiene tres bornes: E va a la varilla bajo prueba, P a una sonda de potencial clavada a 15,5 m y C a una sonda de corriente clavada a 25 m, las tres en línea recta. La corriente de prueba I recorre el suelo entre E y C; el equipo mide la tensión V entre E y P y calcula R = V/I." pie="Caída de potencial: C a 25 m del electrodo y P en la misma línea, al 62 % de esa distancia." />
+
+<Nota tipo="en-campo">Con tres bornes, la resistencia del cable que va a E se suma a la lectura: úsalo corto. Los telurómetros de cuatro bornes llevan un cable aparte para la tensión (ES) desde el electrodo y eliminan ese error.</Nota>
+
+<Comprueba pregunta="¿Por qué no basta medir con el óhmetro entre la varilla y una tubería metálica enterrada cercana?">Leerías la suma de dos resistencias de puesta a tierra en serie, la de la varilla y la de la tubería, falseada además por la corriente continua y las tensiones galvánicas. No sabrías cuánto le toca a la varilla.</Comprueba>
+
+## Caída de potencial: la meseta y la regla del 62 %
+
+Alrededor del electrodo, y también de la sonda C, hay una zona de influencia: el suelo donde está casi toda su resistencia. El método de caída de potencial (método de los tres puntos) da el valor correcto cuando P queda fuera de las dos zonas.
+
+Imagina que mueves P desde E hacia C y anotas la lectura en cada punto. Cerca de E sube rápido; en el medio se aplana en una meseta; cerca de C vuelve a subir, porque P entra en la zona de C. El valor de la meseta es la resistencia del electrodo. Si C está demasiado cerca, las zonas se solapan y no hay meseta: la lectura depende de dónde pongas P.
+
+<Figura src="./img/m2-l06-f02.svg" alt="Gráfico de la resistencia leída contra la posición de P, en porcentaje de la distancia de E a C. Con C lejos, la curva sube rápido cerca de E, queda casi plana en torno a 40 Ω entre el 25 y el 85 % y vuelve a subir cerca de C; las lecturas al 52, 62 y 72 % casi coinciden con los 40 Ω reales. Con C demasiado cerca, la curva sube todo el tiempo y no tiene meseta." pie="Con C lejos aparece la meseta: al 52, 62 y 72 % las lecturas casi coinciden. Sin meseta, ninguna lectura es confiable." />
+
+No hace falta trazar toda la curva. En un suelo uniforme, con C bastante lejos, la lectura con P al 62 % de la distancia de E a C coincide con la resistencia real: es la regla del 62 %. Para confirmar que estás en la meseta, mides también al 52 % y al 72 %.
+
+Otro detalle clave: el electrodo se mide suelto. Si sigue unido al neutro, la corriente de prueba se reparte por todos los electrodos conectados y lees un valor engañosamente bajo.
+
+<Pasos>
+
+1. Suelta el electrodo del sistema con el procedimiento de la sección Seguridad y limpia el punto de conexión.
+2. <Revision id="m2-l06-r03" tipo="fabricante" severidad="media" ref="IEEE 81-2012; guías de fabricantes de telurómetros" confianza="media" estado="pendiente" motivo="Distancia orientativa (unas 10 veces la longitud del electrodo) tomada de guías de fabricantes; la IEEE 81 no fija un único valor.">Clava C en línea recta, a unas 10 veces la longitud del electrodo: unos 25 m para una varilla de 2,4 m.</Revision>
+3. Clava P en la misma línea, al 62 % de esa distancia: 15,5 m. Mide con cinta, no a pasos. Para una varilla de 2,4 m, la pica de corriente C se coloca como en la práctica P04: a 25 m de E, con P al 62 %.
+4. Conecta E, P y C, mide y anota la lectura.
+5. Mueve P al 52 % y al 72 % de la distancia y mide otra vez.
+6. <Revision id="m2-l06-r04" tipo="fabricante" severidad="media" ref="IEEE 81-2012; guías de fabricantes de telurómetros" confianza="media" estado="pendiente" motivo="Criterio de aceptación de la comprobación al 52 % y 72 %; las guías no fijan un porcentaje único. Confirmar el criterio que se enseñará.">Si las tres lecturas difieren poco (unos pocos por ciento), vale la del 62 %. Si no, aleja C y repite.</Revision>
+7. Reconecta el electrodo, aprieta la conexión y anota fecha, clima, distancias y equipo.
+
+</Pasos>
+
+La regla supone suelo uniforme y un electrodo pequeño; para mallas grandes, como las de subestaciones, la IEEE 81 trae otras variantes.
+
+<Comprueba pregunta="Con C a solo 8 m de una varilla de 2,4 m mides 18 Ω con P al 52 %, 26 Ω al 62 % y 37 Ω al 72 %. ¿Cuál es la resistencia de la varilla?">Ninguna. La lectura cambia mucho al mover P: no hay meseta, porque C está demasiado cerca y las zonas de influencia se solapan. Aleja C, por ejemplo a 25 m, y repite.</Comprueba>
+
+## El telurómetro de pinza y sus límites
+
+El telurómetro de pinza mide sin soltar el electrodo y sin clavar picas: abrazas el conductor del electrodo y lees. Dentro tiene dos núcleos. Uno induce una pequeña tensión conocida en el conductor; el otro mide la corriente que esa tensión hace circular. El cociente es la resistencia de todo el lazo que recorre esa corriente, no solo la del electrodo.
+
+Ese lazo existe cuando el neutro tiene varias puestas a tierra. <Revision id="m2-l06-r05" tipo="normativa" severidad="media" ref="CEN, Sección 250.24(A)" confianza="media" estado="pendiente" motivo="Requisito tomado del NEC 2005/2008 y práctica general de las empresas de distribución; confirmar en el CEN 2009.">En baja tensión, el neutro se conecta a un electrodo en cada acometida <Norma ref="CEN, Sección 250.24(A)" />, y la empresa de distribución también lo pone a tierra en el transformador.</Revision> La corriente baja por tu electrodo, cruza el suelo, sube por los electrodos del transformador y de los vecinos y vuelve por el neutro.
+
+<Formula nombre="Lectura del telurómetro de pinza" variables={[{s:'R_{\\text{lect}}', d:'lectura de la pinza', u:'Ω'}, {s:'R_x', d:'resistencia del electrodo abrazado', u:'Ω'}, {s:'R_1 \\dots R_n', d:'resistencias de las demás puestas a tierra del neutro', u:'Ω'}]}>
+
+$$
+R_{\text{lect}} = R_x + \frac{1}{\dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots + \dfrac{1}{R_n}}
+$$
+
+</Formula>
+
+Con muchos electrodos en paralelo, su equivalente es pequeño y la lectura se acerca a $R_x$, siempre un poco por encima. El error va del lado seguro: si la pinza marca 20 Ω en un lazo que pasa por el suelo, el electrodo tiene menos. Sus límites:
+
+- **Sin lazo no mide.** En una varilla aislada, en una obra sin acometida o en un sistema con un solo electrodo, marca circuito abierto o un valor sin sentido.
+- **Con pocos electrodos, exagera.** El paralelo ya no es pequeño y se suma entero a la lectura.
+- **Un lazo metálico engaña.** Si el lazo se cierra por metal, como un puente de unión a la estructura o a una tubería conectada en los dos extremos, lees décimas de ohmio que parecen una tierra excelente.
+- <Revision id="m2-l06-r06" tipo="seguridad" severidad="media" ref="Instrucciones del fabricante del telurómetro de pinza" confianza="media" estado="pendiente" motivo="Práctica de medición: comprobar la corriente antes de medir la resistencia; el límite de corriente admisible depende de cada equipo.">**Mide antes la corriente.** Usa la función de amperímetro de la misma pinza: una corriente apreciable en el conductor del electrodo indica un problema, como un neutro flojo, y puede falsear la lectura.</Revision>
+
+<Figura src="./img/m2-l06-f03.svg" alt="Telurómetro de pinza en un sistema con varias puestas a tierra. La pinza abraza el conductor que baja del tablero principal al electrodo Rx. El neutro de la red une el tablero con el transformador y con dos vecinos, cada uno con su electrodo R1, R2 … Rn. La corriente que induce la pinza baja por Rx, vuelve por el suelo, sube por los otros electrodos y regresa por el neutro. En el circuito equivalente, Rx queda en serie con el paralelo de R1 … Rn." pie="La pinza mide todo el lazo: Rx en serie con el paralelo de las demás puestas a tierra del neutro." />
+
+<Comprueba pregunta="Pones la pinza en la varilla recién clavada de un galpón que aún no tiene acometida y marca «OL». ¿La varilla está mala?">No lo sabes. Sin acometida, el electrodo no forma lazo con ningún otro y la pinza no tiene por dónde hacer circular su corriente. Esa varilla se mide por caída de potencial.</Comprueba>
+
+## Juzgar el resultado: el CEN, la temporada y la resistividad
+
+<Revision id="m2-l06-r07" tipo="normativa" severidad="alta" ref="CEN, Sección 250.56" confianza="media" estado="pendiente" motivo="Texto tomado del NEC 2005/2008 (25 ohmios, electrodo adicional, separación de 1,8 m y su nota); confirmar redacción, valores y referencias cruzadas en el CEN 2009.">
+El CEN pide que un electrodo único de varilla, tubería o placa con más de 25 Ω se complemente con un electrodo suplementario de los tipos que admite la Sección 250.52 <Norma ref="CEN, Sección 250.56" />. Si son varillas, van separadas al menos 1,8 m, y una nota de la misma sección indica que con varillas largas conviene separarlas más. Con el suplementario instalado, la sección no exige bajar de 25 Ω.
+</Revision>
+
+Así, 25 Ω no es una meta de diseño ni garantiza seguridad. Las telecomunicaciones, la protección contra rayos o los equipos sensibles suelen pedir menos, pero eso lo fija su proyecto o su norma, no esta sección.
+
+La temporada pesa mucho. La resistividad del suelo depende sobre todo de la humedad y de las sales disueltas, y el mismo electrodo marca más en sequía que en lluvias. Mide en temporada seca, el peor caso, o anota que mediste en lluvias, y compara cada lectura con las de la misma temporada.
+
+Antes de clavar varillas conviene conocer el suelo. El método de Wenner mide su resistividad con cuatro picas en línea, separadas la misma distancia $a$: el telurómetro hace circular la corriente por las externas, C1 y C2, y mide la tensión entre las internas, P1 y P2.
+
+<Formula nombre="Resistividad del suelo por el método de Wenner" variables={[{s:'\\rho', d:'resistividad aparente del suelo', u:'Ω·m'}, {s:'a', d:'separación entre picas', u:'m'}, {s:'R', d:'lectura del telurómetro', u:'Ω'}]}>
+
+$$
+\rho = 2 \pi \cdot a \cdot R
+$$
+
+</Formula>
+
+<Revision id="m2-l06-r08" tipo="normativa" severidad="media" ref="IEEE 81-2012" confianza="media" estado="pendiente" motivo="Condición de validez de la fórmula simplificada de Wenner y regla práctica de la profundidad explorada; confirmar con la IEEE 81-2012.">
+La fórmula vale con las picas clavadas poco, a una profundidad muy pequeña comparada con $a$. El resultado representa, de forma aproximada, el suelo hasta una profundidad parecida a $a$; si repites con varias separaciones, obtienes un perfil del terreno.
+</Revision>
+
+Con ese perfil, el proyectista decide dónde y cuántas varillas instalar, o si conviene una más profunda.
+
+<Figura src="./img/m2-l06-f04.svg" alt="Método de Wenner: cuatro picas en línea recta, C1, P1, P2 y C2, separadas la misma distancia a. El telurómetro de cuatro bornes hace circular la corriente entre C1 y C2, las picas externas, y mide la tensión entre P1 y P2, las internas. La resistividad es ρ = 2·π·a·R." pie="Wenner: la corriente entra por las picas externas y la tensión se mide entre las internas." />
+
+<Comprueba pregunta="Con el método de Wenner y a = 4 m, el telurómetro marca 6 Ω. ¿Cuánto vale la resistividad? ¿Y qué indica si con a = 8 m sale bastante menor?">$\rho = 2\pi \cdot 4\ \text{m} \cdot 6\ \Omega \approx 150{,}8\ \Omega\cdot\text{m}$. Si con $a$ = 8 m sale menor, las capas más profundas conducen mejor, y una varilla más larga o más profunda daría menos resistencia.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Electrodo de una estación de bombeo medido por caída de potencial" verificar={[{expr:'0.52*25', esperado:13}, {expr:'0.62*25', esperado:15.5}, {expr:'0.72*25', esperado:18}, {expr:'(32.0-31.2)/31.2*100', esperado:2.564}, {expr:'(31.2-30.6)/31.2*100', esperado:1.923}]}>
+  <Datos>Varilla de 2,4 m · conductor del electrodo suelto, sin corriente (comprobado con la pinza) · telurómetro de tres bornes · C a 25 m · lecturas: 30,6 Ω con P a 13 m; 31,2 Ω con P a 15,5 m; 32,0 Ω con P a 18 m · marzo, temporada seca.</Datos>
+  <Paso n="1" titulo="Comprueba las posiciones de P">$0{,}52 \cdot 25\ \text{m} = 13\ \text{m}$; $0{,}62 \cdot 25\ \text{m} = 15{,}5\ \text{m}$; $0{,}72 \cdot 25\ \text{m} = 18\ \text{m}$ <Porque>Las tres lecturas tienen que estar en la recta de E a C, al 52, 62 y 72 % de la distancia.</Porque></Paso>
+  <Paso n="2" titulo="Calcula cuánto se apartan las lecturas extremas">$\dfrac{32{,}0 - 31{,}2}{31{,}2} \cdot 100 = 2{,}6\ \%$ y $\dfrac{31{,}2 - 30{,}6}{31{,}2} \cdot 100 = 1{,}9\ \%$ <Porque>Si P está en la meseta, moverla un 10 % de la distancia casi no cambia la lectura.</Porque></Paso>
+  <Paso n="3" titulo="Decide si la medición vale">Las diferencias son de unos pocos por ciento: hay meseta. $R = 31{,}2\ \Omega$, la lectura al 62 %. <Porque>La lectura sube poco y de forma pareja de 52 a 72 %, como la curva con C lejos de la figura.</Porque></Paso>
+  <Paso n="4" titulo="Compara con el CEN"><Revision id="m2-l06-r09" tipo="normativa" severidad="alta" ref="CEN, Sección 250.56" confianza="media" estado="pendiente" motivo="Mismo criterio que m2-l06-r07 (texto del NEC 2005/2008); confirmar contra el CEN 2009.">31,2 Ω es más que 25 Ω: la varilla sola no basta y hace falta un electrodo suplementario, a no menos de 1,8 m <Norma ref="CEN, Sección 250.56" />.</Revision> <Porque>La medición se hizo en temporada seca, el peor caso: en lluvias marcaría menos, pero la decisión se toma con el valor más alto.</Porque></Paso>
+  <Resultado>R = 31,2 Ω en temporada seca. Hace falta un electrodo suplementario.</Resultado>
+  <Comprobacion>La lectura sube poco, de 30,6 a 32,0 Ω, al alejar P de E, como en la meseta de la figura ✓. La del 62 % queda entre las otras dos ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Lectura del telurómetro de pinza en un galpón">
+  <Paso n="1" visible>Con el telurómetro de pinza en el conductor del electrodo de un galpón lees 22,6 Ω. El neutro de la red tiene otras 8 puestas a tierra, de unos 25 Ω cada una. La lectura es $R_x$ más el paralelo de esas 8.</Paso>
+  <Paso n="2" oculto respuesta="3.1" unidad="Ω" tolerancia="0.05">Calcula el paralelo de las 8 puestas a tierra de 25 Ω.</Paso>
+  <Paso n="3" oculto respuesta="19.5" unidad="Ω" tolerancia="0.1">Despeja la resistencia del electrodo: $R_x = R_{\text{lect}} - R_{\text{paralelo}}$.</Paso>
+  <Paso n="4" oculto pregunta="¿Necesita electrodo suplementario? ¿Y qué marcaría la pinza si se robaran los conductores de 6 de esos 8 electrodos?"><Revision id="m2-l06-r10" tipo="normativa" severidad="alta" ref="CEN, Sección 250.56" confianza="media" estado="pendiente" motivo="Mismo criterio que m2-l06-r07; confirmar contra el CEN 2009.">No lo necesita: 19,5 Ω no pasa de 25 Ω.</Revision> La lectura de 22,6 Ω ya lo decía, porque la pinza siempre marca algo más que $R_x$. Con solo 2 electrodos de 25 Ω en el lazo, el paralelo sube a 12,5 Ω y la pinza marcaría unos 32 Ω: el mismo electrodo parecería malo.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m2-l06-r11" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Calendario aproximado de las temporadas y regionalismos «verano» e «invierno»; varía por región.">
+En buena parte del país la temporada seca va más o menos de diciembre a abril y la de lluvias, de mayo a noviembre, con diferencias entre regiones. En el habla común la seca se llama «verano» y la lluviosa, «invierno», aunque no tengan que ver con la temperatura.
+</Revision>
+
+Una medición de agosto puede salir bastante mejor que una de marzo en el mismo electrodo. Anota siempre el mes y si había llovido.
+
+<Revision id="m2-l06-r12" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Robo de conductores de cobre de puesta a tierra en postes y acometidas; práctica reportada en muchas zonas, sin dato oficial citado.">
+En muchas zonas se roban el conductor de cobre que baja por el poste hasta la varilla, y a veces la varilla. Para el telurómetro de pinza, eso significa menos electrodos en el lazo y lecturas más altas; para la instalación, un neutro peor puesto a tierra.
+</Revision>
+
+En el taller, con instructor, mides un electrodo real por caída de potencial en la práctica P04.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="Soltar el electrodo y medir en campo">
+- <Revision id="m2-l06-r13" tipo="seguridad" severidad="alta" confianza="media" estado="pendiente" motivo="Procedimiento para desconectar el conductor del electrodo: riesgo de tensión peligrosa si circula corriente por él; el procedimiento completo de bloqueo y etiquetado se trata en el módulo 6.">Antes de soltar el electrodo, mide con la pinza la corriente en su conductor, aunque tu instalación esté apagada: puede venir del neutro de la red. Si hay corriente, no lo sueltes, porque al abrirlo puede aparecer una tensión peligrosa entre los extremos. Suéltalo solo sin corriente, con la instalación desenergizada, bloqueada y etiquetada (módulo 6), y reconéctalo antes de reenergizar. Si no se puede, mide con la pinza o con un telurómetro de método selectivo.</Revision>
+- <Revision id="m2-l06-r14" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Prácticas de campo con el telurómetro: tormentas, servicios enterrados y tensión de prueba en las picas.">No midas con tormenta eléctrica cerca: un rayo eleva el potencial del suelo y de los cables de prueba. Antes de clavar picas, averigua por dónde pasan cables y tuberías enterrados. Durante la prueba, que nadie toque las picas ni los cables: el equipo aplica tensión entre ellos.</Revision>
+- <Revision id="m2-l06-r15" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Medición dentro de tableros con tensión y cerca de subestaciones; remite a M2-L01 y al módulo 6.">Poner la pinza dentro de un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento (M2-L01). Cerca de subestaciones, una falla puede elevar el potencial del suelo y de las picas: allí la medición sigue un procedimiento propio.</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Creer que el CEN exige 25 Ω en toda puesta a tierra** → <Revision id="m2-l06-r16" tipo="normativa" severidad="alta" ref="CEN, Sección 250.56" confianza="media" estado="pendiente" motivo="Mismo criterio que m2-l06-r07; confirmar contra el CEN 2009.">la Sección 250.56 pide un electrodo suplementario cuando una varilla, tubería o placa sola pasa de 25 Ω; instalado ese electrodo, no exige llegar a 25 Ω.</Revision>
+- **Medir por caída de potencial sin soltar el electrodo** → lees el paralelo de todos los electrodos unidos por el neutro, un valor engañosamente bajo. Suéltalo con el procedimiento de Seguridad.
+- **Aceptar una sola lectura con P al 62 %** → mide también al 52 % y al 72 %. Si cambian mucho, no hay meseta: aleja C y repite.
+- **Confiar en una lectura de pinza muy baja** → puede ser un lazo metálico; y en un electrodo aislado la pinza no mide. Ante la duda, confirma por caída de potencial.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="resistencias-serie-paralelo">Modela la lectura de un telurómetro de pinza: un electrodo de 20 Ω en serie con 8 puestas a tierra de 25 Ω en paralelo. Escribe `20 + (25 // 25 // 25 // 25 // 25 // 25 // 25 // 25)`. Resultado esperado: 23,1 Ω. Luego deja solo dos de 25 Ω en el paralelo: 32,5 Ω, un error de 12,5 Ω sobre el electrodo.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- La resistencia de puesta a tierra está en el suelo alrededor del electrodo; se mide con un telurómetro (R = V/I con corriente alterna), nunca con el óhmetro.
+- Caída de potencial: electrodo suelto, C lejos y en línea, P al 62 % de la distancia, y comprobación al 52 % y al 72 %.
+- Sin meseta no hay lectura válida: aleja C y repite.
+- El telurómetro de pinza mide el electrodo más el paralelo de las otras puestas a tierra: necesita un neutro con varios electrodos y no sirve en uno aislado.
+- Si una varilla sola pasa de 25 Ω, el CEN (Sección 250.56) pide un electrodo suplementario. Mide en temporada seca y anota las condiciones.
+</Resumen>
+
+<FichaDescarga id="f18-puesta-a-tierra" />
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Secciones 250.4(A)(5), 250.24(A), 250.52 y 250.56.
+- IEEE Std 81-2012: medición de la resistividad del suelo y de la impedancia de puesta a tierra. Referencia internacional usada en la industria venezolana.
+- IEEE Std 142-2007 (Libro Verde): puesta a tierra de sistemas industriales y comerciales. Referencia internacional.
+- IEC 61557-5: equipos para medir la resistencia de puesta a tierra en baja tensión.
+- Práctica P04 del sitio: medición de puesta a tierra por caída de potencial.

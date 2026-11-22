@@ -1,0 +1,25 @@
+---
+/**
+ * <Autoevaluacion /> (global en MDX, sin props).
+ * Deduce el id de la lección de la URL (/cursos/<modulo>/<leccion>/ → «<modulo>/<leccion>»),
+ * carga getEntry('quizzes', id) y muestra el quiz. Si la lección no tiene quiz.yaml, no muestra nada.
+ */
+import { getEntry } from 'astro:content';
+import Quiz from '../quiz/Quiz.astro';
+
+const m = /^\/cursos\/([^/]+)\/([^/]+)(?:\/(?:index\.html)?)?$/.exec(decodeURI(Astro.url.pathname));
+const leccionId = m ? `${m[1]}/${m[2]}` : null;
+const entrada = leccionId ? await getEntry('quizzes', leccionId) : undefined;
+---
+
+{entrada && leccionId && (
+  <section class="autoevaluacion" id="autoevaluacion" aria-labelledby="autoevaluacion-titulo">
+    <h2 id="autoevaluacion-titulo">Autoevaluación</h2>
+    <Quiz quiz={entrada.data} leccionId={leccionId} />
+  </section>
+)}
+
+<style>
+  .autoevaluacion { margin-block: 48px 32px; }
+  .autoevaluacion h2 { margin: 0 0 8px; }
+</style>

@@ -1,0 +1,24 @@
+# Términos que usa M6-L04 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: inventario-de-energias
+    termino: "inventario de energías"
+    ingles: "energy inventory"
+    categoria: seguridad
+    definicion: "Lista de todas las fuentes de energía de una máquina (eléctrica, mecánica, neumática, hidráulica, gravedad, térmica), con su punto de aislamiento y la forma de comprobar que quedó en cero."
+    relacionados: [bloqueo-y-etiquetado, energia-almacenada]
+    leccion: M6-L04
+  - slug: intento-de-arranque
+    termino: "intento de arranque"
+    ingles: "try-start"
+    categoria: seguridad
+    definicion: "Prueba del bloqueo que consiste en accionar el mando normal del equipo, con todos a distancia segura, para comprobar que no se mueve; no sustituye la medición de ausencia de tensión."
+    relacionados: [bloqueo-y-etiquetado, verificacion-de-ausencia-de-tension]
+    leccion: M6-L04
+  - slug: persona-autorizada
+    termino: "persona autorizada"
+    ingles: "authorized employee"
+    categoria: seguridad
+    definicion: "Trabajador designado y capacitado para aplicar el bloqueo y etiquetado; en un bloqueo grupal, quien coordina el registro y el retiro ordenado de los candados."
+    relacionados: [bloqueo-grupal, caja-de-bloqueo-grupal, persona-calificada]
+    leccion: M6-L04

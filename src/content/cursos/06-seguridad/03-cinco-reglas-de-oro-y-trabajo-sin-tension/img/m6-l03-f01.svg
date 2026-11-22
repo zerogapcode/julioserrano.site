@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 430" role="img" font-family="JetBrains Mono, monospace">
+<title>Las cinco reglas de oro en orden: desconectar, bloquear, verificar ausencia de tensión, poner a tierra y en cortocircuito, proteger lo cercano</title>
+<g stroke="var(--line-2)" stroke-width="1">
+<line x1="14" y1="86" x2="446" y2="86"/>
+<line x1="14" y1="172" x2="446" y2="172"/>
+<line x1="14" y1="258" x2="446" y2="258"/>
+<line x1="14" y1="344" x2="446" y2="344"/>
+</g>
+<g fill="none" stroke="var(--accent)" stroke-width="2">
+<circle cx="34" cy="43" r="14"/>
+<circle cx="34" cy="129" r="14"/>
+<circle cx="34" cy="215" r="14"/>
+<circle cx="34" cy="301" r="14"/>
+<circle cx="34" cy="387" r="14"/>
+</g>
+<g font-size="14" font-weight="700" fill="var(--accent)" text-anchor="middle">
+<text x="34" y="48">1</text>
+<text x="34" y="134">2</text>
+<text x="34" y="220">3</text>
+<text x="34" y="306">4</text>
+<text x="34" y="392">5</text>
+</g>
+<!-- 1 seccionador abierto -->
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linecap="round">
+<line x1="70" y1="56" x2="86" y2="56"/>
+<line x1="86" y1="56" x2="108" y2="32"/>
+<line x1="112" y1="56" x2="128" y2="56"/>
+</g>
+<g fill="var(--fg-2)"><circle cx="86" cy="56" r="3"/><circle cx="112" cy="56" r="3"/></g>
+<!-- 2 candado -->
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linejoin="round">
+<rect x="82" y="124" width="32" height="26" rx="3"/>
+<path d="M88 124 V114 a10 10 0 0 1 20 0 V124"/>
+</g>
+<circle cx="98" cy="137" r="3" fill="var(--fg-2)"/>
+<!-- 3 probador -->
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linecap="round">
+<rect x="72" y="196" width="52" height="28" rx="4"/>
+<line x1="84" y1="224" x2="76" y2="244"/>
+<line x1="112" y1="224" x2="120" y2="244"/>
+</g>
+<text x="98" y="215" font-size="14" fill="var(--ok)" text-anchor="middle">0 V</text>
+<!-- 4 tierra -->
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linecap="round">
+<line x1="98" y1="272" x2="98" y2="296"/>
+<line x1="78" y1="296" x2="118" y2="296"/>
+<line x1="85" y1="304" x2="111" y2="304"/>
+<line x1="92" y1="312" x2="104" y2="312"/>
+</g>
+<!-- 5 barrera -->
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linecap="round">
+<line x1="76" y1="362" x2="76" y2="406"/>
+<line x1="120" y1="362" x2="120" y2="406"/>
+<line x1="76" y1="372" x2="120" y2="372"/>
+<line x1="76" y1="392" x2="120" y2="392"/>
+<line x1="76" y1="392" x2="120" y2="372"/>
+<line x1="76" y1="372" x2="120" y2="392"/>
+</g>
+<g font-size="14" font-weight="700" fill="var(--fg)">
+<text x="150" y="38">Desconectar</text>
+<text x="150" y="124">Impedir reconexión</text>
+<text x="150" y="210">Verificar ausencia</text>
+<text x="150" y="296">Poner a tierra</text>
+<text x="150" y="382">Proteger y delimitar</text>
+</g>
+<g font-size="12" fill="var(--fg-2)">
+<text x="150" y="58">Abre todas las fuentes</text>
+<text x="150" y="76">de tensión.</text>
+<text x="150" y="144">Bloqueo y etiqueta en cada</text>
+<text x="150" y="162">punto abierto.</text>
+<text x="150" y="230">Probador de dos polos:</text>
+<text x="150" y="248">vivo, muerto, vivo.</text>
+<text x="150" y="316">Y en cortocircuito, donde</text>
+<text x="150" y="334">corresponda.</text>
+<text x="150" y="402">Barreras y señales para el</text>
+<text x="150" y="420">área de trabajo.</text>
+</g>
+</svg>

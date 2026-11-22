@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" role="img" font-family="JetBrains Mono, monospace" font-size="12">
+<title>El mismo circuito C2 dibujado en unifilar (una sola línea con tres marcas) y en multifilar (fase, neutro y tierra por separado, cada uno a su barra)</title>
+<!-- Títulos -->
+<g fill="var(--fg)" font-size="13" font-weight="500" text-anchor="middle">
+<text x="96" y="20">Unifilar</text>
+<text x="340" y="20">Multifilar</text>
+</g>
+<path d="M200 8 V322" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 5"/>
+<!-- ============ UNIFILAR ============ -->
+<path d="M30 52 H162" stroke="var(--fg)" stroke-width="5" stroke-linecap="square"/>
+<text x="30" y="42" fill="var(--muted)">ST-1</text>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linecap="round">
+<path d="M96 52 V74"/>
+<path d="M96 102 V240"/>
+<path d="M56 240 H136"/>
+<path d="M56 240 V263 M136 240 V263"/>
+</g>
+<path d="M96 74 A14 14 0 0 1 96 102" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<g fill="var(--fg)">
+<circle cx="96" cy="74" r="2.5"/><circle cx="96" cy="102" r="2.5"/><circle cx="96" cy="240" r="3.5"/>
+</g>
+<g stroke="var(--fg-2)" stroke-width="2">
+<path d="M88 160 L104 152 M88 168 L104 160 M88 176 L104 168"/>
+</g>
+<!-- Símbolo de tomacorriente doble -->
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<circle cx="56" cy="274" r="11"/>
+<circle cx="136" cy="274" r="11"/>
+<path d="M40 270 H72 M40 278 H72"/>
+<path d="M120 270 H152 M120 278 H152"/>
+</g>
+<g fill="var(--fg)">
+<text x="118" y="86">C2</text>
+<text x="118" y="102" fill="var(--muted)">1P 20 A</text>
+<text x="114" y="164">3 × 12 AWG</text>
+<text x="114" y="180" fill="var(--muted)">F, N y T</text>
+<text x="96" y="310" text-anchor="middle">Toma 1 · Toma 2</text>
+</g>
+<!-- ============ MULTIFILAR ============ -->
+<g stroke="var(--fg)" stroke-width="4" stroke-linecap="square">
+<path d="M232 48 H372"/>
+<path d="M232 64 H336"/>
+<path d="M232 80 H310"/>
+<path d="M232 96 H272"/>
+</g>
+<g fill="var(--fg)" text-anchor="end">
+<text x="225" y="52">L1</text>
+<text x="225" y="68">L2</text>
+<text x="225" y="84">N</text>
+<text x="225" y="100">T</text>
+</g>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M352 48 V110"/>
+<path d="M352 138 V200 H444"/>
+<path d="M296 80 V224 H444"/>
+<path d="M258 96 V248 H444"/>
+</g>
+<path d="M352 110 A14 14 0 0 1 352 138" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<!-- Tomacorrientes con sus bornes -->
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<rect x="384" y="186" width="24" height="76" rx="3"/>
+<rect x="432" y="186" width="24" height="76" rx="3"/>
+</g>
+<g fill="var(--fg)">
+<circle cx="352" cy="48" r="3.5"/><circle cx="296" cy="80" r="3.5"/><circle cx="258" cy="96" r="3.5"/>
+<circle cx="352" cy="110" r="2.5"/><circle cx="352" cy="138" r="2.5"/>
+<circle cx="396" cy="200" r="3.5"/><circle cx="396" cy="224" r="3.5"/><circle cx="396" cy="248" r="3.5"/>
+<circle cx="444" cy="200" r="3.5"/><circle cx="444" cy="224" r="3.5"/><circle cx="444" cy="248" r="3.5"/>
+</g>
+<g fill="var(--fg)">
+<text x="374" y="122">C2</text>
+<text x="374" y="138" fill="var(--muted)">1P 20 A</text>
+<text x="360" y="195">F</text>
+<text x="360" y="219">N</text>
+<text x="360" y="243">T</text>
+<text x="396" y="282" text-anchor="middle">1</text>
+<text x="444" y="282" text-anchor="middle">2</text>
+<text x="420" y="300" text-anchor="middle">Tomas</text>
+</g>
+<g fill="var(--muted)">
+<text x="232" y="300">• = conexión</text>
+<text x="232" y="316">F fase · N neutro · T tierra</text>
+</g>
+</svg>

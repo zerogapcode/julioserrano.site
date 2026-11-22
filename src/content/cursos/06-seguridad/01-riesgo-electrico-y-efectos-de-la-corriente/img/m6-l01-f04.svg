@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" role="img" font-family="JetBrains Mono, monospace">
+<title>Arco eléctrico dentro de un tablero</title>
+<defs>
+<marker id="m6l01f04-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+</marker>
+</defs>
+<rect x="20" y="24" width="250" height="230" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="26" y="18" font-size="12" fill="var(--muted)">Tablero (vista de lado)</text>
+<g fill="var(--fg-2)">
+<rect x="60" y="44" width="14" height="190"/><rect x="130" y="44" width="14" height="190"/><rect x="200" y="44" width="14" height="190"/>
+</g>
+<g font-size="12" fill="var(--fg)" text-anchor="middle">
+<text x="67" y="272">L1</text><text x="137" y="272">L2</text><text x="207" y="272">L3</text>
+</g>
+<polyline points="74,130 90,118 104,142 116,120 130,132" fill="none" stroke="var(--fault)" stroke-width="3" stroke-linejoin="round"/>
+<g stroke="var(--fault)" stroke-width="2" stroke-linecap="round">
+<line x1="102" y1="100" x2="102" y2="84"/><line x1="76" y1="104" x2="66" y2="94"/><line x1="128" y1="104" x2="138" y2="94"/><line x1="86" y1="160" x2="78" y2="172"/><line x1="120" y1="160" x2="128" y2="172"/>
+</g>
+<text x="102" y="198" font-size="12" fill="var(--fault)" text-anchor="middle">arco</text>
+<line x1="270" y1="90" x2="270" y2="190" stroke="var(--off)" stroke-width="6" stroke-dasharray="14 8"/>
+<g stroke="var(--accent)" stroke-width="2" fill="none" stroke-linecap="round">
+<line x1="150" y1="110" x2="256" y2="110" marker-end="url(#m6l01f04-fl)"/>
+<line x1="150" y1="130" x2="256" y2="130" marker-end="url(#m6l01f04-fl)"/>
+<line x1="150" y1="150" x2="256" y2="150" marker-end="url(#m6l01f04-fl)"/>
+</g>
+<circle cx="400" cy="124" r="10" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<line x1="400" y1="134" x2="400" y2="186" stroke="var(--fg)" stroke-width="2"/>
+<line x1="400" y1="148" x2="372" y2="170" stroke="var(--fg)" stroke-width="2"/>
+<line x1="400" y1="148" x2="428" y2="170" stroke="var(--fg)" stroke-width="2"/>
+<line x1="400" y1="186" x2="386" y2="226" stroke="var(--fg)" stroke-width="2"/>
+<line x1="400" y1="186" x2="414" y2="226" stroke="var(--fg)" stroke-width="2"/>
+<path d="M286 96 C300 124 300 156 286 184" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M300 84 C322 120 322 160 300 196" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 4"/>
+<g font-size="13" font-weight="bold" fill="var(--fg)">
+<text x="10" y="298">Relámpago de arco: luz y calor.</text>
+<text x="10" y="318">Explosión de arco: presión y metal fundido.</text>
+</g>
+<text x="330" y="256" font-size="12" fill="var(--muted)" text-anchor="middle">Persona frente</text>
+<text x="330" y="272" font-size="12" fill="var(--muted)" text-anchor="middle">al tablero</text>
+</svg>

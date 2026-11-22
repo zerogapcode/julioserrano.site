@@ -1,0 +1,33 @@
+# Términos que usa M1-L01 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: electron-libre
+    termino: "electrón libre"
+    ingles: "free electron"
+    categoria: fundamentos
+    definicion: "Electrón de un metal que no queda atado a su átomo y puede moverse por el material; su movimiento ordenado es la corriente eléctrica."
+    sinonimos: ["electrones libres"]
+    relacionados: [corriente-electrica, conductor, carga-electrica]
+    leccion: M1-L01
+  - slug: circuito-cerrado
+    termino: "circuito cerrado"
+    ingles: "closed circuit"
+    categoria: fundamentos
+    definicion: "Camino continuo que sale de un borne de la fuente, pasa por la carga y regresa al otro borne; solo por él puede circular corriente."
+    sinonimos: ["circuitos cerrados"]
+    relacionados: [circuito-abierto, corriente-electrica]
+    leccion: M1-L01
+  - slug: coeficiente-de-temperatura-de-la-resistencia
+    termino: "coeficiente de temperatura de la resistencia"
+    ingles: "temperature coefficient of resistance"
+    categoria: fundamentos
+    definicion: "Fracción en que cambia la resistencia de un material por cada grado de temperatura (símbolo α); en el cobre, cerca de 0,4 % por grado a 20 °C."
+    relacionados: [resistividad, resistencia-electrica]
+    leccion: M1-L01
+  - slug: seccion-transversal
+    termino: "sección transversal"
+    ingles: "cross-sectional area"
+    categoria: fundamentos
+    definicion: "Área del corte perpendicular de un conductor, en mm² o en circular mils; con el mismo material y la misma longitud, a mayor sección, menor resistencia."
+    relacionados: [calibre, awg, resistividad]
+    leccion: M1-L01

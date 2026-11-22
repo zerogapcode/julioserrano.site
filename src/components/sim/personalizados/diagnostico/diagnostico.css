@@ -1,0 +1,59 @@
+/*
+ * SIM-05 banco de diagnóstico: solo lo que no da sim.css. Todo bajo .dx (este CSS llega a todas las
+ * páginas de simuladores por el glob de simuladores personalizados).
+ */
+.dx .dx-sintoma { margin: 16px 16px 0; }
+.dx .dx-sesion { flex: 1 1 100%; }
+
+/* Lo que ves en el tablero */
+.dx .dx-ind { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font: 13px/1.45 var(--mono); }
+.dx .dx-ind li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg-2); }
+.dx .dx-ind strong { font-weight: 500; color: var(--muted); text-align: right; }
+.dx .dx-ind li.is-on strong { color: var(--accent); }
+.dx .dx-ind li.is-on strong::before { content: '● '; }
+.dx .dx-ind li.is-falla strong { color: var(--fault); }
+.dx .dx-ind li.is-falla strong::before { content: '▲ '; }
+
+/* Puntas en el circuito de potencia (conductores) */
+.dx [data-lienzo='potencia'] [data-node] { cursor: crosshair; }
+.dx [data-lienzo='potencia'] [data-node].dx-roja { stroke: var(--stop); stroke-width: 4; }
+.dx [data-lienzo='potencia'] [data-node].dx-negra { stroke: var(--fg); stroke-width: 4; stroke-dasharray: 4 3; }
+
+/* Botón de prueba manual */
+.dx [data-dx='manual'][aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+
+/* Tus mediciones */
+.dx .dx-cuaderno { margin: 0; }
+.dx .dx-lista { margin: 0 12px 12px; padding: 0; list-style: none; display: grid; gap: 4px; max-height: 260px; overflow-y: auto; font: 13px/1.45 var(--mono); }
+.dx .dx-lista:empty::before { content: 'Todavía no has medido nada.'; color: var(--muted-2); }
+.dx .dx-lista li {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr) auto;
+  gap: 2px 10px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg-2);
+}
+.dx .dx-n { color: var(--muted); }
+.dx .dx-lect { color: var(--accent); font-weight: 500; text-align: right; white-space: nowrap; }
+.dx .dx-sit { grid-column: 2 / -1; color: var(--muted-2); font-size: 12.5px; }
+
+/* Diagnóstico e informe */
+.dx .dx-pista { margin: 0; font-size: 15px; line-height: 1.5; color: var(--info); }
+.dx .dx-pista:empty { display: none; }
+.dx .dx-ruta-caja { overflow-x: auto; margin: 0 0 10px; }
+.dx .dx-ruta { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+.dx .dx-ruta caption { text-align: left; padding: 0 0 6px; font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.dx .dx-ruta th, .dx .dx-ruta td { padding: 6px 8px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.dx .dx-ruta th { font: 500 12px/1.4 var(--mono); color: var(--muted); }
+.dx .dx-ruta td:first-child { font-family: var(--mono); color: var(--muted); }
+.dx .dx-ruta td:nth-child(3) { font-family: var(--mono); white-space: nowrap; }
+.dx .dx-ruta td:last-child { font-family: var(--mono); white-space: nowrap; color: var(--fg-2); }
+.dx .dx-porque { display: block; margin-top: 2px; color: var(--muted); font-size: 13.5px; }
+.dx .dx-descuentos { margin: 0; padding-left: 1.2em; font: 13px/1.5 var(--mono); color: var(--muted); }
+.dx .dx-ver { padding: 0 2px; }
+
+@media (max-width: 600px) {
+  .dx .dx-sintoma { margin: 12px 12px 0; }
+}

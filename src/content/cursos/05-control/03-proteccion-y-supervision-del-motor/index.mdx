@@ -1,0 +1,242 @@
+---
+codigo: M5-L03
+titulo: "Protección del motor: térmico, guardamotor y red"
+descripcion: "Ajusta el relé térmico y su clase de disparo, elige entre térmico, guardamotor y relé electrónico, y protege el motor de fallas de red con un relé de supervisión."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Ajustar el dial de un relé térmico con la corriente de placa y verificar el tope del CEN, Sección 430.32(A)(1)."
+  - "Elegir la clase de disparo 10, 20 o 30 según el tiempo de arranque de la máquina."
+  - "Comparar el relé térmico, el guardamotor, el relé electrónico y el relé de termistores PTC."
+  - "Conectar en el mando un relé de supervisión de red con sus contactos 11-14 y 11-12."
+  - "Calcular el desbalance de tensión de una red y su efecto en la potencia útil del motor."
+terminosClave:
+  - { slug: rele-termico, definicion: "Relé que mide la corriente del motor con bimetales y abre su contacto 95-96 cuando la sobrecarga dura demasiado." }
+  - { slug: clase-de-disparo, definicion: "Número (10, 20, 30) que fija el tiempo máximo de disparo del relé con 7,2 veces la corriente de ajuste." }
+  - { slug: rearme-automatico, definicion: "Modo en que el relé vuelve solo a su posición al enfriarse; con mando de dos hilos, el motor puede arrancar sin aviso." }
+  - { slug: guardamotor, definicion: "Interruptor automático para motores con disparo térmico ajustable contra sobrecarga y disparo magnético contra cortocircuito." }
+  - { slug: rele-de-termistor-ptc, definicion: "Relé que mide la resistencia de sondas PTC dentro del devanado y dispara cuando el devanado se calienta demasiado." }
+  - { slug: rele-de-supervision-de-red, definicion: "Relé que vigila la red trifásica (falta y secuencia de fases, tensión, asimetría) y abre el mando si algo falla." }
+prerrequisitos: [M4-L05, M5-L01, M5-L02]
+repasoDe: [M2-L03, M4-L05]
+herramientas:
+  - { tipo: simulador, id: arranque-directo, retos: [r2, r4] }
+  - { tipo: calculadora, id: corriente-de-motor-y-protecciones }
+  - { tipo: calculadora, id: desbalance-de-tension }
+practicas: [P14]
+fichas: [F09]
+normas: ["CEN, Sección 430.32", "CEN, Sección 430.43", "IEC 60947-4-1", "IEC 60947-2", "IEC 60947-8"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En una estación de bombeo de Anzoátegui, el motor de 40 HP de la bomba principal se quemó un domingo. El relé térmico estaba bien ajustado, pero la red pasó horas con una fase caída en el transformador del poste. El motor siguió girando en dos fases hasta recalentarse. Un relé de supervisión de red de bajo costo habría parado la bomba en segundos. En esta lección aprendes qué protege cada aparato y qué no.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿Con qué corriente se ajusta la protección contra sobrecarga de un motor: la de placa o la de la Tabla 430.250?">Con la corriente de placa. La de tabla sirve para los conductores, la protección contra cortocircuito y el desconectador (M4-L05).</Comprueba>
+
+<Comprueba pregunta="Si intercambias dos fases cualesquiera de la alimentación de un motor trifásico, ¿qué le pasa?">Gira al revés: cambia la secuencia de fases. Por eso se comprueba con un secuencímetro antes de acoplar una bomba o un compresor (M2-L03).</Comprueba>
+
+## El relé térmico: bimetal, ajuste y rearme
+
+El relé térmico (-F2) protege el motor contra la sobrecarga: una corriente algo mayor que la nominal que dura minutos y recalienta el devanado. Por cada fase hay un calefactor que lleva la corriente del motor y calienta un bimetal, una lámina de dos metales que se dilatan distinto. Al calentarse, el bimetal se curva y empuja una barra de disparo.
+
+Cuando la barra llega al punto que fijaste con el dial, el mecanismo conmuta los contactos auxiliares. El NC 95-96, en serie con la bobina de -K1, se abre y el contactor desconecta el motor. El NA 97-98 se cierra y enciende la lámpara de falla -H2. El relé no corta la corriente del motor: lo hace el contactor.
+
+<Figura src="./img/m5-l03-f01.svg" alt="Principio del relé térmico: la corriente de cada fase calienta un bimetal; los tres bimetales empujan la barra de disparo, el mecanismo ajustado con el dial Ir abre el contacto NC 95-96 y cierra el NA 97-98, y el botón de rearme devuelve el mecanismo a su posición." pie="El relé térmico por dentro: calefactores, bimetales, barra de disparo y contactos 95-96 y 97-98." />
+
+<Revision id="m5-l03-r01" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Porcentajes tomados del NEC 2005/2008; en src/data/tablas no hay transcripción de 430.32 para cotejarlos con el CEN 2009.">
+El dial se pone, por lo general, en la corriente de placa. El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) fija el tope: 125 % de la corriente de placa si el factor de servicio es 1,15 o más, o si la placa marca un aumento de temperatura de 40 °C o menos; 115 % en los demás motores <Norma ref="CEN, Sección 430.32(A)(1)" />.
+</Revision>
+
+Muchos relés térmicos traen además una compensación de temperatura ambiente y una sensibilidad a la pérdida de fase: un mecanismo diferencial que dispara antes cuando un bimetal se queda atrás. Qué trae cada modelo lo dice su hoja técnica.
+
+Después de disparar, el relé hay que rearmarlo. En **rearme manual**, alguien pulsa el botón azul cuando el bimetal se enfría. En **rearme automático**, el relé vuelve solo a su posición.
+
+<Revision id="m5-l03-r02" tipo="normativa" severidad="alta" ref="CEN, Sección 430.43" confianza="media" estado="pendiente" motivo="Texto resumido del NEC 2005/2008, Sección 430.43; confirmar numeración y redacción en el CEN 2009.">
+Con mando de dos hilos, el rearme automático hace que el motor arranque solo en cuanto el relé se enfría. El CEN no permite instalar un motor que pueda rearrancar solo si ese rearranque puede herir a una persona <Norma ref="CEN, Sección 430.43" />. En máquinas con operador, deja el relé en manual.
+</Revision>
+
+<Comprueba pregunta="El relé -F2 dispara por sobrecarga. ¿Qué aparato abre la corriente del motor y qué contacto se lo ordena?">El contactor -K1. -F2 abre su NC 95-96, que está en serie con la bobina de -K1; la bobina pierde tensión y -K1 abre sus contactos principales.</Comprueba>
+
+## Clases de disparo: 10, 20 y 30
+
+Al arrancar, un motor toma de 5 a 8 veces su corriente de placa durante unos segundos. El relé tiene que dejar pasar ese arranque sin disparar, pero sin dejar que el motor se cocine si el rotor queda trabado. La clase de disparo dice cuánto aguanta el relé con mucha corriente.
+
+<Revision id="m5-l03-r03" tipo="tabla" severidad="alta" ref="IEC 60947-4-1, tabla de clases de disparo" confianza="media" estado="pendiente" motivo="Límites de tiempo de las clases 10, 20 y 30 a 7,2 veces el ajuste, desde frío, según IEC 60947-4-1; no hay tabla transcrita en src/data/tablas.">
+
+<Tabla titulo="Tiempo de disparo con 7,2 veces la corriente de ajuste, desde frío" fuente="IEC 60947-4-1">
+
+| Clase | Dispara después de | Y antes de | Uso típico |
+|---|---|---|---|
+| 10 | 4 s | 10 s | Bombas, ventiladores pequeños, compresores |
+| 20 | 6 s | 20 s | Ventiladores grandes, mezcladoras |
+| 30 | 9 s | 30 s | Molinos, centrífugas, arranques muy pesados |
+
+</Tabla>
+
+</Revision>
+
+<Figura src="./img/m5-l03-f02.svg" alt="Curvas de disparo esquemáticas de las clases 10 y 20: a más corriente, menos tiempo. Con 7,2 veces el ajuste, la clase 10 dispara entre 4 y 10 s y la clase 20 entre 6 y 20 s; con 1,05 veces el ajuste no dispara." pie="Curvas esquemáticas de las clases 10 y 20. Las reales están en la hoja técnica de cada relé." />
+
+La curva es de tiempo inverso: con poca sobrecarga, el relé tarda minutos; con mucha, segundos. El mínimo de cada clase es lo que importa para elegir. Si el arranque de tu máquina dura más que el tiempo mínimo de disparo de la clase, el relé puede saltar en cada arranque.
+
+<Revision id="m5-l03-r04" tipo="fabricante" severidad="media" ref="Hoja técnica del motor y del relé" confianza="media" estado="pendiente" motivo="El tiempo de rotor bloqueado admisible y la curva del relé dependen del fabricante.">
+Subir de clase no es gratis: el motor también tiene que aguantar ese tiempo. Comprueba en la hoja técnica del motor su tiempo admisible con rotor bloqueado; si es menor que el de la clase elegida, hace falta otro método de arranque.
+</Revision>
+
+<Comprueba pregunta="Un molino tarda 12 s en arrancar. ¿Sirve un relé clase 20?">No es seguro: la clase 20 puede disparar desde los 6 s con 7,2 veces el ajuste. Hace falta clase 30 (mínimo de 9 s) y comprobar que el motor aguanta ese arranque.</Comprueba>
+
+## Guardamotor, relé electrónico y termistores PTC
+
+El guardamotor (-Q1) es un interruptor automático hecho para motores. Reúne un disparo térmico ajustable contra sobrecarga, casi siempre clase 10, y un disparo magnético contra cortocircuito. También sirve para seccionar el motor a mano. Con un contactor -K1 aguas abajo, el guardamotor protege y el contactor maniobra desde la botonera.
+
+```esquema titulo="Guardamotor y contactor: -Q1 protege, -K1 maniobra" id="m5-l03-f03"
+alimentacion: 120 V CA, F3
+F3 = fusible
+Q1 = guardamotor
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: Q1[13-14] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] H1
+via: Q1[97-98] H2
+potencia: directo Q1 K1 M1
+```
+
+En el esquema, el auxiliar 13-14 de -Q1 va en serie con el mando: si el guardamotor está abierto, -K1 no puede cerrar. El contacto de señal 97-98 se cierra solo cuando -Q1 dispara y enciende -H2. Así distingues un disparo de una apertura a mano.
+
+<Revision id="m5-l03-r05" tipo="normativa" severidad="media" ref="CEN, Sección 430.52; IEC 60947-2; IEC 60947-4-1" confianza="baja" estado="pendiente" motivo="Si un guardamotor puede servir como protección del circuito ramal depende de su certificación; confirmar el criterio en el CEN 2009 y en las hojas del fabricante.">
+Un guardamotor solo reemplaza a los fusibles o al interruptor del circuito ramal si está certificado para esa función y para la corriente de cortocircuito disponible. Si no, lleva aguas arriba la protección contra cortocircuito que indique el fabricante.
+</Revision>
+
+El relé electrónico de sobrecarga mide la corriente con transformadores de corriente en lugar de bimetales. Suele permitir elegir la clase, detecta la pérdida de fase y el desbalance de corriente, y no depende de la temperatura del tablero. Cuesta más, pero su rango de ajuste es más amplio.
+
+<Revision id="m5-l03-r06" tipo="fabricante" severidad="media" ref="IEC 60947-8; hoja técnica del relé de termistores" confianza="media" estado="pendiente" motivo="Umbrales típicos de los relés de termistores tipo A; confirmar con la norma y el fabricante.">
+Los relés de corriente no ven todo. Un ventilador tapado, un ambiente muy caliente o muchos arranques por hora calientan el devanado sin subir la corriente. Para eso están las sondas PTC dentro del devanado y su relé de termistores: dispara cuando la resistencia del lazo pasa de unos 3600 Ω y deja rearmar cuando baja de unos 1600 Ω.
+</Revision>
+
+<Comprueba pregunta="Con el motor parado, -H2 está encendida y la palanca de -Q1 está en posición intermedia. ¿Qué pasó?">-Q1 disparó (por sobrecarga o cortocircuito): su 97-98 cerró y su 13-14 abrió el mando. Antes de rearmarlo, busca la causa.</Comprueba>
+
+## Relés de supervisión de red
+
+El relé térmico protege contra lo que pasa en el motor. El relé de supervisión de red (-F4) vigila lo que llega de la red: falta de fase, secuencia invertida, subtensión, sobretensión y asimetría entre fases. Se alimenta de las tres fases y actúa sobre el mando antes de que el motor sufra.
+
+Trabaja con seguridad positiva: su relé interno está energizado mientras la red está sana. Por eso su contacto conmutado se usa así: el NA 11-14 en serie con la bobina de -K1, cerrado con la red bien, y el NC 11-12 para encender -H3 «Falla de red». Si el propio -F4 pierde alimentación, cae y para el motor: la falla queda del lado seguro.
+
+```esquema titulo="Relé de supervisión -F4 en el mando: 11-14 en serie y 11-12 a la lámpara" id="m5-l03-f04"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F4 = rele-supervision "Supervisión de red"
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+H3 = lampara ambar "Falla de red"
+retardo: F4 5s
+via: F4[11-14] {1} F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+via: F4[11-12] H3
+potencia: directo Q1 K1 F2 M1
+```
+
+<Revision id="m5-l03-r07" tipo="fabricante" severidad="media" ref="Hoja técnica del relé de supervisión" confianza="media" estado="pendiente" motivo="Funciones, rangos de ajuste y definición de asimetría varían entre modelos.">
+Los ajustes dependen del modelo: umbrales de tensión, porcentaje de asimetría, retardo de disparo y retardo de reconexión. Lee cómo define el fabricante la asimetría, porque no todos usan la misma fórmula.
+</Revision>
+
+Conéctalo aguas abajo de los fusibles o del guardamotor, para que vea también un fusible fundido. Con el motor girando, la fase perdida puede quedar con tensión que regenera el propio motor; un relé que solo mide tensión puede no notarlo, y la detección de asimetría ayuda.
+
+El retardo de reconexión espera unos segundos o minutos después de que vuelve la red. Evita que el motor arranque en medio de una red inestable y, con retardos distintos en cada equipo, que todos arranquen a la vez.
+
+<Comprueba pregunta="¿Por qué -F4 usa su NA 11-14 en serie con la bobina y no su NC 11-12?">Porque su relé está energizado con la red sana: el 11-14 está cerrado en servicio normal y se abre con una falla o si -F4 pierde alimentación. El 11-12 haría lo contrario: dejaría arrancar con la red mala.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Relé térmico para el extractor de una nave" verificar={[{expr:'1.25*24.6', esperado:30.75}, {expr:'1.2*24.6', esperado:29.52}, {expr:'6*24.6', esperado:147.6}, {expr:'147.6/24.6', esperado:6}]}>
+  <Datos>Motor -M1: 20 HP (15 kW), 460 V · corriente de placa 24,6 A · FS 1,15 · corriente de arranque medida: 6 veces la de placa · el extractor tarda 5 s en arrancar · mando de tres hilos.</Datos>
+  <Paso n="1" titulo="Ajusta el dial">$I_r = I_{\text{placa}} = 24{,}6\ \text{A}$ <Porque>Es el criterio habitual de los fabricantes: el relé ya dispara con un exceso moderado sostenido.</Porque></Paso>
+  <Paso n="2" titulo="Verifica el tope del CEN">$I_{\text{máx}} = 1{,}25 \cdot 24{,}6\ \text{A} = 30{,}75\ \text{A} \approx 30{,}8\ \text{A}$ <Porque>FS de 1,15: aplica el 125 % de la Sección 430.32(A)(1), en revisión técnica (m5-l03-r01).</Porque></Paso>
+  <Paso n="3" titulo="Corriente de arranque en múltiplos del ajuste">$I_a = 6 \cdot 24{,}6\ \text{A} = 147{,}6\ \text{A}$, es decir, $147{,}6 / 24{,}6 = 6$ veces $I_r$. <Porque>Las curvas del relé se leen en múltiplos de la corriente de ajuste, no en amperios.</Porque></Paso>
+  <Paso n="4" titulo="Elige la clase">Clase 10: puede disparar desde 4 s, y el arranque dura 5 s. Clase 20: no dispara antes de 6 s. Se elige clase 20. <Porque>Los mínimos de la tabla son para 7,2 veces; con 6 veces el relé tarda algo más, así que la comparación queda del lado seguro.</Porque></Paso>
+  <Resultado>Relé clase 20 con un rango que incluya 24,6 A, dial en 24,6 A. Tope del CEN: 30,8 A.</Resultado>
+  <Comprobacion>Con el dial en 24,6 A, una sobrecarga sostenida de 1,2 × 24,6 A = 29,5 A ya hace disparar al relé (con el tiempo que marca su curva), y ese valor queda por debajo del tope de 30,8 A ✓. Falta confirmar en la hoja del motor que aguanta el arranque con clase 20.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Desbalance de la red de una bomba de 10 HP">
+  <Paso n="1" visible>Mides entre fases en los bornes del motor: 480 V, 466 V y 452 V. El promedio es $(480 + 466 + 452)/3 = 466\ \text{V}$, y la mayor desviación respecto del promedio es 14 V.</Paso>
+  <Paso n="2" oculto respuesta="3.0" unidad="%" tolerancia="0.1">Calcula el desbalance: $100 \cdot 14 / 466$.</Paso>
+  <Paso n="3" oculto respuesta="8.8" unidad="HP" tolerancia="0.1">Con 3 % de desbalance, el factor de reducción de NEMA MG 1 es <ValorTabla tabla="nema-mg1-desbalance" fila="3" columna="factor" />. ¿Cuántos HP puede dar el motor de 10 HP sin recalentarse?</Paso>
+  <Paso n="4" oculto pregunta="El relé de supervisión tiene la asimetría ajustada en 5 %. ¿Disparará? ¿Qué haces?">Según la definición de NEMA, no: 3,0 % es menor que 5 %. Pero el motor ya trabaja recalentado si va a plena carga. Revisa la red y las conexiones, y confirma cómo calcula la asimetría tu relé: algunos usan la diferencia entre la mayor y la menor tensión, que aquí da unos 6 %.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m5-l03-r08" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Descripción general del servicio eléctrico y de prácticas locales en bombeo e industria.">
+En muchas zonas son frecuentes los cortes, los huecos de tensión («bajones») y las fases caídas por fusibles de media tensión fundidos en los transformadores de poste. Por eso los tableros de bombas de edificios y de estaciones de bombeo suelen llevar un relé de supervisión de red, y en motores grandes se prefiere el relé electrónico con detección de desbalance.
+</Revision>
+
+Después de un cambio de transformador o de un trabajo en la acometida, la secuencia puede llegar invertida. El relé de supervisión impide que una bomba o un compresor arranque al revés. Ajusta retardos de reconexión distintos en cada equipo para que, al volver la luz, no arranquen todos juntos sobre la planta eléctrica.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Protecciones anuladas y rearranques inesperados">
+- Nunca puentees el 95-96 de -F2 ni el 11-14 de -F4 «para que la máquina trabaje»: dejas el motor sin protección y la falla se repetirá con más daño.
+- <Revision id="m5-l03-r09" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general; el procedimiento de bloqueo y etiquetado se trata en el módulo 6.">Antes de buscar la causa de un disparo en el motor o en el tablero, abre -Q1, bloquéalo, etiquétalo y verifica ausencia de tensión. Un relé en rearme automático o un mando de dos hilos pueden arrancar el motor sin aviso.</Revision>
+- Medir tensiones de red o corrientes con el tablero energizado es trabajo de personal calificado, con EPP y procedimiento. Para practicar, usa el simulador o un mando de 24 V con instructor.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Subir el dial porque «dispara mucho»** → el disparo es un síntoma: busca sobrecarga mecánica, tensión baja, desbalance o una fase perdida antes de tocar el ajuste.
+- **Poner el dial en el 125 % de la placa** → ese porcentaje es el tope del CEN, no el ajuste: el dial va en la corriente de placa.
+- **Cambiar a clase 30 sin mirar el motor** → el motor también tiene que aguantar el arranque largo; revisa su tiempo admisible con rotor bloqueado.
+- **Conectar el 11-12 de -F4 en serie con la bobina** → va el 11-14: con el 11-12 el motor no arranca con la red sana y sí puede arrancar con una falla.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="simulador" id="arranque-directo" reto="r4">Pierde L3 con el motor en marcha en el circuito principal y luego en la variante «3 hilos con relé de supervisión -F4». Resultado esperado: sin -F4, el motor queda en dos fases y para cuando dispara -F2 (enciende -H2); con -F4, el mando se abre en cuanto falta la fase y enciende -H3.</Herramienta>
+
+<Herramienta tipo="simulador" id="arranque-directo" reto="r2">Provoca una sobrecarga hasta que dispare -F2 e intenta rearmarlo enseguida. Resultado esperado: no deja rearmar hasta que se enfría y, con mando de tres hilos, el motor no arranca solo después del rearme.</Herramienta>
+
+<Herramienta tipo="calculadora" id="corriente-de-motor-y-protecciones">Calcula la sobrecarga de un motor de 20 HP a 460 V con corriente de placa 24,6 A y FS 1,15. Resultado esperado: hasta 30,8 A.</Herramienta>
+
+En el taller, con instructor, conectas un relé de supervisión de fases en la práctica P14. El simulador «Control de bomba por nivel» (SIM-06), que también lleva ese relé, lo verás en M5-L07 y en la práctica P14; aquí practicas con «Arranque directo».
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El relé térmico mide la corriente con bimetales y abre su 95-96 en el mando; el contactor es el que desconecta el motor.
+- El dial va en la corriente de placa; el CEN, Sección 430.32(A)(1), fija el tope en 125 % o 115 %.
+- La clase de disparo (10, 20, 30) se elige para que el relé deje pasar el arranque; el motor también debe aguantarlo.
+- El guardamotor reúne protección térmica y magnética; el relé electrónico añade clase ajustable y detección de desbalance; las sondas PTC miden el calor del devanado.
+- El relé de supervisión de red, con su 11-14 en serie con la bobina, para el motor ante falta o inversión de fase, tensión fuera de rango o asimetría.
+</Resumen>
+
+<FichaDescarga id="f09-motores-corriente-y-proteccion-seccion-430" />
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Secciones 430.32(A)(1), protección contra sobrecarga; 430.43, rearranque automático; 430.52, protección contra cortocircuito.
+- IEC 60947-4-1:2018: contactores, arrancadores y relés de sobrecarga; clases de disparo. Referencia internacional usada en la industria venezolana.
+- IEC 60947-2: interruptores automáticos (guardamotores).
+- IEC 60947-8: relés de protección térmica por termistores PTC.
+- NEMA MG 1, Parte 14.36: reducción de potencia por desbalance de tensión.
+- Simulador «Arranque directo» del sitio: modelo didáctico con valores aproximados.

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 396" role="img" font-family="JetBrains Mono, monospace" font-size="12">
+<title>Posiciones del subtablero ST-1 de 120/240 V: las filas se alternan entre L1 y L2; los interruptores de 2P del compresor y de la sierra ocupan una fila de cada fase, y los de 1P cargan solo la fase de su fila</title>
+<!-- Encabezado -->
+<text x="235" y="20" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="600">ST-1 · 120/240 V · asignación original</text>
+<text x="235" y="42" text-anchor="middle" fill="var(--muted)">barras</text>
+<!-- Uniones de cada interruptor con su barra -->
+<g fill="none" stroke="var(--fg-2)" stroke-width="2">
+<path d="M200 70 H215 M200 110 H215 M200 150 H215 M200 190 H215 M200 230 H215"/>
+<path d="M255 70 H270 M255 110 H270 M255 150 H270"/>
+</g>
+<g fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 3">
+<path d="M200 270 H215 M255 190 H270 M255 230 H270 M255 270 H270"/>
+</g>
+<!-- Barras: L1 y L2 alternadas -->
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<rect x="215" y="58" width="40" height="24"/>
+<rect x="215" y="98" width="40" height="24"/>
+<rect x="215" y="138" width="40" height="24"/>
+<rect x="215" y="178" width="40" height="24"/>
+<rect x="215" y="218" width="40" height="24"/>
+<rect x="215" y="258" width="40" height="24"/>
+</g>
+<g fill="var(--fg)" text-anchor="middle" font-weight="600">
+<text x="235" y="74">L1</text>
+<text x="235" y="114">L2</text>
+<text x="235" y="154">L1</text>
+<text x="235" y="194">L2</text>
+<text x="235" y="234">L1</text>
+<text x="235" y="274">L2</text>
+</g>
+<!-- Interruptores en uso -->
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<rect x="40" y="53" width="160" height="74"/>
+<rect x="270" y="53" width="160" height="74"/>
+<rect x="40" y="133" width="160" height="34"/>
+<rect x="270" y="133" width="160" height="34"/>
+<rect x="40" y="173" width="160" height="34"/>
+<rect x="40" y="213" width="160" height="34"/>
+</g>
+<!-- Posiciones libres -->
+<g fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3">
+<rect x="270" y="173" width="160" height="34"/>
+<rect x="270" y="213" width="160" height="34"/>
+<rect x="40" y="253" width="160" height="34"/>
+<rect x="270" y="253" width="160" height="34"/>
+</g>
+<g fill="var(--fg)">
+<text x="48" y="74">C5 Compresor</text>
+<text x="48" y="90">2P · 3000 VA</text>
+<text x="48" y="114" fill="var(--fg-2)">1500 VA por fase</text>
+<text x="278" y="74">C6 Sierra</text>
+<text x="278" y="90">2P · 2280 VA</text>
+<text x="278" y="114" fill="var(--fg-2)">1140 VA por fase</text>
+<text x="48" y="147">C1 Alumbrado</text>
+<text x="48" y="162" fill="var(--fg-2)">1P · 600 VA</text>
+<text x="278" y="147">C2 Tomas banco</text>
+<text x="278" y="162" fill="var(--fg-2)">1P · 720 VA</text>
+<text x="48" y="187">C4 Esmeril</text>
+<text x="48" y="202" fill="var(--fg-2)">1P · 660 VA</text>
+<text x="48" y="227">C3 Tomas pared</text>
+<text x="48" y="242" fill="var(--fg-2)">1P · 900 VA</text>
+</g>
+<g fill="var(--muted)" text-anchor="middle">
+<text x="350" y="194">libre</text>
+<text x="350" y="234">libre</text>
+<text x="120" y="274">libre</text>
+<text x="350" y="274">libre</text>
+</g>
+<!-- Totales -->
+<path d="M20 302 H450" fill="none" stroke="var(--line-2)" stroke-width="2"/>
+<g fill="var(--fg)">
+<text x="20" y="324">L1 = 600 + 720 + 900 + 1500 + 1140</text>
+<text x="56" y="340">= 4860 VA → 40,5 A</text>
+<text x="20" y="362">L2 = 660 + 1500 + 1140 = 3300 VA → 27,5 A</text>
+</g>
+<text x="20" y="386" fill="var(--muted)">Un 2P ocupa una fila de L1 y otra de L2.</text>
+</svg>

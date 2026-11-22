@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 480 470" font-family="JetBrains Mono, monospace" font-size="13">
+  <title>Conexión de potencia y de mando de un variador de frecuencia</title>
+  <!-- Red y -Q1 -->
+  <g fill="none" stroke="var(--fg)" stroke-width="2" stroke-linecap="round">
+    <line x1="60" y1="24" x2="60" y2="50"/><line x1="90" y1="24" x2="90" y2="50"/><line x1="120" y1="24" x2="120" y2="50"/>
+    <line x1="60" y1="50" x2="50" y2="74"/><line x1="90" y1="50" x2="80" y2="74"/><line x1="120" y1="50" x2="110" y2="74"/>
+    <line x1="45" y1="62" x2="125" y2="62" stroke-dasharray="4 3" stroke-width="1.5"/>
+    <line x1="60" y1="76" x2="60" y2="120"/><line x1="90" y1="76" x2="90" y2="120"/><line x1="120" y1="76" x2="120" y2="120"/>
+  </g>
+  <line x1="160" y1="24" x2="160" y2="120" stroke="var(--ok)" stroke-width="2"/>
+  <g fill="var(--fg)" font-size="12">
+    <text x="52" y="18">L1</text><text x="82" y="18">L2</text><text x="112" y="18">L3</text><text x="150" y="18">PE</text>
+    <text x="132" y="70">-Q1</text>
+  </g>
+  <!-- Variador -->
+  <rect x="30" y="120" width="290" height="190" rx="6" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <g fill="var(--fg)" font-size="12" text-anchor="middle">
+    <text x="60" y="140">L1</text><text x="90" y="140">L2</text><text x="120" y="140">L3</text><text x="160" y="140">PE</text>
+    <text x="60" y="300">U</text><text x="90" y="300">V</text><text x="120" y="300">W</text><text x="160" y="300">PE</text>
+  </g>
+  <text x="50" y="200" fill="var(--fg)" font-size="14">-T1 Variador</text>
+  <text x="50" y="220" fill="var(--fg-2)" font-size="12">entrada: L1-L2-L3</text>
+  <text x="50" y="238" fill="var(--fg-2)" font-size="12">salida: U-V-W</text>
+  <!-- Regleta de control (bornes a la derecha, dentro) -->
+  <g fill="var(--fg)" font-size="12" text-anchor="end">
+    <text x="312" y="150">+24V</text>
+    <text x="312" y="176">DI1</text>
+    <text x="312" y="202">COM</text>
+    <text x="312" y="228">+10V</text>
+    <text x="312" y="254">AI1</text>
+    <text x="312" y="280">GND</text>
+    <text x="312" y="304">AI2</text>
+  </g>
+  <g fill="var(--fg)">
+    <circle cx="320" cy="146" r="3"/><circle cx="320" cy="172" r="3"/><circle cx="320" cy="198" r="3"/>
+    <circle cx="320" cy="224" r="3"/><circle cx="320" cy="250" r="3"/><circle cx="320" cy="276" r="3"/><circle cx="320" cy="300" r="3"/>
+  </g>
+  <g fill="none" stroke="var(--fg)" stroke-width="2" stroke-linecap="round">
+    <!-- -S1 entre +24V y DI1 -->
+    <path d="M320 146 H370 V152"/>
+    <line x1="370" y1="152" x2="382" y2="166"/>
+    <path d="M370 166 V172 H320" />
+    <!-- -R1 potenciómetro -->
+    <path d="M320 224 H390 V232"/>
+    <rect x="382" y="232" width="16" height="40"/>
+    <path d="M390 272 V276 H320"/>
+    <line x1="320" y1="250" x2="374" y2="250"/>
+  </g>
+  <polygon points="382,250 370,244 370,256" fill="var(--fg)"/>
+  <g fill="var(--fg)" font-size="12">
+    <text x="390" y="164">-S1</text>
+    <text x="390" y="180" fill="var(--fg-2)">marcha</text>
+    <text x="406" y="250">-R1</text>
+    <text x="406" y="266" fill="var(--fg-2)">0-10 V</text>
+    <text x="336" y="320" fill="var(--fg-2)">4-20 mA del</text>
+    <text x="336" y="336" fill="var(--fg-2)">transmisor</text>
+  </g>
+  <line x1="320" y1="300" x2="334" y2="310" stroke="var(--fg)" stroke-width="2"/>
+  <!-- Cable apantallado al motor -->
+  <g fill="none" stroke="var(--fg)" stroke-width="2" stroke-linecap="round">
+    <line x1="60" y1="310" x2="60" y2="410"/><line x1="90" y1="310" x2="90" y2="410"/><line x1="120" y1="310" x2="120" y2="410"/>
+  </g>
+  <line x1="160" y1="310" x2="160" y2="430" stroke="var(--ok)" stroke-width="2"/>
+  <ellipse cx="90" cy="360" rx="52" ry="12" fill="none" stroke="var(--fg-2)" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <line x1="142" y1="360" x2="160" y2="360" stroke="var(--fg-2)" stroke-width="1.5"/>
+  <circle cx="160" cy="360" r="3" fill="var(--fg-2)"/>
+  <text x="172" y="356" fill="var(--fg-2)" font-size="12">pantalla a tierra</text>
+  <text x="172" y="372" fill="var(--fg-2)" font-size="12">en los dos extremos</text>
+  <circle cx="90" cy="432" r="26" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <line x1="116" y1="432" x2="160" y2="432" stroke="var(--ok)" stroke-width="2"/>
+  <text x="90" y="432" fill="var(--fg)" font-size="14" text-anchor="middle">M</text>
+  <text x="90" y="446" fill="var(--fg)" font-size="12" text-anchor="middle">3~</text>
+  <text x="12" y="436" fill="var(--fg)" font-size="12">-M1</text>
+  <text x="172" y="412" fill="var(--fault)" font-size="12">-K2 de salida, si lo hay:</text>
+  <text x="172" y="428" fill="var(--fault)" font-size="12">solo con el motor parado</text>
+  <text x="172" y="444" fill="var(--fg-2)" font-size="12">Mando separado del cable</text>
+  <text x="172" y="460" fill="var(--fg-2)" font-size="12">del motor</text>
+</svg>

@@ -1,0 +1,254 @@
+---
+codigo: M5-L05
+titulo: "Inversión de giro con enclavamientos"
+descripcion: "Cómo un arrancador inversor cambia el sentido de giro, por qué -K1 y -K2 nunca deben cerrar juntos y cómo limitar el recorrido con finales de carrera."
+nivel: intermedio
+duracionMin: 40
+lecturaMin: 13
+objetivos:
+  - "Explicar por qué -K2 invierte el giro al intercambiar L1 y L3 y qué cortocircuito aparece si -K1 y -K2 cierran a la vez."
+  - "Cablear y verificar los enclavamientos eléctrico (21-22), mecánico y de pulsadores en un mando de inversión."
+  - "Distinguir la inversión pasando por paro de la inversión directa y decir cuándo se admite cada una."
+  - "Ubicar los finales de carrera de un portón o un polipasto en la vía del sentido que deben cortar."
+  - "Calcular la velocidad, el tiempo de recorrido y la distancia de parada de un portón corredizo."
+terminosClave:
+  - { slug: inversion-de-giro, definicion: "Cambio del sentido de giro de un motor trifásico intercambiando dos de sus fases con un segundo contactor." }
+  - { slug: enclavamiento-electrico, definicion: "Contacto NC 21-22 de cada contactor en serie con la bobina del otro, para que no puedan energizarse los dos a la vez." }
+  - { slug: enclavamiento-mecanico, definicion: "Pieza que une dos contactores y les impide cerrar al mismo tiempo, aunque las dos bobinas reciban tensión." }
+  - { slug: enclavamiento-por-pulsadores, definicion: "NC del pulsador de un sentido en serie con la bobina del sentido contrario; permite invertir sin pulsar el paro." }
+  - { slug: frenado-por-contracorriente, definicion: "Frenado que ocurre al invertir la secuencia de fases con el motor girando; produce un pico de corriente y un golpe mecánico." }
+  - { slug: final-de-carrera, definicion: "Interruptor que una pieza de la máquina acciona al llegar a una posición, para cortar el movimiento en ese sentido." }
+prerrequisitos: [M4-L03, M5-L02, M5-L04]
+repasoDe: [M4-L03, M5-L02, M5-L04]
+herramientas:
+  - { tipo: simulador, id: inversion-de-giro, retos: [r1, r2, r3, r5] }
+practicas: [P12]
+fichas: [F11]
+normas: ["IEC 60204-1", "IEC 60947-4-1", "IEC 60947-5-1", "IEC 60617"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En un galpón de Valencia, el portón corredizo del área de carga se trabó contra su tope: el final de carrera estaba mal ajustado y el motor siguió empujando hasta que disparó el térmico. Se evita con lo que ves aquí: dos contactores, tres enclavamientos y dos finales de carrera bien puestos.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿Qué hay que cambiar en la conexión de un motor trifásico para que gire al revés?">Intercambiar dos fases cualesquiera, por ejemplo L1 y L3. Así se invierte la secuencia y el campo giratorio cambia de sentido (M4-L03). Rotar las tres fases no cambia nada.</Comprueba>
+
+<Comprueba pregunta="En el arranque directo, ¿dónde va el pulsador de paro y por qué tiene prioridad?">Es un NC 11-12 en serie, antes del paralelo de la marcha con la retención 13-14. Al pulsarlo se abre la vía aunque la marcha también esté pulsada (M5-L04).</Comprueba>
+
+## Dos contactores y una regla: nunca los dos a la vez
+
+Un arrancador inversor tiene dos contactores. -K1 (adelante) conecta L1, L2 y L3 con U1, V1 y W1. -K2 (atrás) conecta las mismas fases, pero cruzando dos: L3 va a U1 y L1 va a W1, mientras L2 sigue en V1. Con ese cambio, la secuencia que recibe el motor se invierte y el campo giratorio gira al revés.
+
+Los dos contactores comparten -Q1 aguas arriba y el relé térmico -F2 aguas abajo: basta un solo térmico, con su NC 95-96 en la parte común del mando.
+
+El peligro está en el cruce. Si -K1 y -K2 cerraran juntos, el borne U1 quedaría unido a L1 por -K1 y a L3 por -K2: un cortocircuito franco entre dos fases, sin el motor de por medio. La corriente solo la limita la red: hay arco, los polos se sueldan o revientan y -Q1 dispara.
+
+<Figura src="./img/m5-l05-f01.svg" alt="Circuito de potencia de la inversión de giro. -K1 conecta L1 con U1, L2 con V1 y L3 con W1. -K2 conecta L3 con U1, L2 con V1 y L1 con W1. Un trazo discontinuo marcado como cortocircuito muestra que, si cierran los dos, U1 une L1 con L3." pie="Potencia de un arrancador inversor (sin -Q1 ni -F2 para simplificar). Si -K1 y -K2 cierran juntos, U1 y W1 unen L1 con L3." />
+
+Todo el mando de inversión sirve para que un contactor no cierre mientras el otro está cerrado. Se logra con capas: eléctrica, mecánica y, si la máquina lo admite, una tercera con los pulsadores.
+
+<Comprueba pregunta="Si -K1 y -K2 cierran a la vez, ¿entre qué fases aparece el cortocircuito y qué fase queda fuera?">Entre L1 y L3, a través de los bornes U1 y W1. L2 va a V1 por los dos contactores, así que no participa en el cortocircuito.</Comprueba>
+
+## Enclavamiento eléctrico y enclavamiento mecánico
+
+El enclavamiento eléctrico usa un contacto auxiliar NC de cada contactor. El 21-22 de -K2 va en serie con la bobina de -K1, y el 21-22 de -K1 en serie con la bobina de -K2. Cuando -K1 cierra, su 21-22 se abre y la vía de -K2 queda cortada: aunque pulses «Atrás», la bobina de -K2 ni siquiera recibe tensión.
+
+El paro -S1 y el térmico -F2 van en la parte común. Después del conductor 3 salen dos vías, cada una con su marcha en paralelo con su propia retención (-S2 con -K1 13-14; -S3 con -K2 13-14). Un solo paro detiene el motor en cualquier sentido.
+
+```esquema titulo="Inversión de giro con enclavamiento eléctrico y mecánico" id="m5-l05-f02"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Adelante"
+S3 = pulsador "Atrás"
+K1 = contactor "Adelante"
+K2 = contactor "Atrás"
+H1 = lampara verde "Adelante"
+H3 = lampara blanco "Atrás"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K2[21-22] K1
+via: {3} ( S3[13-14] | K2[13-14] ) {5} K1[21-22] K2
+via: K1[43-44] H1
+via: K2[43-44] H3
+via: F2[97-98] H2
+enclavamiento: K1 K2
+potencia: inversion Q1 K1 K2 F2 M1
+```
+
+El enclavamiento eléctrico depende de un contacto y de su cableado. Si el 21-22 de -K1 queda pegado cerrado o alguien lo puentea, la protección desaparece sin que nadie lo note. Por eso se agrega el enclavamiento mecánico: una pieza montada entre los dos contactores que no deja bajar la armadura de uno mientras la del otro está cerrada.
+
+<Revision id="m5-l05-r01" tipo="fabricante" severidad="media" ref="IEC 60947-4-1; instrucciones del fabricante" confianza="media" estado="pendiente" motivo="Comportamiento general del enclavamiento mecánico y de una bobina de CA frenada; la compatibilidad de tamaños y el tiempo que aguanta la bobina dependen del fabricante.">
+El enclavamiento mecánico no corta la bobina: si las dos reciben tensión, la segunda queda frenada a medio camino. Una bobina de CA con la armadura abierta consume mucha más corriente que cerrada, zumba y se quema si la orden se mantiene. Usa el enclavamiento que el fabricante indica para ese par de contactores; no se improvisa.
+</Revision>
+
+La eléctrica evita que la segunda bobina reciba tensión; la mecánica impide el cierre aunque la eléctrica falle. En el esquema, la línea discontinua entre las bobinas de -K1 y -K2 es el enclavamiento mecánico.
+
+<Comprueba pregunta="Con el motor hacia adelante pulsas -S3. ¿Qué medirías entre el borne 22 de -K1 y N, y por qué?">0 V. -K1 está energizado, su NC 21-22 está abierto y corta la vía de -K2 antes de la bobina. Si midieras 120 V, ese contacto estaría pegado y solo el enclavamiento mecánico estaría evitando el cortocircuito.</Comprueba>
+
+## Enclavamiento por pulsadores e inversión directa
+
+Con las dos capas anteriores, para cambiar de sentido hay que pulsar primero el paro. Es la inversión pasando por paro: lo correcto en la mayoría de las máquinas, esperando a que el motor se detenga.
+
+La tercera capa es el enclavamiento por pulsadores. Cada pulsador de marcha tiene, además de su NA 13-14, un NC 21-22 que va en serie con la bobina del sentido contrario: el 21-22 de -S3 en la vía de -K1 y el 21-22 de -S2 en la vía de -K2. Si pulsas los dos a la vez, se abren las dos vías y no entra ninguno.
+
+<Esquema titulo="Inversión directa: -S3 pulsado con los tres enclavamientos" id="m5-l05-f03" codigo={`alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Adelante"
+S3 = pulsador "Atrás"
+K1 = contactor "Adelante"
+K2 = contactor "Atrás"
+H1 = lampara verde "Adelante"
+H3 = lampara blanco "Atrás"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} S3[21-22] K2[21-22] K1
+via: {3} ( S3[13-14] | K2[13-14] ) {5} S2[21-22] K1[21-22] K2
+via: K1[43-44] H1
+via: K2[43-44] H3
+via: F2[97-98] H2
+enclavamiento: K1 K2`} estado={{ pulsados: ['S3'], energizados: ['K2'] }} />
+
+Esta capa permite la inversión directa. Con el motor hacia adelante pulsas -S3: su NC 21-22 abre la vía de -K1, -K1 suelta y su 21-22 vuelve a cerrar; entonces el NA 13-14 de -S3 alimenta la bobina de -K2, que cierra y se retiene. El motor recibe la secuencia invertida mientras todavía gira hacia adelante.
+
+<Revision id="m5-l05-r02" tipo="fabricante" severidad="media" ref="IEC 60947-4-1, categoría AC-4" confianza="media" estado="pendiente" motivo="Descripción cualitativa del frenado por contracorriente; la magnitud del pico y la vida eléctrica en AC-4 dependen del motor y del contactor.">
+Eso es el frenado por contracorriente: el campo gira en contra del rotor, el deslizamiento se acerca a 2 y la corriente es del orden de la de arranque, o mayor, mientras el motor frena, pasa por cero y acelera al revés. Hay un golpe en el acople y en la carga. El contactor trabaja en categoría AC-4, mucho más dura que la AC-3 (M5-L02), y el fabricante del motor y de la máquina deben admitir esa maniobra.
+</Revision>
+
+<Revision id="m5-l05-r03" tipo="normativa" severidad="media" ref="IEC 60204-1:2016, apartados 9.3.4 y 9.3.5" confianza="media" estado="pendiente" motivo="Resumen de los requisitos de enclavamiento para movimientos contrarios y de frenado por inversión; confirmar numeración y redacción en la edición vigente.">
+La IEC 60204-1 pide enclavar los contactores de movimientos contrarios para que en servicio normal no pueda ocurrir un cortocircuito, y, cuando se frena por inversión, evitar que el motor arranque en sentido contrario al terminar de frenar si eso crea un peligro <Norma ref="IEC 60204-1, 9.3.4 y 9.3.5" />.
+</Revision>
+
+Por eso, en portones, polipastos y máquinas con operador cerca, se prefiere invertir pasando por paro, con un temporizador que retrase el segundo sentido hasta que el motor se detenga.
+
+<Comprueba pregunta="Con los tres enclavamientos, mantienes pulsados -S2 y -S3 a la vez con el motor parado. ¿Qué contactor entra?">Ninguno. El 21-22 de -S3 abre la vía de -K1 y el 21-22 de -S2 abre la de -K2. Sin la tercera capa, entraría el primero que cerrara.</Comprueba>
+
+## Finales de carrera: portones y polipastos
+
+Un portón corredizo, una santamaría o un polipasto tienen recorrido limitado. El final de carrera es un interruptor que la máquina acciona con una leva al llegar a su extremo. Su NC se cablea en la vía del sentido que debe cortar: el de «Abierto» en la vía de abrir y el de «Cerrado» en la de cerrar.
+
+<Figura src="./img/m5-l05-f04.svg" alt="Vista superior de un portón corredizo con motor y cremallera. A la izquierda, el final de carrera -S4 Abierto; a la derecha, -S5 Cerrado. Cada uno está antes de su tope mecánico, con un margen para la distancia de parada. -K1 mueve el portón hacia abrir y -K2 hacia cerrar." pie="Portón corredizo: cada final de carrera corta solo el sentido que lo lleva hacia su extremo, antes del tope mecánico." />
+
+En el esquema, -S4 va después del paralelo de abrir, así corta tanto la retención como el pulsador mantenido. Con el portón abierto, -S4 sigue accionado: «Abrir» no hace nada, pero «Cerrar» funciona, porque -S5 está en la otra vía.
+
+```esquema titulo="Portón corredizo: inversión con finales de carrera" id="m5-l05-f05"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Abrir"
+S3 = pulsador "Cerrar"
+S4 = final-de-carrera "Abierto"
+S5 = final-de-carrera "Cerrado"
+K1 = contactor "Abrir"
+K2 = contactor "Cerrar"
+H1 = lampara verde "Abriendo"
+H3 = lampara blanco "Cerrando"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} S4[11-12] {5} K2[21-22] K1
+via: {3} ( S3[13-14] | K2[13-14] ) {6} S5[11-12] {7} K1[21-22] K2
+via: K1[43-44] H1
+via: K2[43-44] H3
+via: F2[97-98] H2
+enclavamiento: K1 K2
+potencia: inversion Q1 K1 K2 F2 M1
+```
+
+<Revision id="m5-l05-r04" tipo="normativa" severidad="media" ref="IEC 60947-5-1, anexo K; IEC 60204-1, 9.3.2" confianza="media" estado="pendiente" motivo="Requisito de apertura positiva y de final de sobrerrecorrido resumido de memoria; confirmar en las ediciones vigentes y en la norma de la máquina (portón o aparato de elevación).">
+Usa un NC con apertura positiva (el símbolo lleva una flecha dentro de un círculo): la leva separa los contactos a la fuerza, aunque estén soldados. En polipastos y montacargas se agrega un segundo final de sobrerrecorrido, más allá del de trabajo, que abre la parte común del mando si el primero falla.
+</Revision>
+
+El motor no se detiene en seco: tras abrirse el final, la carga sigue unos centímetros por inercia. Por eso la leva va antes del tope, con margen para esa distancia de parada.
+
+<Comprueba pregunta="Un técnico pone -S4 «Abierto» en serie solo con la retención -K1 (13-14). ¿Qué pasa si el operador mantiene pulsado «Abrir»?">El portón pasa del final y choca contra el tope, porque -S2 sigue alimentando la bobina por la otra rama del paralelo. El final de carrera va después del paralelo, para cortar las dos ramas.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Portón corredizo: velocidad, tiempo de recorrido y margen del final" verificar={[{expr:'1740/40', esperado:43.5}, {expr:'pi*0.08*43.5/60', esperado:0.1822}, {expr:'6/(pi*0.08*43.5/60)', esperado:32.9}, {expr:'(pi*0.08*43.5/60)*0.5/2', esperado:0.0456}]}>
+  <Datos>Motor de 4 polos, 60 Hz, 1740 rpm · reductor 1:40 · piñón de cremallera de 80 mm de diámetro primitivo · recorrido de 6 m · según el fabricante, el portón se detiene en 0,5 s después de que -K1 abre.</Datos>
+  <Paso n="1" titulo="Velocidad a la salida del reductor">$n_2 = \dfrac{1740\ \text{rpm}}{40} = 43{,}5\ \text{rpm}$ <Porque>El reductor divide la velocidad del motor entre su relación.</Porque></Paso>
+  <Paso n="2" titulo="Velocidad lineal del portón">$v = \dfrac{\pi \cdot d \cdot n_2}{60} = \dfrac{\pi \cdot 0{,}08\ \text{m} \cdot 43{,}5}{60\ \text{s}} = 0{,}182\ \text{m/s}$ <Porque>En cada vuelta, el piñón avanza la cremallera una circunferencia, π·d; dividir entre 60 pasa de minutos a segundos.</Porque></Paso>
+  <Paso n="3" titulo="Tiempo de recorrido">$t = \dfrac{6\ \text{m}}{0{,}182\ \text{m/s}} = 32{,}9\ \text{s}$ <Porque>Sirve para detectar una leva que no actúa.</Porque></Paso>
+  <Paso n="4" titulo="Distancia de parada">$d = \dfrac{v \cdot t_p}{2} = \dfrac{0{,}182\ \text{m/s} \cdot 0{,}5\ \text{s}}{2} = 0{,}0456\ \text{m} \approx 46\ \text{mm}$ <Porque><Revision id="m5-l05-r05" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="El tiempo de parada y la suposición de desaceleración uniforme son didácticos; el dato real lo da el fabricante del operador del portón.">Con desaceleración uniforme, la velocidad media durante la parada es la mitad de la inicial. El tiempo de parada real lo indica el fabricante del operador.</Revision></Porque></Paso>
+  <Resultado>v = 0,182 m/s; recorrido completo en 32,9 s; distancia de parada de unos 46 mm. La leva de -S4 se ajusta para que el final abra al menos 5 cm antes del tope, con margen adicional.</Resultado>
+  <Comprobacion>0,182 m/s × 32,9 s = 6,0 m ✓. Y 46 mm es menos del 1 % del recorrido.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Polipasto de un taller: velocidad de izado y final superior">
+  <Paso n="1" visible>Motor de 1720 rpm, reductor 1:50, tambor de 200 mm de diámetro, una sola capa de cable y gancho directo. La salida del reductor gira a 1720/50 = 34,4 rpm.</Paso>
+  <Paso n="2" oculto respuesta="0.36" unidad="m/s" tolerancia="0.01">Calcula la velocidad de izado: $v = \pi \cdot d \cdot n_2 / 60$.</Paso>
+  <Paso n="3" oculto respuesta="12.5" unidad="s" tolerancia="0.2">¿Cuánto tarda en subir 4,5 m?</Paso>
+  <Paso n="4" oculto pregunta="-K1 sube y -K2 baja. ¿En qué vía va el final de carrera superior y qué pasa si alguien pulsa «Subir» con el gancho arriba?">El NC del final superior va en la vía de -K1, después del paralelo de «Subir» con la retención. Con el gancho arriba, ese NC está abierto: «Subir» no hace nada y «Bajar» sí funciona.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m5-l05-r06" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Usos locales de los arrancadores inversores y regionalismo «santamaría» (puerta enrollable metálica).">
+Los arrancadores inversores mueven portones de urbanizaciones y galpones, santamarías (puertas enrollables) de locales, montacargas y cintas.
+</Revision>
+
+Tras trabajos en la acometida o la subestación, la secuencia de fases puede cambiar. Entonces «Abrir» cierra y los finales de carrera cortan el sentido equivocado: el portón pasa de largo hasta el tope. Comprueba la secuencia con un secuencímetro antes de energizar, o instala un relé de supervisión de secuencia (M5-L03).
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Enclavamientos, finales de carrera y cortocircuito">
+- Nunca puentees ni quites un enclavamiento para «probar»: un cortocircuito entre fases produce un arco que quema el equipo y a quien esté cerca.
+- <Revision id="m5-l05-r07" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de seccionamiento antes de ajustar finales de carrera; el procedimiento completo de bloqueo y etiquetado se trata en el módulo 6.">Para ajustar la leva de un final de carrera, abre -Q1 y aplica bloqueo y etiquetado (módulo 6); mueve el portón a mano con el desembrague del operador, según el fabricante. El paro no es un medio de seccionamiento.</Revision>
+- Nadie se para bajo una carga suspendida ni en el recorrido de un portón mientras se prueba.
+- Medir en un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento. Para practicar, usa el simulador o un mando de 24 V con instructor.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Usar el 13-14 del otro contactor como enclavamiento** → el enclavamiento eléctrico es un NC (21-22), que se abre cuando el otro contactor cierra.
+- **Cruzar las retenciones** → cada 13-14 va en paralelo con el pulsador de su propio sentido: -K1 con -S2 y -K2 con -S3.
+- **Confiar solo en el enclavamiento mecánico** → no corta la bobina: frenada, se quema. Va siempre con el eléctrico.
+- **Rotar las tres fases en -K2** → no invierte nada; se intercambian solo dos (L1 y L3).
+- **Poner el final de carrera en la vía del sentido contrario o solo en la retención** → va en la vía que lleva hacia ese extremo, después del paralelo.
+- **Invertir en directo una máquina que no lo admite** → pasa por paro y espera a que el motor se detenga.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="simulador" id="inversion-de-giro" reto="r1">Arranca hacia adelante, para y arranca hacia atrás. Resultado esperado: en el circuito de potencia, -K2 intercambia L1 y L3 y la flecha del ventilador cambia de sentido.</Herramienta>
+
+<Herramienta tipo="simulador" id="inversion-de-giro" reto="r2">Pulsa -S2 y -S3 a la vez en cada circuito. Resultado esperado: con los tres enclavamientos no entra ninguno; en el principal, gana el que cerró primero.</Herramienta>
+
+<Herramienta tipo="simulador" id="inversion-de-giro" reto="r3">Elige «Con los tres enclavamientos» y, con el motor a plena velocidad, pulsa -S3 sin pasar por paro. Resultado esperado: la velocidad pasa por cero y el registro avisa del pico de corriente.</Herramienta>
+
+<Herramienta tipo="simulador" id="inversion-de-giro" reto="r5">Elige «Solo enclavamiento mecánico» y mantén -S3 con el motor hacia adelante. Resultado esperado: no hay cortocircuito, pero la bobina de -K2 queda frenada y zumbando.</Herramienta>
+
+En el taller, con instructor, armas este mando en la práctica P12.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- -K2 invierte el giro intercambiando L1 y L3; si -K1 y -K2 cierran juntos, hay un cortocircuito entre L1 y L3.
+- Enclavamiento eléctrico: el NC 21-22 de cada contactor en serie con la bobina del otro.
+- Enclavamiento mecánico: impide el cierre simultáneo aunque falle el eléctrico, pero no corta la bobina.
+- Enclavamiento por pulsadores: permite la inversión directa, que frena por contracorriente y exige un equipo preparado para AC-4.
+- Los finales de carrera NC van en la vía del sentido que cortan, después del paralelo, y antes del tope con margen de parada.
+</Resumen>
+
+<FichaDescarga id="f11-esquemas-basicos-de-mando" />
+
+## Normas y fuentes
+
+- IEC 60204-1:2016, equipo eléctrico de las máquinas: apartados 9.3.2, 9.3.4 y 9.3.5 (límites de recorrido, enclavamiento de movimientos contrarios y frenado por inversión). Referencia internacional usada en la industria venezolana.
+- IEC 60947-4-1:2018: contactores y arrancadores; categorías de empleo AC-3 y AC-4.
+- IEC 60947-5-1:2016: pulsadores, finales de carrera, marcado de bornes y apertura positiva (anexo K).
+- IEC 60617: símbolos gráficos para esquemas (equivalente a DIN EN 60617).
+- Simulador «Inversión de giro con enclavamientos» del sitio: modelo didáctico con valores aproximados.

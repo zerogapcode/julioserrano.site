@@ -1,0 +1,59 @@
+{
+  "id": "cen-310-16-correccion-temperatura",
+  "titulo": "Factores de corrección por temperatura ambiente distinta de 30 °C (al pie de la Tabla 310.16)",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "Tabla 310.16 (factores de corrección)",
+  "edicionTranscrita": "NEC 2008 (NFPA 70-2008), Tabla 310.16, pág. 70-148, bloque «CORRECTION FACTORS», leído en la imagen de la página escaneada (archive.org). Se cotejó celda por celda con el CEN FONDONORMA 200:2004 (basado en el NEC 2002), Tabla 310.16, bloque «FACTORES DE CORRECCION», leído del texto del PDF, y con el NEC 2005 (pág. 70-142). Los valores son idénticos en las tres ediciones. No se tuvo acceso al texto del CEN FONDONORMA 200:2009: el PDF público de CODELECTRA es solo un resumen de 2 páginas sin tablas.",
+  "fuentes": [
+    "https://archive.org/details/gov.law.nfpa.nec.2008",
+    "https://archive.org/download/gov.law.nfpa.nec.2008/page/n153_w2000.jpg",
+    "https://archive.org/details/gov.law.nfpa.nec.2005",
+    "https://archive.org/download/gov.law.nfpa.nec.2005/page/n147_w2000.jpg",
+    "https://mitigarconsultores.wordpress.com/wp-content/uploads/2011/08/200-2004.pdf",
+    "https://codelectra.org/wp-content/uploads/2020/11/NTF-200-2009.pdf",
+    "https://lugsdirect.com/PDF%20Documents/WireCurrentAmpacitiesNECobsolete.pdf",
+    "https://iaeimagazine.org/2009/november2009/rooftop-wiring-methods-and-temperature-correction/",
+    "https://static.elliottelectric.com/StaticPages/ElectricalReferences/ElectricalTables/ambient-temperature-correction-factors.aspx",
+    "https://www.mikeholt.com/documents/catalog/05_EP/05_EP_239.pdf"
+  ],
+  "descripcion": "Factores por los que se multiplican las ampacidades de la Tabla 310.16 cuando la temperatura ambiente es distinta de 30 °C, según la temperatura nominal del conductor (60, 75 o 90 °C). Son los mismos para cobre y para aluminio o aluminio recubierto de cobre.",
+  "columnas": [
+    { "id": "rango", "titulo": "Temperatura ambiente", "unidad": "°C" },
+    { "id": "f60", "titulo": "Factor para conductor de 60 °C (140 °F)" },
+    { "id": "f75", "titulo": "Factor para conductor de 75 °C (167 °F)" },
+    { "id": "f90", "titulo": "Factor para conductor de 90 °C (194 °F)" }
+  ],
+  "filas": [
+    { "rango": "21–25", "f60": 1.08, "f75": 1.05, "f90": 1.04 },
+    { "rango": "26–30", "f60": 1.0, "f75": 1.0, "f90": 1.0 },
+    { "rango": "31–35", "f60": 0.91, "f75": 0.94, "f90": 0.96 },
+    { "rango": "36–40", "f60": 0.82, "f75": 0.88, "f90": 0.91 },
+    { "rango": "41–45", "f60": 0.71, "f75": 0.82, "f90": 0.87 },
+    { "rango": "46–50", "f60": 0.58, "f75": 0.75, "f90": 0.82 },
+    { "rango": "51–55", "f60": 0.41, "f75": 0.67, "f90": 0.76 },
+    { "rango": "56–60", "f60": null, "f75": 0.58, "f90": 0.71 },
+    { "rango": "61–70", "f60": null, "f75": 0.33, "f90": 0.58 },
+    { "rango": "71–80", "f60": null, "f75": null, "f90": 0.41 }
+  ],
+  "notas": [
+    "Texto del CEN 2004: «FACTORES DE CORRECCION. Para Temperaturas Ambiente Distintas de 30°C (86°F): se Multiplican las Ampacidades Anteriores por los Factores Apropiados Siguientes». En el NEC 2008: «For ambient temperatures other than 30°C (86°F), multiply the allowable ampacities shown above by the appropriate factor shown below».",
+    "En la tabla original los factores aparecen dos veces, una bajo «COBRE» y otra bajo «ALUMINIO O ALUMINIO RECUBIERTO DE COBRE». Los dos bloques son idénticos, así que se transcribe una sola serie (f60, f75, f90).",
+    "Las celdas que en el original llevan «—» (NEC 2008) o «....» (CEN 2004) van como null: el conductor de esa temperatura nominal no se permite a esa temperatura ambiente.",
+    "La tabla original trae también la temperatura ambiente en °F: 70–77, 78–86, 87–95, 96–104, 105–113, 114–122, 123–131, 132–140, 141–158 y 159–176. No se incluye como columna aparte.",
+    "Se aplican a las ampacidades de la Tabla 310.16 (véase la tabla cen-310-16). Con más de tres conductores portadores de corriente en la misma canalización o cable se aplican además los factores de ajuste de la Tabla 310.15(B)(2)(a) (véase la tabla cen-310-15-b-2-a).",
+    "No confundir con ediciones posteriores del NEC. Desde el NEC 2011 los factores salen de la Tabla 310.16, pasan a una tabla propia (310.15(B)(2)(a) en el NEC 2011) y se reorganizan en rangos más finos; en el NEC 2020 es la Tabla 310.15(B)(1). Los valores coinciden donde los rangos coinciden; por ejemplo, la fila 66–70 °C (0,33 / 0,58) del NEC 2020 corresponde a la fila 61–70 °C de esta tabla. Aquí se transcriben los valores del NEC 2002 al 2008, que son la base del CEN 2004 y del CEN 2009."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Valores numéricos: no hubo diferencias. Las dos transcripciones coinciden en las 30 celdas (10 rangos × 3 columnas), con null en f60 de 56–60, 61–70 y 71–80 y en f75 de 71–80. El resolvedor las confirmó contra la imagen de la página 70-148 del NEC 2008 (archive.org) y contra el texto del CEN FONDONORMA 200:2004, extraído directamente del PDF. Las dos fuentes coinciden celda por celda, en el bloque de cobre y en el de aluminio. También coinciden con los factores ya recogidos en las notas de la tabla cen-310-16.",
+      "Edición transcrita: la transcripción 1 usó como fuente principal la imagen escaneada del NEC 2008 y la cotejó con el NEC 2005 y el CEN 2004. La 2 usó una reproducción secundaria del NEC anterior a 2011 (LugsDirect), cotejada con el NEC 2020. El resolvedor registra como fuente principal el NEC 2008, que tiene prioridad sobre el NEC 2005 y el CEN 2004, leído directamente en la imagen de la página. No se consiguió el CEN 2009.",
+      "Títulos de columna: la transcripción 1 ponía la temperatura del conductor también en °F («60 °C (140 °F)») y la 2 no. Se adoptan los títulos con °F, tal como los encabezados del NEC 2008 («60°C (140°F)», «75°C (167°F)», «90°C (194°F)»).",
+      "Celdas sin valor: la transcripción 1 las describe como «—» (NEC) o «....» (CEN 2004) y la 2 como guiones. El resolvedor confirmó las dos grafías en sus fuentes. Las dos transcripciones usaron null, que se mantiene."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

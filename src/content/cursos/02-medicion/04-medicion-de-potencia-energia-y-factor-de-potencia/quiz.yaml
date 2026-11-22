@@ -1,0 +1,95 @@
+# Autoevaluación de M2-L04 · Medición de potencia, energía y factor de potencia
+# 8 preguntas; p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: numerica
+    enunciado: "Un motor de 480 V trabaja casi en vacío. Con el método de los dos vatímetros lees W1 = 6,0 kW y W2 = −1,5 kW (para leer W2 tuviste que invertir su circuito de tensión). ¿Qué potencia activa toma el motor?"
+    respuesta: { valor: 4.5, unidad: "kW", tolerancia: { abs: 0.1 }, decimales: 1 }
+    verificar: { expr: "6.0-1.5" }
+    erroresComunes:
+      - { valor: 7.5, tolerancia: { abs: 0.1 }, retro: "Sumaste las lecturas sin signo. Si un vatímetro marca negativo, esa lectura se resta: P = 6,0 − 1,5 = 4,5 kW." }
+      - { valor: 6.0, tolerancia: { abs: 0.1 }, retro: "Dejaste fuera a W2. En tres hilos, la potencia total es la suma de las dos lecturas, con su signo." }
+    explicacion: "En el método de los dos vatímetros, P = W1 + W2 con su signo: 6,0 kW + (−1,5 kW) = 4,5 kW. La lectura negativa indica que el FP es menor que 0,5, lo normal en un motor casi en vacío."
+    dificultad: 2
+
+  - id: p02
+    tipo: numerica
+    enunciado: "El medidor de una planta trabaja con TC 200/5 y no tiene programada la relación. La lectura anterior fue 8452 y la actual es 8527. ¿Cuánta energía se consumió en el período?"
+    respuesta: { valor: 3000, unidad: "kWh", tolerancia: { rel: 0.01 }, decimales: 0 }
+    verificar: { expr: "(8527-8452)*(200/5)" }
+    erroresComunes:
+      - { valor: 75, tolerancia: { abs: 1 }, retro: "75 es la diferencia de lecturas sin multiplicar. Falta el factor del TC: 200/5 = 40." }
+      - { valor: 1.875, tolerancia: { abs: 0.01 }, retro: "Dividiste entre 40. El TC reduce la corriente que ve el medidor, así que la lectura se multiplica por 40 para obtener la energía real." }
+    explicacion: "El factor es la relación del TC: 200/5 = 40. La energía es (8527 − 8452) × 40 = 75 × 40 = 3000 kWh."
+    dificultad: 1
+
+  - id: p03
+    tipo: opcion-unica
+    enunciado: "En un motor balanceado, el analizador muestra P1 = 25 kW, P2 = −25 kW y P3 = 25 kW, con las tres corrientes iguales. ¿Cuál es la causa más probable?"
+    opciones:
+      - { texto: "La pinza de L2 está con la flecha hacia la fuente.", correcta: true, retro: "Correcto: con la pinza al revés, el analizador ve la corriente de L2 invertida y calcula esa potencia con el signo cambiado." }
+      - { texto: "El motor devuelve energía a la red por L2.", retro: "Un motor que toma la misma corriente en las tres fases no genera por una sola de ellas. El signo cambiado en una fase es un error de montaje." }
+      - { texto: "El FP de la fase L2 es capacitivo.", retro: "Un FP capacitivo cambia el signo de Q, no el de P. La potencia activa de un consumidor es positiva en todas sus fases." }
+      - { texto: "La relación del TC está mal configurada.", retro: "Una relación mal puesta cambia el tamaño de las tres lecturas por igual, pero no el signo de una sola fase." }
+    explicacion: "Una fase con potencia negativa en una carga que consume es el síntoma típico de una pinza invertida. El analizador muestra un total de 25 kW, cuando el motor toma 75 kW: la tercera parte. Se corrige volteando la pinza para que su flecha apunte a la carga."
+    dificultad: 2
+
+  - id: p04
+    tipo: verdadero-falso
+    enunciado: "Para retirar un medidor alimentado por un TC con carga, primero desconectas los cables del medidor y después cortocircuitas el secundario del TC."
+    respuesta: false
+    retroVerdadero: "Es falso, y peligroso: al desconectar el medidor primero, el secundario queda abierto con corriente en el primario y entre S1 y S2 pueden aparecer picos de miles de voltios."
+    retroFalso: "Correcto: el orden es el inverso. Primero se cierra el puente de la bornera de prueba y después se desconecta el medidor."
+    explicacion: "El secundario de un TC nunca se abre con corriente en el primario. Primero se cortocircuita en la bornera de prueba y solo después se retira el instrumento; al volver, se conecta el instrumento y luego se abre el puente."
+    dificultad: 1
+
+  - id: p05
+    tipo: ordenar
+    enunciado: "Ordena los pasos para instalar y retirar un analizador de redes en un tablero de cuatro hilos."
+    elementos:
+      - "Comprueba que el analizador, las puntas y las pinzas tengan la categoría CAT y la tensión del punto."
+      - "Conecta la punta de tensión de N."
+      - "Conecta las puntas de L1, L2 y L3."
+      - "Revisa el diagrama fasorial: secuencia y P positiva en las tres fases."
+      - "Inicia el registro con el intervalo elegido."
+      - "Al terminar, retira las puntas de L1, L2 y L3 y por último la de N."
+    explicacion: "Primero se elige un instrumento adecuado para el punto. Las puntas se conectan empezando por N y se retiran en orden inverso. Antes de registrar se revisa el diagrama fasorial, porque una pinza o una punta mal puesta arruina días de registro. Si se puede, todo el montaje se hace con el tablero sin tensión y bloqueado."
+    dificultad: 2
+
+  - id: p06
+    tipo: relacionar
+    enunciado: "Relaciona cada instrumento con lo que te entrega."
+    pares:
+      - { izquierda: "Vatímetro", derecha: "La potencia activa P, en W" }
+      - { izquierda: "Medidor de energía", derecha: "La energía acumulada, en kWh" }
+      - { izquierda: "Analizador de redes", derecha: "P, Q, S y FP por fase, y su registro en el tiempo" }
+      - { izquierda: "Voltímetro y amperímetro juntos", derecha: "Solo la potencia aparente S = V·I, en VA" }
+      - { izquierda: "TC 200/5", derecha: "Una copia de 5 A de una corriente de 200 A" }
+    explicacion: "El vatímetro multiplica tensión y corriente en cada instante y promedia: da P. El medidor acumula esa potencia en el tiempo: kWh. El analizador hace todo eso por fase y lo registra. V × I solo da la potencia aparente. El TC no mide nada: reduce la corriente para que la vea un instrumento."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M1-L08
+    enunciado: "Dos cargas monofásicas de 240 V toman la misma potencia activa, 4,8 kW: una con FP 1 y otra con FP 0,80. ¿Qué corriente toma la de FP 0,80?"
+    opciones:
+      - { texto: "25 A", correcta: true, retro: "Correcto: I = P / (V · FP) = 4800 / (240 · 0,80) = 25 A, una cuarta parte más que con FP 1." }
+      - { texto: "20 A", retro: "Esa es la corriente con FP 1: 4800 / 240 = 20 A. Con FP 0,80 la carga necesita más corriente para la misma potencia." }
+      - { texto: "16 A", retro: "Multiplicaste por el FP en vez de dividir. Un FP más bajo aumenta la corriente, no la reduce." }
+      - { texto: "31,3 A", retro: "Dividiste dos veces entre el FP. Con una sola vez basta: I = P / (V · FP) = 25 A." }
+    explicacion: "Para la misma potencia activa, la corriente crece al bajar el FP: I = P / (V · FP). Con 4,8 kW a 240 V, FP 1 da 20 A y FP 0,80 da 25 A. Esa corriente de más calienta conductores y transformadores sin hacer trabajo."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M2-L03
+    enunciado: "Para medir la corriente de un motor monofásico, cierras la pinza alrededor del cable completo, con la fase y el neutro dentro. ¿Qué marca?"
+    opciones:
+      - { texto: "Casi 0 A.", correcta: true, retro: "Correcto: la ida y la vuelta llevan la misma corriente en sentidos opuestos y sus campos se cancelan." }
+      - { texto: "La corriente del motor.", retro: "Solo si abrazas un conductor. Con la fase y el neutro dentro, los campos de las dos corrientes se anulan." }
+      - { texto: "El doble de la corriente del motor.", retro: "Las corrientes van en sentidos opuestos: se restan, no se suman." }
+      - { texto: "La corriente de arranque.", retro: "La pinza no muestra el arranque por abrazar más conductores. Con fase y neutro dentro marca casi cero." }
+    explicacion: "La pinza mide el campo magnético de lo que abraza. La fase y el neutro llevan la misma corriente en sentidos opuestos, así que el campo neto es casi nulo; lo poco que marque es corriente de fuga. Para medir, abraza un solo conductor. Con el analizador pasa lo mismo: cada pinza, un solo conductor de su fase."
+    dificultad: 1

@@ -1,0 +1,52 @@
+---
+codigo: F03
+titulo: "Simbología IEC 60617 para mando y potencia"
+descripcion: "Cuarenta símbolos IEC 60617 de potencia y de mando con su código de letra (-Q, -F, -K, -S, -H, -M, -T, -X, -B) y reglas para leer un esquema."
+modulo: control
+lecciones: [M5-L01, M5-L02, M5-L03]
+paginas: 2
+orientacion: vertical
+estado: generado
+actualizado: 2026-11-21
+---
+
+## Símbolos de potencia y protección
+
+<Revision id="f03-r01" tipo="normativa" severidad="media" ref="IEC 60617" confianza="media" estado="pendiente" motivo="Símbolos dibujados según la práctica del curso (IEC 60617, DIN EN 60617); no se cotejaron uno a uno con la edición vigente.">
+Los símbolos siguen la IEC 60617 (en Europa, DIN EN 60617). El código de letra va en el esquema, en el aparato y en el plano del tablero.
+</Revision>
+
+<Figura src="./img/f03-f01.svg" alt="Hoja de símbolos de potencia y protección con su código de letra: interruptor de maniobra, seccionador, interruptor automático y guardamotor (-Q); fusible y elemento del relé térmico (-F); contacto principal (-K); motor trifásico (-M); transformador y transformador de corriente (-T); condensador (-C); resistencia (-R); inductancia (-L); diodo (-V); tierra (PE); borne de regleta (-X); conexión y cruce de conductores; amperímetro y voltímetro (-P)." />
+
+## Símbolos de mando
+
+<Figura src="./img/f03-f02.svg" alt="Hoja de símbolos de mando con su código de letra: bobina de relé o contactor, contactos NA, NC y conmutado (-K); lámpara y bocina (-H); pulsadores NA y NC, seta de emergencia, selector con retención, finales de carrera y presostato (-S); sensor de proximidad (-B); contactos NC 95-96 y NA 97-98 del relé térmico (-F); contactos NA y NC temporizados a la conexión y a la desconexión (-K)." />
+
+<Revision id="f03-r02" tipo="normativa" severidad="media" ref="IEC 60617" confianza="baja" estado="pendiente" motivo="La orientación del arco que indica el retardo y el símbolo del seccionador y del guardamotor deben cotejarse con la IEC 60617 vigente; los fabricantes dibujan variantes.">
+En los contactos temporizados, el arco sobre la cuchilla indica el retardo. Compara siempre con el símbolo del fabricante del temporizador.
+</Revision>
+
+## Códigos de letra
+
+<Tabla titulo="Código de letra por clase de aparato (el número los distingue: -K1, -K2)">
+
+| Código | Aparato | Código | Aparato |
+|---|---|---|---|
+| -Q | Maniobra de potencia: interruptor, guardamotor | -F | Protección: fusible, relé térmico, supervisión |
+| -K | Contactores, relés y temporizadores | -S | Pulsadores, selectores y finales de carrera |
+| -H | Lámparas y bocinas | -M | Motores |
+| -T | Transformadores | -X | Regletas de bornes |
+| -B | Sensores | -P | Instrumentos de medida |
+
+</Tabla>
+
+<Revision id="f03-r03" tipo="normativa" severidad="media" ref="IEC 81346-2:2019" confianza="media" estado="pendiente" motivo="Asignación de letras resumida de la IEC 81346-2:2019; confirmar las clases de cada aparato contra el texto vigente.">
+La IEC 81346-2 clasifica por función y cambia letras: el contactor de un motor pasa a -Q y la lámpara a -P. Este curso usa los códigos clásicos (-K, -H), los más comunes en los tableros.
+</Revision>
+
+## Cómo leerlos
+
+- Dibuja y lee los contactos en reposo: bobinas sin tensión y nada accionado.
+- La última cifra del borne dice el tipo: ...1-2 es NC y ...3-4 es NA (13-14, 21-22, 43-44); detalle en F04.
+- El mismo código va en todas las partes del aparato: -F2 en la potencia y en el mando.
+- Convención del curso: -H1 verde = marcha y -H2 ámbar = falla; colores en F06.

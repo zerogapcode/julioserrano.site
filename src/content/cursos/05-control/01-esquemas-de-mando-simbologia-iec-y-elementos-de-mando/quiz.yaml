@@ -1,0 +1,98 @@
+# Autoevaluación de M5-L01 · Esquemas de mando, simbología IEC 60617 y señalización
+# 7 preguntas; p05, p06 y p07 son de repaso espaciado (repasoDe).
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: relacionar
+    enunciado: "Relaciona cada código de letra con el aparato que designa en los esquemas del curso."
+    pares:
+      - { izquierda: "-K", derecha: "Contactores, relés y temporizadores" }
+      - { izquierda: "-S", derecha: "Pulsadores y selectores" }
+      - { izquierda: "-H", derecha: "Lámparas de señalización y bocinas" }
+      - { izquierda: "-F", derecha: "Fusibles, relé térmico y relés de protección" }
+      - { izquierda: "-Q", derecha: "Interruptor o guardamotor de potencia" }
+      - { izquierda: "-M", derecha: "Motor" }
+    explicacion: "Son los códigos clásicos (DIN/IEC) que usa el curso. La IEC 81346-2:2019 cambia algunas letras (el contactor de motor pasa a -Q y la lámpara a -P), pero en la mayoría de los tableros verás estos."
+    dificultad: 1
+
+  - id: p02
+    tipo: opcion-unica
+    enunciado: "En un bloque auxiliar ves un contacto marcado 23-24. ¿Qué te dicen sus cifras?"
+    opciones:
+      - { texto: "Es el segundo contacto del aparato y es NA.", correcta: true, retro: "Correcto: la primera cifra (2) es de orden y la segunda (3-4) es de función, NA." }
+      - { texto: "Es el segundo contacto del aparato y es NC.", retro: "La cifra de función 3-4 indica NA; un NC terminaría en 1-2, como 21-22." }
+      - { texto: "Es un contacto principal de potencia.", retro: "Los contactos principales llevan una sola cifra por borne (1-2, 3-4, 5-6). Los de dos cifras son auxiliares." }
+      - { texto: "Es un contacto temporizado.", retro: "Los temporizados usan las cifras de función especiales 5-6 o 5-8, como 15-16 y 15-18." }
+    explicacion: "En los bornes auxiliares, la primera cifra numera el contacto (cifra de orden) y la segunda dice su función: 1-2 NC, 3-4 NA, 5-6 NC especial, 7-8 NA especial."
+    dificultad: 1
+
+  - id: p03
+    tipo: opcion-multiple
+    enunciado: "Según la IEC 60204-1, ¿qué colores puedes usar para un pulsador de paro normal (no de emergencia)? Marca todos los correctos."
+    opciones:
+      - { texto: "Negro", correcta: true, retro: "Sí: es el color preferente para el paro." }
+      - { texto: "Gris", correcta: true, retro: "Sí: está admitido para el paro." }
+      - { texto: "Blanco", correcta: true, retro: "Sí: está admitido, aunque para el paro se prefiere el negro." }
+      - { texto: "Verde", retro: "No: el verde no figura entre los colores de paro; se asocia con la marcha y las condiciones normales." }
+    explicacion: "Paro en negro (preferente), gris o blanco; el verde es de marcha. El rojo sobre fondo amarillo queda para la parada de emergencia. Es lo que da la tabla de colores de la IEC 60204-1."
+    dificultad: 2
+
+  - id: p04
+    tipo: encontrar-falla
+    enunciado: "Revisa el esquema y el síntoma. ¿Qué contacto está abierto?"
+    esquema: |
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F2 = rele-termico
+      S1 = pulsador "Paro"
+      S2 = pulsador "Marcha"
+      K1 = contactor
+      H1 = lampara verde "Marcha"
+      H2 = lampara ambar "Falla"
+      via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+      via: K1[43-44] H1
+      via: F2[97-98] H2
+    sintoma: "Pulsas -S2 y no pasa nada: el motor no arranca y -H1 sigue apagada. La lámpara ámbar -H2 está encendida."
+    candidatos:
+      - { id: "F2:95-96", etiqueta: "-F2 (95-96)", correcta: true, retro: "Correcto: -H2 enciende por el 97-98 de -F2, que solo cierra cuando el relé dispara. Al disparar, el 95-96 se abre y corta la vía 1." }
+      - { id: "F3", etiqueta: "Fusible -F3", retro: "Si -F3 estuviera fundido, no habría tensión en ninguna vía y -H2 tampoco encendería." }
+      - { id: "S1:11-12", etiqueta: "-S1 (11-12)", retro: "Un paro abierto impediría el arranque, pero no encendería -H2, que está en otra vía y depende de -F2." }
+      - { id: "K1", etiqueta: "Bobina de -K1", retro: "Una bobina abierta impediría el arranque, pero no explicaría -H2 encendida." }
+      - { id: "{3}", etiqueta: "Conductor 3", retro: "Un conductor 3 cortado impediría el arranque, pero -H2 solo enciende si -F2 disparó." }
+    explicacion: "La pista es -H2: está en la vía 3 y solo recibe tensión por el 97-98 de -F2, que cierra al disparar el relé. Ese mismo disparo abre el 95-96 en la vía 1. Antes de rearmar -F2, busca la causa de la sobrecarga."
+    dificultad: 2
+
+  - id: p05
+    tipo: verdadero-falso
+    repasoDe: M1-L03
+    enunciado: "En la vía 1 del arranque directo, el paro -S1 (NC) está en serie con el paralelo de -S2 (13-14) y -K1 (13-14). Por eso la bobina se energiza solo si -S1 está cerrado Y al menos una de las dos ramas está cerrada."
+    respuesta: true
+    retroVerdadero: "Correcto: serie = lógica Y; paralelo = lógica O."
+    retroFalso: "Es verdadero: los elementos en serie deben estar todos cerrados (Y) y en un paralelo basta con una rama cerrada (O)."
+    explicacion: "La lógica serie-paralelo de M1-L03 es la base de la lectura de cualquier vía: -F2 (95-96) Y -S1 (11-12) Y (-S2 O -K1 13-14) energizan la bobina."
+    dificultad: 1
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M1-L04
+    enunciado: "Motor parado, mando a 120 V con tensión y nadie pulsa nada. En la vía 1 del arranque directo, ¿entre qué puntos marca un voltímetro unos 120 V?"
+    opciones:
+      - { texto: "Entre los conductores 3 y 4: los bornes del paralelo abierto de -S2 y -K1 (13-14).", correcta: true, retro: "Correcto: es el único tramo abierto de la vía; sin corriente, toda la tensión queda en él." }
+      - { texto: "Entre A1 y A2 de la bobina.", retro: "Sin corriente, la bobina no tiene caída de tensión: marca 0 V." }
+      - { texto: "Entre los conductores 2 y 3, en los bornes de -S1.", retro: "-S1 es NC y está cerrado: entre sus bornes hay prácticamente 0 V." }
+      - { texto: "En ningún punto, porque no circula corriente.", retro: "Que no circule corriente no significa que no haya tensión: el contacto abierto tiene toda la tensión de la vía." }
+    explicacion: "Por la ley de tensiones de Kirchhoff, las tensiones de la vía suman 120 V; sin corriente, todas caen en el contacto abierto. Medir en tensión es trabajo de personal calificado, con EPP y procedimiento; practícalo en la vista «Potencial» del simulador."
+    dificultad: 2
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M1-L02
+    enunciado: "La bobina de un contactor retenida consume 8 VA y la lámpara de marcha, 1 VA, ambas a 120 V. ¿Qué corriente circula por el fusible de mando -F3 con el motor en marcha, en mA?"
+    respuesta: { valor: 75, unidad: "mA", tolerancia: { abs: 1 }, decimales: 0 }
+    verificar: { expr: "(8+1)/120*1000" }
+    erroresComunes:
+      - { valor: 67, tolerancia: { abs: 1 }, retro: "Solo contaste la bobina (8 VA); la lámpara de marcha está en otra vía, pero también pasa por -F3." }
+      - { valor: 583, tolerancia: { abs: 5 }, retro: "Ese valor corresponde a una potencia de llamada de 70 VA, no a la bobina retenida." }
+      - { valor: 1080, tolerancia: { abs: 10 }, retro: "Multiplicaste en lugar de dividir: I = S / V." }
+    explicacion: "I = (8 VA + 1 VA) / 120 V = 0,075 A = 75 mA. Todas las vías se alimentan a través de -F3, así que sus corrientes se suman."
+    dificultad: 1

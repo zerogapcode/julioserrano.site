@@ -1,0 +1,107 @@
+# Autoevaluación de M1-L03 · Circuitos serie, paralelo y mixtos
+# 8 preguntas: p01–p06 sobre la lección; p07 (M1-L02) y p08 (M1-L01) son de repaso espaciado.
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: numerica
+    enunciado: "Tres resistencias de 10 Ω, 20 Ω y 30 Ω están en serie con una fuente de 120 V. ¿Qué tensión hay entre los bornes de la de 30 Ω?"
+    respuesta: { valor: 60, unidad: "V", tolerancia: { abs: 0.5 }, decimales: 0 }
+    verificar: { expr: "120*30/(10+20+30)" }
+    erroresComunes:
+      - { valor: 40, tolerancia: { abs: 0.5 }, retro: "Repartiste la tensión en partes iguales. En serie, cada resistencia se queda con una parte proporcional a su valor: 30 Ω es la mitad de los 60 Ω del circuito." }
+      - { valor: 120, tolerancia: { abs: 0.5 }, retro: "120 V es la tensión de la fuente: la tendría cada resistencia si estuvieran en paralelo. En serie, la tensión se reparte." }
+      - { valor: 2, tolerancia: { abs: 0.05 }, retro: "2 A es la corriente del circuito (120 V / 60 Ω). Para la tensión, multiplícala por 30 Ω." }
+    explicacion: "En serie, R_eq = 10 + 20 + 30 = 60 Ω e I = 120 V / 60 Ω = 2 A. La caída en la de 30 Ω es 2 A · 30 Ω = 60 V. Con el divisor de tensión sale directo: 120 V · 30/60 = 60 V."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Dos resistencias de calefacción, de 30 Ω y 60 Ω, están conectadas en paralelo. ¿Cuál es la resistencia equivalente?"
+    respuesta: { valor: 20, unidad: "Ω", tolerancia: { abs: 0.2 }, decimales: 0 }
+    verificar: { expr: "30*60/(30+60)" }
+    erroresComunes:
+      - { valor: 90, tolerancia: { abs: 0.5 }, retro: "Las sumaste como si estuvieran en serie. En paralelo, la equivalente siempre es menor que la rama más pequeña." }
+      - { valor: 45, tolerancia: { abs: 0.5 }, retro: "Sacaste el promedio. Con dos ramas usa el producto entre la suma: 30 · 60 / 90." }
+      - { valor: 0.05, tolerancia: { abs: 0.005 }, retro: "0,05 es la suma de los inversos (1/30 + 1/60). Falta invertirla: R_eq = 1 / 0,05 = 20 Ω." }
+    explicacion: "Con dos ramas: R_eq = (30 · 60) / (30 + 60) = 1800 / 90 = 20 Ω. Comprueba que es menor que 30 Ω, la rama más pequeña."
+    dificultad: 1
+
+  - id: p03
+    tipo: numerica
+    enunciado: "Una resistencia de 6 Ω está en serie con el paralelo de dos resistencias de 20 Ω y 30 Ω. El conjunto se conecta a 36 V. ¿Cuál es la corriente total?"
+    respuesta: { valor: 2, unidad: "A", tolerancia: { abs: 0.05 }, decimales: 1 }
+    verificar: { expr: "36/(6+20*30/(20+30))" }
+    erroresComunes:
+      - { valor: 0.64, tolerancia: { abs: 0.02 }, retro: "Sumaste las tres resistencias como si todo estuviera en serie (56 Ω). Primero reduce el paralelo: 20 · 30 / 50 = 12 Ω." }
+      - { valor: 3, tolerancia: { abs: 0.05 }, retro: "Te olvidaste de la resistencia de 6 Ω, que está en serie con el paralelo: 36 V / 12 Ω sería la corriente sin ella." }
+    explicacion: "Paralelo: 20 · 30 / (20 + 30) = 12 Ω. Serie: 6 Ω + 12 Ω = 18 Ω. Corriente total: 36 V / 18 Ω = 2 A. De vuelta: 12 V en la de 6 Ω y 24 V en el paralelo, con 1,2 A por la de 20 Ω y 0,8 A por la de 30 Ω, que suman 2 A."
+    dificultad: 2
+
+  - id: p04
+    tipo: opcion-unica
+    enunciado: "En un circuito de 120 V de un taller trabajan una lámpara, un esmeril y un cargador de baterías. La lámpara se funde. ¿Qué pasa con las otras cargas?"
+    opciones:
+      - { texto: "Siguen trabajando con sus 120 V.", correcta: true, retro: "Correcto: cada carga está en su propia rama, conectada a los mismos dos conductores. Una rama abierta no afecta a las demás." }
+      - { texto: "Se detienen todas, porque se abrió el circuito.", retro: "Eso pasaría si estuvieran en serie. En paralelo, solo se abre la rama de la lámpara; las otras conservan su camino." }
+      - { texto: "Reciben más tensión, porque la lámpara ya no consume.", retro: "En paralelo, todas las ramas tienen la tensión de la fuente, haya o no otras cargas conectadas." }
+      - { texto: "Toman más corriente para compensar la que dejó de tomar la lámpara.", retro: "Cada rama toma la corriente que fija su propia resistencia (I = V/R). Lo que baja es la corriente total, que ya no incluye la de la lámpara." }
+    explicacion: "Las cargas de una vivienda o de un taller se conectan en paralelo: cada una tiene la tensión de la fuente y su propio camino. Si una se abre, la corriente total baja en lo que tomaba esa carga y las demás siguen igual."
+    dificultad: 1
+
+  - id: p05
+    tipo: encontrar-falla
+    enunciado: "Revisa el esquema y el síntoma. ¿Cuál es el elemento defectuoso más probable?"
+    esquema: |
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      S1 = pulsador "A"
+      S2 = pulsador "B"
+      S3 = pulsador "C"
+      S4 = pulsador "D"
+      H3 = lampara blanco "A y B"
+      H4 = lampara blanco "C o D"
+      via: S1[13-14] S2[13-14] H3
+      via: ( S3[13-14] | S4[13-14] ) H4
+    sintoma: "-H4 enciende al pulsar -S3, pero no al pulsar -S4. -H3 enciende con normalidad cuando pulsas -S1 y -S2 a la vez."
+    candidatos:
+      - { id: "S4:13-14", etiqueta: "-S4 (13-14) y su cableado", correcta: true, retro: "Correcto: -S4 está en paralelo con -S3. Como -H4 enciende por -S3, la lámpara y su alimentación están bien; lo único que no conduce es la rama de -S4." }
+      - { id: "S3:13-14", etiqueta: "-S3 (13-14)", retro: "-S3 funciona: al pulsarlo, -H4 enciende." }
+      - { id: "H4", etiqueta: "Lámpara -H4", retro: "Si -H4 estuviera fundida, no encendería con ningún pulsador, y sí enciende con -S3." }
+      - { id: "F3", etiqueta: "Fusible -F3", retro: "Con -F3 fundido no encendería ninguna lámpara, y -H3 y -H4 sí encienden." }
+      - { id: "S2:13-14", etiqueta: "-S2 (13-14)", retro: "-S2 está en la vía 1, en serie con -S1. Esa vía funciona y no alimenta a -H4." }
+    explicacion: "En la vía 2, -S3 y -S4 están en paralelo (lógica O): cada uno es un camino distinto hacia -H4. Si la lámpara enciende por un camino y no por el otro, la falla está en la rama que no conduce: el contacto 13-14 de -S4 o sus cables. Con el circuito sin tensión, se comprueba con el óhmetro la continuidad de -S4 mientras lo pulsas."
+    dificultad: 2
+
+  - id: p06
+    tipo: verdadero-falso
+    enunciado: "Dos contactos NA en serie alimentan una lámpara. Basta con cerrar uno de los dos para que encienda."
+    respuesta: false
+    retroVerdadero: "Es falso: en serie, la corriente tiene que pasar por los dos contactos. Con uno abierto no hay camino (lógica Y)."
+    retroFalso: "Correcto: en serie hacen falta los dos cerrados (lógica Y). Bastaría con uno si estuvieran en paralelo (lógica O)."
+    explicacion: "Contactos en serie = lógica Y: la carga funciona solo si están todos cerrados. Contactos en paralelo = lógica O: basta con uno cerrado."
+    dificultad: 1
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M1-L02
+    enunciado: "Una resistencia de calefacción de 24 Ω se conecta a 120 V. ¿Qué potencia disipa?"
+    respuesta: { valor: 600, unidad: "W", tolerancia: { rel: 0.01 }, decimales: 0 }
+    verificar: { expr: "120^2/24" }
+    erroresComunes:
+      - { valor: 5, tolerancia: { abs: 0.05 }, retro: "5 A es la corriente (120 V / 24 Ω). La potencia es P = V · I = 120 V · 5 A." }
+      - { valor: 2880, tolerancia: { abs: 5 }, retro: "Multiplicaste la tensión por la resistencia. La potencia es P = V²/R." }
+    explicacion: "P = V²/R = (120 V)² / 24 Ω = 14 400 / 24 = 600 W. Por otro camino: I = 120 V / 24 Ω = 5 A y P = 120 V · 5 A = 600 W."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M1-L01
+    enunciado: "Un tramo de 10 m de un conductor de cobre tiene 0,1 Ω. ¿Qué resistencia tiene un tramo de 20 m del mismo conductor?"
+    opciones:
+      - { texto: "0,2 Ω", correcta: true, retro: "Correcto: R = ρ·L/S es proporcional a la longitud. Además, 20 m son dos tramos de 10 m en serie: 0,1 Ω + 0,1 Ω." }
+      - { texto: "0,05 Ω", retro: "Así sería si duplicaras la sección, no la longitud. Más largo es más resistencia." }
+      - { texto: "0,4 Ω", retro: "La resistencia crece en proporción directa a la longitud, no con su cuadrado." }
+      - { texto: "0,1 Ω", retro: "La resistencia sí depende de la longitud: R = ρ·L/S." }
+    explicacion: "R = ρ·L/S: con el mismo material y la misma sección, duplicar la longitud duplica la resistencia. Es lo mismo que poner dos tramos iguales en serie."
+    dificultad: 1

@@ -1,0 +1,249 @@
+---
+codigo: M4-L02
+titulo: "Transformadores trifásicos, de control y su protección"
+descripcion: "Reconoce las conexiones Δ–Y, Y–Y, Δ–Δ y delta abierto, dimensiona un transformador de control y aplica los límites de protección de la Sección 450 del CEN."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Identificar las conexiones Δ–Y, Y–Y, Δ–Δ y delta abierto y las tensiones que entrega cada una."
+  - "Calcular la capacidad de un banco en delta abierto y explicar el desfase de 30° de la conexión Δ–Y."
+  - "Dimensionar un transformador de control con los VA sellados y de irrupción de las bobinas."
+  - "Calcular la protección máxima de un transformador de 600 V o menos con la Tabla 450.3(B) del CEN."
+  - "Reconocer los riesgos del autotransformador y de los transformadores viejos con askarel."
+terminosClave:
+  - { slug: banco-de-transformadores, definicion: "Tres (o dos) transformadores monofásicos conectados entre sí para trabajar como un transformador trifásico." }
+  - { slug: conexion-delta-estrella, definicion: "Primario en triángulo y secundario en estrella con neutro; el secundario queda desfasado 30° del primario." }
+  - { slug: delta-abierto, definicion: "Banco de dos transformadores monofásicos que entrega tensión trifásica con el 57,7 % de la capacidad de tres unidades." }
+  - { slug: transformador-de-control, definicion: "Transformador pequeño que baja la tensión de la red (480 V, 208 V) a la del mando, normalmente 120 V o 24 V." }
+  - { slug: autotransformador, definicion: "Transformador con un devanado común al primario y al secundario: no aísla la salida de la entrada." }
+  - { slug: askarel, definicion: "Líquido aislante sintético de transformadores antiguos que contiene bifenilos policlorados (PCB), tóxicos y persistentes." }
+prerrequisitos: [M4-L01, M1-L09]
+repasoDe: [M4-L01, M1-L09]
+herramientas:
+  - { tipo: calculadora, id: transformador }
+practicas: []
+fichas: []
+normas: ["CEN, Sección 450.3", "CEN, Tabla 450.3(B)", "CEN, Sección 450.4", "CEN, Sección 430.72(C)", "IEC 60076-1"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En una planta de plásticos de Guarenas se quema uno de los tres transformadores del poste. Para no parar, dejan la planta trabajando con los dos que quedan y, al día siguiente, a la hora de más carga, se disparan las protecciones. En la misma planta, un contactor nuevo vibra y no cierra porque el transformador de mando quedó pequeño. Las dos fallas se evitan con los cálculos de esta lección.
+
+## Antes de empezar
+
+<Comprueba pregunta="Un transformador monofásico de 25 kVA es de 13 800/240 V. ¿Cuál es su relación de transformación y cuánta corriente da el secundario a plena carga?">$a = 13\,800 / 240 = 57{,}5$ e $I_2 = 25\,000\ \text{VA} / 240\ \text{V} = 104{,}2\ \text{A}$ (M4-L01).</Comprueba>
+
+<Comprueba pregunta="En una conexión estrella, ¿qué relación hay entre la tensión de línea y la tensión de fase?">$V_L = \sqrt{3} \cdot V_F$. Por ejemplo, 208 V entre fases y 120 V de fase a neutro (M1-L09).</Comprueba>
+
+## Bancos trifásicos y sus conexiones
+
+Para transformar tensión trifásica tienes dos caminos. Uno es un banco de transformadores: tres unidades monofásicas iguales conectadas entre sí, muy común en los postes. Si una se daña, cambias solo esa. El otro es un transformador trifásico, con los tres devanados en un solo núcleo y una sola cuba: más compacto y barato, y lo normal en las subestaciones de planta.
+
+Cada lado se conecta en estrella (Y) o en triángulo (Δ). Los bornes de alta tensión se marcan H1, H2 y H3; los de baja, X1, X2 y X3, y el neutro de la estrella, X0. Lo que viste en M1-L09 vale para cada devanado: en estrella soporta la tensión de fase, $V_L/\sqrt{3}$; en triángulo, la tensión de línea completa.
+
+La conexión más usada en distribución es la conexión delta-estrella (Δ–Y). El primario va en triángulo a 13,8 kV, sin neutro, y el secundario en estrella con neutro: 208Y/120 V o 480Y/277 V. El neutro permite alimentar cargas monofásicas, y el triángulo evita que buena parte del desequilibrio y de los armónicos de esas cargas suban a la red de media tensión.
+
+<Figura src="./img/m4-l02-f01.svg" alt="Conexión Δ–Y: el primario en triángulo entre H1, H2 y H3 tiene 13 800 V en cada devanado; el secundario en estrella con neutro X0 a tierra tiene 120 V en cada devanado y 208 V entre X1, X2 y X3. Los devanados de la misma columna están dibujados paralelos, y por eso X1 queda girado 30° respecto de H1." pie="Conexión Δ–Y del grupo Dyn1. Cada devanado del secundario comparte columna con el devanado del primario del mismo número." />
+
+<Tabla titulo="Conexiones trifásicas más comunes">
+
+| Conexión | Secundario | Desfase | Uso típico |
+|---|---|---|---|
+| Δ–Y | Con neutro: 208Y/120 V, 480Y/277 V | 30° | Distribución, edificios y plantas |
+| Y–Y | Con neutro | 0° | Redes con neutro del primario a tierra |
+| Δ–Δ | Sin neutro (salvo toma central) | 0° | Cargas trifásicas; admite delta abierto |
+| Y–Δ | Sin neutro | 30° | Elevación en centrales; cargas trifásicas |
+
+</Tabla>
+
+En las conexiones Δ–Y e Y–Δ, las tensiones de línea del secundario quedan giradas 30° respecto de las del primario. A un motor o a una lámpara eso no les importa. Sí importa cuando pones dos transformadores en paralelo: deben tener la misma relación, el mismo desfase y una impedancia porcentual parecida.
+
+<Revision id="m4-l02-r01" tipo="normativa" severidad="media" ref="IEEE C57.12.00; IEC 60076-1" confianza="media" estado="pendiente" motivo="Convención de desfase angular: atraso de 30° del lado de baja en norma ANSI/IEEE (Dyn1) y grupo Dyn11 frecuente en equipos IEC; confirmar contra las normas y las placas usadas en Venezuela.">
+En la mayoría de los transformadores de norma ANSI, el lado de baja atrasa 30° (grupo Dyn1); en equipos de norma IEC es muy común el grupo Dyn11, en el que adelanta 30°. La placa indica el grupo de conexión.
+</Revision>
+
+<Fasores vectores={[{mod:1, ang:0, rot:'VH1-H2 (alta)'}, {mod:0.72, ang:-30, rot:'VX1-X2 (baja)', color:'fg-2'}]} referencia={false} titulo="Desfase de 30° en un transformador Δ–Y del grupo Dyn1" descripcion="La tensión de línea del secundario, VX1-X2, atrasa 30° respecto de la tensión de línea del primario, VH1-H2." pie="Grupo Dyn1: la tensión de baja atrasa 30° a la de alta. Por eso un Δ–Y no se pone en paralelo con un Δ–Δ." />
+
+Si pones en paralelo un Δ–Y con un Δ–Δ de la misma tensión, sus secundarios difieren 30°. La diferencia entre dos tensiones iguales desfasadas 30° es $2 \cdot \sin 15° \approx 0{,}52$ veces la tensión: en 208 V, unos 108 V aplicados sobre impedancias muy bajas. La corriente que circula entre los dos es enorme, aun sin carga.
+
+<Comprueba pregunta="Un transformador Δ–Y entrega 208Y/120 V desde 13,8 kV. ¿Qué tensión tiene cada devanado del secundario y cuál cada devanado del primario?">Cada devanado del secundario, en estrella, tiene la tensión de fase: 120 V. Cada devanado del primario, en triángulo, tiene la tensión de línea: 13 800 V. La relación de espiras es 13 800 / 120 = 115, no 13 800 / 208.</Comprueba>
+
+## Delta abierto: tres fases con dos transformadores
+
+Si a un banco Δ–Δ le quitas un transformador, los dos que quedan siguen entregando tres tensiones de línea equilibradas. Es el delta abierto (conexión en V). Se usa donde la carga trifásica es pequeña, como un taller o una bomba, y casi todo es monofásico: un transformador con toma central para el alumbrado y otro que completa la tercera fase.
+
+El precio está en la corriente. En el triángulo completo, la corriente de línea se reparte entre dos devanados y cada uno lleva $I_L/\sqrt{3}$. En delta abierto, la corriente de línea pasa entera por un devanado. Cada transformador solo puede dar su corriente nominal, y la potencia del banco queda así:
+
+<Formula nombre="Capacidad del delta abierto" variables={[{s:'S_V', d:'potencia trifásica del banco en delta abierto', u:'kVA'}, {s:'S_u', d:'potencia de cada transformador', u:'kVA'}]}>
+
+$$
+S_V = \sqrt{3} \cdot S_u \qquad \frac{S_V}{3 \cdot S_u} = \frac{\sqrt{3}}{3} = 0{,}577
+$$
+
+</Formula>
+
+Un banco de tres transformadores de 50 kVA da 150 kVA. Si uno falla, los dos restantes no dan 100 kVA sino $\sqrt{3} \cdot 50 = 86{,}6$ kVA: el 57,7 % del banco completo. Si la planta del inicio demandaba 120 kVA, los dos sobrevivientes quedaron sobrecargados un 39 %. Por eso se dispararon las protecciones a la hora pico.
+
+<Figura src="./img/m4-l02-f03.svg" alt="Banco en delta abierto: -T1 entre L1 y L2 y -T2 entre L2 y L3 en 13,8 kV. En baja, -T1 va entre X1 y X2 con toma central al neutro a tierra y -T2 entre X2 y X3. Se leen 240 V entre fases, 120 V de X1 o X2 al neutro y 208 V de X3 al neutro, la fase alta." pie="Delta abierto con toma central: alimenta 240 V trifásico y 120/240 V con solo dos transformadores." />
+
+<Revision id="m4-l02-r02" tipo="normativa" severidad="media" ref="CEN, Sección 110.15" confianza="media" estado="pendiente" motivo="Identificación de la fase alta con color naranja tomada del NEC 2005/2008; confirmar redacción y numeración en el CEN 2009.">
+Con la toma central a tierra aparece la fase alta: X3 marca unos 208 V al neutro. En un sistema de cuatro hilos en triángulo, el CEN pide identificar ese conductor con color naranja <Norma ref="CEN, Sección 110.15" />.
+</Revision>
+
+<Comprueba pregunta="En un delta abierto con toma central, ¿por qué no conectas una nevera de 120 V entre X3 y el neutro?">Porque X3 es la fase alta: marca unos 208 V al neutro ($\tfrac{\sqrt{3}}{2} \cdot 240\ \text{V}$). La nevera recibiría 208 V y se dañaría. Las cargas de 120 V van solo entre X1 o X2 y el neutro.</Comprueba>
+
+## El transformador de control: VA sellados y de irrupción
+
+En un arrancador de 480 V, las bobinas y lámparas del mando trabajan a 120 V. Las alimenta un transformador de control de 480/120 V dentro de la misma envolvente. Su primario se conecta entre dos fases después del seccionador -Q1, con fusibles -F1; así, al abrir -Q1 también se queda sin tensión el mando.
+
+<Revision id="m4-l02-r03" tipo="normativa" severidad="media" ref="CEN, Secciones 250.20(B) y 250.21; IEC 60204-1, apartado 9.4.3" confianza="media" estado="pendiente" motivo="Puesta a tierra de un lado del secundario del transformador de mando según NEC 2005/2008 e IEC 60204-1; confirmar en el CEN 2009 los casos en que se permite no ponerlo a tierra.">
+En el secundario, lo habitual es poner a tierra el borne X2, que pasa a ser el «N» del mando, y llevar el fusible -F3 solo en X1. Así, una falla a tierra en el mando funde -F3 en lugar de dejar una bobina energizada.
+</Revision>
+
+<Figura src="./img/m4-l02-f04.svg" alt="Arrancador de 480 V: después de -Q1, L1 y L2 alimentan el primario H1-H2 de -T1 a través de dos fusibles -F1. El secundario de 120 V sale por X1 y el fusible -F3 hacia el L1 del mando; X2 va a tierra, sin fusible, y es el N del mando." pie="Transformador de control de 480/120 V dentro del arrancador, con fusibles en el primario y en X1." />
+
+Para elegir su tamaño no basta con sumar potencias. Una bobina de contactor de CA consume mucho más al cerrar que cuando ya está cerrada. Con la armadura abierta, la inductancia es baja y la bobina pide los VA de irrupción, varias veces los VA sellados (de mantenimiento) que toma una vez cerrada. Si el transformador es pequeño, la tensión se hunde al cerrar: el contactor vibra, no cierra o se le quema la bobina.
+
+<Revision id="m4-l02-r04" tipo="fabricante" severidad="media" ref="Catálogos de transformadores de control" confianza="media" estado="pendiente" motivo="Método de selección usado por los fabricantes de transformadores de control (VA sellados, VA de irrupción al 90 % de la tensión y FP 0,4); los valores dependen de cada fabricante.">
+<Pasos>
+
+1. Suma los VA sellados de todo lo que puede estar energizado a la vez: bobinas, relés, temporizadores y lámparas.
+2. Suma la irrupción del peor momento: VA de irrupción de las bobinas que pueden cerrar juntas, más los VA sellados de lo que ya está energizado.
+3. Elige un transformador cuya potencia nominal cubra el total sellado y cuya capacidad de irrupción, de la tabla del fabricante (normalmente al 90 % de la tensión del secundario y FP 0,4), cubra la irrupción total.
+
+</Pasos>
+</Revision>
+
+<Comprueba pregunta="¿Por qué el fusible del secundario va en X1 y no en X2?">Porque X2 está puesto a tierra y hace de neutro del mando. Un fusible en X2 no protegería contra una falla a tierra desde X1, y si se fundiera dejaría todo el mando con tensión respecto de tierra aunque nada funcione.</Comprueba>
+
+## Protección según la Sección 450 y autotransformadores
+
+La Sección 450.3 del Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) fija la protección máxima contra sobrecorriente de un transformador, o de un banco que trabaja como una unidad. Para 600 V o menos se usa la Tabla 450.3(B), en porcentaje de la corriente nominal del devanado protegido. Puedes proteger solo el primario, o el primario y el secundario.
+
+<Revision id="m4-l02-r05" tipo="tabla" severidad="alta" ref="CEN, Tabla 450.3(B)" confianza="media" estado="pendiente" motivo="Porcentajes y Nota 1 transcritos del NEC 2005/2008 y del CEN 2004 (tabla cen-450-3-b, verificado: false); falta cotejarlos con el CEN 2009.">
+<Tabla titulo="Protección máxima de transformadores de 600 V o menos (Tabla 450.3(B))" fuente="CEN, Tabla 450.3(B)">
+
+| Método | Corriente nominal | Primario | Secundario |
+|---|---|---|---|
+| Solo primario | Primario de 9 A o más | <ValorTabla tabla="cen-450-3-b" fila="Solo primario, primario de 9 A o más" columna="pct_primario" /> % | No se exige |
+| Solo primario | Primario menor de 9 A | <ValorTabla tabla="cen-450-3-b" fila="Solo primario, primario menor de 9 A" columna="pct_primario" /> % | No se exige |
+| Solo primario | Primario menor de 2 A | <ValorTabla tabla="cen-450-3-b" fila="Solo primario, primario menor de 2 A" columna="pct_primario" /> % | No se exige |
+| Primario y secundario | Secundario de 9 A o más | <ValorTabla tabla="cen-450-3-b" fila="Primario y secundario, secundario de 9 A o más" columna="pct_primario" /> % | <ValorTabla tabla="cen-450-3-b" fila="Primario y secundario, secundario de 9 A o más" columna="pct_secundario" /> % |
+| Primario y secundario | Secundario menor de 9 A | <ValorTabla tabla="cen-450-3-b" fila="Primario y secundario, secundario menor de 9 A" columna="pct_primario" /> % | <ValorTabla tabla="cen-450-3-b" fila="Primario y secundario, secundario menor de 9 A" columna="pct_secundario" /> % |
+
+</Tabla>
+
+Solo en las casillas de 125 % se permite subir al valor normalizado inmediato superior (Nota 1); los demás porcentajes son máximos que no se redondean hacia arriba.
+</Revision>
+
+<Revision id="m4-l02-r06" tipo="normativa" severidad="alta" ref="CEN, Sección 430.72(C)" confianza="media" estado="pendiente" motivo="Opciones de protección del transformador de control de motores y límite de 500 % tomados del NEC 2005/2008; confirmar contra el texto del CEN 2009.">
+El transformador de control de un mando de motores tiene reglas propias en la Sección 430.72(C): puede protegerse según la Tabla 450.3(B) o, si su corriente nominal de primario es menor de 2 A, con una protección de hasta 500 % de esa corriente en el primario <Norma ref="CEN, Sección 430.72(C)(4)" />.
+</Revision>
+
+El autotransformador tiene un solo devanado común a la entrada y a la salida. Es más pequeño y barato, pero la salida no queda aislada de la entrada. Un uso típico es el transformador reductor-elevador: un transformador pequeño conectado como autotransformador para subir 208 V a unos 230 V, o bajar 240 V a 208 V.
+
+<Figura src="./img/m4-l02-f05.svg" alt="Autotransformador elevador: el devanado H va entre L1 y L2 a 208 V y el devanado X, en serie con L1, suma 22 V; a la salida hay 230 V con 40 A. El transformador maneja solo 22 V por 40 A, 880 VA, mientras la carga recibe 9,2 kVA. Entrada y salida no están aisladas." pie="Reductor-elevador como autotransformador: solo la tensión que suma pasa por transformación." />
+
+Su ventaja es que solo transforma la tensión que suma. Para dar 40 A a 230 V, el devanado en serie lleva 40 A con 22 V: $22 \cdot 40 = 880$ VA, aunque la carga recibe 9,2 kVA.
+
+<Revision id="m4-l02-r07" tipo="normativa" severidad="alta" ref="CEN, Secciones 450.4(A) y 210.9" confianza="media" estado="pendiente" motivo="Límite de 125 % (y 167 % por debajo de 9 A) y restricción de circuitos ramales desde autotransformadores con su excepción de 208/240 V, tomados del NEC 2005/2008 y de las notas de la tabla cen-450-3-b; confirmar en el CEN 2009.">
+La protección de un autotransformador de 600 V o menos no puede pasar de 125 % de su corriente nominal de entrada (con el valor normalizado inmediato superior si 125 % no coincide con uno, y reglas propias por debajo de 9 A) <Norma ref="CEN, Sección 450.4(A)" />. Además, un circuito ramal solo puede salir de un autotransformador si conserva el conductor puesto a tierra de la red, salvo el paso de 208 V a 240 V o al revés <Norma ref="CEN, Sección 210.9" />.
+</Revision>
+
+<Comprueba pregunta="¿Sirve un autotransformador para aislar de la red un circuito de 120 V de herramientas portátiles?">No. Entrada y salida comparten el devanado y un conductor: una persona que toque la salida y tierra queda expuesta igual que en la red. Para aislar se usa un transformador de dos devanados separados.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Transformador de control para un tablero de dos bombas a 480 V" verificar={[{expr:'2*10+4+4*2', esperado:32}, {expr:'2*95+4+4*2', esperado:202}, {expr:'100/480', esperado:0.208}, {expr:'100/120', esperado:0.833}, {expr:'1.67*100/120', esperado:1.39}, {expr:'2.5*100/480', esperado:0.521}, {expr:'5*100/480', esperado:1.04}]}>
+  <Datos>Mando a 120 V desde una red de 480 V. Dos contactores (-K1 y -K2): 10 VA sellados y 95 VA de irrupción cada uno. Un relé -K5: 4 VA sellados. Cuatro lámparas LED de 2 VA. Con mando de dos hilos, -K1 y -K2 pueden cerrar juntos al volver la energía. Tabla del fabricante: el de 50 VA admite 170 VA de irrupción; el de 100 VA, 400 VA.</Datos>
+  <Paso n="1" titulo="VA sellados">$S_{\text{sell}} = 2 \cdot 10 + 4 + 4 \cdot 2 = 32\ \text{VA}$ <Porque>Es lo que el transformador entrega de forma continua con todo energizado.</Porque></Paso>
+  <Paso n="2" titulo="VA de irrupción del peor momento">$S_{\text{irr}} = 2 \cdot 95 + 4 + 4 \cdot 2 = 202\ \text{VA}$ <Porque>-K1 y -K2 pueden cerrar a la vez mientras el relé y las lámparas ya consumen sus VA sellados.</Porque></Paso>
+  <Paso n="3" titulo="Elige el transformador"><Revision id="m4-l02-r08" tipo="fabricante" severidad="media" ref="Catálogos de contactores y transformadores de control" confianza="media" estado="pendiente" motivo="Los VA de las bobinas y la capacidad de irrupción de cada transformador son valores de ejemplo; en la práctica se toman de los catálogos de cada fabricante.">Por los 32 VA sellados bastaría uno de 50 VA, pero solo admite 170 VA de irrupción, menos que 202 VA. Eliges el de 100 VA, que admite 400 VA.</Revision> <Porque>Casi siempre manda la irrupción, no la potencia sellada.</Porque></Paso>
+  <Paso n="4" titulo="Corrientes nominales">$I_1 = \dfrac{100\ \text{VA}}{480\ \text{V}} = 0{,}208\ \text{A}$ · $I_2 = \dfrac{100\ \text{VA}}{120\ \text{V}} = 0{,}833\ \text{A}$</Paso>
+  <Paso n="5" titulo="Protección según la Tabla 450.3(B)">
+
+    <Revision id="m4-l02-r09" tipo="tabla" severidad="alta" ref="CEN, Tabla 450.3(B)" confianza="media" estado="pendiente" motivo="Porcentajes de la tabla cen-450-3-b (verificado: false); falta cotejarlos con el CEN 2009.">Con protección en primario y secundario y un secundario menor de 9 A: secundario a <ValorTabla tabla="cen-450-3-b" fila="Primario y secundario, secundario menor de 9 A" columna="pct_secundario" /> % y primario a <ValorTabla tabla="cen-450-3-b" fila="Primario y secundario, secundario menor de 9 A" columna="pct_primario" /> %.</Revision>
+
+    $I_{F3} \le 1{,}67 \cdot 0{,}833\ \text{A} = 1{,}39\ \text{A}$ · $I_{F1} \le 2{,}5 \cdot 0{,}208\ \text{A} = 0{,}52\ \text{A}$
+
+    <Porque>Estos porcentajes no permiten subir al valor normalizado siguiente: se elige un fusible de valor igual o menor, por ejemplo 1,25 A en -F3 y 0,5 A en -F1.</Porque>
+
+  </Paso>
+  <Resultado>Transformador de 100 VA, 480/120 V. -F3 de 1,25 A como máximo en X1; -F1 de 0,5 A como máximo en cada línea del primario.</Resultado>
+  <Comprobacion>Un fusible de 0,5 A puede fundirse con la energización del propio transformador. Por eso se usan fusibles de mando con retardo y, como su primario es menor de 2 A, la Sección 430.72(C)(4) permitiría hasta $5 \cdot 0{,}208 = 1{,}04$ A en -F1 ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Un banco Δ–Δ que pierde un transformador">
+  <Paso n="1" visible>Un banco de tres transformadores de 37,5 kVA, 13 800/240 V, en Δ–Δ, da 112,5 kVA. Uno se quema y el banco queda en delta abierto.</Paso>
+  <Paso n="2" oculto respuesta="65" unidad="kVA" tolerancia="0.5">Calcula la capacidad del delta abierto: $S_V = \sqrt{3} \cdot S_u$.</Paso>
+  <Paso n="3" oculto respuesta="57.7" unidad="%" tolerancia="0.2">¿Qué porcentaje es de los 112,5 kVA del banco completo?</Paso>
+  <Paso n="4" oculto pregunta="La planta demanda 80 kVA equilibrados. ¿Qué haces mientras llega el repuesto?">Los dos transformadores quedarían sobrecargados un 23 % (80 / 65,0 = 1,23). Hay que bajar la carga a 65 kVA o menos, desconectando lo que no sea esencial, o reponer cuanto antes el tercer transformador.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m4-l02-r10" tipo="dato-local" severidad="media" confianza="baja" estado="pendiente" motivo="Prácticas de distribución descritas de forma general; confirmar con las normas de servicio vigentes de CORPOELEC.">
+En la distribución de 13,8 kV de CORPOELEC son comunes los bancos de transformadores monofásicos en poste: tres unidades en Δ–Y para dar 208Y/120 V a comercios y edificios, y dos unidades en delta abierto donde la carga trifásica es pequeña, con 240 V trifásico y 120/240 V para el alumbrado.
+</Revision>
+
+En las plantas con red de 480 V, cada arrancador o centro de control de motores suele llevar su transformador de control de 480/120 V. Al reemplazar contactores por otros de otra marca, revisa sus VA de irrupción: un transformador que funcionaba bien puede quedarse corto.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="El transformador también trabaja al revés">
+- <Revision id="m4-l02-r11" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de retroalimentación a través de un transformador; el bloqueo y etiquetado se tratan en el módulo 6.">Si alimentas el secundario de 120 V de un transformador de control con una extensión para «probar el mando», el primario devuelve 480 V a los bornes de -Q1 y a todo lo conectado. Nunca energices un mando desde otra fuente sin abrir y aislar el primario.</Revision>
+- Antes de trabajar en un banco, abre y bloquea el lado de alta y el de baja: un banco en paralelo con otro, o con un grupo electrógeno, puede energizar el transformador desde el secundario.
+- Medir en un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento.
+</Seguridad>
+
+<Seguridad nivel="advertencia" titulo="Askarel en transformadores antiguos">
+<Revision id="m4-l02-r12" tipo="seguridad" severidad="media" ref="Convenio de Estocolmo" confianza="media" estado="pendiente" motivo="Riesgo general de los PCB y su manejo como desecho peligroso; confirmar la normativa ambiental venezolana vigente y el procedimiento del ministerio competente.">
+Los transformadores fabricados hasta finales de los años setenta pueden contener askarel, un aislante con bifenilos policlorados (PCB): tóxicos, persistentes y regulados por el Convenio de Estocolmo. No abras, vacíes ni rellenes un transformador sin placa o sin análisis del aceite. Si hay fugas, aísla el área, evita el contacto con la piel y avisa al responsable de seguridad y ambiente.
+</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Sumar los dos transformadores del delta abierto (2 × 50 = 100 kVA)** → la capacidad es $\sqrt{3} \cdot 50 = 86{,}6$ kVA, el 57,7 % del banco de tres.
+- **Elegir el transformador de control por los VA sellados** → manda la irrupción de las bobinas que cierran juntas; compárala con la tabla del fabricante.
+- **Poner en paralelo un Δ–Y con un Δ–Δ** → sus secundarios están desfasados 30° y circula una corriente enorme entre ellos.
+- **Redondear hacia arriba los 167 %, 250 % o 300 % de la Tabla 450.3(B)** → solo las casillas de 125 % permiten el valor normalizado siguiente.
+- **Usar un autotransformador como transformador de aislamiento** → entrada y salida comparten devanado; no aísla.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="transformador">Elige trifásico, conexión Δ–Y, 75 kVA, 13 800 V en el primario y 208 V en el secundario. Resultado esperado: $I_1$ = 3,14 A, $I_2$ = 208,2 A y 120,1 V en cada devanado del secundario.</Herramienta>
+
+<Herramienta tipo="calculadora" id="transformador">Elige monofásico, 0,1 kVA, 480 V y 120 V: el transformador de control del ejemplo. Resultado esperado: $I_1$ = 0,21 A e $I_2$ = 0,83 A.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- Un banco de tres monofásicos y un transformador trifásico se conectan en Δ–Y, Y–Y, Δ–Δ o Y–Δ; la Δ–Y es la de distribución y da 208Y/120 V o 480Y/277 V.
+- En Δ–Y el secundario queda desfasado 30°: solo se ponen en paralelo transformadores del mismo grupo.
+- El delta abierto da $\sqrt{3} \cdot S_u$, el 57,7 % de tres unidades, y su fase alta marca 208 V al neutro.
+- El transformador de control se elige por los VA sellados y, sobre todo, por los VA de irrupción.
+- La Tabla 450.3(B) limita la protección de transformadores de 600 V o menos; el autotransformador no aísla y tiene sus propias reglas (450.4 y 210.9).
+</Resumen>
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Sección 450.3 y Tabla 450.3(B); Sección 450.4(A); Sección 430.72(C); Secciones 110.15, 210.9, 250.20 y 250.21.
+- IEC 60076-1: transformadores de potencia, generalidades (grupo de conexión y desfase). Referencia internacional usada en la industria venezolana.
+- IEEE C57.12.00: requisitos generales de transformadores de distribución (desfase de 30° en Δ–Y). Referencia internacional.
+- IEC 60204-1:2016, apartado 9.4.3: puesta a tierra de los circuitos de mando. Referencia internacional.
+- Convenio de Estocolmo sobre contaminantes orgánicos persistentes (PCB).
+- Calculadora «Transformador» del sitio.

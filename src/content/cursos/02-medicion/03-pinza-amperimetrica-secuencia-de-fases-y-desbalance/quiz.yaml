@@ -1,0 +1,96 @@
+# Autoevaluación de M2-L03 · Pinza amperimétrica, secuencia de fases y desbalance
+# 8 preguntas: 6 de la lección y 2 de repaso espaciado (p07 de M2-L02, p08 de M1-L09).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "Abrazas con la pinza el cordón de una pulidora de doble aislamiento, con la fase y el neutro en la misma chaqueta. La pulidora trabaja y la pinza marca 0,0 A. ¿Qué pasa?"
+    opciones:
+      - { texto: "Las corrientes de la fase y del neutro son iguales y opuestas, y sus campos se anulan.", correcta: true, retro: "Correcto: la pinza mide el campo neto de lo que abraza. Separa los conductores, o usa un adaptador separador de línea, y abraza solo la fase." }
+      - { texto: "La pinza está dañada: debería marcar la corriente de la pulidora.", retro: "La pinza funciona: mide la suma de lo que pasa por sus mandíbulas, y esa suma es casi cero." }
+      - { texto: "La pulidora tiene una fuga a tierra.", retro: "Una fuga haría lo contrario: parte de la corriente volvería por otro camino, la suma dejaría de ser cero y aparecería una lectura, que se mide en mA con una pinza de fuga." }
+      - { texto: "La corriente es demasiado pequeña para la pinza.", retro: "Una pulidora toma varios amperios, de sobra para cualquier pinza. El cero viene de la ida y la vuelta dentro de las mandíbulas." }
+    explicacion: "Fase y neutro llevan la misma corriente en sentidos opuestos, así que el campo neto dentro de las mandíbulas es casi cero. Abraza un solo conductor. El mismo principio, con todos los conductores activos juntos, es el de la pinza de fuga: lo que no se anula es la corriente que vuelve por tierra."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Mides en los bornes de un motor de 208 V, en marcha, 196 V, 200 V y 210 V entre fases. ¿Cuál es el desbalance de tensión según NEMA MG 1, en %?"
+    respuesta: { valor: 3.96, unidad: "%", tolerancia: { abs: 0.06 }, decimales: 1 }
+    verificar: { expr: "100*max(abs(196-(196+200+210)/3), abs(200-(196+200+210)/3), abs(210-(196+200+210)/3))/((196+200+210)/3)" }
+    erroresComunes:
+      - { valor: 6.93, tolerancia: { abs: 0.1 }, retro: "Usaste la diferencia entre la mayor y la menor (14 V). NEMA usa la mayor desviación respecto del promedio: 8 V." }
+      - { valor: 3.85, tolerancia: { abs: 0.03 }, retro: "Dividiste entre la tensión nominal (208 V). NEMA divide entre el promedio de las tres lecturas: 202 V." }
+    explicacion: "Promedio: (196 + 200 + 210) / 3 = 202 V. Desviaciones: 6 V, 2 V y 8 V; la mayor es 8 V. Desbalance: 100 × 8 / 202 = 3,96 % ≈ 4,0 %. Está muy por encima de 1 %: hay que reducir la carga del motor y buscar la causa."
+    dificultad: 2
+
+  - id: p03
+    tipo: numerica
+    enunciado: "Con la pinza mides las corrientes de línea de un compresor: 52 A, 47 A y 45 A. ¿Cuál es el desbalance de corriente, en %?"
+    respuesta: { valor: 8.33, unidad: "%", tolerancia: { abs: 0.06 }, decimales: 1 }
+    verificar: { expr: "100*max(abs(52-48), abs(47-48), abs(45-48))/((52+47+45)/3)" }
+    erroresComunes:
+      - { valor: 14.58, tolerancia: { abs: 0.1 }, retro: "Usaste la diferencia entre la mayor y la menor (7 A). La definición usa la mayor desviación respecto del promedio: 4 A." }
+      - { valor: 7.69, tolerancia: { abs: 0.06 }, retro: "Dividiste entre la corriente mayor (52 A). Hay que dividir entre el promedio: 48 A." }
+    explicacion: "Promedio: (52 + 47 + 45) / 3 = 48 A. Desviaciones: 4 A, 1 A y 3 A; la mayor es 4 A. Desbalance de corriente: 100 × 4 / 48 = 8,3 %. Es la misma fórmula que para las tensiones, pero NEMA no da una curva de reducción para la corriente."
+    dificultad: 2
+
+  - id: p04
+    tipo: ordenar
+    enunciado: "Vas a poner en marcha una bomba nueva. Ordena los pasos para comprobar la secuencia de fases y el sentido de giro."
+    elementos:
+      - "Revisa que el secuencímetro y sus puntas tengan la categoría de medición del punto y estén en buen estado."
+      - "Conecta las puntas L1, L2 y L3 en los bornes de alimentación del arrancador, siguiendo el procedimiento."
+      - "Lee la indicación: secuencia L1-L2-L3 o inversa, y si falta alguna fase."
+      - "Conecta L1 a U1, L2 a V1 y L3 a W1 en los bornes del motor, con el circuito desenergizado y bloqueado."
+      - "Con la carga desacoplada si se puede y nadie cerca del eje, da un arranque breve y observa el giro."
+    explicacion: "Primero el instrumento, después la medición de la secuencia en la alimentación, luego la conexión del motor en el mismo orden y, al final, la confirmación del giro. Si gira al revés, se desenergiza, se bloquea y se intercambian dos fases. Las mediciones con tensión las hace solo personal calificado, con EPP y procedimiento."
+    dificultad: 2
+
+  - id: p05
+    tipo: numerica
+    enunciado: "Un subtablero de 208Y/120 V alimenta cargas resistivas monofásicas. Con la pinza mides 24 A, 18 A y 12 A en las fases. ¿Cuánto lleva el neutro, en A?"
+    respuesta: { valor: 10.39, unidad: "A", tolerancia: { abs: 0.1 }, decimales: 1 }
+    verificar: { expr: "sqrt(24^2+18^2+12^2-24*18-18*12-12*24)" }
+    erroresComunes:
+      - { valor: 54, tolerancia: { abs: 0.1 }, retro: "Sumaste las tres corrientes. Están desfasadas 120°: el neutro lleva su suma fasorial, no la aritmética." }
+      - { valor: 0, tolerancia: { abs: 0.05 }, retro: "El neutro solo es casi cero si las tres corrientes son iguales; aquí son distintas y sobra una parte." }
+    explicacion: "I_N = raíz de (24² + 18² + 12² − 24·18 − 18·12 − 12·24) = raíz de 108 = 10,4 A. Con cargas lineales del mismo factor de potencia, el neutro lleva la suma fasorial de las tres corrientes."
+    dificultad: 2
+
+  - id: p06
+    tipo: relacionar
+    enunciado: "Relaciona cada instrumento o función con lo que hace."
+    pares:
+      - { izquierda: "Función de irrupción (Inrush)", derecha: "Captura la corriente de arranque de un motor" }
+      - { izquierda: "Pinza de fuga", derecha: "Mide en mA lo que no se anula al abrazar todos los conductores activos" }
+      - { izquierda: "Sensor de efecto Hall", derecha: "Permite a la pinza medir corriente continua" }
+      - { izquierda: "Secuencímetro", derecha: "Indica el orden en que las fases llegan a su máximo" }
+      - { izquierda: "Varias vueltas del conductor en la mandíbula", derecha: "Multiplican la lectura para medir corrientes pequeñas" }
+    explicacion: "La función Inrush mide una ventana corta al conectar el equipo. La pinza de fuga abraza fases y neutro juntos y mide el resto que vuelve por tierra. El sensor Hall responde a campos constantes, así que mide CC. El secuencímetro indica la secuencia de fases. Con N vueltas, la pinza marca N veces la corriente real: se divide la lectura entre N."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M2-L02
+    enunciado: "Dejaste las puntas del multímetro en el borne A después de medir corriente y las pones entre L1 y L2 de un tablero de 480 V. ¿Qué ocurre?"
+    opciones:
+      - { texto: "Un cortocircuito a través del borne A, que solo detiene el fusible de alta capacidad de ruptura del multímetro.", correcta: true, retro: "Correcto: en el borne A el multímetro tiene una resistencia de miliohmios. Por eso la corriente de un motor se mide mejor con la pinza, sin meter el instrumento en el circuito." }
+      - { texto: "El multímetro marca 480 V.", retro: "En el borne A el instrumento es un amperímetro de resistencia casi nula: no mide la tensión, la pone en cortocircuito." }
+      - { texto: "No pasa nada, porque el multímetro está en el rango de corriente.", retro: "Precisamente por estar en corriente su resistencia es casi nula: entre dos fases es un cortocircuito." }
+      - { texto: "Marca la corriente del motor que alimenta ese tablero.", retro: "Para medir corriente, el amperímetro va en serie con la carga. Entre dos fases no hay ninguna carga de por medio." }
+    explicacion: "Con las puntas en el borne A, el multímetro es una resistencia de muy bajo valor. Entre dos fases forma un cortocircuito que solo detiene su fusible de alta capacidad de ruptura; si el fusible no es el original, puede formarse un arco. Con la pinza mides la corriente sin ese riesgo, porque el instrumento no forma parte del circuito."
+    dificultad: 1
+
+  - id: p08
+    tipo: numerica
+    repasoDe: M1-L09
+    enunciado: "Las tensiones de un sistema trifásico de 60 Hz están desfasadas 120°. Con la secuencia L1-L2-L3, ¿cuántos milisegundos después de L1 llega L2 a su máximo?"
+    respuesta: { valor: 5.56, unidad: "ms", tolerancia: { abs: 0.06 }, decimales: 1 }
+    verificar: { expr: "1000/60/3" }
+    erroresComunes:
+      - { valor: 16.67, tolerancia: { abs: 0.1 }, retro: "Ese es el período completo (360°). 120° es un tercio del ciclo." }
+      - { valor: 8.33, tolerancia: { abs: 0.1 }, retro: "Ese es medio período (180°). 120° es un tercio del ciclo, no la mitad." }
+    explicacion: "A 60 Hz el período es T = 1/60 s = 16,7 ms. 120° es un tercio del ciclo: 16,7 ms / 3 = 5,6 ms. L2 llega a su máximo 5,6 ms después de L1, y L3 otros 5,6 ms después."
+    dificultad: 1

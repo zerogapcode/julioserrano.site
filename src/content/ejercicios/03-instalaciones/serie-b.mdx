@@ -1,0 +1,1000 @@
+---
+modulo: instalaciones
+serie: B
+titulo: "Serie B — Instalaciones: nivel intermedio"
+descripcion: "Doce ejercicios intermedios: citas del CEN, cuadro de cargas, ampacidad con correcciones, caída de tensión, llenado de tubería, protecciones y puesta a tierra."
+estado: generado
+actualizado: 2026-11-19
+---
+
+Doce ejercicios de dificultad 2. Cada uno encadena dos o tres pasos: buscar el dato en el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009), aplicar factores o fórmulas, comparar con lo que pide la norma y tomar una decisión de obra. Ten a mano las tablas que se citan. Escribe tu resultado en el campo (acepta coma o punto decimal) y abre la solución después, para comparar paso a paso.
+
+Si un valor de tabla aparece con la marca «sin verificar», todavía se está cotejando con el CEN impreso. Úsalo para practicar el método y, en un proyecto real, confírmalo en la norma.
+
+### Cómo se lee y se cita el CEN
+
+<Ejercicio id="EJ-M3-013" dificultad={2} tipo="consulta-normativa">
+<Enunciado>
+
+**El informe que hay que corregir.** Un contratista entregó el informe de la instalación eléctrica de un galpón en Guarenas. Antes de firmarlo, el ingeniero residente te pide revisar cinco frases que citan el CEN:
+
+1. «El Código, en el 240-4-D, obliga a proteger el conductor 12 AWG de cobre con <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A como máximo.»
+2. «El Código prohíbe que la caída de tensión de un circuito ramal pase de 3 % (Sección 210.19(A), Nota 4).»
+3. «La ampacidad del 10 AWG THHN se tomó de la Tabla 310.15(B)(16) del CEN.»
+4. «En el niple de 40 cm entre el tablero y la canaleta no se aplicó el factor de ajuste por agrupamiento, como permite el CEN.»
+5. «Según el CEN, las fases se identifican con negro, rojo y azul.»
+
+**Se pide**
+
+1. Escribe cada cita en la forma que usa este curso (por ejemplo, «CEN, Sección 240.4(D)»).
+2. Clasifica cada frase: requisito obligatorio, excepción, nota informativa o afirmación sin respaldo en el CEN.
+3. Di qué frases hay que reescribir y propón el texto corregido.
+
+</Enunciado>
+<Solucion>
+
+**Antes de empezar: cómo se cita.**
+
+<Revision id="ej-m3-b-r01" tipo="normativa" severidad="baja" ref="CEN (FONDONORMA 200:2009), estructura y numeración" confianza="media" estado="pendiente" motivo="Convención de citas del curso y numeración con guiones de las ediciones del NEC anteriores a 2002; confirmar que el CEN 2009 conserva la misma estructura de notas y excepciones.">
+
+En este curso el CEN se cita con la palabra «Sección», el número con punto y cada apartado entre paréntesis: «CEN, Sección 240.4(D)». Las tablas se citan por su número («CEN, Tabla 310.16») y las notas y excepciones van detrás de su sección («CEN, Sección 210.19(A), Nota 4»).
+
+La forma con guiones («240-4») es la numeración de las ediciones del NEC anteriores a 2002: no la uses.
+
+</Revision>
+
+Para clasificar, fíjate en cómo está escrito el texto:
+
+- **Requisito obligatorio:** usa «debe», «será» o «no excederá». Se cumple siempre.
+- **Excepción:** permite otra cosa en un caso concreto. Solo vale si se cumplen todas sus condiciones.
+- **Nota informativa:** explica o recomienda. No obliga.
+
+**Frase 1.** <Revision id="ej-m3-b-r02" tipo="normativa" severidad="alta" ref="CEN, Sección 240.4(D)" confianza="media" estado="pendiente" motivo="Redacción de 240.4(D) tomada del NEC 2008 y de la transcripción de la tabla cen-240-4-d; confirmar en el CEN 2009.">Cita correcta: «CEN, Sección 240.4(D)». Es un **requisito obligatorio**: el texto dice que la protección «no excederá» los valores que lista. El contenido está bien: el 12 AWG de cobre se protege con <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A como máximo.</Revision> Solo hay que corregir la forma de citar: «El 12 AWG de cobre se protegió con <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A como máximo (CEN, Sección 240.4(D)).»
+
+<Nota tipo="dato">
+
+<Revision id="ej-m3-b-r03" tipo="tabla" severidad="alta" ref="CEN, Sección 240.4(D)" confianza="media" estado="pendiente" motivo="Errata del CEN 2009 impreso (pág. 71) documentada en la transcripción de la tabla cen-240-4-d; confirmar con el ejemplar del dueño.">
+
+Si abres el CEN 2009 impreso, en la Sección 240.4(D) puede que leas «12 AWG Cobre, 30 A». Es una errata: el NEC 2008 en que se basa, el CEN 2004 y la Tabla 210.24 del propio CEN 2009 dan <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A para el 12 AWG de cobre. No uses 30 A.
+
+</Revision>
+
+</Nota>
+
+**Frase 2.** <Revision id="ej-m3-b-r04" tipo="normativa" severidad="media" ref="CEN, Sección 210.19(A), Nota 4" confianza="media" estado="pendiente" motivo="Número y carácter informativo de la Nota tomados del NEC 2008 (210.19(A)(1), FPN No. 4); confirmar en el CEN 2009.">Cita correcta: «CEN, Sección 210.19(A), Nota 4». Es una **nota informativa**: recomienda que la caída en el circuito ramal no pase de 3 %, pero no lo prohíbe.</Revision> Texto corregido: «Siguiendo la recomendación del CEN (Sección 210.19(A), Nota 4), la caída de tensión de los circuitos ramales se mantuvo por debajo de 3 %.»
+
+**Frase 3.** Cita correcta: «CEN, Tabla 310.16». Clasificación: **requisito obligatorio**, porque la tabla fija las ampacidades admisibles. Texto corregido: «La ampacidad del 10 AWG THHN se tomó del CEN, Tabla 310.16.»
+
+<Revision id="ej-m3-b-r05" tipo="tabla" severidad="media" ref="CEN, Tabla 310.16" confianza="media" estado="pendiente" motivo="Numeración del NEC: 2008 = Tabla 310.16; 2011, 2014 y 2017 = Tabla 310.15(B)(16); 2020 en adelante = Tabla 310.16 otra vez, con los valores cambiados desde el NEC 2014. Confirmar contra el CEN 2009 y las notas de cen-310-16.">
+
+Fíjate en el número de la tabla. La numeración «310.15(B)(16)» es la de las ediciones 2011, 2014 y 2017 del NEC. En el NEC 2020 la tabla volvió a llamarse 310.16, pero con valores distintos de los del CEN. El CEN 2009 se basa en el NEC 2008 y usa «Tabla 310.16» con los valores de esa edición.
+
+No es solo un detalle de forma: desde el NEC 2014 cambian varios valores de esa tabla, así que mezclar ediciones lleva a números equivocados. Si ves «Tabla 310.16» en un NEC 2020 o 2023, no la tomes por la del CEN: revisa siempre la edición.
+
+</Revision>
+
+**Frase 4.** <Revision id="ej-m3-b-r06" tipo="normativa" severidad="media" ref="CEN, Sección 310.15(B)(2)(a), Excepción No. 3" confianza="media" estado="pendiente" motivo="Orden y número de la excepción tomados del CEN 2004 y del NEC 2008; confirmar que en el CEN 2009 es la Excepción No. 3.">Cita correcta: «CEN, Sección 310.15(B)(2)(a), Excepción No. 3». Es una **excepción**: el factor de ajuste por más de tres conductores portadores no se aplica en niples de 600 mm o menos. El niple mide 40 cm (400 mm), así que la excepción vale.</Revision>
+
+Texto corregido: «En el niple de 40 cm no se aplicó el factor de ajuste por agrupamiento (CEN, Sección 310.15(B)(2)(a), Excepción No. 3).» Citar la excepción le dice a quien revisa en qué te apoyaste.
+
+**Frase 5.** <Revision id="ej-m3-b-r07" tipo="normativa" severidad="media" ref="CEN, Secciones 200.6 y 250.119" confianza="media" estado="pendiente" motivo="Colores de neutro y de puesta a tierra de equipos según la guía de estilo (200.6 y 250.119); confirmar números y texto en el CEN 2009.">Es una **afirmación sin respaldo**: el CEN no fija colores para las fases. Fija el del neutro (blanco o gris, Sección 200.6) y el del conductor de puesta a tierra de equipos (verde, o verde con franjas amarillas, Sección 250.119).</Revision>
+
+<Revision id="ej-m3-b-r52" tipo="normativa" severidad="media" ref="CEN, Sección 210.5(C)" confianza="media" estado="pendiente" motivo="Identificación de las fases por sistema tomada del NEC 2008, 210.5(C); confirmar número y texto en el CEN 2009.">Cuando en el edificio hay más de un sistema de tensión, el CEN pide además identificar las fases de cada sistema y dejar el método escrito en el tablero (Sección 210.5(C) en la numeración del NEC 2008).</Revision>
+
+Texto corregido: «Las fases se identificaron con negro, rojo y azul, según la convención del proyecto; el neutro es blanco y el conductor de puesta a tierra de equipos, verde (CEN, Secciones 200.6 y 250.119).»
+
+**Resultado:** hay que reescribir las cinco frases. La 1 solo cambia la cita. La 2 pasa de «prohíbe» a «recomienda». La 3 cambia el número de la tabla. La 4 necesita la cita de la excepción. La 5 debe aclarar que los colores de fase son una convención del proyecto.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Escribir «el 240-4-D del Código»** → «CEN, Sección 240.4(D)»: la palabra «Sección», el número con punto y el apartado entre paréntesis.
+- **Leer una Nota como obligación** → las Notas informativas explican o recomiendan; el requisito está en el texto con «debe», «será» o «no excederá».
+- **Copiar números de un NEC más nuevo** → el CEN 2009 sigue la numeración y los valores del NEC 2008.
+- **Aplicar una excepción sin citarla** → nombra la excepción y comprueba que se cumplen todas sus condiciones.
+
+</ErroresComunes>
+
+**Norma:** CEN, Secciones 200.6, 210.5(C), 210.19(A) (Nota 4), 240.4(D), 250.119 y 310.15(B)(2)(a); Tabla 310.16.
+
+</Solucion>
+</Ejercicio>
+
+### Cuadro de cargas y balance de fases
+
+<Ejercicio id="EJ-M3-014" dificultad={2} tipo="lectura-de-esquema" respuesta={{valor:20, unidad:'A', tolerancia:{rel:0.02}}} verificar={{expr:'(1800+1320+1560)/120-(720+1080+480)/120'}}>
+<Enunciado>
+
+**El neutro que se calienta.** En una panadería de Mérida, el técnico revisa el tablero TP-1 porque el conductor neutro del alimentador se siente tibio. Es un tablero de 120/240 V, monofásico trifilar (L1, L2 y neutro). En la puerta está pegado este cuadro de cargas:
+
+<Tabla titulo="Cuadro de cargas del tablero TP-1 (120/240 V, monofásico trifilar)">
+
+| Circuito | Carga | Tensión | Potencia (VA) | Fase |
+|---|---|---|---|---|
+| 1 | Alumbrado del salón | 120 V | 720 | L1 |
+| 2 | Tomacorrientes del mostrador | 120 V | 1080 | L1 |
+| 3 | Tomacorrientes de la cocina | 120 V | 1800 | L2 |
+| 4 | Vitrina refrigerada | 120 V | 1320 | L2 |
+| 5-7 | Horno eléctrico (bipolar) | 240 V | 6000 | L1 y L2 |
+| 6 | Alumbrado de la cocina | 120 V | 480 | L1 |
+| 8 | Microondas | 120 V | 1560 | L2 |
+| 9 y 10 | Reserva (libres) | — | — | L1 |
+
+</Tabla>
+
+**Datos**
+
+- En este tablero las posiciones van por filas: la fila de los circuitos 1 y 2 está en L1, la de 3 y 4 en L2, la de 5 y 6 en L1, y así alternando.
+- Todas las cargas tienen factor de potencia cercano a 1: las corrientes de 120 V de cada fase están en fase entre sí.
+- Calcula con todas las cargas encendidas a la vez (el caso más desfavorable).
+
+**Se pide**
+
+1. La corriente en L1 y en L2.
+2. La corriente en el neutro. Este es el valor que comprueba el campo.
+3. ¿Qué circuito de 120 V pasarías a la posición 10 (L1) para dejar el neutro con la menor corriente posible? ¿Cuánto queda en el neutro y en cada fase?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Separa las cargas.** El horno de 240 V (circuito 5-7, bipolar) va entre L1 y L2: su corriente entra por una fase y sale por la otra, sin pasar por el neutro. Las cargas de 120 V van entre una fase y el neutro.
+
+- Cargas de 120 V en L1: 720 + 1080 + 480 = 2280 VA, es decir, $2280/120 = 19\,\text{A}$.
+- Cargas de 120 V en L2: 1800 + 1320 + 1560 = 4680 VA, es decir, $4680/120 = 39\,\text{A}$.
+- Horno: $6000/240 = 25\,\text{A}$, que circulan por L1 y por L2.
+
+**Paso 2. Corriente en cada fase.**
+
+$$
+I_{L1} = 19 + 25 = 44\,\text{A} \qquad I_{L2} = 39 + 25 = 64\,\text{A}
+$$
+
+**Paso 3. Corriente en el neutro.** En un sistema de 120/240 V, L1 y L2 están en oposición (desfasadas 180°). Por eso, en el neutro, las corrientes de 120 V de cada lado se restan:
+
+$$
+I_N = \left| I_{120,L2} - I_{120,L1} \right| = |39 - 19| = 20\,\text{A}
+$$
+
+donde $I_{120,L1}$ e $I_{120,L2}$ son las corrientes de las cargas de 120 V de cada fase.
+
+Ojo con el síntoma: 20 A es menos de lo que llevan las fases. Si el neutro, del mismo calibre, se siente más caliente que ellas, el desbalance no lo explica. Revisa además, con el tablero desenergizado y bloqueado, el apriete de sus conexiones en la barra de neutro de TP-1 y en el tablero de donde sale el alimentador: una conexión floja se calienta aunque la corriente sea moderada.
+
+**Paso 4. Qué circuito mover.** Entre las dos fases hay 4680 − 2280 = 2400 VA de diferencia en cargas de 120 V. Para igualarlas, conviene pasar de L2 a L1 una carga cercana a la mitad de esa diferencia, 1200 VA. Compara las tres opciones:
+
+| Circuito que pasa a L1 | L1 (120 V) | L2 (120 V) | Neutro |
+|---|---|---|---|
+| 3, cocina (1800 VA) | 4080 VA | 2880 VA | 10 A |
+| 4, vitrina (1320 VA) | 3600 VA | 3360 VA | 2 A |
+| 8, microondas (1560 VA) | 3840 VA | 3120 VA | 6 A |
+
+Mueve el **circuito 4 (vitrina)** a la posición 10. El neutro queda con $(3600 - 3360)/120 = 2\,\text{A}$, y las fases con $I_{L1} = 30 + 25 = 55\,\text{A}$ e $I_{L2} = 28 + 25 = 53\,\text{A}$.
+
+<Seguridad nivel="advertencia">
+
+<Revision id="ej-m3-b-r08" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Remisión al trabajo sin tensión; el procedimiento completo de bloqueo y etiquetado está en el Módulo 6.">
+
+El cambio de posición se hace con el tablero desenergizado y bloqueado, según el procedimiento del Módulo 6.
+
+</Revision>
+
+</Seguridad>
+
+El circuito se mueve completo, con su interruptor automático (breaker) y sus conductores. <Revision id="ej-m3-b-r09" tipo="normativa" severidad="media" ref="CEN, Sección 408.4" confianza="media" estado="pendiente" motivo="Exigencia de identificar cada circuito en el directorio del tablero tomada del NEC 2008, 408.4; confirmar en el CEN 2009.">Después actualiza el cuadro de cargas y el directorio del tablero: el CEN exige que cada circuito quede identificado de forma legible.</Revision>
+
+**Resultado:** L1 = 44 A, L2 = 64 A y **20 A** en el neutro. Con la vitrina en la posición 10, el neutro baja a 2 A y las fases quedan en 55 A y 53 A.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Sumar la corriente del horno al neutro** → una carga de 240 V conectada entre L1 y L2 no usa el neutro.
+- **Sumar las corrientes de 120 V en el neutro (58 A)** → en 120/240 V se restan: el neutro lleva solo el desbalance.
+- **Mover la carga más grande «para asegurar»** → la cocina deja 10 A en el neutro; busca la carga más cercana a la mitad de la diferencia.
+- **Suponer la fase de cada posición sin mirar el tablero** → confirma en cada tablero a qué fase va cada posición, según el fabricante.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M3-015" dificultad={2} tipo="diseno" respuesta={{valor:61.5, unidad:'A', tolerancia:{rel:0.01}}} verificar={{expr:'(11340/3+10800/3)/120'}}>
+<Enunciado>
+
+**El reparto de circuitos de una oficina.** En Puerto La Cruz se remodela un piso de oficinas. El subtablero ST-2 es trifásico de 208Y/120 V (L1, L2, L3 y neutro). Alimenta una unidad de aire acondicionado trifásica de 208 V y nueve circuitos de 120 V. Te toca decidir en qué fase va cada circuito de 120 V.
+
+<Tabla titulo="Cargas del subtablero ST-2 (208Y/120 V)">
+
+| Carga | Tensión | Potencia (VA) |
+|---|---|---|
+| Aire acondicionado | 208 V, trifásico | 10 800 |
+| C1 Alumbrado del ala norte | 120 V | 1440 |
+| C2 Alumbrado del ala sur | 120 V | 1260 |
+| C3 Tomacorrientes de la recepción | 120 V | 1080 |
+| C4 Tomacorrientes de oficinas 1 | 120 V | 1200 |
+| C5 Tomacorrientes de oficinas 2 | 120 V | 1620 |
+| C6 Fotocopiadora | 120 V | 1500 |
+| C7 Cafetín (cafetera y microondas) | 120 V | 1800 |
+| C8 Rack de comunicaciones | 120 V | 900 |
+| C9 Aviso luminoso de la fachada | 120 V | 540 |
+
+</Tabla>
+
+**Datos**
+
+- Trabaja con la carga conectada, sin factores de demanda, y con factor de potencia cercano a 1.
+- Cada circuito de 120 V ocupa un polo; el aire acondicionado ocupa un interruptor tripolar.
+
+**Se pide**
+
+1. La potencia que el aire acondicionado pone en cada fase y su corriente de línea.
+2. Reparte C1 a C9 entre L1, L2 y L3 para que la fase más cargada quede lo menos cargada posible. Presenta el cuadro por fases.
+3. La corriente de la fase más cargada con tu reparto. Este es el valor que comprueba el campo.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. El aire acondicionado.** Es una carga trifásica equilibrada: pone la misma potencia en cada fase.
+
+$$
+S_{\text{fase}} = \frac{10\,800}{3} = 3600\,\text{VA} \qquad I = \frac{S}{\sqrt{3}\cdot V_L} = \frac{10\,800}{\sqrt{3}\cdot 208} = 30{,}0\,\text{A}
+$$
+
+donde $S$ es la potencia aparente total y $V_L$ la tensión entre líneas. Las dos cuentas cuadran: $3600/120 = 30\,\text{A}$, porque $208/\sqrt{3} \approx 120\,\text{V}$ es la tensión de fase.
+
+**Paso 2. La meta del reparto.** Las cargas de 120 V suman:
+
+$$
+1440 + 1260 + 1080 + 1200 + 1620 + 1500 + 1800 + 900 + 540 = 11\,340\,\text{VA}
+$$
+
+El mejor reparto posible pone un tercio en cada fase: $11\,340/3 = 3780\,\text{VA}$. Método práctico: ordena las cargas de mayor a menor, asigna cada una a la fase que lleve menos y, al final, ajusta intercambiando circuitos hasta acercarte a 3780 VA en cada fase. Un reparto que llega exacto:
+
+| Fase | Circuitos de 120 V | Suma (VA) |
+|---|---|---|
+| L1 | C7 (1800) + C1 (1440) + C9 (540) | 3780 |
+| L2 | C5 (1620) + C2 (1260) + C8 (900) | 3780 |
+| L3 | C6 (1500) + C4 (1200) + C3 (1080) | 3780 |
+
+Hay otros repartos igual de buenos. Lo que importa es que cada fase sume 3780 VA.
+
+**Paso 3. Corriente de la fase más cargada.** Con el reparto exacto, las tres fases llevan lo mismo:
+
+$$
+S_{\text{fase}} = 3780 + 3600 = 7380\,\text{VA} \qquad I = \frac{7380\,\text{VA}}{120\,\text{V}} = 61{,}5\,\text{A}
+$$
+
+**Compara con un reparto «en orden»** (C1 en L1, C2 en L2, C3 en L3, C4 en L1, y así): L1 suma 4440 VA, L2 3780 VA y L3 3120 VA. La fase L1 llevaría $(4440 + 3600)/120 = 67{,}0\,\text{A}$ y la L3 solo 56,0 A. Con el mismo tablero, la fase más cargada lleva 5,5 A más sin necesidad.
+
+**El neutro.** Con las tres fases iguales y cargas parecidas, las corrientes de 120 V casi se cancelan en el neutro. Pero el rack, la fotocopiadora y los controladores de las lámparas son cargas electrónicas: producen corrientes armónicas que se suman en el neutro en vez de cancelarse. Por eso, aunque el reparto sea perfecto, no se reduce el calibre del neutro.
+
+**Resultado:** el aire acondicionado pone 3600 VA y 30,0 A en cada fase; cada fase lleva 3780 VA de cargas de 120 V; la fase más cargada (las tres son iguales) lleva **61,5 A**.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Repartir los circuitos en el orden de la lista** → L1 queda en 67,0 A; reparte por potencia, no por número de circuito.
+- **Dividir los 10 800 VA del aire acondicionado entre 208 V (51,9 A)** → en una carga trifásica, $I = S/(\sqrt{3}\cdot V_L)$.
+- **Dividir la potencia de cada fase entre 208 V** → la potencia por fase se divide entre la tensión de fase, 120 V.
+- **Reducir el neutro porque «el tablero está balanceado»** → las cargas electrónicas cargan el neutro con armónicos.
+
+</ErroresComunes>
+
+</Solucion>
+</Ejercicio>
+
+### Ampacidad con factores de corrección
+
+<Ejercicio id="EJ-M3-016" dificultad={2} tipo="calculo" respuesta={{valor:29.1, unidad:'A', tolerancia:{rel:0.01}}} verificar={{expr:'40*0.91*0.80'}}>
+<Enunciado>
+
+**Dos circuitos bajo un techo caliente.** En una planta de alimentos de Maracay, una tubería eléctrica metálica (EMT) corre por la nave a 30 cm del techo de lámina. Lleva los circuitos de dos lavadoras industriales de bandejas, trifásicas de 208 V, y un conductor de puesta a tierra de equipos. Al mediodía, un termómetro colgado junto a la tubería marca 39 °C.
+
+**Datos**
+
+- Conductores de fase: cobre 10 AWG (<ValorTabla tabla="cen-cap9-tabla-8" fila="10" columna="area_mm2" /> mm²), aislamiento THHN/THWN-2 (90 °C).
+- En la tubería: 6 conductores de fase (3 por circuito) y 1 conductor de puesta a tierra de equipos.
+- Temperatura ambiente: 39 °C.
+- Terminales del interruptor y de las lavadoras: marcados para 75 °C.
+- Corriente de cada lavadora: 27 A por fase. Trabaja por ciclos de 20 minutos, con pausas de carga y descarga entre ellos; la corriente máxima nunca se mantiene 3 h seguidas, así que no es carga continua.
+- Protección de cada circuito: interruptor automático tripolar de 30 A.
+
+**Se pide**
+
+1. La ampacidad corregida del 10 AWG en esta tubería. Este es el valor que comprueba el campo.
+2. ¿Cumple cada circuito? Revisa la carga, los terminales y la protección.
+3. El supervisor quiere pasar por la misma tubería el circuito de una tercera lavadora igual. ¿Sigue sirviendo el 10 AWG? Si no, ¿qué harías?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Cuenta los conductores portadores de corriente.** <Revision id="ej-m3-b-r10" tipo="normativa" severidad="alta" ref="CEN, Sección 310.15(B)(5)" confianza="media" estado="pendiente" motivo="Regla tomada del NEC 2008, 310.15(B)(5), y de las notas de la tabla cen-310-15-b-2-a; confirmar en el CEN 2009.">Son los 6 conductores de fase. El conductor de puesta a tierra de equipos no lleva corriente en servicio normal y no se cuenta.</Revision>
+
+**Paso 2. Busca los tres valores.**
+
+<Revision id="ej-m3-b-r11" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.16 (factores de corrección) y Tabla 310.15(B)(2)(a)" confianza="media" estado="pendiente" motivo="Valores de las tablas cen-310-16, cen-310-16-correccion-temperatura y cen-310-15-b-2-a, transcritos del NEC 2008 y del CEN 2004. Si cambian, recalcula 29,1 A, 25,5 A y 35,0 A, y la expresión de verificar (40, 0.91, 0.80).">
+
+- Ampacidad del 10 AWG de cobre, columna de 90 °C (THHN): <ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu90" /> A.
+- Factor por temperatura ambiente, fila de 36–40 °C, columna de 90 °C: <ValorTabla tabla="cen-310-16-correccion-temperatura" fila="36–40" columna="f90" />.
+- Factor de ajuste para 4 a 6 conductores portadores: <ValorTabla tabla="cen-310-15-b-2-a" fila="4–6" columna="porcentaje" /> %.
+
+</Revision>
+
+**Paso 3. Ampacidad corregida.** Los dos factores multiplican el valor de la tabla:
+
+$$
+I_{\text{corr}} = I_{\text{tabla}} \cdot F_t \cdot F_a
+$$
+
+donde $I_{\text{tabla}}$ es la ampacidad de la Tabla 310.16, $F_t$ el factor por temperatura ambiente y $F_a$ el factor de ajuste por número de conductores.
+
+Con los valores: <ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu90" /> A × <ValorTabla tabla="cen-310-16-correccion-temperatura" fila="36–40" columna="f90" /> × <ValorTabla tabla="cen-310-15-b-2-a" fila="4–6" columna="porcentaje" /> % = 29,12 A ≈ **29,1 A**.
+
+**Paso 4. Límite de los terminales.** <Revision id="ej-m3-b-r12" tipo="normativa" severidad="alta" ref="CEN, Sección 110.14(C)" confianza="media" estado="pendiente" motivo="Regla de temperatura de terminales tomada del NEC 2008, 110.14(C), y de las notas de la tabla cen-310-16; confirmar en el CEN 2009.">Los terminales son de 75 °C, así que la ampacidad final no puede pasar del valor de la columna de 75 °C, que para el 10 AWG de cobre es <ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu75" /> A. Como 29,1 A es menor, manda la ampacidad corregida: 29,1 A.</Revision>
+
+La columna de 90 °C sirve como punto de partida para aplicar los factores, nunca como resultado final si los terminales son de 75 °C.
+
+**Paso 5. Revisa cada circuito.**
+
+- Carga: 27 A ≤ 29,1 A. Cumple.
+- Terminales: 27 A ≤ <ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu75" /> A (columna de 75 °C). Cumple.
+- <Revision id="ej-m3-b-r13" tipo="normativa" severidad="alta" ref="CEN, Secciones 240.4(B) y 240.4(D)" confianza="media" estado="pendiente" motivo="Condiciones de 240.4(B) (valor normalizado inmediato superior) tomadas del NEC 2008 y de las notas de cen-240-6-a; confirmar en el CEN 2009.">Protección: el 10 AWG de cobre se protege con <ValorTabla tabla="cen-240-4-d" fila="10 AWG · cobre" columna="maximo_a" /> A como máximo (Sección 240.4(D)). Además, 29,12 A no es un valor normalizado, y el CEN permite el valor normalizado inmediato superior, <ValorTabla tabla="cen-240-6-a" fila="30" columna="amperios" /> A, porque no pasa de 800 A y el circuito no alimenta tomacorrientes para equipos portátiles (Sección 240.4(B)). El interruptor de 30 A cumple.</Revision>
+
+**Paso 6. Con una tercera lavadora.** Serían 9 conductores portadores. <Revision id="ej-m3-b-r14" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.15(B)(2)(a)" confianza="media" estado="pendiente" motivo="Factor de 7 a 9 conductores de la tabla cen-310-15-b-2-a y valores del 10 AWG de cen-310-16, sin cotejar con el CEN 2009 impreso. Si cambian, recalcula 25,5 A.">El factor de ajuste para 7 a 9 conductores es <ValorTabla tabla="cen-310-15-b-2-a" fila="7–9" columna="porcentaje" /> %, y la ampacidad corregida del 10 AWG baja a <ValorTabla tabla="cen-310-16" fila="10 AWG" columna="cu90" /> A × <ValorTabla tabla="cen-310-16-correccion-temperatura" fila="36–40" columna="f90" /> × <ValorTabla tabla="cen-310-15-b-2-a" fila="7–9" columna="porcentaje" /> % = 25,5 A.</Revision> Es menor que los 27 A de cada lavadora: el 10 AWG ya no sirve. Tienes dos salidas:
+
+- <Revision id="ej-m3-b-r49" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.16 y Tabla 310.15(B)(2)(a)" confianza="media" estado="pendiente" motivo="Ampacidades del 8 AWG (cen-310-16) y factores de cen-310-16-correccion-temperatura y cen-310-15-b-2-a, sin cotejar con el CEN 2009 impreso. Si cambian, recalcula 35,0 A.">Pasar los tres circuitos a 8 AWG: <ValorTabla tabla="cen-310-16" fila="8 AWG" columna="cu90" /> A × <ValorTabla tabla="cen-310-16-correccion-temperatura" fila="36–40" columna="f90" /> × <ValorTabla tabla="cen-310-15-b-2-a" fila="7–9" columna="porcentaje" /> % = 35,0 A, por debajo del límite de 75 °C (<ValorTabla tabla="cen-310-16" fila="8 AWG" columna="cu75" /> A). Con 35,0 A ≥ 27 A y el interruptor de 30 A, cumple.</Revision>
+- Llevar el tercer circuito por otra tubería y dejar los dos actuales como están. Suele ser lo más barato.
+
+Si eliges la primera salida, comprueba antes que nueve 8 AWG y el conductor de puesta a tierra caben en la tubería existente (CEN, Capítulo 9, Tablas 1, 4 y 5). Si no caben, esa opción obliga también a cambiar la tubería, y la segunda sale todavía más a cuenta.
+
+**Resultado:** **29,1 A**; los dos circuitos actuales cumplen. Con un tercer circuito en la misma tubería, el 10 AWG baja a 25,5 A y ya no aguanta la carga.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Contar el conductor de puesta a tierra** → no es portador de corriente; con 7 conductores aplicarías el factor de 7 a 9 sin motivo.
+- **Usar el factor de la columna de 75 °C (<ValorTabla tabla="cen-310-16-correccion-temperatura" fila="36–40" columna="f75" />) con la ampacidad de 90 °C** → el factor va con la columna de temperatura que estás usando.
+- **Aplicar los factores a la columna de 75 °C** → da 24,6 A y te haría rechazar un conductor que sí sirve; con aislamiento de 90 °C se parte de la columna de 90 °C y se limita con la de 75 °C.
+- **Subir el interruptor a 40 A «porque el 10 AWG THHN aguanta 40 A»** → ese valor es antes de corregir, y el 10 AWG de cobre se protege con <ValorTabla tabla="cen-240-4-d" fila="10 AWG · cobre" columna="maximo_a" /> A como máximo.
+
+</ErroresComunes>
+
+**Norma:** CEN, Tabla 310.16 y sus factores de corrección; Tabla 310.15(B)(2)(a); Secciones 110.14(C), 240.4(B), 240.4(D) y 310.15(B)(5).
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M3-017" dificultad={2} tipo="diseno" respuesta={{valor:115.2, unidad:'A', tolerancia:{rel:0.01}}} verificar={{expr:'150*0.96*0.80'}}>
+<Enunciado>
+
+**El alimentador del alumbrado de un supermercado.** Un supermercado de Barquisimeto abre catorce horas al día, todos los días. Su alumbrado es casi todo LED, con controladores electrónicos, y se alimenta desde el subtablero ST-L, de 208Y/120 V. Te piden elegir el interruptor y los conductores del alimentador, que va solo en su tubería desde el tablero principal.
+
+**Datos**
+
+- Carga del alumbrado: 30 kVA, trifásica y equilibrada, encendida 14 h al día: es carga continua.
+- La mayor parte de la carga es no lineal (controladores LED).
+- Alimentador: tres fases y un neutro del mismo calibre, más un conductor de puesta a tierra de equipos; cobre THHN/THWN-2 (90 °C), en una tubería solo para él.
+- Temperatura ambiente en el recorrido: 35 °C.
+- Terminales del interruptor y del subtablero: 75 °C.
+
+**Se pide**
+
+1. La corriente de la carga y la corriente de diseño.
+2. El interruptor automático del alimentador.
+3. El calibre mínimo que cumpla con los terminales, con la carga y con la protección.
+4. La ampacidad corregida del calibre elegido. Este es el valor que comprueba el campo.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Corriente de la carga y de diseño.**
+
+$$
+I = \frac{S}{\sqrt{3}\cdot V_L} = \frac{30\,000\,\text{VA}}{\sqrt{3}\cdot 208\,\text{V}} = 83{,}3\,\text{A}
+$$
+
+donde $S$ es la potencia aparente de la carga y $V_L$ la tensión entre líneas.
+
+<Revision id="ej-m3-b-r15" tipo="normativa" severidad="alta" ref="CEN, Secciones 215.2(A)(1) y 215.3" confianza="media" estado="pendiente" motivo="Regla del 125 % de la carga continua para alimentadores y definición de carga continua (3 h o más) tomadas del NEC 2008; confirmar números y texto en el CEN 2009.">Es carga continua (funciona 3 h o más). Para alimentadores, el interruptor y la ampacidad de los conductores, antes de aplicar factores, se calculan con 125 % de la carga continua:</Revision>
+
+$$
+I_d = 1{,}25 \cdot 83{,}27 = 104{,}1\,\text{A}
+$$
+
+**Paso 2. Interruptor.** <Revision id="ej-m3-b-r50" tipo="tabla" severidad="alta" ref="CEN, Sección 240.6(A)" confianza="media" estado="pendiente" motivo="Valores normalizados de la tabla cen-240-6-a sin cotejar con el CEN 2009 impreso. Si cambian, revisa la elección del interruptor y la del calibre del Paso 4.">El valor normalizado igual o inmediato superior a 104,1 A es <ValorTabla tabla="cen-240-6-a" fila="110" columna="amperios" /> A (CEN, Sección 240.6(A)).</Revision>
+
+**Paso 3. Cuántos conductores portadores hay.** <Revision id="ej-m3-b-r16" tipo="normativa" severidad="alta" ref="CEN, Sección 310.15(B)(4)(c)" confianza="media" estado="pendiente" motivo="Regla del neutro con cargas no lineales tomada del NEC 2008, 310.15(B)(4)(c); confirmar número y texto en el CEN 2009.">En un sistema trifásico de 4 hilos en estrella, cuando la mayor parte de la carga es no lineal, el neutro lleva corrientes armónicas y se cuenta como conductor portador.</Revision> Son 4 portadores; el de puesta a tierra no cuenta.
+
+<Revision id="ej-m3-b-r17" tipo="tabla" severidad="alta" ref="CEN, Tabla 310.16 y Tabla 310.15(B)(2)(a)" confianza="media" estado="pendiente" motivo="Valores de cen-310-16, cen-310-16-correccion-temperatura y cen-310-15-b-2-a sin cotejar con el CEN 2009 impreso. Si cambian, recalcula 99,8 A y 115,2 A, y la expresión de verificar (150, 0.96, 0.80).">
+
+Factores: temperatura de 31–35 °C, columna de 90 °C: <ValorTabla tabla="cen-310-16-correccion-temperatura" fila="31–35" columna="f90" />; ajuste para 4 a 6 conductores: <ValorTabla tabla="cen-310-15-b-2-a" fila="4–6" columna="porcentaje" /> %.
+
+</Revision>
+
+**Paso 4. Prueba calibres.** Cada calibre debe pasar tres comprobaciones:
+
+1. Terminales y carga continua: el valor de la columna de 75 °C debe ser ≥ 104,1 A.
+2. Carga: la ampacidad corregida debe ser ≥ 83,3 A.
+3. Protección: el interruptor de 110 A no puede pasar del valor normalizado inmediato superior a la ampacidad corregida.
+
+<Revision id="ej-m3-b-r18" tipo="normativa" severidad="alta" ref="CEN, Secciones 110.14(C)(1)(b) y 240.4(B)" confianza="media" estado="pendiente" motivo="Uso de la columna de 75 °C en circuitos de más de 100 A y regla del valor normalizado inmediato superior, tomados del NEC 2008; confirmar en el CEN 2009.">
+
+El circuito es de más de 100 A, así que, con terminales de 75 °C, se puede usar la columna de 75 °C.
+
+**Con 2 AWG:**
+
+- Columna de 75 °C: <ValorTabla tabla="cen-310-16" fila="2 AWG" columna="cu75" /> A ≥ 104,1 A. Cumple.
+- Ampacidad corregida: <ValorTabla tabla="cen-310-16" fila="2 AWG" columna="cu90" /> A × <ValorTabla tabla="cen-310-16-correccion-temperatura" fila="31–35" columna="f90" /> × <ValorTabla tabla="cen-310-15-b-2-a" fila="4–6" columna="porcentaje" /> % = 99,8 A ≥ 83,3 A. Cumple.
+- Protección: el valor normalizado inmediato superior a 99,8 A es <ValorTabla tabla="cen-240-6-a" fila="100" columna="amperios" /> A, y el interruptor de 110 A lo supera. **No cumple.**
+
+**Con 1 AWG:**
+
+- Columna de 75 °C: <ValorTabla tabla="cen-310-16" fila="1 AWG" columna="cu75" /> A ≥ 104,1 A. Cumple.
+- Ampacidad corregida: <ValorTabla tabla="cen-310-16" fila="1 AWG" columna="cu90" /> A × <ValorTabla tabla="cen-310-16-correccion-temperatura" fila="31–35" columna="f90" /> × <ValorTabla tabla="cen-310-15-b-2-a" fila="4–6" columna="porcentaje" /> % = 115,2 A ≥ 83,3 A, sin pasar del valor de 75 °C. Cumple.
+- Protección: 110 A ≤ 115,2 A. Cumple.
+
+</Revision>
+
+<Revision id="ej-m3-b-r19" tipo="tabla" severidad="alta" ref="CEN, Tabla 250.122" confianza="media" estado="pendiente" motivo="Valor de la tabla cen-250-122 sin cotejar con el CEN 2009 impreso.">El conductor de puesta a tierra de equipos se elige por el interruptor: 110 A cae en la fila de 200 A de la Tabla 250.122, que da <ValorTabla tabla="cen-250-122" fila="200" columna="cobre" /> AWG de cobre.</Revision>
+
+**Resultado:** interruptor de 110 A; cuatro conductores 1 AWG de cobre (<ValorTabla tabla="cen-cap9-tabla-8" fila="1" columna="area_mm2" /> mm²) THHN/THWN-2 y conductor de puesta a tierra de equipos <ValorTabla tabla="cen-250-122" fila="200" columna="cobre" /> AWG de cobre; ampacidad corregida **115,2 A**.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **No contar el neutro** → sin el factor de 4 a 6 conductores, el 2 AWG parecería servir; con cargas LED en estrella, el neutro cuenta.
+- **Olvidar el 125 % de la carga continua** → elegirías un interruptor menor, que se calentaría o dispararía con 14 horas de carga.
+- **Proteger con 110 A un conductor de 99,8 A «porque se permite el inmediato superior»** → el inmediato superior de 99,8 A es <ValorTabla tabla="cen-240-6-a" fila="100" columna="amperios" /> A, no 110 A.
+- **Elegir el calibre solo con la columna de 90 °C** → los terminales de 75 °C limitan la ampacidad.
+
+</ErroresComunes>
+
+**Norma:** CEN, Secciones 110.14(C), 215.2(A)(1), 215.3, 240.4(B), 240.6(A) y 310.15(B)(4)(c); Tablas 310.16, 310.15(B)(2)(a) y 250.122.
+
+</Solucion>
+</Ejercicio>
+
+### Caída de tensión y selección del calibre
+
+<Ejercicio id="EJ-M3-018" dificultad={2} tipo="calculo" respuesta={{valor:12.6, unidad:'V', tolerancia:{rel:0.02}}} verificar={{expr:'sqrt(3)*78*(0.62*0.8+0.148*0.6)*0.160'}}>
+<Enunciado>
+
+**La estación de bombeo del arrozal.** En una finca arrocera cerca de Calabozo, la estación de bombeo de riego recibe 480 V trifásicos desde el transformador de la finca. Antes de añadir una tercera bomba, el ingeniero te pide la caída de tensión actual del alimentador.
+
+**Datos**
+
+- Sistema: 480 V, trifásico, 60 Hz.
+- Alimentador: 3 conductores 2 AWG de cobre (<ValorTabla tabla="cen-cap9-tabla-8" fila="2" columna="area_mm2" /> mm²), THWN-2, en tubo de PVC enterrado.
+- Longitud del alimentador, en un solo sentido: 160 m.
+- Corriente con las dos bombas en marcha: 78 A, con factor de potencia 0,80 inductivo.
+
+**Se pide**
+
+1. La impedancia eficaz del conductor a FP 0,80, con la Tabla 9 del Capítulo 9 del CEN.
+2. La caída de tensión entre líneas. Este es el valor que comprueba el campo.
+3. El porcentaje respecto a 480 V. ¿Qué te dice frente a la recomendación del CEN para alimentadores?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Resistencia y reactancia.** <Revision id="ej-m3-b-r20" tipo="tabla" severidad="media" ref="CEN, Capítulo 9, Tabla 9" confianza="media" estado="pendiente" motivo="Valores de la tabla cen-cap9-tabla-9 transcritos del NEC 2008, sin cotejar con el CEN 2009. Si cambian, recalcula 0,5848 Ω/km, 12,6 V y 2,6 %, y la expresión de verificar (0.62 y 0.148).">En la Tabla 9, fila 2 AWG: resistencia en corriente alterna del cobre en tubo de PVC, <ValorTabla tabla="cen-cap9-tabla-9" fila="2" columna="r_cu_pvc" /> Ω/km; reactancia en tubo de PVC, <ValorTabla tabla="cen-cap9-tabla-9" fila="2" columna="xl_pvc_al" /> Ω/km. La tabla también trae una impedancia eficaz ya calculada (<ValorTabla tabla="cen-cap9-tabla-9" fila="2" columna="zef_cu_pvc" /> Ω/km), pero solo vale para FP 0,85.</Revision>
+
+**Paso 2. Impedancia eficaz a FP 0,80.**
+
+$$
+Z_{ef} = R \cdot \cos\varphi + X_L \cdot \operatorname{sen}\varphi
+$$
+
+donde $R$ y $X_L$ son la resistencia y la reactancia de la tabla, en Ω/km, y $\varphi$ es el ángulo del factor de potencia. Con $\cos\varphi = 0{,}80$ resulta $\operatorname{sen}\varphi = 0{,}60$.
+
+Sustituye: <ValorTabla tabla="cen-cap9-tabla-9" fila="2" columna="r_cu_pvc" /> × 0,80 + <ValorTabla tabla="cen-cap9-tabla-9" fila="2" columna="xl_pvc_al" /> × 0,60 = 0,496 + 0,0888 = **0,5848 Ω/km**.
+
+**Paso 3. Caída de tensión.** En trifásico se usa $\sqrt{3}$ y la longitud de un solo sentido:
+
+$$
+\Delta V = \sqrt{3}\cdot I \cdot Z_{ef} \cdot L = \sqrt{3}\cdot 78\,\text{A}\cdot 0{,}5848\,\Omega/\text{km}\cdot 0{,}160\,\text{km} = 12{,}64\,\text{V} \approx 12{,}6\,\text{V}
+$$
+
+donde $I$ es la corriente de línea y $L$ la longitud del alimentador en km.
+
+**Paso 4. Porcentaje.**
+
+$$
+\%\Delta V = \frac{12{,}64\,\text{V}}{480\,\text{V}}\cdot 100 = 2{,}6\,\%
+$$
+
+<Revision id="ej-m3-b-r21" tipo="normativa" severidad="media" ref="CEN, Sección 215.2, Nota 2" confianza="media" estado="pendiente" motivo="Número y carácter informativo de la Nota tomados del NEC 2008 (215.2(A)(3), FPN No. 2) y de la guía de estilo; confirmar en el CEN 2009.">El CEN recomienda, en una Nota informativa, que la caída en el alimentador no pase de 3 % y que la de alimentador más circuito ramal no pase de 5 %.</Revision> Con 2,6 % el alimentador está dentro, pero con poco margen: a los circuitos de las bombas les quedan unos 2,4 puntos.
+
+**La tercera bomba.** Si es igual a las otras dos, la corriente sube a unos 117 A y la caída, en la misma proporción, a cerca de 4 %.
+
+<Revision id="ej-m3-b-r51" tipo="normativa" severidad="alta" ref="CEN, Sección 430.24; Tabla 310.16" confianza="media" estado="pendiente" motivo="Regla de 430.24 tomada del NEC 2008 y ampacidad del 2 AWG de la tabla cen-310-16, sin cotejar con el CEN 2009. La regla se aplica con la corriente a plena carga de tabla (430.6(A)(1)); aquí se usa la corriente medida como aproximación.">
+
+Y no es solo una recomendación: 117 A superan la ampacidad del 2 AWG en la columna de 75 °C (<ValorTabla tabla="cen-310-16" fila="2 AWG" columna="cu75" /> A). Además, un alimentador de motores se dimensiona con 125 % de la corriente del motor mayor más la de los demás (CEN, Sección 430.24): con tres bombas de unos 39 A, eso da 1,25 × 39 + 39 + 39 ≈ 126,8 A.
+
+</Revision>
+
+Antes de añadir la tercera bomba hay que subir el calibre del alimentador o llevarla con un alimentador propio.
+
+<Nota tipo="en-campo">
+
+Durante el arranque de un motor la corriente es varias veces la nominal, así que la caída momentánea es mucho mayor que la de régimen. Un motor que arranca al final de una línea larga puede no llegar a acelerar. Lo verás en el Módulo 4.
+
+</Nota>
+
+**Resultado:** $Z_{ef} = 0{,}5848\,\Omega/\text{km}$; caída de **12,6 V**, que es 2,6 % de 480 V. Para la tercera bomba, el 2 AWG ya no sirve: hay que cambiar el alimentador.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Usar 2 × L, como en monofásico** → en trifásico el factor es √3 con la longitud de un sentido; con 2 × L obtendrías 14,6 V.
+- **Usar la impedancia eficaz de la tabla sin revisar el FP** → la de la tabla es para FP 0,85; con otro FP calcula $R\cos\varphi + X_L \operatorname{sen}\varphi$.
+- **No pasar los metros a kilómetros** → la tabla está en Ω/km: 160 m = 0,160 km.
+- **Leer el 3 % como una obligación** → es una recomendación de una Nota informativa.
+
+</ErroresComunes>
+
+**Norma:** CEN, Capítulo 9, Tabla 9; CEN, Sección 215.2, Nota 2 (recomendación de caída de tensión); CEN, Sección 430.24; Tabla 310.16.
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M3-019" dificultad={2} tipo="escenario" respuesta={{valor:2.5, unidad:'%', tolerancia:{rel:0.02}}} verificar={{expr:'2*40*1.01*0.075/240*100', tol:0.015}}>
+<Enunciado>
+
+**La caldera que tarda en levantar vapor.** Un taller de confección en Carora compró una caldera eléctrica para las planchas de vapor: 9600 W, 240 V, conectada entre L1 y L2 de un servicio de 120/240 V.
+
+El electricista tendió 8 AWG de cobre, «que aguanta 50 A», desde el tablero hasta la caldera, a 75 m. La dueña se queja: tarda mucho más en levantar vapor que la caldera de muestra del vendedor.
+
+**Datos**
+
+- Caldera: 9600 W, 240 V, resistiva (FP = 1). Trabaja toda la jornada: es carga continua.
+- Recorrido del tablero a la caldera: 75 m, en un solo sentido.
+- Conductor instalado: cobre 8 AWG (<ValorTabla tabla="cen-cap9-tabla-8" fila="8" columna="area_mm2" /> mm²) THHN, con terminales de 75 °C e interruptor de 50 A.
+- Tensión en el tablero: 240 V.
+
+**Se pide**
+
+1. La corriente de la caldera y la caída de tensión con el 8 AWG, en voltios y en porcentaje.
+2. Aproximadamente, ¿cuánta potencia deja de entregar la caldera por esa caída?
+3. El calibre mínimo para que la caída no pase de 3 %, como recomienda el CEN para circuitos ramales.
+4. El porcentaje de caída con el calibre que elijas. Este es el valor que comprueba el campo.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Corriente y caída con el 8 AWG.**
+
+$$
+I = \frac{P}{V} = \frac{9600\,\text{W}}{240\,\text{V}} = 40\,\text{A}
+$$
+
+En un circuito monofásico la corriente va por un conductor y vuelve por el otro, así que la longitud cuenta dos veces:
+
+$$
+\Delta V = 2 \cdot I \cdot r \cdot L
+$$
+
+donde $r$ es la resistencia del conductor en Ω/km (CEN, Capítulo 9, Tabla 8) y $L$ la longitud de un sentido, en km. Con FP = 1 basta la resistencia.
+
+<Revision id="ej-m3-b-r22" tipo="tabla" severidad="media" ref="CEN, Capítulo 9, Tabla 8" confianza="media" estado="pendiente" motivo="Resistencias de la tabla cen-cap9-tabla-8 transcritas del NEC 2008, sin cotejar con el CEN 2009. Si cambian, recalcula 15,3 V, 6,4 %, 9,6 V, 4,0 %, 6,06 V y 2,5 %, y la expresión de verificar (1.01).">Para el 8 AWG de cobre, $r$ = <ValorTabla tabla="cen-cap9-tabla-8" fila="8" columna="cu_ohm_km" /> Ω/km. Entonces ΔV = 2 × 40 A × <ValorTabla tabla="cen-cap9-tabla-8" fila="8" columna="cu_ohm_km" /> Ω/km × 0,075 km = 15,3 V, y 15,3/240 × 100 = 6,4 %.</Revision>
+
+**Paso 2. Potencia que se pierde.** La caldera recibe 240 − 15,3 = 224,7 V. La potencia de una resistencia varía con el cuadrado de la tensión:
+
+$$
+P \approx 9600\,\text{W} \cdot \left(\frac{224{,}7}{240}\right)^2 \approx 8410\,\text{W}
+$$
+
+Deja de entregar unos 1200 W, cerca de 12 % de su potencia: por eso tarda en levantar vapor. El cálculo es aproximado, porque al bajar la tensión baja también la corriente y la caída es algo menor. Si lo recalculas todo como un circuito en serie, la caldera da unos 8480 W; la conclusión es la misma.
+
+**Paso 3. Calibre para 3 %.** <Revision id="ej-m3-b-r23" tipo="normativa" severidad="media" ref="CEN, Sección 210.19(A), Nota 4" confianza="media" estado="pendiente" motivo="Número y carácter informativo de la Nota tomados del NEC 2008 (210.19(A)(1), FPN No. 4); confirmar en el CEN 2009.">El CEN recomienda, en una Nota informativa, no pasar de 3 % en el circuito ramal.</Revision> La caída máxima es 3 % × 240 V = 7,2 V. Despeja la resistencia máxima por kilómetro:
+
+$$
+r_{\max} = \frac{\Delta V_{\max}}{2 \cdot I \cdot L} = \frac{7{,}2\,\text{V}}{2 \cdot 40\,\text{A} \cdot 0{,}075\,\text{km}} = 1{,}2\,\Omega/\text{km}
+$$
+
+En la Tabla 8, cobre:
+
+- 6 AWG: <ValorTabla tabla="cen-cap9-tabla-8" fila="6" columna="cu_ohm_km" /> Ω/km, mayor que 1,2. No alcanza: daría 9,6 V (4,0 %).
+- 4 AWG: <ValorTabla tabla="cen-cap9-tabla-8" fila="4" columna="cu_ohm_km" /> Ω/km, menor que 1,2. Sirve.
+
+**Paso 4. Caída con 4 AWG.** ΔV = 2 × 40 A × <ValorTabla tabla="cen-cap9-tabla-8" fila="4" columna="cu_ohm_km" /> Ω/km × 0,075 km = 6,06 V, y 6,06/240 × 100 = 2,525 % ≈ **2,5 %**.
+
+<Nota tipo="en-campo">
+
+<Revision id="ej-m3-b-r24" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="El calibre máximo que aceptan los terminales depende del modelo del interruptor y del equipo.">Antes de comprar el 4 AWG, revisa que los terminales del interruptor y de la caldera lo acepten, según el fabricante. Si no, se usa una bornera o un empalme de transición cerca del equipo.</Revision> <Revision id="ej-m3-b-r25" tipo="normativa" severidad="alta" ref="CEN, Sección 250.122(B)" confianza="media" estado="pendiente" motivo="Aumento proporcional del conductor de puesta a tierra de equipos según las notas de la tabla cen-250-122 (CEN 2009, 250.122(B)).">Y recuerda: si subes las fases por caída de tensión, el conductor de puesta a tierra de equipos también debe subir en proporción.</Revision> Lo practicas en el ejercicio EJ-M3-023.
+
+</Nota>
+
+**Resultado:** 40 A; con 8 AWG, 15,3 V (6,4 %) y unos 1200 W menos en la caldera; con **4 AWG**, 6,06 V, es decir, **2,5 %**.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Elegir el conductor solo por ampacidad** → el 8 AWG aguanta la corriente, pero a 75 m pierde 6,4 % de la tensión; en recorridos largos, revisa siempre la caída.
+- **Contar la longitud una sola vez** → en monofásico la corriente va y vuelve: usa 2 × L.
+- **Quedarte con el 6 AWG «porque está cerca»** → da 4,0 %; el calibre se lleva siempre al inmediato superior que cumpla.
+- **Leer el 3 % como una obligación** → es una recomendación; aquí conviene seguirla porque la caldera la necesita.
+
+</ErroresComunes>
+
+**Norma:** CEN, Capítulo 9, Tabla 8; CEN, Sección 210.19(A), Nota 4 (recomendación de caída de tensión).
+
+</Solucion>
+</Ejercicio>
+
+### Llenado de tubería
+
+<Ejercicio id="EJ-M3-020" dificultad={2} tipo="calculo" respuesta={{valor:42.5, unidad:'%', tolerancia:{rel:0.01}}} verificar={{expr:'(4*53.16+23.61)/556*100'}}>
+<Enunciado>
+
+**¿Cabe en una pulgada?** En un taller de Ciudad Guayana se instala el alimentador de 80 A de un subtablero. Lleva cuatro conductores 4 AWG THHN/THWN-2 (tres fases y neutro) y un conductor de puesta a tierra de equipos 8 AWG THHN/THWN-2, todos de cobre. El electricista tiene en el depósito tubería eléctrica metálica (EMT) de 1 pulg (designación métrica <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1" columna="designador_metrico" />) y quiere usarla: «caben de sobra».
+
+**Datos**
+
+- Conductores: 4 × 4 AWG y 1 × 8 AWG, THHN/THWN-2.
+- Canalización: EMT, con dos curvas de 90° entre la caja de paso y el subtablero.
+
+**Se pide**
+
+1. El área total de los conductores, con la Tabla 5 del Capítulo 9 del CEN.
+2. El porcentaje de llenado en EMT de 1 pulg. Este es el valor que comprueba el campo.
+3. ¿Cumple el límite de la Tabla 1? Si no, ¿qué tamaño usarías y con qué porcentaje queda?
+
+</Enunciado>
+<Solucion>
+
+<Revision id="ej-m3-b-r26" tipo="tabla" severidad="media" ref="CEN, Capítulo 9, Tablas 1, 4 y 5" confianza="media" estado="pendiente" motivo="Valores de cen-cap9-tabla-1, cen-cap9-tabla-4-emt y cen-cap9-tabla-5 sin cotejar con el CEN 2009 impreso. Si cambian, recalcula 236,25 mm², 42,5 % y 24,4 %, y la expresión de verificar (53.16, 23.61 y 556).">
+
+**Paso 1. Área de los conductores.** En la Tabla 5, tipo THHN/THWN-2: 4 AWG, <ValorTabla tabla="cen-cap9-tabla-5" fila="THHN/THWN-2 · 4" columna="area_mm2" /> mm²; 8 AWG, <ValorTabla tabla="cen-cap9-tabla-5" fila="THHN/THWN-2 · 8" columna="area_mm2" /> mm².
+
+Área total: 4 × <ValorTabla tabla="cen-cap9-tabla-5" fila="THHN/THWN-2 · 4" columna="area_mm2" /> + <ValorTabla tabla="cen-cap9-tabla-5" fila="THHN/THWN-2 · 8" columna="area_mm2" /> = 212,64 + 23,61 = **236,25 mm²**.
+
+**Paso 2. Llenado en 1 pulg.** En la Tabla 4, EMT de 1 pulg: área interior total (100 %), <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1" columna="area_total_mm2" /> mm².
+
+Llenado = 236,25 mm² ÷ <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1" columna="area_total_mm2" /> mm² × 100 = **42,5 %**.
+
+</Revision>
+
+<Revision id="ej-m3-b-r27" tipo="normativa" severidad="media" ref="CEN, Capítulo 9, Notas a las tablas" confianza="media" estado="pendiente" motivo="Inclusión del conductor de puesta a tierra de equipos en el llenado tomada del NEC 2008, Capítulo 9, Nota (3); confirmar en el CEN 2009.">El conductor de puesta a tierra de equipos ocupa espacio en la tubería y se incluye en el cálculo del llenado, aunque no lleve corriente.</Revision>
+
+**Paso 3. Límite y tamaño.** <Revision id="ej-m3-b-r28" tipo="tabla" severidad="media" ref="CEN, Capítulo 9, Tablas 1 y 4" confianza="media" estado="pendiente" motivo="Porcentaje de la Tabla 1 y áreas de la Tabla 4 (EMT) sin cotejar con el CEN 2009 impreso.">Con más de 2 conductores, la Tabla 1 permite llenar hasta <ValorTabla tabla="cen-cap9-tabla-1" fila="más de 2" columna="porcentaje" /> %. Con 42,5 % la tubería de 1 pulg **no cumple**. La Tabla 4 da directamente el área del 40 % de cada tamaño: en 1 pulg es <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1" columna="area_40_mm2" /> mm², menos que 236,25 mm². En 1 1/4 pulg (designación métrica <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1 1/4" columna="designador_metrico" />) es <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1 1/4" columna="area_40_mm2" /> mm², más que 236,25 mm²: sirve.</Revision>
+
+Llenado en 1 1/4 pulg: 236,25 mm² ÷ <ValorTabla tabla="cen-cap9-tabla-4-emt" fila="1 1/4" columna="area_total_mm2" /> mm² × 100 = 24,4 %.
+
+**Las curvas.** <Revision id="ej-m3-b-r29" tipo="normativa" severidad="media" ref="CEN, Sección 358.26" confianza="media" estado="pendiente" motivo="Límite de 360° entre puntos de halado para EMT tomado del NEC 2008, 358.26; confirmar en el CEN 2009.">Entre dos puntos de halado (cajas o accesorios), el CEN limita la suma de las curvas de la EMT a 360°.</Revision> Dos curvas de 90° suman 180°: cumple.
+
+<Nota tipo="en-campo">
+
+El 40 % es un máximo, no una meta. Con 24 % de llenado los conductores se halan sin forzar el aislamiento, se calientan menos y queda algo de espacio por si mañana hace falta otro conductor.
+
+</Nota>
+
+**Resultado:** 236,25 mm² de conductores; en EMT de 1 pulg el llenado sería **42,5 %**, más de lo permitido. Usa EMT de 1 1/4 pulg: queda en 24,4 %.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Olvidar el conductor de puesta a tierra** → sin él saldría 38,2 % y parecería que cabe en 1 pulg.
+- **Sumar diámetros en vez de áreas** → el llenado se calcula con áreas, en mm².
+- **Usar la Tabla 4 de otra canalización** → EMT, PVC y tubo rígido tienen diámetros interiores distintos.
+- **Aplicar el <ValorTabla tabla="cen-cap9-tabla-1" fila="1" columna="porcentaje" /> % o el <ValorTabla tabla="cen-cap9-tabla-1" fila="2" columna="porcentaje" /> %** → esos límites son para 1 y para 2 conductores.
+
+</ErroresComunes>
+
+**Norma:** CEN, Capítulo 9, Tablas 1, 4 y 5 y sus Notas; CEN, Sección 358.26.
+
+</Solucion>
+</Ejercicio>
+
+### Protección contra sobrecorriente
+
+<Ejercicio id="EJ-M3-021" dificultad={2} tipo="diagnostico" respuesta={{valor:27.5, unidad:'A', tolerancia:{rel:0.01}}} verificar={{expr:'(1800+1500)/120'}}>
+<Enunciado>
+
+<Revision id="ej-m3-b-r30" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Regionalismos «arepera», «budare» y «cajetín».">
+
+**El interruptor que «ya no dispara».** En la cocina de una arepera de Maturín, un circuito de tomacorrientes de 120 V, cableado con 12 AWG de cobre THW (<ValorTabla tabla="cen-cap9-tabla-8" fila="12" columna="area_mm2" /> mm²), estaba protegido con un interruptor automático de 20 A. Desde que conectan a la vez la freidora y el budare eléctrico (plancha para arepas), el interruptor dispara a los 10 o 15 minutos.
+
+El dueño lo cambió por uno de 30 A, «y se acabó el problema». Un mes después notas que el aislamiento del cable, cerca del tablero, está amarillento y que la caja (cajetín) del tomacorriente está tibia.
+
+</Revision>
+
+**Datos**
+
+- Circuito ramal de 120 V, conductores 12 AWG de cobre THW (75 °C).
+- Freidora: 1800 W, 120 V. Budare eléctrico: 1500 W, 120 V. Las dos cargas son resistivas.
+- Interruptor original: 20 A. Interruptor actual: 30 A.
+
+**Se pide**
+
+1. La corriente del circuito con las dos cargas encendidas. Este es el valor que comprueba el campo.
+2. ¿Por qué el interruptor de 20 A disparaba a los minutos y no al instante? ¿Estaba dañado?
+3. ¿Qué está mal con el interruptor de 30 A? Cita la norma.
+4. Propón la corrección.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Corriente.**
+
+$$
+I = \frac{1800 + 1500}{120} = \frac{3300\,\text{W}}{120\,\text{V}} = 27{,}5\,\text{A}
+$$
+
+**Paso 2. Por qué disparaba a los minutos.** La corriente es $27{,}5/20 = 1{,}375$ veces la nominal del interruptor. Es una **sobrecarga**, y la detecta el disparo térmico, que es de tiempo inverso: cuanto mayor la sobrecorriente, más rápido dispara. <Revision id="ej-m3-b-r31" tipo="fabricante" severidad="media" ref="Curva tiempo-corriente del interruptor" confianza="media" estado="pendiente" motivo="El tiempo de disparo con 1,4 veces la corriente nominal depende de la curva del fabricante.">Con unas 1,4 veces la nominal tarda minutos; el tiempo exacto sale de la curva tiempo-corriente del fabricante.</Revision>
+
+El disparo magnético, el instantáneo, solo actúa con corrientes de cortocircuito, muchas veces mayores que la nominal. El interruptor no estaba dañado: hacía su trabajo.
+
+**Paso 3. El problema del interruptor de 30 A.** <Revision id="ej-m3-b-r32" tipo="normativa" severidad="alta" ref="CEN, Sección 240.4(D) y Tabla 310.16" confianza="media" estado="pendiente" motivo="Límite de 240.4(D) y ampacidad del 12 AWG de las tablas cen-240-4-d y cen-310-16, sin cotejar con el CEN 2009 impreso.">El CEN limita la protección del 12 AWG de cobre a <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A como máximo (Sección 240.4(D)), sea cual sea el aislamiento. Además, la ampacidad del 12 AWG de cobre THW, columna de 75 °C, es <ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu75" /> A, menos que los 27,5 A que circulan.</Revision>
+
+Con 30 A, el interruptor no dispara nunca, porque 27,5 A es menos que su valor nominal: el conductor queda en sobrecarga de forma indefinida. Trabaja por encima de su temperatura nominal, el aislamiento se degrada (por eso está amarillento) y aparece el riesgo de incendio.
+
+**Paso 4. Corrección.**
+
+<Seguridad nivel="advertencia">
+
+<Revision id="ej-m3-b-r33" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Remisión al trabajo sin tensión; el procedimiento completo de bloqueo y etiquetado está en el Módulo 6. Cambiar el interruptor y crear un circuito obligan a quitar la tapa del tablero, por eso se pide el tablero desenergizado y no solo el circuito.">
+
+Todo el trabajo se hace con el tablero desenergizado y bloqueado, según el procedimiento del Módulo 6. No basta con abrir el interruptor del circuito: al quitar la tapa, las barras del tablero quedan expuestas.
+
+</Revision>
+
+</Seguridad>
+
+1. Retira el interruptor de 30 A y pon uno de 20 A, nuevo y comprado en un distribuidor confiable.
+2. Revisa el tramo de cable recalentado y el tomacorriente. Si el aislamiento está dañado, cámbialos.
+3. Separa las cargas: un circuito de 20 A con 12 AWG para la freidora ($1800/120 = 15\,\text{A}$) y otro para el budare ($1500/120 = 12{,}5\,\text{A}$). <Revision id="ej-m3-b-r34" tipo="normativa" severidad="alta" ref="CEN, Sección 210.23(A)(1)" confianza="media" estado="pendiente" motivo="Límite de 80 % para un equipo con cordón y enchufe tomado del NEC 2008, 210.23(A)(1); confirmar en el CEN 2009.">Cada una queda por debajo de 16 A, el 80 % de 20 A, que es lo máximo que el CEN admite para un solo equipo conectado con cordón y enchufe en un circuito de 20 A.</Revision>
+
+<Nota tipo="en-campo">
+
+<Revision id="ej-m3-b-r35" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Afirmación sobre interruptores falsificados o reciclados en el mercado venezolano; confirmar con la práctica local.">
+
+En el mercado circulan interruptores falsificados o reciclados que no disparan a su valor nominal. Compra interruptores nuevos, con marca y datos de placa legibles, en distribuidores confiables.
+
+</Revision>
+
+</Nota>
+
+**Resultado:** **27,5 A**. El de 20 A disparaba por sobrecarga, como debía. El de 30 A incumple la Sección 240.4(D) y deja recalentar el conductor. La corrección es volver a 20 A y repartir las cargas en dos circuitos.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Subir el interruptor cuando dispara** → el disparo avisa de una sobrecarga o de una falla: busca la causa.
+- **Pensar que el interruptor «está malo» porque dispara a los minutos** → así funciona la protección térmica contra sobrecarga.
+- **Justificar los 30 A con la columna de 90 °C** → aunque el aislamiento fuera de 90 °C, el 12 AWG de cobre se protege con <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A como máximo.
+
+</ErroresComunes>
+
+**Norma:** CEN, Secciones 210.23(A)(1) y 240.4(D); Tabla 310.16.
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M3-022" dificultad={2} tipo="escenario" respuesta={{valor:17.8, unidad:'kA', tolerancia:{rel:0.02}}} verificar={{expr:'225000/(sqrt(3)*208)/0.035/1000'}}>
+<Enunciado>
+
+**¿Aguanta el interruptor un cortocircuito?** Una fábrica de envases en la zona industrial de Valencia tiene su propio transformador: 225 kVA, de 13,8 kV a 208Y/120 V, con impedancia de placa de 3,5 %. El tablero general está a pocos metros del secundario. Para ahorrar, el contratista propone interruptores automáticos de caja moldeada con capacidad de interrupción de 10 kA.
+
+**Datos**
+
+- Transformador: 225 kVA; secundario 208Y/120 V; impedancia de placa $Z$ = 3,5 %.
+- Supón que la red de 13,8 kV entrega toda la corriente que haga falta (fuente infinita) y desprecia los cables hasta el tablero, que son cortos.
+- Capacidad de interrupción de los interruptores propuestos: 10 kA a la tensión del tablero.
+
+**Se pide**
+
+1. La corriente nominal del secundario.
+2. La corriente de cortocircuito trifásica disponible en el tablero general, en kA. Este es el valor que comprueba el campo.
+3. ¿Se pueden instalar los interruptores de 10 kA? Justifica con el CEN.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Corriente nominal del secundario.**
+
+$$
+I_n = \frac{S}{\sqrt{3}\cdot V_L} = \frac{225\,000\,\text{VA}}{\sqrt{3}\cdot 208\,\text{V}} = 624{,}5\,\text{A}
+$$
+
+**Paso 2. Corriente de cortocircuito.** La impedancia de placa es el porcentaje de la tensión nominal que hace falta para que circule la corriente nominal con el secundario en cortocircuito. Con la tensión completa, la corriente sube en la proporción $100/Z\,\%$:
+
+$$
+I_{cc} \approx \frac{I_n}{Z\,\%/100} = \frac{624{,}5\,\text{A}}{0{,}035} = 17\,844\,\text{A} \approx 17{,}8\,\text{kA}
+$$
+
+donde $Z\,\%$ es la impedancia de placa del transformador.
+
+Es una estimación de proyecto. La impedancia de la red de 13,8 kV la reduce un poco y los motores de la planta, durante una falla, la aumentan. El valor definitivo sale del estudio de cortocircuito.
+
+**Paso 3. ¿Sirven los de 10 kA?** <Revision id="ej-m3-b-r36" tipo="normativa" severidad="alta" ref="CEN, Sección 110.9" confianza="media" estado="pendiente" motivo="Requisito de capacidad de interrupción tomado del NEC 2008, 110.9; confirmar texto en el CEN 2009.">El CEN exige que todo equipo destinado a interrumpir corrientes de falla tenga una capacidad de interrupción suficiente para la corriente disponible en sus terminales de línea.</Revision> 10 kA es menos que 17,8 kA: **no se pueden instalar**.
+
+Hace falta una capacidad igual o mayor que 17,8 kA. <Revision id="ej-m3-b-r37" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Capacidades de interrupción disponibles según los catálogos de los fabricantes.">Los fabricantes ofrecen, por ejemplo, 22 kA o 25 kA a esa tensión; elige según el catálogo.</Revision>
+
+<Seguridad nivel="peligro">
+
+<Revision id="ej-m3-b-r38" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Consecuencia de instalar un interruptor con capacidad de interrupción insuficiente.">
+
+Un interruptor que recibe una corriente de falla mayor que su capacidad de interrupción puede no extinguir el arco: puede romperse o explotar y lanzar metal fundido y gases calientes. Dispara, sí, pero no logra interrumpir.
+
+</Revision>
+
+</Seguridad>
+
+**Resultado:** 624,5 A nominales; **17,8 kA** de cortocircuito disponible; los interruptores de 10 kA no cumplen.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Dividir entre 3,5 en vez de 0,035** → saldrían 178 A, menos que la corriente nominal: un resultado imposible.
+- **Usar 120 V en la fórmula trifásica** → con √3 va la tensión entre líneas, 208 V.
+- **Confundir la capacidad de interrupción (kA) con la corriente nominal (A)** → un interruptor de 100 A puede tener 10 kA o 25 kA de capacidad de interrupción; son dos datos distintos de la placa.
+- **Pensar que basta con que el interruptor dispare** → tiene que interrumpir la falla sin destruirse.
+
+</ErroresComunes>
+
+**Norma:** CEN, Sección 110.9.
+
+</Solucion>
+</Ejercicio>
+
+### Puesta a tierra
+
+<Ejercicio id="EJ-M3-023" dificultad={2} tipo="consulta-normativa" respuesta={{valor:20815, unidad:'cmil', tolerancia:{rel:0.01}}} verificar={{expr:'10380*52620/26240'}}>
+<Enunciado>
+
+**El conductor de tierra también crece.** El alimentador de un subtablero en un taller mecánico de San Cristóbal está protegido con un interruptor de 60 A. Por ampacidad bastaba con 6 AWG de cobre, pero el recorrido es de 95 m y el proyectista subió las fases a 3 AWG para seguir la recomendación de caída de tensión.
+
+El electricista ya cortó un conductor de puesta a tierra de equipos 10 AWG verde, «porque eso dice la tabla para 60 A».
+
+**Datos**
+
+- Interruptor del alimentador: 60 A.
+- Fases de cobre: calibre mínimo por ampacidad, 6 AWG (<ValorTabla tabla="cen-cap9-tabla-8" fila="6" columna="area_mm2" /> mm²); calibre instalado, 3 AWG (<ValorTabla tabla="cen-cap9-tabla-8" fila="3" columna="area_mm2" /> mm²).
+- Conductor de puesta a tierra de equipos: cobre.
+
+**Se pide**
+
+1. El conductor de puesta a tierra de equipos que da la Tabla 250.122 para 60 A.
+2. La sección mínima, en circular mils (cmil), después del aumento proporcional que pide el CEN. Este es el valor que comprueba el campo.
+3. El calibre que eliges.
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Tabla 250.122.** <Revision id="ej-m3-b-r39" tipo="tabla" severidad="alta" ref="CEN, Tabla 250.122" confianza="media" estado="pendiente" motivo="Valor de la tabla cen-250-122 sin cotejar con el CEN 2009 impreso. Si cambia, recalcula la sección mínima y la expresión de verificar (10380).">Para un interruptor de 60 A, la Tabla 250.122 da <ValorTabla tabla="cen-250-122" fila="60" columna="cobre" /> AWG de cobre.</Revision> Ese es el mínimo cuando las fases tienen el calibre justo que pide la ampacidad.
+
+**Paso 2. Aumento proporcional.** <Revision id="ej-m3-b-r40" tipo="normativa" severidad="alta" ref="CEN, Sección 250.122(A) y (B)" confianza="media" estado="pendiente" motivo="Resumen de 250.122(A) y (B) del CEN 2009 según las notas de la tabla cen-250-122; confirmar redacción.">Cuando se aumenta el calibre de las fases (aquí, por caída de tensión), el conductor de puesta a tierra de equipos debe aumentar en la misma proporción, según el área en circular mils. Eso sí, nunca tiene que ser mayor que los conductores de fase.</Revision>
+
+$$
+A_{\text{tierra}} = A_{\text{tabla}} \cdot \frac{A_{\text{fase, instalada}}}{A_{\text{fase, mínima}}}
+$$
+
+donde las tres áreas van en circular mils: $A_{\text{tabla}}$ es la del conductor de la Tabla 250.122, $A_{\text{fase, instalada}}$ la de la fase que pusiste y $A_{\text{fase, mínima}}$ la de la fase que bastaba por ampacidad.
+
+<Revision id="ej-m3-b-r41" tipo="tabla" severidad="media" ref="CEN, Capítulo 9, Tabla 8" confianza="media" estado="pendiente" motivo="Áreas en circular mils de la tabla cen-cap9-tabla-8, sin cotejar con el CEN 2009 impreso. Si cambian, recalcula 2,005 y 20 815 cmil, y la expresión de verificar.">
+
+Áreas de la Tabla 8 del Capítulo 9: 10 AWG, <ValorTabla tabla="cen-cap9-tabla-8" fila="10" columna="area_cmil" /> cmil; 6 AWG, <ValorTabla tabla="cen-cap9-tabla-8" fila="6" columna="area_cmil" /> cmil; 3 AWG, <ValorTabla tabla="cen-cap9-tabla-8" fila="3" columna="area_cmil" /> cmil.
+
+- Factor de aumento: <ValorTabla tabla="cen-cap9-tabla-8" fila="3" columna="area_cmil" /> ÷ <ValorTabla tabla="cen-cap9-tabla-8" fila="6" columna="area_cmil" /> = 2,005.
+- Sección mínima: <ValorTabla tabla="cen-cap9-tabla-8" fila="10" columna="area_cmil" /> cmil × 2,005 = **20 815 cmil**.
+
+**Paso 3. Calibre.** El 8 AWG tiene <ValorTabla tabla="cen-cap9-tabla-8" fila="8" columna="area_cmil" /> cmil, menos de lo necesario. El 6 AWG tiene <ValorTabla tabla="cen-cap9-tabla-8" fila="6" columna="area_cmil" /> cmil: sirve.
+
+</Revision>
+
+El conductor de puesta a tierra de equipos es un **6 AWG de cobre**, verde o verde con franjas amarillas. Es más delgado que las fases de 3 AWG, así que también cumple ese tope.
+
+**Por qué.** El conductor de puesta a tierra de equipos lleva la corriente de falla de vuelta a la fuente para que el interruptor dispare rápido. Si las fases crecen porque el circuito es largo y el de tierra se queda delgado, la impedancia del lazo de falla sube, la corriente de falla baja y el interruptor tarda más en disparar.
+
+**Resultado:** la tabla da 10 AWG; con el aumento proporcional hacen falta **20 815 cmil**; se instala un 6 AWG de cobre.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Quedarse con el valor de la tabla** → la tabla supone fases del calibre mínimo; si las subes, la tierra también sube.
+- **Hacer la proporción con los números AWG (6/3 = 2)** → aquí coincide por casualidad; con 4 y 2 AWG daría 2, y la relación real de áreas es 1,59. Usa siempre circular mils.
+- **Redondear hacia abajo (8 AWG)** → el calibre se lleva siempre al inmediato superior que cumpla.
+- **Elegir este conductor con la Tabla 250.66** → esa tabla es para el conductor del electrodo de puesta a tierra, no para el de equipos.
+
+</ErroresComunes>
+
+**Norma:** CEN, Sección 250.122(A) y (B); Tabla 250.122; Capítulo 9, Tabla 8.
+
+</Solucion>
+</Ejercicio>
+
+<Ejercicio id="EJ-M3-024" dificultad={2} tipo="diagnostico" respuesta={{valor:12, unidad:'A', tolerancia:{rel:0.02}}} verificar={{expr:'30*0.040/(0.040+0.060)'}}>
+<Enunciado>
+
+**Corriente donde no debería haberla.** En un local comercial de Barcelona (Anzoátegui), la acometida es de 208Y/120 V, con fases de 4/0 AWG de cobre (<ValorTabla tabla="cen-cap9-tabla-8" fila="4/0" columna="area_mm2" /> mm²). En el tablero principal, el conductor del electrodo de puesta a tierra es un 8 AWG de cobre que llega a una sola barra enterrada (electrodo de varilla).
+
+Del tablero principal sale un alimentador de cuatro hilos, más su conductor de puesta a tierra de equipos, hacia el subtablero ST-1, a 30 m, por tubería metálica.
+
+<Revision id="ej-m3-b-r42" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Medición con el sistema energizado: confirmar la redacción de las condiciones (personal calificado, EPP y procedimiento) con el Módulo 6.">
+
+Con todas las cargas encendidas, un técnico calificado, con EPP y siguiendo el procedimiento de la empresa, mide con la pinza amperimétrica y encuentra corriente en el conductor de puesta a tierra del alimentador.
+
+Después, con ST-1 desenergizado y bloqueado, lo abre y ve que el tornillo de unión está puesto: la barra de neutro está unida a la caja, y a esa misma barra llegan los conductores de puesta a tierra de los circuitos.
+
+</Revision>
+
+**Datos**
+
+- Corriente que debería volver por el neutro de ST-1 (desbalance de sus cargas de 120 V): 30 A.
+- Resistencia del neutro del alimentador: 0,040 Ω.
+- Resistencia del camino de tierra (conductor de puesta a tierra de equipos y tubería metálica, en paralelo): 0,060 Ω.
+
+**Se pide**
+
+1. ¿Qué calibre mínimo de conductor del electrodo de puesta a tierra exige el CEN para esta acometida? ¿Sirve el 8 AWG?
+2. ¿Qué error hay en ST-1 y por qué aparece corriente en el conductor de puesta a tierra?
+3. La corriente que circula por el camino de tierra. Este es el valor que comprueba el campo.
+4. ¿Cómo se corrige?
+
+</Enunciado>
+<Solucion>
+
+**Paso 1. Conductor del electrodo de puesta a tierra.** <Revision id="ej-m3-b-r43" tipo="tabla" severidad="alta" ref="CEN, Tabla 250.66" confianza="media" estado="pendiente" motivo="Fila y valor de la tabla cen-250-66 sin cotejar con el CEN 2009 impreso.">Se elige con la Tabla 250.66, por el mayor conductor de la acometida. Para 4/0 AWG de cobre corresponde la fila «<ValorTabla tabla="cen-250-66" fila="Sobre 3/0 hasta 350" columna="cobre_mayor" />», que da <ValorTabla tabla="cen-250-66" fila="Sobre 3/0 hasta 350" columna="gec_cobre" /> AWG de cobre.</Revision>
+
+<Revision id="ej-m3-b-r44" tipo="normativa" severidad="alta" ref="CEN, Sección 250.66(A)" confianza="media" estado="pendiente" motivo="Excepción para electrodos de varilla, tubo o placa según las notas de la tabla cen-250-66 (CEN 2009, 250.66(A)); confirmar redacción.">Pero este conductor solo llega a un electrodo de varilla, y para esa conexión el CEN no exige más de 6 AWG de cobre. Si más adelante el mismo conductor se conecta también a otro electrodo, como la estructura metálica del edificio, vuelve a mandar la tabla.</Revision> El mínimo es, entonces, **6 AWG de cobre**. El 8 AWG instalado es más delgado: **no cumple**.
+
+**Paso 2. El error en ST-1.** <Revision id="ej-m3-b-r45" tipo="normativa" severidad="alta" ref="CEN, Secciones 250.24(A)(5) y 250.142(B)" confianza="media" estado="pendiente" motivo="Prohibición de unir neutro y tierra aguas abajo de la acometida tomada del NEC 2008, 250.24(A)(5) y 250.142(B); confirmar números y texto en el CEN 2009.">El neutro y la tierra se unen en un solo punto: en el equipo de la acometida, con el puente de unión principal. Aguas abajo, en los subtableros, el neutro debe ir aislado de la caja, en su propia barra, y los conductores de puesta a tierra en otra barra unida a la caja.</Revision>
+
+En ST-1 el tornillo de unión junta las dos cosas. Así, entre el tablero principal y ST-1, el neutro y el camino de tierra quedan en paralelo, y la corriente de retorno se reparte entre los dos.
+
+**Paso 3. Cuánta corriente va por tierra.** Es un divisor de corriente: cada camino lleva una parte inversamente proporcional a su resistencia.
+
+$$
+I_T = I \cdot \frac{R_N}{R_N + R_T} = 30\,\text{A} \cdot \frac{0{,}040\,\Omega}{0{,}040\,\Omega + 0{,}060\,\Omega} = 12\,\text{A}
+$$
+
+donde $I$ es la corriente de retorno total, $R_N$ la resistencia del neutro y $R_T$ la del camino de tierra. Por el neutro vuelven los otros 18 A.
+
+**Por qué es peligroso.** <Revision id="ej-m3-b-r46" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Consecuencias de la unión neutro-tierra en un subtablero; confirmar redacción con el Módulo 6.">Esos 12 A recorren la tubería y las cajas metálicas, que en servicio normal no deberían llevar corriente. Si el neutro del alimentador se suelta, toda la corriente de retorno pasa por el camino de tierra, y las partes metálicas pueden quedar con tensión respecto al suelo.</Revision>
+
+**Paso 4. Corrección.**
+
+<Seguridad nivel="advertencia">
+
+<Revision id="ej-m3-b-r47" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Remisión al trabajo sin tensión; el procedimiento completo de bloqueo y etiquetado está en el Módulo 6. Incluye el tablero principal, donde está el conductor del electrodo, y la coordinación con la empresa distribuidora; confirmar redacción con el Módulo 6.">
+
+Todo el trabajo se hace con ST-1 y su alimentador desenergizados y bloqueados, según el procedimiento del Módulo 6.
+
+El cambio del conductor del electrodo (punto 3) se hace en el tablero principal. Nunca lo desconectes con la instalación en servicio: el tablero principal también se desenergiza y se bloquea, coordinando con la empresa distribuidora si hay que cortar la acometida.
+
+</Revision>
+
+</Seguridad>
+
+1. Quita el tornillo o el puente de unión de ST-1, para que la barra de neutro quede aislada de la caja.
+2. Pasa los conductores de puesta a tierra de los circuitos a una barra de tierra unida a la caja. En la barra de neutro quedan solo los neutros.
+3. Cambia el conductor del electrodo por uno de 6 AWG de cobre, como mínimo.
+4. <Revision id="ej-m3-b-r53" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Medición con el sistema energizado: confirmar la redacción de las condiciones (personal calificado, EPP y procedimiento) con el Módulo 6.">Al volver a energizar, un técnico calificado, con EPP y siguiendo el procedimiento, repite la medición con la pinza</Revision>: la corriente en el conductor de puesta a tierra del alimentador debe ser prácticamente cero.
+
+**Resultado:** el conductor del electrodo debe ser de 6 AWG de cobre como mínimo, así que el 8 AWG no cumple; en ST-1 hay una unión neutro–tierra indebida; por el camino de tierra circulan **12 A**.
+
+**Errores frecuentes**
+
+<ErroresComunes>
+
+- **Unir neutro y tierra en cada tablero «para tener mejor tierra»** → solo se unen en la acometida; en los subtableros van en barras separadas.
+- **Creer que la barra enterrada es el camino de retorno de las fallas** → <Revision id="ej-m3-b-r48" tipo="normativa" severidad="alta" ref="CEN, Sección 250.4(A)(5)" confianza="media" estado="pendiente" motivo="Regla de que la tierra no es un camino efectivo para la corriente de falla, tomada del NEC 2008, 250.4(A)(5); confirmar en el CEN 2009.">la corriente de falla vuelve a la fuente por el conductor de puesta a tierra de equipos; el suelo tiene demasiada resistencia para hacer disparar un interruptor.</Revision>
+- **Elegir el conductor del electrodo con la Tabla 250.122** → esa tabla es para el conductor de puesta a tierra de equipos; el del electrodo se elige con la Tabla 250.66.
+- **Tomar la corriente en el conductor de puesta a tierra como algo normal** → en servicio normal ese conductor no lleva corriente; si la pinza marca varios amperios, busca una unión neutro–tierra indebida o una falla.
+
+</ErroresComunes>
+
+**Norma:** CEN, Secciones 250.4(A)(5), 250.24(A)(5), 250.66(A) y 250.142(B); Tabla 250.66.
+
+</Solucion>
+</Ejercicio>

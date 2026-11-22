@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 380" role="img" font-family="JetBrains Mono, monospace" font-size="13">
+<title>Método de los dos vatímetros en un motor trifásico de tres hilos: W1 mide la corriente de L1 con la tensión L1-L2 y W2 la corriente de L3 con la tensión L3-L2</title>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M44 80 H140"/>
+<path d="M200 80 H420 V138"/>
+<path d="M44 170 H390"/>
+<path d="M44 260 H140"/>
+<path d="M200 260 H420 V202"/>
+<path d="M250 80 V100"/>
+<path d="M250 140 V170"/>
+<path d="M250 260 V240"/>
+<path d="M250 200 V170"/>
+<circle cx="420" cy="170" r="32"/>
+</g>
+<g fill="none" stroke="var(--fg)" stroke-width="2.5">
+<rect x="140" y="72" width="60" height="16"/>
+<rect x="242" y="100" width="16" height="40"/>
+<rect x="140" y="252" width="60" height="16"/>
+<rect x="242" y="200" width="16" height="40"/>
+</g>
+<g fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4">
+<rect x="112" y="46" width="200" height="104" rx="6"/>
+<rect x="112" y="190" width="200" height="104" rx="6"/>
+</g>
+<g fill="var(--fg)">
+<circle cx="250" cy="80" r="4"/>
+<circle cx="250" cy="170" r="4"/>
+<circle cx="250" cy="260" r="4"/>
+</g>
+<g fill="var(--fg)" font-weight="500">
+<text x="36" y="85" text-anchor="end">L1</text>
+<text x="36" y="175" text-anchor="end">L2</text>
+<text x="36" y="265" text-anchor="end">L3</text>
+<text x="420" y="166" text-anchor="middle">M</text>
+<text x="420" y="183" text-anchor="middle" font-size="12" font-weight="400">3~</text>
+</g>
+<text x="420" y="60" text-anchor="middle" fill="var(--fg)">Motor 480 V</text>
+<text x="420" y="300" text-anchor="middle" fill="var(--muted)" font-size="12">sin neutro</text>
+<g fill="var(--accent)" font-size="16" font-weight="500" text-anchor="middle">
+<text x="138" y="66">±</text>
+<text x="272" y="106">±</text>
+<text x="138" y="246">±</text>
+<text x="272" y="244">±</text>
+</g>
+<g fill="var(--muted)" font-size="12">
+<text x="212" y="38" text-anchor="middle">W1: corriente L1 · tensión L1-L2</text>
+<text x="212" y="314" text-anchor="middle">W2: corriente L3 · tensión L3-L2</text>
+</g>
+<g fill="var(--accent)" font-size="15" font-weight="500">
+<text x="168" y="126" text-anchor="middle">W1 = 8 kW</text>
+<text x="168" y="226" text-anchor="middle">W2 = 4 kW</text>
+</g>
+<text x="240" y="346" text-anchor="middle" fill="var(--fg)">P = W1 + W2 = 8 kW + 4 kW = 12 kW</text>
+<text x="240" y="368" text-anchor="middle" fill="var(--muted)" font-size="12">Lecturas distintas: el FP es menor que 1</text>
+</svg>

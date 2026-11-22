@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icono from '../components/site/Icono.astro';
+import { t } from '../i18n/ui.ts';
+---
+<BaseLayout titulo="Página no encontrada" descripcion="La página que buscas no existe o cambió de dirección." noindex canonical="/404.html">
+  <section class="error">
+    <p class="eyebrow">// Error 404 · Circuito abierto</p>
+    <h1>No encontramos esta página</h1>
+    <p class="lead">
+      Puede que la dirección esté mal escrita o que el contenido aún esté en preparación. Prueba con la búsqueda o
+      vuelve a un punto conocido.
+    </p>
+    <form class="error-buscar" action="/buscar/" method="get" role="search">
+      <label for="err-q">{t('buscar.etiqueta')}</label>
+      <div class="error-fila">
+        <input id="err-q" name="q" type="search" placeholder={t('buscar.marcador')} autocomplete="off" />
+        <button type="submit" class="btn btn-primary"><Icono nombre="buscar" tam={18} /> {t('buscar.boton')}</button>
+      </div>
+    </form>
+    <ul class="error-enlaces">
+      <li><a class="enlace-flecha" href="/">Inicio <Icono nombre="flecha-der" tam={18} /></a></li>
+      <li><a class="enlace-flecha" href="/cursos/">Cursos <Icono nombre="flecha-der" tam={18} /></a></li>
+      <li><a class="enlace-flecha" href="/empieza-aqui/">Empieza aquí <Icono nombre="flecha-der" tam={18} /></a></li>
+      <li><a class="enlace-flecha" href="/recursos/glosario/">Glosario <Icono nombre="flecha-der" tam={18} /></a></li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .error { display: flex; flex-direction: column; gap: 24px; padding: 64px 0 88px; max-width: 760px; }
+  .error-buscar { display: flex; flex-direction: column; gap: 8px; }
+  .error-buscar label { font-weight: 500; }
+  .error-fila { display: flex; flex-wrap: wrap; gap: 12px; }
+  .error-fila input {
+    flex: 1 1 240px; min-width: 0; height: 52px; padding: 0 16px; background: var(--input);
+    border: 1px solid var(--field-border); color: var(--fg); font-size: 17px; border-radius: 0;
+  }
+  .error-enlaces { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+</style>

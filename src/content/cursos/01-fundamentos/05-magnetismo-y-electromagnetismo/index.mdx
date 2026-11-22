@@ -1,0 +1,201 @@
+---
+codigo: M1-L05
+titulo: "Magnetismo, electromagnetismo e inducción"
+descripcion: "Cómo la corriente crea un campo magnético, cómo un electroimán cierra un contactor y cómo la inducción mueve motores, transformadores y generadores."
+nivel: basico
+duracionMin: 30
+lecturaMin: 12
+objetivos:
+  - "Describir el campo magnético de un conductor y de una bobina, y hallar su sentido con la regla de la mano derecha."
+  - "Explicar cómo el electroimán de un contactor atrae la armadura y para qué sirve la espira de sombra."
+  - "Calcular la tensión inducida media con la ley de Faraday y predecir su sentido con la ley de Lenz."
+  - "Calcular la fuerza sobre un conductor con corriente dentro de un campo magnético."
+  - "Reconocer la inducción y las corrientes parásitas en transformadores, motores y generadores."
+terminosClave:
+  - { slug: campo-magnetico, definicion: "Región alrededor de un imán o de una corriente donde aparecen fuerzas magnéticas; en cada punto se mide por su densidad de flujo B, en teslas (T)." }
+  - { slug: flujo-magnetico, definicion: "Campo total que atraviesa una superficie, Φ = B·A; se mide en webers (Wb)." }
+  - { slug: electroiman, definicion: "Bobina con núcleo de hierro que actúa como un imán solo mientras circula corriente por ella." }
+  - { slug: induccion-electromagnetica, definicion: "Aparición de una tensión en un conductor o una bobina cuando cambia el flujo magnético que lo atraviesa." }
+  - { slug: ley-de-lenz, definicion: "La tensión inducida tiene el sentido que se opone al cambio de flujo que la produce." }
+  - { slug: corrientes-parasitas, definicion: "Corrientes que un flujo variable induce dentro de un núcleo metálico; lo calientan y se reducen con chapas aisladas." }
+prerrequisitos: [M1-L01, M1-L02]
+repasoDe: [M1-L02, M1-L04]
+herramientas: []
+practicas: []
+fichas: []
+normas: ["IEC 60050-121", "IEC 60947-4-1"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En el tablero de una planta de Guayana, un contactor zumba como un panal de abejas. El electricista lo abre y encuentra la falla: un anillo de cobre partido, del tamaño de una uña. Sin esa pieza, el contactor vibra, gasta sus contactos y calienta la bobina. Para entender por qué, necesitas el tema de esta lección: el campo que crea la corriente y la tensión que aparece cuando ese campo cambia.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿Qué es la corriente eléctrica y en qué unidad se mide?">Es el movimiento ordenado de cargas por un conductor. Se mide en amperios (A): 1 A equivale a 1 culombio por segundo.</Comprueba>
+
+<Comprueba pregunta="Si por la misma resistencia pasa el doble de corriente, ¿cuánto calor produce?">Cuatro veces más, porque P = I²·R. Lo vas a usar para entender por qué se calienta un núcleo de hierro macizo.</Comprueba>
+
+## El campo magnético de una corriente
+
+Toda corriente crea a su alrededor un campo magnético: una región donde aparecen fuerzas sobre imanes, sobre el hierro y sobre otras corrientes. Ørsted lo descubrió en 1820 con una brújula.
+
+El campo se dibuja con líneas cerradas. Alrededor de un conductor recto son círculos, más juntos cerca del cable, donde el campo es más intenso. Su sentido lo da la regla de la mano derecha: agarra el conductor con el pulgar en el sentido de la corriente y los demás dedos te indican hacia dónde gira el campo.
+
+Dos magnitudes describen el campo. La densidad de flujo B, lo que en el taller se llama «el campo», dice cuán intenso es en un punto y se mide en teslas (T). El flujo magnético, Φ, es el campo total que atraviesa una superficie y se mide en webers (Wb).
+
+<Formula nombre="Flujo magnético" variables={[{s:'\\Phi', d:'flujo magnético', u:'Wb'}, {s:'B', d:'densidad de flujo (campo)', u:'T'}, {s:'A', d:'área atravesada, perpendicular al campo', u:'m²'}]}>
+
+$$
+\Phi = B \cdot A
+$$
+
+</Formula>
+
+Si enrollas el conductor en una bobina, los campos de todas las espiras se suman en el interior. La bobina se comporta como un imán: tiene un polo norte por donde salen las líneas y un polo sur por donde entran. Con la mano derecha: los dedos siguen la corriente y el pulgar apunta al norte. Más corriente o más espiras dan más campo.
+
+<Figura src="./img/m1-l05-f01.svg" alt="A la izquierda, un conductor en corte con la corriente saliendo hacia el lector y su campo en círculos antihorarios. A la derecha, una bobina en corte: arriba las corrientes salen y abajo entran; el campo se suma en el interior, sale por el polo N y vuelve por fuera al polo S." pie="El campo rodea al conductor; en la bobina se concentra adentro y forma un imán con polos N y S." />
+
+<Comprueba pregunta="Si inviertes la corriente de una bobina, ¿qué pasa con sus polos?">Se intercambian: el norte pasa a ser sur. Con corriente alterna de 60 Hz, los polos se invierten dos veces por ciclo, es decir, 120 veces por segundo.</Comprueba>
+
+## El electroimán: así cierra un contactor
+
+Si metes un núcleo de hierro dentro de la bobina, el flujo crece muchísimo: el hierro conduce el flujo cientos o miles de veces mejor que el aire. Eso es un electroimán. Atrae piezas de hierro solo mientras circula corriente; al cortarla, el flujo cae casi a cero y las suelta.
+
+El contactor es un electroimán con contactos. Su bobina (bornes A1-A2) rodea la pata central de un núcleo fijo, casi siempre en forma de E. Enfrente está la armadura, una pieza móvil de hierro que un resorte mantiene separada. Entre las dos queda un espacio de aire: el entrehierro.
+
+Cuando la bobina recibe tensión, el flujo recorre el núcleo, cruza el entrehierro y atrae la armadura, que arrastra el portacontactos y cierra los contactos principales y auxiliares. Al quitar la tensión, el resorte separa la armadura y los contactos vuelven al reposo.
+
+<Figura src="./img/m1-l05-f02.svg" alt="Electroimán de un contactor en corte, abierto. La bobina A1-A2 rodea la pata central del núcleo fijo de chapas; el flujo recorre las patas, cruza el entrehierro y atrae la armadura móvil, que arrastra el puente de los contactos principales hacia los contactos fijos 1/L1 y 2/T1. Un resorte separa la armadura sin tensión, y las espiras de sombra están en las caras de las patas exteriores." pie="Contactor de CA abierto, con la bobina sin tensión. Al energizar A1-A2, la armadura baja y el puente une 1/L1 con 2/T1." />
+
+En corriente alterna hay un problema. La fuerza de atracción depende del flujo, y el flujo pasa por cero dos veces por ciclo: 120 veces por segundo a 60 Hz. En esos instantes el resorte gana, la armadura tiende a separarse y el contactor vibra y zumba.
+
+La solución es la espira de sombra: un anillo de cobre en cortocircuito incrustado en parte de la cara polar. La corriente que se induce en él retrasa el flujo de esa zona (lo entenderás con la ley de Lenz). Cuando el flujo principal pasa por cero, el de la espira no, y la fuerza nunca llega a cero. Los contactores de CC no la necesitan: su flujo es constante.
+
+<Revision id="m1-l05-r01" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Comportamiento general de las bobinas de CA; la relación entre la potencia de llamada y la de mantenimiento varía con cada modelo y la da el fabricante.">
+Con la armadura abierta, el entrehierro grande hace que la bobina de CA se oponga menos a la corriente: al cerrar toma varias veces la corriente de mantenimiento, según el fabricante. Si la armadura no termina de cerrar (suciedad en las caras polares, un obstáculo o tensión baja), esa corriente alta sigue y la bobina se quema.
+</Revision>
+
+<Comprueba pregunta="Un contactor de 120 V CA cierra, pero zumba fuerte y vibra. ¿Qué revisas primero?">Que la espira de sombra no esté partida y que las caras polares estén limpias. Una tensión de mando baja da el mismo síntoma: compruébala también.</Comprueba>
+
+## Inducción: leyes de Faraday y Lenz
+
+Si una corriente crea un campo, ¿puede un campo crear tensión? Faraday descubrió en 1831 que sí, siempre que el flujo cambie. Es la inducción electromagnética: un flujo que cambia induce una tensión en cualquier conductor o bobina que atraviese. Da igual cómo cambie: un imán que se mueve, una bobina que se desplaza o una corriente alterna. Con flujo constante no hay tensión, por fuerte que sea el campo.
+
+<Formula nombre="Ley de Faraday (valor medio)" variables={[{s:'e', d:'tensión inducida media', u:'V'}, {s:'N', d:'número de espiras', u:'—'}, {s:'\\Delta \\Phi', d:'cambio del flujo', u:'Wb'}, {s:'\\Delta t', d:'tiempo que tarda el cambio', u:'s'}]}>
+
+$$
+e = N \cdot \frac{\Delta \Phi}{\Delta t}
+$$
+
+</Formula>
+
+Más espiras y un cambio más rápido dan más tensión. En el generador más simple, una espira gira dentro de un campo. Cuando sus lados se mueven a lo largo de las líneas, no cortan el campo y la tensión es cero; cuando lo cortan de frente, es máxima. 
+
+<Figura src="./img/m1-l05-f04.svg" alt="Una espira gira en sentido antihorario dentro de un campo dirigido de izquierda a derecha. A 0° y 180° sus lados a y b se mueven a lo largo del campo y la tensión e vale cero; a 90° el lado a lleva la corriente hacia el lector y e es máxima positiva; a 270° los lados cambiaron de sitio y e es máxima negativa. La curva de e es una onda senoidal de un ciclo por vuelta." pie="Una vuelta de la espira produce un ciclo completo: la tensión cambia de signo cada media vuelta." />
+
+En los alternadores reales suele girar el campo: lo que cuenta es el movimiento relativo. En una máquina de 2 polos, girar a 3600 rpm da 60 ciclos por segundo: los 60 Hz de la red, que estudiarás en M1-L06.
+
+La ley de Lenz da el sentido: la tensión inducida empuja una corriente que se opone al cambio que la produce. Si el flujo aumenta, la corriente inducida crea un flujo contrario; si disminuye, trata de mantenerlo. Por eso una bobina frena los cambios de su propia corriente: al conectarla, la corriente sube poco a poco, y al abrir su circuito aparece una tensión alta que intenta mantenerla. La chispa en un contacto que abre una bobina es la ley de Lenz en acción.
+
+<Comprueba pregunta="Un imán está quieto dentro de una bobina conectada a un voltímetro. ¿Qué marca?">0 V. Hay flujo, pero no cambia. Si mueves el imán aparece tensión; si lo mueves más rápido, más tensión; y si lo sacas en vez de meterlo, la tensión cambia de signo.</Comprueba>
+
+## Motores, transformadores y núcleos de chapas
+
+Un conductor con corriente dentro de un campo recibe una fuerza. Su propio campo se suma al del imán por un lado y se resta por el otro, y el conductor es empujado hacia el lado más débil. La fuerza es perpendicular al campo y a la corriente; su valor, con el conductor perpendicular a las líneas, es:
+
+<Formula nombre="Fuerza sobre un conductor" variables={[{s:'F', d:'fuerza', u:'N'}, {s:'B', d:'densidad de flujo (campo)', u:'T'}, {s:'I', d:'corriente', u:'A'}, {s:'L', d:'longitud del conductor dentro del campo', u:'m'}]}>
+
+$$
+F = B \cdot I \cdot L
+$$
+
+</Formula>
+
+En una espira, los dos lados llevan corriente en sentidos opuestos: uno es empujado hacia arriba y el otro hacia abajo, y la espira gira. Ese par es el principio de todo motor. En el motor de inducción trifásico (M4-L03), el estator crea un campo que gira, ese campo induce corrientes en las barras del rotor y esas corrientes reciben fuerza: por eso se llama «de inducción».
+
+<Figura src="./img/m1-l05-f03.svg" alt="A la izquierda, un conductor con corriente entrando al papel entre los polos N y S: por encima su campo se suma al del imán y por debajo se resta, y la fuerza F lo empuja hacia abajo. A la derecha, una espira con un lado empujado hacia abajo y el otro hacia arriba: las dos fuerzas producen un par que la hace girar." pie="La fuerza empuja al conductor hacia donde el campo es más débil; en una espira, las dos fuerzas forman un par." />
+
+El transformador usa solo la inducción: dos bobinas sobre el mismo núcleo. La corriente alterna del primario crea un flujo que cambia sin parar; ese flujo atraviesa el secundario e induce en él una tensión. En cada espira de los dos devanados se induce la misma tensión, así que la relación de tensiones es la relación de espiras (M4-L01). Con CC no funciona: el flujo no cambia.
+
+El flujo alterno también induce tensión en el propio núcleo, que es de hierro y conduce. Ahí circulan corrientes parásitas que calientan el núcleo y desperdician energía. Por eso los núcleos de transformadores, motores y contactores de CA se hacen con chapas delgadas de acero al silicio, aisladas entre sí: cada lazo queda encerrado en una chapa y las pérdidas bajan mucho.
+
+<Figura src="./img/m1-l05-f05.svg" alt="Corte de dos núcleos atravesados por un flujo alterno perpendicular al papel. En el núcleo macizo se forman lazos grandes de corriente parásita; en el núcleo de chapas aisladas, cada lazo queda encerrado en una chapa delgada y la corriente es mucho menor." pie="Las chapas aisladas cortan el camino de las corrientes parásitas." />
+
+<Comprueba pregunta="¿Por qué se quema un transformador de 120 V CA si lo conectas a 120 V CC?">Con CC el flujo no cambia, así que no hay tensión inducida que se oponga a la aplicada. Solo limita la corriente la resistencia del cobre, que es muy pequeña: la corriente es enorme y el devanado se quema.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Tensión inducida al conectar y al abrir una bobina de 24 V CC" verificar={[{expr:'500*0.0012/0.04', esperado:15}, {expr:'500*0.0012/0.0005', esperado:1200}, {expr:'0.04/0.0005', esperado:80}, {expr:'1200/15', esperado:80}]}>
+  <Datos>Bobina de mando de 24 V CC · N = 500 espiras · flujo con la bobina energizada: Φ = 1,2 mWb · al conectarla, el flujo tarda unos 40 ms en llegar a ese valor · al abrir el contacto que la alimenta, cae a cero en unos 0,5 ms.</Datos>
+  <Paso n="1" titulo="Elige la fórmula">$e = N \cdot \dfrac{\Delta \Phi}{\Delta t}$ <Porque>Conoces cuánto cambia el flujo y en cuánto tiempo: la ley de Faraday da la tensión inducida media en ese intervalo.</Porque></Paso>
+  <Paso n="2" titulo="Pasa las unidades al SI">$\Delta \Phi = 1{,}2\ \text{mWb} = 0{,}0012\ \text{Wb}$; $\Delta t_1 = 40\ \text{ms} = 0{,}04\ \text{s}$; $\Delta t_2 = 0{,}5\ \text{ms} = 0{,}0005\ \text{s}$ <Porque>Con webers y segundos, el resultado sale directamente en voltios.</Porque></Paso>
+  <Paso n="3" titulo="Al conectar la bobina">$e_1 = 500 \cdot \dfrac{0{,}0012\ \text{Wb}}{0{,}04\ \text{s}} = 15\ \text{V}$ <Porque>Por la ley de Lenz, esta tensión se opone a la de la fuente; por eso la corriente sube poco a poco y no de golpe.</Porque></Paso>
+  <Paso n="4" titulo="Al abrir el contacto">$e_2 = 500 \cdot \dfrac{0{,}0012\ \text{Wb}}{0{,}0005\ \text{s}} = 1200\ \text{V}$ <Porque>El mismo cambio de flujo ocurre 80 veces más rápido. Ahora la tensión inducida trata de mantener la corriente: aparece entre los bornes del contacto que se abre y produce la chispa.</Porque></Paso>
+  <Resultado>Al conectar: unos 15 V de tensión inducida media. Al abrir: unos 1200 V durante un instante.</Resultado>
+  <Comprobacion>1200 V ÷ 15 V = 80, igual que 40 ms ÷ 0,5 ms ✓. Y 15 V es menor que los 24 V de la fuente, como debe ser: la tensión que se opone no puede superar a la que empuja ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Fuerza sobre un conductor dentro de un campo">
+  <Paso n="1" visible>Un conductor de 0,25 m está dentro de un campo de 0,8 T, perpendicular a las líneas, y lleva 60 A. Usas $F = B \cdot I \cdot L$.</Paso>
+  <Paso n="2" oculto respuesta="12" unidad="N" tolerancia="0.1">Calcula la fuerza sobre el conductor.</Paso>
+  <Paso n="3" oculto pregunta="Inviertes el sentido de la corriente. ¿Qué le pasa a la fuerza?">Conserva su valor, 12 N, pero cambia de sentido: el conductor es empujado hacia el lado contrario.</Paso>
+  <Paso n="4" oculto pregunta="Ahora inviertes a la vez la corriente y el campo. ¿Hacia dónde va la fuerza?">Hacia el mismo lado que al principio: las dos inversiones se cancelan. Por eso el motor universal de un taladro con cable funciona con CA: su campo y su corriente cambian de sentido juntos en cada semiciclo.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m1-l05-r02" tipo="dato-local" severidad="baja" confianza="alta" estado="pendiente" motivo="Frecuencia de la red y descripción general del servicio eléctrico; regionalismo «bajón».">
+La red venezolana trabaja a 60 Hz, así que la fuerza del electroimán de un contactor de CA cae a cero 120 veces por segundo: ese es el tono del zumbido cuando falla la espira de sombra. Y en muchas zonas son frecuentes los huecos de tensión («bajones»).
+</Revision>
+
+Con un bajón, la armadura puede no terminar de cerrar: el contactor vibra, la bobina toma más corriente y se calienta, y los contactos se desgastan con cada rebote.
+
+<Revision id="m1-l05-r03" tipo="normativa" severidad="media" ref="IEC 60947-4-1, límites de funcionamiento" confianza="media" estado="pendiente" motivo="Límites de 85 % y 110 % de la tensión de mando nominal recordados de IEC 60947-4-1; confirmar apartado y valores en la edición vigente.">
+La IEC 60947-4-1 pide que un contactor cierre bien con cualquier tensión de mando entre 85 % y 110 % de su valor nominal <Norma ref="IEC 60947-4-1" />. Por debajo de ese margen, el cierre ya no está garantizado.
+</Revision>
+
+Si un contactor sano zumba solo cuando baja la tensión, el problema está en la alimentación: un relé de supervisión de red (M5-L03) lo protege mejor que cambiar piezas.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Tensiones inducidas">
+- <Revision id="m1-l05-r06" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Orden de magnitud del pico de apertura (depende de la bobina y de la rapidez del corte) y precaución general de manipulación.">Al abrir el circuito de una bobina (contactor, relé, freno o válvula solenoide) puede aparecer un pico de cientos de voltios, aunque el mando sea de 24 V CC. No sujetes con los dedos los extremos de una bobina mientras abres su circuito.</Revision>
+- <Revision id="m1-l05-r04" tipo="fabricante" severidad="baja" confianza="alta" estado="pendiente" motivo="El tipo de supresor y su conexión dependen del fabricante del contactor o del relé.">Ese pico quema contactos y daña salidas de PLC y sensores. Por eso las bobinas llevan supresores: un diodo en CC, o un módulo RC o un varistor en CA, según el fabricante.</Revision>
+- <Revision id="m1-l05-r05" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general del transformador de corriente; el procedimiento completo de conexión y desconexión se trata en M2-L03.">Un transformador de corriente (TC) con corriente en el primario nunca debe quedar con el secundario abierto: sin la corriente del secundario que lo compense, el flujo del núcleo crece y en el secundario, de muchas espiras, se induce una tensión peligrosa. Antes de desconectar su instrumento, cortocircuita los bornes del secundario (M2-L03).</Revision>
+- <Revision id="m1-l05-r07" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Advertencia general; el procedimiento y el EPP se tratan en las lecciones de seguridad.">Medir en un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento. Para practicar, usa un mando de 24 V con instructor.</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Creer que un imán quieto o una CC constante inducen tensión** → solo un flujo que cambia induce tensión. Por eso un transformador no funciona con CC.
+- **Confundir campo y flujo** → B, en teslas, dice cuán intenso es el campo en un punto; Φ, en webers, es el total que atraviesa una superficie: Φ = B·A.
+- **Pensar que la espira de sombra es un adorno** → sin ella, un contactor de CA vibra, gasta sus contactos y calienta la bobina. Si está partida, el contactor se repara o se cambia.
+- **Hacer de hierro macizo un núcleo de CA** → las corrientes parásitas lo calientan. En CA, los núcleos se hacen con chapas aisladas.
+</ErroresComunes>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- Toda corriente crea un campo magnético; su sentido lo da la regla de la mano derecha, y una bobina concentra el campo y forma polos N y S.
+- Un electroimán atrae la armadura del contactor; en CA, la espira de sombra evita que vibre cuando el flujo pasa por cero.
+- Ley de Faraday: un flujo que cambia induce una tensión, $e = N \cdot \Delta\Phi / \Delta t$. Sin cambio de flujo no hay tensión.
+- Ley de Lenz: la tensión inducida se opone al cambio que la produce; por eso aparece un pico al abrir el circuito de una bobina.
+- Motores (fuerza $F = B \cdot I \cdot L$ e inducción), transformadores y generadores se basan en estos fenómenos; sus núcleos de CA llevan chapas aisladas contra las corrientes parásitas.
+</Resumen>
+
+## Normas y fuentes
+
+- IEC 60050-121: Vocabulario Electrotécnico Internacional, parte 121: electromagnetismo.
+- BIPM: El Sistema Internacional de Unidades (SI), 9.ª edición (2019); tesla (T) y weber (Wb).
+- IEC 60947-4-1:2018: contactores y arrancadores electromecánicos; límites de funcionamiento de la bobina. Referencia internacional usada en la industria venezolana.

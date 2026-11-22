@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" xml:space="preserve" font-family="JetBrains Mono, monospace">
+<title>Placas IEC y NEMA de un motor de 15 kW (20 HP) con su clase de eficiencia</title>
+<desc>Placa IEC: motor trifásico 15 kW, 460 V, 60 Hz, 1770 min⁻¹, clase IE3, eficiencia 93,6 % al 100 % de carga, 93,9 % al 75 % y 93,4 % al 50 %. Placa NEMA: 20 HP, 460 V, 23,8 A, 1770 rpm, FS 1,15, NOM. EFF. 93,6, NEMA Premium.</desc>
+<rect x="10" y="34" width="216" height="240" rx="8" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<circle cx="22" cy="46" r="3" fill="var(--muted)"/><circle cx="214" cy="46" r="3" fill="var(--muted)"/><circle cx="22" cy="262" r="3" fill="var(--muted)"/><circle cx="214" cy="262" r="3" fill="var(--muted)"/>
+<text x="118" y="24" font-size="13" text-anchor="middle" fill="var(--fg)" font-family="Barlow, sans-serif" font-weight="600">Placa IEC</text>
+<text x="30" y="72" font-size="12.5" fill="var(--fg)">3~ MOT  IEC 60034</text>
+<text x="30" y="98" font-size="12.5" fill="var(--fg)">15 kW    460 V Δ</text>
+<text x="30" y="124" font-size="12.5" fill="var(--fg)">60 Hz   1770 min⁻¹</text>
+<rect x="22" y="135" width="192" height="22" rx="3" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="30" y="150" font-size="13" fill="var(--accent)" font-weight="700">IE3</text>
+<rect x="22" y="161" width="192" height="22" rx="3" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="30" y="176" font-size="13" fill="var(--accent)" font-weight="700">η 100 %   93,6 %</text>
+<text x="30" y="202" font-size="12.5" fill="var(--fg)">η  75 %   93,9 %</text>
+<text x="30" y="228" font-size="12.5" fill="var(--fg)">η  50 %   93,4 %</text>
+<text x="30" y="254" font-size="12.5" fill="var(--fg)">cos φ 0,84   S1</text>
+<rect x="234" y="34" width="216" height="240" rx="8" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<circle cx="246" cy="46" r="3" fill="var(--muted)"/><circle cx="438" cy="46" r="3" fill="var(--muted)"/><circle cx="246" cy="262" r="3" fill="var(--muted)"/><circle cx="438" cy="262" r="3" fill="var(--muted)"/>
+<text x="342" y="24" font-size="13" text-anchor="middle" fill="var(--fg)" font-family="Barlow, sans-serif" font-weight="600">Placa NEMA</text>
+<text x="254" y="72" font-size="12.5" fill="var(--fg)">HP 20     PH 3</text>
+<text x="254" y="98" font-size="12.5" fill="var(--fg)">VOLTS 460  HZ 60</text>
+<text x="254" y="124" font-size="12.5" fill="var(--fg)">AMPS 23,8  RPM 1770</text>
+<text x="254" y="150" font-size="12.5" fill="var(--fg)">SF 1,15  DESIGN B</text>
+<text x="254" y="176" font-size="12.5" fill="var(--fg)">CODE G   INS F</text>
+<rect x="246" y="187" width="192" height="22" rx="3" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="254" y="202" font-size="13" fill="var(--accent)" font-weight="700">NOM. EFF. 93,6</text>
+<rect x="246" y="213" width="192" height="22" rx="3" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="254" y="228" font-size="13" fill="var(--accent)" font-weight="700">NEMA PREMIUM</text>
+<text x="254" y="254" font-size="12.5" fill="var(--fg)">ENCL TEFC</text>
+<text x="230" y="294" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="Barlow, sans-serif">Mismo motor de ejemplo con las dos placas · resaltado: datos de eficiencia</text>
+</svg>

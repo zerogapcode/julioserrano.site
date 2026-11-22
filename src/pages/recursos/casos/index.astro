@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/site/Breadcrumbs.astro';
+import TarjetaRecurso from '../../../components/curso/TarjetaRecurso.astro';
+import { cargarCasos, cargarModulos } from '../../../components/curso/datos.ts';
+import { t } from '../../../i18n/ui.ts';
+
+const [casos, modulos] = await Promise.all([cargarCasos(), cargarModulos()]);
+const nombreModulo = new Map(modulos.map((m) => [m.slug, m.tituloCorto]));
+---
+<BaseLayout
+  titulo="Casos integradores"
+  descripcion="Casos de planta resueltos por etapas: taller de carpintería, bombeo de un edificio, cinta transportadora y diagnóstico de un motor que dispara el térmico."
+>
+  <Breadcrumbs migas={[{ nombre: 'Inicio', url: '/' }, { nombre: 'Recursos', url: '/recursos/' }, { nombre: 'Casos integradores' }]} />
+  <header class="pagina-cab">
+    <p class="eyebrow">// Recursos · Casos</p>
+    <h1>Casos integradores</h1>
+    <p class="lead">
+      Situaciones completas de planta que combinan varios módulos. Resuélvelas por etapas: cada una trae preguntas y
+      la solución detallada para comparar.
+    </p>
+  </header>
+  <section class="seccion" aria-label="Lista de casos">
+    {casos.length === 0 ? (
+      <p class="proximamente">{t('estado.proximamente')}</p>
+    ) : (
+      <div class="rejilla rejilla-2">
+        {casos.map((c) => (
+          <TarjetaRecurso
+            titulo={c.entrada.data.titulo}
+            descripcion={c.entrada.data.descripcion}
+            url={c.publica ? c.url : undefined}
+            etiqueta={c.entrada.data.codigo}
+            icono="caso"
+            meta={c.entrada.data.modulos.map((m) => nombreModulo.get(m) ?? m).join(' · ')}
+            enRevision={c.entrada.data.estado === 'generado'}
+            nivel={2}
+          />
+        ))}
+      </div>
+    )}
+  </section>
+</BaseLayout>

@@ -1,0 +1,277 @@
+---
+codigo: P16
+titulo: "Puesta en marcha y parametrización de un variador"
+descripcion: "Conecta un variador de frecuencia a un motor sin carga, carga los datos de placa, pruébalo en frío y ponlo en servicio con el instructor, por teclado y por bornes."
+modulo: control
+nivel: intermedio
+duracionMin: 180
+estado: generado
+actualizado: 2026-11-21
+modo: taller-supervisado
+prerrequisitos: [M2-L01, M4-L03, M5-L03, M5-L08, M6-L03, M6-L04, M6-L05]
+lecciones: [M5-L08, M5-L03, M4-L03, M4-L04, M2-L01, M6-L03, M6-L04, M6-L05]
+simuladores: [variador-de-frecuencia]
+fichas: [F10, F04, F13, F14]
+seguridadCritica: true
+---
+
+<Seguridad nivel="peligro" titulo="Tensión de red y bus de CC: solo con instructor">
+<Revision id="p16-r01" tipo="seguridad" severidad="alta" confianza="alta" estado="pendiente" motivo="Frontera de la práctica: qué se hace solo y qué con instructor; debe coincidir con M5-L08 y M6-L03.">
+Todo lo que tenga la tensión de la red se energiza solo con el instructor presente: la entrada de -T1, el motor y la medición en sus bornes. Aunque el mando sea de 24 V, el bus de CC guarda energía: tras abrir -Q1 la pantalla puede apagarse y los bornes seguir con cientos de voltios. Hasta verificar la ausencia de tensión, trata cada borne como energizado.
+</Revision>
+</Seguridad>
+
+## Datos de la práctica
+
+- **Código:** P16 · **Nivel:** intermedio · **Duración:** 180 min · **Modo:** taller supervisado (con variante sin taller) · **Grupo:** parejas que rotan papeles.
+- **Producto:** variador conectado, parametrizado con la placa y probado por teclado y por bornes, con hoja de registro firmada.
+
+## Objetivo y competencias
+
+Al terminar podrás:
+
+- Conectar la potencia (L1-L2-L3 y U-V-W) y el mando por bornes (DI y AI) de la lección M5-L08.
+- Cargar P01 a P11 desde la placa del motor y explicar para qué sirve cada uno.
+- Probar en frío, sin tensión, cada conductor, pulsador y el potenciómetro.
+- Comprobar en servicio la relación V/f, las rampas, la escala 0-10 V y la inversión de giro.
+
+## Requisitos previos
+
+Lecciones M5-L08, M5-L03, M4-L03, M2-L01 y M6-L03 a M6-L05 aprobadas. Lleva las fichas F10 y F04.
+
+<Revision id="p16-r08" tipo="fabricante" severidad="media" ref="Manual del variador; placa del motor" confianza="media" estado="pendiente" motivo="Los datos de ejemplo difieren del simulador y de la red de cada taller; los valores reales salen de las placas.">
+**Datos de ejemplo.** La guía usa un motor de 1 HP, 460 V, 1,9 A y 1730 rpm con un variador de 2,3 A de entrada; el simulador usa otro equipo (10 HP, 12,5 A), con cifras distintas. La red de 460 V no existe en muchos talleres: usa el variador y el motor de tu tablero (208 o 240 V), copia P01 y P02 de sus placas y toma la corriente de entrada y el tiempo de espera de la placa y el manual del variador.
+</Revision>
+
+## Simúlalo primero
+
+<Herramienta tipo="simulador" id="variador-de-frecuencia" reto="r1">Carga los datos de placa de -M1 y arranca desde el teclado a 30 Hz. Resultado esperado: unos 230 V de salida y unas 880 rpm (motor del simulador); la tensión no es 460 V porque el variador mantiene la relación V/f.</Herramienta>
+
+<Herramienta tipo="simulador" id="variador-de-frecuencia" reto="r2">Pasa el mando a bornes (P09 = 1) y la referencia a AI1 (P10 = 1). Resultado esperado: con -R1 en 5 V gira a 30 Hz; con P07 = 10 Hz, a 35 Hz.</Herramienta>
+
+<Herramienta tipo="simulador" id="variador-de-frecuencia" reto="r7">Con el motor en marcha abre -Q1 y observa el bus. Resultado esperado: la pantalla se apaga mucho antes de que el bus baje a un valor seguro.</Herramienta>
+
+## Materiales, equipos y herramientas
+
+<Tabla titulo="Por pareja">
+
+| Elemento | Valor nominal | Cantidad |
+|---|---|---|
+| Variador -T1 | Trifásico, 0,75 kW (1 HP); ejemplo: 460 V y 2,3 A de entrada | 1 |
+| Interruptor -Q1 | 3 polos, tamaño que indique el manual del variador | 1 |
+| Motor -M1 | 1 HP (0,75 kW), 60 Hz, 4 polos; ejemplo: 460 V, 1,9 A, 1730 rpm | 1 |
+| Selectores -S1, -S2 y pulsador -S3 | Contactos 13-14, 24 V CC | 2 y 1 |
+| Potenciómetro -R1 | 10 kΩ, lineal, según el manual | 1 |
+| Conductores | 14 AWG (2,08 mm²) en potencia; 18 AWG (0,82 mm²) en mando | según lista |
+| Cable de salida apantallado | 3 conductores y PE | 1 tramo |
+| Multímetro | CAT III 600 V, continuidad | 1 |
+| Pinza amperimétrica, destornilladores aislados, terminales | — | 1 juego |
+
+</Tabla>
+
+<Revision id="p16-r02" tipo="fabricante" severidad="media" ref="Manual del variador" confianza="media" estado="pendiente" motivo="Valores de placa del variador, tamaño de -Q1, valor del potenciómetro, torque de bornes y numeración de la regleta dependen del fabricante.">
+Los bornes de la regleta (+24 V, DI1, +10 V, AI1, GND) se rotulan distinto según el fabricante: sigue su manual. Para 208 o 240 V no se dan cifras aquí: usa la placa de tu variador.
+</Revision>
+
+La corriente a plena carga de la tabla para 1 HP a 460 V es <ValorTabla tabla="cen-430-250" fila="1" columna="v460" /> A; la placa del motor de ejemplo dice 1,9 A y es la que se carga en P02. Los conductores de entrada se calculan con la corriente de placa del variador.
+
+<Revision id="p16-r03" tipo="normativa" severidad="alta" ref="CEN, Sección 430.122(A)" confianza="media" estado="pendiente" motivo="Requisito tomado del NEC 2005/2008, Sección 430, Parte X (equipos convertidores de potencia); confirmar numeración y texto en el CEN 2009.">
+El conductor de alimentación del variador debe tener una ampacidad de al menos 125 % de su corriente nominal de entrada <Norma ref="CEN, Sección 430.122(A)" />: 1,25 × 2,3 A = 2,9 A (con tu variador, usa su placa). El 14 AWG de cobre a 75 °C admite <ValorTabla tabla="cen-310-16" fila="14 AWG" columna="cu75" /> A, de sobra.
+</Revision>
+
+## EPP requerido
+
+<Revision id="p16-r04" tipo="seguridad" severidad="alta" ref="COVENIN 2237-89; M6-L05" confianza="media" estado="pendiente" motivo="EPP mínimo de taller; el EPP adicional lo define el instructor según el análisis de riesgo.">
+Gafas de seguridad, calzado dieléctrico, ropa de algodón de mangas largas, sin anillos ni relojes, y cabello recogido. Con tensión de red, el instructor define el EPP adicional, como guantes dieléctricos inspeccionados (P20).
+</Revision>
+
+## Análisis de riesgo (ART)
+
+<Tabla titulo="ART de la práctica P16">
+
+| Peligro | Consecuencia | Control |
+|---|---|---|
+| Tensión de red en -Q1 y L1-L2-L3 | Choque eléctrico | Armar con -Q1 abierto y bloqueado; energizar solo con el instructor |
+| Bus de CC cargado (√2 × red: unos 650 V con 460 V) | Choque, con -Q1 abierto | Esperar el rótulo y verificar bus y U-V-W |
+| Red en U-V-W | Daño del inversor | Revisar L1-L2-L3 y U-V-W con el instructor |
+| Arranque inesperado por bornes | Atrapamiento | Motor sin carga ni acople; -S1 y -S2 abiertos al energizar |
+| Parámetro mal cargado | Sin protección o disparos | Copiar la placa; el instructor revisa P01 a P04 |
+
+</Tabla>
+
+## Esquemas y lista de cables
+
+<Figura src="./img/p16-f01.svg" alt="Potencia y mando del variador: L1, L2 y L3 entran por -Q1 a -T1; U, V y W salen al motor -M1 con cable apantallado. -S1, -S2 y -S3 llevan +24 V a DI1, DI2 y DI3; el potenciómetro -R1 va entre +10 V y GND y su cursor a AI1." pie="Potencia y regleta de mando con números de conductor." />
+
+Cada entrada digital se dibuja como una bobina; «L1» es el +24 V y «N», el común de la regleta.
+
+```esquema titulo="P16: entradas digitales de -T1 a 24 V CC" id="p16-f02"
+alimentacion: 24 V CC, F3
+F3 = fusible
+S1 = selector "Adelante"
+S2 = selector "Atrás"
+S3 = pulsador "Rearme"
+DI1 = rele
+DI2 = rele
+DI3 = rele
+via: S1[13-14] {11} DI1
+via: S2[13-14] {12} DI2
+via: S3[13-14] {13} DI3
+```
+
+<Tabla titulo="Lista de cables del mando (conductor 18 AWG)">
+
+| N.º | De | A |
+|---|---|---|
+| 10 | Borne +24 V de -T1 | -S1 (13), -S2 (13) y -S3 (13) |
+| 11 | -S1 (14) | DI1 |
+| 12 | -S2 (14) | DI2 |
+| 13 | -S3 (14) | DI3 |
+| 14 | Borne +10 V | Extremo 1 de -R1 |
+| 15 | Cursor de -R1 | AI1 |
+| 16 | Extremo 2 de -R1 | GND |
+
+</Tabla>
+
+<Tabla titulo="Lista de cables de potencia (conductor 14 AWG)">
+
+| N.º | De | A |
+|---|---|---|
+| Entrada | L1, L2, L3 de la red | -Q1 (1, 3, 5) |
+| 21, 22, 23 | -Q1 (2, 4, 6) | -T1 (L1, L2, L3) |
+| 31, 32, 33 | -T1 (U, V, W) | -M1 (U1, V1, W1) |
+| Tierra | Barra de tierra | PE de -T1, carcasa de -M1 y panel |
+
+</Tabla>
+
+## Trabajo sin tensión: cinco reglas de oro
+
+<Revision id="p16-r05" tipo="seguridad" severidad="alta" ref="M6-L03; M6-L04; M5-L08" confianza="alta" estado="pendiente" motivo="Procedimiento de trabajo sin tensión, bloqueo y verificación de ausencia de tensión en un variador; el tiempo de espera lo fija el fabricante.">
+Aplica este procedimiento en orden antes de montar, antes de la prueba en frío y cada vez que vayas a tocar bornes. Con el instructor presente:
+
+<Pasos>
+1. Desconecta: abre -Q1 y el seccionador de la alimentación del tablero. **Verifica:** ambos quedan abiertos.
+2. Impide la reconexión: pon tu candado y tu etiqueta (M6-L04). **Verifica:** -Q1 no se puede cerrar.
+3. Verifica la ausencia de tensión, vivo–muerto–vivo (M2-L01), con probador de dos polos en la entrada, en U-V-W y en los bornes del bus de CC, y solo después de esperar el tiempo del rótulo de -T1 (entre 5 y 15 min según el fabricante), aunque la pantalla esté apagada. **Verifica:** cero tensión entre todos los puntos y a tierra.
+4. Pon a tierra y en cortocircuito la entrada de red con el método y el equipo que indique el instructor. **Verifica:** el instructor confirma el montaje; no hagas puentes en el bus de CC ni en U-V-W por tu cuenta.
+5. Protege frente a elementos próximos en tensión y delimita la zona: cubre lo que siga energizado en el tablero y marca el área. **Verifica:** nada energizado queda al alcance.
+</Pasos>
+</Revision>
+
+<Revision id="p16-r09" tipo="normativa" severidad="media" ref="NFPA 70E-2024, Art. 120" confianza="media" estado="pendiente" motivo="Referencia internacional; no es norma venezolana de obligado cumplimiento.">
+Referencia internacional: NFPA 70E-2024, Art. 120.
+</Revision>
+
+## Montaje paso a paso
+
+<Pasos>
+1. Aplica las cinco reglas y trabaja con -Q1 abierto y bloqueado. Fija -T1 y -Q1 según el esquema. **Verifica:** cada aparato lleva su rótulo (-Q1, -T1, -M1).
+2. Cablea la potencia con los anilleros 21 a 23 y 31 a 33. **Verifica:** la red va solo a L1-L2-L3; U-V-W van solo al motor.
+3. Conecta el cable apantallado de salida y la tierra, con la pantalla unida a tierra en los dos extremos. **Verifica:** PE llega a -T1, a la carcasa de -M1 y al panel.
+4. Cablea el mando: conductor 10 a los tres contactos, y 11, 12 y 13 a DI1, DI2 y DI3. **Verifica:** cada número coincide en sus dos extremos.
+5. Conecta -R1: conductores 14, 15 y 16. **Verifica:** el cursor va a AI1 y los extremos a +10 V y GND; nunca el cursor a +10 V.
+6. Retira el acople del motor y cubre el eje. **Verifica:** el eje gira libre a mano y nada lo toca.
+7. Aprieta los bornes con el torque del fabricante y tira suavemente de cada conductor. **Verifica:** ninguno se mueve.
+8. Pide la revisión al instructor. **Verifica:** firma en la hoja de registro.
+</Pasos>
+
+## Prueba en frío
+
+Con las cinco reglas aplicadas, mide con el multímetro en continuidad y resistencia.
+
+<Tabla titulo="Valores esperados en frío">
+
+| Medición | Condición | Esperado |
+|---|---|---|
+| -S1, -S2, -S3 (13-14) | En reposo; accionado | Abierto; continuidad |
+| -R1, extremo a extremo | Cualquier posición | Unos 10 kΩ |
+| Conductores 10 a 16 | Cada uno, de punta a punta | Continuidad |
+| PE: carcasa de -M1 a barra de tierra | — | Continuidad |
+| Devanado de -M1: U1-V1, V1-W1, W1-U1 | Motor desconectado | Tres valores casi iguales |
+| Red a U-V-W | -Q1 abierto | Sin continuidad |
+
+</Tabla>
+
+<Revision id="p16-r06" tipo="fabricante" severidad="media" ref="Manual del variador" confianza="media" estado="pendiente" motivo="La prueba de aislamiento con megóhmetro daña los semiconductores si el motor sigue conectado al variador.">
+Si el instructor pide medir el aislamiento del motor (P03), desconecta antes los cables U-V-W del variador: no apliques el megóhmetro a -T1.
+</Revision>
+
+**Verifica:** si un valor no coincide, no energices: busca la causa en «Fallas comunes».
+
+## Puesta en servicio
+
+<Revision id="p16-r07" tipo="seguridad" severidad="alta" ref="M5-L08; M6-L03" confianza="media" estado="pendiente" motivo="Secuencia de energización con instructor: primero mando y parámetros, luego potencia; criterios de aceptación y de parada.">
+<Pasos>
+1. Con el instructor, retira candados, etiquetas y puestas a tierra cuando todos se aparten. Deja -S1 y -S2 abiertos y -R1 en cero. **Verifica:** nada suelto en el tablero y eje sin acople.
+2. Cierra -Q1. **Verifica:** la pantalla enciende sin falla y la tensión entre fases coincide con la placa de -T1.
+3. Con el variador parado, carga P01 = 460 V, P02 = 1,9 A, P03 = 60 Hz y P04 = 1730 rpm (ejemplo; copia los de tu placa). **Verifica:** el instructor lee los cuatro valores y firma.
+4. Carga P05 = 8 s, P06 = 8 s, P07 = 0 Hz, P08 = 60 Hz, P09 = 0, P10 = 0 y P11 = 0. **Verifica:** los once parámetros quedan como en la hoja de registro.
+5. Pon la referencia en 30 Hz y arranca desde el teclado. **Verifica:** sube en unos 4 s y gira sin ruido anormal; con el ejemplo, la pantalla marca unos 230 V y 865 rpm (P01 × 30/P03 y P04 × 30/P03 con tus datos) y la corriente es menor que P02.
+6. Para por rampa. **Verifica:** baja a cero en unos 4 s y la pantalla vuelve a «listo».
+7. Con el motor parado, pasa a bornes: P09 = 1 y P10 = 1. Pon -R1 en 5 V, medidos entre AI1 y GND, y cierra -S1. **Verifica:** sube a 30 Hz y gira hacia adelante.
+8. Abre -S1, pon P07 = 10 Hz y vuelve a cerrar -S1. **Verifica:** la frecuencia es 35 Hz (unas 1009 rpm en el ejemplo).
+9. Abre -S1, espera que pare y cierra -S2. **Verifica:** gira en sentido contrario sin tocar la potencia. Ábrelo y espera a que pare.
+10. Para con la orden de paro, nunca con -Q1; luego abre -Q1 y aplica de nuevo las cinco reglas antes de tocar bornes. **Verifica:** motor detenido y ausencia de tensión confirmada tras la espera.
+</Pasos>
+</Revision>
+
+## Hoja de registro
+
+Anota fecha, integrantes, instructor y firma.
+
+<Tabla titulo="Registro de la práctica">
+
+| Comprobación | Resultado | Visto bueno |
+|---|---|---|
+| Placa leída y P01 a P11 cargados | | |
+| Prueba en frío completa | | |
+| Tensión entre fases (V) | | |
+| Salida a 30 Hz (V), rpm y corriente (A) | | |
+| Frecuencia con -R1 en 5 V: P07 = 0 y 10 | | |
+| Inversión con -S2 | | |
+| Espera y verificación del bus | | |
+
+</Tabla>
+
+## Fallas comunes y cómo encontrarlas
+
+<ErroresComunes>
+- **Con -S1 cerrado marcha pero no gira** → AI1 lee 0 V: cursor de -R1 suelto o conductor 15 abierto.
+- **-S1 no arranca y -S2 sí** → contacto de -S1 abierto o conductor 11 flojo: mide DI1 con -S1 cerrado.
+- **Dispara OC al arrancar** → P05 muy corta o carga trabada: alarga P05 y gira el eje a mano.
+- **Dispara OV al parar** → P06 muy corta: alárgala.
+- **Dispara OL con poca corriente** → P02 mal cargado: compara con la placa.
+</ErroresComunes>
+
+## Preguntas de cierre
+
+<Comprueba pregunta="¿Qué tensión entrega el variador a 45 Hz con P01 = 460 V y P03 = 60 Hz?">$460 \cdot 45 / 60 = 345$ V: la relación V/f se mantiene en 7,67 V/Hz.</Comprueba>
+
+<Comprueba pregunta="Con P07 = 10 Hz y P08 = 60 Hz, ¿a qué frecuencia gira con 5 V en AI1?">$10 + (60 - 10) \cdot 5/10 = 35$ Hz.</Comprueba>
+
+<Comprueba pregunta="La pantalla está apagada y -Q1 abierto. ¿Puedes tocar los bornes?">No: el bus de CC puede seguir cargado. Espera, bloquea y verifica ausencia de tensión.</Comprueba>
+
+## Rúbrica
+
+<Tabla titulo="Criterios (0, 1 o 2 puntos cada uno; total 20)">
+
+| Criterio | Evidencia |
+|---|---|
+| Seguridad: ART y EPP | Revisados antes de empezar |
+| Seguridad: cinco reglas | Procedimiento completo |
+| Cableado de potencia | L1-L2-L3, U-V-W y PE correctos |
+| Cableado de mando y -R1 | Coincide con la lista |
+| Prueba en frío | Tabla completa |
+| Parámetros P01 a P04 | Iguales a la placa |
+| Rampas y límites P05 a P08, P11 | Cargados y explicados |
+| Teclado y bornes | Valores medidos dentro de lo esperado |
+| Registro | Hoja completa y legible |
+| Trabajo en equipo | Rota papeles y recoge |
+
+</Tabla>
+
+Un fallo en los dos criterios de seguridad repite la práctica, sin importar el total.
+
+## Variante sin taller
+
+Usa el simulador «Variador de frecuencia» en modo guiado con los escenarios «Puesta en marcha con los datos de placa» y «Mando por bornes y referencia de 0-10 V»; resuelve los retos r1, r2, r3 y r7 y anota en la hoja qué ocurrió en cada uno.

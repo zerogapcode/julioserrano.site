@@ -1,0 +1,274 @@
+---
+codigo: P12
+titulo: "Inversión de giro con enclavamientos"
+descripcion: "Arma y prueba un arrancador inversor con enclavamiento eléctrico, mecánico y de pulsadores: prueba en frío y puesta en servicio con instructor."
+modulo: control
+nivel: intermedio
+duracionMin: 180
+estado: generado
+actualizado: 2026-11-21
+modo: taller-supervisado
+prerrequisitos: [M2-L01, M4-L03, M5-L02, M5-L04, M5-L05, M6-L03, M6-L04, M6-L05, P10]
+lecciones: [M5-L05, M5-L04, M4-L03]
+simuladores: [inversion-de-giro]
+fichas: [F11, F04, F10, F13]
+seguridadCritica: true
+---
+
+## Datos de la práctica
+
+<Tabla titulo="Datos">
+
+| Dato | Valor |
+|---|---|
+| Código, nivel y duración | P12, intermedio, unas 3 h |
+| Modo | Taller supervisado: los pasos con tensión de red solo con instructor |
+
+</Tabla>
+
+## Objetivo y competencias
+
+Armarás un arrancador inversor, lo probarás sin tensión y lo pondrás en servicio con tu instructor, comprobando que los dos contactores no pueden cerrar a la vez.
+
+- Cablear -K2 con L1 y L3 intercambiadas, según la lista de cables.
+- Cablear y probar los enclavamientos eléctrico (21-22), mecánico y de pulsadores.
+- Medir en frío y registrar la secuencia de fases y el sentido de giro.
+
+## Requisitos previos
+
+Lecciones de los prerrequisitos y práctica P10. Lleva impresas las fichas F11, F04, F10 y F13. Sin eso, no entras al taller con tensión.
+
+## Simúlalo primero
+
+<Herramienta tipo="simulador" id="inversion-de-giro" reto="r1">Arranca adelante, para y arranca atrás. Esperado: -K2 intercambia L1 y L3 y el ventilador cambia de sentido.</Herramienta>
+
+<Herramienta tipo="simulador" id="inversion-de-giro" reto="r2">Pulsa -S2 y -S3 a la vez en el circuito «Con los tres enclavamientos». Esperado: no entra ningún contactor.</Herramienta>
+
+## Materiales, equipos y herramientas
+
+<Tabla titulo="Lista de materiales">
+
+| Elemento | Valor nominal |
+|---|---|
+| Interruptor automático -Q1 | Tripolar, dimensionado para el motor según el CEN, Sección 430 |
+| Contactores -K1 y -K2 | Bobina de 24 V CA; contactos principales de categoría AC-3 como mínimo; cada uno con bloque auxiliar NA 13-14, NC 21-22 y NA 43-44 |
+| Enclavamiento mecánico | El que indica el fabricante para ese par de contactores |
+| Relé térmico -F2 | Rango que incluya la corriente de placa |
+| Motor trifásico -M1 | Ejemplo: 1 HP (0,75 kW), 220 V, 3,4 A de placa; usa tus datos |
+| Pulsadores -S1, -S2, -S3 | -S1 NC; -S2 y -S3 NA y NC |
+| -T1, -F3 y lámparas -H1, -H2, -H3 | Primario según la red del taller, secundario de 24 V CA; fusible según el fabricante |
+| Multímetro, secuencímetro, candado, tarjeta | CAT III o superior |
+
+</Tabla>
+
+<Revision id="p12-r01" tipo="fabricante" severidad="media" ref="IEC 60947-4-1; instrucciones del fabricante" confianza="media" estado="pendiente" motivo="La compatibilidad del enclavamiento mecánico, la resistencia de la bobina y el calibre de los contactos dependen del modelo de contactor.">
+Bobina, calibre y enclavamiento los fija el fabricante: lee su hoja de datos.
+</Revision>
+
+## EPP requerido
+
+<Revision id="p12-r02" tipo="seguridad" severidad="alta" ref="M6-L05; COVENIN 2237-89" confianza="media" estado="pendiente" motivo="EPP mínimo para trabajar en un tablero de baja tensión; la clase de guante y la ropa los define la evaluación de riesgos del taller.">
+Gafas, guantes aislantes de la clase que defina el instructor (inspeccionados), ropa de algodón de manga larga, sin cadenas ni relojes, y calzado dieléctrico.
+</Revision>
+
+## Análisis de riesgo (ART)
+
+<Seguridad nivel="peligro" titulo="Tensión de red y cortocircuito entre fases">
+La potencia y el primario de -T1 trabajan con tensión de red. Si los dos contactores cierran juntos hay un cortocircuito entre L1 y L3 con arco.
+</Seguridad>
+
+<Tabla titulo="Análisis de riesgo de la práctica">
+
+| Peligro | Consecuencia | Control |
+|---|---|---|
+| Partes vivas al conectar bornes | Choque eléctrico, quemadura | Cinco reglas de oro |
+| Cierre simultáneo de -K1 y -K2 | Cortocircuito L1-L3, arco | Tres enclavamientos, prueba en frío, mando a 24 V |
+| Arranque inesperado al revisar el motor | Atrapamiento | Bloqueo y etiquetado; guarda en el acople |
+| Inversión con el motor girando | Golpe en el acople, pico de corriente | Pasar por paro y esperar que se detenga |
+
+</Tabla>
+
+## Esquemas y lista de cables
+
+Mando a 24 V CA desde -T1 (recomendado para iniciarse). -S2 y -S3 tienen NA 13-14 y NC 21-22. -T1 se alimenta por su propio interruptor -Q2 (2 polos, con candado), tomado antes de -Q1, como en P10 y P19; ambos se abren y se bloquean.
+
+```esquema titulo="Inversión de giro con los tres enclavamientos: mando a 24 V y potencia" id="p12-f02"
+alimentacion: 24 V CA, T1, F3
+T1 = transformador
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Adelante"
+S3 = pulsador "Atrás"
+K1 = contactor "Adelante"
+K2 = contactor "Atrás"
+H1 = lampara verde "Adelante"
+H3 = lampara blanco "Atrás"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} S3[21-22] K2[21-22] K1
+via: {3} ( S3[13-14] | K2[13-14] ) {5} S2[21-22] K1[21-22] K2
+via: K1[43-44] H1
+via: K2[43-44] H3
+via: F2[97-98] H2
+enclavamiento: K1 K2
+potencia: inversion Q1 K1 K2 F2 M1
+```
+
+<Figura src="./img/p12-f01.svg" alt="Potencia del inversor: -K1 conecta L1, L2 y L3 con los bornes 1, 3 y 5; -K2 recibe L3, L2 y L1 en los mismos bornes, por lo que intercambia L1 y L3; las salidas de los dos contactores se unen en -F2." pie="El cruce de L1 y L3 está en la entrada de -K2; las salidas van juntas." />
+
+<Tabla titulo="Lista de cables">
+
+| De | A | Conductor |
+|---|---|---|
+| -Q1 (2, 4, 6) | -K1 (1, 3, 5) | 21, 22, 23 |
+| -K1 (1, 3, 5) | -K2 (5, 3, 1): cruce L1-L3 | 24, 25, 26 |
+| -K1 (2, 4, 6) y -K2 (2, 4, 6) | -F2 (1, 3, 5) | 31, 32, 33 |
+| -F2 (2, 4, 6) | -M1 (U1, V1, W1) | 41, 42, 43 |
+| Carcasa de -M1 | Barra de tierra | 50 (verde) |
+| -Q1 (2, 4) | Primario de -T1 (con su protección) | 51, 52 |
+| Secundario de -T1 (24 V) | -F3 (entrada) y común | 53, 0 |
+| -F3 (salida) | -F2 (95), -F2 (97), -K1 (43), -K2 (43) | 1 |
+| -F2 (96) | -S1 (11) | 2 |
+| -S1 (12) | -S2 (13), -K1 (13), -S3 (13), -K2 (13) | 3 |
+| -S2 (14) y -K1 (14) | -S3 (21) | 4 |
+| -S3 (14) y -K2 (14) | -S2 (21) | 5 |
+| -S3 (22) | -K2 (21) | 6 |
+| -K2 (22) | -K1 (A1) | 7 |
+| -S2 (22) | -K1 (21) | 8 |
+| -K1 (22) | -K2 (A1) | 9 |
+| -K1 (44), -K2 (44), -F2 (98) | -H1 (X1), -H3 (X1), -H2 (X1) | 10, 11, 12 |
+| -K1 (A2), -K2 (A2), lámparas (X2) | Común de -T1 | 0 |
+
+</Tabla>
+
+Etiqueta también los conductores 6 al 9, aunque el esquema no los numere. -Q1 (1, 3, 5) recibe la red solo con el instructor.
+
+## Montaje paso a paso
+
+<Revision id="p12-r04" tipo="seguridad" severidad="alta" ref="M6-L03; M6-L04; F13; NFPA 70E-2024, Art. 120" confianza="media" estado="pendiente" motivo="Resumen de las cinco reglas de oro; el procedimiento completo y vigente es el de M6-L03, M6-L04 y la ficha F13.">
+Para conectar o tocar bornes, el trabajo es sin tensión y sigue las cinco reglas de oro, en este orden: 1) desconectar (seccionar); 2) impedir la reconexión (bloqueo y etiquetado); 3) verificar la ausencia de tensión (vivo–muerto–vivo, con un instrumento probado antes y después en una fuente conocida); 4) poner a tierra y en cortocircuito, si el instructor lo exige en tu tablero; 5) proteger frente a elementos próximos en tensión y delimitar la zona.
+</Revision>
+
+<Pasos>
+
+1. Revisa tablero, placa y componentes. **Verifica:** ningún cable pelado ni borne flojo; la conexión del motor corresponde a la tensión del taller (ficha F10).
+2. Con el instructor, aplica las cinco reglas de oro: abre -Q1, bloquea y etiqueta, verifica la ausencia de tensión y delimita la zona. **Verifica:** 0 V entre fases y de cada fase a tierra, con el multímetro probado antes y después en una fuente conocida.
+3. Monta -K1 y -K2 con el enclavamiento mecánico. **Verifica:** al apretar la armadura de uno, la del otro no baja.
+4. Cablea la potencia por la lista, sin el cruce de -K2 todavía. **Verifica:** el conductor 21 llega al 1 de -K1 y los 41, 42 y 43 salen de -F2.
+5. Haz el cruce de -K2: L1 va al borne 5 y L3 al 1; L2 sigue en el 3. **Verifica:** el borne 1 de -K2 sale del 5 de -K1 y el 5 de -K2, del 1 de -K1.
+6. Cablea el mando: parte común (1, 2, 3) y las dos vías con sus enclavamientos. **Verifica:** el 21-22 de -K2 está en la vía de -K1 y el 21-22 de -K1 en la de -K2.
+7. Pon -S3 (21-22) en la vía de -K1 y -S2 (21-22) en la de -K2. **Verifica:** cada 13-14 de contactor queda en paralelo con el pulsador de su propio sentido.
+8. Cablea -T1, -F3 y las lámparas, y ajusta -F2 a la corriente de placa. **Verifica:** el ajuste coincide con el ejemplo resuelto.
+9. Etiqueta los conductores. **Verifica:** cada número coincide con la lista.
+
+</Pasos>
+
+<EjemploResuelto titulo="Ajuste del relé térmico para un motor de 3,4 A" verificar={[{expr:'3.4*1.25', esperado:4.25}, {expr:'3.4*1.0', esperado:3.4}]}>
+  <Datos>-M1 a 220 V: 3,4 A; factor de servicio 1,15.</Datos>
+  <Paso n="1" titulo="Ajuste de partida">La corriente de placa: 3,4 A.</Paso>
+  <Paso n="2" titulo="Límite máximo">
+    <Revision id="p12-r03" tipo="normativa" severidad="media" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Porcentaje tomado de NEC 2005/2008; confirmar en el texto del CEN 2009.">
+    Según el CEN, Sección 430.32(A)(1), la sobrecarga no pasa de 125 % de la corriente de placa con factor de servicio de 1,15 o más: $1{,}25 \cdot 3{,}4\ \text{A} = 4{,}25\ \text{A}$.
+    </Revision>
+  </Paso>
+  <Resultado>Ajuste de 3,4 A; nunca por encima de 4,25 A.</Resultado>
+  <Comprobacion>1,25 · 3,4 = 4,25 ✓</Comprobacion>
+</EjemploResuelto>
+
+## Prueba en frío
+
+Con -Q1 abierto, bloqueado y sin tensión verificada, mide continuidad.
+
+<Tabla titulo="Valores esperados en frío">
+
+| Medición | Esperado |
+|---|---|
+| -K1 y -K2 (1-2, 3-4, 5-6) en reposo | Abierto |
+| Entrada 1 de -K2 a salida 5-6 de -Q1 | Continuidad (cruce L3) |
+| Entrada 5 de -K2 a salida 1-2 de -Q1 | Continuidad (cruce L1) |
+| -K1 (21-22) y -K2 (21-22) en reposo | Continuidad |
+| -K1 y -K2 (13-14, 43-44) en reposo | Abierto |
+| Entre L1-L2, L2-L3 y L1-L3, aguas abajo de -Q1, con -K1 y -K2 en reposo | Abierto |
+| Bobinas -K1 y -K2 (A1-A2) | Resistencia según el fabricante |
+
+</Tabla>
+
+Si algún valor no coincide, avisa al instructor.
+
+## Puesta en servicio
+
+<Pasos>
+
+1. Con el instructor, desconecta el motor de -F2 (41, 42, 43), retira el bloqueo y cierra -Q1. **Verifica:** -T1 marca 24 V y las lámparas están apagadas.
+2. Pulsa y suelta -S2. **Verifica:** -K1 cierra y se retiene, -H1 enciende.
+3. Con -K1 cerrado, pulsa -S3 (con el motor desconectado). **Verifica:** -K1 cae y recién entonces -K2 cierra y se retiene; nunca están cerrados a la vez (inversión directa que el mando permite; con el motor, pasa siempre por paro).
+4. Pulsa -S1. **Verifica:** -K2 cae y -H3 se apaga. Pulsa -S2 y -S1 otra vez: -K1 se retiene y cae.
+5. Mantén pulsados -S2 y -S3 a la vez con todo en reposo. **Verifica:** no entra ningún contactor.
+6. Pulsa -S1 y repite las cinco reglas de oro antes de reconectar el motor. Con el instructor, retira el bloqueo, energiza y mide con el secuencímetro en 1, 3 y 5 de -K1 y de -K2. **Verifica:** secuencia directa en -K1 e inversa en -K2.
+7. Arranca hacia adelante y mira el sentido. Para con -S1, espera que el eje se detenga y arranca hacia atrás. **Verifica:** el sentido es contrario y -F2 no dispara.
+8. Pulsa -S1 y abre -Q1.
+
+</Pasos>
+
+<Seguridad nivel="advertencia" titulo="Invertir pasando por paro">
+No invertas con el motor girando. Si una bobina zumba frenada, suelta el pulsador: se quema.
+</Seguridad>
+
+## Hoja de registro
+
+<Tabla titulo="Hoja de registro">
+
+| Dato | Anota |
+|---|---|
+| Placa de -M1 (V, A, HP) | |
+| Ajuste de -F2 (A) | |
+| Secuencia en -K1 y en -K2 (directa / inversa) | |
+| Valores de la prueba en frío (¿todos coinciden?) | |
+| Sentido con -S2 y con -S3 | |
+| Resultado de -S2 y -S3 a la vez | |
+
+</Tabla>
+
+## Fallas comunes y cómo encontrarlas
+
+<ErroresComunes>
+- **El motor no cambia de sentido** → cruce de -K2 mal: se intercambian solo dos fases (L1 y L3).
+- **Un sentido funciona solo mientras pulsas** → retención 13-14 cruzada: cada una va con el pulsador de su sentido.
+- **Un sentido no arranca** → mide el 21-22 del otro contactor y el 21-22 del pulsador contrario: deben dar continuidad en reposo.
+- **-K2 zumba sin cerrar** → el 21-22 de -K1 no abre y solo el mecánico frena; suelta el pulsador.
+</ErroresComunes>
+
+## Preguntas de cierre
+
+<Comprueba pregunta="¿Qué dos fases se intercambian en -K2 y por qué basta con eso?">L1 y L3: se invierte la secuencia y el campo gira al revés; L2 queda igual.</Comprueba>
+
+<Comprueba pregunta="¿Qué hace cada capa de enclavamiento?">El eléctrico corta la bobina del otro contactor, el mecánico impide el cierre aunque las dos bobinas tengan tensión y el de pulsadores anula la pulsación simultánea.</Comprueba>
+
+<Comprueba pregunta="¿Por qué el enclavamiento mecánico nunca va solo?">Porque no corta la bobina: frenada, consume más corriente y se quema.</Comprueba>
+
+## Rúbrica
+
+<Tabla titulo="Rúbrica de evaluación">
+
+| Criterio | Cumple |
+|---|---|
+| Usa el EPP indicado | Sí/No |
+| Aplica bloqueo y verifica ausencia de tensión | Sí/No |
+| Cablea el cruce de L1 y L3 en -K2 | Sí/No |
+| Instala el enclavamiento mecánico | Sí/No |
+| Cablea los 21-22 cruzados y los de pulsadores | Sí/No |
+| Etiqueta los conductores | Sí/No |
+| Hace la prueba en frío completa | Sí/No |
+| Verifica la secuencia antes de arrancar | Sí/No |
+| Comprueba que adelante y atrás funcionan | Sí/No |
+| Entrega la hoja de registro completa | Sí/No |
+
+</Tabla>
+
+## Variante sin taller
+
+Usa el simulador: elige cada circuito, pulsa -S2 y -S3 a la vez y anota qué contactor entra. Completa la hoja de registro y dibuja a mano el cruce de potencia.
+
+<Revision id="p12-r05" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Uso local de los arrancadores inversores.">
+En Venezuela, mueven portones, galpones y santamarías (puertas enrollables).
+</Revision>

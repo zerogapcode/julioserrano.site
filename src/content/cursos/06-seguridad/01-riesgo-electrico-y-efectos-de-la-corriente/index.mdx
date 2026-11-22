@@ -1,0 +1,182 @@
+---
+codigo: M6-L01
+titulo: "Riesgo eléctrico: choque, arco y efectos en el cuerpo"
+descripcion: "Entiende cómo la corriente daña el cuerpo, qué agrava un choque y en qué se diferencian el choque, el relámpago de arco y la explosión de arco."
+nivel: basico
+duracionMin: 40
+lecturaMin: 14
+objetivos:
+  - "Distinguir el contacto directo del contacto indirecto y poner un ejemplo de cada uno."
+  - "Describir los efectos de la corriente alterna en el cuerpo según las zonas AC-1 a AC-4 de la IEC 60479-1."
+  - "Calcular la corriente que circula por una persona con la ley de Ohm y compararla con los umbrales de percepción y de protección."
+  - "Explicar cómo el trayecto, el tiempo de paso y la resistencia del cuerpo agravan un choque."
+  - "Diferenciar choque, relámpago de arco y explosión de arco, y enumerar sus lesiones y las lesiones secundarias."
+terminosClave:
+  - { slug: contacto-directo, definicion: "Contacto de una persona con una parte activa de la instalación, que normalmente tiene tensión." }
+  - { slug: contacto-indirecto, definicion: "Contacto con una masa metálica que quedó con tensión por una falla de aislamiento." }
+  - { slug: choque-electrico, definicion: "Paso de corriente por el cuerpo; sus efectos van desde un cosquilleo hasta el paro del corazón." }
+  - { slug: fibrilacion-ventricular, definicion: "Contracciones desordenadas del corazón que dejan de mover la sangre; es la causa principal de muerte por choque." }
+  - { slug: relampago-de-arco, definicion: "Descarga de luz y calor que produce un arco eléctrico y que quema la piel y los ojos a distancia." }
+  - { slug: explosion-de-arco, definicion: "Onda de presión del arco, con metal fundido y esquirlas, que lanza a las personas y rompe los equipos." }
+prerrequisitos: [M1-L02, M2-L01, M3-L08, M3-L09]
+repasoDe: [M1-L02, M2-L01, M3-L08, M3-L09]
+herramientas:
+  - { tipo: calculadora, id: ley-de-ohm-y-potencia }
+practicas: []
+fichas: []
+normas: ["IEC 60479-1", "NFPA 70E (2024)"]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+<Revision id="m6-l01-r01" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Escena ilustrativa de taller venezolano; confirmar tono y regionalismo «lámpara».">En un taller de Barquisimeto, un ayudante cambia una lámpara con las manos sudadas, de pie sobre el piso mojado y con la otra mano apoyada en el soporte metálico. Es solo 120 V, «lo que tiene cualquier casa». Quedó pegado unos segundos. Esa tensión, en esas condiciones, bastó para ponerlo en peligro de muerte. Verás por qué y cómo se agrava.</Revision>
+
+## Antes de empezar
+
+<Comprueba pregunta="Por una resistencia de 1500 Ω circulan 0,08 A. ¿Qué tensión hay en sus extremos?">V = I · R = 0,08 A × 1500 Ω = 120 V. Es la ley de Ohm de la lección M1-L02.</Comprueba>
+
+<Comprueba pregunta="¿Qué hace un diferencial de 30 mA cuando una corriente se escapa por otro camino?">Abre el circuito cuando la corriente residual llega a su valor nominal (M3-L08). Protege a las personas, no solo a los equipos.</Comprueba>
+
+## Contacto directo y contacto indirecto
+
+El **riesgo eléctrico** es la posibilidad de sufrir un daño por la electricidad. Lo que daña el cuerpo no es la tensión, sino la **corriente** que lo atraviesa. La tensión solo importa porque empuja esa corriente a través de la resistencia del cuerpo. Un choque exige siempre dos puntos de contacto con potenciales distintos: la corriente entra por uno y sale por el otro.
+
+Hay dos formas de llegar a ese contacto. En el **contacto directo** tocas una parte activa de la instalación: un borne, una barra, un conductor sin aislamiento o con el aislamiento dañado. En el **contacto indirecto** tocas una masa, es decir, una parte metálica que no debería tener tensión, como la carcasa de un motor, y que se energizó por una falla de aislamiento.
+
+El contacto indirecto es el más traicionero: el equipo se ve normal y funciona. La defensa es la de M3-L09: el conductor de puesta a tierra de equipos hace que la falla dispare la protección y la unión equipotencial reduce la tensión de contacto. El diferencial de M3-L08 la completa cuando la corriente de falla es pequeña.
+
+<Figura src="./img/m6-l01-f01.svg" alt="Dos escenas con una persona de pie sobre el suelo. En la primera, toca con la mano una parte activa de 120 V y la corriente baja por su cuerpo al suelo: contacto directo. En la segunda, toca la carcasa de un motor que se energizó por una falla de aislamiento y la corriente también pasa por su cuerpo: contacto indirecto." pie="Contacto directo (A) e indirecto (B). En los dos casos la corriente sale por el cuerpo hacia el suelo." />
+
+<Comprueba pregunta="Tocas la carcasa de un esmeril y sientes un hormigueo. ¿Es contacto directo o indirecto, y qué indica?">Indirecto: la carcasa es una masa. Indica que hay una falla de aislamiento o que falta o está mal el conductor de puesta a tierra. Desconecta el equipo y repórtalo.</Comprueba>
+
+## Efectos de la corriente en el cuerpo
+
+La norma internacional IEC 60479-1 describe los efectos de la corriente alterna de 15 Hz a 100 Hz (la red de 60 Hz está dentro) por el trayecto de mano izquierda a pies. Divide el plano corriente–tiempo en zonas. Es una referencia internacional usada en la industria venezolana, no una ley.
+
+<Revision id="m6-l01-r02" tipo="tabla" severidad="alta" ref="IEC 60479-1, Tabla 11 y Figura 20" confianza="media" estado="pendiente" motivo="Resumen de las zonas AC-1 a AC-4 transcrito de la tabla iec-60479-1-zonas-ca, aún sin cotejar con la norma; las curvas b, c1, c2 y c3 no tienen valores numéricos en la tabla.">
+En la zona AC-1, los límites son: <ValorTabla tabla="iec-60479-1-zonas-ca" fila="AC-1" columna="limites" />. Los efectos son: <ValorTabla tabla="iec-60479-1-zonas-ca" fila="AC-1" columna="efectos" />. La zona AC-3 (curva b y por encima) trae contracciones musculares fuertes, dificultad para respirar y posible inmovilización: puedes quedar sin poder soltar el conductor. En la zona AC-4 aparecen el paro cardíaco, el paro respiratorio y las quemaduras.
+</Revision>
+
+La **fibrilación ventricular** es la causa principal de muerte por choque: las fibras del corazón se contraen sin orden y la sangre deja de circular. Por eso la norma subdivide la zona AC-4 según su probabilidad: <Revision id="m6-l01-r03" tipo="tabla" severidad="alta" ref="IEC 60479-1, Tabla 11" confianza="media" estado="pendiente" motivo="Probabilidades de fibrilación de las subzonas AC-4.1 a AC-4.3 tomadas de la tabla transcrita; confirmar con la norma.">hasta cerca del 5 % en AC-4.1, hasta cerca del 50 % en AC-4.2 y más del 50 % en AC-4.3.</Revision> Cuanto mayor es la corriente y más dura el paso, más sube esa probabilidad.
+
+<Figura src="./img/m6-l01-f02.svg" alt="Gráfico logarítmico de la duración del paso de la corriente contra la corriente por el cuerpo, con la curva a en 0,5 mA y las curvas b, c1, c2 y c3 que separan las zonas AC-1, AC-2, AC-3 y AC-4, esta última dividida en 4.1, 4.2 y 4.3. Es un trazado cualitativo, no sirve para leer valores." pie="Zonas de efectos de la corriente alterna, trazado cualitativo. Las curvas exactas están en la Figura 20 de la IEC 60479-1." />
+
+La norma no da miliamperios para las curvas b, c1, c2 y c3: solo se leen en su gráfica. Mucha bibliografía habla de unos 10 mA como límite para soltar el conductor; la edición de 2005 bajó la curva b a 5 mA. Si ves cifras distintas, revisa la edición. Retén el orden de magnitud: los daños graves empiezan con decenas de miliamperios, una fracción de amperio.
+
+<Revision id="m6-l01-r04" tipo="medico" severidad="alta" ref="IEC 60479-1:2005" confianza="media" estado="pendiente" motivo="Cambio de la curva b de 10 mA a 5 mA según el prólogo de la edición de 2005 y afirmación de que los daños graves empiezan con decenas de miliamperios; confirmar con la norma y con un médico del trabajo.">
+Para comparar: un diferencial de 30 mA se elige para limitar el tiempo del paso y reducir el riesgo de fibrilación, sin eliminarlo, y un GFCI Clase A dispara entre 4 y 6 mA.
+</Revision>
+
+<Comprueba pregunta="¿Quién empuja la corriente por el cuerpo y quién la limita?">La tensión la empuja y la resistencia del cuerpo la limita; el daño lo causa la corriente resultante, en miliamperios y durante cierto tiempo.</Comprueba>
+
+## Qué agrava un choque: trayecto, tiempo y resistencia
+
+La gravedad depende de cuatro cosas. Primero, la **corriente** que pasa. Segundo, el **tiempo**: a igual corriente, cuanto más dura el paso, peor; un contacto de 20 ms no es lo mismo que uno de 2 s. Tercero, el **trayecto**: una corriente que cruza el tórax pasa cerca del corazón, mientras que una de pie a pie lo evita casi del todo, aunque puede hacerte caer. Cuarto, la **frecuencia**: la de la red, 60 Hz, está en el rango más peligroso para el corazón.
+
+La corriente la fija la ley de Ohm: $I = V / R_{\text{cuerpo}}$. La resistencia del cuerpo cambia mucho. Con la piel seca y gruesa puede pasar de varios miles de ohmios. Con manos sudadas o mojadas, pies en piso húmedo, una herida, más presión o mayor superficie de contacto, baja a pocos cientos o pocos miles de ohmios. Una tensión mayor también perfora la piel y reduce aún más esa resistencia.
+
+<Revision id="m6-l01-r05" tipo="medico" severidad="alta" ref="IEC 60479-1; IEC/TS 60479-1, impedancia del cuerpo" confianza="media" estado="pendiente" motivo="Descripción cualitativa de los factores que alteran la impedancia del cuerpo y de la frecuencia de 60 Hz; confirmar y evitar cifras fijas.">
+La impedancia del cuerpo no es un valor fijo: depende de la tensión, de la humedad de la piel, del área y la presión del contacto y del trayecto. Los números de esta lección son valores de práctica, no datos médicos.
+</Revision>
+
+<Figura src="./img/m6-l01-f03.svg" alt="Tres figuras humanas con el camino de la corriente marcado. De mano a mano, cruza el tórax y el corazón. De mano a pies, es el trayecto de referencia de la IEC 60479-1. De pie a pie, casi no pasa por el corazón pero puede hacer caer a la persona." pie="Trayectos de la corriente. Los que cruzan el tórax son los más peligrosos para el corazón." />
+
+Por eso el hábito de taller de trabajar con las manos secas, calzado aislante y sin apoyar la otra mano en nada metálico reduce el riesgo, pero no lo elimina. Ninguna de estas defensas autoriza a trabajar con tensión: lo seguro es no tener tensión, como verás en M6-L03.
+
+<Comprueba pregunta="Mismo trayecto y misma tensión: ¿qué circuito deja pasar más corriente, el de la piel seca o el de la piel sudada?">El de la piel sudada: menor resistencia, mayor corriente según $I = V/R$.</Comprueba>
+
+## Arco eléctrico: relámpago, explosión y lesiones
+
+Un choque necesita que toques algo. Un **arco eléctrico** no: ocurre cuando la corriente salta por el aire entre dos conductores de distinto potencial, por una falla, una herramienta caída o un contacto flojo, y puede alcanzarte a distancia. Dentro de un tablero, el arco convierte en fracciones de segundo una avería en un incidente grave.
+
+Tiene dos efectos distintos. El **relámpago de arco** (*arc flash*) es la emisión de luz y calor: <Revision id="m6-l01-r06" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), Anexo informativo" confianza="media" estado="pendiente" motivo="Temperaturas del arco y efectos de quemaduras tomados de bibliografía internacional (NFPA 70E, IEEE 1584); confirmar las cifras y su redacción.">el arco puede alcanzar varios miles de grados centígrados y causa quemaduras graves en la piel y daño en los ojos.</Revision> La **explosión de arco** (*arc blast*) es la onda de presión: el metal que se vaporiza se expande de golpe, lanza metal fundido y esquirlas, derriba puertas y proyecta a las personas.
+
+<Figura src="./img/m6-l01-f04.svg" alt="Corte lateral de un tablero con tres barras L1, L2 y L3. Un arco salta entre L1 y L2 y emite luz y calor. Desde la zona del arco salen flechas de presión que empujan la puerta hacia afuera, hacia una persona parada enfrente." pie="Arco dentro de un tablero: relámpago de arco (luz y calor) y explosión de arco (presión y metal fundido)." />
+
+Las lesiones del arco son térmicas (quemaduras en piel y ropa), por la luz intensa (ojos), por el ruido (oídos) y por la presión (golpes, caídas). Además hay lesiones secundarias: caídas desde una escalera o plataforma cuando te sorprende el choque, quemaduras por ropa sintética que se funde sobre la piel y daño interno o tardío que no se ve de inmediato.
+
+<Revision id="m6-l01-r07" tipo="medico" severidad="alta" ref="Efectos del choque y del arco en el cuerpo" confianza="media" estado="pendiente" motivo="Descripción general de quemaduras internas, lesiones secundarias y efectos tardíos; revisión por un médico del trabajo.">
+Un choque puede dejar quemaduras internas mayores de lo que muestra la piel, con puntos de entrada y de salida pequeños, y problemas del ritmo cardíaco o de los riñones que aparecen horas después. Toda persona que haya recibido un choque debe ser evaluada por un médico aunque se sienta bien.
+</Revision>
+
+La gravedad del arco depende de la corriente de falla, del tiempo que tarda en despejarse y de la distancia. A 60 Hz, un ciclo dura 16,7 ms; que una protección despeje la falla en 3 ciclos o en 30 cambia mucho la energía liberada. La energía se mide en calorías por centímetro cuadrado: <Revision id="m6-l01-r08" tipo="seguridad" severidad="media" ref="NFPA 70E (2024), 130.5 y Anexo informativo" confianza="media" estado="pendiente" motivo="Umbral de 1,2 cal/cm² para quemadura de segundo grado, citado de la NFPA 70E; confirmar edición y numeración.">con 1,2 cal/cm², unos 5 J/cm², empieza a haber una quemadura de segundo grado en piel desprotegida.</Revision> El análisis completo y las fronteras están en M6-L06.
+
+<Comprueba pregunta="¿Cuál es la diferencia entre el relámpago de arco y la explosión de arco?">El relámpago es luz y calor (quemaduras y daño a los ojos); la explosión es la onda de presión con metal fundido y esquirlas (golpes, proyección). Casi siempre ocurren a la vez.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Corriente por una persona que toca 120 V y 480 V" verificar={[{expr:'120/10000*1000', esperado:12}, {expr:'120/1500*1000', esperado:80}, {expr:'480/1500*1000', esperado:320}, {expr:'0.2*60', esperado:12}]}>
+  <Datos>Contacto de mano a pies · <Revision id="m6-l01-r09" tipo="medico" severidad="media" ref="IEC 60479-1; IEC/TS 60479-1, impedancia del cuerpo" confianza="media" estado="pendiente" motivo="Resistencias supuestas del cuerpo para el ejercicio (10 000 Ω piel seca, 1500 Ω piel mojada); la impedancia real varía con la tensión, la humedad, el área y el trayecto.">resistencia del cuerpo supuesta: 10 000 Ω con la piel seca y 1500 Ω con la piel mojada</Revision> · tensiones de 120 V y de 480 V · duración del paso: 0,2 s</Datos>
+  <Paso n="1" titulo="Piel seca a 120 V">$I = \dfrac{V}{R} = \dfrac{120\ \text{V}}{10\,000\ \Omega} = 0{,}012\ \text{A} = 12\ \text{mA}$ <Porque>La resistencia alta limita la corriente: supera el umbral de percepción de 0,5 mA, pero está lejos de los valores más peligrosos.</Porque></Paso>
+  <Paso n="2" titulo="Piel mojada a 120 V">$I = \dfrac{120\ \text{V}}{1500\ \Omega} = 0{,}080\ \text{A} = 80\ \text{mA}$ <Porque>Con la misma tensión, la corriente es unas 6,7 veces mayor.</Porque></Paso>
+  <Paso n="3" titulo="Piel mojada a 480 V">$I = \dfrac{480\ \text{V}}{1500\ \Omega} = 0{,}320\ \text{A} = 320\ \text{mA}$ <Porque>Cuadruplicar la tensión cuadruplica la corriente cuando la resistencia no cambia; en la práctica, a tensión más alta la resistencia de la piel suele bajar aún más.</Porque></Paso>
+  <Paso n="4" titulo="Duración en ciclos">$0{,}2\ \text{s} \times 60\ \text{Hz} = 12\ \text{ciclos}$ <Porque>El tiempo de paso también cuenta: la norma lo grafica en milisegundos, y un ciclo de 60 Hz dura 16,7 ms.</Porque></Paso>
+  <Resultado>12 mA (piel seca, 120 V); 80 mA (piel mojada, 120 V); 320 mA (piel mojada, 480 V); 0,2 s son 12 ciclos.</Resultado>
+  <Comprobacion>12 mA × 10 000 Ω = 120 V ✓ · 80 mA × 1500 Ω = 120 V ✓ · 320 mA × 1500 Ω = 480 V ✓</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Tablero de 480Y/277 V con manos mojadas">
+  <Paso n="1" visible>Un operario toca una parte activa de 277 V (fase a neutro de una red de 480Y/277 V) con la mano mojada. Supón una resistencia del cuerpo de 2500 Ω.</Paso>
+  <Paso n="2" oculto respuesta="110.8" unidad="mA" tolerancia="0.5">Calcula la corriente: $I = V/R$, en miliamperios.</Paso>
+  <Paso n="3" oculto pregunta="¿Dispara un diferencial de 30 mA? ¿Y un interruptor automático de 20 A?">El diferencial sí: ve 110,8 mA, unas 3,7 veces su valor nominal, y abre en una fracción de segundo. Aun así, esa corriente puede ser peligrosa durante ese tiempo. El interruptor de 20 A no: 110,8 mA es una fracción mínima de su valor nominal. Por eso el diferencial es la defensa para las personas.</Paso>
+  <Paso n="4" oculto pregunta="¿Cuál es la única forma segura de trabajar en ese tablero?">Sin tensión: aplicar el procedimiento de bloqueo y las cinco reglas de oro (M6-L03 y M6-L04). La mano seca o los guantes reducen el riesgo, no lo eliminan.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m6-l01-r10" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Descripción general de accidentes domésticos, niveles de tensión y prácticas locales; «bajón» es regionalismo.">En una vivienda con 120/240 V, un contacto directo con 120 V, una mano mojada y los pies descalzos en un piso húmedo es el escenario clásico de accidente doméstico. En las plantas con 480Y/277 V o 13,8 kV los contactos accidentales tienen consecuencias mayores. Los cortes y regresos de energía de CORPOELEC hacen que alguien trabaje con circuitos que creía sin tensión: nunca lo supongas, verifícalo. Un tablero sin conductor de puesta a tierra de equipos o con puentes improvisados convierte cada carcasa en un contacto indirecto.</Revision>
+</EnVenezuela>
+
+
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="Ante un choque eléctrico, tú no eres la víctima número dos">
+<Revision id="m6-l01-r11" tipo="medico" severidad="alta" ref="Primeros auxilios básicos" confianza="media" estado="pendiente" motivo="Pasos básicos de actuación ante un choque eléctrico; remitir a formación certificada (p. ej., Cruz Roja Venezolana) y a la ficha F15; revisión médica.">
+No toques a una persona que sigue pegada a la corriente. Primero corta la energía en el interruptor, si puedes hacerlo con seguridad, o pide que la corten. Llama al 911 (VEN 911). Si la instalación es de media o alta tensión, no te acerques: espera al personal calificado. Cuando no haya peligro y estés capacitado, atiende a la víctima. Todos los afectados deben ir a un médico, aunque se sientan bien. Esta lección no sustituye un curso de primeros auxilios y reanimación de una institución certificada.
+</Revision>
+</Seguridad>
+
+<Seguridad nivel="advertencia" titulo="El trabajo con tensión no es la norma">
+Toda intervención se hace sin tensión, con bloqueo y verificación. Una medición con tensión solo la hace personal calificado, con EPP, procedimiento y autorización. Nunca trabajes solo en un tablero energizado y nunca confíes en tener las manos secas como protección.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **«Solo 120 V no es peligroso»** → la tensión no mide el peligro. Con la piel mojada, 120 V puede mover decenas de miliamperios por el cuerpo.
+- **«Si no me quedé pegado, no pasó nada»** → un choque puede causar quemaduras internas y alteraciones del ritmo cardíaco horas después; consulta a un médico.
+- **Confundir relámpago y explosión de arco** → el relámpago es luz y calor; la explosión es presión y metal fundido. Necesitas protección para los dos.
+- **Ignorar el contacto indirecto** → una carcasa sin puesta a tierra o con la tierra mal hecha puede energizarse sin avisar.
+- **Apoyar la otra mano en un tubo o tablero metálico** → creas un trayecto de mano a mano o mano a pies a través del tórax.
+- **Usar una cifra fija de resistencia del cuerpo como si fuera exacta** → es un valor de práctica; la impedancia real varía mucho.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="ley-de-ohm-y-potencia">Calcula la corriente por una persona con 240 V y una resistencia del cuerpo de 4000 Ω. Resultado esperado: 60 mA. Compárala con el umbral de un diferencial de 30 mA.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- Lo que daña es la corriente por el cuerpo, no la tensión sola; la ley de Ohm la relaciona con la resistencia.
+- El contacto directo toca una parte activa; el indirecto toca una masa energizada por una falla.
+- La IEC 60479-1 divide los efectos en las zonas AC-1 a AC-4; en AC-4 hay paro cardíaco y fibrilación ventricular.
+- La gravedad depende de la corriente, el tiempo, el trayecto y la resistencia (sudor, humedad, herida).
+- Un arco produce relámpago (luz y calor) y explosión (presión y metal fundido); ante un choque, corta la energía y llama al 911.
+</Resumen>
+
+## Normas y fuentes
+
+- IEC/TS 60479-1:2005 e IEC 60479-1:2018, Tabla 11 y Figura 20, zonas tiempo/corriente de la corriente alterna. Referencia internacional usada en la industria venezolana, no ley.
+- NFPA 70E (2024), referencia internacional sobre riesgo de choque y de arco; cotejar con la edición 2027. <Norma ref="NFPA 70E (2024)" />
+- LOPCYMAT y NT-04-2023 (obligaciones del patrono): ver la lección M6-L02.
+- Formación en primeros auxilios y reanimación con una institución certificada, por ejemplo la Cruz Roja Venezolana.

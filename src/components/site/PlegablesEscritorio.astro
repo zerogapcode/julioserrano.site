@@ -1,0 +1,26 @@
+---
+/**
+ * Abre los <details data-abrir-desde="N"> cuando la ventana mide N px o más y marca
+ * data-escritorio (el CSS oculta entonces su <summary>). En pantallas menores quedan plegados.
+ * Sin JS, siguen siendo desplegables normales.
+ */
+---
+<script>
+  const plegables = document.querySelectorAll<HTMLDetailsElement>('details[data-abrir-desde]');
+  plegables.forEach((d) => {
+    const desde = Number(d.dataset.abrirDesde) || 1024;
+    const mq = window.matchMedia(`(min-width: ${desde}px)`);
+    const aplicar = (escritorio: boolean) => {
+      d.toggleAttribute('data-escritorio', escritorio);
+      d.open = escritorio;
+      if (escritorio) {
+        // Lleva a la vista el elemento actual dentro de la columna desplazable.
+        const cont = d.querySelector<HTMLElement>('.cn-scroll');
+        const actual = cont?.querySelector<HTMLElement>('[aria-current="page"]');
+        if (cont && actual) cont.scrollTop = Math.max(0, actual.offsetTop - cont.clientHeight / 3);
+      }
+    };
+    aplicar(mq.matches);
+    mq.addEventListener('change', (e) => aplicar(e.matches));
+  });
+</script>

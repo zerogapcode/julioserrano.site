@@ -1,0 +1,351 @@
+---
+codigo: SIM-03
+titulo: "Inversión de giro con enclavamientos"
+descripcion: "Invierte el giro de un motor trifásico con dos contactores, prueba los enclavamientos eléctrico, mecánico y de pulsadores, y mira qué pasa cuando faltan."
+nivel: intermedio
+modulo: control
+lecciones: [M5-L05, M4-L03, M5-L02, M5-L04]
+motor: ladder
+modos: [libre, guiado, diagnostico]
+# Circuito principal: enclavamiento eléctrico (NC 21-22 cruzados) y mecánico; sin enclavamiento de pulsadores.
+circuito: |
+  titulo: Inversión de giro con enclavamiento eléctrico y mecánico
+  alimentacion: 120 V CA, F3
+  F3 = fusible
+  F2 = rele-termico
+  S1 = pulsador "Paro"
+  S2 = pulsador "Adelante"
+  S3 = pulsador "Atrás"
+  K1 = contactor "Adelante"
+  K2 = contactor "Atrás"
+  H1 = lampara verde "Adelante"
+  H3 = lampara blanco "Atrás"
+  H2 = lampara ambar "Falla"
+  via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K2[21-22] K1
+  via: {3} ( S3[13-14] | K2[13-14] ) {5} K1[21-22] K2
+  via: K1[43-44] H1
+  via: K2[43-44] H3
+  via: F2[97-98] H2
+  enclavamiento: K1 K2
+  potencia: inversion Q1 K1 K2 F2 M1
+# Las capas de enclavamiento se activan o quitan eligiendo otro circuito en el modo libre.
+variantes:
+  - id: tres-enclavamientos
+    titulo: "Con los tres enclavamientos (eléctrico, mecánico y de pulsadores)"
+    circuito: |
+      titulo: Inversión de giro con los tres enclavamientos
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F2 = rele-termico
+      S1 = pulsador "Paro"
+      S2 = pulsador "Adelante"
+      S3 = pulsador "Atrás"
+      K1 = contactor "Adelante"
+      K2 = contactor "Atrás"
+      H1 = lampara verde "Adelante"
+      H3 = lampara blanco "Atrás"
+      H2 = lampara ambar "Falla"
+      via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} S3[21-22] K2[21-22] K1
+      via: {3} ( S3[13-14] | K2[13-14] ) {5} S2[21-22] K1[21-22] K2
+      via: K1[43-44] H1
+      via: K2[43-44] H3
+      via: F2[97-98] H2
+      enclavamiento: K1 K2
+      potencia: inversion Q1 K1 K2 F2 M1
+  - id: solo-electrico
+    titulo: "Solo enclavamiento eléctrico"
+    circuito: |
+      titulo: Inversión de giro con enclavamiento eléctrico solamente
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F2 = rele-termico
+      S1 = pulsador "Paro"
+      S2 = pulsador "Adelante"
+      S3 = pulsador "Atrás"
+      K1 = contactor "Adelante"
+      K2 = contactor "Atrás"
+      H1 = lampara verde "Adelante"
+      H3 = lampara blanco "Atrás"
+      H2 = lampara ambar "Falla"
+      via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K2[21-22] K1
+      via: {3} ( S3[13-14] | K2[13-14] ) {5} K1[21-22] K2
+      via: K1[43-44] H1
+      via: K2[43-44] H3
+      via: F2[97-98] H2
+      potencia: inversion Q1 K1 K2 F2 M1
+  - id: solo-mecanico
+    titulo: "Solo enclavamiento mecánico"
+    circuito: |
+      titulo: Inversión de giro con enclavamiento mecánico solamente
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F2 = rele-termico
+      S1 = pulsador "Paro"
+      S2 = pulsador "Adelante"
+      S3 = pulsador "Atrás"
+      K1 = contactor "Adelante"
+      K2 = contactor "Atrás"
+      H1 = lampara verde "Adelante"
+      H3 = lampara blanco "Atrás"
+      H2 = lampara ambar "Falla"
+      via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+      via: {3} ( S3[13-14] | K2[13-14] ) {5} K2
+      via: K1[43-44] H1
+      via: K2[43-44] H3
+      via: F2[97-98] H2
+      enclavamiento: K1 K2
+      potencia: inversion Q1 K1 K2 F2 M1
+  - id: sin-enclavamientos
+    titulo: "Sin enclavamientos (banco de pruebas)"
+    circuito: |
+      titulo: Inversión de giro sin enclavamientos (banco de pruebas)
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F2 = rele-termico
+      S1 = pulsador "Paro"
+      S2 = pulsador "Adelante"
+      S3 = pulsador "Atrás"
+      K1 = contactor "Adelante"
+      K2 = contactor "Atrás"
+      H1 = lampara verde "Adelante"
+      H3 = lampara blanco "Atrás"
+      H2 = lampara ambar "Falla"
+      via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+      via: {3} ( S3[13-14] | K2[13-14] ) {5} K2
+      via: K1[43-44] H1
+      via: K2[43-44] H3
+      via: F2[97-98] H2
+      potencia: inversion Q1 K1 K2 F2 M1
+fallas:
+  - id: I01
+    nivel: basico
+    tipo: contacto-abierto
+    objetivo: "K1:13-14"
+    sintoma: "Adelante solo funciona mientras se mantiene pulsado el botón: al soltar -S2 el motor se para. Atrás funciona bien."
+    explicacion: "El contacto de retención 13-14 de -K1 no cierra. Con -S2 pulsado, la bobina recibe tensión por el pulsador; al soltarlo no le queda otro camino. Como atrás funciona, el fusible, el térmico y el paro están bien: la falla está solo en la vía de -K1. Revisa el bloque auxiliar de -K1 y sus dos conductores."
+    medicionClave: "Con -S2 pulsado: K1:13 a N = 120 V. Al soltar -S2, K1:14 a N = 0 V y -K1 cae: la retención no cerró."
+  - id: I02
+    nivel: basico
+    tipo: lampara-fundida
+    objetivo: H3
+    sintoma: "El motor gira hacia atrás, pero la lámpara blanca -H3 no enciende."
+    explicacion: "La lámpara -H3 está fundida: el contacto 43-44 de -K2 cierra y le llega tensión, pero la lámpara está abierta. Cámbiala por una de la misma tensión (120 V en este mando)."
+    medicionClave: "Con el motor en atrás: H3:X1 a N = 120 V; H3:X2 a N = 0 V"
+  - id: I03
+    nivel: intermedio
+    tipo: contacto-abierto
+    objetivo: "K2:21-22"
+    sintoma: "Adelante no arranca: al pulsar -S2 no pasa nada y -H1 sigue apagada. Atrás funciona bien."
+    explicacion: "El contacto NC 21-22 de -K2, el del enclavamiento eléctrico en la vía de -K1, está abierto aunque -K2 está en reposo (contacto sucio o bloque auxiliar mal encajado). Como atrás funciona, hay tensión hasta el conductor 3; la falla está entre el conductor 4 y la bobina de -K1."
+    medicionClave: "Con -S2 pulsado: K2:21 a N = 120 V; K2:22 a N = 0 V"
+  - id: I04
+    nivel: intermedio
+    tipo: bobina-abierta
+    objetivo: K2
+    sintoma: "Atrás no arranca: al pulsar -S3 el contactor -K2 no se mueve y -H3 sigue apagada. Adelante funciona bien."
+    explicacion: "La bobina de -K2 está abierta (quemada o con un hilo cortado): le llega tensión, pero no circula corriente y el contactor no cierra. Así termina una bobina que se deja zumbando, frenada por el enclavamiento mecánico. Bajo bloqueo, una bobina sana mide unos 80 Ω en este modelo; la abierta marca OL."
+    medicionClave: "Con -S3 pulsado: K2:A1 a N = 120 V; K2:A2 a N = 0 V; bajo bloqueo, K2:A1 a K2:A2 = OL"
+  - id: I05
+    nivel: intermedio
+    tipo: contacto-abierto
+    objetivo: K2
+    sintoma: "Al pulsar Atrás, -K2 entra y la lámpara -H3 enciende, pero el motor no gira. Adelante funciona bien."
+    explicacion: "Los contactos principales de -K2 no cierran (gastados o quemados): la bobina y los auxiliares trabajan, por eso -H3 enciende, pero no pasa potencia al motor. La lámpara confirma que la bobina recibió la orden, no que el motor tenga tensión. Abre -Q1, bloquea y revisa los contactos principales de -K2."
+    medicionClave: "Con -K2 energizado: entrada de -K2 (1-3-5) = 208 V entre fases; salida (2-4-6) = 0 V entre fases"
+  - id: I06
+    nivel: avanzado
+    tipo: contacto-soldado
+    objetivo: "K1:21-22"
+    sintoma: "Con el motor en adelante, al pulsar Atrás el contactor -K2 zumba pero no cierra; el motor sigue hacia adelante."
+    explicacion: "El contacto NC 21-22 de -K1, el enclavamiento eléctrico de la vía de -K2, quedó pegado cerrado. Con -K1 cerrado, -S3 alimenta la bobina de -K2 y lo único que evita el cortocircuito entre L1 y L3 es el enclavamiento mecánico, que la frena. Una bobina de CA frenada consume mucha más corriente que cerrada y se quema si la orden se mantiene. Cambia el bloque auxiliar de -K1."
+    medicionClave: "Con -K1 energizado y -S3 pulsado: K1:22 a N = 120 V (debería ser 0 V); K2:A1 a N = 120 V"
+  - id: I07
+    nivel: avanzado
+    tipo: error-de-cableado
+    objetivo: "K1:13-14"
+    sintoma: "El motor arranca en los dos sentidos, pero solo mientras se mantiene pulsado el botón: al soltar -S2 o -S3 se para."
+    explicacion: "Error de cableado: las retenciones quedaron cruzadas. El 13-14 de -K1 está en paralelo con -S3, en la vía de -K2, y el 13-14 de -K2 en paralelo con -S2, en la vía de -K1. Cada contactor retiene la vía del otro, que el enclavamiento eléctrico tiene abierta, y la suya queda sin retención. Cada 13-14 va en paralelo con el pulsador de su propio sentido."
+    medicionClave: "Con -S2 pulsado y -K1 energizado: conductor 5 a N = 120 V (en el circuito correcto, 0 V)"
+    cableado: |
+      titulo: Inversión de giro con las retenciones cruzadas
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F2 = rele-termico
+      S1 = pulsador "Paro"
+      S2 = pulsador "Adelante"
+      S3 = pulsador "Atrás"
+      K1 = contactor "Adelante"
+      K2 = contactor "Atrás"
+      H1 = lampara verde "Adelante"
+      H3 = lampara blanco "Atrás"
+      H2 = lampara ambar "Falla"
+      via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K2[13-14] ) {4} K2[21-22] K1
+      via: {3} ( S3[13-14] | K1[13-14] ) {5} K1[21-22] K2
+      via: K1[43-44] H1
+      via: K2[43-44] H3
+      via: F2[97-98] H2
+      enclavamiento: K1 K2
+      potencia: inversion Q1 K1 K2 F2 M1
+escenarios:
+  - id: adelante-paro-atras
+    titulo: "Adelante, paro y atrás"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, H1: true, K2: false, motor: adelante }
+        texto: "-K1 conecta L1, L2 y L3 con U1, V1 y W1: el motor arranca hacia adelante y -H1 enciende."
+      - accion: "esperar 3s"
+        espera: { motor: adelante, velocidad: 0.96 }
+        texto: "El motor llega a su velocidad de régimen."
+      - accion: "pulsar y soltar S3"
+        espera: { K1: true, K2: false, motor: adelante }
+        texto: "Atrás no hace nada: el NC 21-22 de -K1 tiene abierta la vía de -K2."
+      - accion: "pulsar y soltar S1"
+        espera: { K1: false, H1: false, motor: parado }
+        texto: "El paro abre la parte común de las dos vías."
+      - accion: "esperar 8s"
+        espera: { velocidad: 0 }
+        texto: "Espera a que el ventilador se detenga por completo."
+      - accion: "pulsar y soltar S3"
+        espera: { K2: true, H3: true, K1: false, motor: atras }
+        texto: "-K2 intercambia L1 y L3: el campo gira al revés y el motor arranca hacia atrás."
+      - accion: "esperar 3s"
+        espera: { motor: atras, velocidad: -0.96 }
+      - accion: "pulsar y soltar S1"
+        espera: { K2: false, H3: false, motor: parado }
+  - id: dos-a-la-vez
+    titulo: "Adelante y Atrás pulsados a la vez"
+    pasos:
+      - accion: "pulsar S2"
+        espera: { K1: true, motor: adelante }
+        texto: "Mantén pulsado Adelante. Con ratón, activa «Mantener pulsado con un clic»."
+      - accion: "pulsar S3"
+        espera: { K1: true, K2: false, "K2:A1": 0 }
+        texto: "Con los dos botones pulsados, la bobina de -K2 ni siquiera recibe tensión: el enclavamiento eléctrico le abrió la vía."
+      - accion: "soltar S2"
+        espera: { K1: true, K2: false }
+      - accion: "soltar S3"
+        espera: { K1: true, K2: false, motor: adelante }
+        texto: "Gana el contactor que entró primero; el otro sentido espera a que pulses Paro."
+      - accion: "pulsar y soltar S1"
+        espera: { K1: false, motor: parado }
+  - id: invertir-girando
+    titulo: "Invertir sin esperar a que pare"
+    pasos:
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, motor: adelante }
+      - accion: "esperar 3s"
+        espera: { velocidad: 0.96 }
+      - accion: "pulsar y soltar S1"
+        espera: { K1: false, motor: parado }
+        texto: "El motor queda girando por inercia."
+      - accion: "pulsar y soltar S3"
+        espera: { K2: true, motor: atras }
+        texto: "Pulsa Atrás enseguida, con el eje todavía girando: el campo invertido lo frena por contracorriente. Mira en el registro el aviso del pico de corriente."
+      - accion: "esperar 3s"
+        espera: { motor: atras, velocidad: -0.96 }
+        texto: "El motor frena, pasa por cero y acelera hacia atrás."
+      - accion: "pulsar y soltar S1"
+        espera: { K2: false, motor: parado }
+  - id: respaldo-mecanico
+    titulo: "Cuando falla el enclavamiento eléctrico"
+    pasos:
+      - accion: "falla I06"
+        espera: { K1: false, K2: false }
+        texto: "Se simula que el NC 21-22 de -K1 quedó pegado cerrado."
+      - accion: "pulsar y soltar S2"
+        espera: { K1: true, motor: adelante }
+      - accion: "pulsar S3"
+        espera: { K2: bloqueado, "K2:A1": 120, motor: adelante, evento: "bloqueada" }
+        texto: "La bobina de -K2 recibe tensión, pero el enclavamiento mecánico no la deja cerrar: zumba y se calienta. Sin él habría un cortocircuito entre L1 y L3."
+      - accion: "soltar S3"
+        espera: { K1: true, K2: false, motor: adelante }
+        texto: "Suelta Atrás enseguida: una bobina frenada se quema."
+      - accion: "pulsar y soltar S1"
+        espera: { K1: false, motor: parado }
+      - accion: "sin fallas"
+        espera: { K1: false, K2: false }
+  - id: termico-en-atras
+    titulo: "Sobrecarga girando hacia atrás"
+    pasos:
+      - accion: "pulsar y soltar S3"
+        espera: { K2: true, motor: atras }
+      - accion: "esperar 2s"
+        espera: { motor: atras }
+      - accion: "sobrecarga"
+        espera: { F2: normal, motor: atras }
+        texto: "La máquina se traba con el motor girando hacia atrás: -F2 empieza a calentarse."
+      - accion: "esperar 4,5 s"
+        espera: { F2: disparado, K2: false, H3: false, H2: true, motor: parado }
+        texto: "-F2 dispara: su 95-96 abre la parte común del mando y para el motor en cualquier sentido; su 97-98 enciende -H2."
+      - accion: "fin-sobrecarga"
+        espera: { F2: disparado }
+        texto: "Quita la causa de la sobrecarga antes de rearmar."
+      - accion: "esperar 5,5 s"
+        espera: { F2: rearmable }
+      - accion: "rearmar F2"
+        espera: { F2: normal, H2: false, K1: false, K2: false, motor: parado }
+        texto: "Después del rearme el motor no arranca solo: hay que elegir de nuevo el sentido."
+retos:
+  - id: r1
+    titulo: "Adelante, paro y atrás"
+    enunciado: "Arranca hacia adelante con -S2, para con -S1 y arranca hacia atrás con -S3. Mira el ventilador y el circuito de potencia: ¿qué cambió para que el motor gire al revés? Repite pulsando -S3 antes de que el motor se detenga y lee el registro."
+  - id: r2
+    titulo: "Los dos botones a la vez"
+    enunciado: "Activa «Mantener pulsado con un clic» y pulsa -S2 y -S3 a la vez en cada circuito: el principal, «Solo enclavamiento eléctrico», «Solo enclavamiento mecánico», el de los tres enclavamientos y el banco de pruebas. Anota qué contactor entra en cada caso y qué enclavamiento lo decidió."
+  - id: r3
+    titulo: "Inversión directa"
+    enunciado: "Elige «Con los tres enclavamientos». Con el motor hacia adelante y a plena velocidad, pulsa -S3 sin pasar por Paro. Observa la corriente, la velocidad que pasa por cero y el aviso del registro. ¿Por qué una máquina debe estar preparada para esta maniobra?"
+  - id: r4
+    titulo: "Banco de pruebas sin enclavamientos"
+    enunciado: "Elige «Sin enclavamientos (banco de pruebas)». Con el motor hacia adelante, pulsa -S3. Explica con el circuito de potencia qué fases une el cierre de -K1 y -K2 a la vez, qué protección actúa y por qué después tienes que rearmar -Q1."
+  - id: r5
+    titulo: "La bobina bloqueada"
+    enunciado: "Elige «Solo enclavamiento mecánico». Con el motor hacia adelante, mantén pulsado -S3. ¿Por qué no hay cortocircuito? ¿Qué le pasa a la bobina de -K2 si la orden se mantiene, y qué capa de enclavamiento evitaría que reciba tensión?"
+estado: generado
+---
+
+## Cómo usar
+
+El simulador arranca en reposo: red presente, interruptor -Q1 cerrado, motor detenido y lámparas apagadas. Los pulsadores son momentáneos: Adelante (-S2), Atrás (-S3) y Paro (-S1) se mantienen pulsados con el dedo, el ratón o la barra espaciadora. Para pulsar dos a la vez, activa «Mantener pulsado con un clic».
+
+El ventilador de -M1 muestra el sentido de giro con una flecha y, a su lado, la velocidad y la corriente en múltiplos de la corriente nominal. El circuito de potencia se colorea según los contactores que cierran: -K1 conecta L1, L2 y L3 con U1, V1 y W1; -K2 intercambia L1 y L3.
+
+El circuito principal tiene dos de las tres capas de protección: el enclavamiento eléctrico, con el NC 21-22 de cada contactor en la vía del otro, y el mecánico, la línea discontinua entre las dos bobinas. En el modo libre, la lista «Circuito» te deja agregar el enclavamiento de pulsadores o quitar capas hasta llegar al banco de pruebas sin ninguna.
+
+Los tiempos y corrientes son de un modelo didáctico y aproximado. La línea de estado y el registro de eventos describen cada cambio en texto, y la **cámara lenta** estira el tiempo diez veces.
+
+## Modos de práctica
+
+- **Libre:** pruebas lo que quieras con cualquiera de los cinco circuitos.
+- **Guiado:** cinco prácticas paso a paso sobre el circuito principal, desde la maniobra básica hasta una sobrecarga con el motor girando hacia atrás.
+- **Diagnóstico:** el simulador esconde una de siete averías y te cuenta el síntoma. Mides con el multímetro, como en el tablero, y antes de medir resistencia abres -Q1, colocas el candado y verificas que no hay tensión.
+
+## Qué aprenderás
+
+- Por qué basta con intercambiar dos fases para que el campo giratorio, y el motor, cambien de sentido.
+- Qué pasa si -K1 y -K2 cierran a la vez: un cortocircuito entre L1 y L3 que hace disparar a -Q1.
+- Qué protege cada capa de enclavamiento: la eléctrica corta la bobina del otro contactor, la mecánica lo frena aunque su bobina tenga tensión y la de pulsadores permite invertir sin pasar por Paro.
+- Por qué una bobina frenada por el enclavamiento mecánico zumba y termina quemándose.
+- Qué es invertir con el motor girando (frenado por contracorriente) y por qué exige que el equipo esté preparado.
+
+<Revision id="sim-03-r01" tipo="fabricante" severidad="media" ref="IEC 60947-4-1, categoría AC-4" confianza="media" estado="pendiente" motivo="El pico de dos veces la corriente de arranque es el valor cualitativo del modelo; la categoría de empleo y los límites de maniobras dependen del fabricante del contactor y del motor.">
+En el modelo, invertir con el motor a plena velocidad produce un pico de unas dos veces la corriente de arranque y un golpe mecánico en el acople. Si una máquina necesita esa maniobra, el contactor se elige para la categoría AC-4 de la IEC 60947-4-1 y el fabricante del motor y de la máquina deben admitirla.
+</Revision>
+
+## Retos
+
+Los cinco retos de la columna lateral recorren las tres capas de enclavamiento, una por una. Antes de pulsar, escribe qué esperas que pase y qué contacto lo decide; después compruébalo con el esquema, la línea de estado y el registro.
+
+<Seguridad nivel="advertencia" titulo="Esto es un modelo">
+El banco de pruebas existe solo aquí. En un tablero real nunca se puentea ni se quita un enclavamiento para probar: un cortocircuito entre fases produce un arco que quema el equipo y a quien esté cerca. Toda medición con tensión la hace solo personal calificado, con equipo de protección y procedimiento; para iniciarte conviene un mando de 24 V.
+</Seguridad>
+
+## Lecciones relacionadas
+
+Antes de usar el simulador conviene repasar cómo se forma el campo giratorio del motor de inducción trifásico y cómo funcionan los contactores y sus contactos auxiliares. La lección de inversión de giro con enclavamientos explica en detalle cada capa y los finales de carrera, y la de arranque directo con retención es la base de este mando. Los enlaces están en la columna lateral.
+
+## El esquema en papel
+
+Imprime la ficha de esquemas básicos de mando y sigue con el lápiz las dos vías de -K1 y -K2 mientras usas el simulador.
+
+<FichaDescarga id="f11-esquemas-basicos-de-mando" />

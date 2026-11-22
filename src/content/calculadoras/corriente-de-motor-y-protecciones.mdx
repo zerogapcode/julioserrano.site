@@ -1,0 +1,81 @@
+---
+codigo: C05
+titulo: "Corriente de motor y protecciones"
+descripcion: "Calcula la corriente de tabla de un motor, el calibre de sus conductores, la sobrecarga, la protección contra cortocircuito, el desconectador y la puesta a tierra."
+categoria: motores
+lecciones: [M4-L05, M5-L03]
+normas: ["CEN, Sección 430.6(A)(1)", "CEN, Sección 430.22", "CEN, Sección 430.32(A)(1)", "CEN, Sección 430.52", "CEN, Sección 430.110(A)", "CEN, Sección 110.14(C)", "CEN, Sección 250.122"]
+tablas: [cen-430-248, cen-430-250, cen-430-52, cen-240-6-a, cen-310-16, cen-250-122, cen-430-7-b]
+advertencia: "Usa tablas del CEN transcritas y aún sin verificar. Supone motores de inducción de velocidad y par normales, 30 °C de ambiente y hasta tres conductores portadores."
+estado: generado
+---
+
+## Para qué sirve
+
+Con la potencia y la tensión de un motor, esta calculadora escoge los conductores, la sobrecarga, la protección contra cortocircuito, el desconectador y el conductor de puesta a tierra de equipos. Sigue la Sección 430 del Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) y te dice de qué tabla sale cada número.
+
+## Cómo usarla
+
+<Pasos>
+
+1. Elige las fases, la potencia en HP y la tensión del motor: 460 V en redes de 480 V; 230 V en redes de 240 V.
+2. Escribe la corriente de placa y el factor de servicio o la elevación de temperatura.
+3. Elige el dispositivo contra cortocircuito, el material y los terminales.
+4. Opcional: la letra de código, para estimar la corriente de rotor bloqueado.
+
+</Pasos>
+
+«Cómo se calculó» cita la tabla, fila y columna de cada paso.
+
+## Cómo se calcula
+
+<Revision id="c05-r01" tipo="normativa" severidad="alta" ref="CEN, Sección 430.6(A)(1)" confianza="media" estado="pendiente" motivo="Redacción tomada del NEC 2005/2008; confirmar en el texto del CEN 2009, incluida la excepción de motores de baja velocidad, alto par o varias velocidades.">
+Conductores, cortocircuito y desconectador se calculan con la corriente de tabla $I_t$ (Tablas 430.248 y 430.250), no con la de placa. La sobrecarga sí usa la corriente de placa $I_p$.
+</Revision>
+
+<Formula nombre="Circuito ramal de un motor" variables={[{s:'I_t', d:'corriente a plena carga de la tabla', u:'A'}, {s:'I_p', d:'corriente de placa', u:'A'}, {s:'k', d:'porcentaje de la Tabla 430.52 dividido entre 100', u:'—'}]}>
+
+$$
+\begin{aligned}
+I_{\text{conductor}} &\ge 1{,}25 \cdot I_t \\
+I_{\text{sobrecarga}} &\le 1{,}25 \cdot I_p \quad \text{o} \quad 1{,}15 \cdot I_p \\
+I_{\text{cortocircuito}} &\le k \cdot I_t \\
+I_{\text{desconectador}} &\ge 1{,}15 \cdot I_t
+\end{aligned}
+$$
+
+</Formula>
+
+- <Revision id="c05-r02" tipo="normativa" severidad="alta" ref="CEN, Sección 110.14(C)" confianza="media" estado="pendiente" motivo="Regla de terminales resumida del NEC 2005/2008 y de la nota de la tabla cen-310-16; confirmar en el CEN 2009.">**Conductores**: hasta 100 A y con terminales sin marca, columna de 60 °C de la Tabla 310.16; si no, la de 75 °C.</Revision>
+- <Revision id="c05-r03" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Porcentajes tomados del NEC 2005/2008; en src/data/tablas no hay transcripción de 430.32 para cotejarlos.">**Sobrecarga**: 125 % con factor de servicio de 1,15 o más, o elevación de 40 °C o menos; 115 % en los demás.</Revision>
+- <Revision id="c05-r04" tipo="normativa" severidad="alta" ref="CEN, Sección 430.52(C)" confianza="media" estado="pendiente" motivo="Excepción 1 de 430.52(C)(1) y condiciones de 430.52(C)(3) según el NEC 2005/2008 y la nota de la tabla cen-430-52.">**Cortocircuito**: si $k \cdot I_t$ no es un valor normalizado de 240.6(A), se permite el inmediato superior. El disparo instantáneo es un ajuste y solo vale en un controlador combinado listado.</Revision>
+- <Revision id="c05-r05" tipo="normativa" severidad="alta" ref="CEN, Sección 250.122(D)" confianza="media" estado="pendiente" motivo="Resumen de 250.122(A) y (D) tomado de las notas de la tabla cen-250-122; confirmar en el CEN 2009.">**Puesta a tierra**: Tabla 250.122 con el dispositivo de cortocircuito, sin pasar del calibre de los conductores del circuito.</Revision>
+- <Revision id="c05-r06" tipo="normativa" severidad="media" ref="CEN, Sección 430.110(A)" confianza="media" estado="pendiente" motivo="Porcentaje del desconectador y requisito de potencia en HP tomados del NEC 2005/2008.">**Desconectador**: 115 % de $I_t$ o más, y potencia en HP no menor que la del motor.</Revision>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Bomba de 10 HP en una estación de bombeo" verificar={[{expr:'1.25*14', esperado:17.5}, {expr:'1.25*12.8', esperado:16}, {expr:'1.75*14', esperado:24.5}, {expr:'1.15*14', esperado:16.1}]}>
+  <Datos>Motor trifásico de jaula de ardilla, 10 HP (7,46 kW), 460 V · placa: 12,8 A, factor de servicio 1,15 · fusibles de elemento dual · cobre, terminales sin marca.</Datos>
+  <Paso n="1" titulo="Lee la corriente de tabla">Tabla 430.250, fila 10 HP, columna 460 V: $I_t$ = <ValorTabla tabla="cen-430-250" fila="10" columna="v460" /> A.</Paso>
+  <Paso n="2" titulo="Escoge los conductores">$1{,}25 \cdot I_t = 17{,}5\ \text{A}$: el cobre 14 AWG admite <ValorTabla tabla="cen-310-16" fila="14 AWG" columna="cu60" /> A a 60 °C.</Paso>
+  <Paso n="3" titulo="Calcula la sobrecarga">$1{,}25 \cdot 12{,}8\ \text{A} = 16\ \text{A}$ como máximo. <Porque>El factor de servicio es 1,15.</Porque></Paso>
+  <Paso n="4" titulo="Calcula el cortocircuito">Fusible de elemento dual: <ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="fusible_elemento_dual" /> %, así que $1{,}75 \cdot I_t = 24{,}5\ \text{A}$. <Porque>No es normalizado; el inmediato superior es <ValorTabla tabla="cen-240-6-a" fila="25" columna="amperios" /> A.</Porque></Paso>
+  <Paso n="5" titulo="Desconectador y puesta a tierra">$1{,}15 \cdot I_t = 16{,}1\ \text{A}$ como mínimo. Para 25 A, la Tabla 250.122 pide <ValorTabla tabla="cen-250-122" fila="30" columna="cobre" /> AWG, pero basta el calibre del circuito: 14 AWG.</Paso>
+  <Resultado>Cobre 14 AWG; sobrecarga hasta 16 A; fusibles de elemento dual de hasta 25 A; desconectador de 16,1 A o más y 10 HP; puesta a tierra 14 AWG.</Resultado>
+  <Comprobacion>El fusible supera la ampacidad del 14 AWG: se permite, porque el relé de sobrecarga protege al conductor.</Comprobacion>
+</EjemploResuelto>
+
+## Limitaciones
+
+- Solo motores de inducción de velocidad y par normales; en motores de baja velocidad, alto par o varias velocidades se usa la placa.
+- Supone 30 °C de ambiente y hasta tres conductores portadores.
+- No calcula caída de tensión ni alimentadores.
+- Da máximos de protección; si no dejan arrancar el motor, consulta 430.52(C)(1), Excepción 2.
+
+**Herramienta educativa; no reemplaza el diseño profesional ni la consulta del CEN.**
+
+## Referencias
+
+- CEN, Secciones 430.6, 430.22, 430.32, 430.52 y 430.110 <Norma ref="CEN, Sección 430" />.
+- CEN, Secciones 110.14(C), 240.6(A), 250.122 y Tabla 310.16.
+- Lecciones M4-L05 y M5-L03.

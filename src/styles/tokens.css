@@ -1,0 +1,40 @@
+/* Tokens de marca — derivados de index.html (líneas 18–37) con ajustes de contraste WCAG 2.2.
+   Sitio solo en modo oscuro; @media print redefine a tinta negra en print.css. */
+:root {
+  color-scheme: dark;
+  --bg: #0F1216;
+  --panel: #12161B;
+  --card: #151A20;
+  --card-open: #181D24;
+  --input: #171B21;
+  --line: #232930;
+  --line-2: #2A3038;
+  --line-3: #3A424D;
+  --field-border: #6B7480;      /* bordes de campos: ≥3:1 sobre --input */
+  --fg: #E8EAED;
+  --fg-2: #C9CED4;
+  --muted: #9AA3AE;
+  --muted-2: #8A939E;          /* texto pequeño secundario: 6:1 */
+  --accent: #F5B301;
+  --accent-ink: #0F1216;       /* texto sobre --accent */
+  --accent-soft: rgba(245, 179, 1, 0.12);
+  --off: #6B7480;              /* conductor sin tensión: ≥3:1 sobre --panel (antes #4A535F) */
+  --fault: #FF8A65;
+  --stop: #E5484D;
+  --ok: #4CC38A;               /* siempre acompañado de icono + texto */
+  --info: #6CB6FF;
+
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --body: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --maxw: 1200px;
+  --prose: 72ch;
+  --gutter: 24px;
+  --header-h: 72px;
+  --radius: 0;
+  --focus: 2px solid var(--fg);
+}
+@media (max-width: 600px) {
+  :root { --gutter: 16px; --header-h: 64px; }
+}

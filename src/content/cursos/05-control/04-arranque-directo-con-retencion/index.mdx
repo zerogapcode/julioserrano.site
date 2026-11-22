@@ -1,0 +1,251 @@
+---
+codigo: M5-L04
+titulo: "Arranque directo con retención y mando desde varios puntos"
+descripcion: "Cómo el contacto de retención mantiene el motor en marcha, por qué el mando de tres hilos evita el rearranque tras un corte y cómo mandar desde dos puntos."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Explicar cómo el contacto -K1 (13-14) retiene la bobina y por qué el paro tiene prioridad."
+  - "Comparar el mando de dos hilos y el de tres hilos cuando la energía se va y regresa."
+  - "Cablear un mando desde dos puntos con los paros en serie y las marchas en paralelo."
+  - "Calcular el ajuste máximo del relé térmico -F2 con los datos de placa del motor."
+  - "Verificar en el simulador la retención, el paro prioritario y la señalización."
+terminosClave:
+  - { slug: arranque-directo, definicion: "Arranque en el que el motor recibe de una vez la tensión plena de la red a través de un contactor." }
+  - { slug: contacto-de-retencion, definicion: "Contacto NA del propio contactor, en paralelo con el pulsador de marcha, que mantiene energizada la bobina al soltarlo." }
+  - { slug: mando-a-tres-hilos, definicion: "Mando con pulsadores de marcha y paro más contacto de retención: después de un corte de energía, el motor queda parado." }
+  - { slug: mando-a-dos-hilos, definicion: "Mando con un contacto que se queda en su posición (selector, flotador, presostato): si la energía vuelve con él cerrado, el motor arranca solo." }
+  - { slug: proteccion-por-falta-de-tension, definicion: "Función que desconecta el motor cuando falta la tensión y le impide volver a arrancar solo cuando regresa." }
+prerrequisitos: [M5-L01, M5-L02, M5-L03]
+repasoDe: [M1-L03, M1-L04, M5-L02]
+herramientas:
+  - { tipo: simulador, id: arranque-directo, retos: [r1, r3] }
+practicas: [P10, P11]
+fichas: [F11]
+normas: ["CEN, Sección 430.32", "IEC 60617", "IEC 60204-1", "IEC 60947-4-1"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-19
+---
+
+## ¿Por qué importa?
+
+Son las 7:10 en una planta de alimentos de Carabobo y vuelve la energía tras un corte de veinte minutos. La mezcladora se queda quieta hasta que el operador pulsa «Marcha». La cinta transportadora de al lado arranca sola, con un mecánico todavía revisando un rodillo. Los dos motores son iguales: la diferencia está en un contacto auxiliar y en cómo se cableó el mando. En esta lección aprendes a leerlo, cablearlo y comprobarlo.
+
+## Antes de empezar
+
+<Comprueba pregunta="Dos contactos en serie alimentan una lámpara. ¿Qué tiene que pasar para que encienda? ¿Y si están en paralelo?">En serie, los dos tienen que estar cerrados (lógica Y). En paralelo, basta con que uno esté cerrado (lógica O). Esa regla es la base de todo esquema de mando.</Comprueba>
+
+<Comprueba pregunta="Cuando la bobina de un contactor recibe tensión, ¿qué les pasa a sus contactos auxiliares 13-14 y 21-22?">El 13-14 (NA) se cierra y el 21-22 (NC) se abre, al mismo tiempo que cierran los contactos principales. Cuando la bobina pierde tensión, todos vuelven a su posición de reposo.</Comprueba>
+
+## El arranque directo: potencia y mando
+
+En el arranque directo, el motor recibe de golpe la tensión plena de la red. Es el método más sencillo y barato, y el más usado en bombas, ventiladores, compresores y cintas pequeñas y medianas. Su precio es la corriente de arranque: durante unos segundos suele ser de 5 a 8 veces la corriente de placa.
+
+El circuito de potencia lleva la corriente del motor -M1. El interruptor automático -Q1 secciona y protege contra cortocircuito; los contactos principales de -K1 (1-2, 3-4, 5-6) conectan y desconectan; el relé térmico -F2 vigila la corriente de las tres fases contra la sobrecarga.
+
+El circuito de mando decide cuándo cierra -K1. En este curso trabaja a 120 V CA entre L1 y N, protegido por el fusible -F3, como en una red de 208Y/120 V; en redes de 480 V se alimenta con un transformador de mando. Lleva poca corriente, pero su tensión es igual de peligrosa.
+
+-F2 aparece en los dos circuitos: sus elementos térmicos van en la potencia y sus contactos 95-96 y 97-98, en el mando. Cuando el motor se sobrecarga, el relé no corta la corriente del motor: abre su 95-96, la bobina de -K1 pierde tensión y es el contactor el que desconecta.
+
+```esquema titulo="Arranque directo: mando y potencia" id="m5-l04-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+potencia: directo Q1 K1 F2 M1
+```
+
+<Comprueba pregunta="Si -F2 detecta una sobrecarga, ¿qué aparato abre la corriente del motor?">El contactor -K1. -F2 solo abre su 95-96 en el mando: la bobina pierde tensión y -K1 abre sus contactos principales. A la vez, el 97-98 enciende -H2.</Comprueba>
+
+## La retención: -K1 (13-14) en paralelo con la marcha
+
+Un pulsador vuelve a su posición en cuanto lo sueltas. Si -S2 alimentara la bobina sin ayuda, el motor giraría solo mientras mantienes el dedo encima. La solución es el contacto de retención: el NA 13-14 de -K1, conectado en paralelo con -S2.
+
+1. Pulsas -S2: se cierra su 13-14 y la bobina de -K1 (A1-A2) recibe tensión.
+2. -K1 cierra a la vez sus contactos principales (el motor arranca) y su auxiliar 13-14.
+3. Sueltas -S2: la corriente ya tiene otro camino, por -K1 (13-14). La bobina se retiene sola.
+4. Pulsas -S1: su NC 11-12 se abre y -K1 suelta, también su 13-14. Al soltar -S1 ya no hay camino: el motor queda parado.
+
+Fíjate dónde está -S1: en serie y antes del paralelo. Por eso el paro tiene prioridad: si alguien pulsa marcha y paro a la vez, el motor no arranca.
+
+El paro se cablea siempre con un contacto NC. Si se suelta uno de sus cables, el motor se detiene y no arranca hasta repararlo: la falla se nota y la máquina queda segura. Un paro que actuara cerrando un contacto quedaría inútil con un cable suelto, y nadie lo sabría hasta necesitarlo.
+
+La señalización usa otros contactos: -H1 (verde, marcha) con el NA 43-44 de -K1, en la vía 2, y -H2 (ámbar, falla) con el NA 97-98 de -F2, en la vía 3. Cada contacto físico se usa una sola vez. Ojo: -H1 indica que -K1 cerró, no que el eje gire; un acople roto no la apaga.
+
+<Esquema titulo="Motor en marcha: -S2 ya está suelto y -K1 se retiene por 13-14" id="m5-l04-f02" codigo={`alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} ( S2[13-14] | K1[13-14] ) {4} K1
+via: K1[43-44] H1
+via: F2[97-98] H2`} estado={{ energizados: ['K1'] }} />
+
+<Comprueba pregunta="Con el motor en marcha, se suelta el cable del borne 14 de -K1. ¿Qué pasa en ese momento y qué pasa después?">El motor se para en el acto, porque la bobina solo recibía corriente por el 13-14. Después solo marcha mientras mantengas pulsado -S2: es la falla típica de una retención abierta.</Comprueba>
+
+## Dos hilos o tres hilos: qué pasa cuando vuelve la energía
+
+El nombre viene de los conductores que llegan a la estación de mando (botonera). En el esquema anterior llegan tres: el 2 (entrada al paro), el 3 (entre paro y marcha) y el 4 (salida de la marcha, unida al 14 de -K1). Pulsadores momentáneos más retención: eso es el mando de tres hilos.
+
+Cuando la tensión falta, o cae lo suficiente en un hueco de tensión, la bobina ya no sostiene la armadura y -K1 suelta, también su 13-14. Al regresar la energía, el camino está abierto en -S2 y en el 13-14: el motor queda parado hasta que alguien pulse «Marcha». Eso es la protección por falta de tensión.
+
+En el mando de dos hilos, la bobina se alimenta con un contacto que se queda en su posición: selector, flotador, presostato o termostato. Al aparato llegan dos conductores y no hay retención. Si la energía vuelve con ese contacto cerrado, el motor arranca solo. En la figura, la bomba del tanque elevado vuelve a trabajar sola: justo lo que se busca.
+
+```esquema titulo="Mando de dos hilos: bomba de tanque elevado con selector y flotador" id="m5-l04-f03"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S5 = selector "Automático"
+B2 = flotador "Tanque lleno"
+K1 = contactor "Bomba"
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S5[13-14] {3} B2[11-12] {4} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+```
+
+<Revision id="m5-l04-r01" tipo="normativa" severidad="media" ref="IEC 60204-1:2016, apartado 7.5" confianza="media" estado="pendiente" motivo="Resumen del requisito de protección contra rearranque tras falta de tensión; confirmar redacción y numeración en la edición vigente.">
+Ese comportamiento es peligroso donde puede haber una persona en la máquina: un esmeril, una sierra, una mezcladora o una cinta. La IEC 60204-1 pide que una máquina no rearranque sola al volver la tensión cuando eso pueda causar peligro <Norma ref="IEC 60204-1, apartado 7.5" />.
+</Revision>
+
+<Tabla titulo="Mando de dos hilos y mando de tres hilos">
+
+| Aspecto | Dos hilos | Tres hilos |
+|---|---|---|
+| Qué mantiene la bobina | Un contacto que se queda en su posición | La retención -K1 (13-14) |
+| Al volver la energía | Arranca solo si el contacto sigue cerrado | Queda parado hasta pulsar «Marcha» |
+| Al rearmar -F2 | Arranca solo | Queda parado |
+| Uso típico | Bombas por nivel o presión, extractores | Máquinas con operador: esmeriles, cintas, mezcladoras |
+
+</Tabla>
+
+<Comprueba pregunta="Una cinta transportadora tiene un selector de marcha. Se va la luz y un mecánico mete la mano para destrabar un saco. ¿Qué riesgo corre?">Al volver la energía, la cinta arranca sola porque el selector sigue cerrado. Se evita con mando de tres hilos. Y, sea cual sea el mando, antes de meter la mano se abre y se bloquea -Q1.</Comprueba>
+
+## Mando desde varios puntos y marcha por impulsos
+
+Una cinta larga o una bomba lejos del tablero se suele mandar desde dos sitios. La regla sale de la lógica serie-paralelo: los paros van en serie, para que cualquiera abra la vía, y las marchas van en paralelo con la retención, para que cualquiera la cierre. Vale igual para tres o más estaciones.
+
+```esquema titulo="Mando desde dos puntos: paros en serie y marchas en paralelo" id="m5-l04-f04"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro 1"
+S3 = pulsador "Paro 2"
+S2 = pulsador "Marcha 1"
+S4 = pulsador "Marcha 2"
+K1 = contactor
+H1 = lampara verde "Marcha"
+H2 = lampara ambar "Falla"
+via: F2[95-96] {2} S1[11-12] {3} S3[11-12] {4} ( S2[13-14] | S4[13-14] | K1[13-14] ) {5} K1
+via: K1[43-44] H1
+via: F2[97-98] H2
+```
+
+Cada estación lleva su propio paro NC y su propia marcha NA. Numera cada conductor igual en sus dos extremos (en la figura, del 2 al 5) y sabrás dónde medir. Si el motor arranca desde una estación y no desde la otra, la falla está en la rama de marcha que no responde.
+
+La marcha por impulsos hace girar el motor solo mientras mantienes el pulsador; sirve para alinear una cinta o posicionar una herramienta. Se consigue anulando la retención, por ejemplo con un selector -S6 «Marcha / Impulsos» cuyo NC 11-12 va en serie con -K1 (13-14): en «Impulsos» ese NC se abre y -S2 solo mantiene la bobina mientras lo pulsas.
+
+Un truco más viejo usa un pulsador de impulsos con un NA en paralelo con la marcha y un NC en serie con la retención. Puede fallar: al soltarlo, su NC puede cerrar antes de que -K1 abra el 13-14, y el motor queda retenido. Además, los impulsos frecuentes castigan el contactor: es servicio de categoría AC-4 (M5-L02).
+
+<Comprueba pregunta="Te piden un tercer punto de mando en el mezzanine, con el paro -S7 y la marcha -S8. ¿Cómo los conectas?">El paro -S7 (11-12) en serie con -S1 y -S3, antes del paralelo. La marcha -S8 (13-14) como una cuarta rama en paralelo con -S2, -S4 y -K1 (13-14).</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Ajuste del relé térmico de una bomba de proceso" verificar={[{expr:'1.25*12.4', esperado:15.5}, {expr:'1.2*1.25*12.4', esperado:18.6}, {expr:'1.2*1.25*100', esperado:150}, {expr:'1.2*12.4', esperado:14.9}]}>
+  <Datos>Motor -M1: 10 HP (7,5 kW), 460 V, 60 Hz · corriente de placa 12,4 A · FS 1,15 · red de 480 V · mando de tres hilos.</Datos>
+  <Paso n="1" titulo="Toma la corriente de la placa">$I_{\text{placa}} = 12{,}4\ \text{A}$ <Porque><Revision id="m5-l04-r02" tipo="normativa" severidad="media" ref="CEN, Sección 430.6(A)(2)" confianza="alta" estado="pendiente" motivo="Numeración y texto tomados del NEC 2005/2008; confirmar contra el texto del CEN 2009.">El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) pide calcular la protección contra sobrecarga con la corriente de placa del motor. La de la Tabla 430.250 sirve para conductores y protección contra cortocircuito, no para el relé térmico.</Revision></Porque></Paso>
+  <Paso n="2" titulo="Busca el tope del CEN">
+
+    <Revision id="m5-l04-r03" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Porcentajes tomados de NEC 2005/2008; confirmar contra el texto del CEN 2009.">Con factor de servicio de 1,15 o más, el relé se ajusta a no más de 125 % de la corriente de placa; lo mismo si la placa marca un aumento de temperatura de 40 °C o menos. Para los demás motores, el tope es 115 %. <Norma ref="CEN, Sección 430.32(A)(1)" /></Revision>
+
+    $I_{\text{máx}} = 1{,}25 \cdot 12{,}4\ \text{A} = 15{,}5\ \text{A}$
+
+    <Porque>Un FS de 1,15 indica que el motor aguanta trabajar de forma continua hasta 1,15 veces su potencia nominal, calentándose más.</Porque>
+
+  </Paso>
+  <Paso n="3" titulo="Elige el relé y ajusta el dial"><Revision id="m5-l04-r04" tipo="fabricante" severidad="media" ref="IEC 60947-4-1; instrucciones del fabricante" confianza="media" estado="pendiente" motivo="Límites de 1,05 y 1,2 veces el ajuste según la tabla de límites de funcionamiento de IEC 60947-4-1; el criterio para fijar el dial depende del fabricante.">Elige un relé cuyo rango incluya 12,4 A y pon el dial en la corriente de placa, como indica la mayoría de los fabricantes para motores con FS de 1,15. El 125 % es el tope, no el valor del dial: según la IEC 60947-4-1, el relé no dispara con 1,05 veces su ajuste y sí dispara, en menos de 2 h, con 1,2 veces.</Revision> <Porque>Con el dial en 15,5 A, el relé dejaría trabajar el motor hasta unos 1,2 × 15,5 = 18,6 A, el 150 % de su corriente de placa.</Porque></Paso>
+  <Resultado>Relé con un rango que incluya 12,4 A y dial en 12,4 A. Tope del CEN: 15,5 A.</Resultado>
+  <Comprobacion>Con el dial en 12,4 A, el relé dispara hacia 1,2 × 12,4 A = 14,9 A, por debajo del tope de 15,5 A ✓. Y si dispara, el motor no arranca solo: con mando de tres hilos hay que rearmar -F2 y pulsar -S2.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Ajuste de -F2 para el motor de una mezcladora">
+  <Paso n="1" visible>Placa del motor: 7,5 HP (5,5 kW), 460 V, corriente de placa 9,6 A, FS 1,0; no indica aumento de temperatura. Para -F2 usas la corriente de placa: 9,6 A.</Paso>
+  <Paso n="2" oculto pregunta="¿Qué porcentaje máximo aplica según la Sección 430.32(A)(1) y por qué?"><Revision id="m5-l04-r05" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Mismo criterio que m5-l04-r03 (porcentajes del NEC 2005/2008); confirmar contra el texto del CEN 2009.">115 %. El FS es menor que 1,15 y la placa no marca un aumento de temperatura de 40 °C o menos: es el caso de «todos los demás motores».</Revision></Paso>
+  <Paso n="3" oculto respuesta="11.0" unidad="A" tolerancia="0.1">Calcula el ajuste máximo de -F2: $I_{\text{máx}} = 1{,}15 \cdot 9{,}6\ \text{A}$.</Paso>
+  <Paso n="4" oculto pregunta="-F2 dispara por una sobrecarga y lo rearmas cuando se enfría. ¿El motor arranca solo?">No. Al disparar, el 95-96 abrió y -K1 perdió la retención. Con mando de tres hilos tienes que pulsar -S2. Con mando de dos hilos sí arrancaría solo; por eso el rearme automático se usa solo donde ese arranque no pone a nadie en peligro.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m5-l04-r06" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Descripción general del servicio eléctrico y de prácticas locales; regionalismos «bajón» y «planta eléctrica».">
+En muchas zonas del país son frecuentes los cortes y los huecos de tensión («bajones»), y muchas plantas pasan la carga al grupo electrógeno (planta eléctrica) con una transferencia que deja el tablero unos segundos sin tensión.
+</Revision>
+
+Con mando de tres hilos, tras cada corte o transferencia los motores quedan parados y el personal los arranca uno por uno. Con dos hilos arrancan todos a la vez: la suma de corrientes de arranque puede disparar el interruptor principal o tumbar la planta, y una máquina puede sorprender a alguien.
+
+Los equipos que sí deben volver solos, como las bombas de tanque elevado, usan mando de dos hilos con un relé de supervisión de red o un protector de tensión con retardo de reconexión, distinto en cada equipo para que no arranquen juntos (M5-L03 y práctica P14).
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Rearranque inesperado y tensión en el mando">
+- Antes de intervenir una máquina con mando de dos hilos o con rearme automático del relé térmico, da por hecho que puede arrancar sola.
+- <Revision id="m5-l04-r07" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de seccionamiento; el procedimiento completo de bloqueo y etiquetado se trata en el módulo 6.">El pulsador de paro no es un medio de seccionamiento: con el motor parado, el mando y los bornes de entrada de -K1 siguen con tensión. Para trabajar en el motor o en el tablero, abre -Q1 y aplica bloqueo y etiquetado, como verás en el módulo 6.</Revision>
+- Medir en un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento. Para practicar, usa el simulador o un mando de 24 V con instructor.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Usar el 13-14 de -K1 para la retención y también para -H1** → cada contacto sirve una sola vez: retención por 13-14 y lámpara por 43-44.
+- **Poner el segundo paro en paralelo o la segunda marcha en serie** → es al revés: paros en serie (cualquiera para) y marchas en paralelo (cualquiera arranca).
+- **Cablear el paro con un contacto que cierra al pulsar** → el paro va con un NC (11-12) en serie: si un cable se suelta, el motor se para y la falla se nota.
+- **Subir el dial de -F2 porque «dispara mucho»** → el disparo es un síntoma: busca sobrecarga mecánica, tensión baja o una fase perdida. <Revision id="m5-l04-r08" tipo="normativa" severidad="media" ref="CEN, Sección 430.32(C)" confianza="media" estado="pendiente" motivo="Condición tomada del NEC 2005/2008; confirmar contra el texto del CEN 2009.">El CEN solo admite un ajuste mayor en casos concretos, cuando el ajuste normal no deja arrancar el motor o llevar su carga.</Revision>
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="simulador" id="arranque-directo" reto="r1">Mantén pulsado -S1 y pulsa -S2. Resultado esperado: el motor no arranca y -H1 sigue apagada, porque el paro está en serie antes de la marcha.</Herramienta>
+
+<Herramienta tipo="simulador" id="arranque-directo" reto="r3">Con el motor en marcha, provoca un «Corte de energía» y restablécelo, primero en modo 3 hilos y luego en 2 hilos. Resultado esperado: con 3 hilos el motor queda parado hasta pulsar -S2; con 2 hilos arranca solo.</Herramienta>
+
+En el taller, con instructor, armas estos circuitos en las prácticas P10 y P11.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El arranque directo conecta el motor a plena tensión con -K1; -F2 lo protege contra sobrecarga abriendo el mando por su 95-96.
+- La retención -K1 (13-14), en paralelo con -S2, mantiene la bobina al soltar la marcha; el paro -S1 (NC, en serie y antes) tiene prioridad.
+- Tres hilos: tras un corte, el motor queda parado. Dos hilos: arranca solo si el contacto sigue cerrado.
+- Desde varios puntos: paros en serie y marchas en paralelo con la retención; la marcha por impulsos anula la retención.
+- El ajuste de -F2 parte de la corriente de placa y nunca supera el tope del CEN, Sección 430.32(A)(1).
+</Resumen>
+
+<FichaDescarga id="f11-esquemas-basicos-de-mando" />
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Secciones 430.6(A)(2) y 430.32(A)(1) y (C), protección del motor contra sobrecarga.
+- IEC 60617: símbolos gráficos para esquemas (equivalente a DIN EN 60617).
+- IEC 60204-1:2016, equipo eléctrico de las máquinas: apartado 7.5, falta de tensión y rearranque. Referencia internacional usada en la industria venezolana.
+- IEC 60947-4-1:2018: contactores, arrancadores y relés de sobrecarga.
+- IEC 60947-5-1:2016: pulsadores, contactos auxiliares y marcado de bornes.
+- Simulador «Arranque directo» del sitio: modelo didáctico con valores aproximados.

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 400" role="img" aria-labelledby="t1">
+<title id="t1">Fronteras concéntricas: partes vivas, restringida, limitada y relámpago de arco</title>
+<g font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor" stroke-width="2">
+<circle cx="230" cy="140" r="130" fill="none" stroke="var(--muted)" stroke-dasharray="7 5"/>
+<circle cx="230" cy="140" r="92" fill="none" stroke="var(--accent)"/>
+<circle cx="230" cy="140" r="54" fill="none" stroke="var(--fault)"/>
+<rect x="210" y="128" width="40" height="24" fill="none" stroke="var(--fg)"/>
+<text x="230" y="144" text-anchor="middle" fill="var(--fg)">vivas</text>
+<text x="230" y="107" text-anchor="middle" fill="var(--fault)">1</text>
+<text x="230" y="63" text-anchor="middle" fill="var(--accent)">2</text>
+<text x="230" y="22" text-anchor="middle" fill="var(--fg-2)">3</text>
+<text x="20" y="302" fill="var(--fault)">1</text><text x="44" y="302">Restringida: solo calificadas</text>
+<text x="20" y="326" fill="var(--accent)">2</text><text x="44" y="326">Limitada: acompañante calificado</text>
+<text x="20" y="350" fill="var(--fg-2)">3</text><text x="44" y="350">Arco (trazo discontinuo): sale del estudio</text>
+<text x="20" y="378" fill="var(--muted)">Las dos primeras dependen de la tensión.</text>
+</g>
+</svg>

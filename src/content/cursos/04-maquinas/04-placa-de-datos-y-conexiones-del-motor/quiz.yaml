@@ -1,0 +1,92 @@
+# Autoevaluación de M4-L04 · Placa y conexiones del motor: 6, 9 y 12 puntas
+# 8 preguntas; p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "Un motor IEC marca «265/460 V Δ/Y». ¿Cómo lo conectas en una red trifásica de 480 V?"
+    opciones:
+      - { texto: "En estrella: cada devanado recibe unos 277 V.", correcta: true, retro: "Correcto: 480 V / √3 ≈ 277 V, cerca de los 265 V que aguanta cada devanado (4,6 % por encima)." }
+      - { texto: "En triángulo: cada devanado recibe 480 V.", retro: "Cada devanado está hecho para 265 V, la tensión del triángulo. Con 480 V recibiría casi el doble y se quemaría." }
+      - { texto: "En estrella o en triángulo, da igual: el motor admite las dos tensiones.", retro: "Admite dos redes distintas, no dos conexiones en la misma red: 265 V en triángulo o 460 V en estrella." }
+      - { texto: "No se puede usar: 480 V no aparece en la placa.", retro: "480 V está a 4,3 % de los 460 V de la estrella, dentro del margen general de 10 %." }
+    explicacion: "La tensión menor de la placa es la del triángulo y la que aguanta cada devanado. En una red de 480 V, la estrella le da a cada devanado 480/√3 ≈ 277 V, muy cerca de 265 V. Por eso va en estrella, y por eso este motor no sirve para arranque estrella-triángulo en esa red."
+    dificultad: 2
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Un motor de 20 HP y 460 V toma, según su fabricante, 6,5 kVA por HP con el rotor bloqueado. ¿Cuál es su corriente de rotor bloqueado aproximada?"
+    respuesta: { valor: 163.2, unidad: "A", tolerancia: { rel: 0.02 }, decimales: 1 }
+    verificar: { expr: "6.5*20*1000/(sqrt(3)*460)" }
+    erroresComunes:
+      - { valor: 282.6, tolerancia: { rel: 0.02 }, retro: "Olvidaste el √3: en un motor trifásico, I = S / (√3 · V)." }
+      - { valor: 94.2, tolerancia: { rel: 0.02 }, retro: "Dividiste entre 3 en lugar de entre √3: I = k · HP · 1000 / (√3 · V)." }
+    explicacion: "S = 6,5 kVA/HP × 20 HP = 130 kVA. I = 130 000 VA / (√3 × 460 V) ≈ 163,2 A, unas 6 a 7 veces la corriente de plena carga de un motor de ese tamaño."
+    dificultad: 2
+
+  - id: p03
+    tipo: relacionar
+    enunciado: "Motor NEMA de 9 puntas conectado en estrella. Relaciona cada caso con su conexión."
+    pares:
+      - { izquierda: "460 V: lo que va a L1", derecha: "T1 solo" }
+      - { izquierda: "230 V: lo que va a L1", derecha: "T1 y T7 juntos" }
+      - { izquierda: "460 V: puntas que se unen", derecha: "T4-T7, T5-T8 y T6-T9, por pares" }
+      - { izquierda: "230 V: puntas que se unen", derecha: "T4, T5 y T6 en un solo punto" }
+    explicacion: "A 460 V las dos mitades de cada fase van en serie: la red entra por T1, T2 y T3 y se unen T4-T7, T5-T8, T6-T9. A 230 V van en paralelo: L1 a T1 y T7, L2 a T2 y T8, L3 a T3 y T9, y T4-T5-T6 forman una segunda estrella."
+    dificultad: 2
+
+  - id: p04
+    tipo: verdadero-falso
+    enunciado: "Un motor NEMA de 9 puntas en estrella admite arranque estrella-triángulo si se conecta para 230 V."
+    respuesta: false
+    retroVerdadero: "Es falso: la estrella interna T7-T8-T9 no se puede abrir, a ninguna tensión."
+    retroFalso: "Correcto: tres extremos están unidos dentro del motor, así que no se pueden reconectar los devanados en triángulo."
+    explicacion: "El arranque estrella-triángulo necesita los seis extremos libres de los devanados. El motor de 9 puntas tiene tres unidos por dentro. Para ese arranque se usan motores de 6 o de 12 puntas cuya tensión de triángulo sea la de la red."
+    dificultad: 1
+
+  - id: p05
+    tipo: opcion-unica
+    enunciado: "Con el motor desconectado y sin tensión, el óhmetro encuentra tres pares con continuidad y un grupo de tres puntas con continuidad entre sí. ¿Qué motor es?"
+    opciones:
+      - { texto: "De 9 puntas en estrella.", correcta: true, retro: "Correcto: los tres pares son T1-T4, T2-T5 y T3-T6; el trío es la estrella interna T7-T8-T9." }
+      - { texto: "De 9 puntas en triángulo.", retro: "Ese da tres grupos de tres puntas, sin pares sueltos." }
+      - { texto: "De 6 puntas.", retro: "Un motor de 6 puntas solo tiene tres pares; no hay un trío." }
+      - { texto: "De 12 puntas.", retro: "Un motor de 12 puntas da seis pares, porque saca los dos extremos de cada medio devanado." }
+    explicacion: "6 puntas: tres pares. 9 puntas en estrella: tres pares y un trío. 9 puntas en triángulo: tres tríos. 12 puntas: seis pares. La continuidad separa los grupos; la polaridad se averigua después con una prueba a tensión reducida."
+    dificultad: 2
+
+  - id: p06
+    tipo: opcion-unica
+    enunciado: "La placa de un motor de 10 HP marca FS 1,15. ¿Qué significa?"
+    opciones:
+      - { texto: "Puede entregar de forma continua hasta 11,5 HP con tensión y frecuencia nominales, calentándose más.", correcta: true, retro: "Correcto: 10 HP × 1,15 = 11,5 HP. Es un margen, no la potencia de trabajo normal." }
+      - { texto: "Su rendimiento es de 115 %.", retro: "Ningún motor tiene rendimiento mayor que 100 %; el FS es un multiplicador de la potencia admitida." }
+      - { texto: "Arranca con 1,15 veces la corriente de placa.", retro: "La corriente de arranque es de varias veces la de placa; la indica la letra de código, no el FS." }
+      - { texto: "Puede trabajar con 15 % menos de tensión sin problema.", retro: "El FS no tiene que ver con la tensión; con la red baja la corriente sube y el motor se calienta." }
+    explicacion: "El factor de servicio multiplica la potencia de placa: un motor de 10 HP con FS 1,15 aguanta 11,5 HP de forma continua con tensión y frecuencia nominales, a costa de más temperatura y menos vida del aislamiento."
+    dificultad: 1
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M4-L03
+    enunciado: "Un motor de 6 polos marca 1170 rpm en una red de 60 Hz. ¿Cuál es su deslizamiento en porcentaje?"
+    respuesta: { valor: 2.5, unidad: "%", tolerancia: { abs: 0.1 }, decimales: 1 }
+    verificar: { expr: "(1200-1170)/1200*100" }
+    erroresComunes:
+      - { valor: 30, tolerancia: { abs: 0.5 }, retro: "30 rpm es la diferencia de velocidades; falta dividirla entre la velocidad sincrónica y multiplicar por 100." }
+      - { valor: 35, tolerancia: { abs: 0.5 }, retro: "Tomaste 1800 rpm como velocidad sincrónica: esa es la de 4 polos. Con 6 polos a 60 Hz es 1200 rpm." }
+    explicacion: "n_s = 120 × 60 / 6 = 1200 rpm. s = (1200 − 1170) / 1200 × 100 = 2,5 %."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M1-L09
+    enunciado: "Un motor está conectado en estrella a una red de 480 V. ¿Qué tensión recibe cada devanado?"
+    opciones:
+      - { texto: "Unos 277 V.", correcta: true, retro: "Correcto: en estrella, la tensión de fase es la de línea entre √3: 480 / 1,732 ≈ 277 V." }
+      - { texto: "480 V.", retro: "Eso ocurre en triángulo: allí cada devanado queda entre dos líneas." }
+      - { texto: "160 V.", retro: "Dividiste entre 3; la relación entre tensión de línea y de fase en estrella es √3." }
+      - { texto: "Unos 831 V.", retro: "Multiplicaste por √3; en estrella la tensión del devanado es menor que la de línea." }
+    explicacion: "En estrella, V_fase = V_línea / √3 = 480 V / √3 ≈ 277 V. En triángulo, V_fase = V_línea. Por eso la tensión de estrella de una placa es √3 veces la de triángulo."
+    dificultad: 1

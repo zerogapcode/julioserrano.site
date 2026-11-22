@@ -1,0 +1,23 @@
+{
+  "$schema": "https://html-validate.org/schemas/config.json",
+  "extends": ["html-validate:recommended"],
+  "elements": ["html5"],
+  "rules": {
+    "no-inline-style": "off",
+    "attribute-allowed-values": "error",
+    "void-style": "off",
+    "attribute-boolean-style": "off",
+    "attribute-empty-style": "off",
+    "no-trailing-whitespace": "off",
+    "doctype-style": "off",
+    "element-case": "off",
+    "attr-case": ["error", { "style": "lowercase", "ignoreForeign": true }],
+    "attr-pattern": ["error", { "pattern": ["[a-z0-9-:]+", "data-[a-z0-9-]+", "aria-[a-z-]+", "xml:[a-z]+", "xmlns(:[a-z]+)?"], "ignoreForeign": true }],
+    "long-title": ["warn", { "maxlength": 70 }],
+    "no-redundant-role": "warn",
+    "prefer-native-element": ["error", { "exclude": ["math"] }],
+    "unique-landmark": "warn",
+    "valid-id": ["error", { "relaxed": true }],
+    "no-raw-characters": ["error", { "relaxed": true }]
+  }
+}

@@ -1,0 +1,37 @@
+---
+/**
+ * Barra de avance de un módulo (o de todo el curso): <progress> nativo + «3 de 9 lecciones».
+ * Los ids se escriben en el HTML al compilar; el script cuenta los completados en el navegador.
+ */
+import { textoLecciones } from './texto.ts';
+
+interface Props {
+  /** Slug del módulo («control»), o cualquier etiqueta («curso»). Se publica en data-modulo. */
+  modulo: string;
+  /** ids de lección publicados del módulo, en orden. */
+  ids: string[];
+  /** Nombre legible para el lector de pantalla («Control de motores»). Por defecto, `modulo`. */
+  titulo?: string;
+}
+const { modulo, ids, titulo = modulo } = Astro.props;
+---
+<div class="barra" data-progreso-barra data-modulo={modulo} data-ids={ids.join(' ')}>
+  <progress max={Math.max(ids.length, 1)} value="0" aria-label={`Avance: ${titulo}`}></progress>
+  <span class="b-texto" data-progreso-texto>{textoLecciones(0, ids.length)}</span>
+</div>
+
+<script>
+  import './progreso-ui.ts';
+</script>
+
+<style>
+  .barra { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  progress {
+    -webkit-appearance: none; appearance: none; flex: 1 1 140px; min-width: 0; height: 10px;
+    border: 1px solid var(--off); background: var(--panel); color: var(--accent);
+  }
+  progress::-webkit-progress-bar { background: var(--panel); }
+  progress::-webkit-progress-value { background: var(--accent); }
+  progress::-moz-progress-bar { background: var(--accent); }
+  .b-texto { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--fg-2); white-space: nowrap; }
+</style>

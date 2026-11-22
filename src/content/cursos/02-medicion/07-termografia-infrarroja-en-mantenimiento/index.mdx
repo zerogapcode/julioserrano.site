@@ -1,0 +1,232 @@
+---
+codigo: M2-L07
+titulo: "Termografía infrarroja para mantenimiento predictivo"
+descripcion: "Planifica una inspección termográfica de tableros y motores, corrige emisividad y carga, y clasifica cada punto caliente por su ΔT con los criterios de NETA."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 13
+objetivos:
+  - "Explicar cómo la emisividad, la temperatura reflejada y la carga cambian la lectura de una cámara termográfica."
+  - "Planificar una ruta de inspección de tableros y motores con los datos que hay que anotar en cada punto."
+  - "Calcular el ΔT entre componentes similares y sobre el aire ambiente, y clasificar el hallazgo con la tabla de NETA."
+  - "Reconocer cuándo abrir un tablero para termografiarlo expone al arco eléctrico y qué alternativas hay."
+terminosClave:
+  - { slug: termografia-infrarroja, definicion: "Técnica que convierte la radiación infrarroja de las superficies en una imagen de temperaturas, sin contacto y con el equipo trabajando." }
+  - { slug: emisividad, definicion: "Fracción de radiación que emite una superficie comparada con un emisor perfecto a la misma temperatura; va de 0 a 1." }
+  - { slug: temperatura-reflejada, definicion: "Temperatura aparente del entorno que una superficie refleja hacia la cámara; se configura para corregir la lectura." }
+  - { slug: delta-t, definicion: "Diferencia de temperatura entre un componente y su referencia: otro componente similar con carga similar o el aire ambiente." }
+  - { slug: criterio-de-severidad, definicion: "Regla que asigna una acción de mantenimiento a cada rango de ΔT, como la Tabla 100.18 de NETA." }
+  - { slug: ventana-infrarroja, definicion: "Visor instalado en la tapa de un tablero que deja pasar la radiación infrarroja para inspeccionar sin abrirlo." }
+prerrequisitos: [M1-L02, M2-L01, M2-L03]
+repasoDe: [M1-L02, M2-L06]
+herramientas: []
+practicas: []
+fichas: [F19]
+normas: ["ANSI/NETA MTS, Tabla 100.18", "NFPA 70B (2023)", "NFPA 70E (2024)", "ISO 18434-1", "ASTM E1934", "ASTM E1862"]
+seguridadCritica: true
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+Es lunes en una embotelladora de Carabobo y la bomba de jarabe se para en plena producción: una fase quedó abierta. Con el tablero sin tensión y bloqueado, el electricista encuentra el terminal de esa fase ennegrecido y el aislamiento derretido. Ese borne flojo llevaba semanas calentándose. Una cámara termográfica lo habría mostrado un mes antes, con la bomba trabajando y sin tocar nada. Aquí aprendes a encontrarlo a tiempo.
+
+## Antes de empezar
+
+<Comprueba pregunta="Por un borne flojo pasa ahora el doble de corriente que antes. ¿Cuánto más calor produce su resistencia de contacto?">Cuatro veces más: el calor por efecto Joule es $P = I^2 \cdot R$ y $2^2 = 4$ (M1-L02). Por eso un defecto se nota mucho más cuando el equipo trabaja con carga alta.</Comprueba>
+
+<Comprueba pregunta="Quieres saber cuánta corriente lleva cada fase de un motor. ¿Cómo usas la pinza amperimétrica?">Abrazas un solo conductor por vez: L1, luego L2 y luego L3. Si abrazas los tres juntos, sus corrientes se compensan y la pinza marca casi cero (M2-L03).</Comprueba>
+
+## Lo que mide la cámara: radiación y emisividad
+
+Todo cuerpo emite radiación infrarroja, y emite más cuanto más caliente está. La cámara termográfica la capta y la convierte en una imagen de colores, el termograma, donde cada píxel es una medición. Mide sin contacto y con el equipo en servicio: por eso la termografía infrarroja es clave en el mantenimiento predictivo, el que busca la falla antes de que pare la máquina.
+
+Ojo: la cámara no mide temperatura. Mide radiación y calcula la temperatura con los datos que le configuras; los que más pesan son la emisividad y la temperatura reflejada.
+
+La emisividad (ε) dice qué tan bien emite una superficie comparada con un emisor perfecto a la misma temperatura. Va de 0 a 1. Lo que una superficie opaca no emite, lo refleja: si emite 0,95, refleja 0,05.
+
+<Revision id="m2-l07-r01" tipo="tabla" severidad="media" ref="Tablas de emisividad de fabricantes de cámaras" confianza="media" estado="pendiente" motivo="Valores típicos de tablas técnicas de emisividad; cambian con el acabado, la suciedad, el ángulo de visión y la banda de la cámara.">
+La cinta aislante de vinilo, la pintura y el aislamiento de los cables tienen una emisividad alta, de 0,9 a 0,95. El cobre y el aluminio pulidos o brillantes quedan en 0,1 o menos.
+</Revision>
+
+En una superficie brillante, la cámara ve sobre todo el reflejo del entorno: lámparas, el sol o tu propio cuerpo. Un terminal pulido muy caliente puede verse frío. Mide sobre una superficie de emisividad alta: el aislamiento del cable junto al terminal, la pintura o una cinta aislante pegada en una parada anterior, con el equipo sin tensión.
+
+<Figura src="./img/m2-l07-f01.svg" alt="Dos casos de lo que llega a la cámara. A: un cable con aislamiento de emisividad 0,95 envía casi toda su propia radiación y refleja apenas 0,05 del entorno; la cámara lee el cable. B: una barra de cobre pulida de emisividad 0,1 emite poco y refleja 0,9 de la radiación del entorno; la cámara lee sobre todo el entorno, aunque la barra esté a 65 °C." pie="La cámara recibe la radiación emitida (proporcional a ε) más la reflejada (proporcional a 1 − ε). Con un metal brillante, la lectura es casi solo reflejo." />
+
+La temperatura reflejada es la temperatura aparente de ese entorno. La cámara la usa para restar el reflejo, y pesa más cuanto más baja es la emisividad.
+
+<Revision id="m2-l07-r02" tipo="seguridad" severidad="media" ref="ASTM E1862; ISO 18434-1" confianza="media" estado="pendiente" motivo="Método del reflector de aluminio resumido de guías de termografía; la condición de sostenerlo fuera del tablero es una adaptación propia para equipos con tensión.">
+Para medirla, arruga y vuelve a estirar un trozo de papel de aluminio, y colócalo frente al equipo, orientado como la superficie que vas a medir. Con la emisividad en 1,0, lee la temperatura promedio del papel y anótala en la cámara. El aluminio conduce: hazlo con las puertas cerradas o con el equipo sin tensión, sostenlo fuera del tablero y nunca lo acerques a partes con tensión.
+</Revision>
+
+Si un punto caliente se mueve cuando tú te mueves, es un reflejo: cambia el ángulo. Y la cámara no ve a través del vidrio ni del acrílico: frente a una tapa transparente, solo mide la tapa.
+
+<Comprueba pregunta="En el mismo termograma, una barra de cobre brillante marca 34 °C y el aislamiento del cable atornillado a ella marca 58 °C. ¿Qué lectura usas y por qué?">La del aislamiento, de emisividad alta. La barra brillante muestra sobre todo el reflejo del entorno: puede estar tan caliente como el cable, o más.</Comprueba>
+
+## El calor viene de la corriente: carga y ΔT
+
+Una conexión floja, sucia u oxidada tiene más resistencia de contacto. Con corriente, esa resistencia disipa $P = I^2 \cdot R$ en un punto pequeño: el punto caliente. El calor oxida más las superficies, la resistencia sube y el proceso se acelera hasta quemar el terminal.
+
+Como el calor crece con $I^2$, un defecto casi no se calienta con poca carga. Inspecciona en la hora de mayor carga de la planta y mide con la pinza la corriente de cada fase en cada punto.
+
+<Revision id="m2-l07-r03" tipo="normativa" severidad="media" ref="NFPA 70B (2023), inspección termográfica" confianza="media" estado="pendiente" motivo="Recomendación de carga mínima recordada de la NFPA 70B (ediciones 2016 a 2023); confirmar apartado y redacción en la edición vigente.">
+La NFPA 70B, referencia internacional de mantenimiento usada en la industria venezolana, recomienda inspeccionar con la mayor carga posible y con no menos de 40 % de la carga nominal del equipo.
+</Revision>
+
+Lo que se evalúa no es la temperatura del punto, sino su calentamiento: el delta T (ΔT). Hay dos comparaciones:
+
+- **Entre componentes similares con carga similar**: el mismo punto en las tres fases, como los terminales de salida de un interruptor automático (breaker). Es la más confiable: el aire, la superficie y la emisividad son iguales para todos.
+- **Sobre el aire ambiente**: el componente menos la temperatura del aire junto al equipo, medida con un termómetro. Sirve cuando no hay con qué comparar, como en un empalme único.
+
+El patrón también habla. Si el calor nace en el terminal y baja por el cable, como en la figura, sospecha de la conexión. Si los tres cables están tibios de punta a punta, sospecha de sobrecarga y compara la corriente con la ampacidad. Y si una fase está más fría que las otras, quizá no lleva corriente: un fusible fundido o un contacto abierto.
+
+<Figura src="./img/m2-l07-f02.svg" alt="Termograma esquemático de la salida de un interruptor trifásico -Q3. Con corrientes parecidas (21, 22 y 20 A), los puntos medidos sobre el aislamiento marcan 41 °C en L1, 67 °C en L2 y 40 °C en L3. El calor máximo está en el terminal de L2 y baja por su cable; el aire junto al tablero está a 33 °C." pie="Termograma esquemático de un terminal flojo: el calor nace en el borne de L2 y se disipa por su cable. L1 y L3, con la misma carga, sirven de referencia." />
+
+<Revision id="m2-l07-r04" tipo="normativa" severidad="baja" ref="ANSI/NETA MTS, Tabla 100.18, notas" confianza="media" estado="pendiente" motivo="Nota de la tabla NETA tomada de fuentes secundarias (archivo neta-termografia); la corrección con el cuadrado de la corriente es una aproximación de uso común.">
+Con carga parcial, puedes estimar el ΔT a otra carga. Es una aproximación: las notas de la tabla de NETA dicen que el calentamiento depende, más o menos, del cuadrado de la corriente. No extrapoles desde cargas muy bajas.
+</Revision>
+
+<Formula nombre="Estimación del ΔT a otra carga" variables={[{s:'\\Delta T_2', d:'ΔT estimado a la nueva corriente', u:'°C'}, {s:'\\Delta T_1', d:'ΔT medido', u:'°C'}, {s:'I_1', d:'corriente durante la medición', u:'A'}, {s:'I_2', d:'corriente para la que estimas', u:'A'}]}>
+
+$$
+\Delta T_2 \approx \Delta T_1 \cdot \left( \frac{I_2}{I_1} \right)^2
+$$
+
+</Formula>
+
+<Comprueba pregunta="Una inspección hecha con 20 % de la carga nominal no muestra puntos calientes. ¿Puedes dar el tablero por bueno?">No. Con 20 % de la carga, el calor por efecto Joule es apenas $(0{,}2)^2 = 0{,}04$, un 4 % del de plena carga: un defecto serio puede pasar inadvertido. Repite la inspección con más carga.</Comprueba>
+
+## Criterios de severidad: qué hacer con cada ΔT
+
+La InterNational Electrical Testing Association (NETA) publica en su norma de mantenimiento ANSI/NETA MTS una tabla de acciones sugeridas según el ΔT. Es una referencia internacional usada en la industria venezolana, no una ley ni parte del Código Eléctrico Nacional (CEN, FONDONORMA 200:2009).
+
+<Tabla titulo="Acción sugerida según el ΔT medido" fuente="ANSI/NETA MTS, Tabla 100.18; traducción propia">
+
+| ΔT entre componentes similares | ΔT sobre el aire ambiente | Acción sugerida |
+|---|---|---|
+| <ValorTabla tabla="neta-termografia" fila="entre-componentes 1–3" columna="delta_t" /> | <ValorTabla tabla="neta-termografia" fila="sobre-ambiente 1–10" columna="delta_t" /> | <ValorTabla tabla="neta-termografia" fila="entre-componentes 1–3" columna="accion" /> |
+| <ValorTabla tabla="neta-termografia" fila="entre-componentes 4–15" columna="delta_t" /> | <ValorTabla tabla="neta-termografia" fila="sobre-ambiente 11–20" columna="delta_t" /> | <ValorTabla tabla="neta-termografia" fila="entre-componentes 4–15" columna="accion" /> |
+| No aplica | <ValorTabla tabla="neta-termografia" fila="sobre-ambiente 21–40" columna="delta_t" /> | <ValorTabla tabla="neta-termografia" fila="sobre-ambiente 21–40" columna="accion" /> |
+| <ValorTabla tabla="neta-termografia" fila="entre-componentes >15" columna="delta_t" /> | <ValorTabla tabla="neta-termografia" fila="sobre-ambiente >40" columna="delta_t" /> | <ValorTabla tabla="neta-termografia" fila="entre-componentes >15" columna="accion" /> |
+
+</Tabla>
+
+Lee la tabla por columnas. Un ΔT entre componentes se clasifica con la primera y un ΔT sobre el ambiente, con la segunda: no son intercambiables. Por ejemplo, 10 °C entre dos fases cae en la fila de probable deficiencia; los mismos 10 °C sobre el aire, apenas en la de posible deficiencia. La acción de monitorear solo existe en la columna del ambiente.
+
+<Revision id="m2-l07-r05" tipo="normativa" severidad="media" ref="ANSI/NETA MTS, Tabla 100.18" confianza="media" estado="pendiente" motivo="La tabla no fija plazos ni dice qué hacer cuando los dos criterios dan acciones distintas; tomar la acción más severa es el criterio conservador del curso.">
+NETA no fija plazos: cada planta los define según lo crítico del equipo. Y si las dos comparaciones dan acciones distintas, actúa según la más severa.
+</Revision>
+
+Además del ΔT, mira la temperatura absoluta: ningún punto debe pasar la temperatura nominal de los terminales ni la del aislamiento del conductor, que verás en M3-L04.
+
+<Comprueba pregunta="Entre los terminales de dos fases con la misma carga mides un ΔT de 12 °C. ¿Con qué columna lo clasificas y qué acción sugiere la tabla?">Con la de componentes similares, porque comparas fase con fase. 12 °C cae en el rango de <ValorTabla tabla="neta-termografia" fila="entre-componentes 4–15" columna="delta_t" />: «<ValorTabla tabla="neta-termografia" fila="entre-componentes 4–15" columna="accion" />». En la práctica, se programa para la próxima parada.</Comprueba>
+
+## Planificar la ruta y abrir tableros con seguridad
+
+Una inspección útil se prepara en la oficina. Con el diagrama unifilar, haz la lista de equipos y ordénala como una ruta: de la acometida hacia las cargas, o por áreas. Lleva el informe anterior: un punto que sube de una inspección a otra merece atención aunque su ΔT todavía sea bajo.
+
+<Pasos>
+1. Prepara la lista de equipos, los permisos, el EPP y la hora de mayor carga.
+2. Configura en la cámara la emisividad y la temperatura reflejada.
+3. En cada equipo, anota la corriente de cada fase (con la pinza o el amperímetro del tablero) y la temperatura del aire.
+4. Toma el termograma y una foto visible, con la ubicación exacta: tablero, equipo, fase y borne.
+5. Calcula los ΔT y clasifica cada hallazgo con la tabla.
+6. Entrega el informe y, después de cada reparación, repite la inspección con carga.
+</Pasos>
+
+En los motores, compara la carcasa con la de motores iguales con carga parecida. Un cojinete más caliente que el resto apunta a lubricación o alineación; toda la carcasa caliente, a sobrecarga, ventilación obstruida o desbalance de tensión (M2-L03). La caja de bornes se inspecciona cerrada: la cámara solo mide su superficie exterior.
+
+<Figura src="./img/m2-l07-f03.svg" alt="Ruta de inspección en seis paradas, de la acometida hacia las cargas: 1, transformador y acometida; 2, tablero principal, por ventana infrarroja; 3, centro de control de motores; 4, tableros de distribución; 5, motores, con la caja de bornes cerrada; 6, informe con ΔT, criterio, acción y fotos. Antes de salir: unifilar, lista de equipos, permisos, EPP y hora de mayor carga. En cada punto: corriente, aire, emisividad, temperatura reflejada y ubicación." pie="Ruta de inspección típica de una planta. El orden puede ser por áreas; lo importante es no saltarse equipos y anotar los mismos datos en cada punto." />
+
+Lo más peligroso de la ruta no es tomar la imagen: es abrir el tablero.
+
+<Revision id="m2-l07-r06" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), Tabla 130.5(C)" confianza="media" estado="pendiente" motivo="Resumen de la tabla de probabilidad de arco eléctrico de la NFPA 70E 2024; cotejar con la edición 2027.">
+La NFPA 70E (edición 2024) considera que la termografía hecha fuera de la frontera de aproximación restringida, sin abrir puertas ni tapas, no tiene probabilidad de arco eléctrico. Abrir una puerta o quitar una tapa atornillada que deja expuestas partes con tensión sí la tiene, y exige personal calificado, evaluación de riesgos y EPP para arco <Norma ref="NFPA 70E (2024), Tabla 130.5(C)" />.
+</Revision>
+
+<Revision id="m2-l07-r07" tipo="fabricante" severidad="media" ref="Instrucciones del fabricante de la ventana" confianza="media" estado="pendiente" motivo="El factor de transmisión depende del material de la ventana y lo da su fabricante.">
+Por eso conviene instalar ventanas infrarrojas en las tapas de los tableros que se inspeccionan seguido: permiten tomar la imagen con todo cerrado. La ventana deja pasar solo una parte de la radiación: configura en la cámara su factor de transmisión, según el fabricante, o leerás temperaturas más bajas que las reales.
+</Revision>
+
+<Comprueba pregunta="¿Por qué la ruta se recorre en la hora de mayor producción y no un lunes a las 6 de la mañana, con la planta arrancando?">Porque el calor crece con $I^2$: con la planta arrancando, la carga es baja y un terminal flojo puede pasar por sano.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Terminal caliente en el centro de control de motores" verificar={[{expr:'22/34*100', esperado:64.7}, {expr:'67-41', esperado:26}, {expr:'67-33', esperado:34}, {expr:'26*(34/22)^2', esperado:62.1}]}>
+  <Datos>Interruptor -Q3 de una bomba, en un centro de control de motores (CCM) de 480 V · corriente de placa del motor 34 A · pinza: L1 21 A, L2 22 A, L3 20 A · termograma sobre el aislamiento de los cables a la salida de -Q3, con ε = 0,95: L1 41 °C, L2 67 °C, L3 40 °C · aire junto al CCM: 33 °C.</Datos>
+  <Paso n="1" titulo="Revisa si la carga sirve para evaluar">$\dfrac{22\ \text{A}}{34\ \text{A}} \cdot 100 = 64{,}7\ \%$ <Porque>Está por encima del 40 % recomendado, y las tres fases llevan corrientes parecidas: puedes compararlas entre sí.</Porque></Paso>
+  <Paso n="2" titulo="ΔT entre componentes similares">$\Delta T = 67\ ^\circ\text{C} - 41\ ^\circ\text{C} = 26\ ^\circ\text{C}$, en el rango de <ValorTabla tabla="neta-termografia" fila="entre-componentes >15" columna="delta_t" />: «<ValorTabla tabla="neta-termografia" fila="entre-componentes >15" columna="accion" />». <Porque>L1 es el mismo punto, en el mismo aparato y con casi la misma corriente: es la referencia natural. L3, a 40 °C, confirma que esa referencia es normal.</Porque></Paso>
+  <Paso n="3" titulo="ΔT sobre el aire ambiente">$\Delta T = 67\ ^\circ\text{C} - 33\ ^\circ\text{C} = 34\ ^\circ\text{C}$, en el rango de <ValorTabla tabla="neta-termografia" fila="sobre-ambiente 21–40" columna="delta_t" />: «<ValorTabla tabla="neta-termografia" fila="sobre-ambiente 21–40" columna="accion" />». <Porque>Es la segunda comparación, y se lee en la columna del ambiente, no en la de componentes.</Porque></Paso>
+  <Paso n="4" titulo="Decide y estima a plena carga">Las dos acciones no coinciden: manda la más severa, reparar de inmediato. A plena carga, el ΔT entre fases sería del orden de $26\ ^\circ\text{C} \cdot \left( \dfrac{34\ \text{A}}{22\ \text{A}} \right)^2 \approx 62{,}1\ ^\circ\text{C}$. <Porque>La estimación con el cuadrado de la corriente es aproximada, pero muestra que el terminal empeora justo cuando la bomba más trabaja.</Porque></Paso>
+  <Resultado>ΔT entre fases: 26 °C; sobre el ambiente: 34 °C. Acción: reparar de inmediato, en una parada lo antes posible. <Revision id="m2-l07-r08" tipo="fabricante" severidad="baja" ref="Instrucciones del fabricante del interruptor" confianza="alta" estado="pendiente" motivo="El par de apriete de cada terminal lo fija el fabricante del aparato.">Con el equipo sin tensión y bloqueado, se revisa el terminal, se limpia y se aprieta al par que indica el fabricante; si está dañado, se cambia.</Revision></Resultado>
+  <Comprobacion>L1 y L3 difieren apenas 1 °C con corrientes parecidas: la referencia es buena ✓. Solo L2 está caliente y el calor nace en el terminal: es la conexión, no una sobrecarga, que calentaría las tres fases ✓. Después de reparar, se repite el termograma con carga.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Interruptor de un tablero de distribución, visto por una ventana infrarroja">
+  <Paso n="1" visible>Termograma de los terminales de salida de un interruptor de 100 A, tomado por una ventana infrarroja con su transmisión configurada: L1 39 °C, L2 39 °C, L3 45 °C. Corrientes: 58, 60 y 59 A. Aire junto al tablero: 30 °C. Las corrientes son parecidas, así que puedes comparar fase con fase.</Paso>
+  <Paso n="2" oculto respuesta="6" unidad="°C" tolerancia="0.5">Calcula el ΔT entre componentes similares: L3 contra L1 o L2.</Paso>
+  <Paso n="3" oculto pregunta="Calcula también el ΔT sobre el aire. ¿Qué acción sugiere la tabla con cada comparación?">Entre fases, 6 °C: rango de <ValorTabla tabla="neta-termografia" fila="entre-componentes 4–15" columna="delta_t" />. Sobre el aire, 45 − 30 = 15 °C: rango de <ValorTabla tabla="neta-termografia" fila="sobre-ambiente 11–20" columna="delta_t" />. Las dos columnas coinciden: «<ValorTabla tabla="neta-termografia" fila="sobre-ambiente 11–20" columna="accion" />». Prográmalo para la próxima parada y vigila la tendencia hasta entonces.</Paso>
+  <Paso n="4" oculto pregunta="Si la pinza hubiera marcado solo un 25 % de la carga nominal, ¿darías por buena esta evaluación?">No. Estaría por debajo del 40 % recomendado. Como el calor crece con $I^2$, a plena carga el ΔT podría ser varias veces mayor: según la aproximación, hasta $(1 / 0{,}25)^2 = 16$ veces. Repite la inspección con más carga antes de clasificar.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m2-l07-r09" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Descripción general de las condiciones de operación en plantas venezolanas, sin fuente estadística; regionalismo «bajón».">
+En muchas plantas del país los cuartos eléctricos no tienen aire acondicionado, y el aire pasa de 35 °C buena parte del año, sobre todo en el Zulia y en el oriente: un mismo defecto llega antes a una temperatura peligrosa. Además, los cortes y los huecos de tensión («bajones») son frecuentes en muchas zonas.
+</Revision>
+
+Cada corte, arranque y parada calienta y enfría las conexiones, y esos ciclos las van aflojando. En la costa, el aire salino oxida los terminales.
+
+<Revision id="m2-l07-r10" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Uso de conductores de aluminio en acometidas y alimentadores de plantas venezolanas; confirmar con la práctica local.">
+En acometidas y alimentadores es común el conductor de aluminio. Una unión de aluminio con cobre sin terminal bimetálico ni compuesto antioxidante es una fuente clásica de puntos calientes: inclúyela siempre en la ruta.
+</Revision>
+
+Si la planta contrata la inspección, exige para cada punto la carga, la emisividad usada, el ΔT, el criterio, la acción, el termograma y la foto visible. Una imagen sin esos datos no permite decidir.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="Arco eléctrico al abrir tableros">
+- <Revision id="m2-l07-r11" tipo="seguridad" severidad="alta" ref="NFPA 70E (2024), Artículo 130" confianza="media" estado="pendiente" motivo="Resumen de los requisitos de la NFPA 70E 2024 para trabajar cerca de partes con tensión; cotejar con la edición 2027 y con el procedimiento de la planta.">Abrir puertas o quitar tapas de un tablero con tensión lo hace solo personal calificado, con evaluación de riesgos de choque y de arco, el EPP para arco que indique la etiqueta del equipo o el estudio de arco, y el permiso que exija el procedimiento de la planta. Con la cámara y las manos, quédate fuera de la frontera de aproximación restringida (M6-L06).</Revision>
+- Si puedes, inspecciona por ventanas infrarrojas o con las puertas cerradas. Nunca metas la cámara ni la mano en el tablero.
+- La cámara no detecta tensión: un componente frío puede estar energizado.
+- <Revision id="m2-l07-r12" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de trabajo sin tensión; el procedimiento completo se trata en M6-L03 y M6-L04.">Un hallazgo nunca se corrige con tensión: reapretar un terminal energizado puede iniciar un arco. Se repara con el equipo sin tensión, bloqueado y etiquetado, después de verificar la ausencia de tensión (M6-L03 y M6-L04).</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Confiar en la lectura de un metal brillante** → su emisividad es baja y la cámara ve el reflejo. Mide sobre el aislamiento, la pintura o una cinta.
+- **Inspeccionar con poca carga** → el calor crece con $I^2$ y los defectos se esconden. Busca la hora de mayor carga y anota la corriente.
+- **Comparar fases con corrientes muy distintas** → la fase más cargada se calienta más aunque esté sana. Mide con la pinza antes de culpar a la conexión.
+- **Leer el ΔT en la columna equivocada o por el color** → cada comparación tiene su columna. Y el color depende de la escala que fijó la cámara: lee el valor del punto.
+</ErroresComunes>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- La cámara mide radiación, no temperatura: configura la emisividad y la temperatura reflejada, y mide sobre superficies de emisividad alta.
+- Una conexión floja se calienta por efecto Joule ($I^2 \cdot R$): inspecciona con la mayor carga posible y anota la corriente de cada fase.
+- El ΔT se calcula contra un componente similar con carga similar o contra el aire ambiente; cada comparación tiene su columna en la tabla.
+- La tabla de NETA sugiere una acción para cada rango de ΔT; si las dos comparaciones difieren, manda la más severa.
+- Abrir un tablero con tensión expone al arco eléctrico: prefiere las ventanas infrarrojas y repara siempre sin tensión y con bloqueo.
+</Resumen>
+
+<FichaDescarga id="f19-termografia" />
+
+## Normas y fuentes
+
+Todas son referencias internacionales usadas en la industria venezolana; ninguna es ley en Venezuela.
+
+- ANSI/NETA MTS, pruebas de mantenimiento de equipos eléctricos: Tabla 100.18, acciones según el ΔT.
+- NFPA 70B (edición 2023), mantenimiento de equipos eléctricos: inspección termográfica y carga.
+- NFPA 70E (edición 2024), seguridad eléctrica en el trabajo: Tabla 130.5(C), probabilidad de arco por tarea.
+- ISO 18434-1:2008, termografía para el monitoreo de condición de máquinas: procedimientos generales.
+- ASTM E1934, examen de equipos eléctricos y mecánicos con termografía infrarroja.
+- ASTM E1862, medición y compensación de la temperatura reflejada.

@@ -1,0 +1,6 @@
+# Términos que usa M3-L05 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario.
+- termino: "impedancia eficaz"
+  categoria: instalaciones
+  ingles: "effective impedance"
+  definicion: "Impedancia de un conductor que combina su resistencia y su reactancia según el factor de potencia de la carga (Z = R·cos φ + X_L·sen φ); se usa para calcular la caída de tensión con la Tabla 9 del CEN."

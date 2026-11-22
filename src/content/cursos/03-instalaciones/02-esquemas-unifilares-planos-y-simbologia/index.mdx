@@ -1,0 +1,233 @@
+---
+codigo: M3-L02
+titulo: "Esquemas unifilares, multifilares y planos (NTF 398)"
+descripcion: "Lee y dibuja el unifilar, el multifilar y el plano de una instalación pequeña, y arma su cuadro de cargas con las fases balanceadas."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 11
+objetivos:
+  - "Distinguir el esquema unifilar, el multifilar y el funcional, y elegir cuál consultar para cada tarea."
+  - "Leer el unifilar de un taller desde la acometida hasta los circuitos ramales y separar los alimentadores de los circuitos ramales."
+  - "Interpretar un plano de planta con su leyenda y ubicar en él las salidas de cada circuito."
+  - "Elaborar el cuadro de cargas de un subtablero de 120/240 V y calcular y corregir el desbalance entre sus fases."
+terminosClave:
+  - { slug: esquema-unifilar, definicion: "Esquema que representa con una sola línea todos los conductores de un circuito y muestra cómo se reparte la energía desde la fuente hasta las cargas." }
+  - { slug: alimentador, definicion: "Conductores que van desde la acometida u otra fuente hasta el último dispositivo de sobrecorriente que protege los circuitos ramales." }
+  - { slug: circuito-ramal, definicion: "Conductores que van desde el último dispositivo de sobrecorriente hasta las salidas: tomacorrientes, luminarias o equipos." }
+  - { slug: cuadro-de-cargas, definicion: "Tabla de un tablero con cada circuito, su carga en VA, sus polos y la fase a la que se conecta, con los totales por fase." }
+  - { slug: balance-de-cargas, definicion: "Reparto de los circuitos entre las fases de un tablero para que cada fase lleve una carga parecida." }
+prerrequisitos: [M1-L08, M1-L09, M3-L01]
+repasoDe: [M1-L08, M1-L09, M3-L01]
+herramientas:
+  - { tipo: calculadora, id: ley-de-ohm-y-potencia }
+practicas: [P05]
+fichas: [F05]
+normas: ["CEN, Sección 100", "CEN, Sección 210", "CEN, Sección 215", "CEN, Sección 220.14(I)", "NTF 398:2011", "NTF 391:2011", "IEC 60617"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+Un taller de carpintería de Barquisimeto compró una sierra de banco de 240 V, y el dueño le pide al electricista: «conéctala en el tablero, que hay espacio». El tablero no tiene directorio y nadie sabe qué alimenta cada interruptor. Con el unifilar, el plano y el cuadro de cargas sabría en diez minutos de dónde sale cada circuito y qué fase va más cargada. Sin ellos, adivina.
+
+## Antes de empezar
+
+<Comprueba pregunta="Una carga toma 10 A a 120 V con un factor de potencia de 0,8. ¿Cuántos VA y cuántos W consume? ¿Cuál de las dos potencias determina la corriente?">$S = V \cdot I = 120\ \text{V} \cdot 10\ \text{A} = 1200\ \text{VA}$ y $P = S \cdot \text{FP} = 960\ \text{W}$. La corriente depende de la potencia aparente: por eso conductores, tableros y transformadores se calculan en VA (M1-L08).</Comprueba>
+
+<Comprueba pregunta="En un sistema de 120/240 V monofásico trifilar, ¿qué tensión mides entre L1 y N, entre L2 y N y entre L1 y L2?">120 V, 120 V y 240 V. Las cargas de 120 V van entre una fase y el neutro; las de 240 V, entre L1 y L2, sin neutro (M1-L09).</Comprueba>
+
+## Tres maneras de dibujar la misma instalación
+
+Una instalación se documenta con varios dibujos, y cada uno responde a una pregunta distinta.
+
+El **esquema unifilar** dibuja con una sola línea todos los conductores de un circuito, sean dos, tres o cuatro. Muestra la jerarquía: de qué fuente sale la energía, qué protección tiene cada derivación y qué tablero alimenta a cuál. Junto a cada línea se anotan los polos y la capacidad de la protección y el calibre; unas rayitas cruzadas indican cuántos conductores hay.
+
+El **esquema multifilar** dibuja cada conductor por separado: las fases, el neutro y el conductor de puesta a tierra de equipos (T), cada uno con su barra y su borne. Lo consultas para cablear un tablero o para saber de qué fase sale un circuito y dónde termina su neutro. Ocupa mucho espacio, así que se hace solo para la parte que lo necesita.
+
+El **esquema funcional** (o desarrollado) muestra cómo trabaja un circuito, no por dónde van los cables. Es el de los mandos de motores, con la simbología IEC 60617 que verás en M5-L01.
+
+<Figura src="./img/m3-l02-f01.svg" alt="El circuito C2 del subtablero ST-1 en dos versiones. En el unifilar, una sola línea sale del interruptor C2 de 1P y 20 A, lleva tres marcas (fase, neutro y tierra, de 12 AWG) y llega a dos tomacorrientes dobles. En el multifilar, la fase sale de la barra L1 a través del interruptor C2, el neutro sale de la barra N y la tierra de la barra T, y los tres conductores pasan por los bornes de los dos tomacorrientes." pie="El mismo circuito en unifilar y en multifilar. El unifilar dice qué protege a qué; el multifilar, a qué barra y a qué borne llega cada conductor." />
+
+<Comprueba pregunta="Debes comprobar que el neutro del circuito C2 llega a la barra de neutro del ST-1 y no a la de tierra. ¿Qué esquema consultas y por qué?">El multifilar: es el único que dibuja el neutro y la tierra como conductores separados, cada uno con su barra. En el unifilar solo verías una línea con tres marcas.</Comprueba>
+
+## El unifilar de un taller, de la acometida a los circuitos
+
+El unifilar se lee como el agua en una tubería: de la fuente hacia las cargas. En la figura, la energía llega del transformador de distribución de la empresa eléctrica por la acometida, pasa por el medidor y entra al tablero principal (TP) por el interruptor principal de 2 polos (2P) y 100 A.
+
+Del TP salen dos alimentadores: uno de 60 A hacia el subtablero del taller (ST-1) y otro de 40 A hacia el de la oficina (ST-2). Del ST-1 salen seis circuitos ramales, cada uno con su propia protección: alumbrado, dos de tomacorrientes, el esmeril, el compresor y la sierra.
+
+Por eso el unifilar te dice qué se apaga cuando algo dispara. Si abre el interruptor de 60 A, todo el ST-1 queda sin energía y la oficina sigue trabajando. Si abre el C5, solo se para el compresor.
+
+<Figura src="./img/m3-l02-f02.svg" alt="Unifilar del taller leído de arriba abajo: transformador de distribución de 13,8 kV a 120/240 V de la empresa eléctrica, acometida de tres conductores (L1, L2 y N), medidor de energía e interruptor principal de 2P y 100 A, que alimenta el tablero principal TP. Del TP salen dos alimentadores: uno por un interruptor de 2P y 60 A, con L1, L2 y N de 6 AWG y tierra de 10 AWG, hacia el subtablero ST-1 del taller, y otro de 2P y 40 A hacia el subtablero ST-2 de la oficina. Del ST-1 salen seis circuitos ramales: C1 alumbrado, C2 tomacorrientes del banco, C3 tomacorrientes de pared y C4 esmeril, de 1P y 20 A; C5 compresor de 240 V, de 2P y 30 A, y C6 sierra de 240 V, de 2P y 20 A." pie="Unifilar de un taller pequeño. Capacidades y calibres de ejemplo: su selección se ve en M3-L04, M3-L07 y M4-L05." />
+
+<Revision id="m3-l02-r01" tipo="normativa" severidad="media" ref="CEN, Secciones 100, 210 y 215" confianza="media" estado="pendiente" motivo="Definiciones de la Sección 100 resumidas a partir del NEC 2005/2008, en que se basa el CEN 2009; confirmar la redacción contra el texto del CEN 2009.">
+El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) separa los dos tipos de conductores. El alimentador va desde el equipo de acometida u otra fuente hasta el último dispositivo de sobrecorriente antes de los circuitos ramales (Sección 215). El circuito ramal va desde ese último dispositivo hasta las salidas (Sección 210) <Norma ref="CEN, Secciones 100, 210 y 215" />.
+</Revision>
+
+<Revision id="m3-l02-r02" tipo="tabla" severidad="alta" ref="CEN, Tablas 310.16 y 250.122" confianza="alta" estado="pendiente" motivo="Valores de las tablas cen-310-16 y cen-250-122, sin verificar contra el CEN impreso; la figura m3-l02-f02 usa esos mismos calibres.">
+Los calibres de la figura cuadran con las tablas del CEN: el 6 AWG (13,3 mm²) de cobre a 75 °C admite <ValorTabla tabla="cen-310-16" fila="6 AWG" columna="cu75" /> A, más que los 60 A de su protección, y para 60 A la tierra de equipos de cobre es de <ValorTabla tabla="cen-250-122" fila="60" columna="cobre" /> AWG.
+</Revision>
+
+Para dibujar un unifilar, baja desde la fuente nivel por nivel: cada tablero es una barra; cada protección, un símbolo con sus polos y su capacidad, y cada línea lleva sus marcas, su calibre y, al final, el nombre de la carga.
+
+<Revision id="m3-l02-r03" tipo="normativa" severidad="media" ref="NTF 391:2011" confianza="baja" estado="pendiente" motivo="No se tuvo el texto de la NTF 391:2011. Los símbolos de la figura m3-l02-f02 (transformador, medidor, interruptor en arco, barra) son de uso común y deben cotejarse con esa norma.">
+Los símbolos de los unifilares de potencia los recoge la NTF 391:2011, «Símbolos gráficos aplicados a sistemas de potencia». Muchos proyectistas dibujan el interruptor automático como un arco sobre la línea, como en la figura.
+</Revision>
+
+<Comprueba pregunta="Los conductores que van del interruptor de 60 A del TP a las barras del ST-1, ¿son un alimentador o un circuito ramal? ¿Y los que van del interruptor C5 al compresor?">Los primeros son un alimentador: terminan en otro tablero, con más protecciones. Los segundos son un circuito ramal: salen del último dispositivo de sobrecorriente y llegan a la carga.</Comprueba>
+
+## El plano de planta y la simbología NTF 398
+
+El unifilar no dice dónde está cada cosa. Para eso está el plano de planta: la vista desde arriba del local, a escala, con cada salida y el tablero en su sitio, el recorrido de la tubería y el circuito de cada salida.
+
+Así se lee el plano de la figura:
+
+- La flecha es el retorno al tablero: «C2» indica que esos conductores llegan al interruptor C2 del ST-1.
+- Cada salida lleva al lado el número de su circuito. Así sabes qué interruptor abrir antes de trabajar en ella.
+- <Revision id="m3-l02-r04" tipo="normativa" severidad="media" ref="NTF 398:2011" confianza="media" estado="pendiente" motivo="Convención de líneas de la ANSI Y32.9, citada en la bibliografía de la NTF 398, y de la práctica común de planos; no se tuvo el texto de la NTF 398:2011 para cotejarla.">La línea continua es tubería embutida en techo o pared; la discontinua, en el piso. Lo habitual: alumbrado por techo y tomacorrientes por piso.</Revision>
+- La leyenda dice qué significa cada símbolo. Si un plano no la trae, pídela antes de construir.
+
+Un plano completo trae además el rótulo (proyecto, escala, fecha y profesional responsable) y casi siempre el cuadro de cargas de cada tablero.
+
+<Figura src="./img/m3-l02-f03.svg" alt="Plano de planta del taller. El subtablero ST-1 está en la pared izquierda, junto a la puerta. Seis luminarias en techo, en dos filas de tres, forman el circuito C1, unidas por tubería de techo, con un interruptor sencillo junto a la puerta. Cuatro tomacorrientes dobles sobre el banco de trabajo forman el C2 y cinco en las paredes derecha e inferior forman el C3, con tubería por piso. Un tomacorriente en la pared izquierda es el C4, del esmeril. Dos salidas especiales de 240 V alimentan el compresor (C5), en una esquina, y la sierra (C6), en el piso. Cada circuito termina en una flecha de retorno al tablero con su número, y la leyenda explica cada símbolo." pie="Plano de planta del taller con su leyenda. Confirma cada símbolo con la NTF 398 y con la leyenda de tu propio plano." />
+
+<Revision id="m3-l02-r05" tipo="normativa" severidad="media" ref="NTF 398:2011" confianza="media" estado="pendiente" motivo="Título y bibliografía (ANSI Y32.9) según el catálogo y el resumen de la norma; no se tuvo el texto completo. Los símbolos de la figura m3-l02-f03 son de uso común y deben cotejarse uno por uno con la NTF 398.">
+En Venezuela, los símbolos de los planos de edificaciones están en la NTF 398:2011, «Símbolos gráficos para instalaciones eléctricas en inmuebles» <Norma ref="NTF 398:2011" />. Su bibliografía es la norma estadounidense ANSI Y32.9, no la IEC 60617: por eso un plano se parece poco a un esquema de mando. Hay proyectistas que usan variantes, así que en cada plano manda su leyenda.
+</Revision>
+
+<Comprueba pregunta="En el plano, un tomacorriente de la pared derecha lleva el número 3 y la tubería que lo une con los demás es discontinua. ¿Qué te dice eso?">Que pertenece al circuito C3 del ST-1 y que su tubería va por el piso. Para trabajar en él abres el interruptor C3 y, antes de tocar, compruebas que no hay tensión.</Comprueba>
+
+## El cuadro de cargas y el balance de fases
+
+El cuadro de cargas es la tabla de un tablero: una fila por circuito, con su carga en voltamperios (VA), sus polos y su fase, y abajo los totales por fase. Se suma en VA porque la corriente, y con ella el calentamiento, depende de la potencia aparente.
+
+Así se obtienen los VA de cada circuito:
+
+- Alumbrado: la suma de las luminarias, según su placa.
+- Equipos con motor: tensión por corriente de placa. El compresor de 240 V y 12,5 A suma 3000 VA. Para conductores y protecciones de motores, el CEN usa sus tablas de corriente (M4-L05).
+- <Revision id="m3-l02-r06" tipo="normativa" severidad="media" ref="CEN, Sección 220.14(I)" confianza="media" estado="pendiente" motivo="Valor de 180 VA tomado del NEC 2005/2008 (220.14(I)); confirmar numeración y texto en el CEN 2009.">Tomacorrientes de uso general: el CEN los calcula a no menos de 180 VA por cada tomacorriente sencillo o múltiple montado en un mismo soporte <Norma ref="CEN, Sección 220.14(I)" />.</Revision>
+
+En 120/240 V, un circuito de 120 V carga una sola fase. Uno de 240 V (2P) toma la misma corriente por L1 y por L2, así que en el cuadro se anota la mitad de sus VA en cada fase.
+
+<Tabla titulo="Cuadro de cargas del ST-1 (120/240 V), con la asignación original de fases">
+
+| Circuito | Carga | Polos | VA | L1 (VA) | L2 (VA) |
+|---|---|---|---|---|---|
+| C1 | Alumbrado: 6 luminarias × 100 VA | 1P | 600 | 600 | — |
+| C2 | Tomacorrientes del banco: 4 × 180 VA | 1P | 720 | 720 | — |
+| C3 | Tomacorrientes de pared: 5 × 180 VA | 1P | 900 | 900 | — |
+| C4 | Esmeril: 120 V × 5,5 A | 1P | 660 | — | 660 |
+| C5 | Compresor: 240 V × 12,5 A | 2P | 3000 | 1500 | 1500 |
+| C6 | Sierra de banco: 240 V × 9,5 A | 2P | 2280 | 1140 | 1140 |
+| **Total** | | | **8160** | **4860** | **3300** |
+
+</Tabla>
+
+<Revision id="m3-l02-r07" tipo="fabricante" severidad="media" ref="Etiqueta e instrucciones del tablero" confianza="media" estado="pendiente" motivo="Disposición de barras habitual en tableros de 120/240 V tipo NEMA; varía según el fabricante y el modelo.">
+La fase de cada circuito depende de su posición en el tablero. En la mayoría de los de 120/240 V, las filas se alternan entre L1 y L2, y un 2P ocupa dos filas seguidas, una de cada fase. Confírmalo en la etiqueta del tablero.
+</Revision>
+
+<Figura src="./img/m3-l02-f05.svg" alt="Posiciones del subtablero ST-1 con la asignación original. Las filas se alternan entre las barras L1 y L2. Los interruptores de 2P del compresor C5 (3000 VA) y de la sierra C6 (2280 VA) ocupan una fila de L1 y otra de L2, con 1500 VA y 1140 VA por fase. En filas de L1 están C1 alumbrado (600 VA), C2 tomacorrientes del banco (720 VA) y C3 tomacorrientes de pared (900 VA); en una fila de L2 está C4 esmeril (660 VA). Quedan cuatro posiciones libres, tres de ellas en L2. Abajo, las sumas: L1 = 4860 VA, 40,5 A; L2 = 3300 VA, 27,5 A." pie="El cuadro de cargas dibujado sobre el tablero: cada circuito carga la fase de su fila; un 2P, las dos." />
+
+Balancear es repartir los circuitos de 120 V para que las fases sumen parecido. Así el alimentador y el transformador se aprovechan por igual, el neutro lleva menos corriente y las tensiones de las dos mitades se mantienen parejas. El desbalance se mide con la misma idea que el de tensión de M2-L03:
+
+<Formula nombre="Desbalance de carga entre fases" variables={[{s:'S_{\\text{prom}}', d:'promedio de las cargas de las fases', u:'VA'}, {s:'\\Delta S_{\\text{máx}}', d:'mayor diferencia entre la carga de una fase y el promedio, sin signo', u:'VA'}, {s:'D', d:'desbalance de carga', u:'%'}]}>
+
+$$
+D = \frac{\Delta S_{\text{máx}}}{S_{\text{prom}}} \cdot 100
+$$
+
+</Formula>
+
+<Revision id="m3-l02-r08" tipo="normativa" severidad="media" ref="CEN, Secciones 210, 215 y 220" confianza="media" estado="pendiente" motivo="Afirmación negativa (el CEN no fija un desbalance máximo entre fases) y alcance de la Sección 220; confirmar contra el texto del CEN 2009.">
+El CEN no fija un desbalance máximo entre fases: dejarlo bajo es buena práctica de diseño. Este cuadro suma la carga instalada; para dimensionar el alimentador, la Sección 220 aplica además factores de demanda.
+</Revision>
+
+<Comprueba pregunta="En el cuadro, ¿por qué el compresor aparece con 1500 VA en L1 y 1500 VA en L2, si consume 3000 VA?">Porque está conectado entre L1 y L2, a 240 V: sus 12,5 A pasan por las dos fases. En cada fase, 12,5 A a 120 V equivalen a 1500 VA. Si anotaras los 3000 VA en una sola fase, el cuadro mostraría un desbalance que no existe.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Corrientes, desbalance y rebalanceo del subtablero ST-1" verificar={[{expr:'600+720+900+3000/2+2280/2', esperado:4860}, {expr:'660+3000/2+2280/2', esperado:3300}, {expr:'4860/120', esperado:40.5}, {expr:'3300/120', esperado:27.5}, {expr:'1500/120', esperado:12.5}, {expr:'(4860+3300)/2', esperado:4080}, {expr:'4860-4080', esperado:780}, {expr:'(4860-4080)/4080*100', esperado:19.1}, {expr:'600+720+900', esperado:2220}, {expr:'(2220-660)/120', esperado:13}, {expr:'(4860-3300)/2', esperado:780}, {expr:'4860-720', esperado:4140}, {expr:'3300+720', esperado:4020}, {expr:'4140/120', esperado:34.5}, {expr:'4020/120', esperado:33.5}, {expr:'(4140-4080)/4080*100', esperado:1.5, tol:0.03}, {expr:'600+900', esperado:1500}, {expr:'720+660', esperado:1380}, {expr:'(1500-1380)/120', esperado:1}, {expr:'4140+4020', esperado:8160}]}>
+  <Datos>Cuadro de cargas del ST-1 (tabla anterior) · 120/240 V monofásico trifilar · L1 = 4860 VA · L2 = 3300 VA · cargas de 120 V: 2220 VA en L1 (C1, C2 y C3) y 660 VA en L2 (C4).</Datos>
+  <Paso n="1" titulo="Corriente de cada fase">$I_{L1} = \dfrac{4860\ \text{VA}}{120\ \text{V}} = 40{,}5\ \text{A}$ · $I_{L2} = \dfrac{3300\ \text{VA}}{120\ \text{V}} = 27{,}5\ \text{A}$ <Porque>Cada fase está a 120 V del neutro y el cuadro ya repartió las cargas de 240 V en mitades. Los 1500 VA del compresor en L1 dan $1500 / 120 = 12{,}5\ \text{A}$: su corriente de placa.</Porque></Paso>
+  <Paso n="2" titulo="Desbalance">$S_{\text{prom}} = \dfrac{(4860 + 3300)\ \text{VA}}{2} = 4080\ \text{VA}$ · $\Delta S_{\text{máx}} = 4860 - 4080 = 780\ \text{VA}$ · $D = \dfrac{780}{4080} \cdot 100 = 19{,}1\ \%$ <Porque>Casi 20 %: L1 trabaja mucho más que L2 sin necesidad.</Porque></Paso>
+  <Paso n="3" titulo="Corriente del neutro">$I_N = \dfrac{(2220 - 660)\ \text{VA}}{120\ \text{V}} = 13{,}0\ \text{A}$ <Porque>Por el neutro vuelve solo la diferencia entre las corrientes de 120 V de las dos fases; las cargas de 240 V no lo usan. Se supone que todas las cargas tienen un factor de potencia parecido.</Porque></Paso>
+  <Paso n="4" titulo="Elige qué circuito mover">Para igualar, L1 debe ceder $\dfrac{(4860 - 3300)\ \text{VA}}{2} = 780\ \text{VA}$. El circuito de 120 V de L1 más cercano a ese valor es C2, con 720 VA: pásalo a una posición libre de L2. <Porque>Solo se mueven circuitos de 120 V: los de 240 V ya cargan las dos fases por igual. En la figura del tablero hay tres posiciones libres en filas de L2.</Porque></Paso>
+  <Paso n="5" titulo="Nuevo reparto">L1 = 4860 − 720 = 4140 VA y L2 = 3300 + 720 = 4020 VA, así que $I_{L1} = 34{,}5\ \text{A}$ e $I_{L2} = 33{,}5\ \text{A}$. $D = \dfrac{4140 - 4080}{4080} \cdot 100 = 1{,}5\ \%$ e $I_N = \dfrac{(1500 - 1380)\ \text{VA}}{120\ \text{V}} = 1{,}0\ \text{A}$. <Porque>Ahora quedan en L1 los circuitos C1 y C3 (600 + 900 = 1500 VA de 120 V) y en L2, C2 y C4 (720 + 660 = 1380 VA).</Porque></Paso>
+  <Resultado>Pasa C2 a L2: L1 = 4140 VA (34,5 A), L2 = 4020 VA (33,5 A), desbalance de 1,5 % y unos 1,0 A en el neutro.</Resultado>
+  <Comprobacion>La carga total no cambia: 4140 VA + 4020 VA = 8160 VA ✓. Solo cambió su reparto, y la fase más cargada bajó de 40,5 A a 34,5 A.</Comprobacion>
+</EjemploResuelto>
+
+<Figura src="./img/m3-l02-f04.svg" alt="Gráfico de barras de la carga por fase del ST-1. Antes: L1 con 4860 VA (40,5 A) y L2 con 3300 VA (27,5 A), desbalance de 19,1 % y 13,0 A en el neutro. Después de pasar C2 a L2: L1 con 4140 VA (34,5 A) y L2 con 4020 VA (33,5 A), desbalance de 1,5 % y 1,0 A en el neutro. La línea del promedio está en 4080 VA." pie="Al pasar un solo circuito de fase, las dos fases quedan cerca del promedio y el neutro casi no lleva corriente." />
+
+## Ahora tú
+
+<EjemploGuiado titulo="Un circuito nuevo para el colector de polvo">
+  <Paso n="1" visible>El taller compra un colector de polvo de 120 V y 10 A de placa: 120 V × 10 A = 1200 VA. Será el circuito C7. El ST-1 ya está balanceado, con L1 = 4140 VA y L2 = 4020 VA.</Paso>
+  <Paso n="2" oculto pregunta="¿A qué fase conectas C7 para empezar, y por qué?">A L2, la menos cargada. L2 sube a 4020 + 1200 = 5220 VA y L1 sigue en 4140 VA.</Paso>
+  <Paso n="3" oculto respuesta="43.5" unidad="A" tolerancia="0.1">Calcula la corriente de L2 con el colector conectado: $I_{L2} = S_{L2} / 120\ \text{V}$.</Paso>
+  <Paso n="4" oculto respuesta="11.5" unidad="%" tolerancia="0.1">Calcula el desbalance. El promedio es (4140 + 5220) / 2 = 4680 VA.</Paso>
+  <Paso n="5" oculto pregunta="Con 11,5 % el reparto quedó mal. ¿Qué circuito de 120 V pasas de L2 a L1 para corregirlo?">L1 debe recibir (5220 − 4140) / 2 = 540 VA. En L2 hay tres circuitos de 120 V: C2 (720 VA), C4 (660 VA) y C7 (1200 VA). El más cercano a 540 VA es C4. Con C4 en L1 quedan L1 = 4800 VA y L2 = 4560 VA: un desbalance de 2,6 %.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m3-l02-r09" tipo="legal" severidad="media" ref="Ley de Ejercicio de la Ingeniería, la Arquitectura y Profesiones Afines" confianza="media" estado="pendiente" motivo="Práctica habitual de trámite ante la empresa de distribución y requisito de inscripción en el CIV (ver m3-l01-r14); los requisitos vigentes de CORPOELEC no se verificaron en una fuente oficial.">
+Para un servicio nuevo o un aumento de carga, la empresa de distribución suele pedir el proyecto eléctrico con su unifilar, sus planos y su cuadro de cargas, firmado por un ingeniero inscrito en el Colegio de Ingenieros de Venezuela (CIV), como viste en M3-L01.
+</Revision>
+
+En talleres y comercios es raro encontrar planos al día: lo normal es un plano viejo, un tablero sin directorio y circuitos añadidos con los años. Cuando modifiques algo, actualiza el plano y el cuadro: unos planos «como construido» valen más que el proyecto original.
+
+<Revision id="m3-l02-r10" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Regionalismos de uso en taller; confirmar su uso en el país.">
+En el habla de taller, el cuadro de cargas también se llama «planilla de cargas», y el interruptor automático, «breaker».
+</Revision>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Un plano no te dice si hay tensión">
+- <Revision id="m3-l02-r11" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de verificación de ausencia de tensión; el procedimiento completo de bloqueo y etiquetado se trata en el módulo 6 y la prueba vivo–muerto–vivo, en M2-L01.">Ni el plano ni el directorio garantizan que un circuito esté sin tensión: pueden estar desactualizados, o el circuito puede tener otra fuente, como un grupo electrógeno (planta eléctrica) o un sistema fotovoltaico. Antes de tocar, abre la protección, bloquéala y comprueba la ausencia de tensión con un probador verificado (M2-L01; procedimiento completo en el módulo 6).</Revision>
+- <Revision id="m3-l02-r12" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de trabajo sin tensión dentro de tableros; detalle en el módulo 6.">Pasar un circuito de una fase a otra es trabajo dentro del tablero: hazlo con el tablero sin tensión desde el interruptor que lo alimenta, nunca con las barras energizadas. En un tablero principal, los bornes de entrada del interruptor principal siguen con tensión aunque lo abras.</Revision>
+- Medir en un tablero con tensión es trabajo de personal calificado, con EPP y procedimiento.
+- Rotula cada cambio en el momento: el próximo electricista confiará en tu directorio.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Sumar vatios en lugar de voltamperios** → el cuadro va en VA; para un motor, tensión por corriente de placa, no sus HP o kW.
+- **Anotar toda la carga de un circuito de 240 V en una sola fase** → un 2P toma la misma corriente por L1 y por L2: la mitad de sus VA va en cada columna.
+- **Llamar «circuito ramal» a la línea que alimenta un subtablero** → es un alimentador; el ramal empieza en el último dispositivo de sobrecorriente.
+- **Leer un plano con la simbología IEC 60617 de los mandos** → los planos usan la NTF 398 y su leyenda; los mandos, la IEC 60617 (M5-L01).
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="ley-de-ohm-y-potencia">Elige «CA monofásica», escribe 120 V y 4860 W con FP = 1 (así vatios y voltamperios coinciden). Resultado esperado: 40,5 A, la corriente de L1 antes de balancear. Repite con 4140 W: 34,5 A.</Herramienta>
+
+En el taller, con instructor, cableas y verificas un circuito ramal como el C2 en la práctica P05.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El unifilar muestra con una línea por circuito de dónde viene la energía, qué protege cada derivación y qué tablero alimenta a cuál.
+- El multifilar dibuja cada conductor con su barra y su borne; el funcional explica cómo trabaja un mando (M5-L01).
+- El alimentador llega hasta el último dispositivo de sobrecorriente; de ahí a las salidas va el circuito ramal.
+- El plano de planta ubica cada salida y su circuito con los símbolos de la NTF 398; en cada plano manda su leyenda.
+- El cuadro de cargas suma VA por fase; las cargas de 240 V van mitad y mitad, y se balancea moviendo circuitos de 120 V.
+</Resumen>
+
+<FichaDescarga id="f05-simbologia-de-planos-ntf-398-ntf-391" />
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Sección 100 (definiciones de alimentador y circuito ramal), Sección 210 (circuitos ramales), Sección 215 (alimentadores), Sección 220.14(I) (carga de los tomacorrientes) y Tablas 250.122 y 310.16.
+- NTF 398:2011, Símbolos gráficos para instalaciones eléctricas en inmuebles (FONDONORMA).
+- NTF 391:2011, Símbolos gráficos aplicados a sistemas de potencia (FONDONORMA).
+- ANSI Y32.9, símbolos para planos eléctricos de edificaciones, citada en la bibliografía de la NTF 398. Referencia internacional.
+- IEC 60617: símbolos gráficos para esquemas (mandos del módulo 5).

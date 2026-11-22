@@ -1,0 +1,9 @@
+---
+/** <Norma ref="CEN, Sección 430.32(A)(1)" /> — chip de cita en línea. */
+interface Props {
+  ref: string;
+}
+const { ref } = Astro.props;
+if (!ref || !ref.trim()) throw new Error('<Norma>: falta «ref» (p. ej. «CEN, Sección 430.32(A)(1)»).');
+---
+<cite class="mx-norma" data-norma={ref.trim()}>{ref.trim()}</cite>

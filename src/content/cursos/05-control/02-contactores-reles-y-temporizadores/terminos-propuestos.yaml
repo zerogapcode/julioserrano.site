@@ -1,0 +1,34 @@
+# Términos que usa M5-L02 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: temporizador-multifuncion
+    termino: "temporizador multifunción"
+    ingles: "multifunction timer"
+    categoria: control
+    definicion: "Temporizador electrónico en el que se elige con un selector la función (a la conexión, a la desconexión, intermitente…) además del tiempo."
+    relacionados: [temporizador, temporizador-a-la-conexion, temporizador-a-la-desconexion]
+    leccion: M5-L02
+  - slug: durabilidad-electrica
+    termino: "durabilidad eléctrica"
+    ingles: "electrical durability"
+    categoria: control
+    definicion: "Número de maniobras con carga que soporta un contactor en una categoría de empleo dada antes de que sus contactos se gasten."
+    sinonimos: ["vida eléctrica"]
+    relacionados: [contactor, categoria-de-empleo, durabilidad-mecanica]
+    leccion: M5-L02
+  - slug: durabilidad-mecanica
+    termino: "durabilidad mecánica"
+    ingles: "mechanical durability"
+    categoria: control
+    definicion: "Número de maniobras sin carga que soporta el mecanismo de un contactor o relé."
+    sinonimos: ["vida mecánica"]
+    relacionados: [contactor, durabilidad-electrica]
+    leccion: M5-L02
+  - slug: contacto-temporizado
+    termino: "contacto temporizado"
+    ingles: "time-delay contact"
+    categoria: control
+    definicion: "Contacto de un temporizador que conmuta con retardo; se marca 15-16 (NC) o 15-18 (NA)."
+    sinonimos: ["contactos temporizados"]
+    relacionados: [temporizador, temporizador-a-la-conexion, temporizador-a-la-desconexion]
+    leccion: M5-L02

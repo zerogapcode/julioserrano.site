@@ -1,0 +1,171 @@
+---
+/**
+ * Página de módulo: «MÓDULO 05», título, descripción, BarraModulo (agente E), objetivos, lecciones
+ * con duración, prácticas, ejercicios, fichas, herramientas y el cuerpo de modulo.mdx (slot).
+ */
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/site/Breadcrumbs.astro';
+import Icono from '../components/site/Icono.astro';
+import MetaBusqueda from '../components/site/MetaBusqueda.astro';
+import ListaEntradas from '../components/curso/ListaEntradas.astro';
+import EstadoRevision from '../components/curso/EstadoRevision.astro';
+import { BarraModulo } from '../components/site/externos/BarraModulo.ts';
+import { cursoLd, etiquetaModulo, pendientes, retencionVisible, type Enlace, type ModuloNav } from '../components/curso/datos.ts';
+import { horas, minutos, plural, t } from '../i18n/ui.ts';
+
+// Estilos del contenido MDX (agente F).
+import '../styles/prose.css';
+
+interface Props {
+  modulo: ModuloNav;
+  practicas: Enlace[];
+  fichas: Enlace[];
+  series: Enlace[];
+  herramientas: Enlace[];
+  /** URL de la página de ejercicios si existe alguna serie pública. */
+  urlEjercicios?: string | undefined;
+  /** Hay cuerpo de modulo.mdx que mostrar (módulo público). */
+  conCuerpo?: boolean;
+  headings?: MarkdownHeading[];
+}
+const { modulo: m, practicas, fichas, series, herramientas, urlEjercicios, conCuerpo = false } = Astro.props;
+const migas = [
+  { nombre: 'Inicio', url: '/' },
+  { nombre: 'Cursos', url: '/cursos/' },
+  { nombre: `${etiquetaModulo(m.numero)}: ${m.tituloCorto}` },
+];
+const lecciones: Enlace[] = m.lecciones.map((l) => ({
+  titulo: l.titulo,
+  codigo: l.codigo,
+  url: l.publica ? l.url : undefined,
+  detalle: minutos(l.duracionMin),
+  leccionId: l.id,
+}));
+const primera = m.lecciones.find((l) => l.publica);
+const minutosTotales = m.lecciones.reduce((s, l) => s + l.duracionMin, 0);
+const ld = cursoLd(m);
+---
+<BaseLayout
+  titulo={`${etiquetaModulo(m.numero)}: ${m.tituloCorto}`}
+  descripcion={m.descripcion || m.titulo}
+  jsonld={ld}
+>
+  <Breadcrumbs migas={migas} />
+
+  <header class="pagina-cab mod-cab" data-pagefind-body>
+    <MetaBusqueda tipo="Módulo" modulo={m.tituloCorto} />
+    <p class="eyebrow mod-num">{`Módulo ${m.numeroTexto}`}</p>
+    <h1>{m.titulo}</h1>
+    {m.descripcion && <p class="lead">{m.descripcion}</p>}
+    <ul class="mod-meta" data-pagefind-ignore>
+      {m.nivel && <li><Icono nombre="progreso" tam={16} />{m.nivel}</li>}
+      <li><Icono nombre="reloj" tam={16} />{horas(m.horas)}<span class="visually-hidden"> estimadas</span></li>
+      <li><Icono nombre="lista" tam={16} />{plural(m.lecciones.length, 'lección', 'lecciones')}</li>
+      <li><EstadoRevision estado={m.entrada.data.estado} retencion={retencionVisible(m.entrada)} modo="insignias" /></li>
+    </ul>
+    <EstadoRevision
+      estado={m.entrada.data.estado}
+      pendientes={pendientes(m.entrada.body)}
+      retencion={retencionVisible(m.entrada)}
+      modo="avisos"
+    />
+    <div class="botonera" data-pagefind-ignore>
+      {primera && (
+        <a class="btn btn-primary" href={primera.url}>
+          {t('curso.empezar')}
+          <Icono nombre="flecha-der" tam={18} grosor={2.5} />
+        </a>
+      )}
+      {urlEjercicios && <a class="btn" href={urlEjercicios}>{t('curso.ejercicios')}</a>}
+    </div>
+    {BarraModulo && m.idsPublicos.length > 0 && (
+      <div class="mod-progreso" data-pagefind-ignore><BarraModulo modulo={m.slug} ids={m.idsPublicos} titulo={m.tituloCorto} /></div>
+    )}
+  </header>
+
+  <div class="mod-rejilla">
+    <div class="mod-principal">
+      {m.objetivos.length > 0 && (
+        <section class="mod-sec objetivos" aria-labelledby="mod-obj">
+          <h2 id="mod-obj" class="mod-sec-tit">{t('curso.objetivos')}:</h2>
+          <ul>{m.objetivos.map((o) => <li>{o}</li>)}</ul>
+        </section>
+      )}
+
+      <section class="mod-sec" aria-labelledby="mod-lec">
+        <div class="seccion-cab">
+          <h2 id="mod-lec">{t('curso.lecciones')}</h2>
+          <span class="seccion-nota">{minutosTotales > 0 ? `${minutos(minutosTotales)} en total` : ''}</span>
+        </div>
+        {lecciones.length > 0 ? (
+          <ListaEntradas items={lecciones} indicador ordenada etiqueta={`Lecciones del ${etiquetaModulo(m.numero)}`} />
+        ) : (
+          <p class="proximamente">{t('estado.proximamente')}</p>
+        )}
+      </section>
+
+      {conCuerpo && (
+        <section class="mod-sec mod-cuerpo" aria-label="Presentación del módulo">
+          <div class="prose" data-pagefind-body><slot /></div>
+        </section>
+      )}
+    </div>
+
+    <aside class="mod-lateral" aria-label="Material del módulo">
+      {practicas.length > 0 && (
+        <section class="mod-sec">
+          <h2 class="mod-lat-tit">{t('curso.practicas')}</h2>
+          <ListaEntradas items={practicas} indicador />
+        </section>
+      )}
+      {series.length > 0 && (
+        <section class="mod-sec">
+          <h2 class="mod-lat-tit">{t('curso.ejercicios')}</h2>
+          <ListaEntradas items={series} />
+        </section>
+      )}
+      {fichas.length > 0 && (
+        <section class="mod-sec">
+          <h2 class="mod-lat-tit">{t('curso.fichas')}</h2>
+          <ListaEntradas items={fichas} />
+        </section>
+      )}
+      {herramientas.length > 0 && (
+        <section class="mod-sec">
+          <h2 class="mod-lat-tit">Simuladores y calculadoras</h2>
+          <ListaEntradas items={herramientas} />
+        </section>
+      )}
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .mod-cab { gap: 16px; }
+  .mod-num { font-size: 15px; letter-spacing: .1em; }
+  .mod-meta {
+    list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+    font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--fg-2);
+  }
+  .mod-meta li { display: inline-flex; align-items: center; gap: 6px; }
+  .mod-meta :global(svg) { color: var(--accent); }
+  .mod-progreso { max-width: 560px; }
+
+  .mod-rejilla { display: grid; gap: 8px 48px; grid-template-columns: minmax(0, 1fr); padding: 8px 0 64px; }
+  .mod-principal, .mod-lateral { min-width: 0; display: flex; flex-direction: column; }
+  .mod-sec { padding: 28px 0 8px; display: flex; flex-direction: column; gap: 16px; }
+  .mod-sec-tit, .mod-lat-tit {
+    margin: 0; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .objetivos { border-left: 4px solid var(--accent); background: var(--panel); padding: 16px 20px; margin-top: 28px; }
+  .objetivos ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; color: var(--fg-2); font-size: 17px; }
+  .objetivos li::marker { color: var(--accent); }
+  .mod-cuerpo { max-width: 780px; }
+
+  @media (min-width: 1024px) {
+    .mod-rejilla { grid-template-columns: minmax(0, 1fr) 360px; }
+    .mod-lateral { padding-top: 0; }
+  }
+</style>

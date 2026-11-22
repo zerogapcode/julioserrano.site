@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 480 468" font-family="JetBrains Mono, monospace" font-size="12">
+  <title>Secuencia de bloqueo y etiquetado en ocho pasos, del inventario de energías al trabajo bajo bloqueo</title>
+  <circle cx="26" cy="30" r="15" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="26" y="35" text-anchor="middle" font-size="13" fill="var(--fg)">1</text>
+  <line x1="26" y1="45" x2="26" y2="72" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="54" y="28" font-size="13" fill="var(--fg)">Prepara e inventaría</text>
+  <text x="54" y="45" fill="var(--fg-2)">procedimiento escrito, energías, puntos de corte</text>
+  <circle cx="26" cy="87" r="15" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="26" y="92" text-anchor="middle" font-size="13" fill="var(--fg)">2</text>
+  <line x1="26" y1="102" x2="26" y2="129" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="54" y="85" font-size="13" fill="var(--fg)">Avisa</text>
+  <text x="54" y="102" fill="var(--fg-2)">operación, afectados y responsable del trabajo</text>
+  <circle cx="26" cy="144" r="15" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="26" y="149" text-anchor="middle" font-size="13" fill="var(--fg)">3</text>
+  <line x1="26" y1="159" x2="26" y2="186" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="54" y="142" font-size="13" fill="var(--fg)">Para con el mando normal</text>
+  <text x="54" y="159" fill="var(--fg-2)">paro del equipo; no abras el seccionador con carga</text>
+  <circle cx="26" cy="201" r="15" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="26" y="206" text-anchor="middle" font-size="13" fill="var(--fg)">4</text>
+  <line x1="26" y1="216" x2="26" y2="243" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="54" y="199" font-size="13" fill="var(--fg)">Aísla</text>
+  <text x="54" y="216" fill="var(--fg-2)">abre -Q1 y todas las fuentes, también el mando</text>
+  <circle cx="26" cy="258" r="15" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="26" y="263" text-anchor="middle" font-size="13" fill="var(--fg)">5</text>
+  <line x1="26" y1="273" x2="26" y2="300" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="54" y="256" font-size="13" fill="var(--fg)">Bloquea y etiqueta</text>
+  <text x="54" y="273" fill="var(--fg-2)">candado y tarjeta personales en cada punto</text>
+  <circle cx="26" cy="315" r="15" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="26" y="320" text-anchor="middle" font-size="13" fill="var(--fg)">6</text>
+  <line x1="26" y1="330" x2="26" y2="357" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="54" y="313" font-size="13" fill="var(--fg)">Controla la energía almacenada</text>
+  <text x="54" y="330" fill="var(--fg-2)">descarga, libera, purga, calza</text>
+  <circle cx="26" cy="372" r="15" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="26" y="377" text-anchor="middle" font-size="13" fill="var(--fg)">7</text>
+  <line x1="26" y1="387" x2="26" y2="414" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="54" y="370" font-size="13" fill="var(--fg)">Verifica</text>
+  <text x="54" y="387" fill="var(--fg-2)">intento de arranque y medición (prueba el probador)</text>
+  <circle cx="26" cy="429" r="15" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <text x="26" y="434" text-anchor="middle" font-size="13" fill="var(--fg)">8</text>
+  <text x="54" y="427" font-size="13" fill="var(--fg)">Trabaja bajo bloqueo</text>
+  <text x="54" y="444" fill="var(--fg-2)">al terminar, cada quien retira solo lo suyo</text>
+</svg>

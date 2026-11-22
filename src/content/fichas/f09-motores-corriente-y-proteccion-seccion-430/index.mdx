@@ -1,0 +1,56 @@
+---
+codigo: F09
+titulo: "Motores: corriente y protección (Sección 430)"
+descripcion: "Corriente a plena carga de la Tabla 430.250 para 208, 230 y 460 V, ruta de cálculo de conductores, sobrecarga, cortocircuito y desconectador, y Tabla 430.52."
+modulo: general
+lecciones: [M4-L05, M5-L03, M3-L07]
+paginas: 1
+orientacion: vertical
+estado: generado
+actualizado: 2026-11-21
+---
+
+## Corriente de tabla $I_t$
+
+<Revision id="f09-r01" tipo="tabla" severidad="alta" ref="CEN, Tabla 430.250" confianza="media" estado="pendiente" motivo="Valores de cen-430-250 (NEC 2008 cotejado con el CEN 2004), sin verificar contra el CEN 2009. Extracto de potencias y tensiones.">Trifásicos; la columna es la tensión nominal del motor, no la de la red (monofásicos: Tabla 430.248).</Revision>
+
+<Tabla titulo="Extracto de la Tabla 430.250: corriente a plena carga, en amperios, por potencia en hp">
+
+<table><tbody>
+<tr><th scope="col" align="left">hp</th><th scope="col" align="right">1/2</th><th scope="col" align="right">1</th><th scope="col" align="right">2</th><th scope="col" align="right">3</th><th scope="col" align="right">5</th><th scope="col" align="right">7 1/2</th><th scope="col" align="right">10</th><th scope="col" align="right">15</th><th scope="col" align="right">20</th><th scope="col" align="right">25</th><th scope="col" align="right">30</th><th scope="col" align="right">40</th><th scope="col" align="right">50</th><th scope="col" align="right">75</th><th scope="col" align="right">100</th></tr>
+<tr><th scope="row" align="left"><strong>208 V</strong></th><td align="right"><ValorTabla tabla="cen-430-250" fila="1/2" columna="v208" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="1" columna="v208" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="2" columna="v208" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="3" columna="v208" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="5" columna="v208" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="7 1/2" columna="v208" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="10" columna="v208" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="15" columna="v208" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="20" columna="v208" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="25" columna="v208" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="30" columna="v208" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="40" columna="v208" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="50" columna="v208" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="75" columna="v208" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="100" columna="v208" /></td></tr>
+<tr><th scope="row" align="left"><strong>230 V</strong></th><td align="right"><ValorTabla tabla="cen-430-250" fila="1/2" columna="v230" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="1" columna="v230" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="2" columna="v230" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="3" columna="v230" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="5" columna="v230" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="7 1/2" columna="v230" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="10" columna="v230" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="15" columna="v230" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="20" columna="v230" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="25" columna="v230" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="30" columna="v230" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="40" columna="v230" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="50" columna="v230" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="75" columna="v230" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="100" columna="v230" /></td></tr>
+<tr><th scope="row" align="left"><strong>460 V</strong></th><td align="right"><ValorTabla tabla="cen-430-250" fila="1/2" columna="v460" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="1" columna="v460" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="2" columna="v460" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="3" columna="v460" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="5" columna="v460" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="7 1/2" columna="v460" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="10" columna="v460" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="15" columna="v460" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="20" columna="v460" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="25" columna="v460" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="30" columna="v460" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="40" columna="v460" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="50" columna="v460" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="75" columna="v460" /></td><td align="right"><ValorTabla tabla="cen-430-250" fila="100" columna="v460" /></td></tr>
+</tbody></table>
+
+</Tabla>
+
+## Ruta de cálculo
+
+La corriente de placa $I_p$ solo se usa en la sobrecarga; todo lo demás sale de $I_t$.
+
+| Paso | Qué calculas | Regla | Sección |
+|---|---|---|---|
+| 1 | Conductores | <Revision id="f09-r02" tipo="normativa" severidad="alta" ref="CEN, Sección 430.22" confianza="media" estado="pendiente" motivo="Porcentaje del NEC 2005/2008; confirmar en el CEN 2009.">Ampacidad de al menos 125 % de $I_t$; columna según terminales (F07)</Revision> | 430.22; 110.14(C) |
+| 2 | Sobrecarga (relé) | <Revision id="f09-r03" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(A)(1) y (C)" confianza="media" estado="pendiente" motivo="Porcentajes del NEC 2005/2008; no hay transcripción de 430.32 en src/data/tablas para cotejarlos.">Máximo 125 % de $I_p$ con FS de 1,15 o más, o aumento de temperatura de 40 °C o menos; 115 % en los demás. Si no arranca: 140 % y 130 %</Revision>. Dial en $I_p$ | 430.32(A)(1), (C) |
+| 3 | Cortocircuito | <Revision id="f09-r04" tipo="normativa" severidad="alta" ref="CEN, Sección 430.52; Sección 240.6(A)" confianza="media" estado="pendiente" motivo="Regla de redondeo del NEC 2005/2008; confirmar en el CEN 2009.">$I_t$ por el porcentaje de la Tabla 430.52; si no es valor normalizado, el inmediato superior</Revision> | 430.52; 240.6(A) |
+| 4 | Desconectador | <Revision id="f09-r05" tipo="normativa" severidad="alta" ref="CEN, Secciones 430.102 y 430.110(A)" confianza="media" estado="pendiente" motivo="Porcentaje y distancia del NEC 2005/2008; confirmar en el CEN 2009.">Al menos 115 % de $I_t$; a la vista del controlador y a no más de 15 m</Revision> | 430.110(A); 430.102 |
+| 5 | Puesta a tierra | <Revision id="f09-r06" tipo="normativa" severidad="alta" ref="CEN, Sección 250.122" confianza="media" estado="pendiente" motivo="Resumen de 250.122(A) del NEC 2005/2008 y de las notas de cen-250-122; confirmar en el CEN 2009.">Tabla 250.122 con el dispositivo del paso 3, sin pasar del calibre de las fases</Revision> | 250.122 |
+
+<Tabla titulo="Extracto de la Tabla 430.52">
+
+<table><tbody>
+<tr><th scope="col" align="left">Tipo de motor</th><th scope="col" align="right">Fusible sin retardo</th><th scope="col" align="right">Fusible dual</th><th scope="col" align="right">Interruptor instantáneo</th><th scope="col" align="right">Interruptor tiempo inverso</th></tr>
+<tr><th scope="row" align="left">Jaula de ardilla (normal)</th><td align="right"><ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="fusible_sin_retardo" /> %</td><td align="right"><ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="fusible_elemento_dual" /> %</td><td align="right"><ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="interruptor_disparo_instantaneo" /> %</td><td align="right"><ValorTabla tabla="cen-430-52" fila="Jaula de ardilla: distintos de los de Diseño B de alta eficiencia" columna="interruptor_tiempo_inverso" /> %</td></tr>
+<tr><th scope="row" align="left">Diseño B de alta eficiencia</th><td align="right"><ValorTabla tabla="cen-430-52" fila="Diseño B de alta eficiencia" columna="fusible_sin_retardo" /> %</td><td align="right"><ValorTabla tabla="cen-430-52" fila="Diseño B de alta eficiencia" columna="fusible_elemento_dual" /> %</td><td align="right"><ValorTabla tabla="cen-430-52" fila="Diseño B de alta eficiencia" columna="interruptor_disparo_instantaneo" /> %</td><td align="right"><ValorTabla tabla="cen-430-52" fila="Diseño B de alta eficiencia" columna="interruptor_tiempo_inverso" /> %</td></tr>
+<tr><th scope="row" align="left">Rotor devanado</th><td align="right"><ValorTabla tabla="cen-430-52" fila="Rotor devanado" columna="fusible_sin_retardo" /> %</td><td align="right"><ValorTabla tabla="cen-430-52" fila="Rotor devanado" columna="fusible_elemento_dual" /> %</td><td align="right"><ValorTabla tabla="cen-430-52" fila="Rotor devanado" columna="interruptor_disparo_instantaneo" /> %</td><td align="right"><ValorTabla tabla="cen-430-52" fila="Rotor devanado" columna="interruptor_tiempo_inverso" /> %</td></tr>
+</tbody></table>
+
+</Tabla>
+
+
+## Antes de dimensionar
+
+- [ ] Placa leída: tensión, corriente $I_p$, factor de servicio y aumento de temperatura.
+- [ ] Corriente de tabla $I_t$ según la tensión del motor y su potencia; motores de baja velocidad, alto par o varias velocidades: consulta la Sección 430.
+- [ ] Cada protección calculada por separado: un interruptor mayor que el conductor es normal en un motor, porque <Revision id="f09-r07" tipo="normativa" severidad="alta" ref="CEN, Sección 240.4(G)" confianza="media" estado="pendiente" motivo="Remisión de 240.4(G) a la Sección 430 según el NEC 2005/2008; confirmar en el CEN 2009.">la Sección 240.4(G) remite a la 430 y el relé de sobrecarga protege al conductor contra el calor</Revision>.

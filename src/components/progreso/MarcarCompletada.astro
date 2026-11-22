@@ -1,0 +1,37 @@
+---
+/**
+ * Botón «Marcar como completada» / «Completada ✓» (aria-pressed). Aprobar la autoevaluación
+ * también marca la lección; el botón se actualiza solo. Sin JavaScript queda invisible (reserva su sitio).
+ */
+interface Props {
+  /** id de la lección «<modulo>/<leccion>» (o de práctica «pNN-slug»). */
+  leccionId: string;
+}
+const { leccionId } = Astro.props;
+---
+<marcar-completada class="marcar">
+  <button type="button" class="m-boton" data-progreso-marcar data-leccion-id={leccionId} aria-pressed="false">
+    <span data-texto>Marcar como completada</span>
+    <span class="m-check" aria-hidden="true">✓</span>
+  </button>
+</marcar-completada>
+
+<script>
+  import './progreso-ui.ts';
+</script>
+
+<style>
+  .marcar { display: block; min-height: 48px; }
+  .marcar:not(:defined) .m-boton { visibility: hidden; }
+  .m-boton {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 0 22px; max-width: 100%;
+    background: var(--card); color: var(--fg); border: 1px solid var(--field-border); cursor: pointer;
+    font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .06em; text-transform: uppercase;
+    transition: background-color .15s ease, border-color .15s ease;
+  }
+  .m-boton:hover { background: #1B2027; border-color: var(--muted-2); }
+  .m-check { display: none; font-family: var(--mono); font-size: 18px; color: var(--ok); }
+  .m-boton[aria-pressed='true'] { border-color: var(--ok); background: rgba(76, 195, 138, .1); }
+  .m-boton[aria-pressed='true'] .m-check { display: inline; }
+</style>

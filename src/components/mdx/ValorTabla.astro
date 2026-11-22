@@ -1,0 +1,28 @@
+---
+/**
+ * <ValorTabla tabla="cen-310-16" fila="12 AWG" columna="cu75" />   (contratos §8)
+ * Único modo permitido de escribir un valor de tabla normativa.
+ * - fila = valor de la PRIMERA columna (o del campo «clave»). Si ese valor se repite en la tabla,
+ *   fila COMPUESTA con las primeras columnas separadas por « · »: fila="12 AWG · cobre"
+ *   (o fila={['12 AWG', 'cobre']}). Una fila ambigua rompe el build: nunca se toma «la primera».
+ * - columna = id de columna. Formatea con coma decimal. No añade la unidad (escríbela en el texto).
+ * - Tabla, fila, columna o celda inexistente → Error (rompe el build).
+ * - Tabla con verificado:false → marca visible «sin verificar» (botón con la fuente, sin depender del hover).
+ */
+import { getEntry } from 'astro:content';
+import { buscarValorTabla, textoFila, type FilaConsulta } from '../../lib/markdown/tablas.ts';
+import { nuevoId } from '../../lib/markdown/html.ts';
+
+interface Props {
+  tabla: string;
+  fila: FilaConsulta;
+  columna: string;
+}
+const { tabla, fila, columna } = Astro.props;
+const entrada = tabla ? await getEntry('tablas', tabla) : undefined;
+const r = buscarValorTabla(entrada?.data, { tabla, fila, columna });
+const nombreTabla = entrada?.data.titulo ?? tabla;
+const fuente = `${nombreTabla} — ${r.columna.titulo}${r.columna.unidad ? ` (${r.columna.unidad})` : ''}, fila «${r.etiquetaFila}»`;
+const idInfo = r.verificado ? undefined : nuevoId('vt', `${tabla}-${columna}`);
+---
+<span class={r.texto.length > 24 ? 'mx-valor-tabla mx-vt-largo' : 'mx-valor-tabla'} data-tabla={tabla} data-fila={textoFila(fila)} data-columna={columna} title={r.verificado ? fuente : undefined}>{r.texto}{!r.verificado && <><button type="button" class="mx-chip mx-vt-pend" popovertarget={idInfo} data-pagefind-ignore>sin verificar</button><span class="mx-tt-pop" id={idInfo} popover data-pagefind-ignore><span class="mx-tt-txt"><strong class="mx-tt-tit">Valor pendiente de verificación.</strong> Transcrito de: {fuente}. Aún no se ha cotejado con la norma impresa.</span> <button type="button" class="mx-tt-cerrar" popovertarget={idInfo} popovertargetaction="hide">Cerrar</button></span></>}</span>

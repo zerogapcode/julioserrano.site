@@ -1,0 +1,186 @@
+---
+import { getCollection, render } from 'astro:content';
+import katex from 'katex';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/site/Breadcrumbs.astro';
+import Icono from '../../../components/site/Icono.astro';
+import MetaBusqueda from '../../../components/site/MetaBusqueda.astro';
+import ListaEntradas from '../../../components/curso/ListaEntradas.astro';
+import { mdxComponents } from '../../../components/mdx/index.ts';
+import { leccionesPublicas, slugATexto, type EntradaTermino, type Enlace } from '../../../components/curso/datos.ts';
+import { esPublica } from '../../../lib/content/publish.ts';
+import { urlLeccion, urlTermino } from '../../../lib/content/ids.ts';
+import { CATEGORIAS_GLOSARIO_UI, t } from '../../../i18n/ui.ts';
+import { urlAbsoluta } from '../../../data/site.ts';
+
+// Estilos del contenido MDX (agente F); incluyen el CSS de KaTeX para símbolo y fórmula.
+import '../../../styles/prose.css';
+
+export async function getStaticPaths() {
+  const terminos = (await getCollection('glosario')).filter(esPublica);
+  return terminos.map((entrada) => ({ params: { termino: entrada.id }, props: { entrada } }));
+}
+
+interface Props {
+  entrada: EntradaTermino;
+}
+const { entrada } = Astro.props;
+const d = entrada.data;
+const [todos, lecciones] = await Promise.all([getCollection('glosario'), leccionesPublicas()]);
+const porSlug = new Map(todos.map((x) => [x.id, x]));
+
+const tex = (s: string | undefined, display = false): string | undefined =>
+  s ? katex.renderToString(s, { throwOnError: false, output: 'htmlAndMathml', displayMode: display, strict: 'ignore' }) : undefined;
+const simboloHtml = tex(d.simbolo);
+const formulaHtml = tex(d.formula, true);
+
+const relacionados: Enlace[] = d.relacionados.map((s) => {
+  const r = porSlug.get(s);
+  return r ? { titulo: r.data.termino, url: esPublica(r) ? urlTermino(s) : undefined } : { titulo: slugATexto(s) };
+});
+
+// Lecciones que lo usan: términos clave, <Termino slug> explícito o mención del término en el texto.
+const escapar = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const nombres = [d.termino, ...(d.sigla ? [d.sigla] : []), ...d.sinonimos].filter((x) => x.length > 2);
+const patron = d.autoenlace && nombres.length
+  ? new RegExp(`(?<![\\p{L}\\p{N}])(?:${nombres.map(escapar).join('|')})(?![\\p{L}\\p{N}])`, 'iu')
+  : undefined;
+const usadoEn: Enlace[] = lecciones
+  .filter(
+    (l) =>
+      l.data.terminosClave.some((x) => x.slug === entrada.id) ||
+      (l.body ?? '').includes(`slug="${entrada.id}"`) ||
+      (patron ? patron.test(l.body ?? '') : false),
+  )
+  .slice(0, 12)
+  .map((l) => ({ titulo: l.data.titulo, codigo: l.data.codigo, url: urlLeccion(l.id), leccionId: l.id }));
+
+const { Content } = await render(entrada);
+const tieneCuerpo = (entrada.body ?? '').trim().length > 0;
+const url = urlTermino(entrada.id);
+const ld = {
+  '@type': 'DefinedTerm',
+  name: d.termino,
+  description: d.definicion,
+  url: urlAbsoluta(url),
+  inLanguage: 'es-VE',
+  ...(d.sigla ? { termCode: d.sigla } : {}),
+  ...(d.sinonimos.length ? { alternateName: d.sinonimos } : {}),
+  inDefinedTermSet: {
+    '@type': 'DefinedTermSet',
+    '@id': `${urlAbsoluta('/recursos/glosario/')}#glosario`,
+    name: 'Glosario de electricidad industrial',
+    url: urlAbsoluta('/recursos/glosario/'),
+  },
+};
+const tituloSeo = d.sigla && d.sigla !== d.termino ? `${d.termino} (${d.sigla}): qué es` : `${d.termino}: qué es`;
+---
+<BaseLayout titulo={`${tituloSeo} · Glosario`} descripcion={d.definicion} jsonld={ld}>
+  <Breadcrumbs
+    migas={[
+      { nombre: 'Inicio', url: '/' },
+      { nombre: 'Recursos', url: '/recursos/' },
+      { nombre: 'Glosario', url: '/recursos/glosario/' },
+      { nombre: d.termino },
+    ]}
+  />
+  <article class="termino" data-pagefind-body>
+    <MetaBusqueda tipo="Glosario" />
+    <header class="pagina-cab termino-cab">
+      <p class="eyebrow">Glosario · {CATEGORIAS_GLOSARIO_UI[d.categoria] ?? d.categoria}</p>
+      <h1 data-pagefind-weight="7">{d.termino}</h1>
+      {(d.sigla || d.ingles) && (
+        <p class="termino-alias">
+          {d.sigla && d.sigla !== d.termino && <span class="chip">{d.sigla}</span>}
+          {d.ingles && (
+            <span>{t('glosario.ingles')}: <i lang="en">{d.ingles}</i></span>
+          )}
+        </p>
+      )}
+      <p class="lead termino-def">{d.definicion}</p>
+    </header>
+
+    {(simboloHtml || d.unidad || formulaHtml) && (
+      <dl class="termino-datos">
+        {simboloHtml && (
+          <div><dt>{t('glosario.simbolo')}</dt><dd set:html={simboloHtml} /></div>
+        )}
+        {d.unidad && (
+          <div><dt>{t('glosario.unidad')}</dt><dd>{d.unidad}{d.simboloUnidad && <span class="mono-num"> ({d.simboloUnidad})</span>}</dd></div>
+        )}
+        {formulaHtml && (
+          <div class="termino-formula"><dt>{t('glosario.formula')}</dt><dd class="region-desplazable" set:html={formulaHtml} /></div>
+        )}
+      </dl>
+    )}
+
+    {tieneCuerpo && (
+      <div class="prose termino-cuerpo"><Content components={mdxComponents} /></div>
+    )}
+
+    {(d.sinonimos.length > 0 || d.regionalismos.length > 0 || d.fuente) && (
+      <dl class="termino-extra">
+        {d.sinonimos.length > 0 && (
+          <div><dt>{t('glosario.sinonimos')}</dt><dd>{d.sinonimos.join(', ')}</dd></div>
+        )}
+        {d.regionalismos.length > 0 && (
+          <div>
+            <dt>{t('glosario.regionalismos')}</dt>
+            <dd>
+              <ul>{d.regionalismos.map((r) => <li><strong>{r.termino}</strong>: {r.nota}</li>)}</ul>
+            </dd>
+          </div>
+        )}
+        {d.fuente && (
+          <div><dt>{t('glosario.fuente')}</dt><dd>{d.fuente.norma}{d.fuente.ref && `, ${d.fuente.ref}`}</dd></div>
+        )}
+      </dl>
+    )}
+  </article>
+
+  <div class="termino-rel" data-pagefind-ignore>
+    {relacionados.length > 0 && (
+      <section aria-labelledby="t-rel">
+        <h2 id="t-rel" class="termino-rel-tit">{t('glosario.relacionados')}</h2>
+        <ListaEntradas items={relacionados} />
+      </section>
+    )}
+    {usadoEn.length > 0 && (
+      <section aria-labelledby="t-uso">
+        <h2 id="t-uso" class="termino-rel-tit">{t('glosario.usadoEn')}</h2>
+        <ListaEntradas items={usadoEn} indicador />
+      </section>
+    )}
+  </div>
+  <p class="termino-volver">
+    <a class="enlace-flecha" href="/recursos/glosario/"><Icono nombre="flecha-izq" tam={18} /> {t('glosario.volver')}</a>
+  </p>
+</BaseLayout>
+
+<style>
+  .termino { max-width: 820px; }
+  .termino-cab { border-bottom: 0; padding-bottom: 12px; }
+  .termino-alias { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; color: var(--fg-2); font-size: 17px; }
+  .termino-def { color: var(--fg-2); font-size: 20px; }
+  .termino-datos, .termino-extra {
+    margin: 0 0 24px; display: grid; gap: 1px; background: var(--line);
+    border: 1px solid var(--line); grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  }
+  .termino-datos > div, .termino-extra > div { background: var(--panel); padding: 14px 16px; min-width: 0; }
+  .termino-formula { grid-column: 1 / -1; }
+  dt {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 6px;
+  }
+  dd { margin: 0; font-size: 18px; color: var(--fg); }
+  .termino-extra dd { font-size: 16px; color: var(--fg-2); }
+  .termino-extra ul { margin: 0; padding-left: 1.1em; }
+  .termino-cuerpo { margin-bottom: 24px; }
+  .termino-rel { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); padding: 24px 0 8px; border-top: 1px solid var(--line); }
+  .termino-rel section { display: flex; flex-direction: column; gap: 10px; }
+  .termino-rel-tit {
+    margin: 0; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .termino-volver { margin: 16px 0 64px; }
+</style>

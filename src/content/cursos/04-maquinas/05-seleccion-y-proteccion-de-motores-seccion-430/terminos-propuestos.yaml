@@ -1,0 +1,8 @@
+- termino: "arrancador combinado"
+  categoria: control
+  ingles: "combination starter"
+  definicion: "Conjunto en una sola envolvente de desconectador, protección contra cortocircuito, contactor y protección contra sobrecarga de un motor."
+- termino: "controlador combinado autoprotegido"
+  categoria: maquinas
+  ingles: "self-protected combination controller"
+  definicion: "Aparato listado que reúne en uno la maniobra y las protecciones contra sobrecarga, cortocircuito y falla a tierra de un motor."

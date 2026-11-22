@@ -1,0 +1,70 @@
+{
+  "id": "cen-250-66",
+  "titulo": "Conductor del electrodo de puesta a tierra para sistemas de corriente alterna",
+  "norma": "CEN (FONDONORMA 200:2009)",
+  "seccion": "Tabla 250.66",
+  "edicionTranscrita": "CEN FONDONORMA 200:2009 (NTF 200:2009, 8.ª revisión), Tabla 250.66, pág. 99 (encabezado «NTF 200:2009 CÓDIGO ELÉCTRICO NACIONAL»). Se leyó en la imagen de la diapositiva 117 de la copia pública de SlideShare. El texto de la Sección 250.66 está en la pág. 98 (diapositiva 116). Se cotejó celda por celda con el CEN FONDONORMA 200:2004 (7.ª revisión), Tabla 250.66, págs. 87–88 del código impreso, en el texto extraído del PDF de mitigarconsultores. Su título, encabezados, valores y notas son idénticos. También se cotejó con la Table 250.66 del NEC 2008 (NFPA 70-2008, pág. 70–108) y del NEC 2005, que tienen los mismos valores.",
+  "fuentes": [
+    "https://www.slideshare.net/slideshow/cdigo-elctrico-nacional-8va-revisin-fondonorma-2002009pdf/254587945",
+    "https://image.slidesharecdn.com/cdigoelctriconacional8varevisinfondonorma200-2009-221129192754-eb5c38ed/75/Codigo-Electrico-Nacional-8va-Revision-FONDONORMA-200-2009-pdf-117-2048.jpg",
+    "https://image.slidesharecdn.com/cdigoelctriconacional8varevisinfondonorma200-2009-221129192754-eb5c38ed/75/Codigo-Electrico-Nacional-8va-Revision-FONDONORMA-200-2009-pdf-116-2048.jpg",
+    "https://mitigarconsultores.wordpress.com/wp-content/uploads/2011/08/200-2004.pdf",
+    "https://codelectra.org/wp-content/uploads/2020/11/NTF-200-2009.pdf",
+    "https://www.powerandcables.com/wp-content/uploads/2020/01/2008-National-Electrical-Code-NFPA-70.pdf",
+    "https://archive.org/details/gov.law.nfpa.nec.2008",
+    "https://archive.org/download/gov.law.nfpa.nec.2008/nfpa.nec.2008_djvu.txt",
+    "https://archive.org/details/gov.law.nfpa.nec.2005",
+    "https://archive.org/download/gov.law.nfpa.nec.2005/nfpa.nec.2005_djvu.txt",
+    "https://dof.gob.mx/nota_detalle.php?codigo=5261459&fecha=27/07/2012&print=true",
+    "https://s3.amazonaws.com/mdpelectrical.com/tables/table250-66.html",
+    "https://www.voltagelab.com/?p=10400"
+  ],
+  "descripcion": "Calibre mínimo del conductor del electrodo de puesta a tierra, en cobre o en aluminio, de un sistema de corriente alterna, según el calibre del mayor conductor activo de la acometida o el área equivalente cuando hay conductores en paralelo. También se aplica a los sistemas derivados separadamente, con los límites de 250.66(A) a (C) cuando el electrodo es una barra, un tubo o una placa, está empotrado en concreto o es un anillo de tierra.",
+  "columnas": [
+    { "id": "cobre_mayor", "titulo": "Calibre del mayor conductor activo de la acometida o área equivalente de conductores en paralelo (a): Cobre", "unidad": "AWG/kcmil" },
+    { "id": "aluminio_mayor", "titulo": "Calibre del mayor conductor activo de la acometida o área equivalente de conductores en paralelo (a): Aluminio o aluminio revestido en cobre", "unidad": "AWG/kcmil" },
+    { "id": "gec_cobre", "titulo": "Calibre del conductor del electrodo de tierra: Cobre", "unidad": "AWG/kcmil" },
+    { "id": "gec_aluminio", "titulo": "Calibre del conductor del electrodo de tierra: Aluminio o aluminio revestido en cobre (b)", "unidad": "AWG/kcmil" }
+  ],
+  "filas": [
+    { "cobre_mayor": "2 ó menor", "aluminio_mayor": "1/0 ó menor", "gec_cobre": "8", "gec_aluminio": "6" },
+    { "cobre_mayor": "1 ó 1/0", "aluminio_mayor": "2/0 ó 3/0", "gec_cobre": "6", "gec_aluminio": "4" },
+    { "cobre_mayor": "2/0 ó 3/0", "aluminio_mayor": "4/0 ó 250", "gec_cobre": "4", "gec_aluminio": "2" },
+    { "cobre_mayor": "Sobre 3/0 hasta 350", "aluminio_mayor": "Sobre 250 hasta 500", "gec_cobre": "2", "gec_aluminio": "1/0" },
+    { "cobre_mayor": "Sobre 350 hasta 600", "aluminio_mayor": "Sobre 500 hasta 900", "gec_cobre": "1/0", "gec_aluminio": "3/0" },
+    { "cobre_mayor": "Sobre 600 hasta 1100", "aluminio_mayor": "Sobre 900 hasta 1750", "gec_cobre": "2/0", "gec_aluminio": "4/0" },
+    { "cobre_mayor": "Sobre 1100", "aluminio_mayor": "Sobre 1750", "gec_cobre": "3/0", "gec_aluminio": "250" }
+  ],
+  "notas": [
+    "Nota 1 de la tabla: «Cuando se utilicen conjuntos múltiples de conductores de acometida como permitido por 230.40, Excepción No. 2. el calibre equivalente del mayor conductor de la acometida será determinado por la suma mayor de las áreas de los correspondientes conductores de cada conjunto.»",
+    "Nota 2 de la tabla: «Cuando no existen conductores de acometida, el calibre del conductor del electrodo de tierra será determinado por el calibre equivalente del conductor de una acometida necesaria para alimentar las cargas servidas.»",
+    "Nota al pie (a): «Esta tabla también aplica a los conductores de los sistemas de ca derivados separadamente.»",
+    "Nota al pie (b): «Véase restricciones en la instalación en 250.64(A).»",
+    "Título y encabezados literales del CEN 2009, iguales a los del CEN 2004: «Tabla 250.66 Conductor del Electrodo de Puesta a Tierra para Sistemas de Corriente Alterna». Encabezado de la izquierda: «Calibre del Mayor Conductor Activo de la Acometida o Área Equivalente de Conductoresª en Paralelo (AWG/kcmil)». Encabezado de la derecha: «Calibre del Conductor del Electrodo de Tierra (AWG/kcmil)». Cada uno tiene las subcolumnas «Cobre» y «Aluminio o Aluminio Revestido en Cobre».",
+    "Llamada (b): el CEN 2009 y el CEN 2004 imprimen la nota al pie b, pero en el encabezado no aparece la letra «b». Solo se ve la «a», junto a «Conductores». En el NEC 2005 y 2008 la «b» está en la subcolumna «Aluminum or Copper-Clad Aluminum» del conductor del electrodo de puesta a tierra. Por eso aquí se marca «(b)» en la columna gec_aluminio.",
+    "Unidades: los calibres van en AWG hasta 4/0 y en kcmil desde 250. En la última fila, el «250» de la columna gec_aluminio es 250 kcmil. «Sobre X hasta Y» significa mayor que X y hasta Y inclusive (en el NEC, «Over X through Y»).",
+    "Forma del original: el CEN escribe «ó» con tilde entre dos calibres («2 ó menor», «1 ó 1/0») y se respetó. Los rangos de la fila 4 en adelante ocupan dos líneas en el original («Sobre 3/0 / hasta 350») y aquí se unieron en una sola. Se quitó el espacio doble de «1 ó  1/0». En la pág. 99 del CEN 2009, los valores 1/0 – 3/0 y 2/0 – 4/0 de las filas 5 y 6 aparecen algo más abajo que sus rangos. Corresponden a «Sobre 350 hasta 600» y a «Sobre 600 hasta 1100», como en el CEN 2004 y el NEC.",
+    "Sección 250.66 del CEN 2009, pág. 98: «El calibre del conductor del electrodo de puesta a tierra de la acometida para un sistema de ca conectado a tierra o no, en cada edificio o estructura cuando es un alimentador o un circuito ramal, o de un sistema derivado separadamente, puesto o no a tierra no será menor a lo indicado en la Tabla 250.66, exceptuando lo permitido en 250.66(A) hasta (C).» La nota de esa sección remite a 250.64(B) para el calibre de los conductores de ca hasta el equipo de acometida.",
+    "Excepciones de 250.66(A) a (C) del CEN 2009 para la porción del conductor que solo conecta con el electrodo. (A) Electrodo de barra, tubo o placa, según 250.52(A)(5) o 250.52(A)(6): no requiere ser mayor de 6 AWG en cobre ni de 4 AWG en aluminio. (B) Electrodo empotrado en concreto, según 250.52(A)(3): no requiere ser mayor de 4 AWG en cobre. (C) Anillo de tierra: no requiere ser mayor que el conductor usado para el anillo.",
+    "Los valores son idénticos en el CEN 2004, el CEN 2009 y la Table 250.66 del NEC 2002, 2005 y 2008. La NOM-001-SEDE-2012 de México, basada en el NEC 2008, tiene los mismos valores en AWG/kcmil y añade su equivalente en mm²."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Conjunción «ó» u «o» en las filas 1 a 3 (6 celdas: «2 ó menor», «1/0 ó menor», «1 ó 1/0», «2/0 ó 3/0» en dos columnas y «4/0 ó 250»). La transcripción 1 escribió «ó» con tilde, como en el CEN 2004. La 2 escribió «o» sin tilde, siguiendo la ortografía actual de una traducción del NEC, porque no tenía el CEN. Se adoptó «ó»: la Tabla 250.66 del CEN 2009 (pág. 99, imagen de la diapositiva 117 en SlideShare) lo imprime con tilde en todas esas celdas, igual que el CEN 2004.",
+      "«Sobre» o «Más de» en las filas 4 a 7 (8 celdas). La transcripción 1 escribió «Sobre 3/0 hasta 350», etc., como en el CEN 2004. La 2 tradujo «Over … through …» del NEC como «Más de … hasta …»; la NOM-001-SEDE-2012 usa «Más de … a …». Se adoptó «Sobre … hasta …»: es la redacción literal del CEN 2009, pág. 99, en las ocho celdas.",
+      "Valores numéricos: no hubo diferencias. Las dos transcripciones coinciden en las 7 filas: rangos de cobre y aluminio y calibres del conductor del electrodo (8, 6, 4, 2, 1/0, 2/0, 3/0 en cobre; 6, 4, 2, 1/0, 3/0, 4/0, 250 en aluminio). El resolvedor los confirmó en la imagen del CEN 2009, en el texto extraído del CEN 2004 (págs. 87–88), en el texto del PDF del NEC 2008 (pág. 70–108) y en el OCR del NEC 2005.",
+      "Títulos de las columnas: la transcripción 1 usó la redacción del CEN 2004 («conductor activo de la acometida», «electrodo de tierra», «revestido en cobre»). La 2 usó una traducción del NEC («conductor de entrada de acometida», «electrodo de puesta a tierra», «recubierto de cobre») y dejó en duda la forma del CEN. El encabezado del CEN 2009 coincide con el del CEN 2004, así que se adoptaron los títulos de la transcripción 1, con los mismos id de columna.",
+      "Notas de la tabla: la transcripción 1 copió literalmente las notas 1 y 2 y las notas al pie a y b del CEN 2004. La 2 las tradujo del NEC. Las notas del CEN 2009, pág. 99, son palabra por palabra las del CEN 2004, incluida la errata «Excepción No. 2. el calibre». Se adoptó el texto literal entre comillas.",
+      "Llamada (b): ninguna de las dos transcripciones vio dónde va la «b» en el encabezado, y ambas la asignaron a la columna de aluminio del conductor del electrodo. En la imagen del CEN 2009 la «b» no aparece en el encabezado, solo la nota al pie. En el NEC 2005 y 2008 la llamada está en esa subcolumna. Se mantuvo «(b)» en el título de gec_aluminio y se explicó en una nota.",
+      "Duda de la transcripción 2 sobre si las llamadas eran asteriscos (*, **): descartada. El CEN 2009 usa las letras voladas «a» y «b», igual que el CEN 2004 y el NEC.",
+      "Duda de la transcripción 1 sobre la primera fila de aluminio («1 or smaller» en warrendelcaribe): descartada. El CEN 2009, el CEN 2004 y el NEC 2005 y 2008 dicen «1/0 ó menor» / «1/0 or smaller». Es un error de esa página.",
+      "Edición transcrita: ninguna de las dos transcripciones consiguió el CEN 2009. La 1 transcribió el CEN 2004 y la 2 tradujo el NEC 2008 cotejado con la NOM-001-SEDE-2012. El resolvedor encontró la Tabla 250.66 del CEN 2009 en la copia de SlideShare (diapositiva 117, pág. 99 impresa; el texto de 250.66 está en la diapositiva 116, pág. 98) y comprobó que coincide con el CEN 2004 en título, encabezados, celdas y notas. Por eso se registra el CEN 2009, la edición de mayor prioridad, como edición transcrita.",
+      "Notas de contexto: la transcripción 1 citó el 250.66 del CEN 2004. Se sustituyó por el texto del CEN 2009, pág. 98, que es más amplio: abarca la acometida, cada edificio o estructura alimentado por un alimentador o circuito ramal y los sistemas derivados separadamente. Las excepciones (A) a (C) tienen el mismo contenido en las dos ediciones."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

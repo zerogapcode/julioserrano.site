@@ -1,0 +1,112 @@
+# Autoevaluación de M5-L07 · Sensores industriales y control de nivel de bombas
+# 8 preguntas; p06 y p07 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "La tarjeta de entradas de un PLC tiene su borne común unido a 0 V. ¿Qué sensor de 3 hilos de 24 V CC le conectas directamente?"
+    opciones:
+      - { texto: "Uno PNP: al detectar, su BK lleva +24 V a la entrada.", correcta: true, retro: "Correcto: la entrada recibe la corriente que entrega el sensor y la devuelve por su común a 0 V." }
+      - { texto: "Uno NPN: al detectar, su BK lleva la entrada a 0 V.", retro: "Con el común a 0 V, llevar la entrada a 0 V no crea diferencia de tensión: la entrada nunca se activa. El NPN va con común a +24 V." }
+      - { texto: "Cualquiera de los dos, porque la entrada no tiene polaridad.", retro: "Una entrada de CC con común sí tiene polaridad: el sensor debe llevar a la entrada el potencial opuesto al del común." }
+      - { texto: "Uno de 2 hilos de CA, porque no tiene polaridad.", retro: "Un sensor de CA no sirve para una entrada de 24 V CC, y la fuga de los de 2 hilos puede dejar la entrada activada." }
+    explicacion: "La entrada se activa cuando hay diferencia de tensión entre su borne y su común. Con el común a 0 V, el sensor tiene que entregar +24 V: es un PNP (surtidor). Con el común a +24 V se usa un NPN, que lleva la entrada a 0 V. Revisa siempre el esquema del manual: los nombres «sink» y «source» se usan de forma distinta según el fabricante."
+    dificultad: 1
+
+  - id: p02
+    tipo: relacionar
+    enunciado: "Relaciona cada color de cable de un sensor de CC con su función, según la IEC 60947-5-2."
+    pares:
+      - { izquierda: "BN (marrón)", derecha: "Alimentación positiva (+24 V)" }
+      - { izquierda: "BU (azul)", derecha: "Alimentación negativa (0 V)" }
+      - { izquierda: "BK (negro)", derecha: "Salida (normalmente NA)" }
+      - { izquierda: "WH (blanco)", derecha: "Segunda salida, en los de 4 hilos (normalmente NC)" }
+    explicacion: "Marrón al positivo, azul al 0 V, negro a la salida y blanco a la segunda salida. En el conector M12 son los pines 1, 3, 4 y 2. Confirma siempre con la etiqueta del sensor: algunos de 4 hilos usan el blanco para otra función."
+    dificultad: 1
+
+  - id: p03
+    tipo: numerica
+    enunciado: "Un transmisor de nivel de 4 a 20 mA mide de 0 % a 100 % de la cisterna. Si la cisterna está al 75 %, ¿qué corriente entrega?"
+    respuesta: { valor: 16, unidad: "mA", tolerancia: { abs: 0.1 }, decimales: 1 }
+    verificar: { expr: "4+16*0.75" }
+    erroresComunes:
+      - { valor: 15, tolerancia: { abs: 0.1 }, retro: "Calculaste 0,75 × 20 mA. El cero es 4 mA, no 0 mA: el rango útil es de 16 mA y se suma a los 4 mA." }
+      - { valor: 12, tolerancia: { abs: 0.1 }, retro: "Calculaste 0,75 × 16 mA y olvidaste sumar los 4 mA del cero vivo." }
+    explicacion: "I = 4 mA + 16 mA × 0,75 = 16 mA. El rango va de 4 mA (0 %) a 20 mA (100 %); el cero vivo de 4 mA permite distinguir un 0 % real de un cable cortado (0 mA)."
+    dificultad: 2
+
+  - id: p04
+    tipo: encontrar-falla
+    enunciado: "Revisa el esquema y el síntoma. ¿Cuál es el elemento defectuoso más probable?"
+    esquema: |
+      alimentacion: 120 V CA, F3
+      F3 = fusible
+      F4 = rele-supervision
+      F2 = rele-termico
+      S5 = selector "Automático"
+      K5 = rele-nivel "Cisterna con agua"
+      B2 = flotador "Tanque lleno"
+      K1 = contactor "Bomba"
+      H1 = lampara verde "Bomba en marcha"
+      H2 = lampara ambar "Falla"
+      H4 = lampara ambar "Cisterna sin agua"
+      retardo: F4 5s
+      via: F4[11-14] {1} K5
+      via: {1} F2[95-96] {2} S5[13-14] {3} K5[13-14] {4} B2[11-12] K1
+      via: {1} K5[21-22] H4
+      via: K1[43-44] H1
+      via: F2[97-98] H2
+    sintoma: "El agua sale por el rebose del tanque elevado y la bomba no para. -H1 está encendida, -H4 y -H2 apagadas, y con el tanque lleno el borne A1 de -K1 sigue con 120 V."
+    candidatos:
+      - { id: "B2:11-12", etiqueta: "-B2 (11-12)", correcta: true, retro: "Correcto: con el tanque lleno ese contacto debería abrir. Si el flotador está trabado abajo o su contacto se pegó, A1 sigue recibiendo tensión y la bomba no para." }
+      - { id: "K5:13-14", etiqueta: "-K5 (13-14)", retro: "-K5 vigila la cisterna. Aunque su 13-14 quedara cerrado, -B2 seguiría en serie y abriría la vía con el tanque lleno." }
+      - { id: "S5:13-14", etiqueta: "-S5 (13-14)", retro: "El selector está en Automático, así que su 13-14 debe estar cerrado; el que tiene que abrir con el tanque lleno es -B2." }
+      - { id: "K1", etiqueta: "Bobina de -K1", retro: "Una bobina abierta haría que la bomba no arrancara nunca. Aquí el problema es que no para." }
+      - { id: "F2:95-96", etiqueta: "-F2 (95-96)", retro: "Un 95-96 cerrado es lo normal sin sobrecarga; no explica por qué la vía sigue cerrada con el tanque lleno." }
+    explicacion: "La bobina sigue con tensión en A1 con el tanque lleno: algún contacto de la vía 2 que debía abrir no abrió. El único que depende del tanque es el 11-12 de -B2. Con el tablero sin tensión y bloqueado, revisa que la boya se mueva libre (sin enredarse en su cable) y mide la continuidad del contacto con la boya arriba."
+    dificultad: 2
+
+  - id: p05
+    tipo: numerica
+    enunciado: "La banda entre arranque y parada de un tanque elevado tiene 1500 L. La bomba da 90 L/min y el edificio consume 30 L/min. ¿Cuántos arranques por hora hace la bomba?"
+    respuesta: { valor: 0.8, unidad: "arranques/h", tolerancia: { abs: 0.02 }, decimales: 2 }
+    verificar: { expr: "60/(1500/(90-30)+1500/30)" }
+    erroresComunes:
+      - { valor: 0.9, tolerancia: { abs: 0.02 }, retro: "Usaste el caudal de la bomba para el llenado sin restar el consumo: mientras la bomba trabaja, el edificio sigue gastando agua (90 − 30 = 60 L/min)." }
+      - { valor: 1.2, tolerancia: { abs: 0.02 }, retro: "Contaste solo el tiempo de vaciado (50 min). El ciclo incluye también el llenado (25 min)." }
+      - { valor: 2.4, tolerancia: { abs: 0.02 }, retro: "Contaste solo el tiempo de llenado (25 min). Falta el vaciado con la bomba parada (50 min)." }
+    explicacion: "Llenado: 1500 L / (90 − 30) L/min = 25 min. Vaciado: 1500 L / 30 L/min = 50 min. Ciclo: 75 min, así que N = 60 / 75 = 0,8 arranques por hora."
+    dificultad: 2
+
+  - id: p06
+    tipo: verdadero-falso
+    repasoDe: M5-L04
+    enunciado: "El mando de una bomba por flotador es un mando de dos hilos: si la energía se va y regresa con el tanque bajo, la bomba arranca sola."
+    respuesta: true
+    retroVerdadero: "Correcto: no hay retención; el flotador sigue cerrado y la bobina vuelve a recibir tensión con la red (después del retardo de -F4, si lo hay)."
+    retroFalso: "Es verdadero: el flotador se queda en su posición, como un selector. Al volver la energía, la bobina recibe tensión otra vez."
+    explicacion: "El flotador, el presostato y el relé de nivel mantienen su contacto: es un mando de dos hilos. En bombas eso es deseable, pero exige un retardo de reconexión para que no arranquen todas juntas al volver la red, y tratar la bomba como un equipo que puede arrancar en cualquier momento."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M1-L03
+    enunciado: "En la vía de la bomba, -K5 (13-14) y -B2 (11-12) están en serie con la bobina de -K1. ¿Qué lógica implementan?"
+    opciones:
+      - { texto: "La bomba marcha si hay agua en la cisterna Y el tanque no está lleno.", correcta: true, retro: "Correcto: contactos en serie son la lógica Y; basta que uno abra para que la bomba pare." }
+      - { texto: "La bomba marcha si hay agua en la cisterna O el tanque no está lleno.", retro: "Esa sería la lógica O, de contactos en paralelo: la bomba trabajaría en seco con el tanque bajo." }
+      - { texto: "La bomba marcha solo cuando los dos contactos están abiertos.", retro: "Con un contacto abierto no circula corriente por la serie: la bobina no recibe tensión." }
+    explicacion: "En serie, la corriente pasa solo si todos los contactos están cerrados: es la lógica Y. Por eso cualquiera de las dos protecciones, la de la cisterna o la del tanque, puede parar la bomba por su cuenta."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    enunciado: "Cambiaste un final de carrera por un sensor inductivo de 2 hilos en serie con un relé electrónico de muy bajo consumo. Ahora el relé no suelta aunque no haya pieza. ¿Causa más probable?"
+    opciones:
+      - { texto: "La corriente de fuga del sensor en reposo basta para mantener el relé.", correcta: true, retro: "Correcto: el sensor de 2 hilos se alimenta a través de la carga y deja pasar una fuga; con cargas muy sensibles, esa fuga las mantiene activadas." }
+      - { texto: "El sensor está mal alimentado porque falta el cable azul.", retro: "El de 2 hilos no tiene cable de 0 V aparte: se alimenta por la misma línea de la carga. El problema es la fuga en reposo." }
+      - { texto: "La distancia de detección es demasiado corta.", retro: "Una distancia corta haría que el sensor no detectara, no que el relé siguiera activado sin pieza." }
+      - { texto: "El sensor es PNP y debía ser NPN.", retro: "PNP y NPN son salidas de sensores de 3 hilos; un sensor de 2 hilos va en serie con la carga como un interruptor." }
+    explicacion: "Un sensor de 2 hilos necesita algo de corriente para alimentarse, incluso en reposo. Esa fuga, del orden de 1 mA según el fabricante, puede retener un relé electrónico o una entrada sensible. Se resuelve con un sensor de 3 hilos, una carga con mayor consumo o una resistencia en paralelo con la carga, según la hoja de datos."
+    dificultad: 2

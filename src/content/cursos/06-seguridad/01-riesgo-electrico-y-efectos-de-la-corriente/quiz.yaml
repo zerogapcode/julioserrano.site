@@ -1,0 +1,93 @@
+# Autoevaluación de M6-L01 · Riesgo eléctrico: choque, arco y efectos en el cuerpo
+# 8 preguntas; p06, p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "Tocas la carcasa metálica de una bomba y sientes un hormigueo porque un conductor de fase perdió su aislamiento dentro del motor. ¿Qué tipo de contacto es?"
+    opciones:
+      - { texto: "Contacto indirecto: la carcasa es una masa que se energizó por una falla.", correcta: true, retro: "Correcto: no tocaste una parte activa, sino una masa que no debería tener tensión y la tiene por la falla de aislamiento." }
+      - { texto: "Contacto directo: la carcasa es parte del circuito.", retro: "La carcasa no es una parte activa. El contacto directo es con conductores, bornes o barras que normalmente tienen tensión." }
+      - { texto: "Arco eléctrico: hubo una descarga por el aire.", retro: "Un arco salta por el aire entre conductores y no necesita que toques nada. Aquí hay un contacto con una carcasa energizada." }
+      - { texto: "Ninguno: con un hormigueo no hay riesgo.", retro: "El hormigueo avisa de una falla y de que puede haber una tensión de contacto peligrosa. Desconecta el equipo y repórtalo." }
+    explicacion: "En el contacto indirecto tocas una masa que se energizó por una falla. Se previene con el conductor de puesta a tierra de equipos, la unión equipotencial y el diferencial."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Una persona con la piel mojada toca una parte activa de 120 V y se supone una resistencia del cuerpo de 3000 Ω. ¿Qué corriente circula por su cuerpo, en miliamperios?"
+    respuesta: { valor: 40, unidad: "mA", tolerancia: { rel: 0.02 }, decimales: 0 }
+    verificar: { expr: "120/3000*1000" }
+    erroresComunes:
+      - { valor: 0.04, retro: "Esa es la corriente en amperios (0,04 A). La pregunta pide miliamperios: multiplica por 1000." }
+      - { valor: 25000, retro: "Dividiste la resistencia entre la tensión (3000/120). La corriente es I = V/R." }
+    explicacion: "I = V/R = 120 V / 3000 Ω = 0,04 A = 40 mA. La resistencia de 3000 Ω es un valor supuesto de práctica, no un dato médico."
+    dificultad: 2
+
+  - id: p03
+    tipo: opcion-multiple
+    enunciado: "¿Cuáles de estos factores agravan las consecuencias de un choque eléctrico? Marca todos los correctos."
+    opciones:
+      - { texto: "Que la corriente cruce el tórax, por ejemplo de mano a mano.", correcta: true, retro: "Sí: el trayecto que pasa cerca del corazón es el más peligroso." }
+      - { texto: "Que la piel esté sudada o mojada.", correcta: true, retro: "Sí: baja la resistencia del cuerpo y sube la corriente." }
+      - { texto: "Que el contacto dure más tiempo.", correcta: true, retro: "Sí: a igual corriente, el riesgo de fibrilación aumenta con la duración." }
+      - { texto: "Que el aislamiento del conductor sea de color negro.", retro: "El color del aislamiento no cambia nada en el efecto sobre el cuerpo." }
+      - { texto: "Que el equipo sea nuevo y de marca conocida, porque eso evita cualquier choque.", retro: "Ninguna marca ni antigüedad elimina el riesgo: una falla de aislamiento o un mal contacto pueden energizar cualquier equipo." }
+    explicacion: "Agravan el choque la corriente alta, el tiempo largo, el trayecto por el tórax y la piel mojada (menor resistencia). El color del aislamiento y la marca del equipo no influyen."
+    dificultad: 2
+
+  - id: p04
+    tipo: verdadero-falso
+    enunciado: "El relámpago de arco es la onda de presión que lanza metal fundido y esquirlas contra las personas."
+    respuesta: false
+    explicacion: "Falso. El relámpago de arco es la emisión de luz y calor, que quema la piel y daña los ojos. La onda de presión con metal fundido y esquirlas es la explosión de arco. Casi siempre ocurren a la vez."
+    dificultad: 1
+
+  - id: p05
+    tipo: ordenar
+    enunciado: "Una compañera queda pegada a un equipo energizado. Ordena lo que haces, de lo primero a lo último."
+    elementos:
+      - "No la tocas mientras siga en contacto con la corriente."
+      - "Cortas la energía en el interruptor, si puedes hacerlo con seguridad, o pides que la corten."
+      - "Llamas al 911 (VEN 911)."
+      - "Cuando ya no hay peligro, y si estás capacitado, la atiendes."
+      - "Aunque se sienta bien, la llevas a evaluación médica."
+    explicacion: "Primero evitas ser la segunda víctima: no la toques mientras haya corriente y corta la energía. Luego pides ayuda al 911, atiendes solo cuando no hay peligro y, al final, aseguras la evaluación médica de todos los afectados. Esta secuencia no sustituye un curso de primeros auxilios certificado."
+    dificultad: 1
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M1-L02
+    enunciado: "La resistencia del cuerpo no cambia, pero la tensión de contacto se duplica de 120 V a 240 V. ¿Qué pasa con la corriente por el cuerpo?"
+    opciones:
+      - { texto: "Se duplica.", correcta: true, retro: "Correcto: con R constante, I = V/R es proporcional a la tensión." }
+      - { texto: "Se cuadruplica.", retro: "El cuadrado de la tensión aparece en la potencia (P = V²/R), no en la corriente." }
+      - { texto: "Se reduce a la mitad.", retro: "Es al revés: más tensión empuja más corriente por la misma resistencia." }
+      - { texto: "No cambia.", retro: "Cambia: la corriente es proporcional a la tensión cuando la resistencia es constante." }
+    explicacion: "Por la ley de Ohm, I = V/R. Si V se duplica y R no cambia, I se duplica. En la práctica, a más tensión la resistencia de la piel baja y la corriente sube todavía más."
+    dificultad: 1
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M3-L08
+    enunciado: "Un diferencial IEC de 30 mA puede disparar desde la mitad de su corriente nominal de disparo. ¿Desde qué corriente residual, en miliamperios, puede empezar a disparar?"
+    respuesta: { valor: 15, unidad: "mA", tolerancia: { abs: 0.1 }, decimales: 0 }
+    verificar: { expr: "30/2" }
+    erroresComunes:
+      - { valor: 30, retro: "30 mA es el valor nominal, con el que debe disparar. Puede hacerlo desde la mitad." }
+      - { valor: 60, retro: "Duplicaste el valor nominal. Lo que se pide es la mitad." }
+    explicacion: "El diferencial de 30 mA puede disparar desde 15 mA y debe hacerlo al llegar a 30 mA. Por eso protege a las personas antes de que la corriente llegue a los valores más peligrosos."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M3-L09
+    enunciado: "Una fase toca la carcasa de un motor. ¿Qué hace el conductor de puesta a tierra de equipos para reducir el riesgo de contacto indirecto?"
+    opciones:
+      - { texto: "Ofrece un camino de baja impedancia que hace circular una corriente alta y dispara la protección.", correcta: true, retro: "Correcto: la falla se despeja en poco tiempo y la carcasa no queda con tensión sostenida." }
+      - { texto: "Aumenta la resistencia de la carcasa para que no pase corriente.", retro: "Al contrario: ofrece un camino de baja impedancia para la corriente de falla." }
+      - { texto: "Hace que el motor trabaje con menos corriente.", retro: "No cambia la corriente de trabajo; actúa solo cuando hay una falla." }
+      - { texto: "Sustituye al interruptor automático.", retro: "No lo sustituye: hace que la falla sea una corriente suficiente para que el interruptor dispare." }
+    explicacion: "El conductor de puesta a tierra de equipos devuelve la corriente de falla a la fuente por un camino de baja impedancia, de modo que el interruptor dispare rápido. Sin él, la carcasa puede quedar energizada de forma permanente."
+    dificultad: 2

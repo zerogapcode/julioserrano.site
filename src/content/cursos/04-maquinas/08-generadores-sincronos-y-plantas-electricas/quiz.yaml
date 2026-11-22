@@ -1,0 +1,94 @@
+# Autoevaluación de M4-L08 · Generadores: alternador síncrono y plantas eléctricas
+# 8 preguntas; p06, p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: numerica
+    enunciado: "Una planta de 4 polos gira en vacío a 1830 rpm. ¿Qué frecuencia entrega?"
+    respuesta: { valor: 61, unidad: "Hz", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "4*1830/120" }
+    erroresComunes:
+      - { valor: 30.5, tolerancia: { abs: 0.2 }, retro: "Usaste 2 en lugar de 4: en f = P·n/120, P es el número de polos, no los pares de polos." }
+      - { valor: 122, tolerancia: { abs: 0.5 }, retro: "Ese resultado corresponde a 8 polos o a dividir entre 60 con P = 4. Con la forma f = P·n/120 se usan los polos y 120." }
+    explicacion: "f = P·n/120 = 4 · 1830 / 120 = 61 Hz. Un gobernador mecánico suele dejar la planta un poco por encima de 60 Hz en vacío y un poco por debajo a plena carga."
+    dificultad: 1
+
+  - id: p02
+    tipo: opcion-unica
+    enunciado: "Una planta entrega 60 Hz estables, pero la tensión entre fases oscila entre 190 V y 225 V. ¿Qué parte es la sospechosa principal?"
+    opciones:
+      - { texto: "El regulador automático de tensión (AVR) o la excitación.", correcta: true, retro: "Correcto: el AVR ajusta la corriente de campo para sostener la tensión. La frecuencia correcta descarta un problema de velocidad." }
+      - { texto: "El gobernador del motor diésel.", retro: "El gobernador sostiene la velocidad, y con ella la frecuencia. Si la frecuencia está estable en 60 Hz, el gobernador está haciendo su trabajo." }
+      - { texto: "La batería de arranque.", retro: "La batería sirve para arrancar el motor y alimentar el controlador; no regula la tensión de salida del alternador." }
+      - { texto: "El número de polos del alternador.", retro: "Los polos no cambian en marcha; junto con la velocidad fijan la frecuencia, que aquí está bien." }
+    explicacion: "En una planta, la frecuencia depende de la velocidad (gobernador) y la tensión, de la excitación (AVR). Frecuencia correcta con tensión inestable apunta al AVR, a sus conexiones de medición o a la excitatriz."
+    dificultad: 1
+
+  - id: p03
+    tipo: numerica
+    enunciado: "Un motor tiene una potencia con rotor bloqueado de 60 kVA. Se arranca con una planta de 40 kVA con X'd = 0,20. ¿Qué caída transitoria estimas, en %?"
+    respuesta: { valor: 23.1, unidad: "%", tolerancia: { abs: 0.3 }, decimales: 1 }
+    verificar: { expr: "100*0.2*60/(40+0.2*60)" }
+    erroresComunes:
+      - { valor: 30, tolerancia: { abs: 0.3 }, retro: "Calculaste X'd·S_LR/S_g (12/40) y olvidaste sumar X'd·S_LR en el denominador." }
+      - { valor: 150, tolerancia: { abs: 1 }, retro: "Dividiste S_LR entre S_g. La caída depende también de la reactancia transitoria X'd del alternador." }
+    explicacion: "d = X'd·S_LR / (S_g + X'd·S_LR) = 0,20 · 60 / (40 + 12) = 12 / 52 = 0,231, es decir 23,1 %. Es una estimación; la caída real la publica el fabricante de la planta."
+    dificultad: 2
+
+  - id: p04
+    tipo: verdadero-falso
+    enunciado: "Una planta que va a trabajar varias horas todos los días se puede elegir por su potencia de reserva (standby), porque es la mayor que aparece en la hoja técnica."
+    respuesta: false
+    retroVerdadero: "Es falso: la potencia de reserva es para emergencias, con horas limitadas al año y sin sobrecarga. Para uso diario se elige por la potencia principal."
+    retroFalso: "Correcto: para uso diario y prolongado manda la potencia principal (prime), que es menor que la de reserva."
+    explicacion: "La ISO 8528-1 distingue la potencia de reserva, para emergencias con horas limitadas, de la potencia principal, para uso sin límite de horas con carga variable. Usar a diario una planta elegida por su potencia de reserva la desgasta antes de tiempo."
+    dificultad: 1
+
+  - id: p05
+    tipo: ordenar
+    enunciado: "Ordena los pasos para estimar la planta que debe arrancar la bomba mayor de una instalación."
+    elementos:
+      - "Leer en la placa de la bomba sus HP y su letra de código."
+      - "Calcular S_LR con el máximo de kVA por HP de la letra, multiplicado por los HP."
+      - "Calcular el tamaño por la carga en marcha: 1,25 veces los kVA totales."
+      - "Calcular el tamaño por el arranque con X'd y la caída admisible, y quedarse con el mayor."
+      - "Elegir el tamaño comercial siguiente y comprobar que la caída quede bajo el límite."
+    explicacion: "Primero los datos de placa, luego la potencia de arranque, después los dos criterios (marcha y arranque) y, al final, el tamaño comercial con su comprobación. En el ejemplo de la lección, el arranque pedía 44,03 kVA, se eligió 50 kVA y la caída quedó en 27,4 %."
+    dificultad: 2
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M4-L03
+    enunciado: "Un motor de inducción de 4 polos a 60 Hz gira a 1750 rpm. Un alternador de 4 polos que entrega 60 Hz, ¿a qué velocidad gira?"
+    opciones:
+      - { texto: "1800 rpm, exactamente la velocidad sincrónica.", correcta: true, retro: "Correcto: el alternador síncrono no tiene deslizamiento; para 60 Hz con 4 polos gira a 120 · 60 / 4 = 1800 rpm." }
+      - { texto: "1750 rpm, igual que el motor.", retro: "Los 1750 rpm del motor incluyen el deslizamiento. El alternador síncrono gira a la velocidad sincrónica; a 1750 rpm daría 58,3 Hz." }
+      - { texto: "3600 rpm.", retro: "3600 rpm corresponde a 2 polos a 60 Hz." }
+      - { texto: "1850 rpm, para compensar el deslizamiento.", retro: "Un alternador síncrono no tiene deslizamiento: a 1850 rpm con 4 polos daría 61,7 Hz." }
+    explicacion: "n_s = 120·f/P = 120 · 60 / 4 = 1800 rpm. El motor de inducción gira algo por debajo (deslizamiento de 2,8 % a 1750 rpm); el alternador síncrono gira exactamente a esa velocidad."
+    dificultad: 1
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M1-L08
+    enunciado: "La placa de una planta dice 62,5 kVA a FP 0,8. ¿Cuántos kW puede entregar como máximo?"
+    respuesta: { valor: 50, unidad: "kW", tolerancia: { abs: 0.1 }, decimales: 1 }
+    verificar: { expr: "62.5*0.8" }
+    erroresComunes:
+      - { valor: 78.1, tolerancia: { abs: 0.2 }, retro: "Dividiste entre el FP. P = S · FP: los kW siempre son menores o iguales que los kVA." }
+      - { valor: 62.5, tolerancia: { abs: 0.1 }, retro: "62,5 son kVA, potencia aparente. Para pasar a kW multiplica por el FP." }
+    explicacion: "P = S · FP = 62,5 kVA · 0,8 = 50 kW. Los kVA limitan la corriente del alternador y los kW, lo que puede entregar el motor."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M4-L04
+    enunciado: "Para estimar la potencia de arranque de un motor con la Tabla 430.7(B), ¿qué dato de su placa necesitas además de los HP?"
+    opciones:
+      - { texto: "La letra de código.", correcta: true, retro: "Correcto: la letra de código da los kVA por HP con el rotor bloqueado." }
+      - { texto: "La letra de diseño NEMA.", retro: "La letra de diseño (A, B, C, D) describe la forma de la curva par-velocidad, no los kVA de arranque." }
+      - { texto: "La clase de aislamiento.", retro: "La clase de aislamiento (B, F, H) indica la temperatura que soporta el devanado." }
+      - { texto: "El factor de servicio.", retro: "El factor de servicio indica cuánta sobrecarga continua admite el motor, no su potencia de arranque." }
+    explicacion: "La letra de código, en su recuadro de la placa, indica el rango de kVA por HP con el rotor bloqueado (CEN, Tabla 430.7(B)). Multiplicada por los HP da la potencia de arranque S_LR."
+    dificultad: 1

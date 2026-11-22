@@ -1,0 +1,18 @@
+# Mando a 24 V CA con transformador (prácticas de iniciación) y temporizador a la desconexión:
+# el ventilador -K2 sigue 10 s después de parar el motor -K1.
+titulo: Mando a 24 V con ventilación temporizada
+alimentacion: 24 V CA, T1, F3
+T1 = transformador
+F3 = fusible
+F2 = rele-termico
+S1 = pulsador "Paro"
+S2 = pulsador "Marcha"
+K1 = contactor "Motor"
+K3 = temporizador-off
+K2 = contactor "Ventilador"
+H1 = lampara verde "Marcha"
+retardo: K3 10s
+via: F2[95-96] S1[11-12] ( S2[13-14] | K1[13-14] ) K1
+via: K1[23-24] K3
+via: K3[15-18] K2
+via: K1[43-44] H1

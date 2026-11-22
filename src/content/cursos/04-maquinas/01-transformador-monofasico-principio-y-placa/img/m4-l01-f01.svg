@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" font-family="JetBrains Mono, monospace">
+<title>Transformador monofásico: núcleo de chapas, devanado primario y secundario unidos por el flujo</title>
+<desc>El primario H1-H2 de N1 espiras recibe la tensión V1 de la red y toma la corriente I1. El flujo alterno Φ recorre el núcleo y atraviesa el secundario X1-X2 de N2 espiras, que entrega V2 e I2 a la carga.</desc>
+<path d="M150 50 H310 V230 H150 Z M190 90 V190 H270 V90 Z" fill="var(--fg-2)" fill-opacity="0.16" fill-rule="evenodd" stroke="var(--fg-2)" stroke-width="2"/>
+<rect x="170" y="70" width="120" height="140" rx="6" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(235 70) rotate(0)" fill="var(--accent)"/>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(290 145) rotate(90)" fill="var(--accent)"/>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(225 210) rotate(180)" fill="var(--accent)"/>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(170 135) rotate(270)" fill="var(--accent)"/>
+<text x="230" y="146" font-size="16" text-anchor="middle" fill="var(--accent)">Φ</text>
+<text x="230" y="164" font-size="12" text-anchor="middle" fill="var(--muted)">flujo</text>
+<rect x="140" y="98" width="60" height="6" rx="3" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="140" y="108" width="60" height="6" rx="3" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="140" y="118" width="60" height="6" rx="3" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="140" y="128" width="60" height="6" rx="3" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="140" y="138" width="60" height="6" rx="3" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="140" y="148" width="60" height="6" rx="3" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="140" y="158" width="60" height="6" rx="3" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="140" y="168" width="60" height="6" rx="3" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="140" y="178" width="60" height="6" rx="3" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="260" y="108" width="60" height="6" rx="3" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="260" y="130" width="60" height="6" rx="3" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="260" y="152" width="60" height="6" rx="3" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="260" y="174" width="60" height="6" rx="3" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M140 101 H100 V70 H76" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M140 181 H100 V210 H76" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="72" cy="70" r="4.5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="72" cy="210" r="4.5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="72" y="58" font-size="13" text-anchor="middle" fill="var(--fg)">H1</text>
+<text x="72" y="232" font-size="13" text-anchor="middle" fill="var(--fg)">H2</text>
+<path d="M67.5 70 H30 V122" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M67.5 210 H30 V158" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="30" cy="140" r="18" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M20 140 q5 -9 10 0 t10 0" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="56" y="136" font-size="14" text-anchor="start" fill="var(--fg)">V1</text>
+<text x="56" y="152" font-size="12" text-anchor="start" fill="var(--muted)">red</text>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(125 101) rotate(0)" fill="var(--fg-2)"/>
+<text x="112" y="92" font-size="13" text-anchor="middle" fill="var(--fg-2)">I1</text>
+<text x="170" y="252" font-size="13" text-anchor="middle" fill="var(--fg)">primario N1</text>
+<path d="M320 111 H350 V70 H384" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M320 177 H350 V210 H384" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="388" cy="70" r="4.5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="388" cy="210" r="4.5" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="388" y="58" font-size="13" text-anchor="middle" fill="var(--fg)">X1</text>
+<text x="388" y="232" font-size="13" text-anchor="middle" fill="var(--fg)">X2</text>
+<path d="M392.5 70 H430 V115" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<path d="M392.5 210 H430 V165" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<rect x="420" y="115" width="20" height="50" fill="none" stroke="var(--fg)" stroke-width="2"/>
+<text x="414" y="136" font-size="14" text-anchor="end" fill="var(--fg)">V2</text>
+<text x="414" y="152" font-size="12" text-anchor="end" fill="var(--muted)">carga</text>
+<path d="M0 0 l-9 -4.5 v9 z" transform="translate(345 111) rotate(0)" fill="var(--fg-2)"/>
+<text x="338" y="102" font-size="13" text-anchor="middle" fill="var(--fg-2)">I2</text>
+<text x="290" y="252" font-size="13" text-anchor="middle" fill="var(--fg)">secundario N2</text>
+<text x="230" y="286" font-size="12" text-anchor="middle" fill="var(--muted)">núcleo de chapas de acero al silicio</text>
+<text x="230" y="40" font-size="12" text-anchor="middle" fill="var(--muted)">sin conexión eléctrica entre devanados</text>
+</svg>

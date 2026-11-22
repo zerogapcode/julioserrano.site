@@ -1,0 +1,228 @@
+---
+/**
+ * Portada (diseño de index.html, sin formulario de correo): hero, simulador destacado,
+ * continuar, módulos con progreso, simuladores, calculadoras y recursos.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icono from '../components/site/Icono.astro';
+import TarjetaModulo from '../components/curso/TarjetaModulo.astro';
+import TarjetaRecurso from '../components/curso/TarjetaRecurso.astro';
+import SimuladorPortada from '../components/curso/SimuladorPortada.astro';
+import { ContinuarCard } from '../components/site/externos/ContinuarCard.ts';
+import { Simulador } from '../components/site/externos/Simulador.ts';
+import {
+  cargarCalculadoras,
+  cargarFichas,
+  cargarGlosario,
+  cargarModulos,
+  cargarSimuladores,
+  personaLd,
+} from '../components/curso/datos.ts';
+import { NIVELES, plural } from '../i18n/ui.ts';
+import { SITIO, urlAbsoluta } from '../data/site.ts';
+
+const [modulos, sims, calcs, fichas, terminos] = await Promise.all([
+  cargarModulos(),
+  cargarSimuladores(),
+  cargarCalculadoras(),
+  cargarFichas(),
+  cargarGlosario(),
+]);
+const totalLecciones = modulos.reduce((s, m) => s + m.lecciones.length, 0);
+const simPortada = sims.find((s) => s.entrada.id === 'arranque-directo');
+const urlSimPortada = simPortada?.publica ? simPortada.url : undefined;
+const seguridad = modulos.find((m) => m.slug === 'seguridad');
+const urlSeguridad = seguridad?.abierto ? seguridad.url : '/empieza-aqui/';
+const calcsVisibles = [...calcs.filter((c) => c.publica), ...calcs.filter((c) => !c.publica)].slice(0, 6);
+/** Primer módulo con página: destino de «Empieza por el Módulo N» en ContinuarCard. */
+const primerModulo = modulos.find((m) => m.abierto);
+
+const ld = [
+  // Solo nombre y URL: ningún otro dato personal del dueño sin que él lo confirme.
+  { ...personaLd(), '@id': `${urlAbsoluta('/')}#persona` },
+  {
+    '@type': 'WebSite',
+    '@id': `${urlAbsoluta('/')}#sitio`,
+    name: SITIO.nombre,
+    alternateName: `${SITIO.nombre} — ${SITIO.subtitulo}`,
+    url: urlAbsoluta('/'),
+    description: SITIO.descripcion,
+    inLanguage: SITIO.idioma,
+    publisher: { '@id': `${urlAbsoluta('/')}#persona` },
+    copyrightHolder: { '@id': `${urlAbsoluta('/')}#persona` },
+    copyrightYear: SITIO.anio,
+  },
+];
+---
+<BaseLayout
+  titulo={`${SITIO.nombre} — Cursos gratuitos de electricidad industrial`}
+  descripcion={SITIO.descripcion}
+  jsonld={ld}
+  ancho="completo"
+>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero-copia">
+        <p class="eyebrow">// Cursos gratuitos de electricidad industrial</p>
+        <h1 id="hero-titulo">Electricidad industrial, de la teoría al tablero.</h1>
+        <p class="lead">
+          Cursos gratuitos y abiertos para técnicos, estudiantes y electricistas de Venezuela: de la ley de Ohm al
+          arranque de motores, con simuladores, calculadoras y fichas para el taller. Sin registro: entra y estudia.
+        </p>
+        <div class="botonera">
+          <a class="btn btn-primary" href="/empieza-aqui/">
+            Empieza aquí
+            <Icono nombre="flecha-der" tam={18} grosor={2.5} />
+          </a>
+          <a class="btn" href="/cursos/">Ver cursos</a>
+        </div>
+        <ul class="hero-datos" aria-label="El curso en cifras">
+          <li><span class="chip">{plural(modulos.length, 'módulo', 'módulos')}</span></li>
+          {totalLecciones > 0 && <li><span class="chip">{plural(totalLecciones, 'lección', 'lecciones')}</span></li>}
+          <li><span class="chip">Simbología IEC 60617</span></li>
+          <li><span class="chip">CEN · FONDONORMA 200:2009</span></li>
+        </ul>
+      </div>
+      <div class="hero-sim">
+        {Simulador && urlSimPortada ? (
+          <div class="hero-sim-real">
+            <Simulador id="arranque-directo" compacto />
+            <a class="enlace-flecha" href={urlSimPortada}>Abrir el simulador completo</a>
+          </div>
+        ) : (
+          <SimuladorPortada url={urlSimPortada} />
+        )}
+      </div>
+    </section>
+
+    {ContinuarCard && (
+      <section class="seccion inicio-continuar" aria-label="Continúa donde quedaste">
+        <ContinuarCard inicio={primerModulo?.url} moduloInicio={primerModulo?.numero} tituloInicio={primerModulo?.tituloCorto} />
+      </section>
+    )}
+
+    <section class="seccion" aria-labelledby="inicio-modulos">
+      <div class="seccion-cab">
+        <h2 id="inicio-modulos">Módulos del curso</h2>
+        <a class="seccion-nota" href="/cursos/">Ver todos los cursos</a>
+      </div>
+      <div class="rejilla">
+        {modulos.map((m) => <TarjetaModulo modulo={m} />)}
+      </div>
+    </section>
+
+    <section class="seccion seguridad-primero" aria-labelledby="inicio-seguridad">
+      <div class="sp-caja">
+        <Icono nombre="seguridad" tam={36} grosor={1.75} />
+        <div>
+          <h2 id="inicio-seguridad">Seguridad primero</h2>
+          <p>
+            Ninguna medición ni montaje vale un accidente. Antes de trabajar en un tablero, repasa la medición segura,
+            las cinco reglas de oro y el bloqueo y etiquetado. Los trabajos con tensión solo los hace personal
+            calificado, con equipo de protección y procedimiento.
+          </p>
+          <a class="enlace-flecha" href={urlSeguridad}>
+            {seguridad?.abierto ? 'Higiene y seguridad' : 'Empieza aquí'} <Icono nombre="flecha-der" tam={18} />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="inicio-sims">
+      <div class="seccion-cab">
+        <h2 id="inicio-sims">Simuladores</h2>
+        <a class="seccion-nota" href="/simuladores/">Ver simuladores</a>
+      </div>
+      <p class="texto">Arranca, para e invierte motores; provoca fallas y encuéntralas con el multímetro virtual.</p>
+      <div class="rejilla">
+        {sims.slice(0, 4).map((s) => (
+          <TarjetaRecurso
+            titulo={s.entrada.data.titulo}
+            descripcion={s.entrada.data.descripcion}
+            url={s.publica ? s.url : undefined}
+            etiqueta={s.entrada.data.codigo}
+            icono="simulador"
+            meta={NIVELES[s.entrada.data.nivel] ?? s.entrada.data.nivel}
+          />
+        ))}
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="inicio-calcs">
+      <div class="seccion-cab">
+        <h2 id="inicio-calcs">Calculadoras</h2>
+        <a class="seccion-nota" href="/calculadoras/">Ver calculadoras</a>
+      </div>
+      <div class="rejilla">
+        {calcsVisibles.map((c) => (
+          <TarjetaRecurso
+            titulo={c.entrada.data.titulo}
+            descripcion={c.entrada.data.descripcion}
+            url={c.publica ? c.url : undefined}
+            etiqueta={c.entrada.data.codigo}
+            icono="calculadora"
+          />
+        ))}
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="inicio-recursos">
+      <div class="seccion-cab">
+        <h2 id="inicio-recursos">Recursos</h2>
+        <a class="seccion-nota" href="/recursos/">Ver recursos</a>
+      </div>
+      <div class="rejilla">
+        <TarjetaRecurso
+          titulo="Glosario"
+          descripcion="Términos de la A a la Z con símbolo, unidad y nombre en inglés."
+          url="/recursos/glosario/"
+          icono="abc"
+          etiqueta={plural(terminos.filter((x) => x.publica).length, 'término', 'términos')}
+        />
+        <TarjetaRecurso
+          titulo="Fichas imprimibles"
+          descripcion="Consulta rápida en papel Carta: fórmulas, bornes, colores, motores, LOTO."
+          url="/recursos/fichas/"
+          icono="ficha"
+          etiqueta={plural(fichas.length, 'ficha', 'fichas')}
+        />
+        <TarjetaRecurso
+          titulo="Prácticas de taller"
+          descripcion="Montajes guiados con procedimiento seguro, con instructor y mando a 24 V para iniciarte."
+          url="/practicas/"
+          icono="herramienta"
+        />
+        <TarjetaRecurso
+          titulo="Enlaces útiles"
+          descripcion="Organismos, normas de libre consulta, fabricantes y software gratuito."
+          url="/recursos/enlaces/"
+          icono="enlace"
+        />
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px; padding: 56px 0 56px; }
+  .hero-copia { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .hero-copia .eyebrow { margin: 0; font-size: 14px; }
+  .hero h1 { font-size: clamp(44px, 8.5vw, 96px); line-height: .95; letter-spacing: -.005em; }
+  .hero .lead { max-width: 560px; }
+  .hero-datos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-sim { flex: 1 1 420px; min-width: 0; }
+  .hero-sim-real { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+  .sp-caja {
+    display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; padding: 24px;
+    background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  }
+  .sp-caja > :global(svg) { color: var(--accent); flex-shrink: 0; }
+  .sp-caja > div { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .sp-caja h2 { font-size: clamp(26px, 4vw, 34px); }
+  .sp-caja p { margin: 0; max-width: 68ch; color: var(--fg-2); }
+
+  @media (min-width: 900px) {
+    .hero { padding: 88px 0 80px; }
+  }
+</style>

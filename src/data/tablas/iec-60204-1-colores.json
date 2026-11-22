@@ -1,0 +1,175 @@
+{
+  "id": "iec-60204-1-colores",
+  "titulo": "Colores de pulsadores e indicadores luminosos y su significado",
+  "norma": "IEC 60204-1",
+  "seccion": "10.2 y 10.3 (Tablas 2 y 4)",
+  "edicionTranscrita": "Texto español oficial de la UNE-EN 60204-1 (versión española de la EN/IEC 60204-1): Tabla 2, «Código de colores para los órganos de accionamiento de los pulsadores» (10.2.1), y Tabla 4, «Colores para los indicadores luminosos y su significado con respecto a la condición de la máquina» (10.3.2). Se transcribió de las tablas 1 y 4 de la NTP 1098 del INSST (2017), que reproducen literalmente esa norma; el resolvedor cotejó las imágenes publicadas por el INSST. La NTP no indica el año de la UNE-EN 60204-1 que cita. Como es anterior a la UNE-EN 60204-1:2019, corresponde a la UNE-EN 60204-1:2007 (+A1), equivalente a la EN 60204-1:2006 y a la IEC 60204-1:2005 (+A1:2008). Según los extractos consultados, el código de colores de 10.2.1 y de 10.3 se mantiene en la IEC 60204-1:2016 (+A1:2021). Esta tabla no forma parte del CEN ni del NEC, así que la prioridad CEN 2009 > NEC no aplica.",
+  "fuentes": [
+    "https://www.insst.es/documentacion/colecciones-tecnicas/ntp-notas-tecnicas-de-prevencion/31-serie-ntp-numeros-1066-a-1101-ano-2016/ntp-1098-equipo-electrico-de-maquinas-colores-y-marcados-de-los-organos-de-accionamiento",
+    "https://www.insst.es/documents/d/portal-insst/ntp-1098_-tabla-1-codigo-de-colores-para-los-organos-min?download=true",
+    "https://www.insst.es/documents/d/portal-insst/ntp-1098_-tabla-4-colores-para-los-indicadores-luminosos-min?download=true",
+    "https://www.insst.es/documents/94886/7802540/ntp-1098.pdf/88fa7c35-159e-4ce7-a2ed-e8e498c615c5?version=1.1&t=1727261911201&download=true",
+    "https://www.se.com/uk/en/faqs/FA28043/",
+    "https://www.se.com/mk/en/faqs/FAQ000283554/",
+    "https://industrialmonitordirect.com/blogs/knowledgebase/en-60204-1-indicator-light-color-coding-for-machine-status"
+  ],
+  "descripcion": "Código de colores de la IEC 60204-1 para los pulsadores (Tabla 2) y para los indicadores luminosos según la condición de la máquina (Tabla 4). Para cada color se da su significado, su explicación y los ejemplos de aplicación o la acción que se espera del operador, con el texto de la versión española UNE-EN 60204-1.",
+  "columnas": [
+    {
+      "id": "elemento",
+      "titulo": "Elemento"
+    },
+    {
+      "id": "color",
+      "titulo": "Color"
+    },
+    {
+      "id": "significado",
+      "titulo": "Significado — explicación"
+    },
+    {
+      "id": "ejemplos",
+      "titulo": "Ejemplos de aplicación (pulsadores) / Acción del operador (indicadores)"
+    }
+  ],
+  "filas": [
+    {
+      "clave": "pulsador-rojo",
+      "elemento": "Pulsador",
+      "color": "ROJO",
+      "significado": "Emergencia — Accionar en el caso de condiciones peligrosas o de emergencia.",
+      "ejemplos": "Parada de emergencia. Iniciación de la función de emergencia."
+    },
+    {
+      "clave": "pulsador-amarillo",
+      "elemento": "Pulsador",
+      "color": "AMARILLO",
+      "significado": "Anomalía — Accionar en caso de condiciones anormales.",
+      "ejemplos": "Intervención para suprimir condiciones anormales. Intervención para restablecer un ciclo automático interrumpido."
+    },
+    {
+      "clave": "pulsador-azul",
+      "elemento": "Pulsador",
+      "color": "AZUL",
+      "significado": "Obligatorio — Accionar en caso de condiciones que requieran una acción obligatoria.",
+      "ejemplos": "Función de rearme."
+    },
+    {
+      "clave": "pulsador-verde",
+      "elemento": "Pulsador",
+      "color": "VERDE",
+      "significado": "Normal — Accionar para iniciar las condiciones normales.",
+      "ejemplos": "Puesta en marcha/Puesta en tensión."
+    },
+    {
+      "clave": "pulsador-blanco",
+      "elemento": "Pulsador",
+      "color": "BLANCO",
+      "significado": "Sin significado específico asignado — Para un inicio general de las funciones excepto la parada de emergencia (véase nota).",
+      "ejemplos": "Puesta en marcha/Puesta en tensión (preferente). Parada/Puesta fuera de tensión."
+    },
+    {
+      "clave": "pulsador-gris",
+      "elemento": "Pulsador",
+      "color": "GRIS",
+      "significado": "Sin significado específico asignado — Para un inicio general de las funciones excepto la parada de emergencia (véase nota).",
+      "ejemplos": "Puesta en marcha/Puesta en tensión. Parada/Puesta fuera de tensión."
+    },
+    {
+      "clave": "pulsador-negro",
+      "elemento": "Pulsador",
+      "color": "NEGRO",
+      "significado": "Sin significado específico asignado — Para un inicio general de las funciones excepto la parada de emergencia (véase nota).",
+      "ejemplos": "Puesta en marcha/Puesta en tensión. Parada/Puesta fuera de tensión (preferente)."
+    },
+    {
+      "clave": "indicador-rojo",
+      "elemento": "Indicador luminoso",
+      "color": "ROJO",
+      "significado": "Emergencia — Condiciones peligrosas.",
+      "ejemplos": "Acción inmediata para hacer frente a condiciones peligrosas (por ejemplo, desconexión de la energía de la máquina siendo alertados de la condición peligrosa y manteniéndose a distancia de la máquina)."
+    },
+    {
+      "clave": "indicador-amarillo",
+      "elemento": "Indicador luminoso",
+      "color": "AMARILLO",
+      "significado": "Anomalía — Condiciones anormales. Condiciones críticas inminentes.",
+      "ejemplos": "Control y/o intervención (por ejemplo, mediante restablecimiento de la función prevista)."
+    },
+    {
+      "clave": "indicador-azul",
+      "elemento": "Indicador luminoso",
+      "color": "AZUL",
+      "significado": "Obligatorio — Indicación de una condición que requiere la acción del operador.",
+      "ejemplos": "Acción obligatoria."
+    },
+    {
+      "clave": "indicador-verde",
+      "elemento": "Indicador luminoso",
+      "color": "VERDE",
+      "significado": "Normal — Condiciones normales.",
+      "ejemplos": "Opcional."
+    },
+    {
+      "clave": "indicador-blanco",
+      "elemento": "Indicador luminoso",
+      "color": "BLANCO",
+      "significado": "Neutro — Otras condiciones: Puede utilizarse cada vez que exista duda sobre la aplicación del ROJO, AMARILLO, VERDE o AZUL.",
+      "ejemplos": "Control."
+    }
+  ],
+  "notas": [
+    "Nota de la Tabla 2 (pulsadores), literal: «Cuando se utilizan medidas de codificación suplementarias (por ejemplo, forma, posición, símbolo) para la identificación de los órganos de accionamiento de los pulsadores, entonces el mismo color BLANCO, GRIS o NEGRO se puede utilizar para varias funciones (por ejemplo, BLANCO para Puesta en marcha/Puesta en tensión y para Parada/Puesta fuera de tensión).»",
+    "Estructura original. La Tabla 2 tiene las columnas Color, Significado, Explicación y Ejemplos de aplicación. La Tabla 4 tiene Color, Significado, Explicación y Acción del operador. En la columna «significado» de esta ficha se unen el Significado y la Explicación literales, separados por « — ». La columna «ejemplos» recoge los Ejemplos de aplicación de los pulsadores y la Acción del operador de los indicadores luminosos.",
+    "En la Tabla 2, las celdas Significado y Explicación de BLANCO, GRIS y NEGRO están combinadas en una sola. Aquí su texto se repite en las tres filas.",
+    "Las filas siguen el orden de la norma. Pulsadores: ROJO, AMARILLO, AZUL, VERDE, BLANCO, GRIS, NEGRO. Indicadores luminosos: ROJO, AMARILLO, AZUL, VERDE, BLANCO. El campo «clave» (por ejemplo, «pulsador-verde» o «indicador-rojo») identifica cada fila sin ambigüedad.",
+    "Tipografía. Los renglones de una misma celda se unieron con un espacio, conservando los puntos del original. «Parada/ Puesta fuera de tensión» se normalizó a «Parada/Puesta fuera de tensión». Los nombres de los colores van en MAYÚSCULAS, como en la norma.",
+    "10.2.1 (texto, no tabla; según la NTP 1098 y la FAQ de Schneider Electric sobre la versión de 2021): PUESTA EN MARCHA/PUESTA EN TENSIÓN (START/ON): BLANCO, GRIS, NEGRO o VERDE, con preferencia por el BLANCO; no debe usarse el ROJO.",
+    "10.2.1 (texto, no tabla): PARADA DE EMERGENCIA y DESCONEXIÓN DE EMERGENCIA: ROJO, sobre fondo AMARILLO si hay fondo. Esa combinación se reserva a los dispositivos de maniobra de emergencia.",
+    "10.2.1 (texto, no tabla): PARADA/PUESTA FUERA DE TENSIÓN (STOP/OFF): NEGRO, GRIS o BLANCO, con preferencia por el NEGRO; no debe usarse el VERDE. El ROJO se permite, pero no se recomienda cerca de un dispositivo de maniobra de emergencia.",
+    "10.2.1 (texto, no tabla): Pulsadores que actúan alternativamente como marcha y parada, y mandos sensitivos (hold-to-run): preferentemente BLANCO, GRIS o NEGRO; no deben usarse ROJO, AMARILLO ni VERDE.",
+    "10.2.1 (texto, no tabla): REARME: AZUL, BLANCO, GRIS o NEGRO. Si además actúa como parada, se prefiere BLANCO, GRIS o NEGRO, sobre todo NEGRO; no debe usarse el VERDE.",
+    "10.2.1 (texto, no tabla): El AMARILLO se reserva para situaciones anormales, como una condición anormal del proceso o la interrupción de un ciclo automático.",
+    "10.2.1 (texto, no tabla): Pulsadores luminosos: si es difícil asignar un color adecuado, se usa el BLANCO. El accionador de la parada de emergencia sigue siendo ROJO cualquiera que sea el estado de la iluminación.",
+    "10.3 (texto, no tabla; según la NTP 1098): Uso de los colores en indicadores luminosos y visualizadores: para indicación (atraer la atención o pedir una tarea al operador) se usan normalmente ROJO, AMARILLO, AZUL y VERDE. Para confirmación (de una orden, de una condición o del fin de una transición) se usan AZUL y BLANCO, y en ciertos casos VERDE.",
+    "10.3 (texto, no tabla): Columnas de señalización: los colores van de arriba abajo en el orden ROJO, AMARILLO, AZUL, VERDE, BLANCO.",
+    "10.3 (texto, no tabla): Luces intermitentes: sirven para llamar la atención, pedir una acción inmediata, señalar una discrepancia entre la orden y el estado real o indicar un cambio en el proceso. Se recomienda que la información de mayor prioridad tenga mayor frecuencia de intermitencia.",
+    "Equivalencias con el texto inglés de la IEC: Anomalía = Abnormal; Obligatorio = Mandatory; Neutro = Neutral; Puesta en marcha/Puesta en tensión = START/ON; Parada/Puesta fuera de tensión = STOP/OFF; Control (acción del operador del AMARILLO y del BLANCO) = Monitoring.",
+    "Pendiente de verificar con el texto oficial de la IEC 60204-1. (a) En la Tabla 2, la celda de ejemplos del pulsador VERDE podría decir en inglés «(see 10.2.1)» en lugar de un ejemplo explícito. (b) La de ejemplos del pulsador ROJO podría añadir «(see also 10.2.1)». La versión española reproducida por la NTP 1098 no trae ninguna de las dos remisiones. (c) Falta confirmar en el índice de la IEC que la tabla de indicadores luminosos sea la Tabla 4. La NTP 1098 numera sus tablas de otra forma: tabla 1 para los pulsadores y tabla 4 para los indicadores."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Criterio general. La transcripción 1 (T1) se hizo a partir de las imágenes de las tablas 1 y 4 de la NTP 1098 del INSST, que reproducen el texto español oficial de la UNE-EN 60204-1. El resolvedor descargó esas imágenes y comprobó que T1 coincide con ellas letra por letra. La transcripción 2 (T2) es una traducción propia, de memoria, del texto inglés de la IEC 60204-1:2005, sin fuente primaria. Por eso, en las 24 diferencias se adopta el texto de T1.",
+      "Pulsador ROJO, significado: se adopta «Emergencia — Accionar en el caso de condiciones peligrosas o de emergencia.» (T1, literal) frente a «Emergencia: accionar en caso de condición peligrosa o de emergencia» (T2).",
+      "Pulsador ROJO, ejemplos: se adopta «Parada de emergencia. Iniciación de la función de emergencia.» (T1, literal). T2 añadía «(véase también 10.2.1)». Ambos transcriptores atribuyen esa remisión al texto inglés de la IEC, pero no figura en la versión española reproducida por la NTP. No se incluye en la celda y queda como duda en las notas.",
+      "Pulsador AMARILLO, significado: se adopta «Anomalía — Accionar en caso de condiciones anormales.» (T1, literal) frente a «Anormal: accionar en caso de una condición anormal» (T2). «Anomalía» es el término de la versión española; en inglés es «Abnormal».",
+      "Pulsador AMARILLO, ejemplos: se adopta «Intervención para suprimir condiciones anormales. Intervención para restablecer un ciclo automático interrumpido.» (T1, literal) frente a la versión de T2 con «una condición anormal» y «rearrancar».",
+      "Pulsador AZUL, significado: se adopta «Obligatorio — Accionar en caso de condiciones que requieran una acción obligatoria.» (T1, literal) frente a «Obligatorio: accionar en caso de una condición que requiere una acción obligatoria» (T2).",
+      "Pulsador AZUL, ejemplos: «Función de rearme.» frente a «Función de rearme». Solo difiere el punto final; se conserva el del original.",
+      "Pulsador VERDE, significado: se adopta «Normal — Accionar para iniciar las condiciones normales.» (T1, literal) frente a «Normal: accionar para iniciar condiciones normales» (T2).",
+      "Pulsador VERDE, ejemplos: se adopta «Puesta en marcha/Puesta en tensión.» (T1, literal de la NTP) frente a «(Véase 10.2.1)» (T2). Los dos transcriptores creen que el texto inglés de la IEC pone «(see 10.2.1)» en esta celda, pero ninguno pudo comprobarlo, y el resolvedor no tuvo acceso al texto de la IEC: las vistas previas de la IEC y la VDE no se pudieron descargar y se agotó el presupuesto de búsquedas. Se elige el texto español verificable, coherente con 10.2.1, que admite el VERDE para PUESTA EN MARCHA. La duda queda anotada.",
+      "Pulsador BLANCO, significado: se adopta «Sin significado específico asignado — Para un inicio general de las funciones excepto la parada de emergencia (véase nota).» (T1, literal; es una celda combinada en el original) frente a la traducción de T2 («para la iniciación general de funciones…»).",
+      "Pulsador BLANCO, ejemplos: se adopta «Puesta en marcha/Puesta en tensión (preferente). Parada/Puesta fuera de tensión.» (T1, literal) frente a «MARCHA/CONEXIÓN (preferente); PARADA/DESCONEXIÓN» (T2). «Puesta en marcha/Puesta en tensión» y «Parada/Puesta fuera de tensión» son los términos de la versión española para START/ON y STOP/OFF.",
+      "Pulsador GRIS, significado: el mismo texto de la celda combinada; se adopta T1, igual que en BLANCO.",
+      "Pulsador GRIS, ejemplos: se adopta «Puesta en marcha/Puesta en tensión. Parada/Puesta fuera de tensión.» (T1, literal) frente a «MARCHA/CONEXIÓN; PARADA/DESCONEXIÓN» (T2).",
+      "Pulsador NEGRO, significado: el mismo texto de la celda combinada; se adopta T1, igual que en BLANCO.",
+      "Pulsador NEGRO, ejemplos: se adopta «Puesta en marcha/Puesta en tensión. Parada/Puesta fuera de tensión (preferente).» (T1, literal) frente a «MARCHA/CONEXIÓN; PARADA/DESCONEXIÓN (preferente)» (T2). La preferencia por el NEGRO para la parada coincide en ambas.",
+      "Indicador ROJO, significado: se adopta «Emergencia — Condiciones peligrosas.» (T1, literal) frente a «Emergencia: condición peligrosa» (T2).",
+      "Indicador ROJO, acción del operador: se adopta el texto literal de la NTP, «Acción inmediata para hacer frente a condiciones peligrosas (por ejemplo, desconexión de la energía de la máquina siendo alertados de la condición peligrosa y manteniéndose a distancia de la máquina).» (T1). T2 daba una traducción de memoria con el mismo sentido.",
+      "Indicador AMARILLO, significado: se adopta «Anomalía — Condiciones anormales. Condiciones críticas inminentes.» (T1, literal) frente a «Anormal: condición anormal; condición crítica inminente» (T2).",
+      "Indicador AMARILLO, acción del operador: se adopta «Control y/o intervención (por ejemplo, mediante restablecimiento de la función prevista).» (T1, literal) frente a «Vigilancia y/o intervención (…)» (T2). «Control» es el término de la versión española para el inglés «Monitoring».",
+      "Indicador AZUL, significado: se adopta «Obligatorio — Indicación de una condición que requiere la acción del operador.» (T1, literal) frente a «… requiere una acción del operador» (T2).",
+      "Indicador AZUL, acción del operador: «Acción obligatoria.» frente a «Acción obligatoria». Solo difiere el punto final; se conserva el del original.",
+      "Indicador VERDE, significado: se adopta «Normal — Condiciones normales.» (T1, literal) frente a «Normal: condición normal» (T2).",
+      "Indicador VERDE, acción del operador: «Opcional.» frente a «Opcional». Solo difiere el punto final; se conserva el del original.",
+      "Indicador BLANCO, significado: se adopta «Neutro — Otras condiciones: Puede utilizarse cada vez que exista duda sobre la aplicación del ROJO, AMARILLO, VERDE o AZUL.» (T1, literal, con el orden de colores del original) frente a T2, que traducía con otra redacción y ponía «AZUL o VERDE».",
+      "Indicador BLANCO, acción del operador: se adopta «Control.» (T1, literal) frente a «Vigilancia» (T2). Es el mismo criterio que en el AMARILLO: «Control» traduce «Monitoring» en la versión española.",
+      "Diferencias de forma, no de contenido: el valor de «elemento» se escribió «Pulsador» o «Indicador luminoso» (ambas transcripciones ponían «pulsador» o «indicador»). Se añadió el campo «clave» para identificar cada fila."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

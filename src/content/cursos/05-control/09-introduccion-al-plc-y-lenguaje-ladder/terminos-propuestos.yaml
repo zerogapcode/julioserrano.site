@@ -1,0 +1,25 @@
+# Términos que usa M5-L09 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: imagen-de-proceso
+    termino: "imagen de proceso"
+    ingles: "process image"
+    categoria: control
+    definicion: "Zona de memoria del PLC donde se copian las entradas al inicio del ciclo y se preparan las salidas; el programa trabaja con ella y no con los bornes."
+    relacionados: [ciclo-de-barrido, entradas-y-salidas-del-plc, controlador-logico-programable]
+    leccion: M5-L09
+  - slug: temporizador-ton
+    termino: "temporizador TON"
+    ingles: "TON timer"
+    categoria: control
+    definicion: "Bloque de función de IEC 61131-3 que pone su salida Q en 1 cuando la entrada IN lleva en 1 el tiempo preseleccionado PT."
+    relacionados: [temporizador-a-la-conexion, iec-61131-3, lenguaje-ladder]
+    leccion: M5-L09
+  - slug: variable-remanente
+    termino: "variable remanente"
+    ingles: "retentive variable"
+    categoria: control
+    definicion: "Variable del PLC que conserva su valor después de un corte de energía (RETAIN); usada en una retención, hace que el motor arranque solo al volver la red."
+    sinonimos: ["variables remanentes"]
+    relacionados: [controlador-logico-programable, mando-a-tres-hilos]
+    leccion: M5-L09

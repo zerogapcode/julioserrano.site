@@ -1,0 +1,212 @@
+---
+codigo: M1-L06
+titulo: "Corriente alterna senoidal: frecuencia y valor eficaz"
+descripcion: "Lee una onda senoidal y calcula su valor pico, pico a pico y eficaz, su período, su frecuencia y el desfase entre dos ondas de la red de 60 Hz."
+nivel: basico
+duracionMin: 30
+lecturaMin: 11
+objetivos:
+  - "Identificar en una onda senoidal el ciclo, el período, el valor pico y el valor pico a pico."
+  - "Calcular el período a partir de la frecuencia y la frecuencia a partir del período."
+  - "Calcular el valor eficaz de una tensión o una corriente senoidal a partir de su valor pico, y al revés."
+  - "Calcular el ángulo de fase entre dos ondas de 60 Hz a partir del tiempo que las separa."
+  - "Explicar por qué con ondas deformadas hace falta un multímetro de verdadero valor eficaz."
+terminosClave:
+  - { slug: onda-senoidal, definicion: "Onda que sigue la función seno: sube y baja de forma suave y simétrica, y se repite igual en cada ciclo." }
+  - { slug: frecuencia, definicion: "Número de ciclos que completa una onda en un segundo; se mide en hertz (Hz). La red venezolana trabaja a 60 Hz." }
+  - { slug: periodo, definicion: "Tiempo que dura un ciclo completo: T = 1/f. A 60 Hz, un ciclo dura 16,67 ms." }
+  - { slug: valor-pico, definicion: "Valor máximo que alcanza la onda en cada semiciclo, medido desde cero. En una senoide es √2 veces el valor eficaz." }
+  - { slug: valor-eficaz, definicion: "Valor de CC que produciría el mismo calor en una resistencia. Es el que dan las placas y los multímetros: 120 V, 240 V, 480 V." }
+  - { slug: angulo-de-fase, definicion: "Desplazamiento entre dos ondas de la misma frecuencia, medido en grados eléctricos; un ciclo completo son 360°." }
+prerrequisitos: [M1-L02, M1-L05]
+repasoDe: [M1-L02, M1-L05]
+herramientas: []
+practicas: []
+fichas: [F01]
+normas: ["IEC 60050-103", "SI (BIPM, 9.ª edición)"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En una planta de alimentos de Valencia, el analizador de redes de un tablero muestra la tensión entre fase y neutro: una onda que sube hasta 170 V y baja hasta −170 V. En un tomacorriente cercano, el multímetro de un técnico marca 120 V. Nadie se equivocó: es la misma tensión de 60 Hz, vista de dos maneras. Aquí aprendes a pasar de un valor al otro.
+
+## Antes de empezar
+
+<Comprueba pregunta="Una espira gira dentro de un campo magnético. ¿Por qué aparece una tensión entre sus extremos y por qué cambia de sentido?">Por la ley de Faraday: mientras la espira gira, cambia el flujo que la atraviesa, y todo cambio de flujo induce una tensión. En cada media vuelta el flujo cambia en sentido contrario, así que la tensión también cambia de signo.</Comprueba>
+
+<Comprueba pregunta="Un calentador de 9,6 Ω está conectado a 120 V de corriente continua. ¿Qué potencia convierte en calor?">$P = V^2/R = (120\ \text{V})^2 / 9{,}6\ \Omega = 1500\ \text{W}$. Guarda este número: en esta lección te sirve para entender el valor eficaz.</Comprueba>
+
+## De la espira que gira a la onda senoidal
+
+La corriente continua (CC) de una batería circula siempre en el mismo sentido. La corriente alterna (CA) de la red cambia de sentido una y otra vez: los electrones van y vienen sin avanzar casi nada. La tensión que la empuja también alterna: un borne es positivo respecto del otro durante un instante y negativo al instante siguiente.
+
+Esa tensión nace en los generadores de las centrales, como viste en M1-L05: unas bobinas y un campo magnético giran uno respecto del otro, y la ley de Faraday induce una tensión que depende de la posición. Si cuentas el ángulo θ desde el instante en que la tensión vale cero y empieza a subir, su valor en cada instante es:
+
+<Formula nombre="Valor instantáneo de una onda senoidal" variables={[{s:'v', d:'valor instantáneo de la tensión', u:'V'}, {s:'V_p', d:'valor pico', u:'V'}, {s:'\\theta', d:'ángulo eléctrico', u:'°'}]}>
+
+$$
+v = V_p \cdot \operatorname{sen} \theta
+$$
+
+</Formula>
+
+La figura muestra la idea con un fasor: una flecha de largo $V_p$ que gira en sentido antihorario. La altura de su punta es el valor instantáneo $v$. A 0° vale cero; a 90°, $+V_p$; a 180°, otra vez cero; a 270°, $-V_p$, y a 360° la flecha vuelve al inicio. Una vuelta completa es un <Termino slug="ciclo">ciclo</Termino>.
+
+<Figura src="./img/m1-l06-f01.svg" alt="Fasor de largo Vp que gira en sentido antihorario, dibujado a 60°. Su punta se proyecta en horizontal sobre la onda senoidal en el punto de 60°, cuya altura es el valor instantáneo v. La onda vale +Vp a 90°, cero a 180° y −Vp a 270°; de 0° a 180° va el semiciclo positivo y de 180° a 360°, el negativo." pie="El fasor giratorio y su onda: en cada ángulo θ, la altura de la punta del fasor es el valor instantáneo v = Vp·sen θ." />
+
+Cada ciclo tiene dos semiciclos: en el positivo, la corriente circula en un sentido; en el negativo, en el contrario. Los ángulos de la onda son grados eléctricos. En un generador de dos polos, una vuelta del eje da un ciclo; con cuatro polos, una vuelta da dos ciclos. Lo verás con los motores en el módulo 4.
+
+<Comprueba pregunta="¿En qué ángulos vale cero una tensión senoidal y en cuáles alcanza su valor pico?">Vale cero a 0°, 180° y 360°, donde cambia de sentido. Alcanza $+V_p$ a 90° y $-V_p$ a 270°.</Comprueba>
+
+## Ciclo, período y frecuencia
+
+El <Termino slug="periodo">período</Termino> (T) es el tiempo que tarda la onda en completar un ciclo. La <Termino slug="frecuencia">frecuencia</Termino> (f) es el número de ciclos por segundo y se mide en hertz (Hz): 1 Hz es un ciclo por segundo. Son inversas: si una sube, la otra baja.
+
+<Formula nombre="Período y frecuencia" variables={[{s:'f', d:'frecuencia', u:'Hz'}, {s:'T', d:'período', u:'s'}]}>
+
+$$
+f = \dfrac{1}{T} \qquad T = \dfrac{1}{f}
+$$
+
+</Formula>
+
+La red venezolana trabaja a 60 Hz. Cada ciclo dura $T = 1/60\ \text{s} = 0{,}01667\ \text{s} = 16{,}67\ \text{ms}$, y cada semiciclo, 8,33 ms. Como la onda pasa por cero dos veces por ciclo, cruza el cero 120 veces por segundo. En la figura ves dos ciclos de la tensión de un tomacorriente de 120 V.
+
+<Onda valorEficaz={120} frecuencia={60} ciclos={2} etiquetas mostrarPeriodo pie="Tensión de un tomacorriente de 120 V y 60 Hz: el pico llega a 169,7 V y cada ciclo dura 16,7 ms. La línea de trazos marca el valor eficaz." />
+
+En Europa y en parte de Suramérica la red es de 50 Hz, y el ciclo dura 20 ms. Por eso un motor de 50 Hz conectado a 60 Hz gira cerca de un 20 % más rápido: su velocidad sigue a la frecuencia. Antes de conectar un equipo, revisa la frecuencia en su placa.
+
+En la próxima lección usarás también la frecuencia angular, $\omega = 2\pi \cdot f$. Para 60 Hz vale 377 rad/s: es la rapidez con que gira el fasor.
+
+<Comprueba pregunta="La tensión de 60 Hz cruza el cero 120 veces por segundo. ¿Cuánto tiempo pasa entre un cruce y el siguiente?">Medio período: 16,67 ms / 2 = 8,33 ms. Es tan poco que el filamento de una lámpara incandescente casi no alcanza a enfriarse, y no notas el parpadeo.</Comprueba>
+
+## Valor pico, pico a pico y valor eficaz
+
+Una onda senoidal tiene varios valores, y cada uno sirve para algo. El valor instantáneo ($v$) cambia todo el tiempo. El valor pico ($V_p$) es el máximo, medido desde cero. El valor pico a pico ($V_{pp}$) va del pico positivo al negativo: $V_{pp} = 2 \cdot V_p$.
+
+¿Y el promedio? En un ciclo completo es cero, porque el semiciclo negativo anula al positivo. No dice cuánto trabaja la tensión. Para eso se usa el valor eficaz, también llamado RMS (del inglés *root mean square*: raíz de la media de los cuadrados).
+
+El valor eficaz de una tensión alterna es la tensión continua que produciría el mismo calor en la misma resistencia. Piensa en el calentador de 9,6 Ω. Con 120 V de CC convierte 1500 W. Con 120 V eficaces de CA, la potencia sube a 3000 W en cada pico y baja a cero en cada cruce, pero su media es la misma: 1500 W.
+
+<Figura src="./img/m1-l06-f02.svg" alt="Arriba, la tensión de 120 V eficaces y 60 Hz: oscila entre +169,7 V y −169,7 V. Abajo, la potencia en una resistencia de 9,6 Ω: oscila entre 0 y 3000 W, dos veces por ciclo, y su media es 1500 W, la misma que con 120 V de CC." pie="Por qué 120 V de CA equivalen a 120 V de CC: la potencia p = v²/R nunca es negativa, así que los dos semiciclos calientan, y su media es 1500 W." />
+
+Para una onda senoidal, el valor eficaz y el pico se relacionan así:
+
+<Formula nombre="Valor eficaz de una onda senoidal" variables={[{s:'V_{\\text{rms}}', d:'valor eficaz', u:'V'}, {s:'V_p', d:'valor pico', u:'V'}]}>
+
+$$
+V_{\text{rms}} = \dfrac{V_p}{\sqrt{2}} \approx 0{,}707 \cdot V_p \qquad V_p = \sqrt{2} \cdot V_{\text{rms}} \approx 1{,}414 \cdot V_{\text{rms}}
+$$
+
+</Formula>
+
+Los 120 V de un tomacorriente son eficaces: el pico es √2 × 120 V = 169,7 V, y el pico a pico, 339,4 V. A 240 V el pico es 339,4 V, y a 480 V, 678,8 V. Con la corriente pasa igual: $I_{\text{rms}} = I_p/\sqrt{2}$. Las placas, las tensiones normalizadas y los multímetros dan valores eficaces, salvo que digan otra cosa.
+
+El pico importa para los aislamientos, los capacitores y los semiconductores: deben aguantar la tensión máxima de cada semiciclo, no la eficaz. Por ejemplo, una fuente que rectifica y filtra 120 V de CA entrega cerca de 170 V de CC.
+
+<Nota tipo="en-campo">
+Un multímetro económico de respuesta promedio no calcula el valor eficaz: mide el promedio de la onda rectificada y lo multiplica por 1,11, un factor que solo vale para una senoide. Con las ondas deformadas de variadores, computadoras o luminarias LED puede equivocarse bastante. Para esas cargas usa un instrumento de verdadero valor eficaz (TRMS). Lo verás en M2-L02.
+</Nota>
+
+<Comprueba pregunta="Una placa dice 240 V. ¿Cuánto vale la tensión en cada pico?">$V_p = \sqrt{2} \times 240\ \text{V} = 339{,}4\ \text{V}$. Durante un instante de cada semiciclo, el aislamiento del equipo soporta esa tensión.</Comprueba>
+
+## Ángulo de fase: ondas que no van al mismo paso
+
+Dos ondas de la misma frecuencia pueden no pasar por cero al mismo tiempo. El desplazamiento entre ellas, medido en grados eléctricos, es el ángulo de fase o desfase (φ). Si van juntas, están en fase (φ = 0°). Si una va medio ciclo detrás de la otra, están en oposición (φ = 180°).
+
+La onda que llega primero a su pico adelanta; la otra atrasa. En la figura, v2 llega a cada pico y a cada cruce por cero 60° después que v1: v2 atrasa 60° respecto de v1.
+
+<Onda desfase={-60} ciclos={2} etiquetas eje="grados" pie="Dos tensiones de 60 Hz con la misma amplitud: v2 pasa por sus picos y por cero 60° después que v1, así que atrasa 60°." />
+
+Si lo mides en el tiempo, el desfase sale de una regla de tres: un período completo son 360°.
+
+<Formula nombre="Ángulo de fase a partir del tiempo" variables={[{s:'\\varphi', d:'ángulo de fase', u:'°'}, {s:'\\Delta t', d:'tiempo entre los picos (o entre los cruces por cero) de las dos ondas', u:'s'}, {s:'T', d:'período', u:'s'}, {s:'f', d:'frecuencia', u:'Hz'}]}>
+
+$$
+\varphi = 360^\circ \cdot \dfrac{\Delta t}{T} = 360^\circ \cdot f \cdot \Delta t
+$$
+
+</Formula>
+
+A 60 Hz, 1 ms equivale a 21,6°, y los 60° de la figura son 2,78 ms. El desfase aparece en todas partes: la corriente de un motor atrasa respecto de su tensión (M1-L07 y M1-L08), y las tres fases de un sistema trifásico están desfasadas 120° entre sí (M1-L09).
+
+Para no dibujar ondas cada vez, se usan fasores quietos: flechas cuyo largo es el valor eficaz (o el pico) y cuyo ángulo es la fase. El ángulo se cuenta en sentido antihorario desde la referencia, y un ángulo negativo indica atraso. Por costumbre, la onda se nombra en minúscula (v1) y su fasor, en mayúscula (V1).
+
+<Fasores vectores={[{mod:1, ang:0, rot:'V1'}, {mod:1, ang:-60, rot:'V2'}]} pie="Las mismas dos tensiones como fasores: V2 queda 60° por debajo de V1, en sentido horario, porque atrasa." />
+
+<Comprueba pregunta="Dos tensiones de 60 Hz pasan por cero, subiendo, con 4,17 ms de diferencia. ¿Cuál es el desfase entre ellas?">$\varphi = 360^\circ \times 60\ \text{Hz} \times 0{,}00417\ \text{s} \approx 90^\circ$. Es un cuarto de ciclo: cuando una está en su pico, la otra pasa por cero.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Lectura de la tensión y la corriente de una bomba de 240 V" verificar={[{expr:'1/0.0167', esperado:59.9}, {expr:'339/sqrt(2)', esperado:239.7}, {expr:'2*339', esperado:678}, {expr:'14.1/sqrt(2)', esperado:9.97}, {expr:'360*1.39/16.7', esperado:30.0}, {expr:'sqrt(2)*240', esperado:339.4}, {expr:'16.7/12', esperado:1.39}]}>
+  <Datos>Analizador de redes instalado por personal calificado en el arrancador de una bomba monofásica de 240 V · la tensión llega a un pico de 339 V · un ciclo dura 16,7 ms · la corriente llega a un pico de 14,1 A, 1,39 ms después que la tensión.</Datos>
+  <Paso n="1" titulo="Frecuencia">$f = \dfrac{1}{T} = \dfrac{1}{0{,}0167\ \text{s}} = 59{,}9\ \text{Hz} \approx 60\ \text{Hz}$ <Porque>Pasa los milisegundos a segundos antes de dividir. La pequeña diferencia con 60 Hz viene de leer 16,7 ms en vez de 16,67 ms.</Porque></Paso>
+  <Paso n="2" titulo="Valor eficaz de la tensión">$V_{\text{rms}} = \dfrac{V_p}{\sqrt{2}} = \dfrac{339\ \text{V}}{\sqrt{2}} = 239{,}7\ \text{V} \approx 240\ \text{V}$ <Porque>La placa y el multímetro hablan en valores eficaces: es lo que esperas en un circuito de 240 V.</Porque></Paso>
+  <Paso n="3" titulo="Tensión pico a pico">$V_{pp} = 2 \cdot V_p = 2 \times 339\ \text{V} = 678\ \text{V}$ <Porque>Es la altura total de la onda en la pantalla, del pico positivo al negativo.</Porque></Paso>
+  <Paso n="4" titulo="Valor eficaz de la corriente">$I_{\text{rms}} = \dfrac{I_p}{\sqrt{2}} = \dfrac{14{,}1\ \text{A}}{\sqrt{2}} = 9{,}97\ \text{A} \approx 10{,}0\ \text{A}$ <Porque>La relación √2 vale para cualquier magnitud senoidal, sea tensión o corriente.</Porque></Paso>
+  <Paso n="5" titulo="Ángulo de fase">$\varphi = 360^\circ \cdot \dfrac{\Delta t}{T} = 360^\circ \times \dfrac{1{,}39\ \text{ms}}{16{,}7\ \text{ms}} = 30{,}0^\circ$ <Porque>Δt y T están en la misma unidad, así que no hace falta convertir. Como la corriente llega a su pico después, atrasa respecto de la tensión, algo típico de un motor (M1-L07).</Porque></Paso>
+  <Resultado>f ≈ 60 Hz · V_rms ≈ 240 V · V_pp = 678 V · I_rms ≈ 10,0 A · la corriente atrasa 30,0° respecto de la tensión.</Resultado>
+  <Comprobacion>√2 × 240 V = 339,4 V, igual al pico leído ✓. 30° es la doceava parte de un ciclo: 16,7 ms / 12 = 1,39 ms ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="La tensión de 480 V de un tablero industrial">
+  <Paso n="1" visible>Un multímetro marca 480 V entre dos fases de un tablero de 60 Hz. Es un valor eficaz, como toda lectura de CA de un multímetro.</Paso>
+  <Paso n="2" oculto respuesta="678.8" unidad="V" tolerancia="1">Calcula el valor pico: $V_p = \sqrt{2} \cdot V_{\text{rms}}$.</Paso>
+  <Paso n="3" oculto respuesta="5.56" unidad="ms" tolerancia="0.05">Las tensiones entre fases de ese tablero están desfasadas 120°. ¿Cuánto tiempo separa sus picos? Despeja: $\Delta t = \varphi / (360^\circ \cdot f)$.</Paso>
+  <Paso n="4" oculto pregunta="¿Por qué el multímetro marca 480 V y no 678,8 V?">Porque mide el valor eficaz: el que produce el mismo calor que 480 V de CC. Los 678,8 V solo aparecen un instante en cada semiciclo, pero los aislamientos de cables y equipos deben soportarlos.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m1-l06-r01" tipo="dato-local" severidad="baja" confianza="alta" estado="pendiente" motivo="Frecuencia nominal del sistema eléctrico nacional; confirmar la redacción con M1-L09 y con la norma de tensiones normalizadas.">
+Todo el sistema eléctrico nacional trabaja a 60 Hz, como el de Colombia, Estados Unidos y buena parte de América. Las tensiones que nombras a diario (120/240 V, 208Y/120 V, 480 V) son valores eficaces.
+</Revision>
+
+<Revision id="m1-l06-r02" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Descripción general de la generación y del deslastre de carga por baja frecuencia en el sistema interconectado; confirmar con el operador del sistema.">
+Los generadores de las centrales, desde las hidroeléctricas del río Caroní hasta las plantas térmicas, giran sincronizados para mantener esa frecuencia. Cuando la demanda supera a la generación, la frecuencia baja un poco; si baja demasiado, las protecciones del sistema desconectan cargas para salvar el resto.
+</Revision>
+
+En talleres y plantas llegan equipos importados de 50 Hz. Antes de conectarlos, lee la placa: algunos dicen «50/60 Hz» y funcionan en las dos redes; otros cambian de velocidad o se calientan. Ante la duda, consulta al fabricante.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="El pico de la red también cuenta">
+- Que el multímetro marque 120 V no quiere decir que la tensión sea baja: en cada semiciclo llega a casi 170 V, y en un tablero de 480 V, a casi 680 V. Las dos son peligrosas: lo que daña es la corriente que atraviesa el cuerpo, como verás en M6-L01.
+- <Revision id="m1-l06-r03" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de medición segura; las categorías de medición y el uso del multímetro se tratan en M2-L01 y M2-L02.">Medir la tensión de la red es trabajo de personal calificado, con EPP, procedimiento y un instrumento de la categoría de medición adecuada (M2-L01). Para practicar, usa un transformador de 24 V con instructor.</Revision>
+- <Revision id="m1-l06-r04" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Riesgo conocido de los osciloscopios de banco con referencia a tierra; confirmar redacción y alternativas recomendadas.">No conectes un osciloscopio de banco común a la red. La pinza de referencia de su sonda está unida a la puesta a tierra del tomacorriente: si la conectas a una fase, provocas un cortocircuito a través del instrumento. La onda de la red se observa con analizadores de redes, osciloscopios aislados o sondas diferenciales, en manos de personal calificado.</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Pensar que 120 V es la tensión máxima de la red** → 120 V es el valor eficaz; el pico es 169,7 V. Aislamientos, capacitores y diodos deben aguantar el pico.
+- **Multiplicar por 0,707 la lectura del multímetro** → el multímetro ya da el valor eficaz. El factor 0,707 sirve para pasar de pico a eficaz, no para «corregir» una lectura.
+- **Usar milisegundos en f = 1/T sin convertirlos** → 1/16,67 da 0,06, no 60. Pasa a segundos: 1/0,01667 s = 60 Hz.
+- **Aplicar √2 a cualquier forma de onda** → la relación $V_p = \sqrt{2} \cdot V_{\text{rms}}$ vale solo para senoides. Con ondas deformadas el pico puede ser mucho mayor, y para medir el eficaz hace falta un instrumento TRMS.
+</ErroresComunes>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- La CA cambia de sentido en cada semiciclo; su tensión sigue la onda senoidal $v = V_p \cdot \operatorname{sen} \theta$, la altura de un fasor que gira.
+- Período y frecuencia son inversos: T = 1/f. A 60 Hz, un ciclo dura 16,67 ms y un semiciclo, 8,33 ms.
+- El valor eficaz es el que calienta igual que la CC: $V_{\text{rms}} = V_p/\sqrt{2}$. Los 120 V de la red tienen 169,7 V de pico y 339,4 V pico a pico.
+- El ángulo de fase compara dos ondas de la misma frecuencia: $\varphi = 360^\circ \cdot f \cdot \Delta t$; la que llega primero al pico adelanta.
+- Placas y multímetros dan valores eficaces; con ondas deformadas, solo un instrumento TRMS mide bien.
+</Resumen>
+
+<FichaDescarga id="f01-formulas-esenciales-de-electricidad" />
+
+## Normas y fuentes
+
+- IEC 60050-103, Vocabulario Electrotécnico Internacional, parte 103: funciones matemáticas (valor instantáneo, valor pico, valor eficaz, período, frecuencia y fase).
+- Sistema Internacional de Unidades (BIPM, 9.ª edición, 2019): el hertz como unidad de frecuencia y las reglas de escritura de unidades.

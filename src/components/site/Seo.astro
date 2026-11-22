@@ -1,0 +1,43 @@
+---
+/** Metadatos SEO: title, description, canonical, Open Graph y Twitter. */
+import { SITIO, urlAbsoluta } from '../../data/site.ts';
+import { fechaIso } from '../../i18n/ui.ts';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  canonical: string;
+  ogImagen: string;
+  ogImagenAlt?: string;
+  ogTipo?: 'website' | 'article';
+  noindex?: boolean;
+  modificado?: Date | undefined;
+}
+const { titulo, descripcion, canonical, ogImagen, ogImagenAlt = SITIO.ogImagenAlt, ogTipo = 'website', noindex = false, modificado } =
+  Astro.props;
+const imagen = urlAbsoluta(ogImagen);
+const iso = fechaIso(modificado);
+---
+<title>{titulo}</title>
+<meta name="description" content={descripcion} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, follow" />}
+<meta name="author" content={SITIO.autor} />
+
+<meta property="og:site_name" content={SITIO.nombre} />
+<meta property="og:locale" content={SITIO.locale} />
+<meta property="og:type" content={ogTipo} />
+<meta property="og:title" content={titulo} />
+<meta property="og:description" content={descripcion} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imagen} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ogImagenAlt} />
+{ogTipo === 'article' && iso && <meta property="article:modified_time" content={iso} />}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={titulo} />
+<meta name="twitter:description" content={descripcion} />
+<meta name="twitter:image" content={imagen} />
+<meta name="twitter:image:alt" content={ogImagenAlt} />

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 282" role="img" font-family="JetBrains Mono, monospace">
+<title>Qué hacer después de la emergencia</title>
+<rect x="10" y="10" width="440" height="58" rx="6" fill="none" stroke="var(--line-2)" stroke-width="2"/>
+<circle cx="38" cy="39.0" r="14" fill="none" stroke="var(--ok)" stroke-width="2"/>
+<text x="38" y="44.0" font-size="14" font-weight="bold" fill="var(--ok)" text-anchor="middle">1</text>
+<text x="64" y="34" font-size="14" font-weight="bold" fill="var(--fg)">Atiende y entrega la víctima</text>
+<text x="64" y="54" font-size="12" fill="var(--fg-2)">Al personal de salud, con los datos del suceso.</text>
+<path d="M38 68 V78" stroke="var(--muted)" stroke-width="2"/>
+<path d="M33 73 L38 78 L43 73" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<rect x="10" y="78" width="440" height="58" rx="6" fill="none" stroke="var(--line-2)" stroke-width="2"/>
+<circle cx="38" cy="107.0" r="14" fill="none" stroke="var(--fault)" stroke-width="2"/>
+<text x="38" y="112.0" font-size="14" font-weight="bold" fill="var(--fault)" text-anchor="middle">2</text>
+<text x="64" y="102" font-size="14" font-weight="bold" fill="var(--fg)">Mantén la energía cortada</text>
+<text x="64" y="122" font-size="12" fill="var(--fg-2)">Nadie reenergiza sin autorización expresa.</text>
+<path d="M38 136 V146" stroke="var(--muted)" stroke-width="2"/>
+<path d="M33 141 L38 146 L43 141" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<rect x="10" y="146" width="440" height="58" rx="6" fill="none" stroke="var(--line-2)" stroke-width="2"/>
+<circle cx="38" cy="175.0" r="14" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="38" y="180.0" font-size="14" font-weight="bold" fill="var(--accent)" text-anchor="middle">3</text>
+<text x="64" y="170" font-size="14" font-weight="bold" fill="var(--fg)">Protege la escena y anota</text>
+<text x="64" y="190" font-size="12" fill="var(--fg-2)">Hora, equipo, qué se hizo y quiénes lo vieron.</text>
+<path d="M38 204 V214" stroke="var(--muted)" stroke-width="2"/>
+<path d="M33 209 L38 214 L43 209" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<rect x="10" y="214" width="440" height="58" rx="6" fill="none" stroke="var(--line-2)" stroke-width="2"/>
+<circle cx="38" cy="243.0" r="14" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="38" y="248.0" font-size="14" font-weight="bold" fill="var(--accent)" text-anchor="middle">4</text>
+<text x="64" y="238" font-size="14" font-weight="bold" fill="var(--fg)">Declara y analiza la causa</text>
+<text x="64" y="258" font-size="12" fill="var(--fg-2)">Declaración ante el INPSASEL y plan de acción.</text>
+</svg>

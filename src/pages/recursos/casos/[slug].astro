@@ -1,0 +1,92 @@
+---
+import { getCollection, render } from 'astro:content';
+import PageLayout from '../../../layouts/PageLayout.astro';
+import Relacionados from '../../../components/curso/Relacionados.astro';
+import Icono from '../../../components/site/Icono.astro';
+import { mdxComponents } from '../../../components/mdx/index.ts';
+import { cargarModulos, pendientes, personaLd, retencionVisible, type EntradaCaso, type Enlace } from '../../../components/curso/datos.ts';
+import { esPublica } from '../../../lib/content/publish.ts';
+import { urlCaso, urlLeccion } from '../../../lib/content/ids.ts';
+import { fechaIso } from '../../../i18n/ui.ts';
+import { SITIO, urlAbsoluta } from '../../../data/site.ts';
+
+export async function getStaticPaths() {
+  const casos = (await getCollection('casos')).filter(esPublica);
+  return casos.map((entrada) => ({ params: { slug: entrada.id }, props: { entrada } }));
+}
+
+interface Props {
+  entrada: EntradaCaso;
+}
+const { entrada } = Astro.props;
+const d = entrada.data;
+const [modulos, lecciones] = await Promise.all([cargarModulos(), getCollection('lecciones')]);
+const porCodigo = new Map(lecciones.map((l) => [l.data.codigo, l]));
+const relacionadas: Enlace[] = d.lecciones.map((c) => {
+  const l = porCodigo.get(c);
+  return l
+    ? { titulo: l.data.titulo, codigo: c, url: esPublica(l) ? urlLeccion(l.id) : undefined, leccionId: l.id }
+    : { titulo: c, codigo: c };
+});
+const modulosCaso: Enlace[] = d.modulos.map((s) => {
+  const m = modulos.find((x) => x.slug === s);
+  return m ? { titulo: m.tituloCorto, codigo: `M${m.numero}`, url: m.abierto ? m.url : undefined } : { titulo: s };
+});
+const locales = Astro.locals as Record<string, unknown>;
+locales['coleccion'] = 'casos';
+const { Content, headings } = await render(entrada);
+const url = urlCaso(entrada.id);
+const ld = {
+  '@type': 'LearningResource',
+  name: d.titulo,
+  description: d.descripcion || undefined,
+  url: urlAbsoluta(url),
+  inLanguage: SITIO.idioma,
+  learningResourceType: 'Caso práctico',
+  isAccessibleForFree: true,
+  author: personaLd(),
+  copyrightHolder: personaLd(),
+  copyrightYear: SITIO.anio,
+  dateModified: fechaIso(d.actualizado),
+};
+---
+<PageLayout
+  titulo={d.titulo}
+  tituloSeo={`${d.codigo}: ${d.titulo} · Caso integrador`}
+  descripcion={d.descripcion}
+  eyebrow={`Caso integrador ${d.codigo}`}
+  lead={d.descripcion}
+  migas={[
+    { nombre: 'Inicio', url: '/' },
+    { nombre: 'Recursos', url: '/recursos/' },
+    { nombre: 'Casos integradores', url: '/recursos/casos/' },
+    { nombre: d.codigo },
+  ]}
+  headings={headings}
+  jsonld={ld}
+  pagefind={{ tipo: 'Caso' }}
+  estado={d.estado}
+  pendientes={pendientes(entrada.body)}
+  retencion={retencionVisible(entrada)}
+  ogType="article"
+  modificado={d.actualizado}
+>
+  <Fragment slot="antes">
+    {d.seguridadCritica && (
+      <div class="aviso aviso-peligro" role="note">
+        <Icono nombre="alerta" tam={20} />
+        <p><strong>Contiene trabajos con riesgo eléctrico.</strong> Los procedimientos se hacen solo con personal calificado, equipo de protección personal y supervisión.</p>
+      </div>
+    )}
+  </Fragment>
+  <Content components={mdxComponents} />
+  <Relacionados
+    slot="despues"
+    titulo="Repasa antes"
+    id="caso-rel"
+    grupos={[
+      { titulo: 'Módulos', items: modulosCaso },
+      { titulo: 'Lecciones', items: relacionadas },
+    ]}
+  />
+</PageLayout>

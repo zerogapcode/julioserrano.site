@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 560" role="img" aria-labelledby="t3">
+<title id="t3">Árbol de decisión del trabajo energizado</title>
+<g font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor" stroke="var(--fg-2)" stroke-width="2">
+<rect x="20" y="10" width="240" height="50" fill="none"/>
+<text x="140" y="32" text-anchor="middle" stroke="none">¿Se puede dejar</text><text x="140" y="48" text-anchor="middle" stroke="none">sin tensión?</text>
+<line x1="140" y1="60" x2="140" y2="100"/><text x="150" y="85" stroke="none">No</text>
+<line x1="260" y1="35" x2="300" y2="35"/><text x="268" y="27" stroke="none">Sí</text>
+<rect x="300" y="10" width="150" height="50" fill="none" stroke="var(--ok)"/>
+<text x="375" y="32" text-anchor="middle" stroke="none">Cinco reglas</text><text x="375" y="48" text-anchor="middle" stroke="none">y LOTO</text>
+<rect x="20" y="100" width="240" height="66" fill="none"/>
+<text x="140" y="122" text-anchor="middle" stroke="none">¿Hay justificación?</text><text x="140" y="138" text-anchor="middle" stroke="none">Riesgo mayor, inviable</text><text x="140" y="154" text-anchor="middle" stroke="none">o menos de 50 V</text>
+<line x1="140" y1="166" x2="140" y2="210"/><text x="150" y="192" stroke="none">Sí</text>
+<line x1="260" y1="133" x2="300" y2="133"/><text x="268" y="125" stroke="none">No</text>
+<rect x="300" y="108" width="150" height="50" fill="none" stroke="var(--fault)"/>
+<text x="375" y="130" text-anchor="middle" stroke="none">Detén la</text><text x="375" y="146" text-anchor="middle" stroke="none">tarea</text>
+<rect x="20" y="210" width="240" height="66" fill="none"/>
+<text x="140" y="232" text-anchor="middle" stroke="none">Evalúa choque y arco:</text><text x="140" y="248" text-anchor="middle" stroke="none">fronteras, energía,</text><text x="140" y="264" text-anchor="middle" stroke="none">EPP y etiqueta</text>
+<line x1="140" y1="276" x2="140" y2="320"/>
+<rect x="20" y="320" width="240" height="66" fill="none"/>
+<text x="140" y="342" text-anchor="middle" stroke="none">¿ART y permiso</text><text x="140" y="358" text-anchor="middle" stroke="none">firmados por quien</text><text x="140" y="374" text-anchor="middle" stroke="none">autoriza?</text>
+<line x1="140" y1="386" x2="140" y2="430"/><text x="150" y="412" stroke="none">Sí</text>
+<line x1="260" y1="353" x2="300" y2="353"/><text x="268" y="345" stroke="none">No</text>
+<rect x="300" y="328" width="150" height="50" fill="none" stroke="var(--fault)"/>
+<text x="375" y="350" text-anchor="middle" stroke="none">Detén la</text><text x="375" y="366" text-anchor="middle" stroke="none">tarea</text>
+<rect x="20" y="430" width="430" height="110" fill="none" stroke="var(--ok)"/>
+<text x="235" y="456" text-anchor="middle" stroke="none">Ejecuta solo con:</text>
+<text x="235" y="478" text-anchor="middle" stroke="none">persona calificada y EPP adecuado</text>
+<text x="235" y="498" text-anchor="middle" stroke="none">barreras y fronteras marcadas</text>
+<text x="235" y="518" text-anchor="middle" stroke="none">acompañante y plan de rescate</text>
+</g>
+</svg>

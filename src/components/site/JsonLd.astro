@@ -1,0 +1,11 @@
+---
+/** Datos estructurados JSON-LD (schema.org). Escapa «<» para no cerrar el <script>. */
+interface Props {
+  datos?: Record<string, unknown> | Record<string, unknown>[] | undefined;
+}
+const { datos } = Astro.props;
+const lista = datos === undefined ? [] : Array.isArray(datos) ? datos : [datos];
+const serializar = (d: Record<string, unknown>) =>
+  JSON.stringify({ '@context': 'https://schema.org', ...d }).replace(/</g, '\\u003c');
+---
+{lista.map((d) => <script type="application/ld+json" set:html={serializar(d)} />)}

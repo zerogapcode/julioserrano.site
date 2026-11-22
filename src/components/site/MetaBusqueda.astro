@@ -1,0 +1,14 @@
+---
+/**
+ * Filtros de Pagefind para la página. Debe ir DENTRO del elemento con data-pagefind-body.
+ * tipo: Lección | Práctica | Módulo | Ejercicios | Glosario | Ficha | Caso | Simulador | Calculadora | Página
+ */
+interface Props {
+  tipo: string;
+  modulo?: string | undefined;
+}
+const { tipo, modulo } = Astro.props;
+const limpio = (s: string) => s.replace(/[,:]/g, ' ').trim();
+---
+<span hidden data-pagefind-filter={`tipo:${limpio(tipo)}`}></span>
+{modulo && <span hidden data-pagefind-filter={`modulo:${limpio(modulo)}`}></span>}

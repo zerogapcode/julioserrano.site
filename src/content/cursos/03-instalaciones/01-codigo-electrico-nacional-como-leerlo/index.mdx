@@ -1,0 +1,211 @@
+---
+codigo: M3-L01
+titulo: "El Código Eléctrico Nacional y la normativa venezolana"
+descripcion: "Cómo está organizado el CEN (FONDONORMA 200:2009), cómo separar lo obligatorio de las excepciones y las notas, y qué otras normas y actores intervienen en Venezuela."
+nivel: intermedio
+duracionMin: 30
+lecturaMin: 12
+objetivos:
+  - "Ubicar un requisito en el CEN por capítulo, sección, apartado y tabla, y citarlo en la forma «CEN, Sección 240.4(D)»."
+  - "Distinguir en una regla del CEN el texto obligatorio, el permisivo, las excepciones y las notas informativas."
+  - "Identificar qué parte de una instalación cubren el CEN, la NVF 734, la NTF 398, la NTF 391 y la NTF 599."
+  - "Explicar el papel de la autoridad competente y del ingeniero inscrito en el CIV que firma el proyecto."
+terminosClave:
+  - { slug: codigo-electrico-nacional, definicion: "Norma venezolana FONDONORMA 200:2009, basada en el NEC, que fija los requisitos mínimos de seguridad de las instalaciones eléctricas de los inmuebles." }
+  - { slug: nec, definicion: "National Electrical Code (NFPA 70) de Estados Unidos. Sus ediciones 2005 y 2008 son la base del CEN, que conserva su numeración." }
+  - { slug: nota-informativa, definicion: "Texto explicativo de una norma (en el CEN, «Nota»): orienta o recomienda, pero no es un requisito exigible." }
+  - { slug: autoridad-competente, definicion: "Organismo o persona que hace cumplir el código: interpreta sus reglas, aprueba equipos y materiales y concede permisos especiales." }
+  - { slug: civ, definicion: "Colegio de Ingenieros de Venezuela, donde los ingenieros inscriben su título para poder ejercer la profesión." }
+prerrequisitos: [M1-L02, M1-L09]
+repasoDe: [M1-L09, M2-L01, M2-L08]
+herramientas: []
+practicas: []
+fichas: []
+normas: ["CEN (FONDONORMA 200:2009)", "NFPA 70 (NEC) 2005 y 2008", "NVF 734:2004", "NTF 398:2011", "NTF 391:2011", "NTF 599:2013"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En un galpón de Puerto Ordaz, el interruptor de 15 A del alumbrado se disparaba y alguien lo cambió por uno de 20 A. El inspector lo rechaza «por el CEN» y anota que la caída de tensión al final del circuito pasa de 3 %. Un reclamo es una exigencia del código; el otro, una recomendación. Para distinguirlos, tienes que encontrar el texto y leerlo bien.
+
+## Antes de empezar
+
+<Comprueba pregunta="En un tablero de 208Y/120 V, ¿qué tensión mides entre una fase y el neutro, y cuál entre dos fases?">120 V entre fase y neutro y 208 V entre fases, porque $\sqrt{3} \cdot 120 \approx 208\ \text{V}$ (M1-L09). Los circuitos de alumbrado y de tomacorrientes trabajan a 120 V.</Comprueba>
+
+<Comprueba pregunta="Un circuito de 120 V pierde 3,6 V en sus conductores. ¿Qué tensión le llega a la carga y qué porcentaje se perdió?">Le llegan $120 - 3{,}6 = 116{,}4\ \text{V}$. Se perdió $3{,}6 / 120 \cdot 100 = 3\ \%$. Esa pérdida es la caída $I \cdot R$ en los conductores (M1-L02), y la vas a usar en esta lección.</Comprueba>
+
+## Qué es el CEN y cómo está organizado
+
+<Revision id="m3-l01-r01" tipo="normativa" severidad="media" ref="FONDONORMA 200:2009" confianza="alta" estado="pendiente" motivo="Edición, aprobación (16-12-2009) y base en el NEC 2005 y 2008 tomadas de la portada del CEN 2009 y del catálogo de CODELECTRA; confirmar con el ejemplar impreso.">
+En Venezuela, las instalaciones eléctricas de los inmuebles se rigen por el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009). Es la 8.ª revisión del código, aprobada por FONDONORMA en diciembre de 2009, y está basada en las ediciones 2005 y 2008 del NEC (NFPA 70) de Estados Unidos.
+</Revision>
+
+Por eso comparte su numeración: la Sección 240 del CEN trata lo mismo que el «Article 240» del NEC. Los manuales del NEC te ayudan a entender una regla, pero el texto que se aplica es el del CEN.
+
+<Revision id="m3-l01-r02" tipo="normativa" severidad="media" ref="NFPA 70, ediciones 2011 a 2023" confianza="media" estado="pendiente" motivo="Desde el NEC 2011 las notas se llaman «Informational Note» y hubo renumeraciones (p. ej., la Tabla 310.16 pasó a 310.15(B)(16) en 2011); confirmar los ejemplos si se añaden.">
+Cuidado con las ediciones más nuevas del NEC: desde 2011 cambiaron requisitos y números de secciones y tablas. Un número tomado del NEC 2023 puede no existir en el CEN o tratar otra cosa.
+</Revision>
+
+<Revision id="m3-l01-r03" tipo="normativa" severidad="media" ref="CEN, Secciones 90.1 y 90.2" confianza="media" estado="pendiente" motivo="Propósito y alcance resumidos del NEC 2005/2008, 90.1 y 90.2(A) y (B); confirmar la redacción y la lista de exclusiones del CEN 2009.">
+Su propósito es proteger a las personas y los bienes de los riesgos de la electricidad. Es un mínimo de seguridad: una instalación que lo cumple queda esencialmente libre de peligro, pero no por eso es eficiente ni está preparada para crecer. Tampoco es un manual de diseño ni un instructivo para personas sin formación.
+
+Cubre las instalaciones de los inmuebles públicos y privados (edificios, galpones, estacionamientos, subestaciones industriales) y los conductores que los conectan al suministro. No cubre barcos, aviones, vehículos ni minas subterráneas, ni lo que está bajo control exclusivo de la empresa eléctrica: sus líneas, sus subestaciones y la medición que ella controla.
+</Revision>
+
+<Revision id="m3-l01-r04" tipo="normativa" severidad="alta" ref="CEN, Sección 90.3" confianza="alta" estado="pendiente" motivo="Organización del código según el NEC 2005/2008, 90.3; confirmar en el CEN 2009 los títulos de los capítulos y el carácter informativo de los anexos.">
+El CEN tiene una introducción, la Sección 90, y nueve capítulos. Los capítulos 1 a 4 se aplican a toda instalación. Los capítulos 5, 6 y 7 tratan ambientes, equipos y condiciones especiales, y complementan o modifican las reglas de los cuatro primeros.
+
+El capítulo 8, de comunicaciones, va aparte: solo le aplica lo de los capítulos 1 a 7 que él mismo cite. El capítulo 9 reúne tablas que se usan cuando una sección las cita, y los anexos son solo informativos.
+</Revision>
+
+<Figura src="./img/m3-l01-f01.svg" alt="Mapa del CEN. La Sección 90 es la introducción. Los capítulos 1 a 4 aplican a toda instalación: generalidades (100 definiciones, 110 requisitos), alambrado y protección (210, 230, 240, 250), métodos y materiales (310, 314, 358) y equipos de uso general (408, 430, 450). Los capítulos 5 a 7 complementan o modifican esas reglas: ambientes, equipos y condiciones especiales. El capítulo 8 de comunicaciones va aparte, el capítulo 9 son tablas que se usan cuando una sección las cita y los anexos no son obligatorios." pie="Mapa del CEN con algunas de sus secciones. Títulos resumidos." />
+
+<Comprueba pregunta="Vas a instalar tomacorrientes junto a los surtidores de una estación de servicio. ¿Te basta con las reglas generales de los capítulos 1 a 4?">No. Junto a los surtidores puede haber vapores inflamables: es un área clasificada, del capítulo 5, que modifica las reglas generales. Lees las dos cosas: la regla general y lo que el capítulo 5 le cambia para ese lugar.</Comprueba>
+
+## Cómo leer una regla: obligatorio, permisivo, excepción y nota
+
+<Revision id="m3-l01-r05" tipo="normativa" severidad="media" ref="CEN, Sección 240.4(D)" confianza="media" estado="pendiente" motivo="El CEN usa «Sección» para el tema de tres cifras y para cada regla numerada (texto de 2004 y tabla cen-240-4-d); confirmar el nombre de las partes y apartados en el texto de 2009.">
+Cada capítulo se divide en secciones de tres cifras: la Sección 240, de protección contra sobrecorriente, está en el capítulo 2. Las secciones largas se dividen en partes (I, II, III…). Cada regla lleva un número con punto, como 240.4, y se abre en apartados (A), (B)… y subapartados (1), (2)… Las tablas llevan el número de su sección (Tabla 310.16), salvo las del capítulo 9 (Capítulo 9, Tabla 8).
+</Revision>
+
+Cita así: «CEN, Sección 240.4(D)», con el número completo de la regla. Así no confundes una regla técnica con una disposición legal: en las leyes, como la LOPCYMAT, se habla de artículos.
+
+<Revision id="m3-l01-r06" tipo="normativa" severidad="alta" ref="CEN, Sección 90.5" confianza="media" estado="pendiente" motivo="Clases de texto tomadas del NEC 2005/2008, 90.5(A) a (C). En el CEN 2009, 240.4(D) usa «no excederá»; confirmar qué otros verbos usa para «shall» y «shall be permitted».">
+El CEN tiene tres clases de texto. El **obligatorio** exige o prohíbe: usa «debe», «no debe» o el futuro, como «será» o «no excederá». El **permisivo** abre una opción que no estás obligado a usar: «se permite», «no se exige». Las **<Termino slug="nota-informativa">notas</Termino>** explican o remiten a otras secciones, pero no se pueden exigir como requisito.
+</Revision>
+
+<Revision id="m3-l01-r07" tipo="normativa" severidad="media" ref="CEN, Sección 90.5" confianza="media" estado="pendiente" motivo="Criterio de redacción de las excepciones del NEC (Manual de Estilo de la NFPA); confirmar que el CEN 2009 sigue el mismo criterio.">
+Una **excepción** va justo después de la regla que modifica y solo vale para esa regla. Se aplica únicamente si cumples todas sus condiciones; si falta una, rige la regla general. Puede ser obligatoria o permisiva: fíjate en su verbo.
+</Revision>
+
+<Revision id="m3-l01-r08" tipo="normativa" severidad="alta" ref="CEN, Sección 210.19(A)" confianza="media" estado="pendiente" motivo="Regla, excepción y Nota 4 resumidas del NEC 2005/2008, 210.19(A)(1). La Nota 4 se confirmó en el texto de 2009 con una fuente secundaria; confirmar si el CEN la numera en 210.19(A) o en 210.19(A)(1).">
+La figura resume una regla real, la 210.19(A). La regla obliga: el conductor de un circuito ramal debe tener una ampacidad no menor que su carga y, si hay carga continua (tres horas o más a su corriente máxima), no menor que la carga no continua más el 125 % de la continua.
+
+La excepción permite prescindir del 125 % si el conjunto y sus protecciones están listados para trabajar al 100 %. La Nota 4 dice que una caída de 3 % en el ramal, y de 5 % sumando el alimentador, da una eficiencia razonable: es una recomendación.
+</Revision>
+
+<Figura src="./img/m3-l01-f02.svg" alt="Anatomía de la Sección 210.19: número y título, apartado (A) para circuitos ramales de 600 V o menos y subapartado (1). Debajo, tres bloques: la regla obligatoria (el conductor debe tener una ampacidad no menor que la carga, con 125 % de la carga continua); la excepción permisiva, que vale solo para esa regla y si se cumplen sus condiciones; y la Nota 4, informativa, sobre la caída de 3 % y 5 %." pie="Anatomía de una regla: la regla obliga, la excepción la modifica en un caso concreto y la nota solo informa." />
+
+Para buscar un requisito, sigue este orden:
+
+<Pasos>
+1. Define el tema y búscalo en el índice o en la lista de secciones.
+2. Lee en la Sección 100 las definiciones de las palabras clave: «circuito ramal» y «alimentador» no son lo mismo.
+3. Lee la regla general en los capítulos 1 a 4.
+4. Revisa si los capítulos 5, 6 o 7 la modifican para ese lugar, equipo o condición.
+5. Lee las excepciones y las notas de esa regla, y comprueba si cumples sus condiciones.
+6. Anota la cita exacta, por ejemplo: «CEN, Sección 210.19(A)».
+</Pasos>
+
+<Comprueba pregunta="Una excepción dice «se permite…» y tu instalación no cumple una de sus condiciones. ¿Qué haces?">Aplicas la regla general. Una excepción solo vale si se cumplen todas sus condiciones. Y si es permisiva, aunque las cumplas, puedes no usarla.</Comprueba>
+
+## Las otras normas y quién hace cumplir el CEN
+
+<Revision id="m3-l01-r09" tipo="normativa" severidad="media" ref="NVF 734:2004" confianza="media" estado="pendiente" motivo="Título y alcance tomados del catálogo de CODELECTRA, que indica que cita la ANSI C2; confirmar el alcance exacto y su frontera con el CEN.">
+El CEN llega hasta el punto de entrega del servicio, donde se unen la red de la empresa eléctrica y la instalación del inmueble. Del lado de la empresa, sus líneas, transformadores y subestaciones siguen la NVF 734:2004, Código Nacional de Seguridad en Instalaciones de Suministro, que toma como referencia la norma estadounidense ANSI C2, y las normas de servicio de la propia empresa.
+</Revision>
+
+<Revision id="m3-l01-r10" tipo="normativa" severidad="media" ref="NTF 398:2011; NTF 391:2011; NTF 599:2013" confianza="media" estado="pendiente" motivo="Títulos y bases tomados del catálogo de CODELECTRA; NFPA 70E citada en su edición 2024 (cotejar con 2027).">
+Del lado del inmueble, otras normas acompañan al CEN. La NTF 398:2011 da los símbolos de los planos de instalaciones en inmuebles, y la NTF 391:2011, los de los sistemas de potencia, como los esquemas unifilares (M3-L02). La NTF 599:2013, basada en la IEC 62305, trata la protección contra rayos (M3-L08).
+
+El CEN dice cómo debe quedar la instalación; cómo se trabaja en ella con seguridad lo fijan la LOPCYMAT y sus normas técnicas, con la NFPA 70E-2024 como referencia internacional (módulo 6).
+</Revision>
+
+<Revision id="m3-l01-r11" tipo="normativa" severidad="media" ref="CEN, Secciones 90.4 y 100" confianza="media" estado="pendiente" motivo="Funciones de la autoridad competente y definiciones de «aprobado» y «permiso especial» tomadas del NEC 2005/2008; confirmar la redacción del CEN 2009.">
+Quien hace cumplir el código es la autoridad competente. Interpreta las reglas, decide si aprueba equipos y materiales y concede, por escrito, los permisos especiales que algunas secciones prevén. Por eso, en el CEN, «aprobado» quiere decir «aceptable para la autoridad competente».
+</Revision>
+
+<Revision id="m3-l01-r12" tipo="dato-local" severidad="media" confianza="baja" estado="pendiente" motivo="No hay una autoridad única definida para hacer cumplir el CEN; la lista de quienes revisan proyectos e instalaciones es una descripción general que debe confirmarse con la práctica actual de alcaldías y de CORPOELEC.">
+En Venezuela ese papel no recae en una sola oficina. Según el caso, revisan proyectos e instalaciones la alcaldía (ingeniería municipal), la empresa eléctrica antes de conectar un servicio nuevo y, en la industria, el inspector del dueño o del contratante.
+</Revision>
+
+<Revision id="m3-l01-r13" tipo="legal" severidad="media" ref="Ley de Ejercicio de la Ingeniería, la Arquitectura y Profesiones Afines" confianza="media" estado="pendiente" motivo="Inscripción obligatoria del título en el CIV para ejercer (art. 18 de la ley de 1958, según fuente secundaria). No se pudo confirmar quién puede firmar proyectos eléctricos según su tamaño ni el papel de los TSU.">
+El proyecto eléctrico lo elabora y lo firma un ingeniero con su título inscrito en el Colegio de Ingenieros de Venezuela (CIV): para ejercer la ingeniería en el país, la ley exige esa inscripción. El electricista ejecuta el proyecto según el CEN; si en la obra hace falta un cambio, lo consulta con el proyectista antes de hacerlo.
+</Revision>
+
+<Figura src="./img/m3-l01-f03.svg" alt="Relación entre normas. Arriba, la red de la empresa eléctrica (líneas, subestaciones y transformador del poste) se rige por la NVF 734:2004 y las normas de la empresa; una línea marca el punto de entrega del servicio. Debajo, la instalación del inmueble se rige por el CEN, FONDONORMA 200:2009, basado en el NEC 2005 y 2008. Lo acompañan la NTF 398 (planos), la NTF 391 (sistemas de potencia), la NTF 599 (rayos), la LOPCYMAT y la NFPA 70E (trabajo seguro). Al final, el proyectista inscrito en el CIV diseña y firma, el electricista instala y la autoridad competente revisa y aprueba." pie="Cada norma tiene su terreno: la frontera entre la NVF 734 y el CEN es el punto de entrega del servicio." />
+
+<Comprueba pregunta="Una cuadrilla de la empresa eléctrica cambia el transformador del poste que alimenta un galpón, y tu equipo instala el tablero principal adentro. ¿Qué norma rige cada trabajo?">El transformador del poste es de la empresa y está antes del punto de entrega: NVF 734 y normas de la empresa. El tablero del galpón está después: CEN. En los dos trabajos, la seguridad de las personas la rigen la LOPCYMAT y sus normas.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="El alumbrado del galpón: qué exige el CEN y qué recomienda" verificar={[{expr:'4.8/120*100', esperado:4}, {expr:'0.03*120', esperado:3.6}, {expr:'4.8-3.6', esperado:1.2}, {expr:'0.04*120', esperado:4.8}]}>
+  <Datos>Circuito ramal de alumbrado a 120 V en el galpón de un almacén de repuestos · conductores de cobre 14 AWG (<ValorTabla tabla="cen-cap9-tabla-8" fila="14" columna="area_mm2" /> mm²) · interruptor automático de 20 A, que reemplazó a uno de 15 A que se disparaba · caída de tensión hasta la última luminaria, con todo encendido: 4,8 V.</Datos>
+  <Paso n="1" titulo="Ubica los temas">Protección del conductor: Sección 240, del capítulo 2. Conductores de un circuito ramal y su caída de tensión: Sección 210, también del capítulo 2. <Porque>Un almacén de repuestos no es un ambiente especial del capítulo 5: rigen las reglas generales de los capítulos 1 a 4.</Porque></Paso>
+  <Paso n="2" titulo="Lee la regla de protección"><Revision id="m3-l01-r14" tipo="tabla" severidad="alta" ref="CEN, Sección 240.4(D)" confianza="alta" estado="pendiente" motivo="Valor de la tabla cen-240-4-d, sin verificar; redacción «no excederá» y alcance de 240.4(E) a (G) tomados de sus notas de transcripción (pág. 71 del CEN 2009).">La Sección 240.4(D), «Conductores de Pequeña Sección», dice que la protección contra sobrecorriente «no excederá» lo que fijan sus subapartados, salvo lo que permitan los apartados (E) a (G): derivaciones, secundarios de transformador y aplicaciones específicas, como los circuitos de motores. Para cobre 14 AWG, el máximo es <ValorTabla tabla="cen-240-4-d" fila="14 AWG" columna="maximo_a" /> A.</Revision> <Porque>«No excederá» es lenguaje obligatorio, no una sugerencia, y un circuito de alumbrado no entra en los apartados (E) a (G). El interruptor de 20 A no cumple.</Porque></Paso>
+  <Paso n="3" titulo="Calcula la caída en porcentaje">$\Delta V\% = \dfrac{4{,}8\ \text{V}}{120\ \text{V}} \cdot 100 = 4{,}0\ \%$ <Porque>La recomendación del CEN se expresa en porcentaje de la tensión nominal del circuito.</Porque></Paso>
+  <Paso n="4" titulo="Clasifica el texto de la caída">La referencia es la Nota 4 de la Sección 210.19(A). El 3 % de 120 V es $0{,}03 \cdot 120\ \text{V} = 3{,}6\ \text{V}$, así que te pasas en $4{,}8 - 3{,}6 = 1{,}2\ \text{V}$. <Porque>Es una nota: informa y recomienda, pero no es exigible. Superar el 3 % no incumple el CEN, aunque sí es una mala práctica que conviene corregir.</Porque></Paso>
+  <Resultado>Incumple el CEN, Sección 240.4(D): ese conductor de cobre 14 AWG no puede quedar protegido con 20 A. La caída de 4,0 % supera la recomendación de la Nota 4 de la Sección 210.19(A), pero eso no es un incumplimiento.</Resultado>
+  <Comprobacion>El 4,0 % de 120 V es $0{,}04 \cdot 120 = 4{,}8\ \text{V}$ ✓. La corrección tiene sentido: vuelve a un interruptor de <ValorTabla tabla="cen-240-4-d" fila="14 AWG" columna="maximo_a" /> A y reparte la carga en dos circuitos, o recablea con cobre 12 AWG, que admite hasta <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A y además baja la caída.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Los tomacorrientes del taller de mantenimiento">
+  <Paso n="1" visible>En el mismo galpón, un circuito ramal de tomacorrientes de 120 V usa cobre 12 AWG con un interruptor de 20 A. Con carga, mides 3,0 V de caída en el ramal. El alimentador que llega al subtablero ya pierde 2,8 %.</Paso>
+  <Paso n="2" oculto pregunta="¿El interruptor de 20 A cumple la Sección 240.4(D)?">Sí. Para cobre 12 AWG, el máximo es <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A, y 20 A no lo excede.</Paso>
+  <Paso n="3" oculto respuesta="2.5" unidad="%" tolerancia="0.1">Calcula la caída del ramal en porcentaje: $\Delta V\% = 3{,}0 / 120 \cdot 100$.</Paso>
+  <Paso n="4" oculto respuesta="5.3" unidad="%" tolerancia="0.1">Suma la caída del alimentador. ¿Cuál es la caída total hasta el último tomacorriente?</Paso>
+  <Paso n="5" oculto pregunta="¿Incumple el CEN? ¿Qué le dices al cliente?"><Revision id="m3-l01-r15" tipo="normativa" severidad="media" ref="CEN, Secciones 210.19(A) y 215.2" confianza="media" estado="pendiente" motivo="Carácter informativo de la Nota 4 de 210.19(A) y de la Nota 2 de 215.2, según el texto de 2009 citado por fuente secundaria; confirmar numeración.">No lo incumple: el 5 % total es la recomendación de una nota (Sección 210.19(A), Nota 4, y Sección 215.2, Nota 2).</Revision> Le dices que supera lo recomendado y que conviene aumentar el calibre del alimentador o del ramal. Si la especificación del proyecto exige ese 5 %, entonces sí es obligatorio, pero por contrato, no por el CEN.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m3-l01-r16" tipo="legal" severidad="media" ref="FONDONORMA 200:2009" confianza="media" estado="pendiente" motivo="El resumen oficial del CEN 2009 lo declara de cumplimiento obligatorio con base en las G.O. N.º 36.780 y N.º 3.270; confirmar la base legal vigente y el papel de CODELECTRA.">
+El CEN 2009 se presenta como de cumplimiento obligatorio en todo el país, con base en normas publicadas en Gaceta Oficial. Lo prepara el comité técnico de CODELECTRA y lo publica FONDONORMA.
+</Revision>
+
+<Revision id="m3-l01-r17" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Guías y pliegos que citan ediciones anteriores (COVENIN 200:1999, FONDONORMA 200:2004) y cursos locales sobre el NEC 2023, según fuentes secundarias y el catálogo de CODELECTRA.">
+Todavía circulan guías y pliegos que citan ediciones viejas, como la COVENIN 200:1999 o la FONDONORMA 200:2004: la vigente es la de 2009. Y como muchos profesionales estudian el NEC 2023, en la obra oirás números que no coinciden con tu CEN. Pregunta siempre: «¿de qué edición?».
+</Revision>
+
+<Nota tipo="en-campo">
+<Revision id="m3-l01-r18" tipo="tabla" severidad="alta" ref="CEN, Sección 240.4(D)(5)" confianza="media" estado="pendiente" motivo="Errata vista en la pág. 71 del CEN 2009 al transcribir la tabla cen-240-4-d: el impreso dice 30 A. El NEC 2005 y 2008, el CEN 2004 y la Tabla 210.24 del CEN 2009 dan el valor de la tabla.">
+Si tu ejemplar del CEN 2009 dice 30 A para el cobre 12 AWG en la Sección 240.4(D)(5), es una errata. El NEC en que se basa, el CEN 2004 y la Tabla 210.24 del propio CEN 2009 dan <ValorTabla tabla="cen-240-4-d" fila="12 AWG · cobre" columna="maximo_a" /> A. No uses esos 30 A en un ramal común. Los motores tienen reglas propias (Sección 240.4(G) y Sección 430). Ante la duda, consulta al proyectista o a la autoridad competente.
+</Revision>
+</Nota>
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="El CEN es el mínimo, no el máximo">
+- Una instalación que «funciona» puede estar fuera del CEN. Un interruptor más grande de lo permitido deja pasar sobrecargas que el conductor no debe llevar: el cable y sus empalmes se calientan, el aislamiento envejece y crece el riesgo de incendio.
+- Si un interruptor se dispara, busca la causa: sobrecarga, falla o mala conexión. Nunca lo cambies por uno mayor: el interruptor protege al conductor.
+- <Revision id="m3-l01-r19" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de trabajo seguro; el procedimiento de bloqueo y etiquetado y el EPP se tratan en el módulo 6.">Revisar una instalación con el CEN en la mano no te autoriza a abrir tableros con tensión. Las revisiones se hacen sin tensión, con bloqueo y etiquetado (módulo 6). Medir con tensión es trabajo de personal calificado, con EPP y procedimiento.</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Citar el NEC 2023 como si fuera el CEN** → en Venezuela rige el CEN 2009, basado en el NEC 2005 y 2008. Usa el NEC para entender una regla, pero cita y verifica en el CEN.
+- **Tratar una nota como requisito, o un «no excederá» como recomendación** → las notas informan; «debe», «no debe» y el futuro obligan. El 3 % de caída es una nota; el límite de la Sección 240.4(D), una exigencia.
+- **Aplicar una excepción sin cumplir todas sus condiciones, o a otra regla** → la excepción solo modifica la regla que tiene encima, y solo si se cumplen todas sus condiciones.
+- **Leer solo la regla que buscaste** → revisa las definiciones de la Sección 100, lo que cambian los capítulos 5 a 7 y las tablas que la regla cita.
+</ErroresComunes>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El CEN (FONDONORMA 200:2009) rige las instalaciones eléctricas de los inmuebles en Venezuela; se basa en el NEC 2005 y 2008 y conserva su numeración.
+- Capítulos 1 a 4: reglas generales. Capítulos 5 a 7: las complementan o modifican. Capítulo 8: comunicaciones, aparte. Capítulo 9: tablas.
+- «Debe», «no debe» y el futuro obligan; «se permite» da una opción; las notas solo informan. Una excepción vale solo para su regla y con todas sus condiciones.
+- Se cita «CEN, Sección 240.4(D)», con el número completo de la regla.
+- Antes del punto de entrega rigen la NVF 734 y las normas de la empresa. Un ingeniero inscrito en el CIV firma el proyecto y la autoridad competente lo revisa.
+</Resumen>
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009), 8.ª revisión: Secciones 90.1 a 90.5 (introducción), 100 (definiciones), 210.19(A) y su Nota 4, 215.2 y su Nota 2, y 240.4(D).
+- NFPA 70, National Electrical Code (NEC), ediciones 2005 y 2008: base del CEN. Referencia internacional.
+- NVF 734:2004, Código Nacional de Seguridad en Instalaciones de Suministro.
+- NTF 398:2011, símbolos gráficos para instalaciones eléctricas en inmuebles.
+- NTF 391:2011, símbolos gráficos aplicados a sistemas de potencia.
+- NTF 599:2013 (partes 1 a 4), protección contra rayos, basada en la IEC 62305.
+- Ley de Ejercicio de la Ingeniería, la Arquitectura y Profesiones Afines (1958): inscripción en el CIV.
+- LOPCYMAT (2005) y NFPA 70E-2024: seguridad en el trabajo eléctrico; se tratan en el módulo 6.

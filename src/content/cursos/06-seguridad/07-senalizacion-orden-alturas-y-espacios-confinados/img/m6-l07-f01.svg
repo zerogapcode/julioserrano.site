@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 480 280" font-family="JetBrains Mono, monospace" font-size="12">
+  <title>Tabla de señales de seguridad: prohibición, advertencia, obligación y condición segura, con su color, su forma y un ejemplo</title>
+  <circle cx="40" cy="40" r="22" fill="none" stroke="var(--fault)" stroke-width="2"/>
+  <line x1="24" y1="56" x2="56" y2="24" stroke="var(--fault)" stroke-width="2"/>
+  <text x="82" y="32" font-size="13" fill="var(--fg)">Prohibición</text>
+  <text x="82" y="50" fill="var(--fg-2)">rojo, círculo y barra</text>
+  <text x="280" y="32" fill="var(--muted)">Ejemplo:</text>
+  <text x="280" y="50" fill="var(--fg-2)">«Prohibido el paso»</text>
+  <line x1="8" y1="72" x2="472" y2="72" stroke="var(--line-2)" stroke-width="2"/>
+  <path d="M 40 84 L 64 128 L 16 128 Z" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+  <polyline points="43,95 35,112 42,112 37,123" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="82" y="102" font-size="13" fill="var(--fg)">Advertencia</text>
+  <text x="82" y="120" fill="var(--fg-2)">amarillo, triángulo</text>
+  <text x="280" y="102" fill="var(--muted)">Ejemplo:</text>
+  <text x="280" y="120" fill="var(--fg-2)">«Riesgo eléctrico»</text>
+  <line x1="8" y1="142" x2="472" y2="142" stroke="var(--line-2)" stroke-width="2"/>
+  <circle cx="40" cy="180" r="22" fill="none" stroke="var(--fg)" stroke-width="2" stroke-dasharray="6 3"/>
+  <path d="M 27 188 A 13 13 0 0 1 53 188 Z" fill="none" stroke="var(--fg)" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="24" y1="188" x2="56" y2="188" stroke="var(--fg)" stroke-width="2"/>
+  <text x="82" y="172" font-size="13" fill="var(--fg)">Obligación</text>
+  <text x="82" y="190" fill="var(--fg-2)">azul, círculo</text>
+  <text x="280" y="172" fill="var(--muted)">Ejemplo:</text>
+  <text x="280" y="190" fill="var(--fg-2)">«Use casco»</text>
+  <line x1="8" y1="212" x2="472" y2="212" stroke="var(--line-2)" stroke-width="2"/>
+  <rect x="18" y="226" width="44" height="44" rx="3" fill="none" stroke="var(--ok)" stroke-width="2"/>
+  <polyline points="28,248 38,258 54,236" fill="none" stroke="var(--ok)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="82" y="242" font-size="13" fill="var(--fg)">Condición segura</text>
+  <text x="82" y="260" fill="var(--fg-2)">verde, cuadrado</text>
+  <text x="280" y="242" fill="var(--muted)">Ejemplo:</text>
+  <text x="280" y="260" fill="var(--fg-2)">«Salida de emergencia»</text>
+</svg>

@@ -1,0 +1,267 @@
+---
+codigo: P14
+titulo: "Bomba con control de nivel y supervisión de fases"
+descripcion: "Cablea el mando de una bomba de cisterna con relé de nivel, flotador y relé de supervisión de fases, pruébalo en frío y ponlo en servicio con instructor."
+modulo: control
+nivel: intermedio
+duracionMin: 180
+estado: generado
+actualizado: 2026-11-21
+modo: taller-supervisado
+prerrequisitos: [M2-L01, M5-L03, M5-L04, M5-L07, M6-L03, M6-L04, M6-L05, P10]
+lecciones: [M5-L03, M5-L07, M2-L08]
+simuladores: [control-de-bomba-por-nivel]
+fichas: [F11, F09]
+seguridadCritica: true
+---
+
+## Datos de la práctica
+
+P14 · intermedio · 3 h (1 h de simulador y esquema, 2 h de taller) · taller supervisado, con variante en simulador · mando de 120 V CA (L1–N) o 24 V CA; potencia trifásica de 208 V.
+
+<Seguridad nivel="peligro" titulo="Tensión de red: solo con instructor">
+Todo paso con tensión de red (208 V y 120 V) lo haces solo con el instructor presente y después de que revise el cableado. Si es tu primera práctica de control, inicia con el mando a 24 V por -T1 (variante en Materiales). Una bomba automática arranca sola: nunca la des por parada.
+</Seguridad>
+
+## Objetivo y competencias
+
+Al terminar podrás cablear borne a borne el mando de una bomba con -K5, -B2 y -F4; probarlo sin tensión; ponerlo en servicio (primero mando, luego potencia) y explicar qué protege cada aparato.
+
+## Requisitos previos
+
+Medición segura (M2-L01), arranque con retención (M5-L04, P10), relés de supervisión (M5-L03), sensores de nivel (M5-L07), cinco reglas de oro y bloqueo (M6-L03, M6-L04) y EPP (M6-L05). Sin ellos, no entras al taller.
+
+## Simúlalo primero
+
+<Simulador id="control-de-bomba-por-nivel" compacto />
+
+<Herramienta tipo="simulador" id="control-de-bomba-por-nivel" reto="r2">Corta el agua de la calle. Esperado: la bomba para bajo E2 (20 %), se enciende -H4 y no rearranca hasta que el agua toca E1 (60 %).</Herramienta>
+
+<Herramienta tipo="simulador" id="control-de-bomba-por-nivel" reto="r5">Pierde L3 en marcha, con y sin puente en -F4. Esperado: con -F4 la bomba para y se enciende -H3; con el puente, el motor queda en dos fases y solo lo para -F2.</Herramienta>
+
+## Materiales, equipos y herramientas
+
+<Tabla titulo="Lista de materiales con valores nominales (ajusta a tu tablero)">
+
+| Ítem | Designación | Valor nominal |
+|---|---|---|
+| Interruptor automático trifásico | -Q1 | Según el motor; lo define el instructor |
+| Contactor, bobina de 120 V CA | -K1 | AC-3, para 1 HP (0,75 kW) a 208 V |
+| Relé térmico | -F2 | Rango que incluya la corriente de placa |
+| Relé de supervisión de fases | -F4 | 208 V trifásico, retardo de reconexión de 5 s |
+| Relé de nivel por electrodos | -K5 | 120 V; electrodos E1, E2 y E3 |
+| Interruptor de flotador | -B2 | Contacto 11-12: cerrado con el tanque bajo, abre con el tanque lleno |
+| Selector -S5 y fusible de mando -F3 | -S5, -F3 | 1 NA; 2 A (ejemplo) |
+| Lámparas | -H1 a -H4 | Verde (marcha) y tres ámbar (falla, falla de red, cisterna sin agua) |
+| Motor trifásico | -M1 | 1 HP (0,75 kW), 208 V; placa de 3,8 A (ejemplo) |
+
+</Tabla>
+
+Equipos: multímetro CAT III, detector de tensión, secuencímetro, pinza amperimétrica, cronómetro, candado y etiqueta. Herramientas: destornilladores aislados, pelacables y crimpadora; cisterna y tanque de 200 L.
+
+El motor de 1 HP a 208 V tiene una corriente a plena carga de <ValorTabla tabla="cen-430-250" fila="1" columna="v208" /> A en la tabla del CEN; con ella se calculan los conductores (125 %: 1,25 × 4,6 = 5,75 A). Un conductor de 14 AWG (2,08 mm²) admite <ValorTabla tabla="cen-310-16" fila="14 AWG" columna="cu75" /> A a 75 °C.
+
+<Revision id="p14-r01" tipo="tabla" severidad="alta" ref="CEN, Tabla 430.250 y Tabla 310.16" confianza="media" estado="pendiente" motivo="Valores de tablas transcritos (verificado: false hasta cotejo); la selección final del conductor depende de la protección y de otras reglas (240.4(D)).">
+Valores de partida: el instructor confirma calibre y protección de tu banco antes de energizar.
+</Revision>
+
+La placa de 3,8 A es un ejemplo: usa la de tu motor. El dial de -F2 va en la corriente de placa; el tope es 125 % con factor de servicio de 1,15 o más (1,25 × 3,8 = 4,75 A).
+
+<Revision id="p14-r02" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Porcentajes del NEC 2005/2008; confirmar en el CEN 2009 y según el factor de servicio de la placa.">
+El tope del relé de sobrecarga es 125 % de la corriente de placa en los motores con factor de servicio de 1,15 o más, y 115 % en los demás <Norma ref="CEN, Sección 430.32(A)(1)" />.
+</Revision>
+
+**Variante de mando a 24 V (recomendada para iniciarse):** un transformador -T1 de 208 V a 24 V CA, con fusible en el primario, alimenta el mando; -K1, las lámparas y -K5 se eligen para 24 V. La potencia sigue a 208 V, así que el bloqueo y la verificación de ausencia de tensión no cambian. -T1 se alimenta por su propio interruptor -Q2 (2 polos, con candado), tomado antes de -Q1, como en P10 y P19; ambos se abren y se bloquean.
+
+<Revision id="p14-r03" tipo="fabricante" severidad="media" ref="Hoja técnica del relé de nivel y del relé de supervisión" confianza="media" estado="pendiente" motivo="No todos los relés de nivel admiten alimentación de 24 V; la designación de bornes de -F4 y -K5 varía según el modelo.">
+Comprueba en las hojas técnicas la alimentación de -K5, la tensión de los electrodos y los bornes de -F4.
+</Revision>
+
+## EPP requerido
+
+<Revision id="p14-r04" tipo="seguridad" severidad="alta" ref="Módulo 6, lección M6-L05" confianza="media" estado="pendiente" motivo="Selección de EPP para trabajo eléctrico; el instructor define categoría y clase según el análisis del banco.">
+Calzado dieléctrico, gafas de seguridad, ropa de algodón de manga larga sin partes metálicas y guantes aislantes con protector de cuero cuando el instructor lo indique. Sin anillos ni relojes; piso seco.
+</Revision>
+
+## Análisis de riesgo (ART)
+
+<Tabla titulo="ART de la práctica P14">
+
+| Peligro | Consecuencia | Control |
+|---|---|---|
+| 208 V y 120 V en bornes; agua | Choque eléctrico | Procedimiento sin tensión, EPP, cajas estancas, instructor |
+| Arranque inesperado (mando de 2 hilos) | Atrapamiento | Abrir y bloquear -Q1; guarda en el acople |
+| Marcha en seco | Daño del sello y del motor | Probar -K5 con agua; nunca puentearlo |
+| Terminal flojo o puente olvidado | Calentamiento, protección anulada | Tirón suave; registrar y retirar cada puente |
+
+</Tabla>
+
+## Esquemas y lista de cables
+
+Mando del simulador. En la vía 2 todo va en serie: red sana (-F4 11-14), térmico, selector, cisterna con agua (-K5) y tanque sin llenar (-B2). Es un mando de dos hilos: al volver la energía, la bomba arranca sola tras el retardo de -F4. Su 11-12 enciende -H3.
+
+```esquema titulo="Bomba por nivel con supervisión de fases: mando y potencia" id="p14-f01"
+alimentacion: 120 V CA, F3
+F3 = fusible
+F4 = rele-supervision "Supervisión de red"
+F2 = rele-termico
+S5 = selector "Automático"
+K5 = rele-nivel "Cisterna con agua"
+B2 = flotador "Tanque lleno"
+K1 = contactor "Bomba"
+H1 = lampara verde "Bomba en marcha"
+H2 = lampara ambar "Falla"
+H3 = lampara ambar "Falla de red"
+H4 = lampara ambar "Cisterna sin agua"
+retardo: F4 5s
+via: F4[11-14] {1} K5
+via: {1} F2[95-96] {2} S5[13-14] {3} K5[13-14] {4} B2[11-12] {5} K1
+via: {1} K5[21-22] H4
+via: K1[43-44] H1
+via: F2[97-98] H2
+via: F4[11-12] H3
+potencia: directo Q1 K1 F2 M1
+```
+
+<Tabla titulo="Lista de cables del mando (borne a borne)" fuente="Esquema p14-f01">
+
+| Cond. | Desde | Hasta | Función |
+|---|---|---|---|
+| 1 | -F4:14 | -K5:A1, -F2:95, -K5:21 | Mando con red sana |
+| 2 | -F2:96 | -S5:13 | Térmico a selector |
+| 3 | -S5:14 | -K5:13 | Selector a nivel |
+| 4 | -K5:14 | -B2:11 | Nivel a flotador |
+| 5 | -B2:12 | -K1:A1 | Flotador a bobina |
+| L1m | -F3:2 | -F4:11 (11-14 y 11-12), -K1:43, -F2:97 | Barra de mando de 120 V |
+| 6 | -K5:22, -K1:44, -F2:98, -F4:12 | -H4, -H1, -H2, -H3 (borne X1) | Señalización |
+| N | Neutro | A2 de -K5 y -K1; X2 de -H1 a -H4 | Retorno del mando |
+
+</Tabla>
+
+En potencia: -Q1 (2-4-6) a -K1 (1-3-5); -K1 a -F2 (1-3-5); -F2 (2-4-6) a U1-V1-W1 de -M1, más la tierra de equipos (verde) a la carcasa. Las tres entradas de medida de -F4 van a la salida de -Q1. Los electrodos E1, E2 y E3 van a los bornes de -K5 con un cable estanco de tres conductores (uno por electrodo); E3 es la referencia común.
+
+## Procedimiento sin tensión
+
+<Revision id="p14-r05" tipo="seguridad" severidad="alta" ref="Módulo 6, lecciones M6-L03 y M6-L04" confianza="media" estado="pendiente" motivo="Procedimiento de trabajo sin tensión, bloqueo y verificación de ausencia de tensión; debe validarlo el dueño o el instructor.">
+Antes de montar, medir continuidad o tocar la bomba, sigue las cinco reglas de oro en este orden: 1) desconectar (seccionar) abriendo -Q1; 2) impedir la reconexión con tu candado y tu etiqueta; 3) verificar la ausencia de tensión con un detector (vivo–muerto–vivo: compruébalo en una fuente conocida, mide y compruébalo otra vez); 4) poner a tierra y en cortocircuito, si el instructor lo exige por posible retorno de tensión (por ejemplo, una planta de emergencia); 5) proteger frente a elementos próximos en tensión y delimitar la zona de trabajo. Solo entonces trabajas.
+</Revision>
+
+Repítelo cada vez que abras -Q1.
+
+## Montaje paso a paso
+
+Monta con el procedimiento anterior aplicado: -Q1 abierto, bloqueado y etiquetado.
+
+<Pasos>
+
+1. Imprime el esquema, numera cada conductor y fija y rotula en el riel -F3, -F4, -K5, -K1 y -F2. Verifica: rótulos y números coinciden con la lista de cables.
+2. Cablea la potencia: -Q1, -K1, -F2 y -M1 con el conductor de tierra. Verifica: tirón suave en cada terminal.
+3. Conecta las tres entradas de medida de -F4 a la salida de -Q1. Verifica: las tres fases en los bornes correctos.
+4. Cablea el mando por vías: la vía 1 (conductor 1) y luego la 2 (conductores 2 a 5). Verifica: el conductor 1 llega a sus tres puntos.
+5. Cablea las vías de señalización: -H4, -H1, -H2 y -H3. Verifica: -H3 va por 11-12 de -F4.
+6. Instala los electrodos en la cisterna de prueba, E1 al 60 % y E2 al 20 % del nivel, y el flotador -B2 en el tanque. Verifica: con el flotador abajo, su 11-12 está cerrado.
+7. Ajusta el dial de -F2 a la corriente de placa y -F4 a un retardo de 5 s. Verifica: el dial coincide con la placa.
+
+</Pasos>
+
+## Prueba en frío
+
+Con el procedimiento sin tensión aplicado, mide con el ohmímetro:
+
+<Tabla titulo="Valores esperados con el circuito sin tensión">
+
+| Medición | Condición | Esperado |
+|---|---|---|
+| -F2:95 a 96 | Reposo | Continuidad |
+| -S5:13 a 14 | En 0 / Automático | OL / continuidad |
+| -B2:11 a 12 | Flotador abajo / arriba | Continuidad / OL |
+| -F4:11 a 14 / 11 a 12 | Sin alimentación | OL / continuidad |
+| -K5:13 a 14 | Sin alimentación | OL |
+| -K1: A1 a A2; L1m a N | Bobina; con -S5 en 0 | Resistencia finita; no es 0 Ω |
+| -M1: U1-V1, V1-W1, W1-U1; carcasa a tierra | Devanados; equipos | Valores similares; continuidad |
+
+</Tabla>
+
+
+
+## Puesta en servicio
+
+<Seguridad nivel="advertencia" titulo="Con el instructor, siempre">
+El instructor revisa el montaje, quita su candado y cierra -Q1. Mide con tensión solo personal calificado, con EPP y procedimiento. Mantente fuera de las partes giratorias.
+</Seguridad>
+
+Primero el mando, luego la potencia.
+
+<Pasos>
+
+1. Con -Q1 aún abierto y bloqueado, desconecta los tres conductores de -M1 de -F2 y aíslalos. Verifica: quedan separados y sin contacto.
+2. El instructor quita su candado y cierra -Q1 con -S5 en 0. Verifica: -H3 enciende durante el retardo (5 s, con cronómetro) y se apaga; si no, revisa -F4.
+3. Con el agua sobre E1 (60 %), gira -S5 a Automático. Verifica: -K1 cierra y -H1 se enciende; mide 120 V en la bobina con el instructor.
+4. Baja el agua bajo E2 (20 %). Verifica: -K1 cae y -H4 se enciende; al subir el agua hasta E1 vuelve a cerrar.
+5. Levanta el flotador. Verifica: -K1 cae; bájalo y vuelve a cerrar.
+6. Abre -Q1 y repite el procedimiento sin tensión; reconecta -M1. Verifica: nadie toca el motor sin bloqueo.
+7. Con el motor conectado y acoplado, el instructor cierra -Q1. Verifica: secuencia y giro correctos y corriente menor que la de placa.
+8. Prueba de -F4: con -Q1 abierto y bloqueado, desconecta solo el cable de medida de L3 en -F4; el instructor cierra -Q1. Verifica: -K1 no cierra y -H3 queda encendida. Abre -Q1, bloquea, reconecta el cable y vuelve a cerrar: la bomba espera 5 s con -H3 encendida y arranca sola.
+
+</Pasos>
+
+Con un tanque de 200 L y una bomba de 60 L/min, la banda del 50 % al 90 % son 80 L: unos 80 s de llenado (sin consumo). Compara con tu medición.
+
+## Hoja de registro
+
+<Tabla titulo="Hoja de registro (imprímela)">
+
+| Dato | Valor medido |
+|---|---|
+| Placa y dial de -F2; retardo de -F4 | ___ A / ___ A; ___ s |
+| Tensiones L1-L2, L2-L3, L3-L1 | ___ / ___ / ___ V |
+| Corriente por fase en marcha | ___ / ___ / ___ A |
+| Flotador: arranque y parada; -K5: parada y rearranque | ___ / ___ %; ___ / ___ % |
+| Puentes usados y retirados; firma del instructor | ___ |
+
+</Tabla>
+
+## Fallas comunes y cómo encontrarlas
+
+<ErroresComunes>
+- **No arranca y ninguna lámpara enciende** → revisa -F3 (con el instructor).
+- **-H3 encendida con las tres fases** → secuencia invertida, tensión fuera de banda o retardo en curso.
+- **Arranca con el tanque lleno** → flotador por el contacto equivocado; usa 11-12.
+- **Cisterna llena y -H4 encendida** → E1 flojo o con sarro; límpialo con el circuito bloqueado.
+- **Arranca y para cada pocos segundos** → E2 desconectado o diferencial del flotador muy corto.
+- **-F2 dispara al arrancar** → fase floja o impulsor trabado; no subas el dial.
+</ErroresComunes>
+
+## Preguntas de cierre
+
+<Comprueba pregunta="¿Por qué -F4 va con su 11-14 en serie con el mando y no con el 11-12?">Su relé está energizado con la red sana: el 11-14 cierra en servicio y abre ante una falla. El 11-12 dejaría arrancar con la red mala.</Comprueba>
+
+<Comprueba pregunta="La cisterna se vacía. ¿Qué evita que la bomba trabaje en seco y cuándo vuelve a arrancar?">-K5 abre su 13-14 bajo E2 y no cierra hasta que el agua toca E1 (histéresis).</Comprueba>
+
+<Comprueba pregunta="Si falta una fase y la bomba sigue en marcha, ¿qué protecciones actúan y cuál es la más rápida?">-F4 abre el mando en cuanto detecta la falta y enciende -H3; -F2 dispara más tarde. Nunca puentees -F4.</Comprueba>
+
+## Rúbrica
+
+<Tabla titulo="Rúbrica de evaluación (20 puntos)">
+
+| Criterio | Puntos |
+|---|---|
+| EPP completo antes del taller | 2 |
+| Cinco reglas de oro en orden, candado propio | 3 |
+| Cableado de potencia, con tierra | 2 |
+| Cableado de mando conforme al esquema (11-14 y 11-12 de -F4) | 3 |
+| Rotulado y orden | 1 |
+| Prueba en frío completa y comparada | 2 |
+| Ajustes de -F2 y -F4 | 2 |
+| Función: nivel, marcha en seco y rearranque | 3 |
+| Registro firmado y diagnóstico explicado | 2 |
+
+</Tabla>
+
+## Variante sin taller
+
+Haz en el simulador los retos r1 a r6 y llena la hoja con lo que observes. Luego traza el esquema sobre la ficha F11 y practica el modo de diagnóstico.
+
+<Revision id="p14-r06" tipo="medico" severidad="alta" ref="Formación de primeros auxilios certificada" confianza="media" estado="pendiente" motivo="Indicación básica de actuación ante un choque eléctrico; debe confirmarla el dueño y la formación certificada.">
+Ante un choque eléctrico: abre -Q1 o la alimentación si puedes hacerlo sin riesgo, no toques a la persona mientras siga energizada, y llama al 911. Los primeros auxilios los enseña una formación certificada (por ejemplo, Cruz Roja Venezolana).
+</Revision>

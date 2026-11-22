@@ -1,0 +1,99 @@
+# Autoevaluación de M1-L09 · Sistemas trifásicos y tensiones en Venezuela
+# 8 preguntas: p01–p05 sobre la lección; p06, p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: numerica
+    enunciado: "Un motor trifásico conectado a una red de 208 V toma 25 A por línea con un FP de 0,9. ¿Cuánta potencia activa toma de la red, en kW?"
+    respuesta: { valor: 8.11, unidad: "kW", tolerancia: { abs: 0.05 }, decimales: 2 }
+    verificar: { expr: "sqrt(3)*208*25*0.9/1000" }
+    erroresComunes:
+      - { valor: 4.68, tolerancia: { abs: 0.05 }, retro: "Te faltó √3. Con tensión y corriente de línea, $P = \\sqrt{3} \\cdot V_L \\cdot I_L \\cdot \\text{FP}$." }
+      - { valor: 14.04, tolerancia: { abs: 0.05 }, retro: "Usaste 3 en lugar de √3. El factor 3 va con valores de fase; con valores de línea es √3." }
+      - { valor: 9.01, tolerancia: { abs: 0.05 }, retro: "Ese valor es la potencia aparente S, en kVA. Multiplica por el FP para obtener la potencia activa." }
+    explicacion: "P = √3 · 208 V · 25 A · 0,9 ≈ 8106 W ≈ 8,11 kW. No hace falta saber si el motor está en estrella o en triángulo: con valores de línea la fórmula es la misma."
+    dificultad: 1
+
+  - id: p02
+    tipo: opcion-unica
+    enunciado: "En un tablero de 208Y/120 V mides 120 V entre L1 y N, y 120 V entre L2 y N. ¿Qué debe marcar el voltímetro entre L1 y L2?"
+    opciones:
+      - { texto: "Unos 208 V.", correcta: true, retro: "Correcto: las tensiones de fase están desfasadas 120° y se restan como fasores. Entre líneas hay √3 · 120 V ≈ 208 V." }
+      - { texto: "Unos 240 V.", retro: "Sumaste 120 + 120. Eso solo vale cuando las dos tensiones están en oposición (180°), como en el sistema 120/240 V monofásico trifilar." }
+      - { texto: "Unos 120 V.", retro: "120 V es la tensión fase-neutro. Entre dos fases la tensión es √3 veces mayor." }
+      - { texto: "0 V, porque las dos fases tienen la misma tensión.", retro: "Tienen el mismo valor eficaz, pero no están en fase: llegan a su pico con 120° de diferencia. Por eso hay tensión entre ellas." }
+    explicacion: "En un secundario en estrella, la tensión entre fases es √3 veces la tensión fase-neutro: 1,732 · 120 V ≈ 208 V. Si el voltímetro marcara 0 V entre dos fases, estarías midiendo la misma fase dos veces."
+    dificultad: 1
+
+  - id: p03
+    tipo: relacionar
+    enunciado: "Relaciona cada sistema con las tensiones que debe marcar el voltímetro."
+    pares:
+      - { izquierda: "120/240 V monofásico trifilar", derecha: "120 V fase-neutro y 240 V entre L1 y L2" }
+      - { izquierda: "208Y/120 V", derecha: "120 V fase-neutro y 208 V entre fases" }
+      - { izquierda: "480Y/277 V", derecha: "277 V fase-neutro y 480 V entre fases" }
+      - { izquierda: "480 V de tres hilos", derecha: "480 V entre fases, sin neutro" }
+      - { izquierda: "Media tensión de distribución", derecha: "13,8 kV o 34,5 kV entre fases" }
+    explicacion: "En el nombre del sistema, el número menor es la tensión fase-neutro y el mayor, la tensión entre fases. En los sistemas en estrella el mayor es √3 veces el menor (208/120 y 480/277). En el 120/240 V la razón es 2, porque las dos mitades del devanado están en oposición. La media tensión siempre se indica entre fases."
+    dificultad: 1
+
+  - id: p04
+    tipo: numerica
+    enunciado: "Los devanados de un motor están conectados en triángulo y la pinza marca 52 A en cada línea. ¿Qué corriente pasa por cada devanado?"
+    respuesta: { valor: 30.0, unidad: "A", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "52/sqrt(3)" }
+    erroresComunes:
+      - { valor: 90.1, tolerancia: { abs: 0.3 }, retro: "Multiplicaste por √3. En triángulo, la corriente de línea es la mayor: $I_L = \\sqrt{3} \\cdot I_F$, así que $I_F = I_L / \\sqrt{3}$." }
+      - { valor: 52, tolerancia: { abs: 0.2 }, retro: "52 A es la corriente de línea, la que mide la pinza. En triángulo, por cada devanado pasa menos." }
+      - { valor: 17.3, tolerancia: { abs: 0.2 }, retro: "Dividiste entre 3. La relación entre las corrientes de línea y de fase en triángulo es √3, no 3." }
+    explicacion: "En triángulo, $I_L = \\sqrt{3} \\cdot I_F$. Entonces $I_F = 52\\ \\text{A} / 1{,}732 \\approx 30{,}0\\ \\text{A}$ por devanado."
+    dificultad: 2
+
+  - id: p05
+    tipo: opcion-multiple
+    enunciado: "¿Cuáles de estas afirmaciones sobre los sistemas trifásicos son correctas? Marca todas las correctas."
+    opciones:
+      - { texto: "Al intercambiar dos fases cualesquiera, un motor trifásico gira al revés.", correcta: true, retro: "Correcto: se invierte la secuencia de fases, y con ella el sentido del campo giratorio." }
+      - { texto: "L1, L2 y L3 equivalen a R, S, T y a A, B, C.", correcta: true, retro: "Correcto: son tres maneras de nombrar las mismas fases; L1 = R = A, L2 = S = B y L3 = T = C." }
+      - { texto: "Con una carga equilibrada en estrella, por el neutro casi no circula corriente.", correcta: true, retro: "Correcto: las tres corrientes son iguales y están desfasadas 120°; en el neutro suman cero." }
+      - { texto: "En triángulo, la corriente de línea es igual a la de cada elemento.", retro: "Eso pasa en estrella. En triángulo, la corriente de línea es √3 veces la de cada elemento." }
+      - { texto: "Al intercambiar dos fases cambian las tensiones entre fases.", retro: "Las tensiones no cambian: 208 V siguen siendo 208 V. Lo que cambia es el orden en que las fases llegan a su pico." }
+    explicacion: "La secuencia de fases fija el sentido de giro; intercambiar dos fases la invierte sin cambiar las tensiones. Las letras R-S-T y A-B-C son nombres antiguos de L1-L2-L3. En estrella, $I_L = I_F$ y, con carga equilibrada, el neutro casi no lleva corriente; en triángulo, $I_L = \\sqrt{3} \\cdot I_F$."
+    dificultad: 2
+
+  - id: p06
+    tipo: numerica
+    repasoDe: M1-L06
+    enunciado: "Las tres fases de la red de 60 Hz llegan a su pico con 120° de diferencia. ¿Cuántos milisegundos pasan entre el pico de L1 y el pico de L2?"
+    respuesta: { valor: 5.56, unidad: "ms", tolerancia: { abs: 0.05 }, decimales: 2 }
+    verificar: { expr: "1000/60/3" }
+    erroresComunes:
+      - { valor: 16.67, tolerancia: { abs: 0.05 }, retro: "Ese es el período completo, 360°. 120° es un tercio del ciclo." }
+      - { valor: 8.33, tolerancia: { abs: 0.05 }, retro: "Ese es medio ciclo, 180°. 120° es un tercio del ciclo." }
+    explicacion: "El período es T = 1/f = 1/60 s ≈ 16,67 ms y corresponde a 360°. 120° es un tercio: 16,67 ms / 3 ≈ 5,56 ms."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M1-L08
+    enunciado: "La bomba del ejemplo resuelto toma 40 A por línea a 480 V con FP 0,85 (28,3 kW). Si tomara la misma potencia activa con FP 0,70, ¿qué pasaría con la corriente de línea?"
+    opciones:
+      - { texto: "Subiría a unos 48,6 A.", correcta: true, retro: "Correcto: $I_L = P / (\\sqrt{3} \\cdot V_L \\cdot \\text{FP})$. Con el FP más bajo, la corriente sube en la proporción 0,85/0,70: 40 A · 1,214 ≈ 48,6 A." }
+      - { texto: "Bajaría a unos 32,9 A.", retro: "Multiplicaste por 0,70/0,85. El FP está en el denominador: si baja, la corriente sube." }
+      - { texto: "No cambiaría, porque la potencia activa es la misma.", retro: "Con la misma P y menos FP, la potencia aparente S = P/FP es mayor, y la corriente es proporcional a S." }
+      - { texto: "Subiría al doble, unos 80 A.", retro: "La corriente sube en la proporción 0,85/0,70 ≈ 1,21, no al doble." }
+    explicacion: "S = P / FP pasa de 33,3 kVA a 40,4 kVA. Como $I_L = S / (\\sqrt{3} \\cdot V_L)$, la corriente sube a unos 48,6 A. Por eso un FP bajo carga más los conductores y el transformador con la misma potencia útil."
+    dificultad: 2
+
+  - id: p08
+    tipo: numerica
+    repasoDe: M1-L02
+    enunciado: "Un calentador de agua resistivo de 4500 W y 240 V se conecta entre dos fases de un sistema de 208Y/120 V. ¿Cuánta potencia da, en vatios?"
+    respuesta: { valor: 3380, unidad: "W", tolerancia: { rel: 0.02 }, decimales: 0 }
+    verificar: { expr: "4500*(208/240)^2" }
+    erroresComunes:
+      - { valor: 3900, tolerancia: { rel: 0.01 }, retro: "Bajaste la potencia en proporción a la tensión. En una resistencia, P = V²/R: la potencia baja con el cuadrado de la tensión." }
+      - { valor: 4500, tolerancia: { rel: 0.01 }, retro: "La potencia de placa solo vale a la tensión de placa. A 208 V la resistencia es la misma, pero la potencia baja." }
+    explicacion: "La resistencia no cambia. P = 4500 W · (208/240)² ≈ 4500 W · 0,751 ≈ 3380 W: el 75 % de la potencia de placa. El calentador funciona, pero tarda más en calentar el agua."
+    dificultad: 2

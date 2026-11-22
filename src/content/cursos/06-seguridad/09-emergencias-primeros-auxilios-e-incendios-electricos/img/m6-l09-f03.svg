@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" role="img" font-family="JetBrains Mono, monospace">
+<title>Extintores para un fuego en equipo eléctrico con tensión</title>
+<text x="230" y="22" font-size="14" font-weight="bold" fill="var(--fg)" text-anchor="middle">Fuego en equipo con tensión (clase C)</text>
+<rect x="10" y="36" width="440" height="62" rx="6" fill="none" stroke="var(--line-2)" stroke-width="2"/>
+<text x="22" y="60" font-size="14" font-weight="bold" fill="var(--fg)">CO₂ (dióxido de carbono)</text>
+<rect x="372" y="44" width="66" height="26" rx="4" fill="none" stroke="var(--ok)" stroke-width="2"/>
+<text x="405" y="63" font-size="14" font-weight="bold" fill="var(--ok)" text-anchor="middle">✓ SÍ</text>
+<text x="22" y="85" font-size="12" fill="var(--fg-2)">Sin residuo. Ojo: asfixia en recintos cerrados.</text>
+<rect x="10" y="106" width="440" height="62" rx="6" fill="none" stroke="var(--line-2)" stroke-width="2"/>
+<text x="22" y="130" font-size="14" font-weight="bold" fill="var(--fg)">PQS (polvo químico seco)</text>
+<rect x="372" y="114" width="66" height="26" rx="4" fill="none" stroke="var(--ok)" stroke-width="2"/>
+<text x="405" y="133" font-size="14" font-weight="bold" fill="var(--ok)" text-anchor="middle">✓ SÍ</text>
+<text x="22" y="155" font-size="12" fill="var(--fg-2)">Deja polvo que daña y corroe los equipos.</text>
+<rect x="10" y="176" width="440" height="62" rx="6" fill="none" stroke="var(--line-2)" stroke-width="2"/>
+<text x="22" y="200" font-size="14" font-weight="bold" fill="var(--fg)">Agua</text>
+<rect x="372" y="184" width="66" height="26" rx="4" fill="none" stroke="var(--fault)" stroke-width="2"/>
+<text x="405" y="203" font-size="14" font-weight="bold" fill="var(--fault)" text-anchor="middle">✗ NO</text>
+<text x="22" y="225" font-size="12" fill="var(--fg-2)">Conduce la corriente: riesgo de choque.</text>
+<rect x="10" y="246" width="440" height="62" rx="6" fill="none" stroke="var(--line-2)" stroke-width="2"/>
+<text x="22" y="270" font-size="14" font-weight="bold" fill="var(--fg)">Espuma acuosa</text>
+<rect x="372" y="254" width="66" height="26" rx="4" fill="none" stroke="var(--fault)" stroke-width="2"/>
+<text x="405" y="273" font-size="14" font-weight="bold" fill="var(--fault)" text-anchor="middle">✗ NO</text>
+<text x="22" y="295" font-size="12" fill="var(--fg-2)">Contiene agua: conduce la corriente.</text>
+</svg>

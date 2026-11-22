@@ -1,0 +1,223 @@
+---
+codigo: M4-L01
+titulo: "El transformador: principio, relación y placa"
+descripcion: "Calcula la relación y las corrientes de un transformador monofásico, entiende sus pérdidas y su impedancia, y lee la placa de un transformador de poste."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Explicar cómo el flujo alterno del núcleo induce la tensión del secundario."
+  - "Calcular la relación de transformación y las corrientes nominales del primario y del secundario con los kVA y las tensiones de placa."
+  - "Calcular el rendimiento con las pérdidas en el hierro y en el cobre, y la corriente de cortocircuito con la %Z."
+  - "Leer la placa de un transformador de poste: kVA, tensiones, derivaciones, %Z y polaridad."
+  - "Identificar la polaridad aditiva o sustractiva con la prueba del voltímetro."
+terminosClave:
+  - { slug: transformador, definicion: "Máquina estática que pasa energía de un circuito de CA a otro por inducción, cambiando la tensión y la corriente sin cambiar la frecuencia." }
+  - { slug: relacion-de-transformacion, definicion: "Cociente a = N1/N2 entre las espiras del primario y del secundario; es igual a V1/V2 y a I2/I1." }
+  - { slug: perdidas-en-el-hierro, definicion: "Pérdidas del núcleo por histéresis y corrientes parásitas; dependen de la tensión y la frecuencia, casi no de la carga." }
+  - { slug: perdidas-en-el-cobre, definicion: "Pérdidas I²·R en los devanados; crecen con el cuadrado de la corriente de carga." }
+  - { slug: impedancia-porcentual, definicion: "Porcentaje de la tensión nominal que, aplicado al primario con el secundario en cortocircuito, hace circular la corriente nominal." }
+  - { slug: polaridad-del-transformador, definicion: "Sentido relativo de las tensiones del primario y del secundario, marcado con H1 y X1; puede ser aditiva o sustractiva." }
+prerrequisitos: [M1-L05, M1-L08, M1-L09]
+repasoDe: [M1-L05, M1-L08]
+herramientas:
+  - { tipo: calculadora, id: transformador }
+practicas: [P08]
+fichas: []
+normas: ["IEC 60076-1", "IEEE C57.12.00", "IEEE C57.12.90", "CEN, Sección 110.9"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En una urbanización de Barquisimeto, el transformador del poste se quema por segunda vez en un año. Cada casa nueva trajo dos o tres aires acondicionados y nadie revisó la placa: 25 kVA para una carga que ya pasa de 30. Un técnico que sabe leer esa placa calcula en dos minutos cuánta corriente aguanta, cuánta falla puede entregar y si el banco crece o se divide. Eso aprendes aquí.
+
+## Antes de empezar
+
+<Comprueba pregunta="¿Por qué un transformador no funciona con corriente continua?">Porque solo un flujo que cambia induce tensión (ley de Faraday). Con CC el flujo es constante: no hay tensión inducida en el secundario y en el primario solo limita la corriente la resistencia del cobre, que es muy pequeña.</Comprueba>
+
+<Comprueba pregunta="Una carga toma 18 kW con FP 0,8. ¿Cuántos kVA pide a la red?">S = P / FP = 18 kW / 0,8 = 22,5 kVA. La fuente tiene que entregar la potencia aparente, no solo la activa.</Comprueba>
+
+## Cómo funciona: dos devanados sobre un núcleo
+
+Un transformador tiene dos bobinas de cobre, o de aluminio, sobre un mismo núcleo de chapas de acero al silicio. La que recibe la energía es el devanado primario; la que alimenta la carga, el devanado secundario. No hay conexión eléctrica entre ellos: los une el flujo magnético que circula por el núcleo.
+
+La tensión alterna del primario hace circular una corriente pequeña, la corriente de excitación, que crea en el núcleo un flujo alterno que completa 60 ciclos por segundo. Ese flujo atraviesa las espiras del secundario y, por la ley de Faraday, induce en cada una la misma tensión que en cada espira del primario. Por eso la tensión total de cada devanado es proporcional a su número de espiras.
+
+Cuando conectas una carga, circula corriente por el secundario. Esa corriente crea su propio flujo, que según la ley de Lenz se opone al del primario. El primario responde tomando más corriente de la red, justo la necesaria para que el flujo del núcleo siga casi igual. Así pasa la energía de un lado al otro, sin piezas en movimiento.
+
+En la placa y en los bornes, el lado de alta tensión se marca H1-H2 y el de baja tensión, X1-X2. Un secundario de 120/240 V tiene tres bornes: X1 y X3 en los extremos y X2, la toma central. «Primario» y «secundario» dependen de por dónde entra la energía; «alta» y «baja» no cambian nunca.
+
+<Figura src="./img/m4-l01-f01.svg" alt="Transformador monofásico: el primario H1-H2, de N1 espiras, recibe V1 y toma I1; el flujo alterno Φ recorre el núcleo de chapas y atraviesa el secundario X1-X2, de N2 espiras, que entrega V2 e I2 a la carga." pie="El flujo Φ del núcleo une los dos devanados: no hay conexión eléctrica entre primario y secundario." />
+
+<Comprueba pregunta="Si el secundario está abierto, ¿el primario toma corriente de la red?">Sí, pero muy poca: solo la corriente de excitación, que magnetiza el núcleo y cubre sus pérdidas. Por eso un transformador sin carga conectado a la red se calienta un poco y zumba.</Comprueba>
+
+## Relación de transformación y corrientes nominales
+
+Como cada espira lleva la misma tensión, el cociente de tensiones es el cociente de espiras. Ese número es la relación de transformación, $a$. Si la potencia que entra es prácticamente la que sale, la corriente cambia en sentido contrario: el lado de menor tensión lleva más corriente.
+
+<Formula nombre="Relación de transformación" variables={[{s:'a', d:'relación de transformación', u:'—'}, {s:'N_1,\\ N_2', d:'espiras del primario y del secundario', u:'—'}, {s:'V_1,\\ V_2', d:'tensiones del primario y del secundario', u:'V'}, {s:'I_1,\\ I_2', d:'corrientes del primario y del secundario', u:'A'}]}>
+
+$$
+a = \frac{N_1}{N_2} = \frac{V_1}{V_2} = \frac{I_2}{I_1}
+$$
+
+</Formula>
+
+La potencia nominal de un transformador se da en kVA, no en kW. Lo que lo calienta es la corriente en el cobre y la tensión en el núcleo, sin importar el factor de potencia de la carga. Por eso la corriente nominal de cada devanado se calcula directamente con los kVA de placa.
+
+<Formula nombre="Corriente nominal de un devanado monofásico" variables={[{s:'I', d:'corriente nominal del devanado', u:'A'}, {s:'S', d:'potencia aparente nominal (placa)', u:'VA'}, {s:'V', d:'tensión nominal de ese devanado', u:'V'}]}>
+
+$$
+I = \frac{S}{V}
+$$
+
+</Formula>
+
+En un secundario de 120/240 V usa siempre 240 V, la tensión entre los extremos del devanado. Cada mitad de 120 V lleva la misma corriente, pero solo la mitad de la potencia. La relación es la de vacío: con carga, la tensión del secundario baja un poco por la impedancia interna.
+
+<Figura src="./img/m4-l01-f02.svg" alt="Balance de un transformador de 25 kVA: en el primario 13 800 V por 1,81 A y en el secundario 240 V por 104,2 A dan los mismos 25 kVA; la relación es a = 57,5." pie="Lo que la tensión baja, la corriente lo sube en la misma proporción: los kVA se conservan." />
+
+<Comprueba pregunta="Un transformador de mando de 480/120 V alimenta una carga de 2 A. ¿Cuánta corriente toma del lado de 480 V?">0,5 A, sin contar la corriente de excitación. La relación es a = 480/120 = 4, y la corriente del primario es la del secundario dividida entre 4.</Comprueba>
+
+## Pérdidas, rendimiento e impedancia porcentual
+
+Un transformador real pierde algo de energía en forma de calor, por dos caminos. Las pérdidas en el hierro (histéresis y corrientes parásitas del núcleo) dependen de la tensión y la frecuencia: están presentes desde que lo energizas, con o sin carga. Las pérdidas en el cobre son $I^2 \cdot R$ en los devanados: a media carga bajan a la cuarta parte.
+
+<Formula nombre="Rendimiento" variables={[{s:'\\eta', d:'rendimiento', u:'—'}, {s:'P_{sal}', d:'potencia activa entregada a la carga', u:'W'}, {s:'P_{Fe}', d:'pérdidas en el hierro', u:'W'}, {s:'P_{Cu}', d:'pérdidas en el cobre a esa carga', u:'W'}]}>
+
+$$
+\eta = \frac{P_{sal}}{P_{sal} + P_{Fe} + P_{Cu}}
+$$
+
+</Formula>
+
+<Revision id="m4-l01-r01" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Pérdidas de vacío y con carga elegidas como orden de magnitud para un transformador de 25 kVA; los valores reales salen del protocolo de pruebas de cada unidad.">
+Con valores del orden de los que da un fabricante para 25 kVA, 100 W en el hierro y 350 W en el cobre a plena carga, y una carga con FP 0,9: $P_{sal}$ = 22,5 kW y $\eta$ = 98,0 %. A media carga, el cobre pierde 87,5 W y $\eta$ sube a 98,4 %.
+</Revision>
+
+El rendimiento máximo llega cuando las dos pérdidas se igualan, aquí hacia el 53 % de la carga.
+
+<Figura src="./img/m4-l01-f03.svg" alt="Gráfico de pérdidas contra carga de 0 a 125 %: las pérdidas en el hierro son una recta horizontal de 100 W; las del cobre crecen como una parábola hasta 350 W al 100 %; se cruzan hacia el 53 %, punto de rendimiento máximo." pie="Pérdidas de un transformador de 25 kVA: el hierro pierde lo mismo con o sin carga; el cobre, con el cuadrado de la carga." />
+
+La impedancia porcentual (%Z) se mide con el secundario en cortocircuito: es el porcentaje de la tensión nominal que hay que aplicar al primario para que circule la corriente nominal. Si la falla ocurre con la tensión plena, la corriente sube $100/\%Z$ veces.
+
+<Formula nombre="Corriente de cortocircuito en bornes del secundario" variables={[{s:'I_{cc}', d:'corriente de cortocircuito máxima', u:'A'}, {s:'I_2', d:'corriente nominal del secundario', u:'A'}, {s:'\\%Z', d:'impedancia porcentual de placa', u:'%'}]}>
+
+$$
+I_{cc} \approx \frac{I_2}{\%Z / 100}
+$$
+
+</Formula>
+
+<Revision id="m4-l01-r02" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Rango orientativo de %Z para transformadores monofásicos de distribución; cada unidad tiene su valor de placa.">
+En transformadores monofásicos de distribución, la %Z suele estar entre 1,5 % y 3 %: la falla en sus bornes puede ser de unas 33 a 67 veces la corriente nominal. El valor exacto está en la placa; no lo supongas.
+</Revision>
+
+<Comprueba pregunta="Dos transformadores iguales de 25 kVA y 240 V: uno con 2 % de impedancia y otro con 4 %. ¿Cuál entrega más corriente de cortocircuito?">El de 2 %: entrega el doble (unos 5,2 kA contra 2,6 kA). Menor impedancia, más corriente de falla.</Comprueba>
+
+## La placa y la polaridad
+
+La placa de datos resume todo lo anterior. En un transformador de poste vas a encontrar, como mínimo: potencia en kVA, número de fases, frecuencia, tensión de alta y de baja, %Z, polaridad y elevación de temperatura. Suelen venir también el nivel básico de aislamiento al impulso (NBI), el tipo de enfriamiento, el volumen de aceite y el diagrama de conexiones.
+
+<Revision id="m4-l01-r03" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Escalones de derivación de ±2 × 2,5 % y conmutador para operar sin tensión: disposición habitual en distribución, pero varía con cada fabricante y pedido.">
+Muchos traen derivaciones en el primario, a menudo de dos escalones de 2,5 % por encima y por debajo de la tensión nominal. Sirven para corregir una red que llega alta o baja. El conmutador se mueve solo con el transformador desenergizado, salvo que la placa diga lo contrario.
+</Revision>
+
+<Figura src="./img/m4-l01-f04.svg" alt="Placa de un transformador monofásico de poste: 25 kVA, 60 Hz, alta tensión 13 800 V, baja tensión 120/240 V, impedancia 2,5 %, polaridad sustractiva, elevación 65 °C, enfriamiento ONAN, NBI 95 kV y tabla de derivaciones de 14 490 V a 13 110 V." pie="Placa de ejemplo de un transformador de poste. Los datos de cada unidad están en su propia placa." />
+
+La polaridad indica cómo están orientados los devanados. En la polaridad sustractiva, X1 queda del mismo lado que H1; en la aditiva, en diagonal. Importa al conectar transformadores en paralelo o en bancos trifásicos (M4-L02): con la polaridad equivocada se forma un cortocircuito entre ellos.
+
+<Revision id="m4-l01-r04" tipo="normativa" severidad="media" ref="IEEE C57.12.00" confianza="media" estado="pendiente" motivo="Criterio de polaridad de IEEE C57.12.00 (aditiva hasta 200 kVA y 8660 V en el devanado de alta) citado de memoria; cotejar con la edición vigente.">
+Según la IEEE C57.12.00, referencia internacional usada en la industria venezolana, los monofásicos de hasta 200 kVA con alta de hasta 8660 V son de polaridad aditiva, y los demás, sustractiva. Uno de 13 800 V sería sustractivo. Aun así, la placa manda.
+</Revision>
+
+La prueba se hace con el transformador desconectado de la red. Unes H1 con el borne de baja que tiene al lado, aplicas una tensión reducida entre H1 y H2 y mides entre H2 y el otro extremo del devanado de baja (X3 en un 120/240 V). Si el voltímetro marca menos que la tensión aplicada, la polaridad es sustractiva; si marca más, es aditiva.
+
+<Figura src="./img/m4-l01-f05.svg" alt="Prueba de polaridad de un transformador de 240/120 V: puente entre H1 y el borne de baja de al lado, 120 V aplicados entre H1 y H2 y voltímetro entre H2 y el otro borne de baja. Si marca 60 V, la polaridad es sustractiva; si marca 180 V, aditiva." pie="Prueba de polaridad: la lectura es la diferencia o la suma de las tensiones de los dos devanados." />
+
+<Comprueba pregunta="Haces la prueba con un transformador de 480/120 V y le aplicas 120 V al lado de alta. ¿Qué lees si la polaridad es aditiva?">150 V. En baja aparecen 120/4 = 30 V, y en polaridad aditiva se suman: 120 + 30 = 150 V. Con polaridad sustractiva leerías 90 V.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Transformador de poste de 25 kVA para un taller" verificar={[{expr:'13800/240', esperado:57.5}, {expr:'25000/13800', esperado:1.81}, {expr:'25000/240', esperado:104.2}, {expr:'(25000/240)/(2.5/100)', esperado:4167}, {expr:'(25000/240)/(25000/13800)', esperado:57.5}, {expr:'12500/120', esperado:104.2}]}>
+  <Datos>Transformador monofásico de 25 kVA · 13 800 V en alta · 120/240 V en baja · impedancia de placa 2,5 %.</Datos>
+  <Paso n="1" titulo="Calcula la relación">$a = \dfrac{V_1}{V_2} = \dfrac{13\,800\ \text{V}}{240\ \text{V}} = 57{,}5$ <Porque>La relación se toma con las tensiones nominales completas de cada devanado; en baja, la de extremo a extremo.</Porque></Paso>
+  <Paso n="2" titulo="Corriente nominal del primario">$I_1 = \dfrac{S}{V_1} = \dfrac{25\,000\ \text{VA}}{13\,800\ \text{V}} = 1{,}81\ \text{A}$ <Porque>La placa da potencia aparente, así que no hace falta el FP de la carga.</Porque></Paso>
+  <Paso n="3" titulo="Corriente nominal del secundario">$I_2 = \dfrac{S}{V_2} = \dfrac{25\,000\ \text{VA}}{240\ \text{V}} = 104{,}2\ \text{A}$ <Porque>Es la corriente que puede llevar cada línea, L1 y L2, de forma continua.</Porque></Paso>
+  <Paso n="4" titulo="Corriente de cortocircuito en bornes">$I_{cc} \approx \dfrac{104{,}2\ \text{A}}{2{,}5 / 100} = 4167\ \text{A}$ <Porque>Supone una red de alta sin impedancia: es el valor máximo. La impedancia de la red y de la acometida la reducen.</Porque></Paso>
+  <Resultado>a = 57,5; I1 = 1,81 A; I2 = 104,2 A; cortocircuito de hasta 4167 A (4,17 kA) en los bornes de baja.</Resultado>
+  <Comprobacion>I2 / I1 = 104,2 A / 1,81 A ≈ 57,5 = a ✓. Y cada mitad de 120 V, con 12 500 VA, lleva 12 500 / 120 = 104,2 A: la misma corriente de línea ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="El taller crece: transformador de 50 kVA">
+  <Paso n="1" visible>El nuevo transformador es de 50 kVA, 13 800 V en alta y 120/240 V en baja, con 2 % de impedancia. La relación no cambia: a = 57,5. El primario toma 50 000 / 13 800 = 3,62 A.</Paso>
+  <Paso n="2" oculto respuesta="208.3" unidad="A" tolerancia="0.5">Calcula la corriente nominal del secundario: $I_2 = S / V_2$.</Paso>
+  <Paso n="3" oculto respuesta="10.4" unidad="kA" tolerancia="0.1">Calcula la corriente de cortocircuito máxima en bornes de baja, en kA: $I_{cc} \approx I_2 / (\%Z/100)$.</Paso>
+  <Paso n="4" oculto pregunta="El tablero principal tiene interruptores con capacidad de interrupción de 10 kA. ¿Sirven?">No puedes darlos por buenos: 10,4 kA supera los 10 kA. Hay que calcular la falla real en el tablero, sumando la impedancia de la acometida, o usar interruptores de mayor capacidad. Un interruptor que no puede abrir la falla puede estallar (M3-L07).</Paso>
+</EjemploGuiado>
+
+<Revision id="m4-l01-r05" tipo="normativa" severidad="media" ref="CEN, Sección 110.9" confianza="media" estado="pendiente" motivo="Requisito de capacidad de interrupción resumido del NEC 2005/2008; confirmar redacción en el CEN 2009.">
+El Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) exige que todo equipo destinado a interrumpir corriente de falla tenga una capacidad de interrupción suficiente para la corriente disponible en sus terminales <Norma ref="CEN, Sección 110.9" />.
+</Revision>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m4-l01-r06" tipo="dato-local" severidad="media" confianza="baja" estado="pendiente" motivo="Forma de conexión de los transformadores de poste de CORPOELEC en redes de 13,8 kV; depende de la zona y de si la red tiene neutro. Confirmar con las normas de distribución vigentes.">
+En la mayoría de las redes de 13,8 kV, el transformador monofásico de poste se conecta entre dos fases de media tensión, con 13 800 V en el primario, y da 120/240 V monofásico trifilar con la toma central como neutro. Donde la red tiene neutro, puede conectarse entre fase y neutro, a unos 7970 V.
+</Revision>
+
+<Revision id="m4-l01-r07" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Tamaños comerciales habituales (serie ANSI) y causas frecuentes de falla descritas por fuentes secundarias.">
+Los tamaños más comunes son 10, 15, 25, 37,5, 50, 75 y 100 kVA. Un mismo transformador alimenta varias casas o locales; cuando la carga crece con aires acondicionados y conexiones irregulares, trabaja sobrecargado, se calienta y termina por fallar.
+</Revision>
+
+Los transformadores de poste son de la distribuidora. Si un cliente necesita más potencia, la solicitud se hace a CORPOELEC; tú calculas la carga y la corriente para que el pedido sea correcto.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="peligro" titulo="Media tensión y energización inversa">
+- <Revision id="m4-l01-r08" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general; las distancias y fronteras de aproximación se tratan en el módulo 6.">El transformador de poste, sus fusibles y su bajante de media tensión son trabajo exclusivo del personal de la distribuidora. Nunca te acerques ni subas al poste.</Revision>
+- <Revision id="m4-l01-r09" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio físico del transformador; la transferencia y la energización inversa se tratan en M4-L09.">Un transformador también funciona al revés. Si conectas una planta eléctrica al tablero sin transferencia, sus 240 V entran por el secundario y aparecen 13 800 V en la red de media tensión, donde puede estar trabajando un liniero. Es la energización inversa.</Revision>
+- <Revision id="m4-l01-r10" tipo="seguridad" severidad="media" confianza="media" estado="pendiente" motivo="Condiciones generales de la prueba de polaridad; el procedimiento detallado está en la práctica P08.">La prueba de polaridad se hace con el transformador desconectado de la red, con tensión reducida aplicada al lado de alta y con instructor. Si aplicas tensión al lado de baja, en alta aparece una tensión mucho mayor.</Revision>
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Creer que al bajar la tensión baja también la corriente** → es al revés: los kVA se conservan, y el lado de baja tensión lleva más corriente (104,2 A contra 1,81 A en el ejemplo).
+- **Calcular la corriente de un secundario de 120/240 V con 120 V** → da el doble del valor real. Usa 240 V, la tensión de extremo a extremo.
+- **Confundir kVA con kW** → un transformador de 25 kVA no alimenta 25 kW con FP 0,8: solo 20 kW. Compara siempre kVA con kVA.
+- **Suponer la polaridad al conectar transformadores en paralelo** → léela en la placa y compruébala con la prueba. Con la polaridad cruzada, los secundarios quedan en cortocircuito entre sí.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="transformador">Elige «Monofásico» y escribe 37,5 kVA, 13 800 V, 240 V y 2,5 % de impedancia. Resultado esperado: a = 57,5; I1 = 2,72 A; I2 = 156,3 A; cortocircuito de unos 6250 A en bornes de baja.</Herramienta>
+
+En el taller, con instructor, mides la relación y la polaridad de un transformador de baja tensión en la práctica P08.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El flujo alterno del núcleo induce en cada espira la misma tensión: por eso $a = N_1/N_2 = V_1/V_2 = I_2/I_1$. Con CC no funciona.
+- La potencia nominal está en kVA; la corriente de cada devanado es $I = S/V$. En 120/240 V se usa 240 V.
+- Las pérdidas en el hierro son constantes; las del cobre crecen con el cuadrado de la carga. El rendimiento máximo llega cuando se igualan.
+- Con la %Z de placa, $I_{cc} \approx I_2 / (\%Z/100)$: menor impedancia, más corriente de falla. Compárala con la capacidad de interrupción.
+- La placa trae kVA, tensiones, derivaciones, %Z y polaridad; la polaridad aditiva o sustractiva se comprueba con un puente y un voltímetro.
+</Resumen>
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Sección 110.9, capacidad de interrupción.
+- IEC 60076-1: transformadores de potencia, generalidades (corriente nominal, impedancia de cortocircuito, placa). Referencia internacional.
+- IEEE C57.12.00: requisitos generales de transformadores de distribución (polaridad y marcado de bornes H y X). Referencia internacional usada en la industria venezolana.
+- IEEE C57.12.90: código de pruebas de transformadores (prueba de polaridad y de relación). Referencia internacional.
+- Calculadora «Transformador» del sitio (C08): mismo método de cálculo, con valor máximo de cortocircuito.

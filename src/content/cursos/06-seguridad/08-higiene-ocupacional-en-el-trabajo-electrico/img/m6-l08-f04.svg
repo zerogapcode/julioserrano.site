@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 480 270" font-family="JetBrains Mono, monospace" font-size="12">
+  <title>Transformador antiguo con una placa de advertencia que indica que contiene askarel con PCB: no abrir y no derramar</title>
+  <rect x="24" y="70" width="120" height="130" rx="4" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <line x1="24" y1="92" x2="144" y2="92" stroke="var(--fg-2)" stroke-width="2"/>
+  <line x1="54" y1="70" x2="54" y2="40" stroke="var(--fg-2)" stroke-width="2"/>
+  <line x1="84" y1="70" x2="84" y2="40" stroke="var(--fg-2)" stroke-width="2"/>
+  <line x1="114" y1="70" x2="114" y2="40" stroke="var(--fg-2)" stroke-width="2"/>
+  <line x1="44" y1="104" x2="44" y2="190" stroke="var(--line-2)" stroke-width="2"/>
+  <line x1="74" y1="104" x2="74" y2="190" stroke="var(--line-2)" stroke-width="2"/>
+  <line x1="104" y1="104" x2="104" y2="190" stroke="var(--line-2)" stroke-width="2"/>
+  <text x="84" y="226" text-anchor="middle" fill="var(--fg-2)">Transformador</text>
+  <text x="84" y="244" text-anchor="middle" fill="var(--fg-2)">en aceite</text>
+  <line x1="144" y1="130" x2="176" y2="130" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 4"/>
+  <rect x="176" y="40" width="280" height="190" rx="4" fill="none" stroke="var(--fault)" stroke-width="2"/>
+  <text x="316" y="68" text-anchor="middle" fill="var(--fault)">ATENCIÓN</text>
+  <line x1="190" y1="80" x2="442" y2="80" stroke="var(--fault)" stroke-width="2"/>
+  <text x="316" y="106" text-anchor="middle" fill="var(--fg)">CONTIENE ASKAREL</text>
+  <text x="316" y="126" text-anchor="middle" fill="var(--fg)">(PCB)</text>
+  <text x="316" y="156" text-anchor="middle" fill="var(--fg)">NO ABRIR · NO DERRAMAR</text>
+  <text x="316" y="182" text-anchor="middle" fill="var(--fg-2)">Fuga: aísla la zona y avisa</text>
+  <text x="316" y="200" text-anchor="middle" fill="var(--fg-2)">al supervisor</text>
+  <text x="316" y="222" text-anchor="middle" fill="var(--muted)">Placa de ejemplo</text>
+</svg>

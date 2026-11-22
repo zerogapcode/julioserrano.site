@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" role="img" font-family="JetBrains Mono, monospace">
+<title>Dos corrientes, dos usos: la de placa ajusta la sobrecarga; la de tabla dimensiona lo demás</title>
+<desc>A la izquierda, la placa del motor da la corriente de placa, que va solo a la protección contra sobrecarga. A la derecha, la Tabla 430.250 da la corriente de tabla, que va a los conductores (125 %), a la protección contra cortocircuito (porcentaje de la Tabla 430.52) y al desconectador (115 %); del dispositivo de cortocircuito sale el conductor de puesta a tierra por la Tabla 250.122.</desc>
+<defs><marker id="m4l05f02a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--fg-2)"/></marker></defs>
+<rect x="16" y="16" width="190" height="62" rx="6" fill="none" stroke="var(--ok)" stroke-width="2"/>
+<text x="111" y="40" font-size="13" text-anchor="middle" fill="var(--fg)">Placa del motor</text>
+<text x="111" y="62" font-size="12" text-anchor="middle" fill="var(--ok)">I placa</text>
+<rect x="250" y="16" width="194" height="62" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="347" y="40" font-size="13" text-anchor="middle" fill="var(--fg)">Tabla 430.250</text>
+<text x="347" y="62" font-size="12" text-anchor="middle" fill="var(--accent)">I tabla</text>
+<g fill="none" stroke="var(--fg-2)" stroke-width="2">
+<path d="M111 78 V128" marker-end="url(#m4l05f02a)"/>
+<path d="M347 78 V100 H224 V263"/>
+<path d="M224 141 H234" marker-end="url(#m4l05f02a)"/>
+<path d="M224 201 H234" marker-end="url(#m4l05f02a)"/>
+<path d="M224 263 H234" marker-end="url(#m4l05f02a)"/>
+</g>
+<rect x="16" y="130" width="190" height="66" rx="6" fill="none" stroke="var(--ok)" stroke-width="2"/>
+<text x="111" y="152" font-size="12" text-anchor="middle" fill="var(--fg)">Sobrecarga</text>
+<text x="111" y="170" font-size="12" text-anchor="middle" fill="var(--ok)">≤ 1,15 o 1,25</text>
+<text x="111" y="186" font-size="12" text-anchor="middle" fill="var(--ok)">· I placa</text>
+<g font-size="12">
+<rect x="236" y="130" width="208" height="22" rx="4" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="340" y="146" text-anchor="middle" fill="var(--fg)">Conductores ≥ 1,25 · I t</text>
+<rect x="236" y="190" width="208" height="22" rx="4" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="340" y="206" text-anchor="middle" fill="var(--fg)">Cortocircuito ≤ % · I t</text>
+<text x="340" y="228" text-anchor="middle" fill="var(--muted)">% de la Tabla 430.52</text>
+<rect x="236" y="252" width="208" height="22" rx="4" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="340" y="268" text-anchor="middle" fill="var(--fg)">Desconectador ≥ 1,15 · I t</text>
+</g>
+<path d="M300 233 V240 H210 V240" fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-dasharray="5 4"/><path d="M210 240 H190 V250" fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#m4l05f02a)"/>
+<rect x="16" y="252" width="190" height="44" rx="6" fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="111" y="270" font-size="12" text-anchor="middle" fill="var(--fg)">Puesta a tierra</text>
+<text x="111" y="287" font-size="12" text-anchor="middle" fill="var(--muted)">Tabla 250.122</text>
+<text x="16" y="318" font-size="12" fill="var(--muted)">I t = I tabla · no mayor que las fases</text>
+</svg>

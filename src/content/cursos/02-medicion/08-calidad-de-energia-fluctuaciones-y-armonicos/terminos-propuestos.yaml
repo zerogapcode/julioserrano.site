@@ -1,0 +1,35 @@
+# Términos que usa M2-L08 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: subtension
+    termino: "subtensión"
+    ingles: "undervoltage"
+    categoria: medicion
+    definicion: "Tensión eficaz por debajo de la nominal durante más de un minuto; si dura menos y no llega a interrupción, es un hueco de tensión."
+    sinonimos: ["subtensiones"]
+    relacionados: [hueco-de-tension, sobretension, calidad-de-energia]
+    leccion: M2-L08
+  - slug: fluctuacion-de-tension
+    termino: "fluctuación de tensión"
+    ingles: "voltage fluctuation"
+    categoria: medicion
+    definicion: "Serie de variaciones pequeñas y repetidas de la tensión, causadas por soldadoras, hornos de arco o arranques frecuentes; se nota como parpadeo (flicker) de la iluminación."
+    sinonimos: ["fluctuaciones de tensión", "parpadeo", "flicker"]
+    relacionados: [calidad-de-energia, hueco-de-tension]
+    leccion: M2-L08
+  - slug: punto-de-acoplamiento-comun
+    termino: "punto de acoplamiento común"
+    sigla: PCC
+    ingles: "point of common coupling"
+    categoria: medicion
+    definicion: "Punto donde la instalación de un usuario se conecta con la red de la distribuidora; allí se evalúan los límites de distorsión armónica de la IEEE 519."
+    relacionados: [ieee-519, distorsion-armonica-total, acometida]
+    leccion: M2-L08
+  - slug: fundamental
+    termino: "fundamental"
+    ingles: "fundamental component"
+    categoria: medicion
+    definicion: "Componente senoidal de una onda periódica que tiene su misma frecuencia (60 Hz en la red); los armónicos son múltiplos de ella."
+    sinonimos: ["componente fundamental", "frecuencia fundamental"]
+    relacionados: [armonico, distorsion-armonica-total, frecuencia]
+    leccion: M2-L08

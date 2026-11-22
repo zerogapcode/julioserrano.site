@@ -1,0 +1,24 @@
+- termino: lugar mojado
+  categoria: instalaciones
+  ingles: wet location
+  definicion: "Lugar donde los conductores pueden quedar expuestos a saturación de agua u otros líquidos: intemperie, contacto directo con la tierra o interior de canalizaciones enterradas."
+- termino: lugar húmedo
+  categoria: instalaciones
+  ingles: damp location
+  definicion: "Lugar protegido de la intemperie pero expuesto a humedad moderada, como sótanos, galpones techados abiertos o algunos depósitos refrigerados."
+- termino: circular mil
+  categoria: instalaciones
+  sigla: cmil
+  ingles: circular mil
+  definicion: "Unidad de área de un conductor: el área de un círculo de una milésima de pulgada de diámetro, igual a 0,0005067 mm². Mil circular mils forman un kcmil."
+- termino: conductor cableado
+  categoria: instalaciones
+  ingles: stranded conductor
+  definicion: "Conductor formado por varios hilos trenzados, más flexible que el sólido; en canalizaciones se exige desde el 8 AWG."
+- termino: terminal AL/CU
+  categoria: instalaciones
+  ingles: AL/CU terminal
+  definicion: "Borne o conector identificado para recibir conductores de aluminio o de cobre; es el que se usa al terminar conductores de aluminio."
+- termino: TTU
+  categoria: siglas
+  definicion: "Designación comercial de cable de 600 V con aislamiento de polietileno o XLPE y chaqueta de PVC, usado para enterrar directo; su temperatura nominal la fija el fabricante."

@@ -1,0 +1,92 @@
+# Autoevaluación de M6-L03 · Trabajo sin tensión: las cinco reglas de oro
+# 8 preguntas; p06, p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: ordenar
+    enunciado: "Ordena las cinco reglas de oro, desde la primera hasta la última."
+    elementos:
+      - "Desconecta (secciona): abre todas las fuentes de tensión."
+      - "Impide la reconexión: bloquea y etiqueta cada punto abierto."
+      - "Verifica la ausencia de tensión con un probador."
+      - "Pon a tierra y en cortocircuito, donde corresponda."
+      - "Protege frente a elementos próximos en tensión y delimita la zona de trabajo."
+    explicacion: "Primero se corta la energía, después se impide que alguien la restablezca. Solo entonces se demuestra que no hay tensión, y únicamente con esa prueba hecha se pone a tierra: si hubiera tensión, la tierra causaría un cortocircuito con arco. La última regla protege de los elementos próximos que no se pudieron desconectar."
+    dificultad: 1
+
+  - id: p02
+    tipo: numerica
+    enunciado: "El bus de corriente continua de un variador alimentado a 480 V tiene 3300 µF. Con el bus cargado al valor pico de la tensión de línea, ¿cuánta energía almacena?"
+    respuesta: { valor: 760.3, unidad: "J", tolerancia: { rel: 0.02 }, decimales: 1 }
+    verificar: { expr: "0.5*0.0033*(sqrt(2)*480)^2" }
+    erroresComunes:
+      - { valor: 380.2, retro: "Usaste 480 V como si fuera el valor pico. El bus se carga al pico: 480 V × √2 = 678,8 V." }
+      - { valor: 1520.6, retro: "Olvidaste el ½ de la fórmula. La energía de un capacitor es E = ½ · C · V²." }
+    explicacion: "El bus se carga al pico: V₀ = 480 V × √2 = 678,8 V. Entonces E = ½ · C · V₀² = 0,5 × 0,0033 F × (678,8 V)² = 760,3 J. Aunque el variador esté desconectado, esa energía sigue ahí hasta que se descargue."
+    dificultad: 2
+
+  - id: p03
+    tipo: opcion-unica
+    enunciado: "Abriste y bloqueaste los seccionadores de un tablero. ¿Qué instrumento usas para demostrar que no hay tensión?"
+    opciones:
+      - { texto: "Un probador de tensión de dos polos con la categoría y la tensión del punto.", correcta: true, retro: "Correcto: hace una sola cosa y se comprueba en una fuente conocida antes y después de medir." }
+      - { texto: "Un detector de tensión sin contacto.", retro: "Si no suena, no demuestra nada: no detecta tensión continua ni cables apantallados y su sensibilidad varía. No sirve para declarar un circuito sin tensión." }
+      - { texto: "Un multímetro en la función de resistencia.", retro: "En Ω el multímetro no mide tensión: marcaría «OL» o un valor sin sentido aunque haya 480 V, y puede dañarse." }
+      - { texto: "Una pinza amperimétrica en corriente alterna.", retro: "Mide corriente, no tensión. Un conductor sin carga puede tener 480 V y la pinza marcaría 0 A." }
+    explicacion: "La verificación exige un instrumento que indique tensión de forma fiable y que se compruebe antes y después en una fuente conocida: el probador de dos polos, con la categoría del punto."
+    dificultad: 1
+
+  - id: p04
+    tipo: opcion-multiple
+    enunciado: "Vas a trabajar en la barra de una planta alimentada por la red y por un grupo electrógeno con arranque automático. ¿Qué debes abrir o inhibir? Marca todos los correctos."
+    opciones:
+      - { texto: "El interruptor de la red.", correcta: true, retro: "Sí: es una de las dos fuentes de la barra." }
+      - { texto: "El interruptor del grupo electrógeno.", correcta: true, retro: "Sí: si cierra, energiza la barra aunque la red esté abierta." }
+      - { texto: "El arranque automático del grupo: selector en «Fuera», batería de arranque desconectada y bloqueado.", correcta: true, retro: "Sí: el grupo puede arrancar solo al fallar la red y cerrar su interruptor." }
+      - { texto: "Solo el -Q1 de un motor alimentado desde esa barra.", retro: "-Q1 aísla un motor; la barra sigue energizada por la red y por el grupo." }
+      - { texto: "El pulsador de paro de un motor.", retro: "El paro no es un medio de seccionamiento: deja con tensión los bornes de entrada y la barra." }
+    explicacion: "En una barra con dos fuentes hay que abrir las dos y evitar que el grupo arranque o cierre solo. Abrir un motor o pulsar un paro no toca la fuente de la barra."
+    dificultad: 2
+
+  - id: p05
+    tipo: verdadero-falso
+    enunciado: "Una vez puesta la puesta a tierra temporal, ya no hace falta verificar la ausencia de tensión."
+    respuesta: false
+    retroVerdadero: "Es falso: el orden es el contrario. La verificación va antes de poner a tierra; hacerlo al revés crea un cortocircuito si hay tensión."
+    retroFalso: "Correcto: la verificación se hace antes de la tierra. Poner a tierra un conductor con tensión causaría un cortocircuito con arco."
+    explicacion: "En las cinco reglas, verificar es la regla 3 y poner a tierra la 4. La tierra temporal protege contra una energización accidental o una tensión inducida, no sustituye la verificación."
+    dificultad: 1
+
+  - id: p06
+    tipo: opcion-unica
+    repasoDe: M2-L01
+    enunciado: "¿Qué categoría de medición mínima necesita el probador para verificar la ausencia de tensión en el centro de control de motores (CCM) de 480 V de una planta?"
+    opciones:
+      - { texto: "CAT III, con tensión nominal de al menos 480 V.", correcta: true, retro: "Correcto: el CCM y el tablero de distribución son CAT III. La tensión nominal debe cubrir los 480 V." }
+      - { texto: "CAT II, porque 600 V cubren 480 V.", retro: "CAT II es para puntos de uso, como tomacorrientes. En el CCM los transitorios son mayores y la tensión no compensa la categoría." }
+      - { texto: "Cualquiera, porque el circuito ya está sin tensión.", retro: "La verificación es justo la medición que demuestra que no hay tensión: si hubo un error, el instrumento está sobre un circuito energizado." }
+    explicacion: "Un CCM es una zona CAT III. El instrumento debe tener esa categoría o una mayor y una tensión nominal igual o mayor a la del punto."
+    dificultad: 1
+
+  - id: p07
+    tipo: opcion-unica
+    repasoDe: M2-L02
+    enunciado: "Un multímetro de alta impedancia marca 60 V en un conductor desconectado de su fuente. Con la función de baja impedancia (LoZ) marca 0 V. ¿Qué indica?"
+    opciones:
+      - { texto: "Una tensión fantasma por acoplamiento capacitivo con conductores vecinos.", correcta: true, retro: "Correcto: no puede entregar corriente, y la carga de baja impedancia la hace desaparecer." }
+      - { texto: "Que el conductor sí tiene 60 V y el modo LoZ está dañado.", retro: "Una tensión real no desaparece al cargarla con una impedancia baja; esa lectura es típica del acoplamiento capacitivo." }
+      - { texto: "Que el multímetro está en la función de corriente.", retro: "En la función de corriente no mide tensión. La lectura cambió porque cambió la impedancia de entrada." }
+    explicacion: "Una lectura que cae a 0 V al bajar la impedancia es tensión fantasma. Aun así, para declarar un circuito sin tensión se usa el probador de dos polos y la prueba vivo–muerto–vivo."
+    dificultad: 2
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M6-L01
+    enunciado: "Un motor tiene una falla de aislamiento y su carcasa metálica quedó con tensión. Alguien la toca. ¿Qué tipo de contacto es?"
+    opciones:
+      - { texto: "Contacto indirecto: toca una masa que quedó con tensión por la falla.", correcta: true, retro: "Correcto: la carcasa no debería tener tensión; la tiene por la falla de aislamiento." }
+      - { texto: "Contacto directo: toca una parte activa.", retro: "En el contacto directo se toca una parte activa, como un conductor o un borne que normalmente está energizado. La carcasa no lo es." }
+      - { texto: "Ninguno: sin arco no hay contacto eléctrico.", retro: "El contacto eléctrico no depende del arco. Tocar una masa con tensión es un contacto indirecto." }
+    explicacion: "Contacto directo es tocar una parte activa. Contacto indirecto es tocar una masa que quedó con tensión por una falla de aislamiento, como la carcasa del motor."
+    dificultad: 1

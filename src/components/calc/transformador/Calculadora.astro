@@ -1,0 +1,243 @@
+---
+/**
+ * C08 · Transformador. Sin props.
+ * Lógica pura: src/lib/calc/transformador.ts. Elemento: ./calc-transformador.ts.
+ * Relación, corrientes nominales, devanados y cortocircuito se publican siempre. La PROTECCIÓN (Tabla 450.3(B))
+ * solo se dibuja si cen-450-3-b.json tiene verificado:true al compilar: entonces sus porcentajes viajan
+ * compactados en data-datos. Si no, en su lugar va el aviso de revisión técnica y no viaja ningún porcentaje.
+ * Viene cargada con el ejemplo de la página (25 kVA, 13 800/240 V, monofásico, %Z 2,5).
+ * Todo el contenido dinámico se escribe dentro de .c08 (estilos :global con ámbito en ese nodo).
+ */
+import t4503b from '../../../data/tablas/cen-450-3-b.json';
+import t2406a from '../../../data/tablas/cen-240-6-a.json';
+import { CONEXIONES, NOMBRE_CONEXION, datosProteccionPublicables } from '../../../lib/calc/transformador.ts';
+
+const proteccion = datosProteccionPublicables(t4503b, t2406a);
+const id = 'c08';
+const ejemplos = {
+  monofasico: { sistema: 'monofasico', S: '25', V1: '13800', V2: '240', Z: '2,5', conexion: 'dy' },
+  trifasico: { sistema: 'trifasico', S: '45', V1: '480', V2: '208', Z: '3', conexion: 'dy' },
+};
+const ej = ejemplos.monofasico;
+---
+<calc-transformador class="c08" data-datos={JSON.stringify({ proteccion })} data-ejemplos={JSON.stringify(ejemplos)}>
+  <form class="c08-form" novalidate aria-describedby={`${id}-intro`}>
+    <p class="c08-intro" id={`${id}-intro`}>
+      Escribe los datos de placa con coma o punto decimal. El resultado se actualiza mientras escribes.
+    </p>
+
+    <div class="c08-fila">
+      <fieldset class="c08-grupo">
+        <legend>Sistema</legend>
+        <div class="c08-opciones">
+          <label class="c08-op"><input type="radio" name="sistema" value="monofasico" checked /> Monofásico</label>
+          <label class="c08-op"><input type="radio" name="sistema" value="trifasico" /> Trifásico</label>
+        </div>
+      </fieldset>
+      <div class="c08-campo" data-solo="trifasico" hidden>
+        <label for={`${id}-conexion`}>Conexión primario–secundario</label>
+        <select id={`${id}-conexion`} name="conexion" aria-describedby={`${id}-conexion-a`}>
+          {CONEXIONES.map((c) => <option value={c} selected={c === ej.conexion}>{NOMBRE_CONEXION[c]}</option>)}
+        </select>
+        <p class="c08-ayuda" id={`${id}-conexion-a`}>Solo cambia las tensiones y corrientes de cada devanado.</p>
+      </div>
+    </div>
+
+    <div class="c08-campos">
+      <div class="c08-campo">
+        <label for={`${id}-S`}>Potencia nominal <i>S</i></label>
+        <span class="c08-entrada">
+          <input id={`${id}-S`} name="S" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.S} aria-describedby={`${id}-S-e`} />
+          <span class="c08-u" aria-hidden="true">kVA</span>
+        </span>
+        <p class="c08-error" id={`${id}-S-e`} data-error="S"></p>
+      </div>
+
+      <div class="c08-campo">
+        <label for={`${id}-V1`}>
+          Tensión del primario <i>V</i><sub>1</sub>
+        </label>
+        <span class="c08-entrada">
+          <input id={`${id}-V1`} name="V1" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.V1} aria-describedby={`${id}-V1-a ${id}-V1-e`} />
+          <span class="c08-u" aria-hidden="true">V</span>
+        </span>
+        <p class="c08-ayuda" id={`${id}-V1-a`}><span data-solo="trifasico" hidden>Entre fases. </span>En voltios (13800) o en kV («13,8 kV»).</p>
+        <p class="c08-error" id={`${id}-V1-e`} data-error="V1"></p>
+      </div>
+
+      <div class="c08-campo">
+        <label for={`${id}-V2`}>
+          Tensión del secundario <i>V</i><sub>2</sub>
+        </label>
+        <span class="c08-entrada">
+          <input id={`${id}-V2`} name="V2" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.V2} aria-describedby={`${id}-V2-a ${id}-V2-e`} />
+          <span class="c08-u" aria-hidden="true">V</span>
+        </span>
+        <p class="c08-ayuda" id={`${id}-V2-a`}>
+          <span data-solo="monofasico">Para 120/240 V, la de los extremos: 240.</span>
+          <span data-solo="trifasico" hidden>Entre fases: para 208Y/120 V, escribe 208.</span>
+        </p>
+        <p class="c08-error" id={`${id}-V2-e`} data-error="V2"></p>
+      </div>
+
+      <div class="c08-campo">
+        <label for={`${id}-Z`}>Impedancia %<i>Z</i></label>
+        <span class="c08-entrada">
+          <input id={`${id}-Z`} name="Z" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={ej.Z} aria-describedby={`${id}-Z-a ${id}-Z-e`} />
+          <span class="c08-u" aria-hidden="true">%</span>
+        </span>
+        <p class="c08-ayuda" id={`${id}-Z-a`}>De la placa. Vacío: no se estima el cortocircuito.</p>
+        <p class="c08-error" id={`${id}-Z-e`} data-error="Z"></p>
+      </div>
+    </div>
+
+    <div class="c08-acciones">
+      <button type="submit" class="btn btn-primary">Calcular</button>
+      <button type="button" class="btn" data-ejemplo="monofasico">Ejemplo monofásico</button>
+      <button type="button" class="btn" data-ejemplo="trifasico">Ejemplo trifásico</button>
+      <button type="button" class="btn" data-accion="limpiar">Limpiar</button>
+    </div>
+  </form>
+
+  <output class="c08-resumen" id={`${id}-resumen`} aria-live="polite" aria-atomic="true">
+    Necesitas JavaScript activo para usar esta calculadora.
+  </output>
+
+  <div class="c08-res">
+    <div class="c08-cifras" data-res data-cifras hidden></div>
+    <ul class="c08-avisos" data-avisos hidden></ul>
+    <section class="c08-tabla" data-devanados tabindex="0" aria-label="Tensiones y corrientes por devanado" hidden></section>
+
+    <section class="c08-prot" aria-labelledby={`${id}-prot-tit`}>
+      <h2 class="c08-prot-tit" id={`${id}-prot-tit`}>Protección máxima · Tabla 450.3(B)</h2>
+      {
+        proteccion ? (
+          <div class="c08-prot-cuerpo" data-prot>
+            <p class="c08-ayuda">Escribe la potencia y las dos tensiones para ver los máximos.</p>
+          </div>
+        ) : (
+          <p class="c08-retenida">La parte de protección se publicará tras la revisión técnica de la Tabla 450.3(B).</p>
+        )
+      }
+    </section>
+
+    <details class="c08-pasos" data-res hidden>
+      <summary>Cómo se calculó</summary>
+      <ol data-pasos></ol>
+    </details>
+  </div>
+</calc-transformador>
+
+<script>
+  import { definirCalculadoraTransformador } from './calc-transformador.ts';
+  definirCalculadoraTransformador();
+</script>
+
+<style>
+  .c08 { display: block; background: var(--panel); border: 1px solid var(--line-2); padding: 20px; }
+  .c08-form { display: grid; gap: 18px; }
+  .c08-intro { margin: 0; font-size: 16px; color: var(--muted); }
+  .c08-fila { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); align-items: start; }
+  .c08-grupo { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .c08-grupo legend, .c08-campo label {
+    padding: 0; margin-bottom: 6px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--fg-2);
+  }
+  .c08-campo label i, .c08-campo label sub { text-transform: none; }
+  .c08-opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .c08-op {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+    border: 1px solid var(--line-3); background: var(--card); font-size: 16px; cursor: pointer;
+  }
+  .c08-op:has(:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .c08-op:has(:focus-visible) { outline: var(--focus); outline-offset: 2px; }
+  .c08-op input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+  .c08-op input:focus-visible { outline: none; }
+  .c08-campos { display: grid; gap: 14px 18px; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); }
+  .c08-campo { display: flex; flex-direction: column; min-width: 0; }
+  .c08-campo[hidden] { display: none; }
+  .c08-campo label { display: block; }
+  .c08-entrada { display: flex; align-items: center; gap: 8px; }
+  .c08-entrada input, .c08-campo select {
+    flex: 1 1 auto; min-width: 0; width: 100%; height: 46px; padding: 0 12px; border-radius: 0;
+    background: var(--input); border: 1px solid var(--field-border); color: var(--fg);
+    font-family: var(--mono); font-size: 17px;
+  }
+  .c08-campo select { font-size: 16px; }
+  .c08-entrada input:focus-visible, .c08-campo select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .c08-entrada input[aria-invalid="true"] { border-color: var(--fault); }
+  .c08-u { flex: 0 0 3.2em; font-family: var(--mono); font-size: 15px; color: var(--fg-2); }
+  .c08-ayuda { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted-2); }
+  .c08-error { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--fault); }
+  .c08-error:empty { display: none; }
+  .c08-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+  .c08-acciones .btn { min-height: 44px; font-size: 16px; padding: 0 18px; }
+
+  .c08-resumen {
+    display: block; margin: 20px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent);
+    background: var(--card); font-size: 17px; line-height: 1.5;
+  }
+  .c08-resumen[data-estado="incompleto"] { border-left-color: var(--line-3); color: var(--fg-2); }
+  .c08-resumen[data-estado="error"] { border-left-color: var(--fault); }
+  .c08-res { display: grid; gap: 18px; margin-top: 18px; min-width: 0; }
+  .c08-res > *, .c08-form > * { min-width: 0; }
+  .c08-res > [hidden] { display: none; }
+
+  .c08-cifras { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); }
+  .c08-cifras :global(.c08-cifra) { margin: 0; padding: 12px 14px; background: var(--card); border: 1px solid var(--line-2); min-width: 0; }
+  .c08-cifras :global(.c08-cifra.principal) { border-color: var(--accent); }
+  .c08-cifras :global(dt) { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); }
+  .c08-cifras :global(dt i), .c08-cifras :global(dt sub) { text-transform: none; }
+  .c08-cifras :global(dd) { margin: 0; }
+  .c08-cifras :global(.valor) { display: block; font-family: var(--mono); font-size: 22px; line-height: 1.3; color: var(--fg); }
+  .c08-cifras :global(.principal .valor) { color: var(--accent); }
+  .c08-cifras :global(.detalle) { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+  .c08-avisos { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .c08-avisos :global(li) { padding: 8px 12px; border-left: 3px solid var(--fault); background: var(--card); font-size: 15px; line-height: 1.5; }
+  .c08-avisos :global(li)::before { content: 'Atención: '; font-weight: 600; color: var(--fault); }
+
+  .c08-res :global(.c08-tabla) { overflow-x: auto; min-width: 0; }
+  .c08-res :global(.c08-tabla:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .c08-res :global(.c08-tabla table) { width: 100%; max-width: 44rem; border-collapse: collapse; font-size: 15px; }
+  .c08-res :global(.c08-tabla caption) {
+    text-align: left; padding-bottom: 8px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .c08-res :global(.c08-tabla th), .c08-res :global(.c08-tabla td) { padding: 7px 10px; border-bottom: 1px solid var(--line-2); text-align: right; vertical-align: top; }
+  .c08-res :global(.c08-tabla thead th) { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--fg-2); }
+  .c08-res :global(.c08-tabla th:first-child) { text-align: left; }
+  .c08-res :global(.c08-tabla tbody th) { font-weight: 500; color: var(--fg-2); }
+  .c08-res :global(.c08-tabla td) { font-family: var(--mono); }
+  .c08-res :global(.c08-tabla td strong) { color: var(--accent); font-weight: 500; }
+  .c08-res :global(.c08-cond) { display: block; font-family: var(--body); font-size: 13px; color: var(--muted); }
+
+  .c08-prot { border: 1px solid var(--line-2); background: var(--card); padding: 12px 14px; display: grid; gap: 10px; }
+  .c08-prot-tit {
+    margin: 0; font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .04em;
+    text-transform: uppercase; line-height: 1.3;
+  }
+  .c08-prot-cuerpo { display: grid; gap: 10px; min-width: 0; }
+  .c08-prot-cuerpo > :global(.c08-ayuda) { margin: 0; }
+  .c08-retenida, .c08-prot :global(.c08-fuera) { margin: 0; font-size: 16px; line-height: 1.5; color: var(--fg-2); }
+
+  .c08-pasos { border: 1px solid var(--line-2); background: var(--card); padding: 0 14px; }
+  .c08-pasos[open] { padding-bottom: 12px; }
+  .c08-pasos > summary {
+    min-height: 44px; display: flex; align-items: center; cursor: pointer;
+    font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .c08-pasos ol { margin: 4px 0 0; padding-left: 1.5em; display: grid; gap: 12px; }
+  .c08-pasos :global(li) { font-size: 16px; line-height: 1.55; }
+  .c08-pasos :global(li)::marker { font-family: var(--mono); color: var(--accent); }
+  .c08-pasos :global(.tit) { display: block; font-weight: 600; color: var(--fg); }
+  .c08-pasos :global(.f) { display: block; font-family: var(--mono); font-size: 14.5px; color: var(--fg-2); overflow-wrap: anywhere; }
+  .c08-pasos :global(.f strong) { color: var(--accent); font-weight: 500; }
+  .c08-pasos :global(.n) { display: block; font-size: 14.5px; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .c08 { padding: 14px; }
+    .c08-res :global(.c08-tabla th), .c08-res :global(.c08-tabla td) { padding: 7px 5px; font-size: 14px; }
+    .c08-res :global(.c08-tabla thead th) { font-size: 11px; letter-spacing: .02em; }
+  }
+</style>

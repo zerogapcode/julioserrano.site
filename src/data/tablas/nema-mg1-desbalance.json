@@ -1,0 +1,65 @@
+{
+  "id": "nema-mg1-desbalance",
+  "titulo": "Factor de reducción de potencia de motores de inducción por desbalance de tensión",
+  "norma": "NEMA MG 1",
+  "seccion": "Parte 14.36 (Figura 14-1)",
+  "edicionTranscrita": "NEMA MG 1 (Motors and Generators), Parte 14, cláusula 14.36 «Effects of unbalanced voltages on the performance of polyphase induction motors», Figura 14-1 (curva del factor de reducción por desbalance de tensión). No se tuvo acceso al texto de NEMA. Los valores se leyeron digitalizando la reproducción de la Figura 14-1 que publica ABB en su nota técnica LVD-EOTKN113U-EN rev. A (2022), rotulada «NEMA MG1 14.36» y «Figure 14-1». Se cotejaron con el redibujo del U.S. DOE (Premium Efficiency Motor Selection and Application Guide, 2014, Figura 5-2), que cita NEMA MG 1-2011, Parte 14.36. La hoja técnica n.º 7 del DOE (2005) remite para la misma reducción a la «Figure 20-2» de MG 1-2003, rev. 1-2004, así que la numeración de la figura cambia según la edición. No es una tabla del CEN (FONDONORMA 200) ni del NEC, así que el orden de prioridad CEN 2009 > NEC 2008 > NEC 2005 > CEN 2004 no se aplica.",
+  "fuentes": [
+    "https://library.e.abb.com/public/772bbffb5d6f41ffb88fc5d9da927dfd/LVD-EOTKN113U-EN_Three_Phase_Voltage_Imbalance_A.pdf",
+    "https://www.energy.gov/sites/prod/files/2014/04/f15/amo_motors_handbook_web.pdf",
+    "https://webarchive.library.unt.edu/web/20120916062823/http://www1.eere.energy.gov/manufacturing/tech_deployment/pdfs/eliminate_voltage_unbalanced_motor_systemts7.pdf",
+    "https://plantservices.com/equipment/industrial-motors/article/55395031/10-motor-performance-characteristics-every-industrial-maintenance-team-should-understand",
+    "https://www.pumpsandsystems.com/unbalanced-voltages-and-electric-motors",
+    "https://www.achrnews.com/articles/158597-motors-the-proactive-approach-to-voltage-unbalance"
+  ],
+  "descripcion": "Factor por el que se multiplica la potencia nominal de un motor polifásico de inducción cuando las tensiones en sus bornes están desbalanceadas, leído cada 0,5 % en la curva de la Figura 14-1 de NEMA MG 1. Hasta 1 % de desbalance no hay reducción, y NEMA no recomienda operar el motor por encima de 5 %.",
+  "columnas": [
+    { "id": "desbalance_pct", "titulo": "Desbalance de tensión", "unidad": "%" },
+    { "id": "factor", "titulo": "Factor de reducción de potencia (multiplica la potencia nominal)" }
+  ],
+  "filas": [
+    { "desbalance_pct": 0, "factor": 1 },
+    { "desbalance_pct": 0.5, "factor": 1 },
+    { "desbalance_pct": 1, "factor": 1 },
+    { "desbalance_pct": 1.5, "factor": 0.98 },
+    { "desbalance_pct": 2, "factor": 0.95 },
+    { "desbalance_pct": 2.5, "factor": 0.92 },
+    { "desbalance_pct": 3, "factor": 0.88 },
+    { "desbalance_pct": 3.5, "factor": 0.85 },
+    { "desbalance_pct": 4, "factor": 0.82 },
+    { "desbalance_pct": 4.5, "factor": 0.79 },
+    { "desbalance_pct": 5, "factor": 0.76 }
+  ],
+  "notas": [
+    "La norma no trae una tabla, sino una curva (Figura 14-1). Estos valores son lecturas de esa curva cada 0,5 %, redondeadas a dos decimales, con una incertidumbre aproximada de ±0,01.",
+    "Método de lectura: se extrajo la imagen de la Figura 14-1 de la nota técnica de ABB y se calibró con su cuadrícula (eje vertical de 0,70 a 1,00 cada 0,05; eje horizontal de 0 a 5 % cada 0,5 %). En cada abscisa se tomó el centro del trazo. Lecturas sin redondear: 1,0 % → 0,995; 1,5 % → 0,977; 2,0 % → 0,949; 2,5 % → 0,917; 3,0 % → 0,885; 3,5 % → 0,852; 4,0 % → 0,820; 4,5 % → 0,788; 5,0 % → 0,756. En el tramo plano (0 a 0,5 %) la lectura da 0,999, así que el error sistemático del método es de unas milésimas.",
+    "Entre 2 % y 5 % la curva de NEMA es prácticamente una recta: el factor baja unas 0,064 por cada punto porcentual de desbalance. En ese tramo se puede interpolar linealmente entre filas.",
+    "Hasta 1 % de desbalance no hay reducción: NEMA MG 1 (12.45) establece que los motores polifásicos funcionan satisfactoriamente a carga nominal cuando el desbalance en sus bornes no pasa de 1 %. Por eso las filas de 0 %, 0,5 % y 1 % valen 1,00. La curva dibujada empieza a doblarse un poco antes de 1 % (lectura 0,995 en 1 %), pero se sigue el texto de la norma.",
+    "NEMA MG 1, 14.36, no recomienda operar un motor con un desbalance de tensión superior a 5 %. Por eso la curva termina en 5 %.",
+    "Definición de NEMA (14.36.2): desbalance (%) = 100 × (desviación máxima de una tensión de línea respecto del promedio) / (promedio de las tres tensiones de línea). Ejemplo del DOE: con 462, 463 y 455 V el promedio es 460 V y el desbalance es 100 × 5 / 460 = 1,1 %.",
+    "El factor multiplica la potencia nominal (hp o kW) del motor. La curva es para motores polifásicos de inducción de potencia integral, y el DOE indica que vale igual para motores de eficiencia estándar y premium.",
+    "Un desbalance de tensión pequeño produce un desbalance de corriente mucho mayor: según el DOE, de 6 a 10 veces el desbalance de tensión. De ahí el calentamiento adicional que obliga a reducir la potencia.",
+    "El redibujo de la curva que publica el DOE (Figura 5-2 de su guía de 2014) es una curva suavizada sin el tramo plano hasta 1 %, y desde 3 % da valores algo más altos que la figura de NEMA (0,90 en 3 %, 0,83 en 4 %). Solo se usó para cotejar; la referencia de lectura es la reproducción de la Figura 14-1.",
+    "No se pudo cotejar con el documento original de NEMA MG 1. La lectura se hizo sobre una reproducción en baja resolución (unas 0,002 por píxel en el eje vertical).",
+    "Esta tabla no forma parte del CEN (FONDONORMA 200:2004/2009) ni del NEC. Procede de la norma NEMA MG 1."
+  ],
+  "transcripcion": {
+    "metodo": "Doble transcripción independiente y resolución de diferencias con fuentes",
+    "fecha": "2026-11-18",
+    "discrepancias": [
+      "Fuente de las lecturas (diferencia de método, no detectada automáticamente). La transcripción 1 se hizo de memoria, sin cotejo en línea. La transcripción 2 evaluó la curva vectorial del redibujo del DOE (Figura 5-2 de su guía de 2014). El resolvedor encontró en la nota técnica LVD-EOTKN113U-EN de ABB una reproducción de la Figura 14-1 de NEMA MG 1 con su cuadrícula original y la digitalizó. Esa lectura decide las siete diferencias. El redibujo del DOE se descartó como referencia principal porque suaviza la curva, no tiene el tramo plano hasta 1 % y desde 3 % queda por encima de la figura de NEMA.",
+      "Fila 1,5 %, columna factor. Transcripción 1: 0,98; transcripción 2: 0,97. La figura de NEMA da 0,977. Se adoptó 0,98 (transcripción 1). El 0,97 viene del redibujo del DOE, que empieza a bajar desde 0 % en lugar de mantenerse plano hasta 1 %.",
+      "Fila 2,5 %, columna factor. Transcripción 1: 0,92; transcripción 2: 0,925. La figura de NEMA da 0,917. Se adoptó 0,92 (transcripción 1). El 0,925 es el valor que escribe el DOE en el texto de su guía («Per Part 14.36 of NEMA MG 1-2011, a voltage unbalance of 2.5% would require a derating of 0.925»), que es una lectura propia del DOE. Queda casi 0,01 por encima de la curva reproducida y rompe el redondeo a dos decimales del resto de la tabla.",
+      "Fila 3 %, columna factor. Transcripción 1: 0,88; transcripción 2: 0,90. La figura de NEMA da 0,885, justo en el límite entre 0,88 y 0,89. Se descartó 0,90: la curva de NEMA cruza 0,90 hacia 2,75–2,8 % (lectura 0,898 en 2,8 %), lo que coincide con Plant Services («the derating factor for 2.8% unbalanced voltage is about 0.9»). Entre 0,88 y 0,89 se adoptó 0,88 (transcripción 1): la lectura sin corregir (0,8846) redondea a 0,88, y es el valor más citado en guías técnicas, que también mencionan las dos transcripciones. Queda como duda.",
+      "Fila 3,5 %, columna factor. Transcripción 1: 0,85; transcripción 2: 0,86. La figura de NEMA da 0,852. Se adoptó 0,85 (transcripción 1). El 0,86 (0,8646) viene del redibujo del DOE.",
+      "Fila 4 %, columna factor. Transcripción 1: 0,82; transcripción 2: 0,83. La figura de NEMA da 0,820. Se adoptó 0,82 (transcripción 1). El 0,83 (0,8308) viene del redibujo del DOE.",
+      "Fila 4,5 %, columna factor. Transcripción 1: 0,78; transcripción 2: 0,80. La figura de NEMA da 0,788. Se adoptó 0,79, que no coincide con ninguna de las dos. La transcripción 1 había dejado este punto como duda entre 0,78 y 0,79, y el 0,80 (0,7964) de la transcripción 2 viene del redibujo del DOE.",
+      "Fila 5 %, columna factor. Transcripción 1: 0,75; transcripción 2: 0,76. La figura de NEMA da 0,756. Se adoptó 0,76 (transcripción 2). El «about 75 percent» de Pumps & Systems y ACHR News es un redondeo aproximado; la transcripción 1 citaba 0,75 de memoria.",
+      "Fila 1 % (sin diferencia entre transcripciones). Las dos pusieron 1,00. La figura de NEMA da 0,995 y el redibujo del DOE 0,988, pero se mantiene 1,00 conforme al texto de MG 1 (12.45), que no exige reducción hasta 1 %.",
+      "Unidad de la columna factor: las dos transcripciones pusieron «p.u.». Se quitó porque el factor es adimensional, igual que en los demás factores de corrección del proyecto (por ejemplo, cen-310-16-correccion-temperatura)."
+    ]
+  },
+  "verificado": false,
+  "verificadoPor": null,
+  "fechaVerificacion": null
+}

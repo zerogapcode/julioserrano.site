@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 498" role="img" font-family="JetBrains Mono, monospace">
+<title>Ruta de inspección termográfica: de la acometida hacia las cargas, en seis paradas, con la preparación al inicio y el informe al final</title>
+<rect x="10" y="8" width="440" height="50" fill="var(--accent)" fill-opacity="0.1" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="22" y="29" font-size="12" fill="var(--fg)">Antes: unifilar, lista de equipos, permisos,</text>
+<text x="22" y="47" font-size="12" fill="var(--fg)">EPP y la hora de mayor carga de la planta</text>
+<line x1="40" y1="58" x2="40" y2="426" stroke="var(--fg-2)" stroke-width="2"/>
+<circle cx="40" cy="96" r="15" fill="var(--off)" stroke="var(--fg)" stroke-width="2"/>
+<text x="40" y="101" font-size="14" font-weight="500" fill="var(--fg)" text-anchor="middle">1</text>
+<rect x="68" y="71" width="382" height="50" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="80" y="91" font-size="13" font-weight="500" fill="var(--fg)">Transformador y acometida</text>
+<text x="80" y="110" font-size="12" fill="var(--muted)">bornes de baja tensión, ventilación</text>
+<circle cx="40" cy="162" r="15" fill="var(--off)" stroke="var(--fg)" stroke-width="2"/>
+<text x="40" y="167" font-size="14" font-weight="500" fill="var(--fg)" text-anchor="middle">2</text>
+<rect x="68" y="137" width="382" height="50" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="80" y="157" font-size="13" font-weight="500" fill="var(--fg)">Tablero principal</text>
+<text x="80" y="176" font-size="12" fill="var(--muted)">interruptor principal y barras (ventana IR)</text>
+<circle cx="40" cy="228" r="15" fill="var(--off)" stroke="var(--fg)" stroke-width="2"/>
+<text x="40" y="233" font-size="14" font-weight="500" fill="var(--fg)" text-anchor="middle">3</text>
+<rect x="68" y="203" width="382" height="50" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="80" y="223" font-size="13" font-weight="500" fill="var(--fg)">Centro de control de motores</text>
+<text x="80" y="242" font-size="12" fill="var(--muted)">interruptores, contactores, relés térmicos</text>
+<circle cx="40" cy="294" r="15" fill="var(--off)" stroke="var(--fg)" stroke-width="2"/>
+<text x="40" y="299" font-size="14" font-weight="500" fill="var(--fg)" text-anchor="middle">4</text>
+<rect x="68" y="269" width="382" height="50" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="80" y="289" font-size="13" font-weight="500" fill="var(--fg)">Tableros de distribución</text>
+<text x="80" y="308" font-size="12" fill="var(--muted)">interruptores, neutro, empalmes</text>
+<circle cx="40" cy="360" r="15" fill="var(--off)" stroke="var(--fg)" stroke-width="2"/>
+<text x="40" y="365" font-size="14" font-weight="500" fill="var(--fg)" text-anchor="middle">5</text>
+<rect x="68" y="335" width="382" height="50" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="80" y="355" font-size="13" font-weight="500" fill="var(--fg)">Motores</text>
+<text x="80" y="374" font-size="12" fill="var(--muted)">carcasa, cojinetes, caja de bornes cerrada</text>
+<circle cx="40" cy="426" r="15" fill="var(--off)" stroke="var(--fg)" stroke-width="2"/>
+<text x="40" y="431" font-size="14" font-weight="500" fill="var(--fg)" text-anchor="middle">6</text>
+<rect x="68" y="401" width="382" height="50" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="80" y="421" font-size="13" font-weight="500" fill="var(--fg)">Informe</text>
+<text x="80" y="440" font-size="12" fill="var(--muted)">ΔT, criterio, acción, foto visible + IR</text>
+<polygon points="40,404 34,392 46,392" fill="var(--fg-2)"/>
+<text x="10" y="472" font-size="12" fill="var(--fg-2)">En cada punto: corriente de cada fase (pinza),</text>
+<text x="10" y="488" font-size="12" fill="var(--fg-2)">aire, ε, temperatura reflejada y ubicación exacta</text>
+</svg>

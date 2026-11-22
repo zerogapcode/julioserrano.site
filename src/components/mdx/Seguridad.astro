@@ -1,0 +1,34 @@
+---
+/**
+ * <Seguridad nivel="peligro|advertencia|precaucion" titulo?="…">…</Seguridad>
+ * Palabra de señal visible (práctica ISO 3864 / ANSI Z535):
+ *   peligro → franja de advertencia + --stop; advertencia → --fault; precaucion → --accent.
+ * role="note", icono SVG en línea y texto: nunca depende solo del color.
+ * Puede contener <Revision …> (se anidan).
+ */
+import SinCortes from '../site/SinCortes.astro';
+interface Props {
+  nivel: 'peligro' | 'advertencia' | 'precaucion';
+  titulo?: string;
+}
+const PALABRAS = { peligro: 'Peligro', advertencia: 'Advertencia', precaucion: 'Precaución' } as const;
+const { nivel, titulo } = Astro.props;
+if (!(nivel in PALABRAS)) {
+  throw new Error(`<Seguridad nivel="${nivel}">: nivel inválido; usa peligro, advertencia o precaucion.`);
+}
+const palabra = PALABRAS[nivel];
+const etiqueta = titulo ? `${palabra}: ${titulo}` : palabra;
+---
+<div class={`mx-seguridad mx-seguridad--${nivel}`} role="note" aria-label={etiqueta} data-seguridad={nivel}>
+  {nivel === 'peligro' && <div class="mx-seg-franja" aria-hidden="true"></div>}
+  <p class="mx-seg-cab">
+    <svg class="mx-seg-icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+      <path d="M12 2.8 1.6 21h20.8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+      <path d="M12 9.2v5.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" />
+      <rect x="10.75" y="16.6" width="2.5" height="2.5" fill="currentColor" />
+    </svg>
+    <span class="mx-seg-palabra">{palabra}</span>
+    {titulo && <span class="mx-seg-titulo"><SinCortes texto={titulo} /></span>}
+  </p>
+  <div class="mx-seg-cuerpo"><slot /></div>
+</div>

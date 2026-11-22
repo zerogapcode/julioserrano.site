@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 480 330" font-family="JetBrains Mono, monospace" font-size="12">
+  <title>Escala de la enfermedad por calor: calambres, agotamiento y golpe de calor, con la acción en cada nivel</title>
+  <rect x="20" y="16" width="440" height="82" rx="4" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="34" y="38" fill="var(--fg)">1. Calambres musculares</text>
+  <text x="34" y="58" fill="var(--fg-2)">Dolor en piernas o brazos, sudor</text>
+  <text x="34" y="78" fill="var(--fg-2)">Acción: parar, sombra, agua</text>
+  <line x1="240" y1="98" x2="240" y2="116" stroke="var(--fg-2)" stroke-width="2"/>
+  <path d="M 232 110 L 240 120 L 248 110" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <rect x="20" y="122" width="440" height="82" rx="4" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="34" y="144" fill="var(--fg)">2. Agotamiento por calor</text>
+  <text x="34" y="164" fill="var(--fg-2)">Sed, mareo, náuseas, piel fría y húmeda</text>
+  <text x="34" y="184" fill="var(--fg-2)">Acción: fuera del calor, agua, avisar</text>
+  <line x1="240" y1="204" x2="240" y2="222" stroke="var(--fg-2)" stroke-width="2"/>
+  <path d="M 232 216 L 240 226 L 248 216" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <rect x="20" y="228" width="440" height="88" rx="4" fill="none" stroke="var(--fault)" stroke-width="2"/>
+  <text x="34" y="250" fill="var(--fault)">3. GOLPE DE CALOR: EMERGENCIA</text>
+  <text x="34" y="270" fill="var(--fg-2)">Confusión, piel caliente, desmayo</text>
+  <text x="34" y="290" fill="var(--fg)">Acción: llama al 911, enfría ya</text>
+  <text x="34" y="308" fill="var(--fg)">al trabajador mientras llega ayuda</text>
+</svg>

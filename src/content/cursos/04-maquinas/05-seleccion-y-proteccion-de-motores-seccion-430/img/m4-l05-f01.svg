@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 500" role="img" font-family="JetBrains Mono, monospace">
+<title>Circuito ramal de un motor, parte por parte, con la corriente que dimensiona cada pieza</title>
+<desc>Esquema unifilar de arriba abajo: tablero, desconectador, protección contra cortocircuito y falla a tierra, conductores, contactor, relé de sobrecarga y motor; a la izquierda, el conductor de puesta a tierra de equipos. A la derecha, la regla de cada pieza: con la corriente de tabla el desconectador (115 %), el cortocircuito (Tabla 430.52) y los conductores (125 %); con la corriente de placa la sobrecarga (115 % o 125 %).</desc>
+<rect x="20" y="16" width="130" height="24" rx="3" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+<text x="85" y="33" font-size="12" text-anchor="middle" fill="var(--fg-2)">Tablero</text>
+<g fill="none" stroke="var(--fg)" stroke-width="2">
+<path d="M85 40 V70"/>
+<path d="M85 70 L100 102"/>
+<path d="M85 106 V140"/>
+<rect x="78" y="140" width="14" height="40"/>
+<path d="M85 140 V180"/>
+<path d="M85 180 V262"/>
+<path d="M85 262 L100 294"/>
+<path d="M85 298 V330"/>
+<path d="M82 262 a4 4 0 0 1 6 0"/>
+<rect x="70" y="330" width="30" height="34"/>
+<path d="M85 364 V408"/>
+<circle cx="85" cy="434" r="26"/>
+</g>
+<path d="M76 347 h6 v-8 h6 v16 h6 v-8 h6" fill="none" stroke="var(--fg)" stroke-width="1.5" transform="translate(-6 0)"/>
+<text x="85" y="434" font-size="14" text-anchor="middle" fill="var(--fg)">M</text>
+<text x="85" y="450" font-size="12" text-anchor="middle" fill="var(--fg)">3~</text>
+<path d="M36 40 V434 H59" fill="none" stroke="var(--ok)" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="30" y="250" font-size="12" text-anchor="middle" fill="var(--ok)" transform="rotate(-90 30 250)">PE: Tabla 250.122</text>
+<g font-size="12">
+<text x="160" y="80" fill="var(--fg)">Desconectador</text>
+<text x="160" y="96" fill="var(--accent)">≥ 1,15 · I tabla</text>
+<text x="160" y="148" fill="var(--fg)">Cortocircuito y</text>
+<text x="160" y="163" fill="var(--fg)">falla a tierra</text>
+<text x="160" y="179" fill="var(--accent)">≤ % Tabla 430.52 · I tabla</text>
+<text x="160" y="214" fill="var(--fg)">Conductores</text>
+<text x="160" y="230" fill="var(--accent)">≥ 1,25 · I tabla</text>
+<text x="160" y="276" fill="var(--fg)">Contactor -K1</text>
+<text x="160" y="292" fill="var(--muted)">controlador (maniobra)</text>
+<text x="160" y="338" fill="var(--fg)">Relé de sobrecarga -F2</text>
+<text x="160" y="354" fill="var(--ok)">≤ 1,15 o 1,25 · I placa</text>
+<text x="160" y="430" fill="var(--fg)">Motor -M1</text>
+<text x="160" y="446" fill="var(--muted)">placa: HP, V, I placa, FS</text>
+</g>
+<text x="20" y="484" font-size="12" fill="var(--muted)">I tabla: Tablas 430.248 y 430.250 · I placa: placa</text>
+</svg>

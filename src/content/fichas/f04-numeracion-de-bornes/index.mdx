@@ -1,0 +1,49 @@
+---
+codigo: F04
+titulo: "Numeración de bornes"
+descripcion: "Bornes del contactor, relé térmico, temporizador y relé de supervisión: 1/L1 a 6/T3, 13-14, 21-22, 43-44, 95-96, 97-98, 15-16-18, 11-12-14 y A1-A2."
+modulo: control
+lecciones: [M5-L01, M5-L02, M5-L03]
+paginas: 1
+orientacion: vertical
+estado: generado
+actualizado: 2026-11-21
+---
+
+## Dónde está cada borne
+
+<Figura src="./img/f04-f01.svg" alt="Contactor con bloque auxiliar: arriba 1/L1, 3/L2, 5/L3, 13, 21, 43 y A1; abajo 2/T1, 4/T2, 6/T3, 14, 22, 44 y A2. Relé térmico con 1/L1 a 6/T3, 95-96 NC y 97-98 NA. Temporizador con bobina A1-A2, común 15, NC 16 y NA 18. Relé de supervisión de fases con entradas L1, L2 y L3 y salida con común 11, NC 12 y NA 14." />
+
+<Tabla titulo="Reglas de numeración">
+
+| Borne | Significado | Ejemplo |
+|---|---|---|
+| 1/L1, 3/L2, 5/L3 | Entradas de potencia (impares), del lado de la red | Alimentación del contactor |
+| 2/T1, 4/T2, 6/T3 | Salidas de potencia (pares), del lado de la carga | Al relé y al motor (U1, V1, W1; F10) |
+| Auxiliares: 1.ª y 2.ª cifra | 1.ª cifra: orden del contacto en el aparato. 2.ª: función, 1-2 NC · 3-4 NA · 5-6 NC especial · 7-8 NA especial | 43-44: 4.º contacto, NA · 21-22 NC |
+| A1-A2 · X1-X2 | Bobina de contactores y relés · lámpara de señalización | 120 V CA en el curso · -H1, -H2 |
+| 95-96 y 97-98 | Relé térmico: NC que abre al disparar y NA que cierra | 95-96 en serie con -K1 |
+| 15-16/15-18 · 11-12/11-14 | Temporizado: común 15, NC 16, NA 18 · conmutado: común 11, NC 12, NA 14 | Temporizador · relé auxiliar o de supervisión |
+
+</Tabla>
+
+<Revision id="f04-r01" tipo="normativa" severidad="media" ref="IEC 60947-1; IEC 60947-5-1" confianza="alta" estado="pendiente" motivo="Reglas de marcado de bornes resumidas; confirmar la numeración en la edición vigente de la serie IEC 60947.">
+Numeración de contactores y relés de la serie IEC 60947.
+</Revision>
+
+<Revision id="f04-r02" tipo="fabricante" severidad="media" ref="IEC 61812-1; instrucciones del fabricante" confianza="media" estado="pendiente" motivo="Bornes, funciones y alimentación de temporizadores y relés de supervisión varían según el fabricante y el modelo.">
+Temporizadores y relés de supervisión cambian según el fabricante (alimentación, contactos): confirma los bornes en la tapa y el diagrama.
+</Revision>
+
+## Antes de cablear o probar
+
+<Seguridad nivel="advertencia">
+<Revision id="f04-r03" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Recordatorio general; el procedimiento completo de bloqueo y verificación está en F13 y en el módulo 6.">
+Mide continuidad solo con el equipo sin tensión, bloqueado y verificado (F13).
+</Revision>
+</Seguridad>
+
+- [ ] Compara cada borne de la tapa con el esquema y anótalo antes de soltar un cable.
+- [ ] Sin tensión en la bobina, los contactos ...1-2 deben dar continuidad y los ...3-4 deben dar OL.
+- [ ] Mide la bobina entre A1 y A2: ni OL ni casi 0 Ω; compárala con una igual en buen estado.
+- [ ] Confirma tensión y frecuencia de la bobina en la tapa antes de energizar.

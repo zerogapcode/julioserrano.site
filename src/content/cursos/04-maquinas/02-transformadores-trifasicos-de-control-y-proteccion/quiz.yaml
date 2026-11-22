@@ -1,0 +1,94 @@
+# Autoevaluación de M4-L02 · Transformadores trifásicos, de control y su protección
+# 8 preguntas; p07 y p08 son de repaso espaciado (repasoDe).
+# Números de máquina con punto decimal; el texto visible usa coma.
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: opcion-unica
+    enunciado: "¿Por qué no se debe poner en paralelo un transformador Δ–Y con uno Δ–Δ de la misma relación de tensiones?"
+    opciones:
+      - { texto: "Porque sus secundarios están desfasados 30° y circularía una corriente muy grande entre ellos.", correcta: true, retro: "Correcto: dos tensiones iguales desfasadas 30° difieren en unas 0,52 veces su valor, aplicadas sobre impedancias muy bajas." }
+      - { texto: "Porque el Δ–Δ no tiene neutro y el Δ–Y sí.", retro: "La falta de neutro no impide el paralelo de las fases; el problema es el desfase de 30° entre las tensiones de línea." }
+      - { texto: "Porque el Δ–Y siempre tiene más impedancia porcentual.", retro: "La %Z depende del diseño, no de la conexión. Aun con la misma %Z, el desfase de 30° haría circular una corriente enorme." }
+      - { texto: "No hay problema si las tensiones de línea miden lo mismo con el voltímetro.", retro: "El voltímetro mide el valor eficaz, no el ángulo. Las dos tensiones miden igual y aun así están giradas 30°." }
+    explicacion: "En Δ–Y las tensiones de línea del secundario quedan giradas 30° respecto del primario; en Δ–Δ no. Para poner transformadores en paralelo deben tener la misma relación, el mismo desfase (grupo de conexión) y una %Z parecida."
+    dificultad: 2
+
+  - id: p02
+    tipo: numerica
+    enunciado: "Un banco Δ–Δ de tres transformadores de 25 kVA pierde una unidad y queda en delta abierto. ¿Cuántos kVA trifásicos equilibrados puede entregar?"
+    respuesta: { valor: 43.3, unidad: "kVA", tolerancia: { abs: 0.2 }, decimales: 1 }
+    verificar: { expr: "sqrt(3)*25" }
+    erroresComunes:
+      - { valor: 50, tolerancia: { abs: 0.2 }, retro: "Sumaste las dos unidades. En delta abierto la corriente de línea pasa entera por cada devanado: la capacidad es √3 · 25 kVA." }
+      - { valor: 75, tolerancia: { abs: 0.2 }, retro: "75 kVA es el banco completo de tres unidades; con una menos, la capacidad baja al 57,7 %." }
+    explicacion: "S_V = √3 · S_u = 1,732 · 25 kVA = 43,3 kVA, el 57,7 % de los 75 kVA del banco de tres unidades."
+    dificultad: 2
+
+  - id: p03
+    tipo: numerica
+    enunciado: "Un transformador de control de 150 VA, 480/120 V, se protege solo en el primario según la Tabla 450.3(B). ¿Cuál es el valor máximo del fusible del primario?"
+    respuesta: { valor: 0.94, unidad: "A", tolerancia: { abs: 0.01 }, decimales: 2 }
+    verificar: { expr: "3*150/480" }
+    erroresComunes:
+      - { valor: 0.39, tolerancia: { abs: 0.01 }, retro: "Usaste 125 %, que es para un primario de 9 A o más." }
+      - { valor: 1.56, tolerancia: { abs: 0.01 }, retro: "Usaste 500 %, el límite de la Sección 430.72(C)(4); la pregunta pide la Tabla 450.3(B)." }
+      - { valor: 3.75, tolerancia: { abs: 0.02 }, retro: "Usaste la corriente del secundario (150 VA / 120 V = 1,25 A). La protección del primario se calcula con la corriente del primario." }
+    explicacion: "I1 = 150 VA / 480 V = 0,3125 A, menor de 2 A: con solo protección en el primario la Tabla 450.3(B) permite hasta 300 %, es decir 3 · 0,3125 A = 0,94 A. Este porcentaje no permite subir al valor normalizado siguiente. Los porcentajes de la tabla están en revisión técnica contra el texto del CEN 2009."
+    dificultad: 2
+
+  - id: p04
+    tipo: ordenar
+    enunciado: "Ordena los pasos para elegir y proteger el transformador de control de un tablero."
+    elementos:
+      - "Suma los VA sellados de todo lo que puede estar energizado a la vez."
+      - "Suma la irrupción del peor momento: bobinas que cierran juntas más los VA sellados del resto."
+      - "Elige en la tabla del fabricante un transformador que cubra los VA sellados y la irrupción total."
+      - "Calcula sus corrientes nominales de primario y secundario."
+      - "Fija los fusibles con los porcentajes máximos de la Tabla 450.3(B) o de la Sección 430.72(C)."
+    explicacion: "Primero se dimensiona por carga (sellada y de irrupción), después se elige el tamaño comercial y solo con su potencia nominal se calculan las corrientes y la protección. La protección depende del transformador elegido, no de la carga."
+    dificultad: 1
+
+  - id: p05
+    tipo: verdadero-falso
+    enunciado: "Un autotransformador reductor-elevador aísla eléctricamente la carga de la red, igual que un transformador de dos devanados."
+    respuesta: false
+    retroVerdadero: "Es falso: en el autotransformador la entrada y la salida comparten devanado y un conductor; no hay aislamiento."
+    retroFalso: "Correcto: el autotransformador no aísla. Por eso no sirve como transformador de aislamiento."
+    explicacion: "El autotransformador tiene un devanado común a la entrada y a la salida. Su ventaja es que solo transforma la tensión que suma o resta (en el ejemplo, 22 V × 40 A = 880 VA para una carga de 9,2 kVA), pero no separa la carga de la red."
+    dificultad: 1
+
+  - id: p06
+    tipo: relacionar
+    enunciado: "Relaciona cada conexión con su característica."
+    pares:
+      - { izquierda: "Δ–Y", derecha: "Secundario con neutro y desfase de 30°" }
+      - { izquierda: "Δ–Δ", derecha: "Sin neutro y sin desfase; puede quedar en delta abierto" }
+      - { izquierda: "Delta abierto", derecha: "Dos unidades con el 57,7 % de la capacidad de tres" }
+      - { izquierda: "Autotransformador", derecha: "Un devanado común: la salida no queda aislada" }
+    explicacion: "La Δ–Y da neutro para cargas monofásicas y gira 30° las tensiones. La Δ–Δ no tiene neutro (salvo toma central) y, si falta una unidad, sigue en delta abierto con √3 · S_u. El autotransformador comparte devanado entre entrada y salida."
+    dificultad: 1
+
+  - id: p07
+    tipo: numerica
+    repasoDe: M4-L01
+    enunciado: "Un transformador monofásico de 37,5 kVA, 13 800/240 V. ¿Cuál es su corriente nominal del secundario?"
+    respuesta: { valor: 156.3, unidad: "A", tolerancia: { abs: 0.3 }, decimales: 1 }
+    verificar: { expr: "37500/240" }
+    erroresComunes:
+      - { valor: 2.72, tolerancia: { abs: 0.02 }, retro: "Esa es la corriente del primario: 37 500 VA / 13 800 V. El secundario trabaja a 240 V." }
+      - { valor: 90.2, tolerancia: { abs: 0.3 }, retro: "Dividiste además entre √3. Es un transformador monofásico: I = S / V." }
+    explicacion: "I2 = S / V2 = 37 500 VA / 240 V = 156,3 A. En el delta abierto de la lección, esa es también la corriente de línea máxima de cada unidad."
+    dificultad: 1
+
+  - id: p08
+    tipo: opcion-unica
+    repasoDe: M1-L09
+    enunciado: "Un transformador Δ–Y entrega 480Y/277 V. ¿Qué tensión tiene cada devanado del secundario?"
+    opciones:
+      - { texto: "277 V", correcta: true, retro: "Correcto: en estrella cada devanado tiene la tensión de fase, 480 V / √3 = 277 V." }
+      - { texto: "480 V", retro: "Esa es la tensión de línea. En estrella el devanado queda entre una fase y el neutro." }
+      - { texto: "831 V", retro: "Multiplicaste por √3. En estrella la tensión de línea es la mayor: V_F = V_L / √3." }
+      - { texto: "160 V", retro: "Dividiste dos veces entre √3. Basta una vez: 480 / 1,732 = 277 V." }
+    explicacion: "En estrella, V_L = √3 · V_F, así que V_F = 480 V / √3 = 277 V. En el primario en triángulo, en cambio, cada devanado tiene la tensión de línea completa."
+    dificultad: 1

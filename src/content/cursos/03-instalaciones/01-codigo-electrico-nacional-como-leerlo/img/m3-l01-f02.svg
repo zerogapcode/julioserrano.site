@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 504" role="img" font-family="JetBrains Mono, monospace">
+<title>Anatomía de la Sección 210.19 del CEN: número y título, apartado (A), subapartado (1), regla obligatoria, excepción permisiva y Nota 4 informativa</title>
+<text x="14" y="24" font-size="15" font-weight="700" fill="var(--accent)">210.19</text>
+<text x="80" y="24" font-size="13" fill="var(--fg)">Conductores: ampacidad</text>
+<text x="80" y="42" font-size="13" fill="var(--fg)">y calibre mínimos</text>
+<text x="314" y="24" font-size="12" fill="var(--muted)">número y título</text>
+<text x="314" y="41" font-size="12" fill="var(--muted)">de la sección</text>
+<text x="30" y="74" font-size="13" fill="var(--fg)">(A) Circuitos ramales de</text>
+<text x="64" y="92" font-size="13" fill="var(--fg)">600 V nominales o menos</text>
+<text x="314" y="74" font-size="12" fill="var(--muted)">apartado (A)</text>
+<text x="46" y="118" font-size="13" fill="var(--fg)">(1) Generalidades</text>
+<text x="314" y="118" font-size="12" fill="var(--muted)">subapartado (1)</text>
+<rect x="46" y="132" width="250" height="106" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="2"/>
+<text x="55" y="154" font-size="12" fill="var(--fg)">Los conductores deben tener una</text>
+<text x="55" y="172" font-size="12" fill="var(--fg)">ampacidad no menor que su carga.</text>
+<text x="55" y="190" font-size="12" fill="var(--fg)">Con carga continua: la carga no</text>
+<text x="55" y="208" font-size="12" fill="var(--fg)">continua más el 125 % de la</text>
+<text x="55" y="226" font-size="12" fill="var(--fg)">continua.</text>
+<polyline points="300,134 305,134 305,236 300,236" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+<text x="314" y="152" font-size="13" font-weight="700" fill="var(--accent)">OBLIGATORIO</text>
+<text x="314" y="169" font-size="12" fill="var(--muted)">«debe»,</text>
+<text x="314" y="186" font-size="12" fill="var(--muted)">«no debe»,</text>
+<text x="314" y="203" font-size="12" fill="var(--muted)">«no excederá»</text>
+<rect x="46" y="254" width="250" height="106" fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="55" y="276" font-size="12" fill="var(--fg)">Excepción: si el conjunto y sus</text>
+<text x="55" y="294" font-size="12" fill="var(--fg)">protecciones están listados para</text>
+<text x="55" y="312" font-size="12" fill="var(--fg)">operar al 100 %, se permite que</text>
+<text x="55" y="330" font-size="12" fill="var(--fg)">la ampacidad iguale la suma de</text>
+<text x="55" y="348" font-size="12" fill="var(--fg)">las cargas, sin el 125 %.</text>
+<polyline points="300,256 305,256 305,358 300,358" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+<text x="314" y="274" font-size="13" font-weight="700" fill="var(--fg)">EXCEPCIÓN</text>
+<text x="314" y="291" font-size="12" fill="var(--muted)">solo para la regla</text>
+<text x="314" y="308" font-size="12" fill="var(--muted)">de arriba y si se</text>
+<text x="314" y="325" font-size="12" fill="var(--muted)">cumplen todas sus</text>
+<text x="314" y="342" font-size="12" fill="var(--muted)">condiciones</text>
+<rect x="46" y="376" width="250" height="88" fill="var(--muted)" fill-opacity="0.08" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="55" y="398" font-size="12" fill="var(--fg)">Nota 4: un ramal con caída de</text>
+<text x="55" y="416" font-size="12" fill="var(--fg)">tensión de 3 % o menos, y de 5 %</text>
+<text x="55" y="434" font-size="12" fill="var(--fg)">o menos sumando el alimentador,</text>
+<text x="55" y="452" font-size="12" fill="var(--fg)">da una eficiencia razonable.</text>
+<polyline points="300,378 305,378 305,462 300,462" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+<text x="314" y="396" font-size="13" font-weight="700" fill="var(--fg-2)">NOTA</text>
+<text x="314" y="413" font-size="12" fill="var(--muted)">informativa:</text>
+<text x="314" y="430" font-size="12" fill="var(--muted)">recomienda, pero</text>
+<text x="314" y="447" font-size="12" fill="var(--muted)">no es exigible</text>
+<line x1="20" y1="66" x2="20" y2="464" stroke="var(--line-2)" stroke-width="2"/>
+<line x1="36" y1="110" x2="36" y2="464" stroke="var(--line-2)" stroke-width="2"/>
+<text x="230" y="492" font-size="12" fill="var(--muted)" text-anchor="middle">Texto resumido; no es la redacción literal del CEN.</text>
+</svg>

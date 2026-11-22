@@ -1,0 +1,74 @@
+---
+codigo: F11
+titulo: "Esquemas básicos de mando"
+descripcion: "Mando del arranque directo, la inversión de giro y el arranque estrella–triángulo con sus bornes, la potencia de cada contactor y los ajustes: -F2 y 0,58·In, y el temporizador -K4."
+modulo: control
+lecciones: [M5-L04, M5-L05, M5-L06]
+paginas: 2
+orientacion: vertical
+estado: generado
+actualizado: 2026-11-21
+---
+
+**Antes de tocar el cableado de un arrancador:** abre, bloquea y verifica la ausencia de tensión (F13); con -Q1 abierto, el mando de 120 V puede seguir energizado por otra fuente. Practica con 24 V e instructor.
+
+<Figura src="./img/f11-f01.svg" alt="Tres circuitos de mando. Directo: -F2 y -S1 en serie con -S2 en paralelo con la retención -K1 hasta la bobina -K1. Inversión: la misma vía con -K2 (21-22) en serie hasta -K1, y una segunda vía desde -S1 con -S3 en paralelo con -K2 y -K1 (21-22) hasta -K2. Estrella–triángulo: la vía de -K4 y tres vías desde el conductor posterior a la retención: -K4 (15-16) y -K3 (21-22) hasta -K2, -K2 en paralelo con -K1 (43-44) hasta -K1, y -K4 (15-18) y -K2 (21-22) hasta -K3." pie="Mando a 120 V entre L1 y N. Contacto NA abierto; NC con trazo de cierre. En la figura las designaciones van sin guion (-K1 = K1)." />
+
+## Cableado del mando, vía por vía
+
+<Tabla titulo="Contactos en serie hasta la carga («‖» = en paralelo)">
+
+| Arrancador | Vía | Contactos y carga |
+|---|---|---|
+| Directo | 1 | -F2 (95-96) · -S1 (11-12) · [-S2 (13-14) ‖ -K1 (13-14)] → bobina -K1 |
+| | 2 y 3 | -K1 (43-44) → -H1 verde «Marcha»; -F2 (97-98) → -H2 ámbar «Falla» |
+| Inversión | 1 | -F2 (95-96) · -S1 (11-12) · [-S2 (13-14) ‖ -K1 (13-14)] · -K2 (21-22) → bobina -K1 |
+| | 2 | Desde -S1: [-S3 (13-14) ‖ -K2 (13-14)] · -K1 (21-22) → bobina -K2 |
+| Estrella–triángulo | 1 | -F2 (95-96) · -S1 (11-12) · [-S2 (13-14) ‖ -K1 (13-14)] → bobina -K4 |
+| | 2 | -K4 (15-16) · -K3 (21-22) → bobina -K2 (estrella) |
+| | 3 | [-K2 (13-14) ‖ -K1 (43-44)] → bobina -K1 (línea) |
+| | 4 | -K4 (15-18) · -K2 (21-22) → bobina -K3 (triángulo) |
+
+</Tabla>
+
+Los 21-22 cruzados son el enclavamiento eléctrico: un contactor no puede entrar mientras el otro no haya abierto. Muchos arrancadores suman un enclavamiento mecánico entre -K1 y -K2 (inversión) o entre -K2 y -K3 (estrella–triángulo).
+
+## Potencia: qué conecta cada contactor
+
+<Tabla titulo="Circuito de potencia (-Q1 y -F2 en la línea; ver el ajuste de -F2 abajo)">
+
+| Arrancador | Contactor | Conexión |
+|---|---|---|
+| Directo | -K1 | L1, L2, L3 a U1, V1, W1 |
+| Inversión | -K1 / -K2 | -K1: L1-U1, L2-V1, L3-W1. -K2: L3-U1, L2-V1, L1-W1 (intercambia L1 y L3). Juntos: cortocircuito L1–L3. |
+| Estrella–triángulo | -K1 / -K2 / -K3 | -K1 (línea): red a U1, V1, W1. -K2 (estrella): une W2, U2, V2. -K3 (triángulo): U1-W2, V1-U2, W1-V2. -K2 y -K3 nunca juntos. |
+
+</Tabla>
+
+## Ajustes
+
+<Revision id="f11-r02" tipo="normativa" severidad="alta" ref="CEN, Sección 430.32(A)(1); CEN, Sección 430.6(A)(2)" confianza="media" estado="pendiente" motivo="Porcentajes tomados del NEC 2005/2008; confirmar contra el texto del CEN 2009. Debe coincidir con m5-l04-r03, m5-l04-r08 y m5-l06-r06.">
+**Relé térmico -F2.** El dial parte de la corriente de **placa**, no de la de tablas <Norma ref="CEN, Sección 430.6(A)(2)" />, y no supera el tope <Norma ref="CEN, Sección 430.32(A)(1)" />: 125 % con factor de servicio de 1,15 o más (o aumento de temperatura de 40 °C o menos) y 115 % en los demás motores. Subir el dial porque «dispara mucho» no resuelve nada: busca la sobrecarga, la tensión baja o la fase perdida.
+</Revision>
+
+<Revision id="f11-r03" tipo="fabricante" severidad="media" ref="Notas de aplicación de fabricantes; IEC 60947-4-1" confianza="media" estado="pendiente" motivo="Ubicación de -F2, valor típico de la pausa de conmutación y criterio de ajuste de -K4; dependen del fabricante del arrancador y de la carga. Debe coincidir con m5-l06-r02, m5-l06-r03 y m5-l06-r04.">
+<Tabla titulo="Estrella–triángulo: ajustes y condiciones">
+
+| Qué | Ajuste |
+|---|---|
+| -F2 en los devanados | 0,58 · $I_n$ (fórmula de abajo); el tope de 125 % o 115 % se aplica a esa corriente |
+| -F2 en la línea | $I_n$ (sigue los cables: mira por dónde pasa la corriente) |
+| -K4 (a la conexión) | Tiempo de aceleración en estrella más un margen corto: con la pinza, conmuta cuando la corriente en estrella deja de bajar |
+| Pausa -K2 a -K3 | Unos 50 ms (transición abierta); hay temporizadores especiales que la traen fija |
+| Motor | 6 o 12 puntas y tensión de triángulo igual a la de la red; el de 9 puntas no sirve |
+
+</Tabla>
+</Revision>
+
+<Formula nombre="Ajuste de -F2 en los devanados" variables={[{s:'I_{F2}', d:'ajuste del relé térmico', u:'A'}, {s:'I_n', d:'corriente de placa a la tensión de la red', u:'A'}]}>
+
+$$
+I_{F2} = \frac{I_n}{\sqrt{3}} \approx 0{,}58 \cdot I_n
+$$
+
+</Formula>

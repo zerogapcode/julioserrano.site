@@ -1,0 +1,204 @@
+---
+codigo: M3-L08
+titulo: "Diferenciales, sobretensiones y protectores de voltaje"
+descripcion: "Cómo el diferencial (GFCI) protege a las personas, cómo el DPS y el protector de tensión protegen los equipos y dónde exige el CEN cada protección."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 12
+objetivos:
+  - "Explicar cómo el núcleo toroidal de un diferencial detecta la corriente residual y por qué el interruptor automático no protege a las personas."
+  - "Calcular la corriente que circula por una persona en una falla a tierra y compararla con el umbral de un GFCI o de un diferencial de 30 mA."
+  - "Identificar los lugares donde el CEN, Sección 210.8, exige protección GFCI."
+  - "Ubicar los DPS Tipo 1, 2 y 3 en cascada y distinguirlos del sistema de protección contra rayos."
+  - "Elegir un protector de tensión con retardo de reconexión para un equipo con compresor."
+terminosClave:
+  - { slug: corriente-residual, definicion: "Diferencia entre la corriente que sale por los conductores activos y la que regresa por ellos; es la que se escapa por otro camino, normalmente a tierra." }
+  - { slug: interruptor-de-circuito-por-falla-a-tierra, definicion: "Dispositivo que abre el circuito cuando la corriente residual llega a unos pocos miliamperios; está pensado para proteger a las personas." }
+  - { slug: interruptor-diferencial, definicion: "Interruptor que abre el circuito cuando la corriente residual alcanza su valor nominal IΔn; el de 30 mA se usa para proteger a las personas." }
+  - { slug: dispositivo-de-proteccion-contra-sobretensiones, definicion: "Aparato conectado en paralelo que desvía a tierra la corriente de un transitorio y limita la tensión que llega a los equipos." }
+  - { slug: protector-de-voltaje, definicion: "Aparato que desconecta un equipo cuando la tensión de red sale de una banda y lo reconecta cuando vuelve a ella." }
+  - { slug: retardo-de-reconexion, definicion: "Tiempo que espera un protector, después de que la tensión vuelve a la normalidad, antes de reconectar el equipo." }
+prerrequisitos: [M1-L04, M3-L07]
+repasoDe: [M1-L04, M2-L03, M3-L07]
+herramientas:
+  - { tipo: calculadora, id: ley-de-ohm-y-potencia }
+practicas: [P06]
+fichas: []
+normas: ["CEN, Sección 210.8", "CEN, Sección 210.12", "CEN, Sección 285", "UL 943", "IEC 61008-1", "IEC 61643-11", "IEC 62305", "NTF 599:2013", "IEC 60479-1"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En un autolavado de Valencia, un operario recibe un choque al tocar la hidrolavadora con el cordón pelado y el piso mojado; el interruptor automático de 20 A ni se enteró. Tras una tormenta con rayos se queman la tarjeta del portón y un variador; la nevera se salva porque su protector de tensión (protector de voltaje, en el comercio) la desconectó durante el bajón posterior. Tres problemas, tres protecciones distintas.
+
+## Antes de empezar
+
+<Comprueba pregunta="A un nodo entran 10 A por un conductor y salen 9,92 A por otro. ¿Qué dice la ley de corrientes de Kirchhoff de los 0,08 A que faltan?">Que salen por otro camino: lo que entra a un nodo es igual a lo que sale. Ese camino extra, que no es el neutro, es justo lo que detecta un diferencial.</Comprueba>
+
+<Comprueba pregunta="En un interruptor automático, ¿qué disparo actúa ante una sobrecarga moderada y cuál ante un cortocircuito?">El térmico (bimetal), con retardo, ante la sobrecarga; el magnético, instantáneo, ante el cortocircuito. Los dos reaccionan a amperios, no a miliamperios.</Comprueba>
+
+## La corriente residual: lo que mide un diferencial
+
+En un circuito sano, toda la corriente que sale por la fase regresa por el neutro. Si una parte vuelve por otro camino (la carcasa de un equipo, el agua o el cuerpo de una persona hasta el piso), hay una falla a tierra. La diferencia entre lo que sale y lo que regresa por los conductores activos es la corriente residual.
+
+<Formula nombre="Corriente residual en un circuito monofásico" variables={[{s:'I_\\Delta', d:'corriente residual', u:'A'}, {s:'I_L', d:'corriente por la fase', u:'A'}, {s:'I_N', d:'corriente por el neutro', u:'A'}]}>
+
+$$
+I_\Delta = I_L - I_N
+$$
+
+</Formula>
+
+La resta es fasorial; en un circuito trifásico se suman todas las fases y el neutro. Para medirla, el diferencial pasa la fase y el neutro juntos por un núcleo toroidal. Si las dos corrientes son iguales, sus campos magnéticos se anulan. Si hay corriente residual, queda un flujo neto que induce tensión en un devanado secundario, y el circuito de disparo abre los contactos.
+
+Es la misma idea de la pinza de fuga de M2-L03: abrazar juntos los conductores activos y leer lo que sobra. El conductor de puesta a tierra de equipos no pasa por el toroide, porque es uno de los caminos por donde se escapa la corriente que el diferencial quiere ver.
+
+¿Por qué no basta con el interruptor automático? Porque está hecho para amperios. <Revision id="m3-l08-r01" tipo="medico" severidad="media" ref="IEC 60479-1" confianza="media" estado="pendiente" motivo="Resumen cualitativo de los efectos de la corriente alterna en el cuerpo; los umbrales dependen del trayecto y del tiempo (Figura 20 de la IEC 60479-1).">Unos pocos miliamperios ya contraen los músculos y pueden impedir que sueltes lo que agarraste; unas decenas de miliamperios por el tórax durante una fracción de segundo pueden causar fibrilación ventricular.</Revision> Como referencia, la zona AC-1 de la IEC 60479-1, la de la simple percepción, llega <ValorTabla tabla="iec-60479-1-zonas-ca" fila="AC-1" columna="limites" />.
+
+<Figura src="./img/m3-l08-f01.svg" alt="Principio del diferencial: la fase y el neutro atraviesan juntos un núcleo toroidal. Si la corriente que sale por la fase regresa completa por el neutro, los flujos se anulan. Si una persona deriva corriente a tierra, el flujo neto induce tensión en el devanado secundario y el relé abre los contactos de la fase y del neutro. El botón de prueba deriva una pequeña corriente por una resistencia que rodea el toroide." pie="El toroide compara la corriente de ida con la de vuelta. La corriente que pasa por la persona no regresa por el neutro: esa diferencia es la corriente residual." />
+
+<Comprueba pregunta="Una persona de pie sobre una alfombra de goma toca con una mano la fase y con la otra el neutro, aguas abajo de un GFCI. ¿Dispara?">No. La corriente entra por la fase y vuelve por el neutro, y las dos atraviesan el toroide: no hay corriente residual. Para el GFCI, esa persona es una carga más. Por eso un diferencial nunca sustituye al trabajo sin tensión.</Comprueba>
+
+## GFCI y diferencial: umbrales, prueba y dónde los exige el CEN
+
+Hay dos familias con el mismo principio. Con el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) se usa el interruptor de circuito por falla a tierra (GFCI), de origen norteamericano; en equipos europeos y asiáticos, el interruptor diferencial (RCD) de la familia IEC. Vienen como tomacorriente, interruptor automático o módulo para riel.
+
+<Revision id="m3-l08-r02" tipo="normativa" severidad="alta" ref="UL 943; IEC 61008-1" confianza="alta" estado="pendiente" motivo="Umbrales de la Clase A según UL 943 (y la Nota de la definición de GFCI en la Sección 100); umbral de no disparo y tiempos máximos del diferencial de tipo general según la tabla de tiempos de IEC 61008-1. No hay tabla del proyecto con estos valores.">
+Un GFCI Clase A dispara cuando la corriente a tierra llega a un valor entre 4 y 6 mA. Un diferencial IEC de 30 mA puede disparar desde la mitad de su valor nominal $I_{\Delta n}$ (15 mA) y debe disparar al llegar a él; en el tipo general, con $I_{\Delta n}$ abre en 0,3 s como máximo, con $2 \cdot I_{\Delta n}$ en 0,15 s y con $5 \cdot I_{\Delta n}$ en 0,04 s.
+</Revision>
+
+Ojo con las letras: la «Clase A» del GFCI habla del umbral, y el «Tipo A» del diferencial IEC, de la forma de onda que detecta. El Tipo AC solo ve corriente alterna senoidal; el Tipo A también ve corriente pulsante de rectificadores; el Tipo B, además, continua lisa, como la que puede escaparse de un variador.
+
+El botón de prueba (TEST) conecta una resistencia entre la fase de un lado del toroide y el neutro del otro: provoca una corriente residual pequeña y controlada. Así compruebas el toroide y el mecanismo, pero no la puesta a tierra. <Revision id="m3-l08-r03" tipo="fabricante" severidad="media" ref="Instrucciones del fabricante; UL 943" confianza="media" estado="pendiente" motivo="La frecuencia de prueba la fija cada fabricante en sus instrucciones; mensual es la indicación más habitual.">Pruébalo según las instrucciones del fabricante, por lo general una vez al mes; si no dispara, se cambia.</Revision>
+
+<Revision id="m3-l08-r04" tipo="normativa" severidad="alta" ref="CEN, Sección 210.8(A) y (B)" confianza="media" estado="pendiente" motivo="Lista tomada del NEC 2005/2008; confirmar los lugares, la distancia de 1,8 m y las excepciones contra el texto del CEN 2009.">
+El CEN, Sección 210.8, exige protección GFCI en los tomacorrientes monofásicos de 125 V, 15 y 20 A, de ciertos lugares. En viviendas: baños, garajes, exteriores, sótanos sin acabar y espacios de acceso bajo el piso, los que sirven las encimeras de la cocina y los que están a menos de 1,8 m de un fregadero de lavadero o de bar. En otros locales, al menos en baños, cocinas, azoteas y exteriores <Norma ref="CEN, Sección 210.8" />.
+</Revision>
+
+<Revision id="m3-l08-r05" tipo="normativa" severidad="media" ref="CEN, Secciones 590.6 y 210.12" confianza="baja" estado="pendiente" motivo="Alcance según NEC 2005/2008, que pueden diferir en los circuitos cubiertos por el AFCI (las ediciones posteriores lo ampliaron); confirmar contra el texto del CEN 2009.">
+También lo pide en las instalaciones provisionales de obra <Norma ref="CEN, Sección 590.6" />. Pariente cercano es el interruptor de circuito por falla de arco (AFCI): detecta la firma eléctrica de un arco en un cable aplastado o una conexión floja, para prevenir incendios, no choques. El CEN lo pide en ciertos circuitos de 120 V de viviendas, como mínimo los de dormitorios <Norma ref="CEN, Sección 210.12" />.
+</Revision>
+
+Un tomacorriente GFCI tiene bornes LÍNEA, que vienen del tablero, y bornes CARGA. Lo que conectes en CARGA queda protegido también: un solo GFCI al inicio del circuito puede cuidar los tomacorrientes que siguen.
+
+<Figura src="./img/m3-l08-f02.svg" alt="Conexión de un tomacorriente GFCI: el circuito del tablero llega a los bornes LÍNEA; de los bornes CARGA sale el cable hacia un tomacorriente común de la terraza, que queda protegido. El conductor de puesta a tierra de equipos se conecta a los dos tomacorrientes sin pasar por el GFCI." pie="Tomacorriente GFCI con protección aguas abajo. Si inviertes LÍNEA y CARGA, el GFCI deja de proteger o, en los modelos actuales, no se deja rearmar." />
+
+<Comprueba pregunta="Conectaste el tomacorriente de la terraza en los bornes CARGA del GFCI del baño. Pulsas TEST: ¿qué debe pasar en la terraza?">Debe quedar sin tensión (compruébalo con un probador). Si no, está conectado a LÍNEA o en otro circuito, y no está protegido.</Comprueba>
+
+## Sobretensiones transitorias, DPS y protección contra rayos
+
+Ya viste en M2-L01 los <Termino slug="transitorio">transitorios</Termino>: sobretensiones de microsegundos y miles de voltios, causadas por rayos (aunque caigan a cientos de metros), maniobras de la red y la desconexión de cargas inductivas. Ni el interruptor automático ni el diferencial reaccionan tan rápido: para eso está el dispositivo de protección contra sobretensiones (DPS).
+
+El DPS más común lleva un varistor. Con tensión normal casi no conduce. Ante un impulso, su resistencia cae de golpe y desvía la corriente hacia el conductor de puesta a tierra; los equipos solo ven la tensión residual, que el fabricante declara como nivel de protección $U_p$. Se conecta en paralelo, entre cada conductor activo y tierra, nunca en serie con la carga.
+
+<Revision id="m3-l08-r06" tipo="normativa" severidad="media" ref="CEN, Sección 285; UL 1449; IEC 61643-11" confianza="media" estado="pendiente" motivo="Tipos 1, 2 y 3 y la distancia de 10 m según NEC 2008 y UL 1449; el NEC 2005 los llamaba supresores de sobretensiones transitorias (TVSS). Confirmar la terminología y las reglas de ubicación en el CEN 2009.">
+La protección se arma en cascada. El DPS Tipo 1 va en la acometida, antes o después del interruptor principal, y soporta parte de la corriente de un rayo; el Tipo 2, en el lado de carga del principal y en los subtableros; el Tipo 3, junto al equipo, al menos a 10 m de conductor del tablero. En la IEC 61643-11 se llaman Clase I, II y III.
+</Revision>
+
+Cada etapa recorta lo que dejó pasar la anterior. Conecta el DPS con cables cortos, rectos y sin bucles: durante el impulso, la inductancia de esos cables suma tensión a la del DPS. <Revision id="m3-l08-r07" tipo="normativa" severidad="media" ref="CEN, Secciones 285.12 y 285 (general)" confianza="media" estado="pendiente" motivo="Requisito de 285.12 según NEC 2008; carácter opcional del DPS en viviendas según NEC 2005/2008 (la obligación en viviendas aparece en ediciones posteriores del NEC). Confirmar contra el CEN 2009.">El CEN pide que esos conductores no sean más largos de lo necesario y que eviten curvas innecesarias <Norma ref="CEN, Sección 285.12" />. En general no obliga a poner DPS en una vivienda: dice cómo instalarlo si lo pones.</Revision>
+
+<Figura src="./img/m3-l08-f03.svg" alt="Cascada de DPS: en la acometida y el tablero principal, un DPS Tipo 1 desvía a tierra la mayor parte del impulso; en el subtablero, un DPS Tipo 2 recorta lo que queda; junto a la computadora, un DPS Tipo 3 limita la tensión final. Una barra bajo cada etapa muestra cómo baja la sobretensión de una etapa a la siguiente." pie="DPS en cascada: cada etapa deja pasar menos. Todas descargan al sistema de puesta a tierra, que debe ser uno solo y estar unido." />
+
+El sistema de protección contra rayos es otra cosa: captadores en el techo, bajantes y electrodos de puesta a tierra. <Revision id="m3-l08-r08" tipo="normativa" severidad="media" ref="NTF 599:2013; IEC 62305-1 a 62305-4" confianza="media" estado="pendiente" motivo="Resumen introductorio del alcance de las normas; confirmar el título y el alcance de la NTF 599:2013.">Lo tratan la NTF 599:2013 y la serie IEC 62305: la parte 2 evalúa el riesgo, la 3 protege la estructura de un impacto directo y la 4 protege los sistemas eléctricos y electrónicos de adentro con DPS y unión equipotencial.</Revision> Un pararrayos no protege la computadora: la protege el DPS.
+
+<Comprueba pregunta="Un técnico conecta el DPS Tipo 2 del tablero con 1,5 m de cable enrollado «para que quede ordenado». ¿Qué problema crea?">La inductancia de ese cable suma tensión a la del DPS durante el impulso, y los equipos reciben más que el nivel de protección declarado. Hay que acortarlo y llevarlo recto, sin bucles.</Comprueba>
+
+## Protectores de tensión y retardo de reconexión
+
+El protector de tensión atiende otro problema: una tensión fuera de rango durante segundos o minutos. Bajones, sobretensiones sostenidas y regresos de la energía con fluctuaciones dañan compresores, fuentes y motores pequeños. El protector mide la tensión eficaz y, si sale de la banda entre $V_{\text{mín}}$ y $V_{\text{máx}}$, abre su relé y desconecta el equipo.
+
+Cuando la tensión vuelve a la banda, el protector no reconecta enseguida: espera el retardo de reconexión. En una nevera o un aire acondicionado, ese tiempo deja que se igualen las presiones del refrigerante. Si el compresor intenta arrancar contra la presión alta, se queda con el rotor bloqueado, toma mucha corriente y dispara su protector térmico.
+
+<Revision id="m3-l08-r09" tipo="fabricante" severidad="media" ref="Hojas de datos de protectores de tensión" confianza="media" estado="pendiente" motivo="Los límites de la banda y los retardos dependen de cada modelo; 3 min es un valor frecuente en protectores para refrigeración.">
+La banda de tensión y el retardo los fija el fabricante; para refrigeración y aire acondicionado son comunes retardos de unos 3 min, y algunos modelos permiten elegirlo. Hay protectores enchufables de 120 V, modelos de 240 V para aires acondicionados y relés de tensión para riel con contactor.
+</Revision>
+
+Un retardo distinto en cada equipo también evita que todo arranque a la vez cuando vuelve la luz. En motores trifásicos, la misma función la cumple el relé de supervisión de red de M5-L03.
+
+<Figura src="./img/m3-l08-f04.svg" alt="Diagrama de tiempos de un protector de tensión: arriba, la tensión de red con la banda entre V mínima y V máxima; abajo, la salida al equipo. Cuando la tensión baja de V mínima, la salida pasa a desconectada. Cuando la tensión vuelve a la banda, la salida sigue desconectada durante el retardo de reconexión y luego conecta. Una sobretensión por encima de V máxima la desconecta otra vez." pie="El protector desconecta al salir de la banda y reconecta solo después del retardo de reconexión, contado desde que la tensión vuelve a la normalidad." />
+
+No lo confundas con un DPS: su relé tarda milisegundos en abrir y un transitorio dura microsegundos. Algunos protectores incluyen además un varistor; revísalo en la hoja de datos. Tampoco es un GFCI: no ve corrientes de fuga.
+
+<Comprueba pregunta="Vuelve la luz después de un bajón y la nevera tarda unos 3 minutos en arrancar. ¿Está dañado su protector?">No: está contando el retardo de reconexión para que el compresor arranque con las presiones igualadas.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="Falla a tierra en un calentador: ¿quién dispara?" verificar={[{expr:'1200/120', esperado:10}, {expr:'120/1500', esperado:0.08}, {expr:'10+0.08', esperado:10.08}, {expr:'10.08/20*100', esperado:50.4}, {expr:'0.08/0.006', esperado:13.33}, {expr:'0.08/0.03', esperado:2.667}, {expr:'0.08*1500', esperado:120}]}>
+  <Datos>Calentador de agua resistivo de 1200 W a 120 V en un lavadero · interruptor automático de 20 A · el aislamiento falla y la carcasa queda con tensión · una persona la toca descalza sobre piso mojado · resistencia supuesta del trayecto cuerpo–piso: 1500 Ω.</Datos>
+  <Paso n="1" titulo="Corriente normal del calentador">$I = \dfrac{P}{V} = \dfrac{1200\ \text{W}}{120\ \text{V}} = 10\ \text{A}$ <Porque>Es una carga resistiva (FP = 1). Esta corriente sale por la fase y regresa completa por el neutro.</Porque></Paso>
+  <Paso n="2" titulo="Corriente por la persona">$I_p = \dfrac{V}{R} = \dfrac{120\ \text{V}}{1500\ \Omega} = 0{,}080\ \text{A} = 80\ \text{mA}$ <Porque><Revision id="m3-l08-r10" tipo="medico" severidad="media" ref="IEC 60479-1" confianza="media" estado="pendiente" motivo="Valor de resistencia supuesto para el ejercicio; la impedancia del cuerpo varía con la tensión, la humedad, el trayecto y la persona.">La persona y el piso forman un camino de la carcasa a tierra. Los 1500 Ω son un valor supuesto para el ejercicio: con piel mojada la resistencia puede ser bastante menor y la corriente, mayor.</Revision></Porque></Paso>
+  <Paso n="3" titulo="Corrientes que ve cada protección">$I_L = 10 + 0{,}08 = 10{,}08\ \text{A}$; $I_N = 10{,}00\ \text{A}$; $I_\Delta = I_L - I_N = 0{,}08\ \text{A}$ <Porque>Las dos corrientes son resistivas y están en fase, así que se suman como números. Por el neutro solo vuelve la corriente del calentador.</Porque></Paso>
+  <Paso n="4" titulo="¿Dispara el interruptor de 20 A?">$\dfrac{10{,}08\ \text{A}}{20\ \text{A}} = 50{,}4\ \%$ de su corriente nominal. <Porque>No hay sobrecarga ni cortocircuito: el interruptor automático no dispara nunca, y la persona sigue recibiendo los 80 mA.</Porque></Paso>
+  <Paso n="5" titulo="¿Dispara un GFCI o un diferencial de 30 mA?">GFCI Clase A: $\dfrac{80\ \text{mA}}{6\ \text{mA}} = 13{,}3$ veces su umbral más alto. Diferencial de 30 mA: $\dfrac{80\ \text{mA}}{30\ \text{mA}} = 2{,}67 \cdot I_{\Delta n}$. <Porque><Revision id="m3-l08-r11" tipo="normativa" severidad="alta" ref="UL 943; IEC 61008-1" confianza="alta" estado="pendiente" motivo="Mismos umbrales y tiempos que m3-l08-r02.">Los dos disparan. El diferencial de tipo general, con más de $2 \cdot I_{\Delta n}$, abre en 0,15 s como máximo; el GFCI abre en una fracción de segundo, más rápido cuanto mayor es la corriente.</Revision></Porque></Paso>
+  <Resultado>Por la persona circulan 80 mA. El interruptor de 20 A no dispara (ve 10,08 A); el GFCI o el diferencial de 30 mA sí, porque ven una corriente residual de 80 mA.</Resultado>
+  <Comprobacion>Ley de Ohm al revés: 0,080 A × 1500 Ω = 120 V ✓. Y por Kirchhoff, 10,08 A − 10,00 A = 0,08 A: la corriente que falta en el neutro es la que pasa por la persona ✓.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="Un diferencial de 30 mA que dispara «solo»">
+  <Paso n="1" visible>El circuito de los tomacorrientes de una sala de computación tiene un diferencial de 30 mA que dispara a veces sin causa aparente. Con la pinza de fuga abrazando la fase y el neutro mides 12 mA con todo encendido y sin ninguna falla: es la fuga normal de los filtros de las fuentes.</Paso>
+  <Paso n="2" oculto respuesta="15" unidad="mA" tolerancia="0.1">Un diferencial IEC puede disparar desde la mitad de su $I_{\Delta n}$. Calcula ese valor para 30 mA.</Paso>
+  <Paso n="3" oculto respuesta="9" unidad="mA" tolerancia="0.1"><Revision id="m3-l08-r12" tipo="normativa" severidad="media" ref="IEC 60364-5-53, 531.3.2" confianza="media" estado="pendiente" motivo="Recomendación de la IEC 60364-5-53:2019 sobre la corriente acumulada en el conductor de protección; confirmar el apartado y su carácter.">Para evitar disparos intempestivos, la IEC 60364-5-53 recomienda que la fuga permanente no pase de 30 % de $I_{\Delta n}$.</Revision> Calcula ese tope para 30 mA.</Paso>
+  <Paso n="4" oculto pregunta="Con 12 mA de fuga, ¿qué haces?">Te quedan solo 3 mA antes del posible disparo (15 − 12), y ya pasaste el tope recomendado de 9 mA. Reparte las computadoras en dos circuitos, cada uno con su diferencial. Nunca lo cambies por uno de 100 mA ni lo puentees: dejarías de proteger a las personas.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m3-l08-r13" tipo="dato-local" severidad="media" confianza="media" estado="pendiente" motivo="Datos geográficos y prácticas locales: Relámpago del Catatumbo, frecuencia de bajones y uso de protectores; regionalismos «bajón» y «supresor de picos».">
+La cuenca del lago de Maracaibo, con el Relámpago del Catatumbo, está entre las zonas con más rayos del mundo, y en buena parte del país las tormentas son frecuentes. Los bajones y los regresos bruscos de la energía son comunes, y por eso el protector de tensión para la nevera y el aire acondicionado es casi un electrodoméstico más. Las regletas que se venden como «supresor de picos» son, en el mejor caso, un DPS Tipo 3.
+</Revision>
+
+Muchas casas viejas no tienen conductor de puesta a tierra de equipos. <Revision id="m3-l08-r14" tipo="normativa" severidad="media" ref="CEN, Sección 406.3(D)(3)" confianza="baja" estado="pendiente" motivo="Regla de reemplazo de tomacorrientes sin puesta a tierra según NEC 2005/2008; confirmar numeración y texto en el CEN 2009.">En ellas, el CEN permite reemplazar un tomacorriente de dos polos por uno GFCI, marcado «Sin conductor de puesta a tierra de equipos»: protege a las personas, aunque no da tierra a los equipos.</Revision>
+
+Como con los interruptores de M3-L07, cuidado con GFCI y DPS falsificados: compra en distribuidores serios y pulsa TEST al instalarlos.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Una protección adicional no autoriza a trabajar con tensión">
+- El GFCI y el diferencial son protección adicional: no reemplazan la puesta a tierra, ni el trabajo sin tensión, ni el bloqueo y etiquetado. No protegen si tocas la fase y el neutro a la vez.
+- Si un diferencial dispara, busca la fuga con el circuito sin tensión (por ejemplo, con el megóhmetro de M2-L05). Nunca lo puentees ni lo cambies por uno menos sensible.
+- <Revision id="m3-l08-r15" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general; el procedimiento de bloqueo y etiquetado se trata en M6-L04.">Instalar o cambiar un DPS dentro de un tablero es trabajo de personal calificado, con el tablero sin tensión y bloqueado: el DPS va conectado directamente a las barras, a veces antes del interruptor principal.</Revision>
+- Un protector de tensión abre con un relé, no secciona: para trabajar en el equipo, desenchúfalo o abre su interruptor.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Creer que el interruptor automático protege a las personas** → protege conductores y equipos contra sobrecorriente; con 80 mA por una persona no se entera. La protección contra choques es el GFCI o el diferencial.
+- **Confundir «Clase A» con «Tipo A»** → la Clase A del GFCI (UL 943) se refiere a su umbral de disparo; el Tipo A del diferencial IEC es la forma de onda que detecta.
+- **Invertir LÍNEA y CARGA en un tomacorriente GFCI** → los tomacorrientes aguas abajo quedan sin protección. Comprueba con TEST y un probador que también quedan sin tensión.
+- **Pensar que el pararrayos o el protector de tensión cuidan la computadora de un rayo** → el pararrayos protege la estructura y el protector es lento; contra los transitorios están los DPS en cascada.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="ley-de-ohm-y-potencia">Una luminaria de 277 V (red de 480Y/277 V) tiene la carcasa con tensión y alguien la toca; el trayecto a tierra tiene unos 2000 Ω. En modo CC (resistivo), calcula la corriente. Resultado esperado: 0,1385 A, unos 139 mA, muy por encima de cualquier umbral de diferencial.</Herramienta>
+
+En el taller, con instructor, armas y verificas un subtablero con GFCI y DPS en la práctica P06.
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- El diferencial compara, con un núcleo toroidal, la corriente que sale por los conductores activos con la que regresa: la diferencia es la corriente residual.
+- El GFCI y el diferencial de 30 mA reaccionan a miliamperios; el interruptor automático, a amperios: no protege a las personas.
+- <Revision id="m3-l08-r16" tipo="normativa" severidad="alta" ref="CEN, Sección 210.8" confianza="media" estado="pendiente" motivo="Resumen de m3-l08-r04; confirmar contra el texto del CEN 2009.">El CEN, Sección 210.8, exige GFCI en baños, cocinas, garajes, exteriores y otros lugares húmedos; el AFCI (210.12) previene incendios por arcos.</Revision>
+- Los DPS Tipo 1, 2 y 3 en cascada, con cables cortos y una sola puesta a tierra, limitan los transitorios; el pararrayos protege la estructura, no los equipos.
+- El protector de tensión desconecta fuera de la banda de tensión y espera el retardo de reconexión antes de devolver la energía al compresor.
+</Resumen>
+
+## Normas y fuentes
+
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Sección 210.8 (protección GFCI), 210.12 (AFCI), 285 (dispositivos de protección contra sobretensiones), 406.3(D) (reemplazo de tomacorrientes) y 590.6 (instalaciones provisionales).
+- UL 943: interruptores de circuito por falla a tierra (GFCI). UL 1449: dispositivos de protección contra sobretensiones. Referencias internacionales usadas en la industria venezolana.
+- IEC 61008-1 e IEC 61009-1: interruptores diferenciales sin y con protección contra sobrecorriente.
+- IEC 61643-11: dispositivos de protección contra sobretensiones de baja tensión. IEC 60364-5-53: selección e instalación de dispositivos de protección.
+- NTF 599:2013 e IEC 62305 (partes 1 a 4): protección contra rayos.
+- IEC 60479-1: efectos de la corriente en las personas.

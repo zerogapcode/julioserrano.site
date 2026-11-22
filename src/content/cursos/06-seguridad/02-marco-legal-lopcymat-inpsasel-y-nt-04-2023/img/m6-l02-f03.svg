@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 420" role="img" aria-labelledby="t d" fill="none" stroke="currentColor" stroke-width="2"><title id="t">Rehusarse ante un peligro inminente</title><desc id="d">Detectas el peligro, detienes la tarea, avisas al delegado y al supervisor, el comité decide cuándo reanudar y se mantiene el salario.</desc>
+<rect x="20" y="20" width="420" height="52" rx="6" stroke="var(--fault)"/>
+<text x="40" y="42" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="start" fill="var(--fg)" stroke="none" font-weight="700">1. Detectas un peligro inminente</text>
+<text x="40" y="61" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start" fill="var(--fg-2)" stroke="none" font-weight="400">motivos razonables, por tu formación</text>
+<line x1="230" y1="72" x2="230" y2="102" stroke="var(--fg-2)"/>
+<polygon points="224,94 236,94 230,102" fill="var(--fg-2)" stroke="var(--fg-2)"/>
+<rect x="20" y="102" width="420" height="52" rx="6" stroke="var(--fault)"/>
+<text x="40" y="124" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="start" fill="var(--fg)" stroke="none" font-weight="700">2. Detienes la tarea y te alejas</text>
+<text x="40" y="143" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start" fill="var(--fg-2)" stroke="none" font-weight="400">no es abandono de trabajo (art. 53)</text>
+<line x1="230" y1="154" x2="230" y2="184" stroke="var(--fg-2)"/>
+<polygon points="224,176 236,176 230,184" fill="var(--fg-2)" stroke="var(--fg-2)"/>
+<rect x="20" y="184" width="420" height="52" rx="6" stroke="var(--accent)"/>
+<text x="40" y="206" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="start" fill="var(--fg)" stroke="none" font-weight="700">3. Avisas al delegado y al supervisor</text>
+<text x="40" y="225" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start" fill="var(--fg-2)" stroke="none" font-weight="400">de inmediato, sin discutir en el sitio</text>
+<line x1="230" y1="236" x2="230" y2="266" stroke="var(--fg-2)"/>
+<polygon points="224,258 236,258 230,266" fill="var(--fg-2)" stroke="var(--fg-2)"/>
+<rect x="20" y="266" width="420" height="52" rx="6" stroke="var(--accent)"/>
+<text x="40" y="288" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="start" fill="var(--fg)" stroke="none" font-weight="700">4. El comité decide si se reanuda</text>
+<text x="40" y="307" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start" fill="var(--fg-2)" stroke="none" font-weight="400">la actividad sigue parada hasta entonces</text>
+<line x1="230" y1="318" x2="230" y2="348" stroke="var(--fg-2)"/>
+<polygon points="224,340 236,340 230,348" fill="var(--fg-2)" stroke="var(--fg-2)"/>
+<rect x="20" y="348" width="420" height="52" rx="6" stroke="var(--ok)"/>
+<text x="40" y="370" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="start" fill="var(--fg)" stroke="none" font-weight="700">5. Se mantiene tu salario</text>
+<text x="40" y="389" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="start" fill="var(--fg-2)" stroke="none" font-weight="400">y el tiempo cuenta para la antigüedad</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250" role="img" font-family="JetBrains Mono, monospace" font-size="13">
+<title>Secciones de los calibres 14, 12, 10, 8, 6, 4, 2 y 1/0 AWG dibujadas a escala: a menor número, mayor sección; seis números menos dan el doble de diámetro y cuatro veces la sección</title>
+<g fill="none" stroke="var(--muted)" stroke-width="1.5"><path d="M22 34 H452"/></g>
+<polygon points="458,34 446,28 446,40" fill="var(--muted)"/>
+<text x="22" y="24" fill="var(--muted)" font-size="12">a menor número AWG, mayor sección</text>
+<g fill="var(--accent)" fill-opacity="0.85" stroke="var(--fg)" stroke-width="1.5">
+<circle cx="30.5" cy="112" r="8.5"/>
+<circle cx="61.7" cy="112" r="10.8"/>
+<circle cx="97.9" cy="112" r="13.6"/>
+<circle cx="140.5" cy="112" r="17.1"/>
+<circle cx="191.0" cy="112" r="21.6"/>
+<circle cx="251.7" cy="112" r="27.2"/>
+<circle cx="325.2" cy="112" r="34.3"/>
+<circle cx="414.7" cy="112" r="43.3"/>
+</g>
+<g fill="var(--fg)" text-anchor="middle" font-size="14" font-weight="500">
+<text x="30.5" y="178">14</text>
+<text x="61.7" y="178">12</text>
+<text x="97.9" y="178">10</text>
+<text x="140.5" y="178">8</text>
+<text x="191.0" y="178">6</text>
+<text x="251.7" y="178">4</text>
+<text x="325.2" y="178">2</text>
+<text x="414.7" y="178">1/0</text>
+</g>
+<text x="458" y="198" text-anchor="end" fill="var(--muted)" font-size="12">AWG</text>
+<g fill="none" stroke="var(--fg-2)" stroke-width="1.5"><path d="M61.7 190 V200 H191.0 V190"/></g>
+<text x="126.4" y="218" text-anchor="middle" fill="var(--fg)" font-size="12">12 → 6 AWG: 2 × diámetro</text>
+<text x="126.4" y="234" text-anchor="middle" fill="var(--fg)" font-size="12">y 4 × sección</text>
+<text x="458" y="234" text-anchor="end" fill="var(--muted)" font-size="12">secciones a escala</text>
+</svg>

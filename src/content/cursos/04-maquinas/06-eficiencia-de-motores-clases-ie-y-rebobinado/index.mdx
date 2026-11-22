@@ -1,0 +1,236 @@
+---
+codigo: M4-L06
+titulo: "Eficiencia de motores: clases IE, ahorro y rebobinado"
+descripcion: "Compara las clases IE1 a IE4, calcula cuánto ahorra al año un motor más eficiente y decide con números si conviene rebobinar o cambiar un motor quemado."
+nivel: intermedio
+duracionMin: 35
+lecturaMin: 11
+objetivos:
+  - "Identificar las cinco categorías de pérdidas de un motor de inducción y cuáles cambian con la carga."
+  - "Comparar las clases IE1 a IE4 con la tabla de eficiencias mínimas de la IEC 60034-30-1 y ubicar un motor en su clase."
+  - "Calcular la potencia, la energía y el dinero que ahorra al año un motor más eficiente, y su retorno simple."
+  - "Decidir entre rebobinar y cambiar un motor quemado con el costo del ciclo de vida."
+terminosClave:
+  - { slug: eficiencia, definicion: "Fracción de la potencia que recibe una máquina que sale como potencia útil: η = P_salida / P_entrada; el resto se pierde en calor." }
+  - { slug: clase-de-eficiencia-ie, definicion: "Nivel IE1 a IE4 de la IEC 60034-30-1: cada clase fija una eficiencia mínima a plena carga según la potencia, los polos y la frecuencia." }
+  - { slug: nema-premium, definicion: "Nivel de eficiencia de motores de EE. UU.; a 60 Hz y desde 1,1 kW coincide con IE3." }
+  - { slug: rebobinado, definicion: "Reparación que retira el devanado quemado del estator y lo reemplaza por uno nuevo con las mismas espiras y sección de alambre." }
+  - { slug: kilovatio-hora, definicion: "Energía que consume una carga de 1 kW durante 1 h; es lo que cobra la factura por energía." }
+prerrequisitos: [M1-L02, M4-L03, M4-L04]
+repasoDe: [M1-L02, M4-L03, M4-L05]
+herramientas:
+  - { tipo: calculadora, id: ahorro-por-eficiencia-de-motor }
+practicas: []
+fichas: []
+normas: ["IEC 60034-30-1", "IEC 60034-2-1", "IEC 60034-23", "ANSI/EASA AR100", "CEN, Sección 430.32"]
+seguridadCritica: false
+estado: generado
+actualizado: 2026-11-21
+---
+
+## ¿Por qué importa?
+
+En una planta de bebidas de Valencia se quema el motor de 30 kW del compresor de amoníaco. El taller ofrece rebobinarlo por 1500 USD; uno nuevo IE3 cuesta 4200 USD. El jefe de mantenimiento elige lo barato. Pero ese motor trabaja 7200 horas al año: con la energía a 0,08 USD/kWh gasta cada año casi cuatro veces lo que vale nuevo. Con tres cuentas sencillas se decide mejor, y eso aprendes aquí.
+
+## Antes de empezar
+
+<Comprueba pregunta="Una máquina toma 10 kW de la red y entrega 9 kW útiles. ¿Cuál es su eficiencia y adónde va el kilovatio que falta?">η = 9 / 10 = 0,90 = 90 %. El kilovatio que falta se convierte en calor dentro de la máquina: son sus pérdidas.</Comprueba>
+
+<Comprueba pregunta="Un motor de 4 polos a 60 Hz gira a 1764 rpm. ¿Cuál es su deslizamiento?">La velocidad sincrónica es 120 · 60 / 4 = 1800 rpm, así que s = (1800 − 1764) / 1800 = 0,02 = 2 %.</Comprueba>
+
+## Adónde va la energía: las pérdidas del motor
+
+Un motor de inducción convierte potencia eléctrica en potencia mecánica en el eje. La placa da la potencia de salida, no la que toma de la red. La diferencia son las pérdidas, y todas terminan en calor que el ventilador tiene que sacar.
+
+<Formula nombre="Eficiencia del motor" variables={[{s:'\\eta', d:'eficiencia', u:'—'}, {s:'P_{\\text{eje}}', d:'potencia mecánica en el eje', u:'kW'}, {s:'P_{\\text{ent}}', d:'potencia eléctrica que toma de la red', u:'kW'}, {s:'P_{\\text{pérd}}', d:'suma de las pérdidas', u:'kW'}]}>
+
+$$
+\eta = \frac{P_{\text{eje}}}{P_{\text{ent}}} = \frac{P_{\text{eje}}}{P_{\text{eje}} + P_{\text{pérd}}}
+$$
+
+</Formula>
+
+La IEC 60034-2-1, que fija cómo se ensaya la eficiencia, separa las pérdidas en cinco grupos:
+
+1. **Cobre del estator:** $I^2 \cdot R$ en el devanado del estator.
+2. **Rotor:** $I^2 \cdot R$ en las barras y anillos de la jaula; crecen con el deslizamiento.
+3. **Hierro:** histéresis y corrientes parásitas en las chapas del núcleo.
+4. **Mecánicas:** rozamiento de los rodamientos y aire que mueve el ventilador.
+5. **Adicionales con carga:** flujos de dispersión y armónicos del campo, difíciles de medir directamente.
+
+Las pérdidas en el hierro y las mecánicas casi no cambian con la carga, igual que el hierro de un transformador (M4-L01). Las del cobre, del rotor y las adicionales crecen más o menos con el cuadrado de la carga.
+
+<Revision id="m4-l06-r01" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Reparto de pérdidas ilustrativo de un motor de 15 kW y 4 polos; cada diseño tiene su propio reparto según el ensayo del fabricante.">
+En la figura, un motor de 15 kW con 91,5 % de eficiencia toma 16,39 kW y pierde 1,39 kW. Más de la mitad se va en el cobre del estator y en el rotor.
+</Revision>
+
+<Figura src="./img/m4-l06-f01.svg" alt="Diagrama de flujo de energía de un motor de 15 kW: entran 16,39 kW de la red y salen 15 kW en el eje; por el camino se pierden 0,50 kW en el cobre del estator, 0,26 kW en el rotor, 0,30 kW en el hierro, 0,15 kW mecánicos y 0,18 kW adicionales, 1,39 kW en total." pie="Flujo de energía de un motor de ejemplo de 15 kW a plena carga. El ancho de las pérdidas está ampliado para que se vean." />
+
+<Comprueba pregunta="Un motor rebobinado tiene un rodamiento que roza y un ventilador más grande que el original. ¿Qué grupo de pérdidas aumenta?">Las pérdidas mecánicas. Se pagan durante todas las horas de marcha, aunque el motor trabaje con poca carga.</Comprueba>
+
+## Las clases IE1 a IE4 y NEMA Premium
+
+<Revision id="m4-l06-r02" tipo="normativa" severidad="media" ref="IEC 60034-30-1:2014" confianza="media" estado="pendiente" motivo="Alcance y nombres de las clases resumidos de la edición 2014; la edición 2.0 de 2025 la reemplaza y añade IE5. Confirmar contra el texto vigente.">
+La IEC 60034-30-1, referencia internacional, ordena los motores de inducción de una velocidad en clases: IE1 (eficiencia estándar), IE2 (alta), IE3 (premium) e IE4 (superpremium). Cubre motores trifásicos de baja tensión de 2, 4, 6 y 8 polos, a 50 y 60 Hz. La edición de 2025 añade IE5.
+</Revision>
+
+Cada clase fija una eficiencia mínima a plena carga, que depende de la potencia, los polos y la frecuencia. Un motor pertenece a la clase más alta cuyo mínimo iguala o supera su eficiencia de placa. Para la red venezolana de 60 Hz se usan las tablas de 60 Hz, no las de 50 Hz.
+
+<Revision id="m4-l06-r03" tipo="tabla" severidad="media" ref="IEC 60034-30-1:2014, tablas de 60 Hz" confianza="media" estado="pendiente" motivo="Valores de la tabla iec-60034-30-1-ie-60hz-4p (verificado: false), transcritos de una reproducción de la norma; falta cotejarlos con el texto oficial.">
+<Tabla titulo="Eficiencia mínima a plena carga (%), 4 polos, 60 Hz" fuente="IEC 60034-30-1:2014">
+
+| kW | IE1 | IE2 | IE3 | IE4 |
+|---|---|---|---|---|
+| 3,7 | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="3.7" columna="ie1" /> | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="3.7" columna="ie2" /> | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="3.7" columna="ie3" /> | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="3.7" columna="ie4" /> |
+| 7,5 | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="7.5" columna="ie1" /> | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="7.5" columna="ie2" /> | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="7.5" columna="ie3" /> | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="7.5" columna="ie4" /> |
+| 15 | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="15" columna="ie1" /> | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="15" columna="ie2" /> | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="15" columna="ie3" /> | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="15" columna="ie4" /> |
+| 30 | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="30" columna="ie1" /> | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="30" columna="ie2" /> | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="30" columna="ie3" /> | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="30" columna="ie4" /> |
+| 75 | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="75" columna="ie1" /> | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="75" columna="ie2" /> | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="75" columna="ie3" /> | <ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="75" columna="ie4" /> |
+
+</Tabla>
+</Revision>
+
+Fíjate en dos cosas. Entre clases vecinas hay apenas 1 a 3 puntos, pero cada punto se paga en kilovatios-hora todo el año. Y la diferencia se achica en motores grandes, que ya son eficientes.
+
+<Revision id="m4-l06-r04" tipo="normativa" severidad="media" ref="IEC 60034-30-1:2014; 10 CFR 431.25" confianza="media" estado="pendiente" motivo="Equivalencias tomadas de las notas de la tabla transcrita (10 CFR 431.25); la fila de 0,75 kW es una excepción. Confirmar con la norma.">
+En placas norteamericanas verás «NEMA Premium» o «NOM. EFF.». A 60 Hz y desde 1,1 kW, NEMA Premium coincide con IE3 y el nivel «Energy Efficient» de EPAct, con IE2.
+</Revision>
+
+<Revision id="m4-l06-r05" tipo="fabricante" severidad="baja" confianza="media" estado="pendiente" motivo="Datos de placa de ejemplo; qué eficiencias a carga parcial se marcan depende del fabricante y del mercado de destino.">
+Muchas placas IEC dan además la eficiencia al 75 % y al 50 % de carga.
+</Revision>
+
+En la figura, el motor de 15 kW marca 93,6 %: supera el mínimo de IE3 (<ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="15" columna="ie3" /> %) y no llega al de IE4 (<ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="15" columna="ie4" /> %). Es IE3.
+
+<Figura src="./img/m4-l06-f02.svg" alt="Dos placas del mismo motor de 15 kW (20 HP), 4 polos, 460 V, 60 Hz. La placa IEC marca IE3 y eficiencias de 93,6 % al 100 % de carga, 93,9 % al 75 % y 93,4 % al 50 %. La placa NEMA marca NOM. EFF. 93,6 y NEMA Premium." pie="La clase y la eficiencia nominal están en la placa: es el primer dato para comparar dos motores." />
+
+<Comprueba pregunta="Un motor de 7,5 kW y 4 polos marca 90,0 % en la placa. Con la tabla, ¿en qué clase queda?">IE2: su 90,0 % supera el mínimo de IE2 (<ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="7.5" columna="ie2" /> %) pero no llega al de IE3 (<ValorTabla tabla="iec-60034-30-1-ie-60hz-4p" fila="7.5" columna="ie3" /> %).</Comprueba>
+
+## Eficiencia y carga: el motor sobredimensionado
+
+La eficiencia de placa vale a plena carga. A carga parcial, las pérdidas fijas (hierro y mecánicas) pesan cada vez más frente a la potencia útil. Por eso la curva es casi plana entre 50 % y 100 % de carga, y cae rápido por debajo de 40 %.
+
+<Revision id="m4-l06-r06" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Forma general de la curva eficiencia-carga de motores de inducción; la curva real de cada motor la da su fabricante.">
+En la mayoría de los motores la eficiencia máxima está entre 75 % y 100 % de carga. Por debajo de 25 % baja mucho, y el factor de potencia cae todavía más rápido que la eficiencia.
+</Revision>
+
+<Figura src="./img/m4-l06-f03.svg" alt="Curva de eficiencia contra carga de un motor de 15 kW: 73,6 % al 10 % de carga, 86,5 % al 25 %, 91,0 % al 50 %, máximo de 91,7 % cerca del 75 al 80 % y 91,5 % a plena carga; la zona de 50 a 100 % es casi plana." pie="Motor de ejemplo de 15 kW: la eficiencia se mantiene alta de 50 % a 100 % de carga y se desploma con cargas pequeñas." />
+
+Un motor sobredimensionado es el que trabaja muy por debajo de su potencia. Es común: alguien pone uno «más grande, por si acaso», o la bomba original se cambió por una más pequeña. Un motor de 37 kW que mueve 9 kW trabaja al 24 %: pierde eficiencia, baja el factor de potencia y la factura lo nota.
+
+Para saber la carga real, mide la potencia de entrada con un analizador de redes (M2-L04) y multiplícala por la eficiencia: eso da la potencia en el eje. La corriente sola engaña, porque en vacío el motor toma de 30 % a 50 % de su corriente de placa solo para magnetizarse.
+
+<Comprueba pregunta="Un motor de 22 kW mueve un ventilador que pide 8 kW. ¿Qué potencia de motor elegirías para el cambio y por qué?">Uno de 11 kW: trabajaría cerca del 73 % de carga, donde la eficiencia y el factor de potencia son buenos. El de 22 kW trabaja al 36 %, en la zona donde la curva ya cae.</Comprueba>
+
+## Ahorro, ciclo de vida y rebobinado
+
+Para mover la misma carga, el motor menos eficiente toma más potencia de la red. La diferencia, multiplicada por las horas, es la energía que ahorras con el cambio.
+
+<Formula nombre="Ahorro por cambio de motor" variables={[{s:'\\Delta P', d:'potencia que se deja de tomar de la red', u:'kW'}, {s:'P_{\\text{eje}}', d:'potencia real en el eje', u:'kW'}, {s:'\\eta_1,\\ \\eta_2', d:'eficiencia del motor actual y del nuevo, en fracción', u:'—'}, {s:'h', d:'horas de marcha al año', u:'h'}, {s:'\\Delta E', d:'energía ahorrada al año', u:'kWh'}]}>
+
+$$
+\Delta P = P_{\text{eje}} \cdot \left( \frac{1}{\eta_1} - \frac{1}{\eta_2} \right) \qquad \Delta E = \Delta P \cdot h
+$$
+
+</Formula>
+
+El costo del ciclo de vida suma todo lo que cuesta el motor en sus años de servicio: compra, instalación, mantenimiento y energía. En un motor que trabaja muchas horas, la energía es más del 90 % del total. Por eso el precio de compra pesa poco al lado de un punto de eficiencia.
+
+<Revision id="m4-l06-r07" tipo="fabricante" severidad="media" ref="IEC 60034-23; ANSI/EASA AR100" confianza="media" estado="pendiente" motivo="Efecto del rebobinado resumido de estudios de talleres de reparación y de las guías de buenas prácticas; las cifras varían con el taller y el motor.">
+Rebobinar no condena al motor. Con buenas prácticas, la eficiencia queda casi igual: mismas espiras y sección de alambre, temperatura controlada al quemar el aislamiento viejo y prueba del núcleo antes y después. Con malas prácticas puede perder uno o varios puntos: chapas recalentadas, menos cobre o rodamientos mal montados.
+</Revision>
+
+<Revision id="m4-l06-r08" tipo="fabricante" severidad="media" confianza="baja" estado="pendiente" motivo="Umbrales orientativos (60 % del precio; retorno menor que la mitad de la vida útil) tomados de guías de eficiencia energética; no son norma y dependen de cada planta.">
+El árbol de la figura resume una regla práctica. El 60 % del precio y la mitad de la vida útil como plazo de retorno son orientativos: cada planta fija los suyos.
+</Revision>
+
+<Figura src="./img/m4-l06-f04.svg" alt="Árbol de decisión para un motor quemado: si el núcleo o el eje están dañados, o ya se rebobinó varias veces, cambiar; si es especial y no hay reemplazo a tiempo, rebobinar con buenas prácticas; si rebobinar cuesta más del 60 % del nuevo, cambiar; si el motor nuevo se paga con la energía en menos de la mitad de su vida útil, cambiar; si no, rebobinar con buenas prácticas." pie="Rebobinar o cambiar: cuatro preguntas en orden. La última se responde con el cálculo del ahorro." />
+
+<Comprueba pregunta="Dos motores iguales se queman: uno mueve una bomba que trabaja 8000 h al año y el otro un portón que trabaja 200 h. ¿En cuál es más probable que convenga cambiar por uno IE3?">En el de la bomba. El ahorro es proporcional a las horas: con 8000 h al año el motor nuevo se paga rápido; con 200 h no se paga nunca y conviene rebobinar.</Comprueba>
+
+## Ejemplo resuelto
+
+<EjemploResuelto titulo="¿Rebobinar o cambiar el motor de un compresor?" verificar={[{expr:'30*0.85', esperado:25.5}, {expr:'25.5/0.90', esperado:28.33}, {expr:'25.5/0.945', esperado:26.98}, {expr:'25.5*(1/0.90-1/0.945)', esperado:1.349}, {expr:'25.5*(1/0.90-1/0.945)*7200', esperado:9714}, {expr:'25.5*(1/0.90-1/0.945)*7200*0.08', esperado:777.1}, {expr:'4200-1500', esperado:2700}, {expr:'2700/(25.5*(1/0.90-1/0.945)*7200*0.08)', esperado:3.47}, {expr:'28.333-26.984', esperado:1.349}]}>
+  <Datos>Compresor con motor de 30 kW (40 HP), 4 polos, 460 V · carga medida: 85 % · 7200 h al año · motor rebobinado: 90,0 % (ensayo del taller) · motor nuevo IE3: 94,5 % de placa · rebobinar: 1500 USD; motor nuevo: 4200 USD · energía: 0,08 USD/kWh. Precios supuestos.</Datos>
+  <Paso n="1" titulo="Calcula la potencia en el eje">$P_{\text{eje}} = 30\ \text{kW} \cdot 0{,}85 = 25{,}5\ \text{kW}$ <Porque>Los dos motores moverían el mismo compresor; se compara con la carga real, no con la de placa.</Porque></Paso>
+  <Paso n="2" titulo="Calcula lo que toma cada motor">$25{,}5 / 0{,}90 = 28{,}33\ \text{kW}$ y $25{,}5 / 0{,}945 = 26{,}98\ \text{kW}$ <Porque>La potencia de entrada es la del eje dividida entre la eficiencia.</Porque></Paso>
+  <Paso n="3" titulo="Saca la diferencia">$\Delta P = 25{,}5 \cdot \left( \dfrac{1}{0{,}90} - \dfrac{1}{0{,}945} \right) = 1{,}349\ \text{kW}$ <Porque>Es la reducción de pérdidas: lo que el motor nuevo deja de convertir en calor.</Porque></Paso>
+  <Paso n="4" titulo="Pasa a energía y a dinero">$\Delta E = 1{,}349\ \text{kW} \cdot 7200\ \text{h} = 9714\ \text{kWh}$ y $9714 \cdot 0{,}08 = 777{,}1\ \text{USD}$ al año</Paso>
+  <Paso n="5" titulo="Calcula el retorno">$R = \dfrac{4200 - 1500}{777{,}1} = 3{,}47$ años <Porque>Lo que hay que recuperar es lo que cuesta de más el motor nuevo frente a rebobinar: 2700 USD.</Porque></Paso>
+  <Resultado>El motor IE3 toma 1,349 kW menos, ahorra 9714 kWh y unos 777 USD al año, y paga su diferencia de precio en unos 3,5 años.</Resultado>
+  <Comprobacion>Por las pérdidas: 28,33 − 26,98 = 1,35 kW ✓. Si el motor dura 15 años, ahorra unos 11 650 USD contra 2700 USD de inversión adicional: 3,47 años es menos de la mitad de esa vida útil: conviene cambiar.</Comprobacion>
+</EjemploResuelto>
+
+## Ahora tú
+
+<EjemploGuiado titulo="El mismo motor en un taller que trabaja poco">
+  <Paso n="1" visible>Mismo caso, pero el compresor trabaja solo 1500 h al año. La diferencia de potencia no cambia: ΔP = 1,349 kW.</Paso>
+  <Paso n="2" oculto respuesta="2024" unidad="kWh" tolerancia="5">Calcula la energía ahorrada al año: $\Delta E = \Delta P \cdot h$.</Paso>
+  <Paso n="3" oculto respuesta="161.9" unidad="USD" tolerancia="0.5">Calcula el ahorro anual con 0,08 USD/kWh.</Paso>
+  <Paso n="4" oculto respuesta="16.7" unidad="años" tolerancia="0.1">Calcula el retorno de los 2700 USD de diferencia.</Paso>
+  <Paso n="5" oculto pregunta="¿Qué decides y por qué?">Rebobinar, con buenas prácticas. El retorno de unos 16,7 años es más largo que la vida útil esperada: con pocas horas, el ahorro no paga la diferencia.</Paso>
+</EjemploGuiado>
+
+## En Venezuela
+
+<EnVenezuela>
+<Revision id="m4-l06-r09" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="Práctica local descrita de forma general; regionalismos «embobinado» y «embobinador».">
+En el país el rebobinado es la reparación más común: los motores nuevos son importados, caros y a veces tardan semanas en llegar. Muchos talleres lo llaman «embobinado», y hay motores en planta con tres o cuatro rebobinados encima.
+</Revision>
+
+<Revision id="m4-l06-r10" tipo="dato-local" severidad="media" confianza="baja" estado="pendiente" motivo="No se encontró una norma venezolana vigente que fije clase mínima de eficiencia para motores; confirmar. Exigencias de la UE (Reglamento 2019/1781) y de EE. UU. (10 CFR 431) resumidas.">
+La Unión Europea y EE. UU. exigen por ley una clase mínima, en general IE3 o NEMA Premium. En Venezuela no hay una exigencia equivalente conocida: la clase la decide quien compra, y llegan motores IE1 que en esos mercados ya no se venden.
+</Revision>
+
+<Revision id="m4-l06-r11" tipo="dato-local" severidad="media" confianza="baja" estado="pendiente" motivo="Estructura de las tarifas industriales de CORPOELEC (cargo por energía, por demanda, moneda) variable; confirmar el pliego vigente.">
+Para el cálculo usa el cargo por energía de tu factura de CORPOELEC, no el total, que incluye la demanda. Si la tarifa local es baja, el retorno se alarga; si la planta genera con su planta eléctrica, el kWh de diésel cuesta mucho más y el cambio se paga antes.
+</Revision>
+
+Pide al taller el informe de la reparación: resistencia de los devanados, aislamiento (M2-L05), corriente en vacío y prueba del núcleo. Sin esos datos, no sabes qué motor te devolvieron.
+</EnVenezuela>
+
+## Seguridad
+
+<Seguridad nivel="advertencia" titulo="Cambiar un motor no es solo atornillarlo">
+- <Revision id="m4-l06-r12" tipo="seguridad" severidad="media" confianza="alta" estado="pendiente" motivo="Principio general de seccionamiento; el procedimiento completo de bloqueo y etiquetado se trata en el módulo 6.">Antes de desconectar el motor viejo, abre el seccionador o el interruptor del circuito aplica bloqueo y etiquetado y comprueba con un detector que no hay tensión en los bornes. El pulsador de paro no aísla. Lo verás en detalle en el módulo 6.</Revision>
+- <Revision id="m4-l06-r13" tipo="normativa" severidad="media" ref="CEN, Sección 430.32(A)(1)" confianza="media" estado="pendiente" motivo="Criterio del NEC 2005/2008 (protección contra sobrecarga con la corriente de placa); confirmar contra el texto del CEN 2009.">El motor nuevo tiene otra corriente de placa: reajusta el relé térmico a partir de ese valor, dentro de los límites que fija el Código Eléctrico Nacional (CEN, FONDONORMA 200:2009) <Norma ref="CEN, Sección 430.32(A)(1)" />.</Revision>
+- <Revision id="m4-l06-r14" tipo="fabricante" severidad="media" confianza="media" estado="pendiente" motivo="Tendencia general de los motores IE3 e IE4 a mayor corriente de arranque; el valor real está en la letra de código y en la hoja del fabricante.">Los motores IE3 e IE4 suelen tener mayor corriente de arranque. Revisa que el guardamotor o el interruptor no disparen al arrancar.</Revision>
+- Un motor de 30 kW pesa varios cientos de kilos: muévelo con equipo de izaje, nunca a mano. Antes de la prueba de giro, coloca las guardas del acople.
+- Medir corriente o potencia en un tablero energizado es trabajo de personal calificado, con EPP y procedimiento.
+</Seguridad>
+
+## Errores comunes
+
+<ErroresComunes>
+- **Calcular el ahorro con $P \cdot (\eta_2 - \eta_1)$** → subestima el resultado. Usa $\Delta P = P_{\text{eje}} \cdot (1/\eta_1 - 1/\eta_2)$: la potencia que toma cada motor es la del eje dividida entre su eficiencia.
+- **Usar la potencia de placa cuando el motor trabaja a carga parcial** → el ahorro se calcula con la potencia real en el eje; mide la carga.
+- **Creer que la clase IE es la eficiencia real del motor** → es el mínimo a plena carga. Usa la eficiencia de placa o de ensayo, y la del taller si fue rebobinado.
+- **Poner un motor más grande «por si acaso»** → trabaja con poca carga, con menos eficiencia y peor factor de potencia.
+- **Olvidar que el motor eficiente gira algo más rápido** → desliza menos. En bombas y ventiladores la potencia crece con el cubo de la velocidad, y eso se come parte del ahorro.
+</ErroresComunes>
+
+## Practica
+
+<Herramienta tipo="calculadora" id="ahorro-por-eficiencia-de-motor">Escribe 30 kW, carga 85 %, 7200 h al año, eficiencias de placa de 90,0 % y 94,5 %, 0,08 USD/kWh e inversión de 2700 USD. Resultado esperado: 1,349 kW, unos 9714 kWh y 777 USD al año, y retorno de 3,47 años. Luego cambia las horas a 1500 y comprueba el retorno de 16,7 años.</Herramienta>
+
+<Autoevaluacion />
+
+## Resumen
+
+<Resumen>
+- Las pérdidas del motor son cobre del estator, rotor, hierro, mecánicas y adicionales; el hierro y las mecánicas casi no cambian con la carga.
+- La IEC 60034-30-1 fija la eficiencia mínima a plena carga de IE1 a IE4; a 60 Hz, NEMA Premium coincide con IE3 desde 1,1 kW.
+- La eficiencia es casi plana de 50 % a 100 % de carga y cae por debajo de 40 %: un motor sobredimensionado desperdicia energía.
+- El ahorro es $\Delta P = P_{\text{eje}} \cdot (1/\eta_1 - 1/\eta_2)$ por las horas de marcha; con muchas horas, la energía domina el costo del ciclo de vida.
+- Rebobinar con buenas prácticas conserva casi toda la eficiencia; cambiar conviene cuando el núcleo está dañado, la reparación es cara o el retorno es corto.
+</Resumen>
+
+## Normas y fuentes
+
+- IEC 60034-30-1:2014 (reemplazada por la edición 2025): clases de eficiencia IE de motores de inducción. Referencia internacional usada en la industria venezolana.
+- IEC 60034-2-1: métodos de ensayo para determinar las pérdidas y la eficiencia. Referencia internacional.
+- IEC 60034-23: reparación, revisión y reacondicionamiento de máquinas eléctricas rotativas. Referencia internacional.
+- ANSI/EASA AR100: práctica recomendada para la reparación de máquinas eléctricas rotativas. Referencia internacional.
+- 10 CFR 431.25 (EE. UU.): niveles NEMA Premium y equivalencia con IE3. Referencia.
+- Código Eléctrico Nacional (CEN, FONDONORMA 200:2009): Sección 430.32, protección del motor contra sobrecarga.
+- Calculadora «Ahorro por eficiencia de motor» del sitio (C13): mismo método de cálculo.

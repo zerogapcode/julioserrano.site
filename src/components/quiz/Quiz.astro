@@ -1,0 +1,824 @@
+---
+/**
+ * Autoevaluación de una lección (quiz.yaml ya validado por quizSchema).
+ * - Build: markdown + KaTeX → HTML (sin KaTeX en el navegador); orden barajado determinista (intento 0).
+ * - Sin JS: cada pregunta trae <details class="quiz-respuesta"> con la respuesta y la explicación.
+ * - Con JS: <quiz-leccion> quita los <details>, muestra «Comprobar», califica (src/lib/quiz/grade.ts),
+ *   mueve el foco al veredicto y al terminar emite window «progreso:quiz» {leccionId, correctas, total, puntaje, aprobado}.
+ * - «encontrar-falla»: el SVG sale de renderEsquema(codigo) de src/lib/ladder/index.ts, cargado con import.meta.glob
+ *   solo cuando hace falta (si el motor no existe, falla únicamente ese quiz, con un mensaje claro).
+ * - Estilos globales con prefijo `.quiz` para ganar a `.prose ul/li/p/strong` (el quiz vive dentro de .prose).
+ */
+import type { Quiz as DatosQuiz, Pregunta } from '../../lib/content/schemas.ts';
+import { mdBloque, mdEnLinea, mdTexto } from '../../lib/quiz/inline-md.ts';
+import { claveDe } from '../../lib/quiz/grade.ts';
+import { ordenPara, semillaPregunta } from '../../lib/quiz/shuffle.ts';
+import { formatearCantidad, formatearNumero, parseUnidad } from '../../lib/quiz/numeric.ts';
+
+/** Esquema DSL → SVG con data-el/data-load. Lanza si el DSL no es válido. */
+type RenderEsquema = (codigo: string, opciones?: { id?: string }) => unknown;
+
+interface Props {
+  /** Datos de getEntry('quizzes', id).data (salida de quizSchema). */
+  quiz: DatosQuiz;
+  /** id de la lección: «<modulo>/<leccion>». */
+  leccionId: string;
+  /**
+   * Opcional (pruebas y vistas previas): sustituye al motor de esquemas. Por defecto se usa
+   * `renderEsquema` de src/lib/ladder/index.ts, cargado solo si hay preguntas «encontrar-falla».
+   */
+  renderEsquema?: RenderEsquema | undefined;
+}
+const { quiz, leccionId, renderEsquema: renderInyectado } = Astro.props;
+
+// Carga perezosa y tolerante (contratos §10: import.meta.glob en .astro): {} si el motor aún no existe.
+// Así solo falla el build de un quiz que de verdad tenga «encontrar-falla», no el de toda página MDX.
+const motorEsquemas = import.meta.glob<{ renderEsquema?: RenderEsquema }>('../../lib/ladder/index.ts');
+
+async function cargarRender(pid: string): Promise<RenderEsquema> {
+  if (renderInyectado) return renderInyectado;
+  const cargar = Object.values(motorEsquemas)[0];
+  if (!cargar)
+    throw new Error(`Quiz «${leccionId}» ${pid}: «encontrar-falla» necesita el motor de esquemas (src/lib/ladder/index.ts), que aún no existe.`);
+  const mod = await cargar();
+  if (typeof mod.renderEsquema !== 'function')
+    throw new Error(`Quiz «${leccionId}» ${pid}: src/lib/ladder/index.ts no exporta renderEsquema(codigo: string): string.`);
+  return mod.renderEsquema;
+}
+
+const total = quiz.preguntas.length;
+const necesarias = Math.ceil(quiz.aprobacion * total - 1e-9);
+const pct = Math.round(quiz.aprobacion * 100);
+const uid = `quiz-${leccionId.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '')}`;
+const LETRAS = 'ABCDEFGH';
+const ENT: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ENT[c]!);
+
+/** Esquema DSL → SVG con data-el (agente B). Acepta string | {svg} | {html}, síncrono o asíncrono. */
+async function svgEsquema(codigo: string, pid: string): Promise<string> {
+  const render = await cargarRender(pid);
+  let r: unknown;
+  try {
+    // id propio por pregunta: dos «encontrar-falla» con el mismo circuito no repiten ids en la página.
+    r = await render(codigo, { id: `${uid}-${pid}-esquema` });
+  } catch (e) {
+    throw new Error(`Quiz «${leccionId}» ${pid}: el esquema no compila: ${(e as Error).message}`);
+  }
+  if (typeof r === 'string') return r;
+  if (r && typeof r === 'object') {
+    const o = r as Record<string, unknown>;
+    // renderEsquema de src/lib/ladder no lanza: devuelve { errores } con línea y mensaje.
+    const errores = Array.isArray(o['errores']) ? (o['errores'] as { linea?: number; mensaje?: string }[]) : [];
+    if (errores.length)
+      throw new Error(
+        `Quiz «${leccionId}» ${pid}: el esquema no compila: ${errores.map((e) => (e.mensaje ? `línea ${e.linea ?? '?'}: ${e.mensaje}` : String(e))).join('; ')}`,
+      );
+    for (const k of ['svg', 'html']) if (typeof o[k] === 'string') return o[k] as string;
+  }
+  throw new Error(`Quiz «${leccionId}» ${pid}: renderEsquema no devolvió un SVG.`);
+}
+
+interface Item { i: number; html: string; texto: string; el?: string | undefined }
+interface Retro { clave: string; op: string; html: string }
+interface Vista {
+  p: Pregunta;
+  k: number;
+  qid: string;
+  enunciado: string;
+  explicacion: string;
+  solucion: string;
+  retros: Retro[];
+  /** Opciones, candidatos, «Verdadero/Falso», elementos de «ordenar» o columna derecha de «relacionar» (orden de presentación). */
+  items: Item[];
+  /** «relacionar»: columna izquierda (orden original). */
+  izq: Item[];
+  sintoma: string;
+  svg: string;
+  unidad: string;
+  /** «numerica»: mostrar el botón ± (el teclado inputmode="decimal" de iOS no tiene signo menos). */
+  signo: boolean;
+}
+
+/** Magnitudes con signo habitual (ángulo de desfase, potencia reactiva). */
+const CON_SIGNO = new Set(['°', 'var']);
+
+async function vista(p: Pregunta, k: number): Promise<Vista> {
+  const semilla = semillaPregunta(leccionId, p.id);
+  const v: Vista = {
+    p, k, qid: `${uid}-${p.id}`, enunciado: mdEnLinea(p.enunciado), explicacion: mdBloque(p.explicacion),
+    solucion: '', retros: [], items: [], izq: [], sintoma: '', svg: '', unidad: '', signo: false,
+  };
+  const presentar = <T,>(xs: T[]) => ordenPara(p.tipo, xs.length, semilla, 0).map((i) => xs[i]!);
+  switch (p.tipo) {
+    case 'opcion-unica':
+    case 'opcion-multiple': {
+      const ops = p.opciones.map((o, i) => ({ i, html: mdEnLinea(o.texto), texto: '', correcta: o.correcta, retro: o.retro }));
+      v.items = presentar(ops);
+      v.retros = ops.map((o) => ({ clave: String(o.i), op: o.html, html: mdBloque(o.retro) }));
+      const ok = ops.filter((o) => o.correcta);
+      v.solucion = p.tipo === 'opcion-unica'
+        ? `<p><strong>Respuesta correcta:</strong> ${ok[0]?.html ?? ''}</p>`
+        : `<p><strong>Respuestas correctas:</strong></p><ul>${ok.map((o) => `<li>${o.html}</li>`).join('')}</ul>`;
+      break;
+    }
+    case 'encontrar-falla': {
+      const cs = p.candidatos.map((c, i) => ({ i, html: esc(c.etiqueta), texto: c.etiqueta, el: c.id, correcta: c.correcta, retro: c.retro }));
+      v.items = presentar(cs);
+      v.retros = cs.map((c) => ({ clave: String(c.i), op: c.html, html: mdBloque(c.retro) }));
+      v.solucion = `<p><strong>Elemento defectuoso:</strong> ${cs.find((c) => c.correcta)?.html ?? ''}</p>`;
+      v.sintoma = mdBloque(p.sintoma);
+      v.svg = await svgEsquema(p.esquema, p.id);
+      break;
+    }
+    case 'verdadero-falso':
+      v.items = [{ i: 0, html: 'Verdadero', texto: 'Verdadero' }, { i: 1, html: 'Falso', texto: 'Falso' }];
+      v.solucion = `<p><strong>Respuesta:</strong> ${p.respuesta ? 'Verdadero' : 'Falso'}.</p>`;
+      if (p.retroVerdadero) v.retros.push({ clave: '0', op: 'Si respondes «Verdadero»:', html: mdBloque(p.retroVerdadero) });
+      if (p.retroFalso) v.retros.push({ clave: '1', op: 'Si respondes «Falso»:', html: mdBloque(p.retroFalso) });
+      break;
+    case 'numerica': {
+      const r = p.respuesta;
+      v.unidad = r.unidad;
+      // No depende solo del signo de la respuesta (no se debe delatar): también de los errores y de la magnitud.
+      v.signo = r.valor < 0 || p.erroresComunes.some((e) => e.valor < 0) || CON_SIGNO.has(parseUnidad(r.unidad)?.canon ?? '');
+      const tol = 'abs' in r.tolerancia ? formatearCantidad(r.tolerancia.abs, r.unidad) : `${formatearNumero(r.tolerancia.rel * 100)} %`;
+      v.solucion = `<p><strong>Respuesta:</strong> ${esc(formatearCantidad(r.valor, r.unidad, r.decimales))} <span class="quiz-tol">(se acepta ±${esc(tol)})</span></p>`;
+      v.retros = p.erroresComunes.map((e, i) => ({
+        clave: `e${i}`, op: `Si obtuviste ${esc(formatearCantidad(e.valor, r.unidad))}:`, html: mdBloque(e.retro),
+      }));
+      break;
+    }
+    case 'ordenar': {
+      const els = p.elementos.map((e, i) => ({ i, html: mdEnLinea(e), texto: mdTexto(e) }));
+      v.items = presentar(els);
+      v.solucion = `<p><strong>Orden correcto:</strong></p><ol>${els.map((e) => `<li>${e.html}</li>`).join('')}</ol>`;
+      break;
+    }
+    case 'relacionar': {
+      v.izq = p.pares.map((x, i) => ({ i, html: mdEnLinea(x.izquierda), texto: mdTexto(x.izquierda) }));
+      const der = p.pares.map((x, i) => ({ i, html: mdEnLinea(x.derecha), texto: mdTexto(x.derecha) }));
+      v.items = presentar(der);
+      v.solucion = `<p><strong>Pares correctos:</strong></p><ul>${der.map((d, i) => `<li>${v.izq[i]!.html} → ${d.html}</li>`).join('')}</ul>`;
+      break;
+    }
+  }
+  return v;
+}
+
+const vistas = await Promise.all(quiz.preguntas.map((p, k) => vista(p, k)));
+const datos = {
+  leccionId,
+  aprobacion: quiz.aprobacion,
+  preguntas: quiz.preguntas.map((p) => ({ id: p.id, semilla: semillaPregunta(leccionId, p.id), clave: claveDe(p) })),
+};
+const json = JSON.stringify(datos).replace(/</g, '\\u003c');
+const ICO_ARRIBA = '<svg class="quiz-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
+const ICO_ABAJO = '<svg class="quiz-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
+---
+
+<quiz-leccion class="quiz" data-leccion={leccionId}>
+  <p class="quiz-intro">
+    {total} preguntas. Para aprobar necesitas {necesarias} de {total} ({pct}&nbsp;%).
+    <span class="quiz-js" hidden>Responde cada pregunta y pulsa «Comprobar».</span>
+  </p>
+  <ol class="quiz-lista">
+    {vistas.map((v) => (
+      <li class="quiz-item" id={v.qid} data-pid={v.p.id} data-tipo={v.p.tipo} tabindex="-1">
+        <fieldset class="quiz-pregunta">
+          <legend class="quiz-leyenda">
+            <span class="quiz-cab">
+              <span class="quiz-num">Pregunta {v.k + 1} de {total}</span>
+              {v.p.repasoDe && <span class="quiz-repaso">Repaso · {v.p.repasoDe}</span>}
+              <span class="visually-hidden">: </span>
+            </span>
+            <span class="quiz-enunciado" set:html={v.enunciado} />
+          </legend>
+
+          {v.p.tipo === 'encontrar-falla' && (
+            <Fragment>
+              <div class="quiz-sintoma"><p class="quiz-etq">Síntoma</p><Fragment set:html={v.sintoma} /></div>
+              <figure class="quiz-esquema">
+                <Fragment set:html={v.svg} />
+                <figcaption class="quiz-ayuda quiz-js" hidden>Elige el elemento en la lista o tócalo en el esquema.</figcaption>
+              </figure>
+            </Fragment>
+          )}
+
+          {v.p.tipo === 'opcion-multiple' && <p class="quiz-ayuda">Marca todas las que correspondan.</p>}
+
+          {(v.p.tipo === 'opcion-unica' || v.p.tipo === 'opcion-multiple' || v.p.tipo === 'encontrar-falla' || v.p.tipo === 'verdadero-falso') && (
+            <ul class:list={['quiz-ops', { 'quiz-vf': v.p.tipo === 'verdadero-falso' }]}>
+              {v.items.map((o) => (
+                <li class="quiz-op" data-i={o.i}>
+                  <label class="quiz-op-fila">
+                    <input
+                      type={v.p.tipo === 'opcion-multiple' ? 'checkbox' : 'radio'}
+                      name={v.p.tipo === 'opcion-multiple' ? `${v.qid}-c${o.i}` : `${v.qid}-r`}
+                      value={o.i}
+                      data-el={o.el}
+                    />
+                    <span class="quiz-op-texto" set:html={o.html} />
+                  </label>
+                  <span class="quiz-marca" hidden></span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {v.p.tipo === 'numerica' && (
+            <div class="quiz-num-campo">
+              <label class="quiz-num-etq" for={`${v.qid}-n`}>Tu respuesta{v.unidad && ` en ${v.unidad}`}</label>
+              <div class="quiz-num-fila">
+                {v.signo && (
+                  <button type="button" class="quiz-signo quiz-js" data-signo aria-controls={`${v.qid}-n`} hidden>
+                    ±<span class="visually-hidden"> Cambiar signo</span>
+                  </button>
+                )}
+                <input
+                  id={`${v.qid}-n`}
+                  class="quiz-num-input"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  aria-describedby={`${v.qid}-ayuda`}
+                />
+                {v.unidad && <span class="quiz-unidad" aria-hidden="true">{v.unidad}</span>}
+              </div>
+              <p class="quiz-ayuda" id={`${v.qid}-ayuda`}>
+                Usa coma decimal, por ejemplo {formatearCantidad(12.5, v.unidad)}.{v.unidad && ' No hace falta escribir la unidad.'}
+                {v.signo && <span class="quiz-js" hidden> Para un valor negativo, pulsa ± o escribe el signo menos.</span>}
+              </p>
+            </div>
+          )}
+
+          {v.p.tipo === 'ordenar' && (
+            <Fragment>
+              <p class="quiz-ayuda quiz-js" hidden>Usa «Subir» y «Bajar» para poner los pasos en orden.</p>
+              <ol class="quiz-orden" data-orden>
+                {v.items.map((e) => (
+                  <li class="quiz-orden-item" data-i={e.i} data-t={e.texto}>
+                    <span class="quiz-orden-texto" set:html={e.html} />
+                    <span class="quiz-orden-btns quiz-js" hidden>
+                      <button type="button" class="quiz-mini" data-mover="-1" aria-label={`Subir: ${e.texto}`}><Fragment set:html={ICO_ARRIBA} />Subir</button>
+                      <button type="button" class="quiz-mini" data-mover="1" aria-label={`Bajar: ${e.texto}`}><Fragment set:html={ICO_ABAJO} />Bajar</button>
+                    </span>
+                    <span class="quiz-marca" hidden></span>
+                  </li>
+                ))}
+              </ol>
+            </Fragment>
+          )}
+
+          {v.p.tipo === 'relacionar' && (
+            <div class="quiz-rel">
+              <div class="quiz-rel-opciones">
+                <p class="quiz-etq" id={`${v.qid}-der`}>Opciones</p>
+                <ul class="quiz-rel-der">
+                  {v.items.map((d, pos) => (
+                    <li data-j={d.i} data-t={d.texto}>
+                      <span class="quiz-rel-letra">{LETRAS[pos]}</span>
+                      <span class="quiz-rel-texto" set:html={d.html} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <ul class="quiz-rel-izq">
+                {v.izq.map((z) => (
+                  <li class="quiz-rel-fila" data-i={z.i}>
+                    <label class="quiz-rel-etq" for={`${v.qid}-s${z.i}`} set:html={z.html} />
+                    <select id={`${v.qid}-s${z.i}`} class="quiz-select">
+                      <option value="">Elige una opción</option>
+                      {v.items.map((d, pos) => <option value={d.i}>{LETRAS[pos]} · {d.texto}</option>)}
+                    </select>
+                    <span class="quiz-marca" hidden></span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </fieldset>
+
+        <div class="quiz-acciones quiz-js" hidden>
+          <button type="button" class="btn quiz-comprobar">Comprobar</button>
+        </div>
+        <div class="quiz-resultado" aria-live="polite"></div>
+
+        <details class="quiz-respuesta" data-pagefind-ignore>
+          <summary>Ver respuesta</summary>
+          <div class="quiz-respuesta-cuerpo">
+            <div class="quiz-solucion" data-solucion set:html={v.solucion} />
+            {v.retros.length > 0 && (
+              <ul class="quiz-retros">
+                {v.retros.map((r) => (
+                  <li data-retro={r.clave}>
+                    <div class="quiz-retro-op" set:html={r.op} />
+                    <div class="quiz-retro-texto" set:html={r.html} />
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div class="quiz-explicacion" data-explicacion>
+              <p class="quiz-etq">Explicación</p>
+              <Fragment set:html={v.explicacion} />
+            </div>
+          </div>
+        </details>
+      </li>
+    ))}
+  </ol>
+  <p class="quiz-estado quiz-js" hidden></p>
+  <div class="quiz-final" aria-live="polite"></div>
+  <p class="quiz-anuncio visually-hidden" aria-live="polite"></p>
+  <script is:inline type="application/json" class="quiz-datos" set:html={json} />
+</quiz-leccion>
+
+<script>
+  import { calificar, calificarTotal, type Clave, type Marca, type Respuesta, type Resultado } from '../../lib/quiz/grade.ts';
+  import { ordenPara } from '../../lib/quiz/shuffle.ts';
+
+  interface Datos { leccionId: string; aprobacion: number; preguntas: { id: string; semilla: string; clave: Clave }[] }
+  interface Q {
+    li: HTMLElement; fs: HTMLFieldSetElement; btn: HTMLElement; out: HTMLElement; clave: Clave; semilla: string;
+    retros: Record<string, string>; sol: string; exp: string; hecho: boolean; ok: boolean;
+  }
+
+  const ico = (d: string) =>
+    `<svg class="quiz-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`;
+  const BIEN = ico('M4 12l5 5L20 6');
+  const MAL = ico('M6 6l12 12M18 6L6 18');
+  const AVISO = ico('M12 3v12M12 18v3');
+  const LETRAS = 'ABCDEFGH';
+  const ENT: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ENT[c]!);
+  const all = <T extends Element = HTMLElement>(r: ParentNode, s: string) => [...r.querySelectorAll<T>(s)];
+  const SVG_EL = '.quiz-esquema [data-el], .quiz-esquema [data-load]';
+  const elId = (e: Element) => e.getAttribute('data-el') ?? e.getAttribute('data-load');
+
+  /** Zona de toque transparente (caja del elemento + 6 unidades) para que no haya que acertar a un trazo fino. */
+  function zona(e: SVGGraphicsElement) {
+    try {
+      const b = e.getBBox();
+      if (!b.width && !b.height) return;
+      const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      const p = 6;
+      for (const [k, v] of [['x', b.x - p], ['y', b.y - p], ['width', b.width + 2 * p], ['height', b.height + 2 * p]] as const)
+        r.setAttribute(k, String(v));
+      r.setAttribute('class', 'quiz-zona');
+      if (e.tagName === 'g') e.prepend(r);
+      else {
+        for (const a of ['data-el', 'data-load']) if (e.hasAttribute(a)) r.setAttribute(a, e.getAttribute(a)!);
+        r.classList.add('quiz-blanco');
+        e.before(r);
+      }
+    } catch {
+      /* SVG sin renderizar: se queda sin zona ampliada */
+    }
+  }
+
+  class QuizLeccion extends HTMLElement {
+    qs: Q[] = [];
+    datos?: Datos;
+    intento = 0;
+
+    connectedCallback() {
+      const raw = this.querySelector('.quiz-datos')?.textContent;
+      if (this.qs.length || !raw) return;
+      const datos: Datos = JSON.parse(raw);
+      this.datos = datos;
+      this.qs = datos.preguntas.map((d) => {
+        const li = this.querySelector<HTMLElement>(`[data-pid="${d.id}"]`)!;
+        const det = li.querySelector('details.quiz-respuesta')!;
+        const retros: Record<string, string> = {};
+        all(det, '[data-retro]').forEach((e) => (retros[e.dataset.retro!] = e.querySelector('.quiz-retro-texto')!.innerHTML));
+        const q: Q = {
+          li, fs: li.querySelector('fieldset')!, btn: li.querySelector('.quiz-comprobar')!, out: li.querySelector('.quiz-resultado')!,
+          clave: d.clave, semilla: d.semilla, retros, sol: det.querySelector('[data-solucion]')!.innerHTML,
+          exp: det.querySelector('[data-explicacion]')!.innerHTML, hecho: false, ok: false,
+        };
+        det.remove();
+        const ids = new Set(all<HTMLInputElement>(q.fs, 'input[data-el]').map((x) => x.dataset.el));
+        all<SVGGraphicsElement>(q.fs, SVG_EL).forEach((e) => {
+          if (!ids.has(elId(e) ?? '')) return;
+          e.classList.add('quiz-blanco');
+          zona(e);
+        });
+        return q;
+      });
+      all(this, '.quiz-js').forEach((e) => (e.hidden = false));
+      for (const t of ['click', 'change', 'keydown']) this.addEventListener(t, this);
+      this.estado();
+    }
+
+    handleEvent(ev: Event) {
+      const t = ev.target as Element;
+      if (ev.type === 'click' && t.closest('.quiz-reintentar')) {
+        this.reiniciar();
+        return;
+      }
+      const q = this.qs.find((x) => x.li.contains(t));
+      if (!q || q.hecho) return;
+      if (ev.type === 'change') {
+        this.resaltar(q);
+        return;
+      }
+      if (ev.type === 'keydown') {
+        if ((ev as KeyboardEvent).key === 'Enter' && t.matches('.quiz-num-input')) {
+          ev.preventDefault();
+          this.comprobar(q);
+        }
+        return;
+      }
+      if (t.closest('.quiz-comprobar')) {
+        this.comprobar(q);
+        return;
+      }
+      if (t.closest('[data-signo]')) {
+        this.signo(q);
+        return;
+      }
+      const mov = t.closest<HTMLElement>('[data-mover]');
+      if (mov) {
+        this.mover(mov);
+        return;
+      }
+      const blanco = t.closest('.quiz-blanco');
+      if (blanco) {
+        const x = all<HTMLInputElement>(q.fs, 'input[data-el]').find((i) => i.dataset.el === elId(blanco));
+        if (!x) return;
+        x.checked = true;
+        this.resaltar(q);
+        this.anunciar(`Elegiste: ${x.closest('label')!.textContent!.trim()}.`);
+      }
+    }
+
+    respuesta(q: Q): Respuesta {
+      const fs = q.fs;
+      switch (q.clave.tipo) {
+        case 'verdadero-falso': {
+          const x = fs.querySelector<HTMLInputElement>('input:checked');
+          return x ? x.value === '0' : null;
+        }
+        case 'numerica':
+          return fs.querySelector('input')!.value;
+        case 'ordenar':
+          return all(fs, '[data-orden] > li').map((li) => +li.dataset.i!);
+        case 'relacionar':
+          return all<HTMLSelectElement>(fs, 'select').map((s) => (s.value === '' ? null : +s.value));
+        default:
+          return all<HTMLInputElement>(fs, 'input:checked').map((x) => +x.value);
+      }
+    }
+
+    comprobar(q: Q) {
+      const r = calificar(q.clave, this.respuesta(q));
+      if (!r.completa) {
+        q.out.innerHTML = `<p class="quiz-aviso">${AVISO}<span>${esc(r.mensaje)}</span></p>`;
+        return;
+      }
+      q.hecho = true;
+      q.ok = r.correcta;
+      // Deshabilitar el fieldset le quita el foco al control activo (p. ej., Enter en la numérica):
+      // por eso, tras pintar el informe, el foco va SIEMPRE al veredicto (arquitectura §5).
+      q.fs.disabled = true;
+      q.btn.setAttribute('aria-disabled', 'true');
+      q.li.dataset.estado = r.correcta ? 'bien' : 'mal';
+      this.marcar(q, r);
+      q.out.innerHTML = this.informe(q, r);
+      this.estado();
+      q.out.querySelector<HTMLElement>('.quiz-veredicto')?.focus();
+    }
+
+    signo(q: Q) {
+      const x = q.fs.querySelector<HTMLInputElement>('.quiz-num-input');
+      if (!x) return;
+      const v = x.value.trim();
+      x.value = /^[-\u2212\u2013]/.test(v) ? v.replace(/^[-\u2212\u2013]\s*/, '') : `-${v}`;
+      x.focus();
+      x.setSelectionRange(x.value.length, x.value.length);
+    }
+
+    etiqueta(q: Q, i: number, m: Marca): string {
+      const tipo = q.clave.tipo;
+      if (tipo === 'ordenar') return m === 'bien' ? 'En su lugar' : `Va en la posición ${i + 1}`;
+      if (tipo === 'relacionar') {
+        if (m === 'bien') return 'Correcto';
+        const pos = all(q.fs, '.quiz-rel-der > li').findIndex((li) => li.dataset.j === String(i));
+        return `Incorrecto: es la ${LETRAS[pos]}`;
+      }
+      if (m === 'omitida') return tipo === 'opcion-multiple' ? 'Te faltó marcarla' : 'Era la correcta';
+      return m === 'bien' ? 'Correcta' : 'Incorrecta';
+    }
+
+    marcar(q: Q, r: Resultado) {
+      for (const [k, m] of Object.entries(r.marcas)) {
+        const span = q.fs.querySelector<HTMLElement>(`[data-i="${k}"] > .quiz-marca`);
+        if (!span) continue;
+        span.dataset.marca = m;
+        span.innerHTML = `${m === 'mal' ? MAL : BIEN}<span>${this.etiqueta(q, +k, m)}</span>`;
+        span.hidden = false;
+      }
+    }
+
+    informe(q: Q, r: Resultado): string {
+      const ok = r.correcta;
+      // Espacios entre bloques: el texto de la zona aria-live (y textContent) queda «Correcto. Tu respuesta…»,
+      // no «CorrectoTu respuesta…». En flex/bloque no se ven.
+      let h = `<p class="quiz-veredicto" tabindex="-1" data-estado="${ok ? 'bien' : 'mal'}">${ok ? BIEN : MAL}<strong>${ok ? 'Correcto' : 'Incorrecto'}</strong>${r.mensaje ? ` <span>${esc(r.mensaje)}</span>` : ''}</p>`;
+      const retro = (clave: string, titulo: string) => {
+        const html = q.retros[clave];
+        if (html) h += ` <div class="quiz-retro-item"><p class="quiz-retro-op">${titulo}</p> ${html}</div>`;
+      };
+      const tipo = q.clave.tipo;
+      if (tipo === 'numerica') {
+        const n = r.numerica!;
+        if (n.errorComun !== null) retro(`e${n.errorComun}`, 'Error frecuente');
+        if (n.aviso) h += ` <p class="quiz-nota">${esc(n.aviso)}</p>`;
+      } else if (tipo !== 'ordenar' && tipo !== 'relacionar') {
+        // En el orden en que se ven las opciones.
+        for (const op of all(q.fs, '.quiz-op')) {
+          const k = op.dataset.i!;
+          const m = r.marcas[+k];
+          if (!m || (m === 'omitida' && tipo !== 'opcion-multiple')) continue;
+          retro(k, `${m === 'omitida' ? 'Te faltó' : 'Tu respuesta'}: ${op.querySelector('.quiz-op-texto')?.innerHTML ?? ''}`);
+        }
+      }
+      return `${h} <div class="quiz-solucion">${q.sol}</div> <div class="quiz-explicacion">${q.exp}</div>`;
+    }
+
+    mover(btn: HTMLElement) {
+      const li = btn.closest('li')!;
+      const ol = li.parentElement!;
+      const sube = btn.dataset.mover === '-1';
+      const vecino = sube ? li.previousElementSibling : li.nextElementSibling;
+      const texto = li.dataset.t ?? '';
+      if (!vecino) {
+        this.anunciar(`Ya está en la ${sube ? 'primera' : 'última'} posición.`);
+        return;
+      }
+      ol.insertBefore(li, sube ? vecino : vecino.nextElementSibling);
+      btn.focus();
+      this.anunciar(`«${texto}»: posición ${[...ol.children].indexOf(li) + 1} de ${ol.children.length}.`);
+    }
+
+    resaltar(q: Q) {
+      const sel = q.fs.querySelector<HTMLInputElement>('input[data-el]:checked')?.dataset.el;
+      all(q.fs, SVG_EL).forEach((e) => e.classList.toggle('quiz-elegido', !!sel && elId(e) === sel));
+    }
+
+    anunciar(msg: string) {
+      const a = this.querySelector('.quiz-anuncio');
+      if (a) a.textContent = msg;
+    }
+
+    estado() {
+      const hechas = this.qs.filter((q) => q.hecho).length;
+      const n = this.qs.length;
+      const est = this.querySelector('.quiz-estado');
+      if (est) est.textContent = `Comprobadas: ${hechas} de ${n}.`;
+      const fin = this.querySelector<HTMLElement>('.quiz-final')!;
+      if (hechas < n || !this.datos) {
+        fin.innerHTML = '';
+        return;
+      }
+      const t = calificarTotal(this.qs.filter((q) => q.ok).length, n, this.datos.aprobacion);
+      fin.innerHTML = `<div class="quiz-resumen" data-estado="${t.aprobado ? 'bien' : 'mal'}"><p class="quiz-etq">Resultado</p><p class="quiz-marcador">${t.aprobado ? BIEN : MAL}<strong>${t.texto}</strong></p><p>${
+        t.aprobado
+          ? 'Dominas lo esencial de esta lección. Si quieres, repasa las explicaciones antes de seguir.'
+          : `Necesitas ${t.necesarias} de ${t.total} para aprobar. Repasa las explicaciones y vuelve a intentarlo.`
+      }</p><button type="button" class="btn quiz-reintentar">Reintentar</button></div>`;
+      window.dispatchEvent(
+        new CustomEvent('progreso:quiz', {
+          detail: { leccionId: this.datos.leccionId, correctas: t.correctas, total: t.total, puntaje: t.puntaje, aprobado: t.aprobado },
+        }),
+      );
+    }
+
+    barajar(q: Q) {
+      const c = q.clave;
+      const cont = q.fs.querySelector('.quiz-ops, [data-orden], .quiz-rel-der');
+      if (!cont || c.tipo === 'verdadero-falso' || c.tipo === 'numerica') return;
+      const items = [...cont.children] as HTMLElement[];
+      const clave = c.tipo === 'relacionar' ? 'j' : 'i';
+      const de = (k: number) => items.find((e) => e.dataset[clave] === String(k))!;
+      const perm = ordenPara(c.tipo, items.length, q.semilla, this.intento, items.map((e) => +e.dataset[clave]!));
+      perm.forEach((k) => cont.append(de(k)));
+      if (c.tipo !== 'relacionar') return;
+      perm.forEach((j, pos) => (de(j).querySelector('.quiz-rel-letra')!.textContent = LETRAS[pos]!));
+      all<HTMLSelectElement>(q.fs, 'select').forEach((s) =>
+        s.replaceChildren(s.options[0]!, ...perm.map((j, pos) => new Option(`${LETRAS[pos]} · ${de(j).dataset.t}`, String(j)))),
+      );
+    }
+
+    reiniciar() {
+      this.intento++;
+      for (const q of this.qs) {
+        q.hecho = q.ok = false;
+        q.fs.disabled = false;
+        q.btn.removeAttribute('aria-disabled');
+        q.out.innerHTML = '';
+        delete q.li.dataset.estado;
+        all(q.fs, '.quiz-marca').forEach((m) => {
+          m.hidden = true;
+          m.textContent = '';
+        });
+        all<HTMLInputElement>(q.fs, 'input').forEach((x) => {
+          x.checked = false;
+          if (x.type === 'text') x.value = '';
+        });
+        all<HTMLSelectElement>(q.fs, 'select').forEach((s) => (s.value = ''));
+        this.barajar(q);
+        this.resaltar(q);
+      }
+      this.estado();
+      this.anunciar('Quiz reiniciado. Las opciones cambiaron de orden.');
+      this.qs[0]?.li.focus();
+    }
+  }
+
+  if (!customElements.get('quiz-leccion')) customElements.define('quiz-leccion', QuizLeccion);
+</script>
+
+<style is:global>
+  /* El quiz se muestra dentro de <div class="prose"> (Autoevaluacion va en el MDX) y prose.css trae
+     `.prose ul/ol/li/p/strong` (especificidad 0,1,1). Todas las reglas llevan el prefijo `.quiz`
+     (0,2,0 o más) para ganar sin depender del orden de carga de las hojas. */
+  .quiz { display: block; margin: 16px 0 8px; }
+  .quiz .quiz-lista, .quiz .quiz-ops, .quiz .quiz-orden, .quiz .quiz-rel-der, .quiz .quiz-rel-izq, .quiz .quiz-retros {
+    list-style: none; margin: 0; padding: 0;
+  }
+  .quiz .quiz-item, .quiz .quiz-op, .quiz .quiz-orden-item, .quiz .quiz-rel-der > li, .quiz .quiz-rel-fila, .quiz .quiz-retros > li {
+    margin: 0; padding: 0;
+  }
+  .quiz .quiz-intro { margin: 0 0 20px; color: var(--muted); font-size: 16px; }
+  .quiz .quiz-lista { display: flex; flex-direction: column; gap: 20px; }
+  .quiz .quiz-item { background: var(--card); border: 1px solid var(--line); padding: 20px 16px; min-width: 0; }
+  .quiz .quiz-item:focus { outline: none; }
+  .quiz .quiz-item:focus-visible { outline: var(--focus); outline-offset: 3px; }
+  .quiz .quiz-item[data-estado='bien'] { border-color: var(--ok); }
+  .quiz .quiz-item[data-estado='mal'] { border-color: var(--fault); }
+  .quiz .quiz-pregunta { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .quiz .quiz-leyenda { float: left; width: 100%; padding: 0; margin: 0 0 14px; font-size: 18px; font-weight: 500; line-height: 1.5; }
+  .quiz .quiz-leyenda ~ * { clear: both; }
+  .quiz .quiz-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 6px; }
+  .quiz .quiz-num { font-family: var(--mono); font-size: 13px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .quiz .quiz-repaso {
+    border: 1px solid var(--line-3); padding: 2px 8px; font-family: var(--mono); font-size: 12px; font-weight: 400;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2);
+  }
+  .quiz .quiz-enunciado { display: block; }
+  .quiz .quiz-ayuda { margin: 0 0 12px; font-size: 15px; color: var(--muted); }
+  .quiz .quiz-etq { margin: 0 0 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .quiz .quiz-ico { flex: none; }
+
+  /* opciones, verdadero-falso, candidatos */
+  .quiz .quiz-ops { display: flex; flex-direction: column; gap: 8px; }
+  .quiz .quiz-vf { flex-direction: row; flex-wrap: wrap; }
+  .quiz .quiz-vf .quiz-op { flex: 1 1 140px; }
+  .quiz .quiz-op { display: flex; flex-wrap: wrap; align-items: center; border: 1px solid var(--line-2); background: var(--panel); }
+  .quiz .quiz-op:has(input:checked) { border-color: var(--accent); background: var(--card-open); }
+  .quiz .quiz-op:has(input:focus-visible) { outline: var(--focus); outline-offset: 2px; }
+  .quiz .quiz-op-fila { flex: 1 1 220px; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; cursor: pointer; }
+  .quiz .quiz-op-fila input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--accent); cursor: inherit; }
+  .quiz .quiz-op-fila input:focus-visible { outline: none; }
+  .quiz .quiz-pregunta:disabled .quiz-op-fila { cursor: default; }
+  .quiz .quiz-op-texto { min-width: 0; overflow-wrap: anywhere; }
+  .quiz .quiz-marca {
+    display: inline-flex; align-items: center; gap: 6px; padding: 0 14px 10px; font-family: var(--mono); font-size: 13px;
+    letter-spacing: .04em; text-transform: uppercase; color: var(--fg-2);
+  }
+  .quiz .quiz-marca[hidden] { display: none; }
+  .quiz .quiz-marca[data-marca='bien'] { color: var(--ok); }
+  .quiz .quiz-marca[data-marca='mal'] { color: var(--fault); }
+  @media (min-width: 600px) {
+    .quiz .quiz-item { padding: 24px; }
+    .quiz .quiz-marca { padding: 0 14px; }
+  }
+
+  /* numérica */
+  .quiz .quiz-num-campo { display: flex; flex-direction: column; gap: 8px; }
+  .quiz .quiz-num-etq { font-weight: 500; }
+  .quiz .quiz-num-fila { display: flex; max-width: 380px; }
+  .quiz .quiz-num-input {
+    flex: 1 1 auto; min-width: 0; height: 52px; padding: 0 14px; background: var(--input); color: var(--fg);
+    border: 1px solid var(--field-border); border-radius: 0; font-family: var(--mono); font-size: 18px;
+  }
+  .quiz .quiz-num-input:focus-visible { outline: var(--focus); outline-offset: 2px; }
+  .quiz .quiz-signo {
+    flex: none; min-width: 52px; height: 52px; padding: 0 12px; background: var(--card); color: var(--fg);
+    border: 1px solid var(--field-border); border-right: 0; border-radius: 0; cursor: pointer; font-family: var(--mono); font-size: 20px;
+  }
+  .quiz .quiz-signo[hidden] { display: none; }
+  .quiz .quiz-signo:hover:not(:disabled) { border-color: var(--accent); }
+  .quiz .quiz-signo:focus-visible { outline: var(--focus); outline-offset: 2px; position: relative; }
+  .quiz .quiz-unidad {
+    display: flex; align-items: center; padding: 0 14px; border: 1px solid var(--field-border); border-left: 0;
+    background: var(--panel); font-family: var(--mono); color: var(--fg-2);
+  }
+  .quiz .quiz-num-campo .quiz-ayuda { margin: 0; }
+
+  /* ordenar */
+  .quiz .quiz-orden { counter-reset: quiz-paso; display: flex; flex-direction: column; gap: 8px; }
+  .quiz .quiz-orden-item {
+    counter-increment: quiz-paso; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 12px;
+    padding: 10px 12px; border: 1px solid var(--line-2); background: var(--panel);
+  }
+  .quiz .quiz-orden-item::before { content: counter(quiz-paso); min-width: 2ch; font-family: var(--mono); color: var(--accent); }
+  .quiz .quiz-orden-texto { min-width: 0; overflow-wrap: anywhere; }
+  .quiz .quiz-orden-btns { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; }
+  .quiz .quiz-orden-btns[hidden] { display: none; }
+  .quiz .quiz-orden-item .quiz-marca { grid-column: 1 / -1; padding: 0; }
+  .quiz .quiz-mini {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 12px;
+    background: var(--card); border: 1px solid var(--line-3); color: var(--fg); cursor: pointer;
+    font-family: var(--mono); font-size: 13px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .quiz .quiz-mini:hover:not(:disabled) { border-color: var(--accent); }
+  @media (min-width: 600px) {
+    .quiz .quiz-orden-item { grid-template-columns: auto 1fr auto; }
+    .quiz .quiz-orden-btns { grid-column: auto; }
+  }
+
+  /* relacionar */
+  .quiz .quiz-rel { display: grid; gap: 16px; }
+  .quiz .quiz-rel-der, .quiz .quiz-rel-izq { display: flex; flex-direction: column; gap: 8px; }
+  .quiz .quiz-rel-der > li { display: flex; align-items: baseline; gap: 10px; padding: 8px 12px; border: 1px solid var(--line-2); background: var(--panel); }
+  .quiz .quiz-rel-letra { flex: none; font-family: var(--mono); font-weight: 500; color: var(--accent); }
+  .quiz .quiz-rel-fila { display: flex; flex-direction: column; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .quiz .quiz-rel-etq { font-weight: 500; }
+  .quiz .quiz-select {
+    width: 100%; max-width: 100%; min-height: 48px; padding: 0 12px; background: var(--input); color: var(--fg);
+    border: 1px solid var(--field-border); border-radius: 0; font-size: 16px;
+  }
+  .quiz .quiz-rel-fila .quiz-marca { padding: 0; }
+  @media (min-width: 760px) {
+    .quiz .quiz-rel { grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+
+  /* encontrar-falla */
+  .quiz .quiz-sintoma { margin: 0 0 14px; padding: 12px 14px; border-left: 4px solid var(--fault); background: var(--panel); }
+  .quiz .quiz-sintoma > :last-child { margin-bottom: 0; }
+  .quiz .quiz-esquema { margin: 0 0 14px; padding: 12px; background: var(--panel); border: 1px solid var(--line); }
+  .quiz .quiz-esquema svg { display: block; width: 100%; max-width: 640px; height: auto; margin-inline: auto; }
+  .quiz .quiz-esquema figcaption { margin: 8px 0 0; }
+  .quiz .quiz-esquema .quiz-blanco { cursor: pointer; }
+  .quiz .quiz-esquema .quiz-zona { fill: transparent; stroke: none; pointer-events: all; }
+  .quiz .quiz-esquema .quiz-blanco:hover > .quiz-zona, .quiz .quiz-esquema .quiz-zona.quiz-blanco:hover { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .quiz .quiz-esquema .quiz-elegido { color: var(--accent); }
+  .quiz .quiz-esquema .quiz-elegido > .quiz-zona, .quiz .quiz-esquema .quiz-zona.quiz-elegido {
+    fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; stroke-dasharray: 4 3;
+  }
+
+  /* resultado */
+  .quiz .quiz-acciones { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .quiz .quiz-acciones[hidden] { display: none; }
+  .quiz .quiz-comprobar[aria-disabled='true'] { opacity: .45; cursor: not-allowed; }
+  .quiz .quiz-resultado:not(:empty) { margin-top: 16px; padding: 16px; background: var(--panel); border: 1px solid var(--line-2); border-left: 4px solid var(--line-3); }
+  .quiz .quiz-item[data-estado='bien'] .quiz-resultado { border-left-color: var(--ok); }
+  .quiz .quiz-item[data-estado='mal'] .quiz-resultado { border-left-color: var(--fault); }
+  .quiz .quiz-resultado p { margin: 0 0 8px; }
+  .quiz .quiz-resultado > :last-child, .quiz .quiz-resultado > :last-child > :last-child { margin-bottom: 0; }
+  .quiz .quiz-veredicto { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; scroll-margin-top: calc(var(--header-h, 0px) + 16px); }
+  .quiz .quiz-veredicto:focus { outline: none; }
+  .quiz .quiz-veredicto:focus-visible { outline: var(--focus); outline-offset: 4px; }
+  .quiz .quiz-veredicto strong { color: inherit; font-family: var(--display); font-size: 22px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+  .quiz .quiz-veredicto[data-estado='bien'] { color: var(--ok); }
+  .quiz .quiz-veredicto[data-estado='mal'] { color: var(--fault); }
+  .quiz .quiz-veredicto span { flex-basis: 100%; color: var(--fg-2); }
+  .quiz .quiz-resultado .quiz-aviso { display: flex; align-items: flex-start; gap: 10px; margin: 0; color: var(--accent); }
+  .quiz .quiz-retro-item { margin: 12px 0; padding-left: 12px; border-left: 2px solid var(--line-3); }
+  .quiz .quiz-retro-op { font-weight: 600; }
+  .quiz .quiz-nota { color: var(--fg-2); font-size: 15px; }
+  .quiz .quiz-solucion { margin-top: 12px; }
+  .quiz .quiz-solucion ul, .quiz .quiz-solucion ol, .quiz .quiz-explicacion ul, .quiz .quiz-explicacion ol { margin: 0 0 8px; padding-left: 22px; }
+  .quiz .quiz-solucion li, .quiz .quiz-explicacion li { margin: 4px 0; padding-left: 2px; }
+  .quiz .quiz-tol { color: var(--muted); font-size: 15px; }
+  .quiz .quiz-explicacion { margin-top: 12px; }
+  .quiz .quiz-explicacion > :last-child { margin-bottom: 0; }
+
+  /* sin JS */
+  .quiz .quiz-respuesta { margin-top: 16px; border: 1px solid var(--line-2); background: var(--panel); }
+  .quiz .quiz-respuesta summary {
+    display: flex; align-items: center; min-height: 44px; padding: 0 14px; cursor: pointer; font-family: var(--mono);
+    font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2);
+  }
+  .quiz .quiz-respuesta summary::-webkit-details-marker { display: none; }
+  .quiz .quiz-respuesta summary::before { content: '+'; width: 1.5ch; margin-right: 8px; color: var(--accent); }
+  .quiz .quiz-respuesta[open] summary::before { content: '−'; }
+  .quiz .quiz-respuesta-cuerpo { padding: 0 14px 14px; }
+  .quiz .quiz-retros { margin: 12px 0 0; }
+  .quiz .quiz-retros > li { margin: 0 0 10px; padding-left: 12px; border-left: 2px solid var(--line-3); }
+  .quiz .quiz-retros p { margin: 0; }
+
+  /* resumen */
+  .quiz .quiz-estado { margin: 16px 0 0; font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--muted); }
+  .quiz .quiz-final:not(:empty) { margin-top: 20px; }
+  .quiz .quiz-resumen { padding: 20px; border: 1px solid var(--line-3); background: var(--card-open); }
+  .quiz .quiz-resumen[data-estado='bien'] { border-color: var(--ok); }
+  .quiz .quiz-resumen p { margin: 0 0 12px; }
+  .quiz .quiz-marcador { display: flex; align-items: center; gap: 12px; }
+  .quiz .quiz-marcador strong { color: inherit; font-family: var(--display); font-size: 32px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+  .quiz .quiz-resumen[data-estado='bien'] .quiz-marcador { color: var(--ok); }
+  .quiz .quiz-resumen[data-estado='mal'] .quiz-marcador { color: var(--fault); }
+</style>

@@ -1,0 +1,43 @@
+aprobacion: 0.8
+preguntas:
+  - id: p01
+    tipo: numerica
+    enunciado: "Calentador de 1500 W a 120 V. ¿Corriente?"
+    respuesta: { valor: 12.5, unidad: "A", tolerancia: { rel: 0.02 }, decimales: 1 }
+    verificar: { expr: "1500/120" }
+    erroresComunes:
+      - { valor: 0.08, retro: "Dividiste V entre P." }
+    explicacion: "$I = P/V = 12{,}5$ A"
+  - id: p02
+    tipo: opcion-unica
+    enunciado: "¿Qué pasa con la corriente si duplicas la tensión?"
+    opciones:
+      - { texto: "Se duplica.", correcta: true, retro: "Correcto: es proporcional." }
+      - { texto: "Se reduce a la mitad.", retro: "Eso pasaría si duplicaras R." }
+      - { texto: "No cambia.", retro: "Cambia con la tensión." }
+    explicacion: "I = V/R."
+  - id: p03
+    tipo: verdadero-falso
+    enunciado: "El vatio-hora es una unidad de potencia."
+    respuesta: false
+    explicacion: "Es una unidad de energía."
+  - id: p04
+    tipo: ordenar
+    enunciado: "Ordena los pasos para calcular la corriente."
+    elementos: ["Identifica los datos", "Elige la fórmula", "Sustituye con unidades", "Comprueba el resultado"]
+    explicacion: "Es el método del ejemplo resuelto."
+  - id: p05
+    tipo: verdadero-falso
+    repasoDe: M1-L01
+    enunciado: "La corriente se mide en amperios."
+    respuesta: true
+    explicacion: "Sí."
+  - id: p06
+    tipo: relacionar
+    repasoDe: M1-L01
+    enunciado: "Relaciona cada magnitud con su unidad."
+    pares:
+      - { izquierda: "Tensión", derecha: "V" }
+      - { izquierda: "Corriente", derecha: "A" }
+      - { izquierda: "Resistencia", derecha: "Ω" }
+    explicacion: "Unidades del SI."

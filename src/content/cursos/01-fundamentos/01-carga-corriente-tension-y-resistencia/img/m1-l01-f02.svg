@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 480 394" font-family="JetBrains Mono, monospace" font-size="13">
+  <title>Analogía hidráulica del circuito eléctrico y sus límites</title>
+  <!-- Tubería (lazo cerrado) -->
+  <g fill="none" stroke="var(--off)" stroke-width="10" stroke-linejoin="round">
+    <path d="M120 96 V70 H210"/>
+    <path d="M290 70 H380 V96"/>
+    <path d="M380 144 V170 H120 V144"/>
+  </g>
+  <line x1="210" y1="70" x2="290" y2="70" stroke="var(--off)" stroke-width="3"/>
+  <!-- Bomba -->
+  <circle cx="120" cy="120" r="24" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <polygon points="120,104 109,130 131,130" fill="var(--fg-2)"/>
+  <text x="10" y="116" fill="var(--fg)">Bomba</text>
+  <text x="10" y="133" fill="var(--fg)">= fuente</text>
+  <!-- Rueda (carga) -->
+  <circle cx="380" cy="120" r="24" fill="none" stroke="var(--fg-2)" stroke-width="2"/>
+  <g stroke="var(--fg-2)" stroke-width="2">
+    <line x1="356" y1="120" x2="404" y2="120"/>
+    <line x1="380" y1="96" x2="380" y2="144"/>
+    <line x1="363" y1="103" x2="397" y2="137"/>
+    <line x1="397" y1="103" x2="363" y2="137"/>
+  </g>
+  <text x="414" y="116" fill="var(--fg)">Rueda</text>
+  <text x="414" y="133" fill="var(--fg)">= carga</text>
+  <!-- Sentido del caudal -->
+  <g fill="var(--accent)">
+    <polygon points="176,70 161,62 161,78"/>
+    <polygon points="380,92 372,77 388,77"/>
+    <polygon points="238,170 253,162 253,178"/>
+    <polygon points="120,148 112,163 128,163"/>
+  </g>
+  <!-- Rótulos de la analogía -->
+  <text x="250" y="50" fill="var(--fg)" text-anchor="middle" font-size="12">Tubo estrecho = resistencia (Ω)</text>
+  <text x="250" y="104" fill="var(--fg)" text-anchor="middle">Diferencia de presión</text>
+  <text x="250" y="121" fill="var(--fg)" text-anchor="middle">= tensión (V)</text>
+  <text x="250" y="152" fill="var(--accent)" text-anchor="middle">Caudal = corriente (A)</text>
+  <!-- Límites -->
+  <rect x="10" y="196" width="460" height="186" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="24" y="220" fill="var(--fault)">Límites de la analogía</text>
+  <g fill="var(--fg-2)" font-size="12">
+    <text x="24" y="244">1. Un cable cortado no derrama nada: la corriente</text>
+    <text x="46" y="260">se detiene, pero la punta sigue con tensión.</text>
+    <text x="24" y="284">2. Los electrones avanzan menos de 1 mm por segundo;</text>
+    <text x="46" y="300">la energía llega casi al instante.</text>
+    <text x="24" y="324">3. El cable no se vacía ni se llena: el metal</text>
+    <text x="46" y="340">siempre tiene electrones libres listos para moverse.</text>
+    <text x="24" y="364">4. En CA, el «agua» va y viene 60 veces por segundo.</text>
+  </g>
+</svg>

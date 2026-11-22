@@ -1,0 +1,32 @@
+# Términos que usa M3-L08 y no están en la semilla del glosario (docs/escritura/glosario-semilla.md).
+# No es una colección: lo cosecha el agente del glosario (W5).
+terminos:
+  - slug: varistor
+    termino: "varistor"
+    sigla: MOV
+    ingles: "metal-oxide varistor"
+    categoria: instalaciones
+    definicion: "Resistor cuya resistencia cae bruscamente cuando la tensión supera un umbral; es el elemento más común de los DPS de baja tensión."
+    relacionados: [dispositivo-de-proteccion-contra-sobretensiones, transitorio]
+    leccion: M3-L08
+  - slug: nivel-de-proteccion
+    termino: "nivel de protección"
+    ingles: "voltage protection level (Up)"
+    categoria: instalaciones
+    definicion: "Tensión máxima que un DPS deja pasar entre sus bornes durante un impulso normalizado; la declara el fabricante como Up."
+    relacionados: [dispositivo-de-proteccion-contra-sobretensiones]
+    leccion: M3-L08
+  - slug: descargador-de-sobretensiones
+    termino: "descargador de sobretensiones"
+    ingles: "surge arrester"
+    categoria: instalaciones
+    definicion: "Dispositivo que limita sobretensiones de origen atmosférico o de maniobra en redes de distribución y en equipos de media tensión; en el poste se le suele llamar «pararrayos»."
+    relacionados: [dispositivo-de-proteccion-contra-sobretensiones, sistema-de-proteccion-contra-rayos]
+    leccion: M3-L08
+  - slug: disparo-intempestivo
+    termino: "disparo intempestivo"
+    ingles: "nuisance tripping"
+    categoria: instalaciones
+    definicion: "Disparo de una protección sin que exista la falla que debe detectar, por ejemplo un diferencial que abre por la suma de las fugas normales de varios equipos."
+    relacionados: [interruptor-diferencial, corriente-residual]
+    leccion: M3-L08
