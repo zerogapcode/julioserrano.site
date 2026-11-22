@@ -199,4 +199,9 @@
   .hoja .prose .mx-donde-titulo { margin: 0 !important; }
   .hoja .prose .mx-donde { display: flex !important; flex-wrap: wrap; gap: 0 5mm !important; }
   .hoja .prose .mx-donde-fila { gap: 2mm !important; }
+  .hoja .prose .mx-formula-donde { padding: 0.6mm 2mm !important; font-size: 8.5pt !important; }
+  .hoja .prose .mx-formula-expr { padding: 0 2mm !important; }
+  .hoja .prose .mx-formula-expr .katex-display { margin: 0.6mm 0 !important; }
+  .hoja .prose :is(.mx-comprobacion, .mx-resultado, .mx-datos) { padding-top: 0.4mm !important; padding-bottom: 0.4mm !important; }
+  .hoja .prose .mx-ejemplo-cuerpo { gap: 0.5mm !important; }
 }

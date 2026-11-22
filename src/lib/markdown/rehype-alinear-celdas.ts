@@ -7,15 +7,42 @@ import type { Element, Root, RootContent } from 'hast';
 
 const CLASE: Record<string, string | undefined> = { right: 'al-d', center: 'al-c', left: undefined, justify: undefined };
 
+/** Nodo JSX de MDX (<th align="right">): sus atributos son una lista, no propiedades hast. */
+interface NodoJsx {
+  type: string;
+  name?: string | null;
+  attributes?: { type: string; name?: string; value?: unknown }[];
+  children?: RootContent[];
+}
+
+function jsx(hijo: NodoJsx): void {
+  if ((hijo.type !== 'mdxJsxFlowElement' && hijo.type !== 'mdxJsxTextElement') || (hijo.name !== 'th' && hijo.name !== 'td')) return;
+  const attrs = hijo.attributes ?? [];
+  const i = attrs.findIndex((a) => a.type === 'mdxJsxAttribute' && a.name === 'align');
+  if (i < 0) return;
+  const alinea = String(attrs[i]?.value ?? '').toLowerCase();
+  attrs.splice(i, 1);
+  const clase = CLASE[alinea];
+  if (!clase) return;
+  const c = attrs.find((a) => a.type === 'mdxJsxAttribute' && a.name === 'className');
+  if (c) c.value = `${String(c.value ?? '')} ${clase}`.trim();
+  else attrs.push({ type: 'mdxJsxAttribute', name: 'className', value: clase });
+}
+
 function visitar(nodo: Root | Element): void {
   for (const hijo of nodo.children as RootContent[]) {
-    if (hijo.type !== 'element') continue;
+    jsx(hijo as unknown as NodoJsx);
+    if (!(hijo.type === 'element')) {
+      const h = hijo as unknown as NodoJsx;
+      if (h.children) visitar(h as unknown as Element);
+      continue;
+    }
     if ((hijo.tagName === 'th' || hijo.tagName === 'td') && 'align' in hijo.properties) {
       const alinea = String(hijo.properties['align']).toLowerCase();
       delete hijo.properties['align'];
       const clase = CLASE[alinea];
       if (clase) {
-        const actual = hijo.properties['className'];
+        const actual: unknown = hijo.properties['className'];
         const lista = Array.isArray(actual) ? actual.map(String) : typeof actual === 'string' ? actual.split(/\s+/) : [];
         hijo.properties['className'] = [...lista, clase];
       }

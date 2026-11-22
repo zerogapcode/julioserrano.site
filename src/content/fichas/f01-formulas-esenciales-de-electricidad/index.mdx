@@ -59,7 +59,7 @@ $$
 </Tabla>
 
 <Revision id="f01-r01" tipo="dato-local" severidad="baja" confianza="media" estado="pendiente" motivo="En Venezuela las placas de motores suelen venir en HP (práctica estadounidense); el CV de 735,5 W es el caballo métrico. Confirmar el uso local.">
-Las placas venezolanas vienen casi siempre en HP; el CV es otra unidad, un 1,4 % menor: convierte con la que diga la placa.
+Las placas venezolanas vienen en HP; el CV es un 1,4 % menor: usa la unidad de la placa.
 </Revision>
 
 <EjemploResuelto titulo="Motor de 10 HP, 4 polos, 60 Hz y 1750 rpm" verificar={[{expr:'120*60/4', esperado:1800}, {expr:'(1800-1750)/1800*100', esperado:2.78}, {expr:'10*0.7457', esperado:7.457}, {expr:'9550*7.457/1750', esperado:40.69}]}>
@@ -69,8 +69,9 @@ Las placas venezolanas vienen casi siempre en HP; el CV es otra unidad, un 1,4 %
   <Paso n="3" titulo="Potencia en el eje">$P = 10 \cdot 0{,}7457 = 7{,}457\ \text{kW}$</Paso>
   <Paso n="4" titulo="Par">$T = 9550 \cdot 7{,}457 / 1750 \approx 40{,}7\ \text{N·m}$</Paso>
   <Resultado>$n_s$ = 1800 rpm · $s$ ≈ 2,78 % · $T$ ≈ 40,7 N·m</Resultado>
+  <Comprobacion>1750 rpm &lt; 1800 rpm: normal en un motor de inducción.</Comprobacion>
 </EjemploResuelto>
 
 <Revision id="f01-r02" tipo="normativa" severidad="baja" ref="CEN, Sección 430.250" confianza="media" estado="pendiente" motivo="Estas fórmulas son físicas, no normativas; se avisa de que para dimensionar conductores y protecciones de motores el CEN usa sus tablas de corriente, no el cálculo con la placa.">
-Para conductores y protecciones de un motor no uses estas fórmulas: el CEN usa sus tablas (F09) <Norma ref="CEN, Sección 430.250" />.
+Conductores y protecciones de un motor: el CEN usa sus tablas (F09), no estas fórmulas <Norma ref="CEN, Sección 430.250" />.
 </Revision>

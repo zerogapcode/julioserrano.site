@@ -43,7 +43,7 @@ export function contarPaginasPdf(pdf: Buffer): number {
 }
 
 export function paginasDeclaradas(html: string): number | null {
-  const m = /<meta\s+name=["']ficha:paginas["']\s+content=["'](\d)["']/i.exec(html) ?? /\bdata-paginas=["'](\d)["']/.exec(html);
+  const m = /<meta\s+name=["']ficha:paginas["']\s+content=["'](\d)["']/i.exec(html) ?? /<(?:article|main)\b[^>]*\bdata-paginas=["'](\d)["']/.exec(html);
   return m ? Number(m[1]) : null;
 }
 

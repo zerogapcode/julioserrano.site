@@ -172,9 +172,9 @@ ${fallas.length ? `<label class="sim-campo plc-falla"><span>Falla</span><select 
 <p class="sim-nota" data-falla-texto hidden></p>` : ''}
 </div>
 <div class="sim-grupo" role="group" aria-labelledby="${uid}-g-img"><span class="sim-grupo-tit" id="${uid}-g-img">Imagen de proceso</span>
-<div class="sim-tabla-caja"><table class="sim-tabla plc-tabla"><caption class="visually-hidden">Bornes del PLC e imagen de proceso de entradas y salidas</caption>
+<section class="sim-tabla-caja" tabindex="0" aria-label="Bornes del PLC"><table class="sim-tabla plc-tabla"><caption class="visually-hidden">Bornes del PLC e imagen de proceso de entradas y salidas</caption>
 <thead><tr><th scope="col">Dirección</th><th scope="col">Aparato</th><th scope="col">Borne</th><th scope="col">Imagen</th></tr></thead>
-<tbody>${ENTRADAS.map((d, i) => filaImagen(d, true, bornesEntrada(st)[i] ?? false, st.imgE[i] ?? false)).join('')}${SALIDAS.map((d, i) => filaImagen(d, false, borneSalida(st, i), st.imgS[i] ?? false)).join('')}</tbody></table></div>
+<tbody>${ENTRADAS.map((d, i) => filaImagen(d, true, bornesEntrada(st)[i] ?? false, st.imgE[i] ?? false)).join('')}${SALIDAS.map((d, i) => filaImagen(d, false, borneSalida(st, i), st.imgS[i] ?? false)).join('')}</tbody></table></section>
 <p class="sim-nota">«Borne»: lo que hay en el borne ahora (lo muestra el LED). «Imagen»: lo que el programa ve o escribe en este ciclo.</p>
 </div>
 <div class="sim-grupo sim-ajustes">
@@ -205,9 +205,9 @@ ${escenarios.length ? `<fieldset class="sim-opciones"><legend>Modo</legend><labe
     : '';
 
   const detalles = `<div class="sim-detalles">
-<details class="sim-det" open><summary>Equivalencias: relés y PLC</summary><div class="sim-tabla-caja"><table class="sim-tabla"><caption class="visually-hidden">Cada elemento del esquema de relés y su equivalente en el PLC</caption>
+<details class="sim-det" open><summary>Equivalencias: relés y PLC</summary><section class="sim-tabla-caja" tabindex="0" aria-label="Equivalencias entre relés y PLC"><table class="sim-tabla"><caption class="visually-hidden">Cada elemento del esquema de relés y su equivalente en el PLC</caption>
 <thead><tr><th scope="col">Esquema de relés</th><th scope="col">PLC</th><th scope="col">Programa</th></tr></thead>
-<tbody>${EQUIVALENCIAS.map(([a, b, c]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table></div></details>
+<tbody>${EQUIVALENCIAS.map(([a, b, c]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table></section></details>
 <details class="sim-det" open><summary>Registro de eventos</summary><section class="sim-log-caja" tabindex="0" aria-label="Registro de eventos"><ol class="sim-log" data-sim-log></ol></section><button type="button" class="sim-btn sim-btn-sec" data-ctl="limpiar-log">Limpiar registro</button></details>
 </div>`;
 

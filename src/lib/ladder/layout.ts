@@ -952,7 +952,6 @@ export function disponerPotencia(p: Programa): Plano | null {
     // -K3 se deriva a la salida de -K1 (T1-T2-T3), ANTES de -F2: cada polo de -F2 lleva solo la corriente
     // de un devanado (ajuste In/√3), igual que en SIM-04, M5-L06 y P13.
     const nLinea = nT;
-    const nMot = termico ? nU : nT;
     const yTap = [y + 30, y + 20, y + 10]; // L1 más abajo: las derivaciones no se cruzan entre sí
     if (termico) {
       ops.push(...tresCables(xs, y, y + 46, nT));

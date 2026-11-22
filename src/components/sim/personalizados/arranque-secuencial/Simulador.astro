@@ -415,13 +415,13 @@ const etiquetaMotor: Record<string, string> = { M1: 'Cinta de descarga', [R.moto
     <div class="sim-detalles">
       <details class="sim-det">
         <summary>Tabla de estados</summary>
-        <div class="sim-tabla-caja">
+        <section class="sim-tabla-caja" tabindex="0" aria-label="Tabla del simulador">
           <table class="sim-tabla">
             <caption class="visually-hidden">Estado de cada dispositivo de la línea</caption>
             <thead><tr><th scope="col">Dispositivo</th><th scope="col">Estado</th></tr></thead>
             <tbody data-sim-tabla></tbody>
           </table>
-        </div>
+        </section>
       </details>
       <details class="sim-det" open>
         <summary>Registro de eventos</summary>
